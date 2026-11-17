@@ -178,6 +178,17 @@ class TestReviewSite(unittest.TestCase):
             self.assertIn(label, comp)
 
 
+class TestDocsRendering(unittest.TestCase):
+    def test_markdown_renderer_handles_doc_constructs(self):
+        from cekb import mdlite
+        html = mdlite.render("# T\n\n| a | b |\n|---|---|\n| <x> | **y** |\n\n1. one\n   - sub\n2. two\n")
+        self.assertIn("<h1", html)
+        self.assertIn("<td>&lt;x&gt;</td>", html)          # escaped
+        self.assertIn("<strong>y</strong>", html)
+        self.assertEqual(html.count("<li>"), html.count("</li>"))
+        self.assertIn("<ol><li>one<ul><li>sub</li></ul></li><li>two</li></ol>", html)
+
+
 class TestWholeKnowledgeBase(unittest.TestCase):
     def test_validate_has_no_errors(self):
         errs = collect_errors(load())
