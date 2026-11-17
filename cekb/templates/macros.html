@@ -46,7 +46,9 @@
 {% if audits %}<details{% if audits|selectattr('verdict','ne','faithful')|list %} open{% endif %}><summary>獨立複核（其他 AI 代理，非人工）：{% for a in audits %}{{ a.auditor.split(' ')[0] }} → <span class="{{ 'ok' if a.verdict=='faithful' else 'warn' }}">{{ {'faithful':'忠實','minor_issues':'小問題','unfaithful':'不忠實'}[a.verdict] }}</span>{% if not loop.last %}；{% endif %}{% endfor %}</summary>
 {% for a in audits %}<div class="small"><b>{{ a.auditor }}</b>：{{ a.summary_zh }}</div>
 {% for i in a.issues %}<div class="small el">{{ i.element }} · {{ i.problem_type }} — {{ i.explanation_zh }}<div class="mut">建議：{{ i.suggested_fix_zh }}</div></div>{% endfor %}{% endfor %}
-{% if c.id in kb_audit_resolutions %}<div class="small"><b>整理者處理：</b>{{ kb_audit_resolutions[c.id] }}</div>{% endif %}
+{% if c.id in kb_audit_resolutions %}<div class="small"><b>整理者處理（第二輪）：</b>{{ kb_audit_resolutions[c.id] }}</div>{% endif %}
+{% set rc = kb_recheck.get(c.id) %}{% if rc %}<div class="small"><b>再複核（2 位 AI 代理檢查修訂是否到位）：</b>{% for k, v in rc.prior_status.items() %}{{ {'fixed':'已修好','partially_fixed':'部分修好','not_fixed':'未修好','declined_justified':'合理不採納','declined_unjustified':'不採納理由不足','finding_was_wrong':'原意見有誤'}[k] }} {{ v }}{% if not loop.last %}、{% endif %}{% endfor %}；新問題 {{ rc.new_issues }} 個</div>{% endif %}
+{% set r3 = kb_round3.get(c.id) %}{% if r3 %}<div class="small"><b>整理者處理（第三輪）：</b>{{ r3.resolution_zh }} <span class="{{ 'ok' if r3.accepted else 'warn' }}">（獨立驗證：{{ '通過' if r3.accepted else '未通過，修訂未採用' }}）</span></div>{% endif %}
 </details>{% endif %}
 <details><summary>來源與驗證</summary>
 <div class="small">抽取：{% if c.provenance.extraction %}{{ c.provenance.extraction.run_id }} / {{ c.provenance.extraction.unit_id }} / 候選 {{ c.provenance.extraction.candidate_ids|join(', ') }}（{{ c.provenance.extraction.relation_to_candidates }}）{% else %}無（整理者直接建立）{% endif %}</div>
