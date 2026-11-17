@@ -2,7 +2,7 @@
 :root {
   --bg: #f8f6f1; --surface: #ffffff; --surface-2: #f1eee7; --ink: #201d19; --ink-2: #3d3832; --muted: #6a645a;
   --line: #e3ddd1; --line-strong: #cfc7b8; --accent: #2b5a87; --accent-ink: #ffffff; --accent-soft: #e6eef6;
-  --mark: #fde9a8; --focus: #2b5a87;
+  --mark: #fde9a8; --focus: #2b5a87; --control: #8f8778;
   --pt: #1d6b40; --tc: #8a5212; --sc: #4a3d8f; --tr: #8a2f62; --mi: #b02e2e; --cu: #5b5b5b;
   --ok: #1d6b40; --warn: #a33a1a;
   --r-eq: #1d6b40; --r-po: #2b5a87; --r-co: #4a3d8f; --r-te: #9a5a00; --r-ct: #a33a1a; --r-un: #6a645a;
@@ -16,7 +16,7 @@
   :root:not([data-theme="light"]) {
     --bg: #181715; --surface: #211f1c; --surface-2: #2a2824; --ink: #ece8e1; --ink-2: #d6d0c6; --muted: #a39d92;
     --line: #36332e; --line-strong: #4a463f; --accent: #8fb8e3; --accent-ink: #10161d; --accent-soft: #1f2a36;
-    --mark: #6b5a1c; --focus: #8fb8e3;
+    --mark: #5a4b12; --focus: #8fb8e3; --control: #7a756c;
     --pt: #74cf9b; --tc: #e2a95c; --sc: #b0a3ec; --tr: #e78fbd; --mi: #ff8a80; --cu: #bdbdbd;
     --ok: #74cf9b; --warn: #ff9f7a;
     --r-eq: #74cf9b; --r-po: #8fb8e3; --r-co: #b0a3ec; --r-te: #f0b45a; --r-ct: #ff8a80; --r-un: #a39d92;
@@ -26,7 +26,7 @@
 :root[data-theme="dark"] {
   --bg: #181715; --surface: #211f1c; --surface-2: #2a2824; --ink: #ece8e1; --ink-2: #d6d0c6; --muted: #a39d92;
   --line: #36332e; --line-strong: #4a463f; --accent: #8fb8e3; --accent-ink: #10161d; --accent-soft: #1f2a36;
-  --mark: #6b5a1c; --focus: #8fb8e3;
+  --mark: #5a4b12; --focus: #8fb8e3; --control: #7a756c;
   --pt: #74cf9b; --tc: #e2a95c; --sc: #b0a3ec; --tr: #e78fbd; --mi: #ff8a80; --cu: #bdbdbd;
   --ok: #74cf9b; --warn: #ff9f7a;
   --r-eq: #74cf9b; --r-po: #8fb8e3; --r-co: #b0a3ec; --r-te: #f0b45a; --r-ct: #ff8a80; --r-un: #a39d92;
@@ -34,13 +34,14 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 7.5rem; }
+@media (max-width: 640px) { html { scroll-padding-top: 10.5rem; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--font-ui); }
 a { color: var(--accent); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 img { max-width: 100%; }
-mark { background: var(--mark); color: inherit; padding: 0 .1em; border-radius: 2px; }
+mark { background: var(--mark); color: var(--ink); padding: 0 .1em; border-radius: 2px; }
 code { font-size: .9em; background: var(--surface-2); padding: .05em .35em; border-radius: 4px; overflow-wrap: anywhere; }
 pre { white-space: pre-wrap; word-break: break-word; font-size: .8rem; background: var(--surface-2); padding: .8rem; border-radius: 8px; overflow-x: auto; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-ink); padding: .5rem 1rem; z-index: 10; }
@@ -55,7 +56,7 @@ pre { white-space: pre-wrap; word-break: break-word; font-size: .8rem; backgroun
 .modes a, .modes span { padding: .2rem .8rem; text-decoration: none; color: var(--ink-2); white-space: nowrap; }
 .modes .on { background: var(--accent); color: var(--accent-ink); }
 .head-search { flex: 1 1 14rem; display: flex; min-width: 0; }
-.head-search input { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: .35rem .7rem; border: 1px solid var(--line-strong); border-radius: 8px 0 0 8px; background: var(--bg); color: var(--ink); }
+.head-search input { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: .35rem .7rem; border: 1px solid var(--control); border-radius: 8px 0 0 8px; background: var(--bg); color: var(--ink); }
 .head-search button { font: inherit; font-size: .9rem; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 8px 8px 0; background: var(--surface-2); color: var(--ink); padding: 0 .8rem; cursor: pointer; }
 .theme-btn { font: inherit; font-size: .85rem; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); border-radius: 999px; padding: .15rem .7rem; cursor: pointer; }
 .site-nav { max-width: 1120px; margin: 0 auto; padding: 0 16px .45rem; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .9rem; }
@@ -156,11 +157,11 @@ details.box { border: 1px solid var(--line); border-radius: 10px; padding: .55re
 
 /* ------------------------------------------------------------ search */
 .search-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
-.search-bar input[type=search] { flex: 1 1 18rem; min-width: 0; font: inherit; font-size: 1.05rem; padding: .55rem .8rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.search-bar input[type=search] { flex: 1 1 18rem; min-width: 0; font: inherit; font-size: 1.05rem; padding: .55rem .8rem; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .search-bar button { font: inherit; padding: .5rem 1rem; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
 .filters { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); margin-bottom: 1rem; }
 .filters label { font-size: .82rem; color: var(--muted); display: block; }
-.filters select { width: 100%; font: inherit; font-size: .95rem; padding: .35rem .5rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.filters select { width: 100%; font: inherit; font-size: .95rem; padding: .35rem .5rem; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .result { padding: .8rem 1rem; }
 .result h3 { margin: .1rem 0 .25rem; font-size: 1.02rem; }
 .result .snip { font-size: .92rem; color: var(--ink-2); }
@@ -168,6 +169,7 @@ details.box { border: 1px solid var(--line); border-radius: 10px; padding: .55re
 .empty { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 1rem 1.1rem; color: var(--ink-2); }
 .js-only { display: none; }
 .js .js-only { display: block; }
+.js .filters.js-only { display: grid; }
 .js .no-js-only { display: none; }
 
 /* ------------------------------------------------------------ audit mode (dense) */

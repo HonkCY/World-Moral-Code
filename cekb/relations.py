@@ -42,6 +42,7 @@ VALUE_ZH = {
 ASPECT_ZH = {"form": "規範形式", "scope": "適用範圍", "addressee": "對象", "strength": "強度", "justification": "理由",
              "premise": "前提", "worldview": "世界觀", "consequence": "宣稱後果"}
 STATUS_ZH = {"settled": "目前無已知的合理反對", "provisional": "暫定", "contested": "有爭議"}
+MIGRATION_NOTE = "由第一版機械轉換，未重新評估"
 
 # legacy (v1) types, for relation_display_type() and migration
 LEGACY_OF = {"equivalent": "equivalent", "partial_overlap": "partial_overlap", "complementary": "complementary",
@@ -98,7 +99,7 @@ def candidate_labels(rel: dict) -> list[str]:
     if rel.get("schema_version") == 2 and rel.get("current"):
         s = rel["current"]["summary"]
         if s["status"] == "contested":
-            return [c["label"] for c in s["candidates"]]
+            return [c["label"] for c in s["candidates"] if not c.get("historical")]
     lab = label(rel)
     return [lab] if lab else []
 
@@ -136,8 +137,9 @@ def check_v2(rel: dict) -> list[tuple[str, str]]:
     if dims["complementarity"]["value"] == "supported":
         if dims["compatibility"]["value"] != "compatible":
             out.append(("error", "complementarity 'supported' requires compatibility 'compatible'"))
-        if not [d for d in cur["reading"]["differences"] if d.get("evidence")]:
-            out.append(("error", "complementarity 'supported' requires evidenced differences"))
+        sides = {e.get("side") for d in cur["reading"]["differences"] for e in d.get("evidence", [])}
+        if not {"a", "b"} <= sides:
+            out.append(("error", "complementarity 'supported' requires evidenced differences quoting both sides"))
     if dims["normative_overlap"]["value"] in ("same", "partial") and not cur["reading"]["shared_content"]:
         out.append(("error", "normative overlap requires stated shared_content"))
     for sc in cur["reading"]["shared_content"]:
@@ -152,11 +154,17 @@ def check_v2(rel: dict) -> list[tuple[str, str]]:
     if s["status"] == "contested":
         if s["label"] is not None:
             out.append(("error", "contested summary must have label null"))
-        if len(s["candidates"]) < 2:
-            out.append(("error", "contested summary needs at least two candidates"))
+        live = [c for c in s["candidates"] if not c.get("historical")]
+        if len({c["label"] for c in live}) < 2:
+            out.append(("error", "contested summary needs at least two distinct live (non-historical) candidate labels"))
+        for c in live:
+            over = c.get("dimensions") or {}
+            if over and not any(dims[k].get("status") == "contested" and
+                                v in [a["value"] for a in dims[k].get("alternatives", [])] for k, v in over.items()):
+                out.append(("error", f"candidate {c['label']} must change a contested dimension to one of its listed alternatives"))
         if not contested_dims:
             out.append(("error", "contested summary but no dimension marked contested"))
-        if derived not in [c["label"] for c in s["candidates"]]:
+        if derived not in [c["label"] for c in s["candidates"] if not c.get("historical")]:
             out.append(("error", f"derived label {derived} missing from candidates"))
     else:
         if s["label"] != derived:
@@ -165,14 +173,29 @@ def check_v2(rel: dict) -> list[tuple[str, str]]:
             out.append(("error", f"dimensions {contested_dims} contested but summary is {s['status']}"))
     for c in s.get("candidates", []):
         if c.get("dimensions"):
+            unknown = set(c["dimensions"]) - set(DIMENSIONS)
+            if unknown:
+                out.append(("error", f"candidate {c['label']} names unknown dimensions {sorted(unknown)}"))
+                continue
             d2 = dims_with(dims, **c["dimensions"])
             if derive_label(d2) != c["label"]:
                 out.append(("error", f"candidate {c['label']} does not follow from its dimension values"))
+            comp2 = d2["comparability"]["value"]
+            for k in ("normative_overlap", "compatibility", "complementarity", "justification_relation"):
+                if (comp2 in ("same_question", "related_question")) == (d2[k]["value"] == "not_applicable"):
+                    out.append(("error", f"candidate {c['label']}: {k} is inconsistent with comparability {comp2}"))
+        elif c["label"] != derived:
+            out.append(("error", f"candidate {c['label']} differs from the derived label but gives no dimension values"))
     for k, d in dims.items():
         if d.get("status") == "contested":
             if not d.get("alternatives"):
                 out.append(("error", f"contested dimension {k} lists no alternatives"))
-    if cur.get("migrated_from_v1"):   # mechanical skeleton: content gaps are expected until re-assessed
+    skeleton = (cur.get("migrated_from_v1") and s["status"] == "provisional"
+                and any(h.get("version") == 1 for h in rel.get("history", []))
+                and all(d["basis_zh"] == MIGRATION_NOTE for d in dims.values()))
+    if cur.get("migrated_from_v1") and not skeleton:
+        out.append(("error", "migrated_from_v1 is set but the record is not an untouched mechanical migration"))
+    if skeleton:   # mechanical skeleton: content gaps are expected until re-assessed
         out = [("warning", m) if lvl == "error" and ("shared_content" in m or "differences" in m or
                                                      "interpretive_variation" in m) else (lvl, m) for lvl, m in out]
         out.append(("warning", "migrated from v1 and not yet re-assessed"))
@@ -194,7 +217,7 @@ def migrate_v1(rel: dict, date: str) -> dict:
            "current": None, "independent_check": rel.get("independent_check"), "history": hist}
     if a is None:
         return out
-    note = "由第一版機械轉換，未重新評估"
+    note = MIGRATION_NOTE
     t = a["type"]
     table = {
         "equivalent": ("same_question", "same", "compatible", "not_applicable"),

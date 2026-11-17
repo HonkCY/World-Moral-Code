@@ -19,7 +19,7 @@ TYPE_ZH = {"action_obligation": "行為義務", "action_prohibition": "行為禁
            "virtue_or_character": "德性／態度", "ideal_or_exhortation": "理想／勸勉",
            "voluntary_commitment": "自願承諾", "constitutive_rule": "構成性規則",
            "value_ranking": "價值排序", "other": "其他（類型待定）"}
-ISTATUS_PLAIN = {"direct_textual_claim": "原文直接這樣說", "reasonable_interpretation": "合理的詮釋",
+ISTATUS_PLAIN = {"direct_textual_claim": "原文有直接依據", "reasonable_interpretation": "合理的詮釋",
                  "contested": "有不同讀法", "undeterminable": "無法判定"}
 LAYER_PLAIN = {"primary_text": "原文", "tradition_commentary": "傳統注釋", "scholarly": "現代學術",
                "translation": "譯文的理解", "model_inference": "模型推論", "curator": "整理者的分析"}
@@ -59,8 +59,8 @@ def support_text(sup: dict) -> str:
     """Plain label: where the content comes from, and how firmly."""
     layer, status = sup["layer"], sup["status"]
     if layer == "primary_text":
-        return {"explicit": "原文明說", "interpretive": "依原文，需詮釋", "contested": "原文有多種讀法",
-                "undetermined": "原文無法判定", "unsupported": "原文不支持"}[status]
+        return {"explicit": "原文有直接依據", "interpretive": "依原文・整理者解讀", "contested": "原文有多種讀法",
+                "undetermined": "依原文・無法判定", "unsupported": "原文不支持"}[status]
     base = LAYER_PLAIN[layer]
     if layer == "tradition_commentary" and status == "interpretive":
         return "傳統注釋的讀法"
@@ -93,7 +93,7 @@ def quote_source(kb, ev: dict) -> str:
 def reading_text(kb, c: dict) -> str:
     rd = c["reading"]
     if rd["basis"] == "primary_text":
-        return "依原文整理"
+        return "依原文整理" if c["interpretation_status"] == "direct_textual_claim" else "整理者依原文的解讀"
     comm = kb.registry.get(rd.get("community") or "", {}).get("name_zh", "")
     lab = rd.get("label_zh") or ""
     return f"{lab}的讀法" + (f"（{comm}）" if comm and comm not in lab else "")
@@ -133,7 +133,7 @@ def rel_view(rel: dict) -> dict:
     lab = R.label(rel)
     cur = rel.get("current") or {}
     s = cur.get("summary") or {}
-    cands = [c["label"] for c in s.get("candidates", [])] if s.get("status") == "contested" else []
+    cands = [c["label"] for c in s.get("candidates", []) if not c.get("historical")] if s.get("status") == "contested" else []
     if lab is None:
         title = "有爭議：" + "／".join(R.LABEL_ZH[c] for c in cands)
         css = "contested"

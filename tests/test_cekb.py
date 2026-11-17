@@ -168,9 +168,11 @@ class TestExtractionPrompts(unittest.TestCase):
 
 class TestReviewSite(unittest.TestCase):
     def test_render_shows_layers_status_and_review_state(self):
+        import tempfile
         from cekb import render
-        from cekb.util import REVIEW_OUT
-        render.main()
+        out = Path(tempfile.mkdtemp(prefix="cekb-review-"))   # never write the committed review/ from tests
+        render.build(out)
+        REVIEW_OUT = out
         page = (REVIEW_OUT / "p-analects.02.07.html").read_text(encoding="utf-8")
         self.assertIn("子游問孝", page)                      # primary text shown
         self.assertIn("尚無人工審閱", page)                  # AI review never passed off as human

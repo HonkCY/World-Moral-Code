@@ -222,12 +222,16 @@ def _check_relation_v2(kb: KB, rel: dict) -> list[dict]:
         if not ok:
             issues.append({"level": "error", "where": where, "message": f"quote not verbatim ({how}): {ev['quote'][:40]}"})
         side = ev.get("side")
-        if side in sides and ok and "segment_id" in ev and sides[side] in kb.claims:
-            if ev["segment_id"] not in kb.claims[sides[side]]["segment_ids"]:
+        if side in sides and ok and sides[side] in kb.claims:
+            own = set(kb.claims[sides[side]]["segment_ids"])
+            segs = {ev["segment_id"]} if "segment_id" in ev else \
+                set(kb.interpretations.get(ev.get("interpretation_id"), {}).get("segment_ids", []))
+            if not segs & own:
                 issues.append({"level": "error", "where": where,
-                               "message": f"evidence marked side {side} quotes {ev['segment_id']}, not that claim's passage"})
-    label = cur["summary"]["label"]
-    if label not in (None, "not_assessed", "insufficient_evidence", "not_comparable") and not cur["evidence"]:
+                               "message": f"evidence marked side {side} does not come from that claim's passage"})
+    shown = {cur["summary"]["label"]} | {c["label"] for c in cur["summary"].get("candidates", [])
+                                          if cur["summary"]["status"] == "contested"}
+    if shown - {None, "not_assessed", "insufficient_evidence", "not_comparable"} and not cur["evidence"]:
         issues.append({"level": "error", "where": "current", "message": "assessed relation without evidence"})
     if rel["a"] in kb.claims and rel["b"] in kb.claims:
         if kb.claims[rel["a"]]["tradition"] == kb.claims[rel["b"]]["tradition"]:
