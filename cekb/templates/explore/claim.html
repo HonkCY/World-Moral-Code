@@ -36,6 +36,10 @@
 {% endfor %}
 {% endif %}
 
+{% if not scope %}
+<h2>適用於誰、在什麼情況</h2>
+<p class="small muted">未說明。{% if c.scope.support.note_zh %}{{ c.scope.support.note_zh }}{% endif %}</p>
+{% endif %}
 {% if scope %}
 <h2>適用於誰、在什麼情況</h2>
 <ul class="el-list"><li>{% for s in scope %}<div>{{ s }}</div>{% endfor %}<div class="meta">{{ src_badge(c.scope.support) }}</div>

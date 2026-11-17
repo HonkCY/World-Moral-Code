@@ -104,7 +104,7 @@ def build(out: Path = REVIEW_OUT, kb=None) -> list[str]:
         kb_recheck=audits.get("recheck", {}), kb_round3=audits.get("round3", {}),
         kb_round3_rel=audits.get("round3_relations", {}),
         LAYER_ZH=LAYER_ZH, STATUS_ZH=STATUS_ZH, TYPE_ZH=S.TYPE_ZH, ISTATUS_ZH=ISTATUS_ZH,
-        ISTATUS_PLAIN=S.ISTATUS_PLAIN, REL_ZH=REL_ZH_V1, REL_ZH_V1=REL_ZH_V1, JKIND_ZH=JKIND_ZH,
+        ISTATUS_PLAIN=S.ISTATUS_PLAIN, LAYER_PLAIN=S.LAYER_PLAIN, STATUS_PLAIN=S.STATUS_PLAIN, REL_ZH=REL_ZH_V1, REL_ZH_V1=REL_ZH_V1, JKIND_ZH=JKIND_ZH,
         OUTCOME_ZH=OUTCOME_ZH, WORK_ZH=S.WORK_ZH, WORK_ORDER=S.WORK_ORDER, TRAD_ORDER=S.TRAD_ORDER,
         LABEL_ZH=R.LABEL_ZH, ASPECT_ZH=R.ASPECT_ZH,
         derive_cn=cn.derive, rel_type=relation_display_type, rel_view=S.rel_view, dim_rows=S.dim_rows,

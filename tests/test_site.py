@@ -123,6 +123,23 @@ class TestSite(unittest.TestCase):
         self.assertIn('href="claim-clm.an1436.a.html"', audit)
         self.assertIn('href="text-analects.14.36.html"', audit)
 
+    def test_standalone_bundle_anchors_all_resolve(self):
+        import html as _html
+        from cekb import standalone
+        doc = standalone.build(self.site)
+        ids = {_html.unescape(i) for i in re.findall(r'\bid="([^"]*)"', doc)}
+        links = [_html.unescape(h) for h in re.findall(r'href="#([^"]*)"', doc)]
+        self.assertEqual([h for h in links if h not in ids], [])
+        self.assertEqual(re.findall(r'(?:href|action)="(?!#|https?:)[^"]*"', doc), [])
+
+    def test_validate_does_not_mutate_kb(self):
+        from cekb.validate import collect_errors
+        kb = copy.deepcopy(self.kb)
+        kb.relations["rel.golden-rule"]["unexpected_field"] = 1
+        errs = collect_errors(kb)
+        self.assertTrue(any("rel.golden-rule" in e for e in errs))
+        self.assertIn("rel.golden-rule", kb.relations)
+
     def test_contested_relation_has_no_single_label(self):
         page = (self.site / "compare-rel.golden-rule.html").read_text(encoding="utf-8")
         verdict = page.split('class="verdict"')[1].split("</div>")[0]

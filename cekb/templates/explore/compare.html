@@ -49,7 +49,7 @@
 <p class="tiny muted">由整理者表述，雙方各附引文。</p>
 {% if rd.shared_content %}
 <ul class="shared">{% for s in rd.shared_content %}<li>{{ s.statement_zh }}
-<details><summary class="tiny">兩邊的原文</summary>{% for ev in s.evidence %}{{ quote(ev) }}{% endfor %}</details></li>{% endfor %}</ul>
+<details><summary class="tiny">兩邊的引文</summary>{% for ev in s.evidence %}{{ quote(ev) }}{% endfor %}</details></li>{% endfor %}</ul>
 {% elif cur.dimensions.comparability.value in ('same_question', 'related_question') %}<p>沒有找到雙方各有引文支持的共同規範內容。</p>
 {% else %}<p>兩邊沒有在回答同一或相關的問題，不評估共同內容。</p>{% endif %}
 
