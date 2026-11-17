@@ -25,6 +25,7 @@
 <div class="small mut">依詮釋而定：{{ '是' if r.assessment.interpretation_dependent else '否' }} · 依情境而定：{{ '是' if r.assessment.context_dependent else '否' }} · 信心：{{ r.assessment.confidence }} · 評估者：{{ r.assessment.assessed_by }}</div>
 {% else %}<p class="warn">尚未評估。</p>{% endif %}
 {% if r.assessment and r.assessment.revision_note_zh %}<div class="small"><b>改判紀錄：</b>{{ r.assessment.revision_note_zh }}</div>{% endif %}
+{% set r3 = kb_round3_rel.get(r.id) %}{% if r3 %}<div class="small"><b>第三輪修訂：</b>{{ r3.resolution_zh }} <span class="{{ 'ok' if r3.accepted else 'warn' }}">（獨立驗證：{{ '通過' if r3.accepted else '未通過，修訂未採用' }}）</span></div>{% endif %}
 {% if r.independent_check %}{% set ic = r.independent_check %}
 <div class="small"><b>獨立盲評（其他 AI 代理，非人工）：</b>{% for v in ic.assessments %}{{ v.assessor.split(' ')[0] }} → <span class="b R-{{ v.type }}">{{ REL_ZH[v.type] }}</span>{% endfor %}
 <span class="{{ 'ok' if ic.agreement_with_assessment.startswith('3') else 'warn' }}">與整理者一致 {{ ic.agreement_with_assessment }}</span></div>
