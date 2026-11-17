@@ -23,6 +23,7 @@ class KB:
     failures: dict[str, dict]
     reviews: list[dict] = field(default_factory=list)
     live_checks: dict = field(default_factory=dict)
+    topics: dict[str, dict] = field(default_factory=dict)
     _snapshot_cache: dict = field(default_factory=dict)
 
     # ---------------------------------------------------------- text access
@@ -78,12 +79,14 @@ def load() -> KB:
     rp = DATA / "reviews.jsonl"
     if rp.exists():
         reviews = [json.loads(ln) for ln in rp.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    topics = {t["id"]: t for t in load_json(DATA / "topics.json")["topics"]} \
+        if (DATA / "topics.json").exists() else {}
     live = load_json(DATA / "verification" / "live_sources.json") \
         if (DATA / "verification" / "live_sources.json").exists() else {}
     return KB(spec=spec, manifest=manifest, registry=registry, segments=load_segments(),
               interpretations=_collect(DATA / "interpretations", "interpretations"),
               claims=_collect(DATA / "claims", "claims"), relations=relations,
-              failures=failures, reviews=reviews, live_checks=live)
+              failures=failures, reviews=reviews, live_checks=live, topics=topics)
 
 
 def list_runs() -> list[dict]:

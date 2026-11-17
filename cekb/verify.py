@@ -173,6 +173,8 @@ def check_relation(kb: KB, rel: dict) -> list[dict]:
     for side in ("a", "b"):
         if rel[side] not in kb.claims:
             issues.append({"level": "error", "where": side, "message": f"unknown claim {rel[side]}"})
+    if rel.get("schema_version") == 2:
+        return issues + _check_relation_v2(kb, rel)
     a = rel["assessment"]
     if a is None:
         return issues
@@ -193,8 +195,77 @@ def check_relation(kb: KB, rel: dict) -> list[dict]:
     return issues
 
 
+def _rel_evidence(rel: dict):
+    """(where, evidence) for every quote in a v2 relation's current assessment."""
+    cur = rel.get("current") or {}
+    for e in cur.get("evidence", []):
+        yield "evidence", e
+    for k, d in (cur.get("dimensions") or {}).items():
+        for e in d.get("evidence", []):
+            yield f"dimensions.{k}", e
+    rd = cur.get("reading") or {}
+    for part in ("shared_content", "surface_similarities", "cannot_claim", "differences"):
+        for i, item in enumerate(rd.get(part, [])):
+            for e in item.get("evidence", []):
+                yield f"reading.{part}[{i}]", e
+
+
+def _check_relation_v2(kb: KB, rel: dict) -> list[dict]:
+    from . import relations as R
+    issues = [{"level": lvl, "where": "relation", "message": m} for lvl, m in R.check_v2(rel)]
+    cur = rel.get("current")
+    if not cur:
+        return issues
+    sides = {"a": rel["a"], "b": rel["b"]}
+    for where, ev in _rel_evidence(rel):
+        ok, how = _check_evidence(kb, ev)
+        if not ok:
+            issues.append({"level": "error", "where": where, "message": f"quote not verbatim ({how}): {ev['quote'][:40]}"})
+        side = ev.get("side")
+        if side in sides and ok and "segment_id" in ev and sides[side] in kb.claims:
+            if ev["segment_id"] not in kb.claims[sides[side]]["segment_ids"]:
+                issues.append({"level": "error", "where": where,
+                               "message": f"evidence marked side {side} quotes {ev['segment_id']}, not that claim's passage"})
+    label = cur["summary"]["label"]
+    if label not in (None, "not_assessed", "insufficient_evidence", "not_comparable") and not cur["evidence"]:
+        issues.append({"level": "error", "where": "current", "message": "assessed relation without evidence"})
+    if rel["a"] in kb.claims and rel["b"] in kb.claims:
+        if kb.claims[rel["a"]]["tradition"] == kb.claims[rel["b"]]["tradition"]:
+            issues.append({"level": "info", "where": "relation", "message": "intra-tradition comparison"})
+    return issues
+
+
+def check_topic(kb: KB, topic: dict) -> list[dict]:
+    """Every member must exist and cite a fragment of one of its own evidence quotes."""
+    issues = []
+    seen = set()
+    for m in topic["members"]:
+        c = kb.claims.get(m["claim_id"])
+        if c is None:
+            issues.append({"level": "error", "where": m["claim_id"], "message": "unknown claim"})
+            continue
+        if m["claim_id"] in seen:
+            issues.append({"level": "error", "where": m["claim_id"], "message": "listed twice"})
+        seen.add(m["claim_id"])
+        quotes = [ev["quote"] for _, e in _elements(c) for ev in e["support"]["evidence"]]
+        if not any(m["quote"] in q for q in quotes):
+            issues.append({"level": "error", "where": m["claim_id"],
+                           "message": f"topic quote is not part of the claim's evidence: {m['quote'][:30]}"})
+    return issues
+
+
+def relation_label(rel: dict) -> str | None:
+    """v2 summary label (None when contested)."""
+    from . import relations as R
+    return R.label(rel)
+
+
 def relation_display_type(rel: dict) -> str:
-    """Unassessed relations are ALWAYS shown as undetermined (never overlap)."""
+    """v1-compatible type. Unassessed relations are ALWAYS shown as undetermined (never overlap);
+    v2 labels without a v1 counterpart, and contested relations, also map to undetermined."""
+    if rel.get("schema_version") == 2:
+        from . import relations as R
+        return R.legacy_type(rel)
     return rel["assessment"]["type"] if rel.get("assessment") else "undetermined"
 
 
