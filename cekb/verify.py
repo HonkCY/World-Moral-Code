@@ -46,6 +46,7 @@ def _page_text(raw: bytes) -> str:
     text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
+    text = re.sub(r"\s+([,.;:!?])", r"\1", text)  # spaces left behind by removed inline tags
     return text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
 
 
@@ -123,6 +124,10 @@ def check_claim(kb: KB, claim: dict) -> list[dict]:
             add("error", where, f"{layer} can never be `explicit`")
         if layer == "primary_text" and not has_primary and status != "undetermined":
             add("error", where, "primary_text layer without primary-text evidence")
+        if layer == "primary_text" and status in ("explicit", "interpretive") and has_primary and not any(
+                "segment_id" in e and e.get("role", "original") == "original" for e in sup["evidence"]):
+            add("error", where, "primary_text layer cites only a translation — quote the original language, "
+                                "or label the element with layer `translation`")
         if not sup["evidence"] and layer not in ("curator", "model_inference") and status != "undetermined":
             add("error", where, "no evidence given")
         if quotes_ok and sup["evidence"]:

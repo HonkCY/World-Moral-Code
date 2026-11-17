@@ -24,7 +24,12 @@
 <div class="small">{% for e in r.assessment.evidence %}<div><span class="mut">{{ e.segment_id or e.interpretation_id }}：</span><span class="q">{{ e.quote }}</span></div>{% endfor %}</div>
 <div class="small mut">依詮釋而定：{{ '是' if r.assessment.interpretation_dependent else '否' }} · 依情境而定：{{ '是' if r.assessment.context_dependent else '否' }} · 信心：{{ r.assessment.confidence }} · 評估者：{{ r.assessment.assessed_by }}</div>
 {% else %}<p class="warn">尚未評估。</p>{% endif %}
-{% if r.independent_check %}<details><summary>獨立複核結果（{{ r.independent_check.summary_zh }}）</summary><pre>{{ tojson(r.independent_check) }}</pre></details>{% endif %}
+{% if r.assessment and r.assessment.revision_note_zh %}<div class="small"><b>改判紀錄：</b>{{ r.assessment.revision_note_zh }}</div>{% endif %}
+{% if r.independent_check %}{% set ic = r.independent_check %}
+<div class="small"><b>獨立盲評（其他 AI 代理，非人工）：</b>{% for v in ic.assessments %}{{ v.assessor.split(' ')[0] }} → <span class="b R-{{ v.type }}">{{ REL_ZH[v.type] }}</span>{% endfor %}
+<span class="{{ 'ok' if ic.agreement_with_assessment.startswith('3') else 'warn' }}">與整理者一致 {{ ic.agreement_with_assessment }}</span></div>
+{% if ic.note_zh %}<div class="small {{ 'warn' if not ic.agreement_with_assessment.startswith('3') else 'mut' }}">{{ ic.note_zh }}</div>{% endif %}
+<details><summary class="small">盲評方法與原始紀錄</summary><div class="small">{{ ic.method_zh }}</div><pre>{{ tojson(ic) }}</pre></details>{% endif %}
 {% for i in report.relations.get(r.id, []) %}<div class="small {{ 'warn' if i.level in ('error','warning') else 'mut' }}">{{ i.level }} · {{ i.message }}</div>{% endfor %}
 </div>
 {% endfor %}

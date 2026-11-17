@@ -4,7 +4,7 @@
 <h1>無法可靠抽取或對齊的案例</h1>
 <p class="small">記錄失敗是設計的一部分：系統應該說「做不到」，而不是產生看似完整的錯誤結果。</p>
 {% for f in kb.failures.values() %}
-<div class="card" id="{{ f.id }}"><div class="mut small">{{ f.id }} · {{ f.kind }}</div><h3>{{ f.title_zh }}</h3>
+<div class="card" id="{{ f.id }}"><div class="mut small">{{ f.id }} · {{ {'extraction':'抽取','curation':'整理','alignment':'對齊','source':'來源'}[f.kind] }}</div><h3>{{ f.title_zh }}</h3>
 <div class="lbl">發生了什麼</div><p>{{ f.what_happened_zh }}</p>
 <div class="lbl">為什麼</div><p>{{ f.why_zh }}</p>
 <div class="lbl">系統如何處理</div><p>{{ f.handling_zh }}</p>

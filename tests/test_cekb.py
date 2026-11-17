@@ -105,6 +105,23 @@ class TestRules(unittest.TestCase):
             errs = [i for i in verify.check_claim(kb, c) if i["level"] == "error"]
             self.assertTrue(any("interpretive_community" in e["message"] for e in errs), bad)
 
+    def test_primary_layer_needs_original_language(self):
+        """A verbatim translation quote must not pass as primary-text evidence (WEB 5:44 has extra phrases)."""
+        c = _claim(segment_ids=["matthew.05.43-48"], tradition="christianity")
+        c["principle"]["support"]["evidence"] = [
+            {"segment_id": "matthew.05.43-48", "role": "translation", "quote": "bless those who curse you"}]
+        self.assertTrue(any("cites only a translation" in e["message"] for e in self.errs(c)))
+        c["principle"]["support"]["layer"] = "translation"
+        c["principle"]["support"]["status"] = "interpretive"
+        self.assertEqual(self.errs(c), [])
+
+    def test_blind_check_disagreement_is_flagged(self):
+        rel = copy.deepcopy(next(iter(self.kb.relations.values())))
+        rel["independent_check"] = {"verdict_type": "tension"}
+        rel["assessment"]["type"] = "partial_overlap"
+        issues = verify.check_relation(self.kb, rel)
+        self.assertTrue(any(i["level"] == "warning" and "independent check" in i["message"] for i in issues))
+
     def test_unassessed_relation_is_undetermined(self):
         rel = {"id": "rel.t", "a": "x", "b": "y", "question_zh": "", "assessment": None, "independent_check": None}
         self.assertEqual(verify.relation_display_type(rel), "undetermined")
@@ -145,6 +162,20 @@ class TestExtractionPrompts(unittest.TestCase):
         for it in kb.interpretations.values():
             self.assertNotIn(it["summary_zh"], p1)
         self.assertIn("analects.02.07/original", refs)
+
+
+class TestReviewSite(unittest.TestCase):
+    def test_render_shows_layers_status_and_review_state(self):
+        from cekb import render
+        from cekb.util import REVIEW_OUT
+        render.main()
+        page = (REVIEW_OUT / "p-analects.02.07.html").read_text(encoding="utf-8")
+        self.assertIn("子游問孝", page)                      # primary text shown
+        self.assertIn("尚無人工審閱", page)                  # AI review never passed off as human
+        self.assertIn("衍生的 Conditional Norm 檢視（非原文）", page)
+        comp = (REVIEW_OUT / "comparisons.html").read_text(encoding="utf-8")
+        for label in ("部分重疊", "張力", "互補", "無法判定"):
+            self.assertIn(label, comp)
 
 
 class TestWholeKnowledgeBase(unittest.TestCase):
