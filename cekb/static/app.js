@@ -6,20 +6,20 @@
 
   /* ---------------------------------------------------------------- theme */
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  var btn = doc.getElementById("theme-btn");
+  var btns = Array.prototype.slice.call(doc.querySelectorAll("[data-theme-toggle]"));
   function effectiveDark() {
     var t = root.getAttribute("data-theme");
     if (t) return t === "dark";
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
-  function label() { if (btn) btn.textContent = effectiveDark() ? "淺色" : "深色"; }
-  if (btn) {
-    btn.addEventListener("click", function () {
+  function label() { btns.forEach(function (b) { var dark = effectiveDark(); b.textContent = dark ? "切換為淺色" : "切換為深色"; b.setAttribute("aria-pressed", dark ? "true" : "false"); }); }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
       var next = effectiveDark() ? "light" : "dark";
       root.setAttribute("data-theme", next); store("cekb-theme", next); label();
     });
-    label();
-  }
+  });
+  label();
 
   /* ---------------------------------------------------------------- anchors: open enclosing <details> */
   function revealHash() {
@@ -131,7 +131,7 @@
   var TYPE_ZH = { claim: "主張", topic: "主題", compare: "比較", text: "原文段落" };
 
   function syncUrl(raw) {
-    if (!window.history || !history.replaceState) return;
+    if (!window.history || !history.replaceState || root.classList.contains("sa")) return;  // single-file bundle: keep #route
     var p = [];
     if (raw) p.push("q=" + encodeURIComponent(raw));
     Object.keys(sel).forEach(function (k) { if (sel[k].value) p.push(k + "=" + encodeURIComponent(sel[k].value)); });
@@ -178,7 +178,7 @@
       head.appendChild(el("span", "b fill", TYPE_ZH[d.type] || d.type));
       if (d.context) head.appendChild(doc.createTextNode(" " + d.context));
       card.appendChild(head);
-      var h3 = el("h3"); var a = el("a", null, d.title); a.href = d.url; h3.appendChild(a); card.appendChild(h3);
+      var h3 = el("h3"); var a = el("a", null, d.title); a.href = root.classList.contains("sa") ? "#" + d.url : d.url; h3.appendChild(a); card.appendChild(h3);
       if (d.badge) card.appendChild(el("div", "tiny muted", d.badge));
       var sn = ts.length ? snippet(h[1], ts) : (d.statement ? doc.createTextNode(d.statement.slice(0, 140)) : null);
       if (sn) { var p = el("p", "snip"); p.appendChild(sn); card.appendChild(p); }

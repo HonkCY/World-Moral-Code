@@ -155,6 +155,46 @@ class Report:
 RESULTS = "return document.querySelectorAll('#results article').length"
 
 
+def run_standalone(driver_url: str, bundle: Path, shots: Path, rep: "Report") -> None:
+    """Open the single-file bundle from file:// (offline: no server) and check routing and search."""
+    import os
+    snapdir = Path(os.path.expanduser("~/snap/firefox/common"))
+    tmpdir = (snapdir if snapdir.exists() else Path("/tmp")) / "cekb-standalone-check"
+    tmpdir.mkdir(parents=True, exist_ok=True)
+    copy = tmpdir / bundle.name
+    shutil.copyfile(bundle, copy)
+    url = copy.as_uri()
+    wd = WD(driver_url).start({"ui.systemUsesDarkTheme": 0}, 1200, 900)
+    try:
+        wd.go(url)
+        vis = "return Array.from(document.querySelectorAll('section.page')).filter(s=>!s.hidden).map(s=>s.id)"
+        rep.check("standalone file://: only home section visible", wd.js(vis) == ["index.html"], str(wd.js(vis)))
+        wd.go(url + "#compare-rel.golden-rule.html")
+        rep.check("standalone: hash route to comparison", wd.js(vis) == ["compare-rel.golden-rule.html"])
+        wd.go(url + "#clm.an0207.a")
+        rep.check("standalone: element anchor opens its page", wd.js(vis) == ["p-analects.02.07.html"])
+        wd.go(url)
+        wd.js("var f=document.querySelector('[id=\"index.html\"] form[data-search-form]'); f.querySelector('input[name=q]').value='孝'; f.requestSubmit();")
+        n = wd.wait("return document.getElementById('search.html').hidden===false && document.querySelectorAll('#results article').length")
+        rep.check("standalone: header search routes to search section with results", n and n > 5, f"{n} results")
+        rep.check("standalone: route kept after search", wd.js("return location.hash") == "#search.html")
+        rep.check("standalone: search box focused after routing", wd.js("return document.activeElement && document.activeElement.id") == "q")
+        href = wd.js("var a=document.querySelector('#results article h3 a'); return a && a.getAttribute('href')")
+        rep.check("standalone: search result links are in-page routes", bool(href) and href.startswith("#claim-"), str(href))
+        wd.js("document.querySelector('#results article h3 a').click()")
+        rep.check("standalone: clicking a search result opens that page", (wd.js(vis) or [""])[0] == (href or "#")[1:])
+        wd.go(url + "#topic-filial.html")
+        wd.js("document.querySelector('[id=\"topic-filial.html\"] .claim-mini h3 a').click()")
+        rep.check("standalone: click claim link from topic", (wd.js(vis) or [""])[0].startswith("claim-"))
+        rep.check("standalone: embedded data parses",
+                  wd.js("return JSON.parse(document.getElementById('cekb-data').textContent).claims.length") >= 33)
+        wd.go(url + "#compare-rel.injury-kindness.html")
+        wd.shot(shots / "standalone-offline-compare.png")
+    finally:
+        wd.quit()
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def run(driver_url: str, shots: Path) -> dict:
     shots.mkdir(parents=True, exist_ok=True)
     base, srv = serve(SITE)
@@ -231,13 +271,13 @@ def run(driver_url: str, shots: Path) -> dict:
             for rid in ("rel.golden-rule", "rel.injury-kindness", "rel.righteousness-over-life"):
                 wd.go(base + f"compare-{rid}.html")
                 heads = wd.js("return Array.from(document.querySelectorAll('h2')).map(h => h.textContent)")
-                need = ["兩邊各自在回答什麼", "判斷", "真正共享的內容", "差在哪裡：形式、理由、前提與世界觀", "目前不能這樣說", "候選分類與複核"]
+                need = ["兩邊各自在回答什麼", "判斷", "共享的規範內容", "差在哪裡：形式、理由、前提與世界觀", "目前不能這樣說", "候選分類與複核"]
                 missing = [h for h in need if h not in heads]
                 rep.check(f"compare reading structure: {rid}", not missing, f"missing {missing}" if missing else "")
                 links = wd.js("return Array.from(document.querySelectorAll('.side-a h3 a, .side-b h3 a')).map(a=>a.getAttribute('href'))")
                 rep.check(f"compare -> both claims: {rid}", len(links) == 2 and all(l.startswith("claim-") for l in links))
                 wd.shot(shots / f"compare-{rid}-desktop.png", full=True)
-            wd.go(base + "compare-rel.righteousness-over-life.html")
+            wd.go(base + "compare-rel.golden-rule.html")
             rep.check("contested comparison shows candidates, no single label",
                       "有爭議" in wd.js("return document.querySelector('.verdict').innerText"))
             wd.go(base + "claim-clm.an0207.a.html")
@@ -248,9 +288,11 @@ def run(driver_url: str, shots: Path) -> dict:
             rep.check("audit comparisons anchor", wd.js("return !!document.getElementById('rel.zhi-inward')"))
             # theme toggle
             wd.go(base + "index.html")
-            wd.js("document.getElementById('theme-btn').click()")
+            wd.js("document.querySelector('[data-theme-toggle]').click()")
             rep.check("theme toggle switches to dark", wd.js("return document.documentElement.getAttribute('data-theme')") == "dark")
-            wd.js("document.getElementById('theme-btn').click()")
+            rep.check("theme button label states the action and pressed state",
+                      wd.js("var b=document.querySelector('[data-theme-toggle]'); return b.textContent + '|' + b.getAttribute('aria-pressed')") == "切換為淺色|true")
+            wd.js("document.querySelector('[data-theme-toggle]').click()")
             rep.check("theme toggle switches back", wd.js("return document.documentElement.getAttribute('data-theme')") == "light")
         finally:
             wd.quit()
@@ -293,10 +335,17 @@ def run(driver_url: str, shots: Path) -> dict:
             rep.check("no-JS: inert filter controls hidden", hidden)
             wd.shot(shots / "search-nojs.png")
             wd.go(base + "compare-rel.golden-rule.html")
-            rep.check("no-JS: comparison page readable", "真正共享的內容" in wd.js("return document.body.innerText"))
+            rep.check("no-JS: comparison page readable", "共享的規範內容" in wd.js("return document.body.innerText"))
             _ = vis
         finally:
             wd.quit()
+        # build the bundle fresh from the current review/ (never test a stale dist/ file)
+        import tempfile
+        sys.path.insert(0, str(ROOT))
+        from cekb import standalone
+        bundle = Path(tempfile.mkdtemp(prefix="cekb-bundle-")) / "review-standalone.html"
+        bundle.write_text(standalone.build(SITE), encoding="utf-8")
+        run_standalone(driver_url, bundle, shots, rep)
     finally:
         srv.shutdown()
         if proc:

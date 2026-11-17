@@ -25,6 +25,20 @@ def text_of(html: str) -> str:
     return re.sub(r"<[^>]+>", " ", html)
 
 
+class TestMarkdownRobustness(unittest.TestCase):
+    def test_hash_lines_that_are_not_headings_do_not_hang(self):
+        import subprocess
+        import sys
+        code = ("from cekb import mdlite; print(len(mdlite.render('#tag\\n#####x\\n#!/bin/sh\\ntext\\n# Real heading')))")
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=20,
+                           cwd=str(Path(__file__).resolve().parents[1]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        from cekb import mdlite
+        html = mdlite.render("#tag\n# Real heading")
+        self.assertIn("<p>#tag</p>", html)
+        self.assertIn("<h1", html)
+
+
 class TestSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -73,7 +87,7 @@ class TestSite(unittest.TestCase):
             page = (self.site / f"claim-{cid}.html").read_text(encoding="utf-8")
             if c["principle"]["support"]["layer"] != "primary_text":
                 head = page.split("<h2>關鍵文字</h2>")[0]
-                self.assertNotIn("原文明說", head, cid)
+                self.assertNotIn("原文有直接依據", head, cid)
 
     def test_untrusted_text_is_escaped(self):
         kb = copy.deepcopy(self.kb)
@@ -110,7 +124,7 @@ class TestSite(unittest.TestCase):
         self.assertIn('href="text-analects.14.36.html"', audit)
 
     def test_contested_relation_has_no_single_label(self):
-        page = (self.site / "compare-rel.righteousness-over-life.html").read_text(encoding="utf-8")
+        page = (self.site / "compare-rel.golden-rule.html").read_text(encoding="utf-8")
         verdict = page.split('class="verdict"')[1].split("</div>")[0]
         self.assertIn("有爭議", verdict)
 

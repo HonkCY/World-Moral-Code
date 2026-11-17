@@ -56,9 +56,13 @@ def _timestamp() -> str:
 
 
 def _commit() -> str:
+    """Short HEAD, marked '+uncommitted' when data/, docs/, curation/ or cekb/ have uncommitted changes."""
     try:
-        return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], text=True,
+        head = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], text=True,
                                        stderr=subprocess.DEVNULL).strip()
+        dirty = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain", "--", "data", "docs",
+                                         "curation", "cekb"], text=True, stderr=subprocess.DEVNULL).strip()
+        return head + ("+uncommitted" if dirty else "")
     except Exception:  # noqa: BLE001 - not a git checkout
         return "unknown"
 
@@ -114,9 +118,14 @@ def build(out: Path = REVIEW_OUT, kb=None) -> list[str]:
     _clean(out)
     written: list[str] = []
 
+    out_root = out.resolve()
+
     def page(name: str, template: str, mode: str, nav: str = "", counterpart: str | None = None, **ctx) -> None:
+        target = (out / name).resolve()
+        if target.parent != out_root or not name.endswith(".html"):
+            raise ValueError(f"refusing to write outside the site directory: {name!r}")
         html = env.get_template(template).render(mode=mode, nav=nav, counterpart=counterpart, **ctx)
-        (out / name).write_text(html, encoding="utf-8")
+        target.write_text(html, encoding="utf-8")
         written.append(name)
 
     # ---------------------------------------------------------------- assets

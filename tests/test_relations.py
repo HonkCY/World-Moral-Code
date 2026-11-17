@@ -109,6 +109,43 @@ class TestRules(unittest.TestCase):
         wrong["current"]["summary"]["candidates"][1]["label"] = "equivalent"   # does not follow from its dims
         self.assertTrue(any("does not follow" in e for e in errors(wrong)))
 
+    def test_candidate_without_dimensions_must_match_derivation(self):
+        r = rel_with(dims("thematic_only"), status="provisional",
+                     candidates=[{"label": "complementary", "basis_zh": "b", "source": "s"}])
+        self.assertTrue(any("gives no dimension values" in e for e in errors(r)))
+
+    def test_contested_needs_distinct_live_labels_and_historical_does_not_count(self):
+        d = dims("thematic_only")
+        d["comparability"].update(status="contested", alternatives=[{"value": "related_question", "basis_zh": "b", "source": "s"}])
+        hist = {"label": "complementary", "basis_zh": "old", "source": "v1", "historical": True,
+                "dimensions": {"comparability": "related_question", "normative_overlap": "none", "compatibility": "compatible",
+                               "complementarity": "supported", "justification_relation": "different"}}
+        r = rel_with(d, label=None, status="contested", candidates=[
+            {"label": "thematic_only", "basis_zh": "b", "source": "s"}, hist])
+        self.assertTrue(any("distinct live" in e for e in errors(r)))
+        self.assertEqual(R.candidate_labels(r), ["thematic_only"])
+
+    def test_contested_candidate_must_use_a_listed_alternative(self):
+        d = dims("thematic_only")
+        d["comparability"].update(status="contested", alternatives=[{"value": "undetermined", "basis_zh": "b", "source": "s"}])
+        r = rel_with(d, label=None, status="contested", candidates=[
+            {"label": "thematic_only", "basis_zh": "b", "source": "s"},
+            {"label": "complementary", "basis_zh": "b", "source": "s",
+             "dimensions": {"comparability": "related_question", "normative_overlap": "none", "compatibility": "compatible",
+                            "complementarity": "supported", "justification_relation": "different"}}])
+        self.assertTrue(any("listed alternatives" in e for e in errors(r)))
+
+    def test_migration_flag_cannot_be_used_to_skip_checks(self):
+        r = rel_with(dims(ov="partial"))
+        r["current"]["migrated_from_v1"] = True
+        self.assertTrue(any("not an untouched mechanical migration" in e for e in errors(r)))
+        self.assertTrue(any("requires stated shared_content" in e for e in errors(r)))
+
+    def test_complementarity_needs_differences_from_both_sides(self):
+        one = [{"aspect": "form", "a_zh": "x", "b_zh": "y", "evidence": [{"quote": "q", "side": "a"}]}]
+        r = rel_with(dims(comp="related_question", ov="none", cm="supported"), differences=one)
+        self.assertTrue(any("quoting both sides" in e for e in errors(r)))
+
     def test_interpretation_dependence_must_be_explained(self):
         self.assertTrue(any("interpretive_variation" in e for e in errors(rel_with(dims("thematic_only"), interp=True))))
 
@@ -162,11 +199,20 @@ class TestCurrentData(unittest.TestCase):
         """Pins the re-assessment so a silent change to data or derivation is caught."""
         got = {rid: (R.label(r) or "contested:" + "/".join(sorted(R.candidate_labels(r))))
                for rid, r in self.kb.relations.items()}
-        self.assertEqual(got["rel.zhi-inward"], "insufficient_evidence")
+        self.assertEqual(got["rel.zhi-inward"], "contested:insufficient_evidence/thematic_only")
         self.assertEqual(got["rel.inner-over-outward"], "thematic_only")
-        self.assertEqual(got["rel.righteousness-over-life"], "contested:complementary/partial_overlap/thematic_only")
+        self.assertEqual(got["rel.righteousness-over-life"], "thematic_only")
+        self.assertEqual(got["rel.golden-rule"], "contested:complementary/insufficient_evidence/partial_overlap")
+        self.assertEqual(got["rel.injury-kindness"], "tension")
         self.assertNotIn("complementary", [R.label(r) for r in self.kb.relations.values()],
                          "no relation currently has positive evidence of complementarity")
+
+    def test_side_attribution_checked_for_interpretation_evidence(self):
+        r = copy.deepcopy(self.kb.relations["rel.no-blind-obedience"])
+        # an interpretation of Analects 2.5 claimed as evidence from side b (Mencius 4A26) must be rejected
+        r["current"]["evidence"].append({"interpretation_id": "int.an0205.zhuxi.wuwei", "quote": "無違", "side": "b"})
+        msgs = [i["message"] for i in verify.check_relation(self.kb, r) if i["level"] == "error"]
+        self.assertTrue(any("does not come from that claim's passage" in m for m in msgs), msgs)
 
     def test_topics_are_grounded(self):
         self.assertTrue(self.kb.topics)

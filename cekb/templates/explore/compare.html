@@ -10,6 +10,7 @@
 {% if not cur.shared_question_zh %}<p class="small muted">這兩筆主張其實沒有在回答同一個問題（見下方「判斷」）；上面是原本提出的比較題目。</p>{% endif %}
 </div>
 
+<p class="small muted">本頁的問題摘要、判斷、共同內容、差異、讀法與「目前不能這樣說」，都是整理者（AI）的分析；原典與注釋只出現在引文中。</p>
 <h2>兩邊各自在回答什麼</h2>
 <div class="two">
 {% for side, c, q in [('a', a, rd.side_questions.a_zh), ('b', b, rd.side_questions.b_zh)] %}
@@ -44,11 +45,13 @@
 <p class="tiny muted">依讀法而定：{{ '是' if cur.dependence.interpretation_dependent else '否' }}・依情境而定：{{ '是' if cur.dependence.context_dependent else '否' }}・信心：{{ {'low':'低','medium':'中','high':'高'}[cur.confidence] }}・評估者：{{ cur.assessed_by }}（AI，非人工）{% if cur.dependence.notes_zh %}<br>{{ cur.dependence.notes_zh }}{% endif %}</p>
 </div>
 
-<h2>真正共享的內容</h2>
+<h2>共享的規範內容</h2>
+<p class="tiny muted">由整理者表述，雙方各附引文。</p>
 {% if rd.shared_content %}
 <ul class="shared">{% for s in rd.shared_content %}<li>{{ s.statement_zh }}
 <details><summary class="tiny">兩邊的原文</summary>{% for ev in s.evidence %}{{ quote(ev) }}{% endfor %}</details></li>{% endfor %}</ul>
-{% else %}<p>找不到兩邊都明說的共同規範內容。</p>{% endif %}
+{% elif cur.dimensions.comparability.value in ('same_question', 'related_question') %}<p>沒有找到雙方各有引文支持的共同規範內容。</p>
+{% else %}<p>兩邊沒有在回答同一或相關的問題，不評估共同內容。</p>{% endif %}
 
 {% if rd.surface_similarities %}
 <h2>只是看起來相似</h2>
@@ -59,6 +62,7 @@
 
 {% if rd.differences %}
 <h2>差在哪裡：形式、理由、前提與世界觀</h2>
+<p class="tiny muted">各列是整理者對兩邊的歸納；「前提」「世界觀」兩列尤其是整理者的推論。</p>
 <div class="table-scroll"><table class="diff-table">
 <thead><tr><th>面向</th><th>{{ kb.registry[a.tradition].name_zh }}：{{ a.title_zh }}</th><th>{{ kb.registry[b.tradition].name_zh }}：{{ b.title_zh }}</th></tr></thead>
 <tbody>{% for d in rd.differences %}
@@ -80,9 +84,11 @@
 {% endif %}
 
 <h2>候選分類與複核</h2>
-{% if cur.summary.candidates %}
-<ul>{% for cd in cur.summary.candidates %}<li><span class="b R-{{ cd.label }}">{{ LABEL_ZH[cd.label] }}</span>（{{ cd.source }}）<div class="small">{{ cd.basis_zh }}</div></li>{% endfor %}</ul>
+{% set live = cur.summary.candidates|rejectattr('historical')|list %}{% set past = cur.summary.candidates|selectattr('historical')|list %}
+{% if live %}<ul>{% for cd in live %}<li><span class="b R-{{ cd.label }}">{{ LABEL_ZH[cd.label] }}</span>（{{ cd.source }}）<div class="small">{{ cd.basis_zh }}</div></li>{% endfor %}</ul>
 {% else %}<p class="small">目前沒有列出其他候選分類。</p>{% endif %}
+{% if past %}<details class="box"><summary>早先的判斷（第二版定義下不成立，僅供參考）</summary>
+<ul class="small">{% for cd in past %}<li><span class="b R-{{ cd.label }}">{{ LABEL_ZH[cd.label] }}</span>（{{ cd.source }}）— {{ cd.basis_zh }}</li>{% endfor %}</ul></details>{% endif %}
 <details class="box"><summary>盲評結果（其他 AI 代理；不是投票，也不是人工審閱）</summary>
 {% for chk in r.independent_checks_v2 or [] %}<p class="small">{{ chk.method_zh }}（{{ chk.workflow_run_id }}）</p>
 <ul class="small">{% for x in chk.assessments %}<li>{{ x.assessor }}：<span class="b R-{{ x.derived_label }}">{{ LABEL_ZH[x.derived_label] }}</span></li>{% endfor %}</ul>

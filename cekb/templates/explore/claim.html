@@ -32,7 +32,7 @@
 {% for iid in c.reading.interpretation_ids %}{% set it = kb.interpretations[iid] %}
 <div class="card"><div class="tiny muted">{{ kb.registry[it.interpreter].name_zh }}</div>
 <div>{{ it.reading_label_zh }}</div>
-<blockquote class="quote"{% if it.quote[:1].isascii() %} lang="en"{% endif %}>{{ it.quote }}<span class="src">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url %}・<a href="{{ it.location.url }}">原始頁面</a>{% endif %}</span></blockquote></div>
+<blockquote class="quote"><span{% if it.quote[:1].isascii() %} lang="en"{% endif %}>{{ it.quote }}</span><span class="src">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url and it.location.url.startswith(('https://', 'http://')) %}・<a href="{{ it.location.url }}">原始頁面</a>{% endif %}</span></blockquote></div>
 {% endfor %}
 {% endif %}
 

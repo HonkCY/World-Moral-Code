@@ -20,7 +20,7 @@
 <input type="search" name="q" placeholder="搜尋主張、原文、詮釋…" aria-label="搜尋" value="">
 <button type="submit">搜尋</button>
 </form>
-<button class="theme-btn" id="theme-btn" type="button" aria-label="切換深淺色">深色</button>
+<button class="theme-btn" id="theme-btn" data-theme-toggle type="button">切換為深色</button>
 </div>
 
 <nav class="site-nav" aria-label="稽核">
@@ -31,7 +31,7 @@
 <a href="taxonomy.html" class="here">關係模型</a>
 <a href="data-model.html">資料模型</a>
 <a href="report.html">第一階段報告</a>
-
+<a href="phase2-report.html">第二階段報告</a>
 </nav>
 
 </header>
@@ -72,13 +72,15 @@
 <h2 id="5-歷史與相容">5. 歷史與相容</h2>
 <ul><li>第一版的評估（<code>assessment</code>）原樣搬進 <code>history[]</code>，標明被取代的日期與原因；不刪改。</li><li><code>cekb migrate-relations</code> 可以把任何第一版檔案機械轉換為第二版骨架：舊類型會映射成暫定的維度值（<code>status: provisional</code>、依據註明「由第一版機械轉換，未重新評估」），舊評估放進 <code>history</code>。</li><li><code>relation_display_type()</code> 仍可用：新標籤中沒有對應舊類型的（只有主題相近、無法比較、證據不足、尚未評估）回傳 <code>undetermined</code>。</li><li>第一階段的不可變紀錄（<code>runs/</code>、<code>curation/round3/</code>、<code>curation/verification/</code>）都不改。</li></ul>
 <h2 id="6-正反案例-本資料庫內">6. 正反案例（本資料庫內）</h2>
-<table><thead><tr><th>案例</th><th>判斷</th><th>為什麼</th></tr></thead><tbody><tr><td>馬融注 vs 朱熹所記舊說（論語 2.6）</td><td>等價</td><td>規範內容、對象、條件相同，措辭不同</td></tr><tr><td>論語 15.23 vs 馬太 7:12</td><td>部分重疊</td><td>共享「以自己的意願為對待他人的標準」，但一禁一令</td></tr><tr><td>論語 14.36 vs 馬太 5:44</td><td>張力（依讀法）</td><td>同一問題（如何回應與己有怨、敵對的人），孔子不採的回應接近耶穌要求的回應</td></tr><tr><td><strong>反例</strong>：論語 2.7 vs 馬太 6:1–4</td><td>不是互補</td><td>兩邊的原則回答不同問題（什麼算孝／行義的動機），共同點「內在重於外在」是整理者的抽象</td></tr><tr><td><strong>反例</strong>：朱熹「直」vs 奧古斯丁「內在心態」</td><td>不是互補</td><td>相容與否無法檢查（奧古斯丁摘錄沒說內在心態的內容），也沒有互相補足的證據</td></tr></tbody></table>
-<p>這些案例的完整重新評估，見 <code>data/relations.json</code> 與比較閱讀頁。</p></article>
+<table><thead><tr><th>案例</th><th>判斷</th><th>為什麼</th></tr></thead><tbody><tr><td>論語 14.36 vs 馬太 5:44</td><td>張力（依讀法，暫定）</td><td>同一問題（如何回應傷害或敵視自己的人）；若「愛仇敵」包括以具體恩惠回應敵意，孔子以反問質疑的「以德報怨」就接近耶穌要求的回應；若「愛」只是態度與禱告，兩者可以並行</td></tr><tr><td>朱熹「無違」vs 趙岐「阿意曲從」</td><td>部分重疊（暫定）</td><td>都不把單純依從父母當成孝；但對象（命令／迎合心意）與條件不同，朱熹一側的否定是整理者推論</td></tr><tr><td>論語 15.23 vs 馬太 7:12</td><td>有爭議（部分重疊／互補／證據不足）</td><td>「以己意為準」算不算共同的規範內容，是第 4 節所說的合理分歧</td></tr><tr><td>馬融注 vs 朱熹所記舊說（論語 2.6）</td><td>有爭議（部分重疊／真正等價）</td><td>只取決於「不妄爲非」的「妄」是否構成限定</td></tr><tr><td><strong>反例</strong>：論語 2.7 vs 馬太 6:1–4</td><td>只有主題相近，不是互補</td><td>兩邊的原則回答不同問題（什麼算孝／行義的動機），共同點「內在重於外在」是整理者的抽象</td></tr><tr><td><strong>反例</strong>：孟子 6A10 vs 馬太 5:10</td><td>只有主題相近，不是部分重疊或互補</td><td>取捨的規則與受逼迫者的處境回答不同問題；「義重於生命」不是馬太本段的內容</td></tr><tr><td><strong>反例</strong>：朱熹「直」vs 奧古斯丁「內在心態」</td><td>有爭議（證據不足／只有主題相近），不是互補</td><td>相容與否無法檢查（奧古斯丁摘錄沒說內在心態的內容），也沒有互相補足的證據</td></tr></tbody></table>
+<p>這些案例的完整重新評估，見 <code>data/relations.json</code> 與比較閱讀頁。這些判斷都由 AI 整理，尚無人工審閱。</p>
+<h2 id="7-已知的定義空隙">7. 已知的定義空隙</h2>
+<ul><li><strong>兩邊各有一部分回答同一個子問題。</strong> 例如朱熹「無違」與趙岐「三不孝」：整條原則回答的問題不同，但各有一段文字直接處理「依從父母算不算孝」。目前的做法是把比較限縮到子問題，判為同一問題，並在依據中說明；是否需要正式的「子問題」類別，留待決定。</li><li><strong>候選分類的來源。</strong> 候選必須寫明是誰的判斷。盲評者只在條件句中提到的讀法，標為整理者依盲評提示推演，不標為盲評的判斷；第一版的判斷以 <code>historical</code> 標出，不算目前的候選。</li></ul></article>
 
 </main>
 <footer class="foot">
 稽核模式：完整的原文、詮釋、逐字引文、模型候選、複核與修訂紀錄。
-<br>產生時間 2026-11-17T12:00:42+00:00 · 由 data/ 與 runs/ 產生 · 原始碼 commit f058f51
+<br>產生時間 2026-11-17T12:20:53+00:00 · 由 data/ 與 runs/ 產生 · 原始碼 commit 2bbb956+uncommitted
 </footer>
 <script src="assets/app.js"></script>
 </body>

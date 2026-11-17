@@ -9,7 +9,7 @@
 <h2>原文與譯文</h2>
 {% for t in seg.texts %}
 <div class="card"><div class="mut small">{{ '原文' if t.role=='original' else '譯文（譯文本身也是一種詮釋）' }} · {{ t.lang }} · 來源 {{ t.source_id }}</div>
-<div class="{{ 'orig' if t.role=='original' else '' }}">{{ t.text }}</div>
+<div class="{{ 'orig' if t.role=='original' else '' }}" lang="{{ {'lzh': 'zh-Hant'}.get(t.lang, t.lang) }}">{{ t.text }}</div>
 {% if t.embedded_commentary %}<details><summary>同版印行的朱熹《集注》（傳統詮釋層，與原文分開保存）</summary>
 {% for b in t.embedded_commentary.blocks %}<p class="small">{{ b }}</p>{% endfor %}</details>{% endif %}
 </div>
@@ -22,7 +22,7 @@
 {% for it in interps %}{% set who = kb.registry[it.interpreter] %}{% set chk = interp_check(it) %}
 <tr><td>{{ who.name_zh }}<div class="mut small">{{ kb.registry[who.community].name_zh }} · <span class="L-{{ it.layer }}">{{ LAYER_ZH[it.layer] }}</span></div></td>
 <td>{{ it.reading_label_zh }}<div class="mut small">整理者摘要：{{ it.summary_zh }}</div></td>
-<td><span class="q">{{ it.quote }}</span><div class="mut small">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url %} · <a href="{{ it.location.url }}">原始頁面</a>{% endif %}</div></td>
+<td><span class="q">{{ it.quote }}</span><div class="mut small">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url and it.location.url.startswith(('https://', 'http://')) %} · <a href="{{ it.location.url }}">原始頁面</a>{% endif %}</div></td>
 <td class="{{ 'ok' if chk.status=='verified' else 'warn' }} small">{{ chk.status }}<div class="mut">{{ chk.method }}</div></td></tr>
 {% endfor %}</table></div>
 {% else %}<p class="mut">本段沒有收錄額外的詮釋紀錄。</p>{% endif %}

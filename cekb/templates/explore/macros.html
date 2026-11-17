@@ -4,7 +4,7 @@
 
 {% macro quote(ev, show_src=True) -%}
 {% set gk = is_greek(ev.quote) %}
-<blockquote class="quote"{% if gk %} lang="grc"{% elif ev.role == 'translation' or (ev.quote and ev.quote[:1].isascii()) %} lang="en"{% endif %}>{{ ev.quote }}{% if show_src %}<span class="src">{{ quote_source(ev) }}</span>{% endif %}</blockquote>
+<blockquote class="quote"><span{% if gk %} lang="grc"{% elif ev.role == 'translation' or (ev.quote and ev.quote[:1].isascii()) %} lang="en"{% endif %}>{{ ev.quote }}</span>{% if show_src %}<span class="src">{{ quote_source(ev) }}</span>{% endif %}</blockquote>
 {%- endmacro %}
 
 {% macro rel_badge(rel) -%}

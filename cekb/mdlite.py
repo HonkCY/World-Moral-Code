@@ -110,8 +110,8 @@ def render(md: str) -> str:
             out.append(_lists(lines[i:j]))
             i = j
             continue
-        j = i
-        while j < len(lines) and lines[j].strip() and not re.match(r"^(#|\||```|>|-{3,}\s*$)", lines[j]) \
+        j = i + 1          # a paragraph always consumes at least its first line (e.g. "#tag", "#####x")
+        while j < len(lines) and lines[j].strip() and not re.match(r"^(#{1,4}\s|\||```|>|-{3,}\s*$)", lines[j]) \
                 and not _LIST.match(lines[j]):
             j += 1
         out.append("<p>" + _inline(" ".join(l.strip() for l in lines[i:j])) + "</p>")

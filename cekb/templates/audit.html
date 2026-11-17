@@ -14,7 +14,7 @@ prompt 模板 {{ r.template }}（sha256 {{ r.template_sha256[:12] }}）· 輸出
 {% endfor %}
 <h2>語料 manifest（{{ kb.manifest.manifest_version }}）</h2>
 <table><tr><th>來源</th><th>授權</th><th>sha256</th><th>擷取</th></tr>
-{% for s in kb.manifest.sources %}<tr><td><a href="{{ s.url }}">{{ s.title }}</a><div class="mut small">{{ s.edition }}</div>{% for n in s.notes %}<div class="mut small">⚠ {{ n }}</div>{% endfor %}</td><td class="small">{{ s.license }}</td><td class="small">{{ s.sha256[:16] }}{% if not s.snapshot_committed %}<div class="mut">快照未納入 repo</div>{% endif %}</td><td class="small">{{ s.retrieved_at }}</td></tr>{% endfor %}</table>
+{% for s in kb.manifest.sources %}<tr><td>{% if s.url.startswith(('https://', 'http://')) %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}<div class="mut small">{{ s.edition }}</div>{% for n in s.notes %}<div class="mut small">⚠ {{ n }}</div>{% endfor %}</td><td class="small">{{ s.license }}</td><td class="small">{{ s.sha256[:16] }}{% if not s.snapshot_committed %}<div class="mut">快照未納入 repo</div>{% endif %}</td><td class="small">{{ s.retrieved_at }}</td></tr>{% endfor %}</table>
 <h2>人工審閱紀錄（data/reviews.jsonl）</h2>
 {% if kb.reviews %}<table>{% for r in kb.reviews %}<tr><td>{{ r.at }}</td><td>{{ r.reviewer }}</td><td>{{ r.record_id }}</td><td>{{ r.decision }}</td><td>{{ r.note }}</td></tr>{% endfor %}</table>
 {% else %}<p class="warn">尚無人工審閱紀錄。</p>{% endif %}
