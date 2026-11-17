@@ -207,7 +207,7 @@
   - 1978 年以形式化方法起步：Little & Twiss、Green。它們整理「行動指引」及其證成，可說是 CN 的前身。
   - 之後受到幾種批評：Stout 1980（比較的目的不明）、Stout 1983（holism，應選較大的分析單位）、Twiss（範疇來自西方哲學）。
   - 這個領域因此轉向歷史、民族誌與對話式的方法（Miller 2023，V1）。
-  - 但 Kelsay 2012 仍說這個領域缺乏分類架構；Lee 2024 把 Little & Twiss 重讀為實用主義。
+  - 但 Kelsay 2012 仍說這個領域缺乏分類架構；Lee 2023 把 Little & Twiss 重讀為實用主義。
 - **對規範碼取向的原理性批評**：
   - Foucault：以規範碼為重的道德 vs 以自我實踐為重的道德（經 Levy 2004 轉引，V1-二手）。
   - McDowell 1979：道德觀點無法被法典化（V1）。
@@ -2007,14 +2007,14 @@ z:  (開車 ∨ 操作機械 ∨ …) ⇒ 「零飲酒最安全」              
 **公共衛生**
 
 - WHO 2020, *Guidelines on physical activity and sedentary behaviour*（ISBN 9789240015128；IRIS 10665/336656）（V1）
-- Bull, F. C. et al. 2020, *BJSM* 54(24):1451–1462，doi:10.1136/bjsports-2020-102955（V1）
+- Bull, F. C. et al. 2020, *BJSM* 54(24):1451–1462，doi:10.1136/bjsports-2020-102955 （V1）
 - Paradis, C. et al. 2023, *Canada's Guidance on Alcohol and Health: Final Report*, CCSA（V1）
 - WHO 飲食相關：*Healthy diet* fact sheet（2026-01-26）；*Guideline: sugars intake*（2015）；*Guideline: sodium intake*（2012）（V1）
 - WHO／Europe 新聞稿，2023-01-04（2026-09-17 更正）（V1）
-- Anderson, B. O. et al. 2023, *Lancet Public Health* 8(1):e6–e7，doi:10.1016/S2468-2667(22)00317-6（V1）
+- Anderson, B. O. et al. 2023, *Lancet Public Health* 8(1):e6–e7，doi:10.1016/S2468-2667(22)00317-6 （V1）
 - UK Chief Medical Officers, *Low Risk Drinking Guidelines*（2016）（V1）
-- Watson, N. F. et al. 2015, *J Clin Sleep Med* 11(6):591–592，doi:10.5664/jcsm.4758（V1）
-- Hassanein, M. et al. 2022, "Diabetes and Ramadan: Practical guidelines 2021," *Diabetes Res Clin Pract* 185:109185，doi:10.1016/j.diabres.2021.109185（V2，只讀到摘要）
+- Watson, N. F. et al. 2015, *J Clin Sleep Med* 11(6):591–592，doi:10.5664/jcsm.4758 （V1）
+- Hassanein, M. et al. 2022, "Diabetes and Ramadan: Practical guidelines 2021," *Diabetes Res Clin Pract* 185:109185，doi:10.1016/j.diabres.2021.109185 （V2，只讀到摘要）
 - NHS Greater Glasgow & Clyde, *Management of Diabetes Mellitus During Ramadan*（v4，2022）（V1）
 - WHO 2009, *Guidelines on hand hygiene in health care*（IRIS 10665/44102）（V1）
 - *Dietary Guidelines for Americans, 2025–2030*（PDF 建立於 2026-01-07）（V1）
@@ -2031,43 +2031,43 @@ z:  (開車 ∨ 操作機械 ∨ …) ⇒ 「零飲酒最安全」              
 - Vranes, E. 2006, "The Definition of 'Norm Conflict' in International Law and Legal Theory," *EJIL* 17(2):395–418（V1）
 - Lellmann, B., Gulisano, F. & Ciabattoni, A. 2021, *Artificial Intelligence and Law* 29:351–394（V1）
 - van Berkel, K. et al. 2023, *Journal of Logic, Language and Information*（V1；卷頁為 V3）
-- Abraham, M., Gabbay, D. & Schild, U. 2011, "Obligations and prohibitions in Talmudic deontic logic," *Artificial Intelligence and Law* 19(2–3):117–148，doi:10.1007/s10506-011-9109-0（V2）
+- Abraham, M., Gabbay, D. & Schild, U. 2011, "Obligations and prohibitions in Talmudic deontic logic," *Artificial Intelligence and Law* 19(2–3):117–148，doi:10.1007/s10506-011-9109-0 （V2）
 - Olson, T., Salas-Damian, R. & Forbus, K. 2024, arXiv:2407.04869（V1）
 
 **規範表示與抽取**
 
 - Frantz, C. K. & Siddiki, S., *Institutional Grammar 2.0 Codebook*, arXiv:2008.08937（V1）
-- Rice, D. et al. 2021, *Public Administration* 99(2):248–262，doi:10.1111/padm.12711（V1）
+- Rice, D. et al. 2021, *Public Administration* 99(2):248–262，doi:10.1111/padm.12711 （V1）
 - Brady, U. et al. 2018, CBIE Working Paper 2018-006（V1）
 - OASIS 2021, *LegalRuleML Core Specification Version 1.0*（V1，部分閱讀）
-- Merigoux, D., Chataing, N. & Protzenko, J. 2021, "Catala," *PACMPL* 5(ICFP)，doi:10.1145/3473582（V1）
+- Merigoux, D., Chataing, N. & Protzenko, J. 2021, "Catala," *PACMPL* 5(ICFP)，doi:10.1145/3473582 （V1）
 - Horner, E. et al. 2025, arXiv:2506.08899（V1，部分閱讀）
 - *De Jure*, arXiv:2604.02276；*PolicyKG*, arXiv:2608.09028（notes/02）
-- Feder 2025, *Humanities and Social Sciences Communications*，doi:10.1057/s41599-025-05509-0（notes/02）
+- Feder 2025, *Humanities and Social Sciences Communications*，doi:10.1057/s41599-025-05509-0 （notes/02）
 
 **健康指引的形式化與衝突**
 
 - Shiffman, R. N. et al. 2012, "BRIDGE-Wiz," *JAMIA* 19(1):94–101（PMC3240753）（V1）
 - Lomotan, E. A. et al. 2010, *Qual Saf Health Care* 19(6):509–513（PMC2982946）（V1）
-- Zamborlini, V. et al. 2016, *Semantic Web* 7(4):421–446，doi:10.3233/SW-150212（V1）
-- Dumbreck, S. et al. 2015, *BMJ* 350:h949，doi:10.1136/bmj.h949（V1）
-- Boyd, C. M. et al. 2005, *JAMA* 294(6):716–724，doi:10.1001/jama.294.6.716（V2）
-- Yarnall, K. S. et al. 2003, *AJPH* 93(4):635–641，doi:10.2105/ajph.93.4.635（V2）
-- Østbye, T. et al. 2005, *Annals of Family Medicine*，doi:10.1370/afm.310（V2）
-- Peleg, M. 2013, *J Biomed Inform*，doi:10.1016/j.jbi.2013.06.009（notes/02）
+- Zamborlini, V. et al. 2016, *Semantic Web* 7(4):421–446，doi:10.3233/SW-150212 （V1）
+- Dumbreck, S. et al. 2015, *BMJ* 350:h949，doi:10.1136/bmj.h949 （V1）
+- Boyd, C. M. et al. 2005, *JAMA* 294(6):716–724，doi:10.1001/jama.294.6.716 （V2）
+- Yarnall, K. S. et al. 2003, *AJPH* 93(4):635–641，doi:10.2105/ajph.93.4.635 （V2）
+- Østbye, T. et al. 2005, *Annals of Family Medicine*，doi:10.1370/afm.310 （V2）
+- Peleg, M. 2013, *J Biomed Inform*，doi:10.1016/j.jbi.2013.06.009 （notes/02）
 - Herforth, A. et al. 2019, "A Global Review of Food-Based Dietary Guidelines," *Advances in Nutrition*（PMC6628851）（V1）
 - Kalinowski, A. & Humphreys, K. 2016, *Addiction*（PMID 27073140）（V2）
 
 **計算倫理與資料集**
 
-- Awad, E. et al. 2022, "Computational ethics," *Trends in Cognitive Sciences* 26(5)，doi:10.1016/j.tics.2022.02.009（V1）
-- Tolmeijer, S. et al. 2020, *ACM Computing Surveys*，doi:10.1145/3419633（V1）
+- Awad, E. et al. 2022, "Computational ethics," *Trends in Cognitive Sciences* 26(5)，doi:10.1016/j.tics.2022.02.009 （V1）
+- Tolmeijer, S. et al. 2020, *ACM Computing Surveys*，doi:10.1145/3419633 （V1）
 - Ziems, C. et al. 2023, "NormBank," ACL，https://aclanthology.org/2023.acl-long.429/ （V1／V2）
 - Jin, Z. et al. 2022, "When to Make Exceptions," NeurIPS（V2）
 - Jiang, L. et al. 2025, "Investigating machine moral judgement through the Delphi experiment," *Nature Machine Intelligence* 7:145–160（V1）
-- Clausen et al. 2026, *NEJLT*，doi:10.3384/nejlt.2000-1533.2026.6366（V1）
-- Jobin, A., Ienca, M. & Vayena, E. 2019, *Nature Machine Intelligence* 1:389–399，doi:10.1038/s42256-019-0088-2（V1）
-- Huang, S. et al. 2024, "Collective Constitutional AI," FAccT，doi:10.1145/3630106.3658979（V1）
+- Clausen et al. 2026, *NEJLT*，doi:10.3384/nejlt.2000-1533.2026.6366 （V1）
+- Jobin, A., Ienca, M. & Vayena, E. 2019, *Nature Machine Intelligence* 1:389–399，doi:10.1038/s42256-019-0088-2 （V1）
+- Huang, S. et al. 2024, "Collective Constitutional AI," FAccT，doi:10.1145/3630106.3658979 （V1）
 
 **宗教文本計算**
 
@@ -2079,26 +2079,26 @@ z:  (開車 ∨ 操作機械 ∨ …) ⇒ 「零飲酒最安全」              
 
 **比較倫理、人類學、資料庫**
 
-- Miller, R. B. 2023, *Journal of Religious Ethics*，doi:10.1111/jore.12423（V1；Little & Twiss、Stout、Twiss、Kelsay 的相關論述經此轉引）
-- Lee, J. H. 2024, *Journal of Religious Ethics*，doi:10.1111/jore.12450（notes/04）
+- Miller, R. B. 2023, *Journal of Religious Ethics*，doi:10.1111/jore.12423 （V1；Little & Twiss、Stout、Twiss、Kelsay 的相關論述經此轉引）
+- Lee, J. H. 2023, "Ethics After *Comparative Religious Ethics*: Rereading Little and Twiss in a Pragmatic Light," *Journal of Religious Ethics*，doi:10.1111/jore.12450 （Crossref 年份為 2023；notes/04 記為 2024）
 - Levy, N. 2004, "Foucault as Virtue Ethicist," *Foucault Studies* 1:20–31（V1；Foucault 原文為二手轉引）
 - McDowell, J. 1979, "Virtue and Reason," *The Monist* 62(3):331–350（V1）
-- Mattingly, C. & Throop, J. 2018, *Annual Review of Anthropology* 47，doi:10.1146/annurev-anthro-102317-050129（notes/04）
-- Curry, O. S., Mullins, D. A. & Whitehouse, H. 2019, *Current Anthropology* 60(1):47–69，doi:10.1086/701478（V1）
-- Atari, M. et al. 2023, *JPSP* 125(5):1157–1188，doi:10.1037/pspp0000470（V1）
+- Mattingly, C. & Throop, J. 2018, *Annual Review of Anthropology* 47，doi:10.1146/annurev-anthro-102317-050129 （notes/04）
+- Curry, O. S., Mullins, D. A. & Whitehouse, H. 2019, *Current Anthropology* 60(1):47–69，doi:10.1086/701478 （V1）
+- Atari, M. et al. 2023, *JPSP* 125(5):1157–1188，doi:10.1037/pspp0000470 （V1）
 - Whitehouse, H. et al., Retraction Note, *Nature* 595:320（2021），https://www.nature.com/articles/s41586-021-03656-3 （V1）
-- Slingerland, E., Monroe, M. W. & Muthukrishna, M. 2023, *Religion, Brain & Behavior*，doi:10.1080/2153599X.2023.2200825（V1）
+- Slingerland, E., Monroe, M. W. & Muthukrishna, M. 2023, *Religion, Brain & Behavior*，doi:10.1080/2153599X.2023.2200825 （V1）
 - Watts, J. et al. 2015, "Pulotu," *PLoS ONE* 10(9):e0136783（notes/04）
 - Comparative Constitutions Project 研究設計頁（V1）；Melton, Elkins, Ginsburg & Leetaru 2013, *BJPolS* 43(2)（V2）
 - Amnesty International 1998, IOR 40/02/98（V1）
-- Carroll, S. R. et al. 2020, "The CARE Principles for Indigenous Data Governance," *Data Science Journal* 19(1):43，doi:10.5334/dsj-2020-043（V1）
+- Carroll, S. R. et al. 2020, "The CARE Principles for Indigenous Data Governance," *Data Science Journal* 19(1):43，doi:10.5334/dsj-2020-043 （V1）
 
 **個體化與量測**
 
 - Raz, J. 1972, "Legal Principles and the Limits of Law," *Yale Law Journal* 81:823（V1）
 - Krippendorff, K., *Content Analysis*（3rd ed.）§12.4（V1）
 - Michaels, R. 2006, "The Functional Method of Comparative Law," in *Oxford Handbook of Comparative Law*（V1）
-- Coupette, C. et al. 2021, *Frontiers in Physics* 9:658463，doi:10.3389/fphy.2021.658463（V1）
+- Coupette, C. et al. 2021, *Frontiers in Physics* 9:658463，doi:10.3389/fphy.2021.658463 （V1）
 - Simkovic, M. & Zhang, M. 2019, NBER conference paper（V1）
 - Iurino, K. & Saucier, G. 2020, *Assessment* 27(2)（V1）
 - Öge, A. & Üren, H. İ. 2021, *Hitit İlahiyat Dergisi* 20(2):915–954（V1）
@@ -2164,4 +2164,16 @@ z:  (開車 ∨ 操作機械 ∨ …) ⇒ 「零飲酒最安全」              
 
 ### D.3 引用核對
 
-（完成報告後執行，結果記錄於此。）
+**執行方式**：2026-11-17，用 citation-verify 工具，對報告中所有 DOI 與 arXiv 編號做查核。工具會查詢 Crossref、OpenAlex、arXiv，並透過 Crossref 帶入 Retraction Watch 的撤稿資料。
+
+**結果**：
+
+- 34 個識別碼全部解析成功，**沒有撤稿**。
+  - 第一次執行時有一筆失敗：Lancet Public Health 的 DOI 含有括號 "(22)"，工具在括號處截斷了 DOI。單獨再查一次，就解析成功了。
+- 另外逐筆比對了「報告聲稱的論文」與「查回的題名、作者、年份」，全部相符。唯一的落差：
+  - Lee 的 *JRE* 論文，Crossref 的年份是 2023，研究支線的筆記記為 2024。本報告改用 Crossref 的年份。
+
+**沒有涵蓋的範圍**：
+
+- 沒有 DOI 或 arXiv 編號的條目，包括多數原典網址、書籍、規格文件、網頁。這些只依研究支線的擷取紀錄（notes/），沒有經過這個工具的獨立查核。
+- 查核只證明「這篇文獻存在，而且就是所說的那一篇」，**不證明文獻裡真的有報告所引述的內容**。內容層面的正確性，依賴各條目標示的證據等級（V1 為實際讀過）。
