@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}搜尋{% endblock %}
+{% block body %}
+<div class="read" id="search-app" data-state="idle">
+<h1>搜尋</h1>
+<form id="search-form" class="search-bar" action="search.html" method="get" role="search">
+<input id="q" type="search" name="q" placeholder="例如：孝、仇敵、以直報怨、義、ἀγαπᾶτε" aria-label="搜尋關鍵字" autocomplete="off">
+<button type="submit">搜尋</button>
+</form>
+<div class="filters js-only" aria-label="篩選">
+<div><label for="f-type">內容</label><select id="f-type" name="type"><option value="">全部</option><option value="claim">主張</option><option value="topic">倫理問題</option><option value="compare">比較</option><option value="text">原文段落</option></select></div>
+<div><label for="f-trad">傳統</label><select id="f-trad" name="trad"><option value="">全部</option>{% for tr in TRAD_ORDER %}<option value="{{ tr }}">{{ kb.registry[tr].name_zh }}</option>{% endfor %}</select></div>
+<div><label for="f-work">典籍</label><select id="f-work" name="work"><option value="">全部</option>{% for w in WORK_ORDER %}<option value="{{ w }}">{{ WORK_ZH[w] }}</option>{% endfor %}</select></div>
+<div><label for="f-topic">倫理問題</label><select id="f-topic" name="topic"><option value="">全部</option>{% for t in topics %}<option value="{{ t.id }}">{{ t.short_zh }}</option>{% endfor %}</select></div>
+<div><label for="f-ctype">主張類型</label><select id="f-ctype" name="ctype"><option value="">全部</option>{% for k, v in TYPE_ZH.items() if k in used_types %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+<div><label for="f-basis">依據</label><select id="f-basis" name="basis"><option value="">全部</option><option value="primary_text">依原文</option><option value="interpretation">依注釋者的讀法</option></select></div>
+</div>
+<p class="js-only"><button id="search-reset" class="theme-btn" type="button">清除</button></p>
+<p id="result-count" class="result-count js-only" role="status" aria-live="polite"></p>
+<div id="results" class="js-only"></div>
+
+<noscript>
+<div class="empty"><p>搜尋需要 JavaScript。下面列出全部 {{ kb.claims|length }} 筆主張，可以用瀏覽器的「在頁面中尋找」（Ctrl/⌘ + F）查找。</p></div>
+</noscript>
+<div class="no-js-only">
+<h2>全部主張</h2>
+{% for w in WORK_ORDER %}<h3>{{ WORK_ZH[w] }}</h3><ul>
+{% for s in idx.segs_by_work[w]|sort(attribute='id') %}{% for c in idx.claims_by_seg.get(s.id, []) %}
+<li><a href="{{ claim_url(c.id) }}">{{ c.title_zh }}</a> <span class="tiny muted">{{ s.label }}・{{ TYPE_ZH[c.claim_type] }}</span><div class="small">{{ c.principle.statement_zh }}</div></li>
+{% endfor %}{% endfor %}</ul>{% endfor %}
+<h2>倫理問題</h2><ul>{% for t in topics %}<li><a href="{{ topic_url(t.id) }}">{{ t.title_zh }}</a></li>{% endfor %}</ul>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="assets/search-index.js"></script><script src="assets/app.js"></script>{% endblock %}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>關係模型 · World Moral Code</title>
+<script>(function(d){d.className=d.className.replace("no-js","js");try{var t=localStorage.getItem("cekb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="audit">
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-head">
+<div class="in">
+<a class="brand" href="audit-index.html">World Moral Code<small>跨文明倫理知識庫</small></a>
+<nav class="modes" aria-label="模式">
+<a href="guide.html">探索</a><span class="on" aria-current="true">稽核</span>
+</nav>
+<form class="head-search" action="search.html" method="get" role="search">
+<input type="search" name="q" placeholder="搜尋主張、原文、詮釋…" aria-label="搜尋" value="">
+<button type="submit">搜尋</button>
+</form>
+<button class="theme-btn" id="theme-btn" type="button" aria-label="切換深淺色">深色</button>
+</div>
+
+<nav class="site-nav" aria-label="稽核">
+<a href="audit-index.html">稽核首頁</a>
+<a href="comparisons.html">比較紀錄</a>
+<a href="failures.html">失敗案例</a>
+<a href="audit.html">執行紀錄與來源</a>
+<a href="taxonomy.html" class="here">關係模型</a>
+<a href="data-model.html">資料模型</a>
+<a href="report.html">第一階段報告</a>
+
+</nav>
+
+</header>
+<main id="main">
+
+<div class="mut small">來源：docs/relation-taxonomy.md（由 Markdown 產生）</div>
+<article class="doc"><h1 id="倫理關係的語意模型-第二版">倫理關係的語意模型（第二版）</h1>
+<p>日期：2026-11-17 · 適用：<code>data/relations.json</code>（<code>schema_version: 2</code>）</p>
+<h2 id="1-為什麼改">1. 為什麼改</h2>
+<p>第一版把每一筆比較歸入一個互斥類型：等價、部分重疊、互補、張力、矛盾、無法判定。檢查八筆比較後，發現三個問題：</p>
+<ol><li><strong>「找不到衝突」被當成「互補」。</strong> 兩筆主張只要相容、沒有共享內容，就容易被歸為互補；但互補應該需要正面證據——兩者處理同一關切的不同面向，合起來說得通。</li><li><strong>「無法判定」一個詞承擔了三種意思。</strong> 尚未評估、已評估但證據不足、根本無法形成有意義的比較，是三件不同的事。</li><li><strong>一個類型混合了幾個獨立的維度。</strong> 規範內容重疊多少、能否同時遵行、是否回答同一個問題、理由是否相同、結論是否依讀法而變，是彼此獨立的問題。「部分重疊」和「張力」可以同時成立；「規範一致但理由不同」也常見。原始構想第 6 步本來就把「依情境而定」「依詮釋而定」列為關係的性質。</li></ol>
+<h2 id="2-模型-先回答幾個獨立的問題-再推導摘要標籤">2. 模型：先回答幾個獨立的問題，再推導摘要標籤</h2>
+<p>每筆已評估的比較，分別回答下面五個維度。每個維度都要寫依據（<code>basis_zh</code>），能引文時附逐字引文。</p>
+<h3 id="2-1-可比性-comparability-兩筆主張在回答同一個問題嗎">2.1 可比性 <code>comparability</code>：兩筆主張在回答同一個問題嗎？</h3>
+<table><thead><tr><th>值</th><th>必要條件</th><th>排除條件</th></tr></thead><tbody><tr><td><code>same_question</code> 同一問題</td><td>兩筆主張的規範原則都直接回答同一個可以寫成一句話的倫理問題（寫在 <code>shared_question_zh</code>），而且這個問題能在兩邊的原則或其明示的範圍中找到文字依據</td><td>問題只能在比兩邊都抽象的層次上才成立</td></tr><tr><td><code>related_question</code> 相關問題</td><td>兩邊回答的問題不同，但有一方的問題明確包含或預設另一方的問題（例如「該怎樣回應冒犯者」與「誡命約束的是心還是行為」）</td><td>關聯只來自整理者另加的抽象主題</td></tr><tr><td><code>thematic_only</code> 只有主題相近</td><td>兩邊屬於同一個寬主題（例如「內在與外在」），但這個主題是整理者的抽象，任何一方的原則都沒有回答另一方的問題</td><td>—</td></tr><tr><td><code>unrelated</code> 無關</td><td>找不到共同的問題或主題</td><td>—</td></tr><tr><td><code>undetermined</code> 無法判定</td><td>現有原文或摘錄不足以判斷兩邊在回答什麼問題（例如摘錄太短、概念未對齊）</td><td>只是還沒評估（那是 <code>not_assessed</code>）</td></tr></tbody></table>
+<p>只有 <code>same_question</code> 和 <code>related_question</code> 會繼續評估下面的維度；其餘維度填 <code>not_applicable</code>。</p>
+<h3 id="2-2-規範內容重疊-normative_overlap">2.2 規範內容重疊 <code>normative_overlap</code></h3>
+<p>比較的是「要求什麼」：行為或態度、對象、條件、強度。理由不算在這裡。</p>
+<table><thead><tr><th>值</th><th>必要條件</th><th>排除條件</th></tr></thead><tbody><tr><td><code>same</code> 相同</td><td>行為或態度、對象、條件、強度都相同，只是措辭不同</td><td>任何一項有實質差異</td></tr><tr><td><code>partial</code> 部分</td><td>有一個可以明說的共同規範內容（寫在 <code>shared_content</code>，雙方各有引文），但在範圍、條件、強度或形式上不同</td><td>共同點只在字面相似、或只在整理者的抽象層次</td></tr><tr><td><code>none</code> 沒有</td><td>雙方的規範內容沒有交集</td><td>—</td></tr><tr><td><code>undetermined</code></td><td>需要的概念對齊或讀法無法確定</td><td>—</td></tr></tbody></table>
+<h3 id="2-3-相容性-compatibility-在同樣的條件下-能不能同時遵行">2.3 相容性 <code>compatibility</code>：在同樣的條件下，能不能同時遵行？</h3>
+<table><thead><tr><th>值</th><th>必要條件</th><th>排除條件</th></tr></thead><tbody><tr><td><code>compatible</code> 相容</td><td>在至少一組合理讀法下，雙方的要求可以在同一情境同時遵行，而且沒有一方否定另一方的要求</td><td>只是「沒看到衝突」而沒有實際檢查共同情境</td></tr><tr><td><code>tension</code> 張力</td><td>在同一個問題上拉往不同方向：至少一組合理讀法下，遵行一方會使另一方難以遵行或被一方明確否定的做法正是另一方的要求；但不是在所有讀法下都衝突</td><td>—</td></tr><tr><td><code>contradiction</code> 矛盾</td><td>在相同條件下，一方要求的正是另一方禁止的，而且在所有合理讀法下都如此</td><td>只有部分讀法下衝突（那是張力）</td></tr><tr><td><code>undetermined</code></td><td>無法建構可檢查的共同情境，或關鍵內容未說明</td><td>—</td></tr></tbody></table>
+<h3 id="2-4-互補-complementarity-是否有正面證據顯示兩者互相補足">2.4 互補 <code>complementarity</code>：是否有正面證據顯示兩者互相補足？</h3>
+<table><thead><tr><th>值</th><th>必要條件</th></tr></thead><tbody><tr><td><code>supported</code> 有正面證據</td><td>同時滿足：(1) 可比性是 <code>same_question</code> 或 <code>related_question</code>；(2) 相容性是 <code>compatible</code>；(3) 雙方處理這個問題的不同面向，而且能指出每一方說了什麼、對方沒說的（寫在 <code>differences</code>，有引文）；(4) 兩者合起來不需要改寫任何一方就說得通</td></tr><tr><td><code>not_supported</code></td><td>檢查過，上述條件至少一項不成立</td></tr><tr><td><code>undetermined</code></td><td>條件 (3) 或 (4) 無法確認</td></tr></tbody></table>
+<p><strong>排除：</strong> 「兩者相容、沒有衝突」本身不足以成立互補。</p>
+<h3 id="2-5-理由關係-justification_relation">2.5 理由關係 <code>justification_relation</code></h3>
+<p><code>same</code>（理由相同）／<code>partly_shared</code>（部分相同）／<code>different</code>（不同）／<code>undetermined</code>。理由不同、規範相近，是最常見也最有意思的情況，必須單獨呈現，不併入重疊程度。</p>
+<h3 id="2-6-依賴性-dependence">2.6 依賴性 <code>dependence</code></h3>
+<ul><li><code>interpretation_dependent</code>：換用另一個合理讀法，結論是否改變。若為真，要在 <code>interpretive_variation</code> 說明是哪個讀法、會怎樣改變。</li><li><code>context_dependent</code>：結論是否只在特定情境、對象下成立。</li></ul>
+<h2 id="3-摘要標籤-由維度推導-不另外判斷">3. 摘要標籤（由維度推導，不另外判斷）</h2>
+<p>摘要標籤只是讓人快速瀏覽，由 <code>cekb/relations.py</code> 的 <code>derive_label()</code> 依下列順序推導；資料中記錄的標籤必須與推導結果一致（驗證器會檢查）。</p>
+<table><thead><tr><th>順序</th><th>條件</th><th>標籤</th></tr></thead><tbody><tr><td>0</td><td>尚未評估</td><td><code>not_assessed</code> 尚未評估</td></tr><tr><td>1</td><td>可比性 <code>undetermined</code></td><td><code>insufficient_evidence</code> 證據不足，無法判定</td></tr><tr><td>2</td><td>可比性 <code>unrelated</code></td><td><code>not_comparable</code> 無法形成有意義的比較</td></tr><tr><td>3</td><td>可比性 <code>thematic_only</code></td><td><code>thematic_only</code> 只有主題相近</td></tr><tr><td>4</td><td>相容性 <code>contradiction</code></td><td><code>contradiction</code> 矛盾</td></tr><tr><td>5</td><td>相容性 <code>tension</code></td><td><code>tension</code> 張力（若同時有部分重疊，會在維度中顯示）</td></tr><tr><td>6</td><td>重疊 <code>same</code> 且相容</td><td><code>equivalent</code> 真正等價</td></tr><tr><td>7</td><td>重疊 <code>partial</code> 且相容性不是張力或矛盾</td><td><code>partial_overlap</code> 部分重疊</td></tr><tr><td>8</td><td>重疊 <code>none</code>、相容、互補 <code>supported</code></td><td><code>complementary</code> 互補</td></tr><tr><td>9</td><td>其他情況</td><td><code>insufficient_evidence</code> 證據不足，無法判定</td></tr></tbody></table>
+<p>第 9 條是關鍵：相容、沒有重疊、但沒有互補的正面證據，結果是「證據不足」，不是「互補」。</p>
+<h2 id="4-有爭議時">4. 有爭議時</h2>
+<p>如果合理的維度判斷不只一種（例如重疊是 <code>partial</code> 還是 <code>none</code>，取決於如何讀馬太 5:10 的祝福），不強選一個：</p>
+<ul><li><code>summary.status</code> 設為 <code>contested</code>，<code>summary.label</code> 為 <code>null</code>；</li><li><code>summary.candidates</code> 列出每個候選標籤、會導出它的維度判斷、依據、以及誰提出（整理者、盲評、修訂代理）。</li><li>有爭議的維度本身也要標成 <code>contested</code>，並列出各候選值。</li></ul>
+<p><code>provisional</code>（暫定）表示整理者有判斷，但已知有反對意見或證據薄弱；<code>settled</code> 表示目前沒有已知的合理反對意見——它仍然只是 AI 整理的結果，不等於人工確認。</p>
+<p><strong>盲評的多數意見不是正確答案。</strong> 盲評結果記錄在 <code>independent_check</code>，作為候選標籤的來源之一；改判必須來自維度定義與證據，而不是為了提高一致率。</p>
+<h2 id="5-歷史與相容">5. 歷史與相容</h2>
+<ul><li>第一版的評估（<code>assessment</code>）原樣搬進 <code>history[]</code>，標明被取代的日期與原因；不刪改。</li><li><code>cekb migrate-relations</code> 可以把任何第一版檔案機械轉換為第二版骨架：舊類型會映射成暫定的維度值（<code>status: provisional</code>、依據註明「由第一版機械轉換，未重新評估」），舊評估放進 <code>history</code>。</li><li><code>relation_display_type()</code> 仍可用：新標籤中沒有對應舊類型的（只有主題相近、無法比較、證據不足、尚未評估）回傳 <code>undetermined</code>。</li><li>第一階段的不可變紀錄（<code>runs/</code>、<code>curation/round3/</code>、<code>curation/verification/</code>）都不改。</li></ul>
+<h2 id="6-正反案例-本資料庫內">6. 正反案例（本資料庫內）</h2>
+<table><thead><tr><th>案例</th><th>判斷</th><th>為什麼</th></tr></thead><tbody><tr><td>馬融注 vs 朱熹所記舊說（論語 2.6）</td><td>等價</td><td>規範內容、對象、條件相同，措辭不同</td></tr><tr><td>論語 15.23 vs 馬太 7:12</td><td>部分重疊</td><td>共享「以自己的意願為對待他人的標準」，但一禁一令</td></tr><tr><td>論語 14.36 vs 馬太 5:44</td><td>張力（依讀法）</td><td>同一問題（如何回應與己有怨、敵對的人），孔子不採的回應接近耶穌要求的回應</td></tr><tr><td><strong>反例</strong>：論語 2.7 vs 馬太 6:1–4</td><td>不是互補</td><td>兩邊的原則回答不同問題（什麼算孝／行義的動機），共同點「內在重於外在」是整理者的抽象</td></tr><tr><td><strong>反例</strong>：朱熹「直」vs 奧古斯丁「內在心態」</td><td>不是互補</td><td>相容與否無法檢查（奧古斯丁摘錄沒說內在心態的內容），也沒有互相補足的證據</td></tr></tbody></table>
+<p>這些案例的完整重新評估，見 <code>data/relations.json</code> 與比較閱讀頁。</p></article>
+
+</main>
+<footer class="foot">
+稽核模式：完整的原文、詮釋、逐字引文、模型候選、複核與修訂紀錄。
+<br>產生時間 2026-11-17T12:00:42+00:00 · 由 data/ 與 runs/ 產生 · 原始碼 commit f058f51
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

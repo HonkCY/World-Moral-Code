@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% from "explore/macros.html" import rel_badge %}
+{% block title %}探索{% endblock %}
+{% block body %}
+<div class="read">
+<h1>不同文明怎樣回答同一個倫理問題？</h1>
+<p class="lead">這裡收錄《論語》《孟子》與《馬太福音》登山寶訓中的倫理主張：每一句都附原文、理由、適用條件，以及不同注釋者的讀法。它不判斷誰對誰錯，只把各家說了什麼、為什麼這樣說、彼此真正的異同整理清楚，讓你自己判斷。</p>
+<form class="search-bar" action="search.html" method="get" role="search">
+<input type="search" name="q" placeholder="例如：孝、仇敵、義、恕、權、ἀγαπᾶτε" aria-label="搜尋">
+<button type="submit">搜尋</button>
+</form>
+<p class="small muted">目前收錄 {{ kb.claims|length }} 筆主張（{{ n_trad.confucianism }} 筆儒家、{{ n_trad.christianity }} 筆基督宗教），來自 {{ kb.segments|length }} 段原典；{{ kb.relations|length }} 組比較；全部由 AI 整理、尚無人工審閱。<a href="guide.html">怎麼讀這些標記？</a></p>
+</div>
+
+<h2>從一個倫理問題開始</h2>
+<div class="grid">
+{% for t in topics %}
+<a class="card" href="{{ topic_url(t.id) }}">
+<div class="tiny muted">{{ t.short_zh }}</div>
+<h3>{{ t.title_zh }}</h3>
+<p class="small">{{ t.question_zh }}</p>
+<div class="tiny muted">{% for tr, n in topic_counts[t.id] %}{{ kb.registry[tr].name_zh }} {{ n }} 筆{% if not loop.last %}・{% endif %}{% endfor %}{% if topic_rel_counts[t.id] %}・比較 {{ topic_rel_counts[t.id] }} 組{% endif %}</div>
+</a>
+{% endfor %}
+</div>
+
+<h2>比較閱讀：兩種傳統真正的異同</h2>
+<p class="section-note">每組比較都分開回答：兩邊在回答什麼問題、真正共享什麼、哪些只是看起來相似、理由和世界觀哪裡不同、哪些說法目前不能成立。</p>
+<div class="grid">
+{% for r in featured %}{% set a = kb.claims[r.a] %}{% set b = kb.claims[r.b] %}
+<a class="card" href="{{ compare_url(r.id) }}">
+<div>{{ rel_badge(r) }}</div>
+<h3>{{ a.title_zh }} ↔ {{ b.title_zh }}</h3>
+<p class="small">{{ (r.current.shared_question_zh if r.current and r.current.shared_question_zh else r.question_zh) }}</p>
+</a>
+{% endfor %}
+</div>
+<p><a href="compare.html">全部 {{ kb.relations|length }} 組比較 →</a></p>
+
+<h2>從原典進入</h2>
+<div class="grid">
+{% for w in WORK_ORDER %}
+<a class="card" href="texts.html#{{ w }}"><h3>{{ WORK_ZH[w] }}</h3><p class="small muted">{{ idx.segs_by_work[w]|length }} 段・{{ work_claims[w] }} 筆主張</p></a>
+{% endfor %}
+</div>
+
+<div class="mode-banner" style="margin-top:2rem">想查證來源、看模型原始輸出與每一輪複核紀錄？切換到 <a href="audit-index.html">稽核模式</a>。</div>
+{% endblock %}

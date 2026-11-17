@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}原典{% endblock %}
+{% block body %}
+<div class="read">
+<h1>原典</h1>
+<p class="lead">每一段原典都附原文、譯文，以及從中整理出的主張；不同注釋者的讀法各自成一筆，互不覆寫。</p>
+{% for w in WORK_ORDER %}
+<h2 id="{{ w }}">{{ WORK_ZH[w] }}</h2>
+{% for s in idx.segs_by_work[w]|sort(attribute='id') %}
+<a class="card" href="{{ text_url(s.id) }}"><h3>{{ s.label }}</h3>
+<div class="orig small{{ ' el' if is_greek(s.texts[0].text) else '' }}"{% if is_greek(s.texts[0].text) %} lang="grc"{% endif %}>{{ s.texts[0].text[:80] }}{% if s.texts[0].text|length > 80 %}…{% endif %}</div>
+<div class="tiny muted">{{ idx.claims_by_seg.get(s.id, [])|length }} 筆主張</div></a>
+{% endfor %}
+{% endfor %}
+</div>
+{% endblock %}

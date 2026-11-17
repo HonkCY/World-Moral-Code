@@ -1,0 +1,98 @@
+{% extends "base.html" %}{% from "explore/macros.html" import src_badge, quote, rel_badge %}
+{% block title %}比較：{{ a.title_zh }} ↔ {{ b.title_zh }}{% endblock %}
+{% block body %}
+{% set cur = r.current %}{% set v = rel_view(r) %}{% set rd = cur.reading %}
+<article>
+<div class="read">
+<div class="crumbs"><a href="compare.html">跨傳統比較</a>{% if a.tradition == b.tradition %} ／ 同一傳統內{% endif %}</div>
+<h1>{{ a.title_zh }} ↔ {{ b.title_zh }}</h1>
+<p class="lead">{{ cur.shared_question_zh or r.question_zh }}</p>
+{% if not cur.shared_question_zh %}<p class="small muted">這兩筆主張其實沒有在回答同一個問題（見下方「判斷」）；上面是原本提出的比較題目。</p>{% endif %}
+</div>
+
+<h2>兩邊各自在回答什麼</h2>
+<div class="two">
+{% for side, c, q in [('a', a, rd.side_questions.a_zh), ('b', b, rd.side_questions.b_zh)] %}
+<section class="card side-{{ side }}">
+<div class="tiny muted">{{ kb.registry[c.tradition].name_zh }}・<a class="muted" href="{{ text_url(c.segment_ids[0]) }}">{{ kb.segments[c.segment_ids[0]].label }}</a></div>
+<h3><a href="{{ claim_url(c.id) }}">{{ c.title_zh }}</a></h3>
+<p class="small"><b>問題：</b>{{ q }}</p>
+<p class="statement">{{ c.principle.statement_zh }}</p>
+<div class="tiny">{{ src_badge(c.principle.support) }}<span class="b fill">{{ reading_text(c) }}</span></div>
+{% for ev in key_quotes(c, 1) %}{{ quote(ev) }}{% endfor %}
+</section>
+{% endfor %}
+</div>
+
+<div class="read">
+<h2>判斷</h2>
+<div class="verdict">
+<div class="big"><span class="b R-{{ v.css }}" style="font-size:.95rem">{{ v.title }}</span>{% if v.status %}<span class="b fill">{{ v.status_zh }}</span>{% endif %}</div>
+<p>{{ cur.rationale_zh }}</p>
+{% if v.status == 'contested' %}<p class="small">合理的判斷不只一種，這裡不替它定案；各候選與依據列在下方「候選分類」。</p>{% endif %}
+<table class="dim-table">
+{% for d in dim_rows(r) %}{% if not d.na %}
+<tr><th>{{ d.name }}</th><td><span class="dim-val">{{ d.value_zh }}</span>{% if d.contested %} <span class="b R-contested">有爭議</span>{% endif %}
+<details><summary class="tiny">依據</summary><p class="small">{{ d.basis }}</p>
+{% for ev in d.evidence %}{{ quote(ev) }}{% endfor %}
+{% for alt in d.alternatives %}<p class="small"><b>另一種判斷：{{ alt.value_zh }}</b>（{{ alt.source }}）— {{ alt.basis_zh }}</p>{% endfor %}
+</details></td></tr>
+{% endif %}{% endfor %}
+</table>
+{% set na = dim_rows(r)|selectattr('na')|list %}
+{% if na %}<p class="small muted">因為兩邊沒有在回答同一或相關的問題，{% for d in na %}{{ d.name }}{% if not loop.last %}、{% endif %}{% endfor %}不評估。</p>{% endif %}
+<p class="tiny muted">依讀法而定：{{ '是' if cur.dependence.interpretation_dependent else '否' }}・依情境而定：{{ '是' if cur.dependence.context_dependent else '否' }}・信心：{{ {'low':'低','medium':'中','high':'高'}[cur.confidence] }}・評估者：{{ cur.assessed_by }}（AI，非人工）{% if cur.dependence.notes_zh %}<br>{{ cur.dependence.notes_zh }}{% endif %}</p>
+</div>
+
+<h2>真正共享的內容</h2>
+{% if rd.shared_content %}
+<ul class="shared">{% for s in rd.shared_content %}<li>{{ s.statement_zh }}
+<details><summary class="tiny">兩邊的原文</summary>{% for ev in s.evidence %}{{ quote(ev) }}{% endfor %}</details></li>{% endfor %}</ul>
+{% else %}<p>找不到兩邊都明說的共同規範內容。</p>{% endif %}
+
+{% if rd.surface_similarities %}
+<h2>只是看起來相似</h2>
+<ul class="surface">{% for s in rd.surface_similarities %}<li>{{ s.statement_zh }}{% if s.why_zh %}<div class="small muted">{{ s.why_zh }}</div>{% endif %}
+{% if s.evidence %}<details><summary class="tiny">引文</summary>{% for ev in s.evidence %}{{ quote(ev) }}{% endfor %}</details>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+</div>
+
+{% if rd.differences %}
+<h2>差在哪裡：形式、理由、前提與世界觀</h2>
+<div class="table-scroll"><table class="diff-table">
+<thead><tr><th>面向</th><th>{{ kb.registry[a.tradition].name_zh }}：{{ a.title_zh }}</th><th>{{ kb.registry[b.tradition].name_zh }}：{{ b.title_zh }}</th></tr></thead>
+<tbody>{% for d in rd.differences %}
+<tr><th>{{ ASPECT_ZH[d.aspect] }}</th><td data-label="{{ a.title_zh }}">{{ d.a_zh }}</td><td data-label="{{ b.title_zh }}">{{ d.b_zh }}</td></tr>
+{% if d.note_zh or d.evidence %}<tr><td colspan="3">{% if d.note_zh %}<div class="small muted">{{ d.note_zh }}</div>{% endif %}
+{% if d.evidence %}<details><summary class="tiny">引文</summary>{% for ev in d.evidence %}{{ quote(ev) }}{% endfor %}</details>{% endif %}</td></tr>{% endif %}
+{% endfor %}</tbody></table></div>
+{% endif %}
+
+<div class="read">
+{% if rd.interpretive_variation %}
+<h2>換一種讀法會怎樣</h2>
+<ul>{% for iv in rd.interpretive_variation %}<li><b>{{ {'a': a.title_zh, 'b': b.title_zh}.get(iv.side, '兩邊') }}：</b>{{ iv.reading_zh }}<div class="small">→ {{ iv.effect_zh }}{% if iv.claim_id %}（<a href="{{ claim_url(iv.claim_id) }}">相關讀法</a>）{% endif %}</div></li>{% endfor %}</ul>
+{% endif %}
+
+{% if rd.cannot_claim %}
+<h2>目前不能這樣說</h2>
+<ul class="cannot">{% for s in rd.cannot_claim %}<li>{{ s.statement_zh }}{% if s.why_zh %}<div class="small muted">{{ s.why_zh }}</div>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>候選分類與複核</h2>
+{% if cur.summary.candidates %}
+<ul>{% for cd in cur.summary.candidates %}<li><span class="b R-{{ cd.label }}">{{ LABEL_ZH[cd.label] }}</span>（{{ cd.source }}）<div class="small">{{ cd.basis_zh }}</div></li>{% endfor %}</ul>
+{% else %}<p class="small">目前沒有列出其他候選分類。</p>{% endif %}
+<details class="box"><summary>盲評結果（其他 AI 代理；不是投票，也不是人工審閱）</summary>
+{% for chk in r.independent_checks_v2 or [] %}<p class="small">{{ chk.method_zh }}（{{ chk.workflow_run_id }}）</p>
+<ul class="small">{% for x in chk.assessments %}<li>{{ x.assessor }}：<span class="b R-{{ x.derived_label }}">{{ LABEL_ZH[x.derived_label] }}</span></li>{% endfor %}</ul>
+<p class="tiny muted">各盲評者的逐維度判斷與說明，見稽核模式。</p>{% endfor %}
+{% if r.independent_check %}<p class="small">第一版盲評（{{ r.independent_check.workflow_run_id }}）：{{ r.independent_check.summary_zh }}</p>{% endif %}
+</details>
+{% if r.history %}<details class="box"><summary>判斷的歷史（{{ r.history|length }}）</summary>
+{% for h in r.history %}<div class="small"><b>第 {{ h.version }} 版</b>（{{ h.superseded_on }} 取代）：{{ h.reason_zh }}<br>當時判為「{{ REL_ZH_V1[h.assessment.type] }}」：{{ h.assessment.rationale_zh }}{% if h.assessment.revision_note_zh %}<br><span class="muted">當時的改判紀錄：{{ h.assessment.revision_note_zh }}</span>{% endif %}</div>{% endfor %}
+</details>{% endif %}
+<p class="small" style="margin-top:2rem"><a href="{{ audit_rel_url(r.id) }}">在稽核模式中查看這組比較的完整紀錄 →</a>・<a href="taxonomy.html">分類怎麼定義</a></p>
+</div>
+</article>
+{% endblock %}

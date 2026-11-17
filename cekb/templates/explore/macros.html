@@ -1,0 +1,32 @@
+{% macro src_badge(sup) -%}
+<span class="b L-{{ sup.layer }}" title="來源層級：{{ LAYER_ZH[sup.layer] }}；支持程度：{{ STATUS_ZH[sup.status] }}">{{ support_text(sup) }}</span>
+{%- endmacro %}
+
+{% macro quote(ev, show_src=True) -%}
+{% set gk = is_greek(ev.quote) %}
+<blockquote class="quote"{% if gk %} lang="grc"{% elif ev.role == 'translation' or (ev.quote and ev.quote[:1].isascii()) %} lang="en"{% endif %}>{{ ev.quote }}{% if show_src %}<span class="src">{{ quote_source(ev) }}</span>{% endif %}</blockquote>
+{%- endmacro %}
+
+{% macro rel_badge(rel) -%}
+{% set v = rel_view(rel) %}<span class="b R-{{ v.css }}">{{ v.title }}</span>{% if v.status == 'provisional' %}<span class="b fill">暫定</span>{% endif %}
+{%- endmacro %}
+
+{% macro claim_mini(c, reason=None) -%}
+<article class="card claim-mini">
+<div class="tiny muted">{{ kb.registry[c.tradition].name_zh }}・<a class="muted" href="{{ text_url(c.segment_ids[0]) }}">{{ kb.segments[c.segment_ids[0]].label }}</a></div>
+<h3><a href="{{ claim_url(c.id) }}">{{ c.title_zh }}</a></h3>
+<div class="statement">{{ c.principle.statement_zh }}</div>
+<div class="tiny" style="margin-top:.35rem">{{ src_badge(c.principle.support) }}<span class="b fill">{{ reading_text(c) }}</span>{% if c.interpretation_status == 'contested' %}<span class="b S-contested">有不同讀法</span>{% endif %}</div>
+{% if reason %}<div class="small muted" style="margin-top:.3rem">為什麼列在這裡：{{ reason }}</div>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro element_item(e, extra=None) -%}
+<li>
+<div>{{ e.statement_zh }}{% if extra %} <span class="tiny muted">［{{ extra }}］</span>{% endif %}</div>
+<div class="meta">{{ src_badge(e.support) }}</div>
+{% if e.support.evidence %}<details><summary class="tiny">看引文（{{ e.support.evidence|length }}）</summary>
+{% for ev in e.support.evidence %}{{ quote(ev) }}{% endfor %}{% if e.support.note_zh %}<p class="small muted">註：{{ e.support.note_zh }}</p>{% endif %}</details>
+{% elif e.support.note_zh %}<div class="small muted">註：{{ e.support.note_zh }}</div>{% endif %}
+</li>
+{%- endmacro %}

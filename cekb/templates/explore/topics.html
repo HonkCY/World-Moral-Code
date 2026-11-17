@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}倫理問題{% endblock %}
+{% block body %}
+<div class="read">
+<h1>倫理問題</h1>
+<p class="lead">每個問題下面，收錄直接回答它的主張。一筆主張可以屬於多個問題；列在一起不表示它們意思相同——兩筆主張之間的關係，要看「比較」。</p>
+<p class="small muted">主題分類由 AI 整理，每一筆都附理由，並且必須能在該主張自己的引文中找到依據。原始構想（2026-11-08）的暫定分類標在每個問題下方，只作索引。</p>
+{% for t in topics %}
+<a class="card" href="{{ topic_url(t.id) }}">
+<h3>{{ t.title_zh }}</h3>
+<p class="small">{{ t.question_zh }}</p>
+<div class="tiny muted">{{ t.members|length }} 筆主張{% if topic_rel_counts[t.id] %}・{{ topic_rel_counts[t.id] }} 組比較{% endif %}・原始構想分類：{{ t.concept_category_zh|join('、') }}</div>
+</a>
+{% endfor %}
+</div>
+{% endblock %}

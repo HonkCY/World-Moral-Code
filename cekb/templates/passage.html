@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% from "macros.html" import claim_card %}
 {% block title %}{{ seg.label }}{% endblock %}
 {% block body %}
+<div class="mode-banner">稽核模式・這一頁的閱讀版本：<a href="text-{{ seg.id }}.html">{{ seg.label }}（探索模式）</a></div>
 <div class="mut">{{ WORK_ZH[seg.work] }} · {{ kb.registry[seg.tradition].name_zh }} · {% for k, v in seg.locators.items() %}{{ k }}: {{ v }}{% if not loop.last %}；{% endif %}{% endfor %}</div>
 <h1>{{ seg.label }}</h1>
 {% if seg.notes %}{% for n in seg.notes %}<div class="small mut">⚠ {{ n }}</div>{% endfor %}{% endif %}
@@ -17,13 +18,13 @@
 <h2>不同詮釋（依詮釋社群分列，互不覆寫）</h2>
 {% if interps %}
 {% for comm, items in interps|groupby('interpreter') %}{% endfor %}
-<table><tr><th>詮釋者／社群</th><th>讀法</th><th>逐字引文</th><th>驗證</th></tr>
+<div class="table-scroll"><table><tr><th>詮釋者／社群</th><th>讀法</th><th>逐字引文</th><th>驗證</th></tr>
 {% for it in interps %}{% set who = kb.registry[it.interpreter] %}{% set chk = interp_check(it) %}
 <tr><td>{{ who.name_zh }}<div class="mut small">{{ kb.registry[who.community].name_zh }} · <span class="L-{{ it.layer }}">{{ LAYER_ZH[it.layer] }}</span></div></td>
 <td>{{ it.reading_label_zh }}<div class="mut small">整理者摘要：{{ it.summary_zh }}</div></td>
 <td><span class="q">{{ it.quote }}</span><div class="mut small">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url %} · <a href="{{ it.location.url }}">原始頁面</a>{% endif %}</div></td>
 <td class="{{ 'ok' if chk.status=='verified' else 'warn' }} small">{{ chk.status }}<div class="mut">{{ chk.method }}</div></td></tr>
-{% endfor %}</table>
+{% endfor %}</table></div>
 {% else %}<p class="mut">本段沒有收錄額外的詮釋紀錄。</p>{% endif %}
 
 <h2>倫理主張（AI 代理整理，尚待人工審閱）</h2>

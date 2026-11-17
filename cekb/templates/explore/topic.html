@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% from "explore/macros.html" import claim_mini, rel_badge %}
+{% block title %}{{ t.title_zh }}{% endblock %}
+{% block body %}
+<div class="read">
+<div class="crumbs"><a href="topics.html">倫理問題</a> ／ {{ t.short_zh }}</div>
+<h1>{{ t.title_zh }}</h1>
+<p class="lead">{{ t.question_zh }}</p>
+<p>{{ t.description_zh }}</p>
+<p class="tiny muted">說明文字由整理者撰寫；主張與引文出自原典與注釋。</p>
+</div>
+
+{% if rels %}
+<h2>這個問題裡已經做過的比較</h2>
+<div class="grid">
+{% for r in rels %}{% set a = kb.claims[r.a] %}{% set b = kb.claims[r.b] %}
+<a class="card" href="{{ compare_url(r.id) }}"><div>{{ rel_badge(r) }}</div><h3>{{ a.title_zh }} ↔ {{ b.title_zh }}</h3>
+<p class="small">{{ r.current.rationale_zh[:110] }}…</p></a>
+{% endfor %}
+</div>
+{% endif %}
+{% if unassessed %}<p class="small muted">另有 {{ unassessed }} 組跨傳統的主張配對還沒有比較紀錄。它們列在同一個問題下，只表示都回答這個問題，<b>不表示</b>彼此相同、相近或互補。</p>{% endif %}
+
+<h2>各傳統怎麼說</h2>
+<div class="two">
+{% for tr, members in by_trad %}
+<section class="tradition-col">
+<h3>{{ kb.registry[tr].name_zh }}（{{ members|length }}）</h3>
+{% for c, m in members %}{{ claim_mini(c, m.reason_zh) }}{% endfor %}
+</section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,75 +1,148 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>跨文明倫理知識庫</title>
-<style>
-:root{--bg:#fbfaf7;--fg:#22201c;--mut:#6b665d;--line:#e2ddd3;--card:#fff;--acc:#2f5d8a;
---pt:#1f6f43;--tc:#7a4b12;--sc:#4a3d8f;--tr:#8a2f62;--mi:#b03030;--cu:#555;}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece8e1;--mut:#a59f94;--line:#3a3732;--card:#24221f;--acc:#8ab4e0;
---pt:#6fcf97;--tc:#e0a85a;--sc:#a99ae8;--tr:#e48ab9;--mi:#ff7b7b;--cu:#bbb;}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
-a{color:var(--acc)} nav{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:18px;font-size:14px}
-h1{font-size:1.5rem;margin:.2em 0} h2{font-size:1.2rem;margin-top:1.8em;border-bottom:1px solid var(--line);padding-bottom:4px} h3{font-size:1.05rem;margin:.2em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
-.orig{font-size:1.15rem;line-height:1.9;font-family:"Noto Serif TC","Songti TC",serif}
-.mut{color:var(--mut);font-size:.88rem} .small{font-size:.85rem}
-.b{display:inline-block;border-radius:999px;padding:0 8px;font-size:.75rem;line-height:1.6;border:1px solid currentColor;margin-right:4px;white-space:nowrap}
-.L-primary_text{color:var(--pt)} .L-tradition_commentary{color:var(--tc)} .L-scholarly{color:var(--sc)}
-.L-translation{color:var(--tr)} .L-model_inference{color:var(--mi)} .L-curator{color:var(--cu)}
-.S-explicit{color:var(--pt)} .S-interpretive{color:var(--tc)} .S-contested{color:var(--sc)} .S-unsupported,.S-undetermined{color:var(--mi)}
-.el{border-left:3px solid var(--line);padding:4px 0 4px 10px;margin:8px 0}
-.q{font-family:"Noto Serif TC",serif;background:rgba(127,127,127,.09);padding:1px 5px;border-radius:4px}
-.lbl{font-weight:600;font-size:.82rem;color:var(--mut);text-transform:none;margin-top:10px}
-table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
-details{margin:8px 0} summary{cursor:pointer;color:var(--acc)}
-.warn{color:var(--mi)} .ok{color:var(--pt)}
-.grid2{display:grid;grid-template-columns:1fr;gap:10px} @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
-.doc blockquote{border-left:3px solid var(--line);margin:8px 0;padding:2px 12px;color:var(--mut)} .doc code{background:rgba(127,127,127,.12);padding:0 4px;border-radius:4px;font-size:.88em} .doc li{margin:2px 0} .doc table{margin:10px 0} .doc hr{border:0;border-top:1px solid var(--line);margin:24px 0} .doc{overflow-wrap:anywhere}
-pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
-.R-equivalent{color:var(--pt)} .R-partial_overlap{color:var(--acc)} .R-complementary{color:var(--sc)} .R-tension,.R-contradiction{color:var(--tc)} .R-undetermined{color:var(--mi)}
-</style>
+<meta name="color-scheme" content="light dark">
+<title>探索 · World Moral Code</title>
+<script>(function(d){d.className=d.className.replace("no-js","js");try{var t=localStorage.getItem("cekb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body><main>
-<nav><a href="index.html">首頁</a><a href="comparisons.html">跨傳統比較</a><a href="failures.html">失敗案例</a><a href="audit.html">稽核與執行紀錄</a><a href="report.html">第一階段報告</a><a href="data-model.html">資料模型</a></nav>
+<body class="explore">
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-head">
+<div class="in">
+<a class="brand" href="index.html">World Moral Code<small>跨文明倫理知識庫</small></a>
+<nav class="modes" aria-label="模式">
+<span class="on" aria-current="true">探索</span><a href="audit-index.html" title="查看原文、詮釋、模型候選與複核紀錄">稽核</a>
 
-<h1>跨文明倫理知識庫（第一階段原型）</h1>
-<p>這個知識庫的目的，是讓人能查證、比較、審閱不同傳統的倫理主張；它不替人判斷善惡，也不比較哪個傳統比較好。</p>
-<div class="card small">
-<b>怎麼讀標記</b><br>
-來源層級：<span class="b L-primary_text">原文</span><span class="b L-tradition_commentary">傳統詮釋</span><span class="b L-scholarly">現代學術</span><span class="b L-translation">譯文詮釋</span><span class="b L-model_inference">模型推論</span><span class="b L-curator">整理者分析</span><br>
-支持程度：<span class="b S-explicit">原文明確</span><span class="b S-interpretive">需詮釋</span><span class="b S-contested">多種解讀</span><span class="b S-unsupported">來源不支持</span><span class="b S-undetermined">無法判定</span><br>
-審閱狀態：目前所有主張都是「AI 代理已審」（由 Claude 依原文與注疏整理），<b>沒有任何一筆經過人工審閱</b>。人工審閱用 <code>python -m cekb review …</code> 記錄後會顯示在卡片上。
+</nav>
+<form class="head-search" action="search.html" method="get" role="search">
+<input type="search" name="q" placeholder="搜尋主張、原文、詮釋…" aria-label="搜尋" value="">
+<button type="submit">搜尋</button>
+</form>
+<button class="theme-btn" id="theme-btn" type="button" aria-label="切換深淺色">深色</button>
 </div>
-<p class="small">收錄：段落 15 · 詮釋 37 · 主張 33 · 跨傳統比較 8 · 失敗案例 7</p>
 
-<h2>論語</h2>
-<table>
-<tr><td><a href="p-analects.02.05.html">論語・為政（孟懿子問孝）</a></td><td class="mut small">conventional 2.5 legge II.5 </td><td class="small">主張 2</td></tr>
-<tr><td><a href="p-analects.02.06.html">論語・為政（孟武伯問孝）</a></td><td class="mut small">conventional 2.6 legge II.6 </td><td class="small">主張 3</td></tr>
-<tr><td><a href="p-analects.02.07.html">論語・為政（子游問孝）</a></td><td class="mut small">conventional 2.7 legge II.7 </td><td class="small">主張 1</td></tr>
-<tr><td><a href="p-analects.02.08.html">論語・為政（子夏問孝）</a></td><td class="mut small">conventional 2.8 legge II.8 </td><td class="small">主張 3</td></tr>
-<tr><td><a href="p-analects.14.36.html">論語・憲問（以德報怨）</a></td><td class="mut small">legge XIV.36 </td><td class="small">主張 2</td></tr>
-<tr><td><a href="p-analects.15.23.html">論語・衛靈公（其恕乎）</a></td><td class="mut small">legge XV.23 </td><td class="small">主張 2</td></tr></table>
+<nav class="site-nav" aria-label="探索">
+<a href="index.html" class="here">首頁</a>
+<a href="topics.html">倫理問題</a>
+<a href="compare.html">跨傳統比較</a>
+<a href="texts.html">原典</a>
+<a href="search.html">搜尋</a>
+<a href="guide.html">怎麼讀</a>
+</nav>
 
-<h2>孟子</h2>
-<table>
-<tr><td><a href="p-mencius.2A.06.html">孟子・公孫丑上（人皆有不忍人之心）</a></td><td class="mut small">conventional 2A6 </td><td class="small">主張 2</td></tr>
-<tr><td><a href="p-mencius.4A.17.html">孟子・離婁上（嫂溺援之以手）</a></td><td class="mut small">conventional 4A17 </td><td class="small">主張 2</td></tr>
-<tr><td><a href="p-mencius.4A.26.html">孟子・離婁上（不孝有三）</a></td><td class="mut small">conventional 4A26 </td><td class="small">主張 3</td></tr>
-<tr><td><a href="p-mencius.6A.10.html">孟子・告子上（魚與熊掌）</a></td><td class="mut small">conventional 6A10 </td><td class="small">主張 1</td></tr></table>
+</header>
+<main id="main">
 
-<h2>馬太福音</h2>
-<table>
-<tr><td><a href="p-matthew.05.10-12.html">馬太福音 5:10–12（為義受逼迫）</a></td><td class="mut small">conventional Matt 5:10–12 </td><td class="small">主張 1</td></tr>
-<tr><td><a href="p-matthew.05.38-42.html">馬太福音 5:38–42（不要與惡人作對）</a></td><td class="mut small">conventional Matt 5:38–42 </td><td class="small">主張 7</td></tr>
-<tr><td><a href="p-matthew.05.43-48.html">馬太福音 5:43–48（要愛你們的仇敵）</a></td><td class="mut small">conventional Matt 5:43–48 </td><td class="small">主張 2</td></tr>
-<tr><td><a href="p-matthew.06.01-04.html">馬太福音 6:1–4（暗中施捨）</a></td><td class="mut small">conventional Matt 6:1–4 </td><td class="small">主張 1</td></tr>
-<tr><td><a href="p-matthew.07.12.html">馬太福音 7:12（金律）</a></td><td class="mut small">conventional Matt 7:12 </td><td class="small">主張 1</td></tr></table>
+<div class="read">
+<h1>不同文明怎樣回答同一個倫理問題？</h1>
+<p class="lead">這裡收錄《論語》《孟子》與《馬太福音》登山寶訓中的倫理主張：每一句都附原文、理由、適用條件，以及不同注釋者的讀法。它不判斷誰對誰錯，只把各家說了什麼、為什麼這樣說、彼此真正的異同整理清楚，讓你自己判斷。</p>
+<form class="search-bar" action="search.html" method="get" role="search">
+<input type="search" name="q" placeholder="例如：孝、仇敵、義、恕、權、ἀγαπᾶτε" aria-label="搜尋">
+<button type="submit">搜尋</button>
+</form>
+<p class="small muted">目前收錄 33 筆主張（21 筆儒家、12 筆基督宗教），來自 15 段原典；8 組比較；全部由 AI 整理、尚無人工審閱。<a href="guide.html">怎麼讀這些標記？</a></p>
+</div>
 
+<h2>從一個倫理問題開始</h2>
+<div class="grid">
 
-<p class="mut" style="margin-top:40px">產生時間 2026-11-17T10:15:06+00:00 · 這是審閱用的靜態頁面，所有內容由 data/ 與 runs/ 產生。</p>
-</main></body></html>
+<a class="card" href="topic-filial.html">
+<div class="tiny muted">孝親與家庭義務</div>
+<h3>孝：子女該怎樣對待父母</h3>
+<p class="small">子女對父母的義務是什麼？做到哪一步才算孝？順從父母就是孝嗎？</p>
+<div class="tiny muted">儒家 12 筆・比較 2 組</div>
+</a>
+
+<a class="card" href="topic-responding-to-wrong.html">
+<div class="tiny muted">如何對待敵對者</div>
+<h3>怎樣回應傷害你、敵視你的人</h3>
+<p class="small">有人傷害你、與你結怨、甚至迫害你時，應該怎樣回應？要回報、要公正，還是要愛？</p>
+<div class="tiny muted">儒家 2 筆・基督宗教 9 筆・比較 2 組</div>
+</a>
+
+<a class="card" href="topic-reciprocity.html">
+<div class="tiny muted">互惠與推己及人</div>
+<h3>推己及人：用自己的感受衡量怎樣待人</h3>
+<p class="small">能不能用「我希望／不希望別人怎樣對我」來決定怎樣對待別人？互惠夠不夠？</p>
+<div class="tiny muted">儒家 3 筆・基督宗教 2 筆・比較 2 組</div>
+</a>
+
+<a class="card" href="topic-righteousness-cost.html">
+<div class="tiny muted">正義與生命</div>
+<h3>為了義，可以付出多少代價</h3>
+<p class="small">當堅持正義會讓自己受苦、受迫害甚至喪命時，應該怎麼看？</p>
+<div class="tiny muted">儒家 1 筆・基督宗教 1 筆・比較 1 組</div>
+</a>
+
+<a class="card" href="topic-inner-outer.html">
+<div class="tiny muted">動機與外在行為</div>
+<h3>內心與外在行為：只做對的事就夠了嗎</h3>
+<p class="small">一件看起來正確的行為，如果缺了某種內在態度或動機，還算數嗎？</p>
+<div class="tiny muted">儒家 3 筆・基督宗教 3 筆・比較 1 組</div>
+</a>
+
+<a class="card" href="topic-rules-exceptions.html">
+<div class="tiny muted">規則與例外（經與權）</div>
+<h3>規則與例外：什麼時候可以不照常規</h3>
+<p class="small">一般規則在什麼情況下可以有例外？由誰、依什麼判斷？</p>
+<div class="tiny muted">儒家 4 筆・基督宗教 2 筆</div>
+</a>
+
+<a class="card" href="topic-moral-source.html">
+<div class="tiny muted">道德的根據</div>
+<h3>道德從哪裡來：人性、本心，還是效法神</h3>
+<p class="small">我們為什麼會、也為什麼應該向善？根據在人的本性裡，還是在神的樣子裡？</p>
+<div class="tiny muted">儒家 3 筆・基督宗教 2 筆・比較 1 組</div>
+</a>
+
+</div>
+
+<h2>比較閱讀：兩種傳統真正的異同</h2>
+<p class="section-note">每組比較都分開回答：兩邊在回答什麼問題、真正共享什麼、哪些只是看起來相似、理由和世界觀哪裡不同、哪些說法目前不能成立。</p>
+<div class="grid">
+
+<a class="card" href="compare-rel.golden-rule.html">
+<div><span class="b R-partial_overlap">部分重疊</span><span class="b fill">暫定</span></div>
+<h3>己所不欲，勿施於人（恕） ↔ 金律：你們願意人怎樣待你們，也要怎樣待人</h3>
+<p class="small">決定怎樣對待別人時，能不能以「自己希望或不希望別人怎樣對待自己」作為標準？</p>
+</a>
+
+<a class="card" href="compare-rel.injury-kindness.html">
+<div><span class="b R-tension">張力</span><span class="b fill">暫定</span></div>
+<h3>以直報怨，以德報德 ↔ 要愛仇敵，為逼迫你們的人禱告</h3>
+<p class="small">對與自己有怨、敵視甚至逼迫自己的人，應該怎樣回應？</p>
+</a>
+
+<a class="card" href="compare-rel.righteousness-over-life.html">
+<div><span class="b R-contested">有爭議：只有主題相近／部分重疊／互補</span></div>
+<h3>舍生取義 ↔ 為義受逼迫的人有福，要歡喜</h3>
+<p class="small">「舍生取義」與「為義受逼迫的人有福」是同一種立場嗎？</p>
+</a>
+
+</div>
+<p><a href="compare.html">全部 8 組比較 →</a></p>
+
+<h2>從原典進入</h2>
+<div class="grid">
+
+<a class="card" href="texts.html#analects"><h3>論語</h3><p class="small muted">6 段・13 筆主張</p></a>
+
+<a class="card" href="texts.html#mencius"><h3>孟子</h3><p class="small muted">4 段・8 筆主張</p></a>
+
+<a class="card" href="texts.html#matthew"><h3>馬太福音</h3><p class="small muted">5 段・12 筆主張</p></a>
+
+</div>
+
+<div class="mode-banner" style="margin-top:2rem">想查證來源、看模型原始輸出與每一輪複核紀錄？切換到 <a href="audit-index.html">稽核模式</a>。</div>
+
+</main>
+<footer class="foot">
+所有主張由 AI 代理依原文與注疏整理，經多輪 AI 獨立複核，<b>尚無人工審閱</b>。這裡整理的是各傳統說了什麼、理由是什麼；哪些值得採納，由你自己判斷。
+<br>產生時間 2026-11-17T12:00:42+00:00 · 由 data/ 與 runs/ 產生 · 原始碼 commit f058f51
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

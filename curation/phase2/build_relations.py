@@ -490,17 +490,26 @@ REASONS = {
 
 
 def blind_v2() -> dict[str, list[dict]]:
+    """Blind results, attributed to the model through the journal's started-entry labels
+    ('opus:<rel>' / 'sonnet:<rel>'), joined on agentId."""
+    lines = [json.loads(ln) for ln in BLIND.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    label_of = {o["agentId"]: o["label"] for o in lines if o.get("type") == "started"}
+    model = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
     out = defaultdict(list)
-    for ln in BLIND.read_text(encoding="utf-8").splitlines():
-        o = json.loads(ln)
+    for o in lines:
         if o.get("type") != "result" or not o.get("result"):
             continue
         r = o["result"]
+        lab = label_of[o["agentId"]]
+        assert lab.endswith(":" + r["relation_id"]), (lab, r["relation_id"])
         dims = {k: r[k]["value"] for k in ("comparability", "normative_overlap", "compatibility", "complementarity",
                                             "justification_relation")}
-        assessor = "claude-sonnet-5-5" if "sonnet" in o.get("key", "") else "claude-opus-5-5"
-        out[r["relation_id"]].append({"assessor": assessor, "dimensions": dims, "derived_label": derive_label(
-            {k: {"value": v} for k, v in dims.items()}), "summary_zh": r["summary_zh"]})
+        out[r["relation_id"]].append({"assessor": model[lab.split(":", 1)[0]], "agent_id": o["agentId"],
+                                      "dimensions": dims,
+                                      "derived_label": derive_label({k: {"value": v} for k, v in dims.items()}),
+                                      "summary_zh": r["summary_zh"]})
+    for rid in out:
+        out[rid].sort(key=lambda x: x["assessor"])
     return out
 
 
