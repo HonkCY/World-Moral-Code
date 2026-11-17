@@ -79,6 +79,8 @@ def _check_evidence(kb: KB, ev: dict) -> tuple[bool, str]:
     if "segment_id" in ev:
         if ev["segment_id"] not in kb.segments:
             return False, f"unknown segment {ev['segment_id']}"
+        if ev.get("role") == "commentary":
+            return contains_verbatim(kb.segment_commentary(ev["segment_id"]), q), f"in {ev['segment_id']} commentary"
         roles = [ev["role"]] if "role" in ev else ["original", "translation"]
         ok = any(contains_verbatim(kb.segment_text(ev["segment_id"], r), q) for r in roles)
         return ok, f"in {ev['segment_id']} {'/'.join(roles)}"
@@ -110,7 +112,7 @@ def check_claim(kb: KB, claim: dict) -> list[dict]:
         layer, status = sup["layer"], sup["status"]
         has_primary = any("segment_id" in e and e.get("role", "original") in ("original", "translation")
                           for e in sup["evidence"])
-        has_interp = any("interpretation_id" in e for e in sup["evidence"])
+        has_interp = any("interpretation_id" in e or e.get("role") == "commentary" for e in sup["evidence"])
         if status == "explicit" and layer != "primary_text":
             add("error", where, f"`explicit` is reserved for the primary-text layer (got {layer})")
         if status == "explicit" and not has_primary:

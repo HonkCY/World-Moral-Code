@@ -1,1 +1,200 @@
-{"relations": []}
+{
+  "note": "Comparisons between claims. `assessment` is null until someone assesses the pair; unassessed pairs are always shown as `undetermined`. All assessments here are by the AI curator (agent), not human-reviewed. `independent_check` holds blind re-assessments by other agents (see curation/relations_check).",
+  "relations": [
+    {
+      "id": "rel.golden-rule",
+      "a": "clm.an1523.a", "b": "clm.mt0712.a",
+      "question_zh": "「己所不欲，勿施於人」與「你們願意人怎樣待你們，也要怎樣待人」是同一條規範嗎？",
+      "assessment": {
+        "type": "partial_overlap",
+        "rationale_zh": "兩者共享同一個核心結構：以「自己希望／不希望被怎樣對待」作為對待他人的標準。但方向不同：論語是消極的禁止（不要做自己不願受的事），馬太是積極的要求（要做自己希望別人做的事）。積極版要求的行為範圍比消極版大，所以不算真正等價。理由的層次也不同：論語原文只說它可「終身行之」，「推己及物」是朱熹的詮釋；馬太原文自己說這是「律法和先知」的總綱。",
+        "evidence": [
+          {"segment_id": "analects.15.23", "role": "original", "quote": "己所不欲，勿施於人。"},
+          {"segment_id": "matthew.07.12", "role": "translation", "quote": "whatever you desire for men to do to you, you shall also do to them"},
+          {"segment_id": "matthew.07.12", "role": "translation", "quote": "for this is the law and the prophets"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "核心結構", "verdict_zh": "相同：以自我期望為對待他人的標準"},
+          {"dimension_zh": "規範方向", "verdict_zh": "不同：禁止（消極）vs 要求（積極）"},
+          {"dimension_zh": "適用對象", "verdict_zh": "相近：兩者都以「人」泛稱"},
+          {"dimension_zh": "原文給的地位", "verdict_zh": "不同：可終身行之的「一言」vs 律法和先知的總綱"}
+        ],
+        "interpretation_dependent": true,
+        "context_dependent": false,
+        "confidence": "medium",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.injury-kindness",
+      "a": "clm.an1436.a", "b": "clm.mt0543.a",
+      "question_zh": "孔子拒絕「以德報怨」，耶穌要人「愛仇敵」——兩者衝突嗎？",
+      "assessment": {
+        "type": "tension",
+        "rationale_zh": "在同一個問題（如何回應傷害自己的人）上，兩段文字拉往不同方向：孔子明確不採「以德報怨」，主張「以直報怨」；耶穌要人愛仇敵、善待恨你的人，這正接近孔子不採的那種回應。但這不是邏輯矛盾：「直」的內容原文沒有定義，若依朱熹讀為「至公無私」且「怨有不讎」，就不是報復；而「愛仇敵」在不同基督宗教傳統裡也有內在心態與外在行為等不同讀法。所以張力的大小依詮釋而定。",
+        "evidence": [
+          {"segment_id": "analects.14.36", "role": "original", "quote": "以德報怨，何如？"},
+          {"segment_id": "analects.14.36", "role": "original", "quote": "以直報怨，以德報德。"},
+          {"segment_id": "matthew.05.43-48", "role": "translation", "quote": "love your enemies, bless those who curse you, do good to those who hate you"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "對傷害者的回應", "verdict_zh": "不同方向：以直 vs 以愛／善待"},
+          {"dimension_zh": "是否拒絕報復", "verdict_zh": "依詮釋：朱熹讀法下兩者都不報復"},
+          {"dimension_zh": "理由", "verdict_zh": "不同：報德需有分別（論語）vs 效法天父一視同仁（馬太）"}
+        ],
+        "interpretation_dependent": true,
+        "context_dependent": false,
+        "confidence": "medium",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.zhi-inward",
+      "a": "clm.an1436.b", "b": "clm.mt0538.augustine",
+      "question_zh": "換成詮釋層再比一次：朱熹的「直＝至公無私」與奧古斯丁的「內在心態」讀法，關係有沒有改變？",
+      "assessment": {
+        "type": "partial_overlap",
+        "rationale_zh": "到了詮釋層，差距明顯縮小：朱熹的「直」要求對所怨之人好惡一以至公無私、且「怨有不讎」；奧古斯丁把「不抵抗」理解為內在的忍耐與善意，而非特定的外在行為。兩者共同拒絕出於私怨的報復，並把重點放在內在狀態。仍然不同的是：朱熹要求的是「公正」而非「善意」，對有德者與有怨者明確區別回報；奧古斯丁要求對冒犯者懷有善意。這一組示範：同一對文本，換用不同詮釋社群的讀法，比較結果會從「張力」變成「部分重疊」。",
+        "evidence": [
+          {"interpretation_id": "int.an1436.zhuxi.zhi", "quote": "一以至公而無私，所謂直也。"},
+          {"interpretation_id": "int.mt0538.augustine.letter138", "quote": "these precepts pertain rather to the inward disposition of the heart"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "拒絕私怨報復", "verdict_zh": "重疊"},
+          {"dimension_zh": "對冒犯者應有的內在態度", "verdict_zh": "不同：公正無私 vs 忍耐與善意"}
+        ],
+        "interpretation_dependent": true,
+        "context_dependent": false,
+        "confidence": "low",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.righteousness-over-life",
+      "a": "clm.m6a10.a", "b": "clm.mt0510.a",
+      "question_zh": "「舍生取義」與「為義受逼迫的人有福」是同一種立場嗎？",
+      "assessment": {
+        "type": "partial_overlap",
+        "rationale_zh": "共同的核心是：義的分量可以重於自身的安全乃至生命。但規範形式、理由與宣稱後果都不同：孟子給的是價值排序（生與義不可兼得時捨生），理由是人人皆有「所欲有甚於生」之心，不訴諸任何來世賞報；馬太給的是對受逼迫者的祝福與「要歡喜」的勸勉，理由是天上的大賞賜與先知的前例。這正是原始構想要區分的「規範相近但理由不同」。",
+        "evidence": [
+          {"segment_id": "mencius.6A.10", "role": "original", "quote": "二者不可得兼，舍生而取義者也。"},
+          {"segment_id": "mencius.6A.10", "role": "original", "quote": "非獨賢者有是心也，人皆有之"},
+          {"segment_id": "matthew.05.10-12", "role": "translation", "quote": "Blessed are those who have been persecuted for righteousness’ sake"},
+          {"segment_id": "matthew.05.10-12", "role": "translation", "quote": "for great is your reward in heaven."}
+        ],
+        "dimensions": [
+          {"dimension_zh": "核心立場", "verdict_zh": "重疊：義重於自身安全／生命"},
+          {"dimension_zh": "規範形式", "verdict_zh": "不同：價值排序 vs 祝福與勸勉"},
+          {"dimension_zh": "理由", "verdict_zh": "不同：人性中的本心 vs 天上的賞賜與先知前例"},
+          {"dimension_zh": "宣稱後果", "verdict_zh": "不同：失其本心（品格）vs 天國與賞賜（超自然）"}
+        ],
+        "interpretation_dependent": false,
+        "context_dependent": false,
+        "confidence": "medium",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.inner-over-outward",
+      "a": "clm.an0207.a", "b": "clm.mt0601.a",
+      "question_zh": "「孝不止於能養，必須有敬」與「行善不要為了給人看」有什麼關係？",
+      "assessment": {
+        "type": "complementary",
+        "rationale_zh": "兩者都主張：外在行為本身不足以構成德行，內在狀態才是關鍵。但它們處理的是不同面向：論語談的是對受奉養者的態度（要有敬，而且據 2.8 要表現在臉色上）；馬太談的是行善的動機與觀眾（不要為了得人的榮耀，所以要在暗中）。兩者沒有共享同一條規範內容，但彼此相容、可以互相補充，所以歸為互補。",
+        "evidence": [
+          {"segment_id": "analects.02.07", "role": "original", "quote": "不敬，何以別乎？"},
+          {"segment_id": "matthew.06.01-04", "role": "translation", "quote": "Be careful that you don’t do your charitable giving before men, to be seen by them"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "外在行為是否足夠", "verdict_zh": "兩者都說不夠"},
+          {"dimension_zh": "關注的內在面向", "verdict_zh": "不同：對人的態度（敬）vs 行善的動機（不求人見）"},
+          {"dimension_zh": "可見性", "verdict_zh": "相反但不衝突：論語的敬要表現在臉色上；馬太要求施捨不讓人看見——兩者的「觀眾」不同"}
+        ],
+        "interpretation_dependent": false,
+        "context_dependent": true,
+        "confidence": "low",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.ren-agape",
+      "a": "clm.m2a6.a", "b": "clm.mt0543.a",
+      "question_zh": "孟子的「擴充惻隱之心（仁之端）」與耶穌的「要愛仇敵」可以對齊嗎？",
+      "assessment": {
+        "type": "undetermined",
+        "rationale_zh": "無法可靠判定。兩者表面上都屬於「對他人的仁愛」，但對齊所需的條件都不成立：（1）範圍：孟子 2A6 談的是對受苦者（孺子將入於井）的不忍之心，沒有談到仇敵；耶穌的重點正是仇敵。（2）根據：孟子訴諸人人本有的四端；馬太訴諸效法天父。（3）概念：「仁」與「愛」（ἀγαπᾶτε）的概念邊界，需要比本 pilot 更大的語料（例如孟子對愛有差等的討論）才能判斷，而那些段落不在本輪語料中。原始構想文件本身也提醒「仁」與「愛」不能未經分析就視為同一概念。所以這裡不給重疊、互補或張力的判斷。",
+        "evidence": [
+          {"segment_id": "mencius.2A.06", "role": "original", "quote": "今人乍見孺子將入於井，皆有怵惕惻隱之心。"},
+          {"segment_id": "matthew.05.43-48", "role": "translation", "quote": "love your enemies"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "對象範圍", "verdict_zh": "無法比較：2A6 未談仇敵"},
+          {"dimension_zh": "根據", "verdict_zh": "不同：人性本有 vs 效法天父"},
+          {"dimension_zh": "概念對齊", "verdict_zh": "語料不足，無法判定"}
+        ],
+        "interpretation_dependent": true,
+        "context_dependent": true,
+        "confidence": "high",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.no-blind-obedience",
+      "a": "clm.an0205.b", "b": "clm.m4a26.b",
+      "question_zh": "（傳統內部、跨詮釋社群）朱熹讀論語「無違」與趙岐列「三不孝」，對「順從父母」的看法一致嗎？",
+      "assessment": {
+        "type": "partial_overlap",
+        "rationale_zh": "兩個不同的詮釋社群在同一點上收斂：朱熹說「無違」不是「從親之令」；趙岐把「阿意曲從，陷親不義」列為第一種不孝。兩者都否認盲目順從等於孝。但範圍不同：趙岐的三不孝還包括不仕、無後，朱熹的「無違」則以禮為準、涵蓋生事死葬祭。",
+        "evidence": [
+          {"interpretation_id": "int.an0205.zhuxi.fanchi", "quote": "而以從親之令為孝"},
+          {"interpretation_id": "int.m4a26.zhaoqi", "quote": "謂阿意曲從，陷親不義，一也"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "盲目順從是否為孝", "verdict_zh": "一致：都說不是"},
+          {"dimension_zh": "孝的其餘內容", "verdict_zh": "不同"}
+        ],
+        "interpretation_dependent": true,
+        "context_dependent": false,
+        "confidence": "medium",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    },
+    {
+      "id": "rel.marong-jiushuo",
+      "a": "clm.an0206.b", "b": "clm.an0206.c",
+      "question_zh": "（傳統內部、跨詮釋社群）馬融說與朱熹所記「舊說」是同一個讀法嗎？",
+      "assessment": {
+        "type": "equivalent",
+        "rationale_zh": "規範內容相同：子女不做不義之事，讓父母唯一的擔憂只剩疾病。措辭不同（「不妄為非」vs「不以其陷於不義為憂」），但對象、條件與規範方向一致。這是本 pilot 中唯一一組判為「真正等價」的配對，而且是同一傳統內的兩個社群；跨傳統的配對沒有任何一組達到等價的標準。兩筆紀錄仍各自保存，不合併——等價是兩筆紀錄之間的關係，不是把其中一筆刪掉的理由。",
+        "evidence": [
+          {"interpretation_id": "int.an0206.marong", "quote": "言孝子不妄爲非唯疾病然後使父母憂"},
+          {"interpretation_id": "int.an0206.jiushuo", "quote": "人子能使父母不以其陷於不義為憂，而獨以其疾為憂，乃可謂孝。"}
+        ],
+        "dimensions": [
+          {"dimension_zh": "規範內容", "verdict_zh": "相同"},
+          {"dimension_zh": "措辭", "verdict_zh": "不同（「不妄為非」較廣，「陷於不義」較具體）"}
+        ],
+        "interpretation_dependent": false,
+        "context_dependent": false,
+        "confidence": "medium",
+        "assessed_by": "agent:claude-opus-5-5",
+        "date": "2026-11-17"
+      },
+      "independent_check": null
+    }
+  ]
+}
