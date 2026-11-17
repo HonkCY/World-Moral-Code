@@ -1,8 +1,51 @@
 # World Moral Code：探索性研究報告
 
-> 狀態：撰寫中（骨架）
+> 2026-11-17。這是一份探索性調查，目的在判斷「系統性蒐集、形式化並比較人類規範體系」這個構想值不值得投入。
 
 ## 0. 摘要
+
+### 結論
+
+照原始構想的做法，**不建議投入**。原始做法是：蒐集各體系的規範 → 用共同的 Conditional Norm 表示 → 比較 coverage、density、complexity、conflicts。
+
+不過，其中有四個收窄的版本，有實質的研究價值，而且可行（第 9 節）。
+
+### 主要證據
+
+1. **共同表示只對「法典文類」大致可行。**
+   - 15 張刻意納入難例的紀錄卡中，CN 成功 4 張、部分 8 張、失敗 3 張。
+   - 成功與否取決於文類（法典，相對於德性對話、講道勸勉、風險溝通），**不取決於宗教或世俗**。
+   - 成功的卡也大量依賴詮釋層，所以資料的單位必須是「詮釋社群 × 文本 × 語料層」（7.1）。
+2. **以條數為基礎的比較指標站不住。**
+   - 同一段十誡，依切分規則不同，可以數出 10 到 29 條；「每節幾條規範」相差 3.6 倍（7.2.1）。
+   - 各傳統自己也承認條數是約定：塔木德把 613 誡依次化約到 1 條；各部派戒本從 218 到 263 條；連古蘭經的總節數都有五種說法（7.2.2）。
+   - density、每條規範的 complexity、衝突數，跨體系都沒有意義。可以辯護的只有：分層的有無編碼，以及結構特徵（7.2.4）。
+3. **表示格式本身不新。**
+   - Institutional Grammar、LegalRuleML、臨床指引的 BRIDGE-Wiz，都已經有幾乎同構的欄位。
+   - 比較宗教倫理學在 1978 年就試過形式化的比較，後來因為方法上的批評而轉向（2、3）。
+4. **大多數跨體系「衝突」，在把適用條件寫清楚之後就消失了。**
+   - 各傳統大多內建豁免與優先規則，實務上也已經有橋接文件（例如糖尿病與齋月的指引）。
+   - 真正難處理的是兩種：deontic 類型不一致（義務對風險資訊），以及資源上的可行性（7.4，附錄 B）。
+5. **既有資料與工具的狀況。**
+   - 既有的道德規範資料集，沒有一個以宗教文本為來源，也沒有一個記錄權威出處或罰則。
+   - 自動抽取在「誰」與「罰則」這兩個比較最需要的欄位，表現最差（2.4、8.2）。
+
+### 值得投入的方向（第 9.2、11 節）
+
+- **A. 規範體系的結構類型學**：比較各傳統怎麼處理條件、例外、優先、補救、豁免、心理狀態、角色、權威。
+- **B. 宗教實踐 × 醫療建議的情境式衝突分析**：先從齋月與糖尿病這類有限的領域開始。
+- **C. 宗教補救義務的形式化**：研究支線讀到的文獻中，沒有找到先例。
+- **D. 個體化政策的方法論研究。**
+
+**第一步**是一個 2–3 週規模的信度前測。如果連單元化的信度都達不到，就應該停在質性比較。
+
+### 限制
+
+- 單一編碼者，立意樣本。
+- 部分來源只讀到摘要；非英語的學術文獻沒有系統搜尋。
+- 研究後段搜尋配額用盡。
+
+詳見附錄 D。
 
 ## 1. 研究問題、範圍與名詞
 
@@ -67,9 +110,202 @@
 
 ## 2. 文獻地圖
 
+本節分六個區塊整理相關研究。每個區塊說明它對本構想的用處與限制。證據等級沿用 1.3 的定義，書目見附錄 C，細節見 `notes/01`–`07`。
+
+### 2.1 形式基礎：義務邏輯、規範體系與衝突理論（notes/01）
+
+- **標準義務邏輯（SDL）處理不了「違反後的次級義務」**（contrary-to-duty），例如 Chisholm 悖論。
+  - LogiKEy 論文舉了一個 GDPR 的例子：用 SDL 推論，甚至會推出「有義務殺死 Mary」（V1）。
+- **可用的替代方案**：二元義務邏輯、帶一致性約束的 input/output logic、defeasible deontic logic（Governatori 等）、Horty 的優先預設、ASPIC+ 論證框架。
+- **補救鏈**：Governatori & Rotolo 2006 的 ⊗ 運算子，以及 LegalRuleML 的 reparation 構件，都可以表示補救鏈（V1）。
+- **違反與例外的區別**：Prakken & Sergot 指出，被違反的義務仍然有效，被例外排除的義務則根本不適用（V1）。本報告 5.5 據此修正了記法。
+- **規範體系理論**：
+  - Alchourrón & Bulygin 1971：把規範體系視為演繹閉包，處理缺口與一致性（V2）。
+  - von Wright：區分規範與規範表述（V1，經 notes/07）。
+  - Hohfeld：法律關係有方向性。
+- **衝突的定義與類型學**：
+  - Jenks 的狹義定義、Kelsen 與 Vranes 2006 的廣義定義（V1）。
+  - Hill 1987 的功能論（部分 V3）。
+  - SEP《Moral Dilemmas》，包括 Marcus 1980 的一致性判準（V1）。
+- **資源型衝突沒有成熟的形式工具。** Porello & Troquard 是負面結果（V1）。
+- **單一傳統的形式化**：
+  - **Mīmāṃsā** 是最深入的系列（Ciabattoni、Freschi、Lellmann、van Berkel 等，V1）。
+    - 義務、禁止、建議必須是獨立的原語，許可只能以例外的形式出現。
+    - 衝突用特殊性（specificity）來消解。
+    - 三位註釋者需要三套邏輯。
+    - 作者明說沒有現成框架能 "out of the box" 使用。
+  - **Talmud**：以直覺主義邏輯為底，衝突靠拉比中介消解（Abraham, Gabbay & Schild 2011，V2）。
+  - **伊斯蘭**：早期分析了五種判定，但明確略去「旅行免齋」這類豁免（notes/01，V1）。
+  - **Olson et al. 2024**：只處理單一規範理論（V1）。
+  - **佛教戒律與儒家禮**：沒有找到任何形式化（負面結果）。
+- **研究支線的結論**：共同的**資料表示**看起來可行，但共同的**推論邏輯**不可行，因為各傳統需要的底層邏輯與衝突規則不同。可行的路線是 LogiKEy 式的多邏輯並存。
+
+### 2.2 規範表示與抽取（notes/02）
+
+- **Institutional Grammar**（Crawford & Ostrom 1995 的 ADICO；IG 2.0 由 Frantz & Siddiki 提出）
+  - 和 CN 幾乎同構，而且收入了構成性陳述、Purpose 脈絡，並把 deontic 視為連續體（V1）。
+  - 人工編碼只報告百分比一致率。
+  - 機器編碼的逐詞準確率是 0.70–0.74；Attribute 的召回率 0.36–0.62，Or-else 只有 0.00–0.22（Rice et al. 2021，V1）。
+- **LegalRuleML**（OASIS 2021）：
+  - 涵蓋 CN 11 個欄位中的 8 個，包括補救鏈、覆寫、權威、司法管轄，以及多種替代詮釋（Alternatives）（V1，部分閱讀）。
+  - 沒有建議級與不鼓勵級，也沒有證據確定性欄位。
+- **Catala**（Merigoux et al. 2021）：用優先預設邏輯表示「一般規則加例外」（V1）。
+- **LLM 抽取**（2025–2026）：
+  - LLM 轉 Defeasible Deontic Logic（Horner et al. 2025）：最佳 F1 0.74，gold standard 只有 22 個片段（V1）。
+  - De Jure：只用 LLM 當裁判，沒有人工 gold standard。
+  - PolicyKG：跨語料表現大幅下降。
+- **沒有找到**任何把宗教或倫理文本抽成 IG、LegalRuleML 或 DDL，並做評估的研究。
+  - 最接近的是 Feder 2025：讓 AI 從古代近東的禁忌清單歸納道德類別。
+
+### 2.3 健康指引的形式化與衝突（notes/02、06）
+
+- **可計算臨床指引**：GLIF、PROforma、Asbru、Arden、GEM、FHIR CPG（Peleg 2013 有回顧）。
+  - 古典模型不表示建議強度。
+  - GEM、BRIDGE-Wiz、FHIR CPG 補上了強度、方向、證據品質與理由。
+- **BRIDGE-Wiz**（Shiffman et al. 2012，V1）把每條建議寫成 WHEN／WHO／OUGHT／DO／TO-WHOM／WHY。**這是和 CN 最接近的既有模板。**
+- **讀者對 deontic 用語的理解差異很大**（Lomotan et al. 2010，V1）：
+  - "must" 的中位數是 100。
+  - "may" 是 37，"may consider" 是 33。
+  - 其他用語的區間大幅重疊。
+- **指引之間的衝突**：
+  - TMR4I（Zamborlini et al. 2016，V1）提出「矛盾、重複、替代」的類型學。
+  - Dumbreck et al. 2015（V1）：糖尿病指引涉及 133 種藥物交互作用，指引裡提到的很少。
+  - Boyd 2005、Yarnall 2003、Østbye 2005（V2）：多重指引在用藥和時間上的負擔。
+- **跨國健康指引比較，是「比較規範文件」的方法先例**（notes/06）：
+  - Herforth et al. 2019（V1）比較了各國的食物導向膳食指南；FAO 資料庫收錄 100 多國。
+  - Kalinowski & Humphreys 2016（V2）比較 37 國的標準杯與低風險飲酒指引。
+  - 各國標準杯的定義從 8 到 20 克不等（CCSA 2023，V1）。
+
+### 2.4 計算倫理與道德資料集（notes/03）
+
+- **綜述**：
+  - Awad et al. 2022（*TICS*，V1）通篇沒有提到宗教，並提醒形式化可能壓抑難以形式化的概念。
+  - Tolmeijer et al. 2020（V1）的評語是："one universal and objective moral agent"。
+- **約 19 個道德規範資料集的規範來源只有三種**：群眾撰寫、LLM 合成、問卷調查，而且以英語與美國為主。
+  - 只有 NormBank（Ziems et al. 2023）和 MoralExceptQA（Jin et al. 2022，148 題）把條件或例外做成明確欄位。
+  - **沒有任何資料集記錄權威出處或罰則。**
+- **Clausen et al. 2026**（*NEJLT*，V1）回顧了 45 個資料集，沒有一個以宗教文本為來源。
+- **比較規範文件的方法類比**：
+  - Jobin, Ienca & Vayena 2019（84 份 AI 倫理準則；V1）是 PRISMA 式抽樣，但雙人編碼沒有報告信度係數。
+  - Collective Constitutional AI（Huang et al. 2024，V1）把 1,127 條陳述，由兩人獨立拆成 95 個觀念，再比較兩部憲章的重疊（約 50%）。這是比較兩部規範碼最直接可借用的程序。
+
+### 2.5 宗教文本的計算研究（notes/03）
+
+- **CLRel 2025**（COLING 的宗教文本 NLP 工作坊）的 9 篇論文中，沒有一篇抽取規範；跨經典比較只做到整本書的主題與情感（V1）。
+- **IslamicLegalBench**（2026）涵蓋 7 個法學派，最佳模型正確率 68%、幻覺率 21%。但它是問答評測，不是規範表示（V1）。
+- **業餘專案**：
+  - **jdh33/secular-or-religious**（V1，研究支線直接讀了程式碼與資料）：
+    - 1,073 條，切分單位是經節。
+    - 沒有任何義務結構。
+    - 嵌入分群幾乎重建了來源標籤（v-measure 0.732）。
+  - **「Commandments Across Sacred Texts」**（2026，匿名網路報告）：85 條 × 20 個二元主題；沒有信度檢驗，也沒有釋出資料（V1）。
+  - **Moilanen 2025**：四個宗教的資料集，只讀到 metadata（V2）。
+
+### 2.6 比較倫理、人類學與跨文化資料庫（notes/04）
+
+- **比較宗教倫理學**：
+  - 1978 年以形式化方法起步：Little & Twiss、Green。它們整理「行動指引」及其證成，可說是 CN 的前身。
+  - 之後受到幾種批評：Stout 1980（比較的目的不明）、Stout 1983（holism，應選較大的分析單位）、Twiss（範疇來自西方哲學）。
+  - 這個領域因此轉向歷史、民族誌與對話式的方法（Miller 2023，V1）。
+  - 但 Kelsay 2012 仍說這個領域缺乏分類架構；Lee 2024 把 Little & Twiss 重讀為實用主義。
+- **對規範碼取向的原理性批評**：
+  - Foucault：以規範碼為重的道德 vs 以自我實踐為重的道德（經 Levy 2004 轉引，V1-二手）。
+  - McDowell 1979：道德觀點無法被法典化（V1）。
+  - Dancy 的特殊主義、Walzer 的 thick／thin、倫理人類學（Mattingly & Throop 2018）。
+- **實證研究**：
+  - Curry, Mullins & Whitehouse 2019（V1）：60 個社會的 962 筆觀察中，961 筆對七種合作行為給予正面評價。但 κ = .58，而且文獻量和觀察到的道德數量相關（r = .43）。
+  - Atari et al. 2023（V1）：MFQ-2 的 purity 沒有通過跨群體可比性。
+- **資料庫的教訓**：
+  - Seshat 的道德化神祇論文，因把缺失當成「不存在」而撤稿（Nature 2021，V1）。
+  - DRH 保留專家分歧與四種回答狀態，但沒有信度統計（Slingerland et al. 2023，V1）。
+  - CCP 用 669 個「特徵是否存在」的問題取代條文計數，採兩人獨立編碼再調和（V1）。
+- **全球倫理文件**：1993 年《全球倫理宣言》與 1997 年《人類責任宣言》都是協商產物，不是獨立的收斂證據（Amnesty 1998，V1）。
+- **研究倫理**：CARE 原則（Carroll et al. 2020，V1）。
+
+### 2.7 文獻地圖總表
+
+| 區塊 | 可以借用的 | 主要限制 |
+|---|---|---|
+| 形式基礎 | DDL、I/O logic、補救鏈、優先關係；三層衝突測試；多邏輯並存（LogiKEy） | 沒有單一推論邏輯；資源衝突沒有工具 |
+| 規範表示 | LegalRuleML 的欄位與 Alternatives；IG 2.0 的切分規則與構成性陳述；Catala 的例外結構 | 都為法律設計；德性、理想性、風險缺席；信度與自動化都弱 |
+| 健康指引 | GRADE 強度；BRIDGE-Wiz 模板；TMR4I 衝突類型；跨國指引比較的方法 | 指引的單位與版本會漂移；風險資訊不是指令 |
+| 計算倫理 | NormBank 的條件分類學；MoralExceptQA；CCAI 的比較程序；Jobin 的抽樣 | 規範來源是群眾或 LLM，不是權威文本；以英語與美國為主 |
+| 宗教文本計算 | 原文 API（Sefaria、SuttaCentral、古蘭經 API、CBETA） | 沒有規範抽取研究；業餘專案只測到文體 |
+| 比較倫理與資料庫 | CCP 的特徵編碼；DRH 保存分歧；缺失與不存在分開編碼 | 規範碼取向的原理性批評；信度與文獻量偏誤 |
+
 ## 3. 最接近的既有研究與新穎性評估
 
+### 3.1 特徵矩陣
+
+圖例：✓ 有　△ 部分　✗ 沒有　? 未能確認
+
+| 研究或資源 | 跨傳統 | 權威文本為來源 | 條件式結構 | 例外／優先 | 衝突分析 | 含健康指引 | 單元化或編碼信度 |
+|---|---|---|---|---|---|---|---|
+| jdh33/secular-or-religious（2025） | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| 「Commandments Across Sacred Texts」（2026） | ✓ | ✓ | ✗（20 個二元主題） | ✗ | ✗ | ✗ | ✗ |
+| Moilanen 2025 資料集 | ✓ | ✓ | ? | ? | ? | ✗ | ? |
+| Feder 2025 | △（古代近東） | ✓ | ✗ | ✗ | ✗ | ✗ | ? |
+| Curry et al. 2019 | ✓（60 個社會） | ✗（民族誌） | ✗（只編好／壞） | ✗ | ✗ | ✗ | ✓（κ = .58） |
+| Little & Twiss 1978 | ✓（3 個案例） | ✓ | △ | ? | ✗ | ✗ | ✗ |
+| Mīmāṃsā／Talmud 的形式化 | ✗（單一傳統） | ✓ | ✓ | ✓ | ✓ | ✗ | — |
+| LegalRuleML／IG 2.0 | ✗（法律、政策） | ✓ | ✓ | ✓ | △ | ✗ | IG：只有一致率 |
+| BRIDGE-Wiz／TMR4I | ✗（臨床） | ✓ | ✓ | ✓ | ✓（TMR4I） | ✓ | — |
+| NormBank／MoralExceptQA | ✗ | ✗（群眾） | ✓／△ | △／✓ | ✗ | ✗ | △ |
+| Jobin 2019／CCAI 2024 | ✗（AI 倫理） | ✓（文件） | ✗（原則） | ✗ | ✗ | ✗ | △ |
+| Comparative Constitutions Project | ✓（各國） | ✓ | ✗（特徵有無） | ✗ | ✗ | ✗ | ✓ |
+| DRH | ✓（宗教） | ✗（專家回答） | ✗ | ✗ | ✗ | ✗ | ✗ |
+| IDF-DAR 2021 | ✗（單一傳統 × 醫療） | ✓ | ✓（風險分級） | ✓ | △（實務） | ✓ | — |
+
+### 3.2 新穎性判斷
+
+1. **組合是新的。** 本次沒有找到任何研究，同時具備以下全部：跨傳統、以權威文本為來源、條件式結構、例外與優先、衝突分析、納入健康指引。
+2. **組件都不新。**
+   - 表示格式：IG、LegalRuleML、BRIDGE-Wiz。
+   - 單一傳統的形式化：Mīmāṃsā、Talmud。
+   - 跨文化的道德編碼：Curry et al.、DRH。
+   - 規範文件的比較：CCP、Jobin、CCAI。
+   - 指引衝突偵測：TMR4I。
+3. **樸素的作法已經有人做過，結果不理想。** 業餘專案用經節為單位、用嵌入向量比較，量到的是文體（jdh33）。
+4. **學術界嘗試過形式化比較，後來轉向。** 這個組合之所以少見，部分原因是已知的障礙（第 9.1 節），不全然是沒有人想到。
+5. **搜尋範圍的限制**：
+   - 研究後段 WebSearch 配額用盡。
+   - 非英語的學術文獻（阿拉伯文、希伯來文、中文、日文的宗教法學與倫理學研究）沒有系統搜尋。
+   - 法律資訊學裡可能有本次漏掉的工作。
+
+   所以第 1 點是「缺乏證據」，不是「證明不存在」。
+
+**對新穎性的整體評價**：完整構想的新穎性高，但新穎的一部分恰恰是因為它難以成立。比較可辯護的新穎貢獻，在第 9.2 節列出的收窄版本，特別是：
+
+- 跨傳統的**結構特徵**比較。
+- 宗教補救義務的形式化。
+- 宗教豁免條件與醫療風險分級的可計算對應。
+
 ## 4. 資料來源盤點
+
+細節（URL、版本、授權原文）見 `notes/05a` §3、`notes/05b` §3、`notes/06`。
+
+| 體系 | 主要來源 | 程式化取用 | 授權 | 注意事項 |
+|---|---|---|---|---|
+| 猶太教 | Sefaria | JSON API，不需金鑰；另有 GitHub 匯出 | **每部文本各自授權**（PD、CC0、CC-BY、CC-BY-SA、CC-BY-NC） | 採希伯來分節；預設版本可能變動，引用時要固定版本；Koren 英譯的粗體與非粗體要保留 |
+| 伊斯蘭 | Tanzil；Quran.com API v4；alquran.cloud；Quranic Arabic Corpus | txt 下載；JSON API | Tanzil 為 CC BY 3.0 加「不得修改」；Corpus 為 GNU；多數譯本與經注的授權未查明 | 同一譯本在不同 API 上文字不同；經注依經節群組回傳 |
+| 伊斯蘭 | sunnah.com；GitHub 上的開放聖訓語料 | API 要申請金鑰 | 未查明；repo 授權不一定涵蓋譯文 | 多套編號並存；同一號碼下有 a／b／c 等異傳；英譯常加括號補充 |
+| 基督宗教 | WEB（公有領域）；SBLGNT（CC BY 4.0）；STEPBible（CC BY 4.0）；Vatican.va | JSON API（bible-api.com）；原始檔 | CCC 為 LEV 版權；教會法典英文頁沒有版權字樣 | SBLGNT 的授權在兩處說法不一致；CCC 與《綱要》措辭不同 |
+| 上座部佛教 | SuttaCentral（bilara-data）；VRI CST4 XML；dhammatalks（BMC） | 分段 JSON API；UTF-16LE XML | 譯文 CC0；CST4 未查明；BMC 為 CC BY-NC 4.0 | 拼寫系統不同（ṁ 對 ṃ）；BMC 持續修訂 |
+| 漢傳佛典 | CBETA | API（JSON 內含 HTML） | CC BY-NC-SA 4.0 | 限非營利使用 |
+| 印度教／瑜伽 | GRETIL；archive.org（Woods 1914、Bühler 1886） | HTML／TEI；OCR 文字 | 依檔案而異；舊譯本為公有領域 | Manu 的 TEI 只有 1–8 章；OCR 有錯字；疏與註混排 |
+| 耆那教 | jainqq.org（Jain eLibrary 鏡像） | 頁面文字（OCR） | 頁腳 "For Personal & Private Use Only"；個別書另有聲明 | 白衣派與天衣派編次不同；Tatia 1994 譯本沒有取得 |
+| 錫克教 | SGPC 官方英文 PDF；BaniDB API | PDF **沒有文字層**；BaniDB 程式碼為 MIT | SGPC 沒有授權聲明 | Article 編號是英譯者自訂的；旁遮普文原文沒有讀 |
+| 儒家／道教 | 中文維基文庫；Kanripo（《正統道藏》涵芬樓本）；ctext.org | MediaWiki API；GitHub 文字檔；**ctext API 需要金鑰** | 維基文庫為 CC BY-SA 4.0；Kanripo 未查明；ctext 禁止爬取 | 已發現轉錄錯誤（衍字、異文） |
+| 世俗哲學 | Gert 1989（WMU ScholarWorks，經 Wayback 取得）；Kant 1797（Abbott 譯） | PDF | 未查明；Abbott 譯本推定為公有領域 | 原站回應 403；Gert 2004 原書沒有取得 |
+| 公共衛生 | WHO IRIS；CCSA；gov.uk；JCSM；dietaryguidelines.gov；WMA；FAO | PDF／HTML | WHO 2020 為 CC BY-NC-SA 3.0 IGO；舊指引保留所有權利；其他多為版權所有 | 版本與更正頻繁（2025、2026 都有修訂）；IDF 網站無法連線 |
+| 既有資料集 | Social Chemistry、NormBank、MoralExceptQA、Delphi 等 | 多在 GitHub 或 Hugging Face | 依資料集而異（notes/03） | 規範來源不是權威文本 |
+
+**盤點的結論**
+
+1. **主要經典的程式化取用已經相當成熟**（Sefaria、古蘭經 API、SuttaCentral、CBETA）。錫克教與中文典籍則有明顯障礙：官方 PDF 沒有文字層、ctext 需要金鑰。
+2. **授權高度分散。** 可以自由散布的資料集，會偏向舊的公有領域譯本，因此產生「授權驅動的詮釋偏誤」（8.3）。
+3. **「原文」常常不是單純的原文。** 譯文的方括號、節譯本、傳述者的話、編者的解說，都需要逐條人工判讀層次。
+4. **健康指引容易取得，但版本變動快。** 引用時必須記錄版本日期與擷取日期。
 
 ## 5. Pilot 設計
 
@@ -1595,6 +1831,337 @@ z:  (開車 ∨ 操作機械 ∨ …) ⇒ 「零飲酒最安全」              
 
 ## 附錄 B：衝突案例細節
 
+每個案例都依 7.4.2 的四個步驟分析：0 主體處境 → 1 適用層 → 2 邏輯層 → 3 可行層。分析與判定屬於【本報告推論】；引用的原文與數據都標了出處。
+
+### C1｜齋月齋戒 × 糖尿病醫療建議
+
+- **主體處境**：成年穆斯林，患有糖尿病，同時接受醫療照護。
+- **規範**
+  - 卡 1 的 r1：O（齋戒）。r2：生病 ⇒ P（不齋戒）。r3：豁免後補齋。
+  - 伊本・凱西爾英文節譯注 2:185："ill persons who are unable to fast or fear harm by fasting … are all allowed to break the fast"（L1，V1）。
+  - IDF-DAR 2021 摘要（V2）：齋戒對 "all healthy Muslims from the age of puberty" 是義務；"some people with diabetes, can be exempted from fasting, many will fast anyway"；指引是要給 "the people with diabetes who choose to fast" 提供建議。
+  - NHSGGC 改編的舊版分層表（V1-二手）：
+    - very high risk："Advise MUST NOT fast"
+    - high risk："Advise should NOT fast"
+    - 註："The decision to fast is a personal decision"
+- **步驟 1（適用層）**
+  - 醫療風險分級，實際上把宗教豁免中的「生病」條件變成了可操作的標準。
+  - 對高風險患者：宗教端是 P（可以不齋戒），醫療端是建議不齋戒。兩者方向一致，**沒有衝突**。
+- **步驟 2（邏輯層）**：條件寫明之後，沒有任何一對 O 和 F 同時適用。本次也沒有找到「生病仍有義務齋戒」的法學立場。
+- **步驟 3（可行層）**：對選擇齋戒的中低風險患者，問題在於用藥時間與飲食安排能否配合。IDF-DAR 這類指引的目的，正是讓兩者可以同時遵守。
+- **結論**
+  - 這是表面衝突，在適用層就消解了。剩下的是個人選擇與醫療建議之間的張力，不是規範與規範的衝突。
+  - 需要注意：橋接文件本身也有爭議。NHSGGC 指出 2021 年的計分制 "is not evidence based or validated"（V1-二手）。
+- **計算可以補什麼**：把醫療風險分數和各法學派別對「生病」的條件，做成明確、可檢驗的對應。這需要詮釋社群索引，本次沒有做。
+
+### C2｜安息日 × 救命
+
+- **主體處境**：守安息日的猶太人，遇到有人陷入生命危險。
+- **規範**
+  - 卡 3 的 r1：F（工作），「工作」包含 39 類。
+  - r3：O（救命），包括危險不確定的情況（Yoma 85b；Mishnah Yoma 8:6，V1）。
+- **步驟 1（適用層）**：兩條同時適用。傳統自身的後設規則（救命優先）決定了優先順序，屬於「傳統內可消解」。
+- **觀察**
+  - **優先規則本身也有推導史。** Yoma 85a–b 列出好幾種推導。Shmuel 的「人遵行就必因此活著，而不是因此而死」之所以被認為最好，是因為它也涵蓋不確定的危險。
+  - 這說明，一個體系的衝突消解機制，本身就是值得比較的結構特徵。
+  - 對照卡 7：律對病比丘不免除非時食，而是開放另一類可食之物。兩者的後設規則類型不同：一個是「優先」，一個是「替代」。
+
+### C3｜說謊禁令的例外 × 醫師的知情同意義務
+
+- **主體處境**：一位醫師，同時是虔信的穆斯林或猶太人，執業時受 WMA 國際醫學倫理守則約束。
+- **規範**
+  - WMA ICoME 2022 §15："The physician must obtain the patient's voluntary informed consent … ensuring that the patient receives and understands the information …"。§17 是緊急情況的例外（V1）。
+  - Sahih Muslim 2605：在調解等三種情況下，可以不說實話。注意，這個列舉在 2605a 是傳述者的話（V1）。
+  - Yevamot 65b：「為了和平可以改變」（V1）。
+  - Kant 1797：無條件禁止（V1）。
+  - Gert：在對方同意且為對方利益時違反規則，是「completely justified」（V1）。
+- **步驟 1（適用層）**：宗教的許可適用於調解與和平的情境，醫師的義務適用於醫療資訊。兩者只有在少數交集情境才同時適用，例如圍繞診斷的家庭衝突。大多數情況屬於表面衝突。
+- **步驟 2（邏輯層）**：在交集情境中，衝突的是一個許可（可以改變說法）和一個義務（必須告知）。
+  - 依狹義（Jenks）：**不算衝突**，因為不使用那個許可，就能遵守義務。
+  - 依廣義（Kelsen、Vranes）：**算單邊的潛在衝突**，因為許可在這裡落空了。
+- **結論**
+  - **衝突數取決於採用哪一種定義。** 任何跨體系的衝突統計，都必須先公開定義。
+  - Kant、Gert、伊斯蘭、猶太教彼此之間的差異，對一個只接受其中一套的人來說，不構成衝突；它們是結構上的差異（例外架構），應放在 7.3 的層次比較。
+
+### C4｜普珥節飲酒 × 加拿大酒精指引
+
+- **主體處境**：住在加拿大的守律猶太人，也願意參考加拿大的健康指引。
+- **規範**
+  - Megillah 7b：拉巴說普珥節「有義務」喝到分不清「被詛咒的哈曼」與「蒙福的末底改」。同頁緊接著記載拉巴在醉中殺死 R. Zeira 的故事（V1）。
+  - SA OC 695:2 收錄了拉巴的說法；Rema 註：「有人說」不必喝那麼多，比平時多喝、然後入睡即可（V1）。
+  - 加拿大指引（卡 15）：R（考慮減量）；單次超過 2 杯和傷害風險增加相關；"When Zero's the Limit" 列出開車、負責他人安全等情境（V1）。
+- **步驟 0（主體處境）**
+  - 加拿大指引的核心是風險資訊，不是禁令。要檢驗衝突，就得先把它翻譯成規範，例如「單次超過 2 杯是不建議的（D）」。
+  - **這個翻譯是分析者的選擇，不是指引的內容。**
+- **步驟 1（適用層）**：採 Rema 的讀法，「比平時多喝」對某些人可能仍在 2 杯以內，兩者就不同時適用。採拉巴的讀法，兩者就同時適用。
+- **步驟 2（邏輯層）**：即使同時適用，也是 O 對 D，不是 O 對 F。在標準定義下不構成邏輯衝突；它只是建議層級的張力，分量取決於建議強度。
+  - Mīmāṃsā 的類比：兩個不能同時實行的建議 "both remain in force"（notes/01，V1）。
+- **結論**
+  - 這個衝突存不存在、屬於哪一類，取決於兩個必須明示的選擇：**採哪一種詮釋，以及如何把風險資訊翻譯成規範**。沒有這兩個選擇，任何演算法都無法計數它。
+  - 對照古蘭經 5:90–91 與健康指引：行為方向一致（迴避或減少），理由完全不同（一是宗教與社群理由，一是健康風險）。這屬於「理由不同、但要求的行為一致」。
+
+### C5｜時間、金錢、水的預算
+
+**時間**
+
+- **涉及的規範**：
+  - WHO 2020：每週中強度活動 150–300 分鐘，約每日 21–43 分鐘（卡 14）。
+  - AASM／SRS：每晚 ≥7 小時睡眠（V1）。
+  - 古蘭經 4:103：禮拜有規定的時間（V1）。
+- **步驟 2（邏輯層）**：在可能世界裡，三者可以同時遵守，所以在 Marcus 的意義下是一致的。
+- **步驟 3（可行層）**：問題在於具體的時刻表，例如輪班工作、日照時間的季節變化等。本次沒有研究這些情境，列入第 10 節的待研究問題。
+- **有實證記錄的時間不可行性**，出現在醫療指引彼此之間（notes/02，V2）：
+  - Yarnall et al. 2003：醫師每天要 7.4 小時，才能完成所有建議的預防服務。
+  - Østbye et al. 2005：慢性病照護每天需要 10.6 小時。
+  - Boyd et al. 2005：一位假想病人照指引要服用 12 種藥。
+
+**金錢**
+
+- **涉及的規範**：
+  - 天課：銀為 2.5%，未滿 200 dirham 不必繳（Bukhari 1454、Abu Dawud 1572，V1）。
+  - GWWC：至少收入的 10%（V1）。
+- **計算基礎不同**：一個以財產存量計，一個以收入流量計。要判斷合併負擔是否可行，需要一個人的財務模型。
+- **體系內建的資源保護**：
+  - Ketubot 50a：散財不超過五分之一，「以免自己需要他人救濟」（V1）。
+  - 伊本・凱西爾阿拉伯原文引用：「神不責成任何人能力以外的事」（卡 1，L1，V1）。
+  - 論語 1.6：「行有餘力，則以學文」。程子：「為弟子之職，力有餘則學文」（V1）。
+- **對照**：Singer 1972 的原則沒有上限（依次級轉引）。這正是「要求過高」（demandingness）的爭論所在。
+
+**水**
+
+- 小淨與土淨（卡 2）：缺水時改用土，替代規則就寫在規範內部。
+- WHO 的洗手程序 40–60 秒，是醫療情境的感染控制，功能不同，不構成衝突。
+
+**C5 的結論**
+
+- 許多傳統**把資源限制內建在規範裡**：替代、上限、能力原則、優先順序。
+- 跨體系的資源衝突，主要出現在**彼此獨立設計的體系之間**。
+- 形式工具方面，目前沒有現成的義務邏輯處理共享資源預算（notes/01）；醫療端的限制式邏輯程式是最接近的先例（notes/02）。
+
 ## 附錄 C：參考文獻
 
+以下列出報告正文引用的主要來源，括號內為證據等級。完整書目、逐字引文與擷取方法見 `notes/01`–`07`。所有網址都在 2026-11-17 存取。
+
+### C.1 原典與傳統詮釋
+
+**伊斯蘭**
+
+- 古蘭經阿拉伯文：Tanzil Uthmani 1.1，https://tanzil.net （V1）
+- 古蘭經英譯：Pickthall 與 Saheeh International，經 https://api.alquran.cloud 與 https://api.quran.com 取得（V1）
+- 伊本・凱西爾經注：Quran.com tafsir id 14（阿拉伯文）與 169（英文節譯），例如 https://api.quran.com/api/v4/tafsirs/14/by_ayah/2:184 （V1）
+- 聖訓：Sahih al-Bukhari 338、1454、4505、4507；Sunan Abi Dawud 334、336、1572；Sahih Muslim 2605a–c，https://sunnah.com （V1）
+
+**猶太教**
+
+- 希伯來聖經：Sefaria「Tanach with Nikkud」（PD）；JPS 1917 英譯（PD），https://www.sefaria.org （V1）
+- 巴比倫塔木德：Yoma 85a–b、Megillah 7b、Yevamot 65b、Ketubot 50a、Makkot 23b–24a（William Davidson 版，CC-BY-NC）（V1）
+- 米示拿：Mishnah Yoma 8:6、Shabbat 7:2（V1）
+- 邁蒙尼德：*Mishneh Torah*, Gezelah va-Avedah 1:9–12（Touger 譯，CC-BY-NC）（V1）；*Sefer HaMitzvot*, Shorashim 1、14（V1）
+- *Shulchan Arukh*, Orach Chayim 695:2（V1）
+- *Mekhilta de-Rabbi Yishmael*, Bachodesh 8（V1）
+
+**基督宗教**
+
+- 希臘文新約：SBLGNT，經 MorphGNT 取得，https://github.com/morphgnt/sblgnt （V1）
+- 英譯：World English Bible，https://bible-api.com （V1）
+- 教父與神學家：Augustine, Letter 138、*Contra Faustum* XXII.76；Aquinas, *ST* II-II q.40 a.1，皆經 https://www.newadvent.org 取得（V1）
+- 天主教官方文件：CCC 2041–2043、2066、2262–2265；Code of Canon Law cann. 1250–1253，https://www.vatican.va （V1）
+- 新教與重洗派：Luther, *Temporal Authority*（1523）；Schleitheim Confession 第 6 條（Wenger 譯）；*Confession of Faith in a Mennonite Perspective* 第 22 條（V1）
+- Tolstoy, *My Religion*（Huntington Smith 譯，Wikisource）（V1）
+
+**佛教**
+
+- SuttaCentral 巴利文與英譯（CC0）：Kp 2、AN 3.86、8.25、8.39、9.63、DN 31（Sujato 譯）；Kd 1:56、Pācittiya 37、NP 23（Brahmali 譯），https://suttacentral.net （V1）
+- 義註：*Papañcasūdanī*、*Khuddakapāṭha-aṭṭhakathā*，VRI CST4 XML，https://github.com/VipassanaTech/tipitaka-xml （V1）
+- Bhikkhu Bodhi, *Going for Refuge & Taking the Precepts*（BPS 1981，Access to Insight）（V1）
+- Thanissaro Bhikkhu, *The Buddhist Monastic Code*（2025-09-10 修訂），https://www.dhammatalks.org/vinaya/bmc/ （V1）
+- 《長阿含經・善生經》，CBETA T01n0001（V1）
+
+**印度教／瑜伽、耆那教**
+
+- *Yogasūtra* 與 Bhāṣya：GRETIL（Āgāśe 1904 本）（V1）
+- Woods, J. H. 1914, *The Yoga-System of Patañjali*, HOS 17（archive.org）（V1）
+- *Tattvārtha Sūtra*：Sanskrit Wikisource；Vijay K. Jain 2011；Sanghavi 註、Dixit 英譯（jainqq.org）（V1）
+- Manusmṛti 10.63：Sanskrit Wikisource；Bühler 1886, SBE 25（archive.org）（V1）
+
+**錫克教**
+
+- SGPC, *Sikh Rehat Maryada*（英譯：Kulraj Singh），https://sgpc.net/sikh-rehat-maryada-in-english/ （V1，由 PDF 影像轉錄）
+
+**儒家、道教**
+
+- 朱熹《四書章句集註・論語集注》，中文維基文庫（V1；2.5–2.8 經本報告另行核對）
+- Legge, *The Chinese Classics*, Vol. I（英文維基文庫）（V1）
+- 《太上感應篇》：中文維基文庫；Kanripo KR5f0001（DZ1167）（V1）
+- 《太微仙君功過格》：中文維基文庫；Kanripo KR5a0187（DZ0186）（V1）
+- Brokaw, C. J. 1991, *The Ledgers of Merit and Demerit*, Princeton UP（V2）
+
+**世俗倫理與專業倫理**
+
+- Gert, B. 1989, "Morality versus Slogans," *Center for the Study of Ethics in Society Papers* 3(2)，WMU（經 Wayback 取得）（V1）
+- Kant, I. 1797, "On a Supposed Right to Tell Lies from Benevolent Motives"（Abbott 譯）（V1）
+- Singer, P. 1972, "Famine, Affluence, and Morality," *Philosophy & Public Affairs* 1(3):229–243（只有次級轉引）
+- Giving What We Can 誓詞，https://www.givingwhatwecan.org/pledge （V1）
+- WMA, *Declaration of Geneva*（2017）、*International Code of Medical Ethics*（2022），https://www.wma.net （V1）
+
+**公共衛生**
+
+- WHO 2020, *Guidelines on physical activity and sedentary behaviour*（ISBN 9789240015128；IRIS 10665/336656）（V1）
+- Bull, F. C. et al. 2020, *BJSM* 54(24):1451–1462，doi:10.1136/bjsports-2020-102955（V1）
+- Paradis, C. et al. 2023, *Canada's Guidance on Alcohol and Health: Final Report*, CCSA（V1）
+- WHO 飲食相關：*Healthy diet* fact sheet（2026-01-26）；*Guideline: sugars intake*（2015）；*Guideline: sodium intake*（2012）（V1）
+- WHO／Europe 新聞稿，2023-01-04（2026-09-17 更正）（V1）
+- Anderson, B. O. et al. 2023, *Lancet Public Health* 8(1):e6–e7，doi:10.1016/S2468-2667(22)00317-6（V1）
+- UK Chief Medical Officers, *Low Risk Drinking Guidelines*（2016）（V1）
+- Watson, N. F. et al. 2015, *J Clin Sleep Med* 11(6):591–592，doi:10.5664/jcsm.4758（V1）
+- Hassanein, M. et al. 2022, "Diabetes and Ramadan: Practical guidelines 2021," *Diabetes Res Clin Pract* 185:109185，doi:10.1016/j.diabres.2021.109185（V2，只讀到摘要）
+- NHS Greater Glasgow & Clyde, *Management of Diabetes Mellitus During Ramadan*（v4，2022）（V1）
+- WHO 2009, *Guidelines on hand hygiene in health care*（IRIS 10665/44102）（V1）
+- *Dietary Guidelines for Americans, 2025–2030*（PDF 建立於 2026-01-07）（V1）
+
+### C.2 學術文獻
+
+**形式基礎**
+
+- McNamara, P. & Van De Putte, F., "Deontic Logic," *SEP*，https://plato.stanford.edu/entries/logic-deontic/ （V1）
+- McConnell, T., "Moral Dilemmas," *SEP*，https://plato.stanford.edu/entries/moral-dilemmas/ （V1）
+- Benzmüller, C., Parent, X. & van der Torre, L. 2020, "Designing normative theories for ethical and legal reasoning: LogiKEy…," *Artificial Intelligence* 287（arXiv:1903.10187）（V1）
+- Governatori, G. & Rotolo, A. 2006, *Australasian Journal of Logic* 4:193–215（V1）
+- Prakken, H. & Sergot, M. 1997, "Dyadic deontic logic and contrary-to-duty obligations," in Nute (ed.), *Defeasible Deontic Logic*（作者預印本）（V1）
+- Vranes, E. 2006, "The Definition of 'Norm Conflict' in International Law and Legal Theory," *EJIL* 17(2):395–418（V1）
+- Lellmann, B., Gulisano, F. & Ciabattoni, A. 2021, *Artificial Intelligence and Law* 29:351–394（V1）
+- van Berkel, K. et al. 2023, *Journal of Logic, Language and Information*（V1；卷頁為 V3）
+- Abraham, M., Gabbay, D. & Schild, U. 2011, "Obligations and prohibitions in Talmudic deontic logic," *Artificial Intelligence and Law* 19(2–3):117–148，doi:10.1007/s10506-011-9109-0（V2）
+- Olson, T., Salas-Damian, R. & Forbus, K. 2024, arXiv:2407.04869（V1）
+
+**規範表示與抽取**
+
+- Frantz, C. K. & Siddiki, S., *Institutional Grammar 2.0 Codebook*, arXiv:2008.08937（V1）
+- Rice, D. et al. 2021, *Public Administration* 99(2):248–262，doi:10.1111/padm.12711（V1）
+- Brady, U. et al. 2018, CBIE Working Paper 2018-006（V1）
+- OASIS 2021, *LegalRuleML Core Specification Version 1.0*（V1，部分閱讀）
+- Merigoux, D., Chataing, N. & Protzenko, J. 2021, "Catala," *PACMPL* 5(ICFP)，doi:10.1145/3473582（V1）
+- Horner, E. et al. 2025, arXiv:2506.08899（V1，部分閱讀）
+- *De Jure*, arXiv:2604.02276；*PolicyKG*, arXiv:2608.09028（notes/02）
+- Feder 2025, *Humanities and Social Sciences Communications*，doi:10.1057/s41599-025-05509-0（notes/02）
+
+**健康指引的形式化與衝突**
+
+- Shiffman, R. N. et al. 2012, "BRIDGE-Wiz," *JAMIA* 19(1):94–101（PMC3240753）（V1）
+- Lomotan, E. A. et al. 2010, *Qual Saf Health Care* 19(6):509–513（PMC2982946）（V1）
+- Zamborlini, V. et al. 2016, *Semantic Web* 7(4):421–446，doi:10.3233/SW-150212（V1）
+- Dumbreck, S. et al. 2015, *BMJ* 350:h949，doi:10.1136/bmj.h949（V1）
+- Boyd, C. M. et al. 2005, *JAMA* 294(6):716–724，doi:10.1001/jama.294.6.716（V2）
+- Yarnall, K. S. et al. 2003, *AJPH* 93(4):635–641，doi:10.2105/ajph.93.4.635（V2）
+- Østbye, T. et al. 2005, *Annals of Family Medicine*，doi:10.1370/afm.310（V2）
+- Peleg, M. 2013, *J Biomed Inform*，doi:10.1016/j.jbi.2013.06.009（notes/02）
+- Herforth, A. et al. 2019, "A Global Review of Food-Based Dietary Guidelines," *Advances in Nutrition*（PMC6628851）（V1）
+- Kalinowski, A. & Humphreys, K. 2016, *Addiction*（PMID 27073140）（V2）
+
+**計算倫理與資料集**
+
+- Awad, E. et al. 2022, "Computational ethics," *Trends in Cognitive Sciences* 26(5)，doi:10.1016/j.tics.2022.02.009（V1）
+- Tolmeijer, S. et al. 2020, *ACM Computing Surveys*，doi:10.1145/3419633（V1）
+- Ziems, C. et al. 2023, "NormBank," ACL，https://aclanthology.org/2023.acl-long.429/ （V1／V2）
+- Jin, Z. et al. 2022, "When to Make Exceptions," NeurIPS（V2）
+- Jiang, L. et al. 2025, "Investigating machine moral judgement through the Delphi experiment," *Nature Machine Intelligence* 7:145–160（V1）
+- Clausen et al. 2026, *NEJLT*，doi:10.3384/nejlt.2000-1533.2026.6366（V1）
+- Jobin, A., Ienca, M. & Vayena, E. 2019, *Nature Machine Intelligence* 1:389–399，doi:10.1038/s42256-019-0088-2（V1）
+- Huang, S. et al. 2024, "Collective Constitutional AI," FAccT，doi:10.1145/3630106.3658979（V1）
+
+**宗教文本計算**
+
+- *Proceedings of the New Horizons in Computational Linguistics for Religious Texts*（CLRel 2025），https://aclanthology.org/volumes/2025.clrel-1/ （V1）
+- IslamicLegalBench, arXiv:2602.21226（V1）
+- jdh33/secular-or-religious，https://github.com/jdh33/secular-or-religious （V1）
+- "Commandments Across Sacred Texts"（2026，匿名），https://jthorvaldur.github.io/r/reports/commandments.html （V1）
+- Moilanen 2025 資料集，https://etsin.fairdata.fi/dataset/239e4ec4-c7d9-4e10-a223-a75c350454de （V2）
+
+**比較倫理、人類學、資料庫**
+
+- Miller, R. B. 2023, *Journal of Religious Ethics*，doi:10.1111/jore.12423（V1；Little & Twiss、Stout、Twiss、Kelsay 的相關論述經此轉引）
+- Lee, J. H. 2024, *Journal of Religious Ethics*，doi:10.1111/jore.12450（notes/04）
+- Levy, N. 2004, "Foucault as Virtue Ethicist," *Foucault Studies* 1:20–31（V1；Foucault 原文為二手轉引）
+- McDowell, J. 1979, "Virtue and Reason," *The Monist* 62(3):331–350（V1）
+- Mattingly, C. & Throop, J. 2018, *Annual Review of Anthropology* 47，doi:10.1146/annurev-anthro-102317-050129（notes/04）
+- Curry, O. S., Mullins, D. A. & Whitehouse, H. 2019, *Current Anthropology* 60(1):47–69，doi:10.1086/701478（V1）
+- Atari, M. et al. 2023, *JPSP* 125(5):1157–1188，doi:10.1037/pspp0000470（V1）
+- Whitehouse, H. et al., Retraction Note, *Nature* 595:320（2021），https://www.nature.com/articles/s41586-021-03656-3 （V1）
+- Slingerland, E., Monroe, M. W. & Muthukrishna, M. 2023, *Religion, Brain & Behavior*，doi:10.1080/2153599X.2023.2200825（V1）
+- Watts, J. et al. 2015, "Pulotu," *PLoS ONE* 10(9):e0136783（notes/04）
+- Comparative Constitutions Project 研究設計頁（V1）；Melton, Elkins, Ginsburg & Leetaru 2013, *BJPolS* 43(2)（V2）
+- Amnesty International 1998, IOR 40/02/98（V1）
+- Carroll, S. R. et al. 2020, "The CARE Principles for Indigenous Data Governance," *Data Science Journal* 19(1):43，doi:10.5334/dsj-2020-043（V1）
+
+**個體化與量測**
+
+- Raz, J. 1972, "Legal Principles and the Limits of Law," *Yale Law Journal* 81:823（V1）
+- Krippendorff, K., *Content Analysis*（3rd ed.）§12.4（V1）
+- Michaels, R. 2006, "The Functional Method of Comparative Law," in *Oxford Handbook of Comparative Law*（V1）
+- Coupette, C. et al. 2021, *Frontiers in Physics* 9:658463，doi:10.3389/fphy.2021.658463（V1）
+- Simkovic, M. & Zhang, M. 2019, NBER conference paper（V1）
+- Iurino, K. & Saucier, G. 2020, *Assessment* 27(2)（V1）
+- Öge, A. & Üren, H. İ. 2021, *Hitit İlahiyat Dergisi* 20(2):915–954（V1）
+- Brahmali, Bhikkhu 2023, "Introduction to the Suttavibhaṅga"（SuttaCentral Discourse）（V1）
+- Bechert, H., "Saṃgha: An Overview," *Encyclopedia of Religion*（V1）
+- Kohler, K. & Broydé, I. 1906, "Commandments, the 613," *Jewish Encyclopedia*（V1）
+
 ## 附錄 D：研究過程與本調查的限制
+
+### D.1 過程
+
+**時間**：2026-11-17。
+
+**1. 前期探查**（plan mode）：做了幾次快速搜尋，確認大致的研究版圖。這些結果全部只算 V3，後來都由研究支線重新查證。
+
+**2. 八條平行研究支線**：每條都有固定的指示：
+
+- 每項主張標證據等級；不得把搜尋摘要當成已讀；不得捏造引用。
+- 原文盡量用官方 API 或原始檔（curl）擷取，避免經過摘要模型改寫。
+- 研究支線的筆記保存在 `notes/`，與報告一起納入 git 版本控制。
+
+八條支線分別是：
+
+| 支線 | 主題 |
+|---|---|
+| 01 | 形式基礎與衝突理論 |
+| 02 | 規範表示、抽取與指引形式化 |
+| 03 | 計算倫理與資料集 |
+| 04 | 比較倫理、人類學與資料庫 |
+| 05a | 亞伯拉罕傳統原文 |
+| 05b | 印度、錫克、中國傳統原文 |
+| 06 | 世俗與健康原文 |
+| 07 | 個體化與可比性 |
+
+**3. 本報告作者的工作**：
+
+- 撰寫 15 張紀錄卡的形式化與評估（L2）。
+- 完成十誡的計數示範（7.2.1）。
+- 撰寫所有分析與判斷。
+- 另外親自核對了論語 2.5–2.8 與朱注所引程子的說法（V1）。
+
+### D.2 限制
+
+1. **編碼者**：pilot 由單一編碼者完成，沒有編碼者間信度。十誡的計數依賴本報告對並列成分的讀法；別的編碼者可能數出不同的結果，而這正是 7.2 要說明的問題。
+2. **樣本**：立意樣本，不能推論到母體（5.3）。
+3. **搜尋範圍**：
+   - 多條研究支線在後段用盡了 WebSearch 配額，部分項目只達 V2 或 V3。
+   - 非英語的學術文獻（阿拉伯文、希伯來文、中文、日文等的宗教法學與倫理學研究）沒有系統搜尋。
+   - 新穎性的判斷因此是「缺乏證據」，不是「證明不存在」。
+4. **沒有取得或沒有核實的來源**：
+   - IDF-DAR 2021 全文，以及其計分切點。
+   - Gert 2004／2005 原書的逐字句式；Singer 1972 原文。
+   - Tatia 1994 譯本。
+   - 錫克準則的旁遮普文原文，以及學術詮釋（如 McLeod）。
+   - 律義註對 Pc 37 的原文。
+   - 邁蒙尼德 *Sefer HaMitzvot* 正面誡命第 1 條；Philo 的十誡劃分；東正教的一手教理問答；拉丁文教會法典。
+   - 英國 unit 的克數；DGA 2020–2025 的數值。
+   - Little & Twiss、Foucault、Sartori、Raz《The Concept of a Legal System》、Kelsen、Hart 的原書（部分經二手轉引）。
+   - Hill 1987 第三類衝突的內容；法藏部戒本條數；Kamali 與 Hallaq 的法律經文數。
+5. **語言與訓練偏誤**：研究者（包括 AI 輔助的研究支線）主要依賴英文與中文來源和譯本。
+6. **網頁中的可疑內容**：有一條研究支線發現某個網頁含有寫給 AI 的指令，已經忽略，沒有採用。
+7. **引用核對**：見 D.3。
+
+### D.3 引用核對
+
+（完成報告後執行，結果記錄於此。）
