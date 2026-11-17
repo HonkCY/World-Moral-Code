@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% from "explore/macros.html" import src_badge, quote, element_item, rel_badge %}
+{% block title %}{{ c.title_zh }}{% endblock %}
+{% block body %}
+<article class="read">
+<div class="crumbs">{{ kb.registry[c.tradition].name_zh }} ／ <a href="{{ text_url(seg.id) }}">{{ seg.label }}</a></div>
+<h1>{{ c.title_zh }}</h1>
+<div class="tiny">
+<span class="b fill">{{ TYPE_ZH[c.claim_type] }}</span>
+<span class="b fill">{{ reading_text(c) }}</span>
+<span class="b {{ 'S-contested' if c.interpretation_status == 'contested' else 'fill' }}">{{ ISTATUS_PLAIN[c.interpretation_status] }}</span>
+{% if human %}<span class="b ok">人工審閱：{{ human.decision }}</span>{% else %}<span class="b fill">AI 整理・尚無人工審閱</span>{% endif %}
+</div>
+
+<h2>主張</h2>
+<p class="statement">{{ c.principle.statement_zh }}</p>
+<div>{{ src_badge(c.principle.support) }}</div>
+{% if c.principle.support.note_zh %}<p class="small muted">註：{{ c.principle.support.note_zh }}</p>{% endif %}
+
+<h2>關鍵文字</h2>
+{% for ev in kq %}{{ quote(ev) }}{% endfor %}
+{% set more = c.principle.support.evidence|length - kq|length %}
+{% if more > 0 %}<details><summary>其餘 {{ more }} 段引文</summary>{% for ev in c.principle.support.evidence[kq|length:] %}{{ quote(ev) }}{% endfor %}</details>{% endif %}
+<details><summary>整段原文與譯文</summary>
+{% for t in seg.texts %}<div class="card"><div class="tiny muted">{{ '原文' if t.role == 'original' else '譯文（譯文本身也是一種詮釋）' }}</div>
+<div class="{{ 'orig' if t.role == 'original' else '' }}{{ ' el' if t.role == 'original' and is_greek(t.text) else '' }}"{% if t.role == 'original' and is_greek(t.text) %} lang="grc"{% elif t.role == 'translation' %} lang="en"{% endif %}>{{ t.text }}</div></div>{% endfor %}
+<p class="small"><a href="{{ text_url(seg.id) }}">到原典頁，看這段文字的所有讀法 →</a></p>
+</details>
+
+{% if c.reading.basis == 'interpretation' %}
+<h2>這是誰的讀法</h2>
+<p>這筆主張不是原文的字面意思，而是<b>{{ reading_text(c) }}</b>。同一段文字的其他讀法列在下方。</p>
+{% for iid in c.reading.interpretation_ids %}{% set it = kb.interpretations[iid] %}
+<div class="card"><div class="tiny muted">{{ kb.registry[it.interpreter].name_zh }}</div>
+<div>{{ it.reading_label_zh }}</div>
+<blockquote class="quote"{% if it.quote[:1].isascii() %} lang="en"{% endif %}>{{ it.quote }}<span class="src">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url %}・<a href="{{ it.location.url }}">原始頁面</a>{% endif %}</span></blockquote></div>
+{% endfor %}
+{% endif %}
+
+{% if scope %}
+<h2>適用於誰、在什麼情況</h2>
+<ul class="el-list"><li>{% for s in scope %}<div>{{ s }}</div>{% endfor %}<div class="meta">{{ src_badge(c.scope.support) }}</div>
+{% if c.scope.support.note_zh %}<div class="small muted">註：{{ c.scope.support.note_zh }}</div>{% endif %}</li></ul>
+{% endif %}
+
+{% for key, heading, items in groups %}
+<h2>{{ heading }}</h2>
+<ul class="el-list">{% for e in items %}{{ element_item(e, JKIND_ZH.get(e.kind) if key == 'justifications' else (OUTCOME_ZH.get(e.outcome_type) if key == 'claimed_consequences' else None)) }}{% endfor %}</ul>
+{% endfor %}
+{% if not groups %}<p class="small muted">原文與所收注釋沒有給出理由、例外、後果或前提；這裡不替它補上。</p>{% elif not c.justifications %}<p class="small muted">原文與所收注釋沒有給出理由；這裡不替它補上。</p>{% endif %}
+
+{% if alternatives %}
+<h2>同一段文字的其他讀法</h2>
+<ul>{% for a in alternatives %}<li><a href="{{ claim_url(a.id) }}">{{ a.title_zh }}</a> <span class="tiny muted">{{ reading_text(a) }}</span></li>{% endfor %}</ul>
+{% endif %}
+
+{% if rels %}
+<h2>和其他主張的比較</h2>
+{% for r in rels %}{% set other = kb.claims[r.b if r.a == c.id else r.a] %}
+<p>{{ rel_badge(r) }} 與 <a href="{{ claim_url(other.id) }}">{{ other.title_zh }}</a>（{{ kb.registry[other.tradition].name_zh }}）・<a href="{{ compare_url(r.id) }}">看比較</a></p>
+{% endfor %}
+{% endif %}
+
+{% if topics %}
+<h2>屬於哪些倫理問題</h2>
+<ul>{% for t, m in topics %}<li><a href="{{ topic_url(t.id) }}">{{ t.title_zh }}</a> <span class="tiny muted">— {{ m.reason_zh }}</span></li>{% endfor %}</ul>
+{% endif %}
+
+{% if c.known_issues_zh %}
+<details class="box" style="margin-top:2rem"><summary>讀之前要知道的事（{{ c.known_issues_zh|length }}）</summary>
+<ul class="small">{% for k in c.known_issues_zh %}<li>{{ k }}</li>{% endfor %}</ul></details>
+{% endif %}
+<p class="small" style="margin-top:2rem"><a href="{{ audit_claim_url(c.id) }}">在稽核模式中查看：完整欄位、逐字引文核對、模型原始候選與複核紀錄 →</a></p>
+</article>
+{% endblock %}

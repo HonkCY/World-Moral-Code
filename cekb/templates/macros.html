@@ -17,7 +17,7 @@
 {% set issues = report.claims.get(c.id, []) %}
 {% set human = kb.latest_human_review(c.id) %}
 <div class="card" id="{{ c.id }}">
-<div class="mut small">{{ c.id }}</div>
+<div class="mut small">{{ c.id }} · <a href="claim-{{ c.id }}.html">探索模式閱讀</a></div>
 <h3>{{ c.title_zh or c.principle.statement_zh }}</h3>
 <div><span class="b">{{ TYPE_ZH[c.claim_type] }}</span><span class="b">{{ ISTATUS_ZH[c.interpretation_status] }}</span>
 {% if c.reading.basis == 'interpretation' %}<span class="b L-tradition_commentary">讀法：{{ c.reading.label_zh or '' }}（{{ kb.registry[c.reading.community].name_zh if c.reading.community else '' }}）</span>{% else %}<span class="b L-primary_text">依原文</span>{% endif %}

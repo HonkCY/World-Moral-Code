@@ -1,37 +1,42 @@
 {% extends "base.html" %}
-{% block title %}跨傳統比較{% endblock %}
+{% block title %}比較紀錄（稽核）{% endblock %}
 {% block body %}
-<h1>跨傳統比較</h1>
-<div class="card small">
-<b>分類定義</b>（未經評估的配對一律顯示為「無法判定」，不會預設為重疊）<br>
-<span class="b R-equivalent">真正等價</span>規範內容、對象、條件與強度都相同，只是措辭不同。<br>
-<span class="b R-partial_overlap">部分重疊</span>共享核心規範內容，但在範圍、條件、強度或表述上不同。<br>
-<span class="b R-complementary">互補</span>處理同一關切的不同面向，彼此相容、可以互相補充，不必共享核心內容。<br>
-<span class="b R-tension">張力</span>對同一問題拉往不同方向，但不是在所有讀法下都邏輯矛盾。<br>
-<span class="b R-undetermined">無法判定</span>概念無法可靠對齊、證據不足，或尚未評估。
-</div>
-{% for r in kb.relations.values() %}{% set t = rel_type(r) %}{% set a = kb.claims[r.a] %}{% set b = kb.claims[r.b] %}
+<div class="mode-banner">稽核模式・比較的閱讀版本見 <a href="compare.html">跨傳統比較（探索模式）</a>。關係模型的定義見 <a href="taxonomy.html">關係模型</a>。</div>
+<h1>比較紀錄</h1>
+<p class="small">每筆比較依第二版模型（schema v2）分維度評估；摘要標籤由維度推導，有爭議時不給單一標籤。第一版的評估原樣保存在「歷史」。所有評估都是 AI 代理所做，尚無人工審閱。</p>
+{% for r in kb.relations.values() %}{% set a = kb.claims[r.a] %}{% set b = kb.claims[r.b] %}{% set v = rel_view(r) %}{% set cur = r.current %}
 <div class="card" id="{{ r.id }}">
-<div class="mut small">{{ r.id }}</div>
-<h3><span class="b R-{{ t }}">{{ REL_ZH[t] }}</span> {{ r.question_zh }}</h3>
-<div class="grid2">
-<div><div class="mut small">{{ kb.registry[a.tradition].name_zh }} · <a href="p-{{ a.segment_ids[0] }}.html#{{ a.id }}">{{ kb.segments[a.segment_ids[0]].label }}</a></div>{{ a.title_zh or a.principle.statement_zh }}</div>
-<div><div class="mut small">{{ kb.registry[b.tradition].name_zh }} · <a href="p-{{ b.segment_ids[0] }}.html#{{ b.id }}">{{ kb.segments[b.segment_ids[0]].label }}</a></div>{{ b.title_zh or b.principle.statement_zh }}</div>
+<div class="mut small">{{ r.id }} · schema v{{ r.schema_version or 1 }} · <a href="{{ compare_url(r.id) }}">探索模式閱讀</a></div>
+<h3><span class="b R-{{ v.css }}">{{ v.title }}</span>{% if v.status %}<span class="b">{{ v.status_zh }}</span>{% endif %} {{ r.question_zh }}</h3>
+<div class="two small">
+<div>A：<a href="p-{{ a.segment_ids[0] }}.html#{{ a.id }}">{{ a.id }}</a> {{ a.title_zh }}<div class="mut">{{ kb.registry[a.tradition].name_zh }}</div></div>
+<div>B：<a href="p-{{ b.segment_ids[0] }}.html#{{ b.id }}">{{ b.id }}</a> {{ b.title_zh }}<div class="mut">{{ kb.registry[b.tradition].name_zh }}</div></div>
 </div>
-{% if r.assessment %}
-{% if r.assessment.dimensions %}<table>{% for d in r.assessment.dimensions %}<tr><td style="width:28%">{{ d.dimension_zh }}</td><td>{{ d.verdict_zh }}</td></tr>{% endfor %}</table>{% endif %}
-<p>{{ r.assessment.rationale_zh }}</p>
-<div class="small">{% for e in r.assessment.evidence %}<div><span class="mut">{{ e.segment_id or e.interpretation_id }}：</span><span class="q">{{ e.quote }}</span></div>{% endfor %}</div>
-<div class="small mut">依詮釋而定：{{ '是' if r.assessment.interpretation_dependent else '否' }} · 依情境而定：{{ '是' if r.assessment.context_dependent else '否' }} · 信心：{{ r.assessment.confidence }} · 評估者：{{ r.assessment.assessed_by }}</div>
+{% if cur %}
+<div class="lbl">共同問題</div><div class="small">{{ cur.shared_question_zh or '（無：不在回答同一或相關問題）' }}</div>
+<div class="lbl">維度</div>
+<div class="table-scroll"><table>
+<tr><th>維度</th><th>值</th><th>依據</th></tr>
+{% for d in dim_rows(r) %}<tr><td>{{ d.name }}<div class="mut tiny">{{ d.key }}</div></td><td>{{ d.value_zh }}<div class="mut tiny">{{ d.value }}{% if d.contested %} · contested{% endif %}</div></td>
+<td class="small">{{ d.basis }}{% for ev in d.evidence %}<div><span class="mut">[{{ ev.side or '–' }}] {{ ev.segment_id or ev.interpretation_id }}{% if ev.role %} / {{ ev.role }}{% endif %}：</span><span class="q">{{ ev.quote }}</span></div>{% endfor %}
+{% for alt in d.alternatives %}<div class="mut">另判 {{ alt.value }}（{{ alt.source }}）：{{ alt.basis_zh }}</div>{% endfor %}</td></tr>{% endfor %}
+</table></div>
+<div class="lbl">理由</div><p class="small">{{ cur.rationale_zh }}</p>
+<div class="small">{% for ev in cur.evidence %}<div><span class="mut">[{{ ev.side or '–' }}] {{ ev.segment_id or ev.interpretation_id }}{% if ev.role %} / {{ ev.role }}{% endif %}：</span><span class="q">{{ ev.quote }}</span></div>{% endfor %}</div>
+<div class="small mut">依詮釋而定：{{ cur.dependence.interpretation_dependent }} · 依情境而定：{{ cur.dependence.context_dependent }} · 信心：{{ cur.confidence }} · 評估者：{{ cur.assessed_by }} · {{ cur.date }}</div>
+{% if cur.summary.candidates %}<div class="lbl">候選分類</div>
+<ul class="small">{% for cd in cur.summary.candidates %}<li><span class="b R-{{ cd.label }}">{{ LABEL_ZH[cd.label] }}</span>（{{ cd.source }}）{{ cd.basis_zh }}{% if cd.dimensions %}<div class="mut tiny">維度：{{ cd.dimensions|tojson }}</div>{% endif %}</li>{% endfor %}</ul>{% endif %}
+<details><summary>比較閱讀內容（共享、表面相似、差異、讀法、不能這樣說）</summary><pre>{{ tojson(cur.reading) }}</pre></details>
 {% else %}<p class="warn">尚未評估。</p>{% endif %}
-{% if r.assessment and r.assessment.revision_note_zh %}<div class="small"><b>改判紀錄：</b>{{ r.assessment.revision_note_zh }}</div>{% endif %}
-{% set r3 = kb_round3_rel.get(r.id) %}{% if r3 %}<div class="small"><b>第三輪修訂：</b>{{ r3.resolution_zh }} <span class="{{ 'ok' if r3.accepted else 'warn' }}">（獨立驗證：{{ '通過' if r3.accepted else '未通過，修訂未採用' }}）</span></div>{% endif %}
-{% if r.independent_check %}{% set ic = r.independent_check %}
-<div class="small"><b>獨立盲評（其他 AI 代理，非人工）：</b>{% for v in ic.assessments %}{{ v.assessor.split(' ')[0] }} → <span class="b R-{{ v.type }}">{{ REL_ZH[v.type] }}</span>{% endfor %}
-<span class="{{ 'ok' if ic.agreement_with_assessment.startswith('3') else 'warn' }}">與整理者一致 {{ ic.agreement_with_assessment }}</span></div>
-{% if ic.note_zh %}<div class="small {{ 'warn' if not ic.agreement_with_assessment.startswith('3') else 'mut' }}">{{ ic.note_zh }}</div>{% endif %}
-<details><summary class="small">盲評方法與原始紀錄</summary><div class="small">{{ ic.method_zh }}</div><pre>{{ tojson(ic) }}</pre></details>{% endif %}
-{% for i in report.relations.get(r.id, []) %}<div class="small {{ 'warn' if i.level in ('error','warning') else 'mut' }}">{{ i.level }} · {{ i.message }}</div>{% endfor %}
+{% for chk in r.independent_checks_v2 or [] %}
+<details><summary>第二版盲評（{{ chk.workflow_run_id }}）：{% for x in chk.assessments %}{{ x.assessor }} → {{ LABEL_ZH[x.derived_label] }}{% if not loop.last %}；{% endif %}{% endfor %}</summary>
+<div class="small">{{ chk.method_zh }}</div>
+{% for x in chk.assessments %}<div class="small"><b>{{ x.assessor }}</b>：{{ x.dimensions|tojson }}<div class="mut">{{ x.summary_zh }}</div></div>{% endfor %}</details>
+{% endfor %}
+{% if r.independent_check %}<details><summary>第一版盲評：{{ r.independent_check.summary_zh }}</summary><div class="small">{{ r.independent_check.method_zh }}</div>{% if r.independent_check.note_zh %}<div class="small">{{ r.independent_check.note_zh }}</div>{% endif %}<pre>{{ tojson(r.independent_check) }}</pre></details>{% endif %}
+{% for h in r.history or [] %}<details><summary>歷史：第 {{ h.version }} 版（{{ h.superseded_on }} 取代）— {{ h.reason_zh }}</summary><pre>{{ tojson(h.assessment) }}</pre></details>{% endfor %}
+{% set r3 = kb_round3_rel.get(r.id) %}{% if r3 %}<div class="small mut">第一階段第三輪修訂（作用於第一版紀錄）：{{ r3.resolution_zh }}</div>{% endif %}
+{% for i in report.relations.get(r.id, []) %}<div class="small {{ 'warn' if i.level in ('error','warning') else 'mut' }}">{{ i.level }} · {{ i.where }} · {{ i.message }}</div>{% endfor %}
 </div>
 {% endfor %}
 {% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "explore/macros.html" import claim_mini, rel_badge %}
+{% block title %}{{ seg.label }}{% endblock %}
+{% block body %}
+<article class="read">
+<div class="crumbs"><a href="texts.html#{{ seg.work }}">{{ WORK_ZH[seg.work] }}</a>・{{ kb.registry[seg.tradition].name_zh }}</div>
+<h1>{{ seg.label }}</h1>
+{% for t in seg.texts %}
+<div class="card">
+<div class="tiny muted">{{ '原文' if t.role == 'original' else '譯文（譯文本身也是一種詮釋）' }}</div>
+<div class="{{ 'orig' if t.role == 'original' else '' }}{{ ' el' if t.role == 'original' and is_greek(t.text) else '' }}"{% if t.role == 'original' and is_greek(t.text) %} lang="grc"{% elif t.role == 'translation' %} lang="en"{% endif %}>{{ t.text }}</div>
+{% if t.embedded_commentary %}<details><summary>同版印行的朱熹《集注》（傳統注釋，與原文分開）</summary>{% for b in t.embedded_commentary.blocks %}<p class="small">{{ b }}</p>{% endfor %}</details>{% endif %}
+</div>
+{% endfor %}
+{% if seg.notes %}<details class="box"><summary>關於這段文字的注意事項</summary><ul class="small">{% for n in seg.notes %}<li>{{ n }}</li>{% endfor %}</ul></details>{% endif %}
+
+<h2>從這段文字整理出的主張</h2>
+{% if primary %}<h3>依原文</h3>{% for c in primary %}{{ claim_mini(c) }}{% endfor %}{% endif %}
+{% if interp %}<h3>依不同注釋者的讀法</h3>
+<p class="small muted">同一句話，不同注釋傳統讀出不同的意思。下面每一筆只代表一個詮釋社群的讀法。</p>
+{% for c in interp %}{{ claim_mini(c) }}{% endfor %}{% endif %}
+{% if not primary and not interp %}<p class="muted">這段文字還沒有整理出主張。</p>{% endif %}
+
+{% if rels %}<h2>相關的比較</h2>
+{% for r in rels %}<p>{{ rel_badge(r) }} <a href="{{ compare_url(r.id) }}">{{ kb.claims[r.a].title_zh }} ↔ {{ kb.claims[r.b].title_zh }}</a></p>{% endfor %}{% endif %}
+<p class="small" style="margin-top:2rem"><a href="p-{{ seg.id }}.html">在稽核模式中查看：詮釋紀錄的逐字引文與核對狀態、模型原始候選 →</a></p>
+</article>
+{% endblock %}
