@@ -200,6 +200,116 @@ RELATION = {
     },
 }
 
+# ------------------------------------------------------------- relation v2
+from .relations import (COMPARABILITY, OVERLAP, COMPATIBILITY, COMPLEMENTARITY, JUSTIFICATION,  # noqa: E402
+                        LABELS, SUMMARY_STATUS, DIFF_ASPECTS)
+
+SIDED_EVIDENCE = {**EVIDENCE, "properties": {**EVIDENCE["properties"], "side": {"enum": ["a", "b", None]}}}
+
+
+def _dim(values):
+    return {"type": "object", "additionalProperties": False, "required": ["value", "basis_zh"],
+            "properties": {"value": {"enum": values}, "basis_zh": {"type": "string", "minLength": 1},
+                           "status": {"enum": ["settled", "contested"]},
+                           "alternatives": {"type": "array", "items": {
+                               "type": "object", "additionalProperties": False, "required": ["value", "basis_zh", "source"],
+                               "properties": {"value": {"enum": values}, "basis_zh": {"type": "string"},
+                                              "source": {"type": "string"}}}},
+                           "evidence": {"type": "array", "items": SIDED_EVIDENCE}}}
+
+
+_TEXT_ITEM = {"type": "object", "additionalProperties": False, "required": ["statement_zh"],
+              "properties": {"statement_zh": {"type": "string", "minLength": 1},
+                             "why_zh": {"type": "string"},
+                             "evidence": {"type": "array", "items": SIDED_EVIDENCE}}}
+
+ASSESSMENT_V2 = {
+    "type": "object", "additionalProperties": False,
+    "required": ["shared_question_zh", "dimensions", "dependence", "summary", "reading", "rationale_zh",
+                 "evidence", "confidence", "assessed_by", "date"],
+    "properties": {
+        "shared_question_zh": {"type": ["string", "null"]},
+        "dimensions": {"type": "object", "additionalProperties": False,
+                       "required": ["comparability", "normative_overlap", "compatibility", "complementarity",
+                                    "justification_relation"],
+                       "properties": {"comparability": _dim(COMPARABILITY), "normative_overlap": _dim(OVERLAP),
+                                      "compatibility": _dim(COMPATIBILITY), "complementarity": _dim(COMPLEMENTARITY),
+                                      "justification_relation": _dim(JUSTIFICATION)}},
+        "dependence": {"type": "object", "additionalProperties": False,
+                       "required": ["interpretation_dependent", "context_dependent"],
+                       "properties": {"interpretation_dependent": {"type": "boolean"},
+                                      "context_dependent": {"type": "boolean"},
+                                      "notes_zh": {"type": ["string", "null"]}}},
+        "summary": {"type": "object", "additionalProperties": False, "required": ["label", "status", "candidates"],
+                    "properties": {
+                        "label": {"enum": LABELS + [None]},
+                        "status": {"enum": SUMMARY_STATUS},
+                        "candidates": {"type": "array", "items": {
+                            "type": "object", "additionalProperties": False, "required": ["label", "basis_zh", "source"],
+                            "properties": {"label": {"enum": LABELS}, "basis_zh": {"type": "string"},
+                                           "source": {"type": "string"},
+                                           "dimensions": {"type": "object"}}}}}},
+        "reading": {"type": "object", "additionalProperties": False,
+                    "required": ["shared_content", "surface_similarities", "differences", "interpretive_variation",
+                                 "cannot_claim"],
+                    "properties": {
+                        "side_questions": {"type": "object", "additionalProperties": False, "required": ["a_zh", "b_zh"],
+                                           "properties": {"a_zh": {"type": "string"}, "b_zh": {"type": "string"}}},
+                        "shared_content": {"type": "array", "items": _TEXT_ITEM},
+                        "surface_similarities": {"type": "array", "items": _TEXT_ITEM},
+                        "differences": {"type": "array", "items": {
+                            "type": "object", "additionalProperties": False, "required": ["aspect", "a_zh", "b_zh"],
+                            "properties": {"aspect": {"enum": DIFF_ASPECTS}, "a_zh": {"type": "string"},
+                                           "b_zh": {"type": "string"}, "note_zh": {"type": "string"},
+                                           "evidence": {"type": "array", "items": SIDED_EVIDENCE}}}},
+                        "interpretive_variation": {"type": "array", "items": {
+                            "type": "object", "additionalProperties": False, "required": ["side", "reading_zh", "effect_zh"],
+                            "properties": {"side": {"enum": ["a", "b", None]}, "reading_zh": {"type": "string"},
+                                           "claim_id": {"type": "string"}, "effect_zh": {"type": "string"}}}},
+                        "cannot_claim": {"type": "array", "items": _TEXT_ITEM}}},
+        "rationale_zh": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "items": SIDED_EVIDENCE},
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "assessed_by": {"type": "string", "pattern": r"^(agent|human):"},
+        "date": {"type": "string"},
+        "migrated_from_v1": {"type": "boolean"},
+    },
+}
+
+RELATION_V2 = {
+    "type": "object", "additionalProperties": False,
+    "required": ["id", "a", "b", "question_zh", "schema_version", "status", "current", "independent_check", "history"],
+    "properties": {
+        "id": {"type": "string", "pattern": r"^rel\."},
+        "a": {"type": "string"}, "b": {"type": "string"},
+        "question_zh": {"type": "string"},
+        "schema_version": {"const": 2},
+        "status": {"enum": ["assessed", "not_assessed"]},
+        "current": {"anyOf": [{"type": "null"}, ASSESSMENT_V2]},
+        "independent_check": {"type": ["object", "null"]},
+        "independent_checks_v2": {"type": "array", "items": {"type": "object"}},
+        "history": {"type": "array", "items": {
+            "type": "object", "required": ["version", "superseded_on", "reason_zh", "assessment"],
+            "properties": {"version": {"type": "integer"}, "superseded_on": {"type": "string"},
+                           "reason_zh": {"type": "string"}, "assessment": {"type": "object"}}}},
+    },
+}
+
+TOPIC = {
+    "type": "object", "additionalProperties": False,
+    "required": ["id", "title_zh", "short_zh", "question_zh", "description_zh", "concept_category_zh", "members"],
+    "properties": {
+        "id": {"type": "string", "pattern": r"^topic\."},
+        "title_zh": {"type": "string", "minLength": 1}, "short_zh": {"type": "string", "minLength": 1},
+        "question_zh": {"type": "string", "minLength": 1}, "description_zh": {"type": "string", "minLength": 1},
+        "concept_category_zh": {"type": "array", "items": {"type": "string"}},
+        "members": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": False, "required": ["claim_id", "reason_zh", "quote"],
+            "properties": {"claim_id": {"type": "string"}, "reason_zh": {"type": "string", "minLength": 1},
+                           "quote": {"type": "string", "minLength": 1}}}},
+    },
+}
+
 FAILURE = {
     "type": "object",
     "additionalProperties": False,

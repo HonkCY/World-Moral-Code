@@ -31,7 +31,12 @@ def main(argv=None) -> int:
     v = sub.add_parser("verify-sources", help="re-fetch interpretation URLs and check quotes live")
     v.add_argument("--timeout", type=int, default=40)
     sub.add_parser("validate", help="schema + integrity validation of all data")
-    sub.add_parser("render", help="build the static HTML review site in review/")
+    sub.add_parser("render", help="build the static site in review/ (explore mode + audit mode)")
+    m = sub.add_parser("migrate-relations", help="convert a v1 relations file to schema v2 (old assessments kept in history)")
+    m.add_argument("path", nargs="?", default=None, help="relations JSON (default data/relations.json)")
+    m.add_argument("--out", default=None, help="write here instead of printing a summary only")
+    x = sub.add_parser("export-standalone", help="bundle review/ into one offline HTML file")
+    x.add_argument("out", nargs="?", default="dist/review-standalone.html")
 
     r = sub.add_parser("review", help="record a HUMAN review decision (append-only log)")
     r.add_argument("record_id")
@@ -65,6 +70,12 @@ def main(argv=None) -> int:
     elif args.cmd == "render":
         from . import render
         render.main()
+    elif args.cmd == "migrate-relations":
+        from . import migrate
+        return migrate.main(args.path, args.out)
+    elif args.cmd == "export-standalone":
+        from . import standalone
+        return standalone.main(args.out)
     elif args.cmd == "review":
         from . import review
         review.record(args.record_id, args.decision, args.reviewer, args.note)

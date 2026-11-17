@@ -6,6 +6,7 @@ import jsonschema
 
 from . import schema
 from .kb import load
+from . import verify
 from .verify import build_report
 
 
@@ -27,7 +28,11 @@ def collect_errors(kb) -> list[str]:
     for c in kb.claims.values():
         chk(c, schema.CLAIM, c["id"])
     for r in kb.relations.values():
-        chk(r, schema.RELATION, r["id"])
+        chk(r, schema.RELATION_V2 if r.get("schema_version") == 2 else schema.RELATION, r["id"])
+    for t in kb.topics.values():
+        chk(t, schema.TOPIC, t["id"])
+        for i in verify.check_topic(kb, t):
+            errs.append(f"{t['id']}: {i['where']}: {i['message']}")
     for f in kb.failures.values():
         chk(f, schema.FAILURE, f["id"])
     for e in kb.registry.values():

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import unittest
+from pathlib import Path
 
 from cekb import cn, corpus, extract, verify
 from cekb.kb import load
@@ -116,7 +117,8 @@ class TestRules(unittest.TestCase):
         self.assertEqual(self.errs(c), [])
 
     def test_blind_check_disagreement_is_flagged(self):
-        rel = copy.deepcopy(next(iter(self.kb.relations.values())))
+        v1 = json.loads((Path(__file__).parent / "fixtures" / "relations_v1.json").read_text(encoding="utf-8"))
+        rel = copy.deepcopy(v1["relations"][0])               # phase-1 (v1) records keep working
         rel["independent_check"] = {"verdict_type": "tension"}
         rel["assessment"]["type"] = "partial_overlap"
         issues = verify.check_relation(self.kb, rel)
