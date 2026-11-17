@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}跨傳統比較{% endblock %}
+{% block body %}
+<h1>跨傳統比較</h1>
+<div class="card small">
+<b>分類定義</b>（未經評估的配對一律顯示為「無法判定」，不會預設為重疊）<br>
+<span class="b R-equivalent">真正等價</span>規範內容、對象、條件與強度都相同，只是措辭不同。<br>
+<span class="b R-partial_overlap">部分重疊</span>共享核心規範內容，但在範圍、條件、強度或表述上不同。<br>
+<span class="b R-complementary">互補</span>處理同一關切的不同面向，彼此相容、可以互相補充，不必共享核心內容。<br>
+<span class="b R-tension">張力</span>對同一問題拉往不同方向，但不是在所有讀法下都邏輯矛盾。<br>
+<span class="b R-undetermined">無法判定</span>概念無法可靠對齊、證據不足，或尚未評估。
+</div>
+{% for r in kb.relations.values() %}{% set t = rel_type(r) %}{% set a = kb.claims[r.a] %}{% set b = kb.claims[r.b] %}
+<div class="card" id="{{ r.id }}">
+<div class="mut small">{{ r.id }}</div>
+<h3><span class="b R-{{ t }}">{{ REL_ZH[t] }}</span> {{ r.question_zh }}</h3>
+<div class="grid2">
+<div><div class="mut small">{{ kb.registry[a.tradition].name_zh }} · <a href="p-{{ a.segment_ids[0] }}.html#{{ a.id }}">{{ kb.segments[a.segment_ids[0]].label }}</a></div>{{ a.title_zh or a.principle.statement_zh }}</div>
+<div><div class="mut small">{{ kb.registry[b.tradition].name_zh }} · <a href="p-{{ b.segment_ids[0] }}.html#{{ b.id }}">{{ kb.segments[b.segment_ids[0]].label }}</a></div>{{ b.title_zh or b.principle.statement_zh }}</div>
+</div>
+{% if r.assessment %}
+{% if r.assessment.dimensions %}<table>{% for d in r.assessment.dimensions %}<tr><td style="width:28%">{{ d.dimension_zh }}</td><td>{{ d.verdict_zh }}</td></tr>{% endfor %}</table>{% endif %}
+<p>{{ r.assessment.rationale_zh }}</p>
+<div class="small">{% for e in r.assessment.evidence %}<div><span class="mut">{{ e.segment_id or e.interpretation_id }}：</span><span class="q">{{ e.quote }}</span></div>{% endfor %}</div>
+<div class="small mut">依詮釋而定：{{ '是' if r.assessment.interpretation_dependent else '否' }} · 依情境而定：{{ '是' if r.assessment.context_dependent else '否' }} · 信心：{{ r.assessment.confidence }} · 評估者：{{ r.assessment.assessed_by }}</div>
+{% else %}<p class="warn">尚未評估。</p>{% endif %}
+{% if r.independent_check %}<details><summary>獨立複核結果（{{ r.independent_check.summary_zh }}）</summary><pre>{{ tojson(r.independent_check) }}</pre></details>{% endif %}
+{% for i in report.relations.get(r.id, []) %}<div class="small {{ 'warn' if i.level in ('error','warning') else 'mut' }}">{{ i.level }} · {{ i.message }}</div>{% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

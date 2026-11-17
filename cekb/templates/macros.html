@@ -1,0 +1,51 @@
+{% macro support(s) -%}
+<span class="b L-{{ s.layer }}">{{ LAYER_ZH[s.layer] }}</span><span class="b S-{{ s.status }}">{{ STATUS_ZH[s.status] }}</span>
+{%- endmacro %}
+
+{% macro evidence(s) -%}
+{% for e in s.evidence %}<div class="small">
+{% if e.interpretation_id %}<span class="mut">{{ e.interpretation_id }}：</span>{% elif e.segment_id %}<span class="mut">{{ e.segment_id }}{% if e.role %} / {{ e.role }}{% endif %}：</span>{% endif %}<span class="q">{{ e.quote }}</span></div>{% endfor %}
+{% if s.note_zh %}<div class="small mut">註：{{ s.note_zh }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro element(title, el, extra='') -%}
+<div class="el"><div>{% if title %}<b>{{ title }}</b> {% endif %}{{ el.statement_zh }} {{ extra|safe }}</div>
+<div>{{ support(el.support) }}</div>{{ evidence(el.support) }}</div>
+{%- endmacro %}
+
+{% macro claim_card(c) -%}
+{% set issues = report.claims.get(c.id, []) %}
+{% set human = kb.latest_human_review(c.id) %}
+<div class="card" id="{{ c.id }}">
+<div class="mut small">{{ c.id }}</div>
+<h3>{{ c.title_zh or c.principle.statement_zh }}</h3>
+<div><span class="b">{{ TYPE_ZH[c.claim_type] }}</span><span class="b">{{ ISTATUS_ZH[c.interpretation_status] }}</span>
+{% if c.reading.basis == 'interpretation' %}<span class="b L-tradition_commentary">讀法：{{ c.reading.label_zh or '' }}（{{ kb.registry[c.reading.community].name_zh if c.reading.community else '' }}）</span>{% else %}<span class="b L-primary_text">依原文</span>{% endif %}
+{% if human %}<span class="b ok">人工：{{ human.decision }}（{{ human.reviewer }}）</span>{% else %}<span class="b warn">尚無人工審閱</span>{% endif %}
+<span class="b">AI 代理已審（{{ c.provenance.curation.by }}）</span></div>
+
+<div class="lbl">規範原則 Normative Principle</div>{{ element('', c.principle) }}
+<div class="lbl">理由 Justification</div>
+{% for j in c.justifications %}{{ element('', j, '<span class="mut small">［' ~ JKIND_ZH[j.kind] ~ '］</span>') }}{% else %}<div class="mut small">null（來源沒有給理由，不自行補上）</div>{% endfor %}
+<div class="lbl">宣稱後果 Claimed Consequence</div>
+{% for k in c.claimed_consequences %}{{ element('', k, '<span class="mut small">［' ~ OUTCOME_ZH[k.outcome_type] ~ '｜' ~ k.direction ~ '］</span>') }}{% else %}<div class="mut small">null（來源沒有宣稱後果）</div>{% endfor %}
+<div class="lbl">適用範圍 Scope</div>
+<div class="el"><div>對象：{{ c.scope.addressees_zh or 'null' }}；條件：{{ c.scope.conditions_zh or 'null' }}</div><div>{{ support(c.scope.support) }}</div>{{ evidence(c.scope.support) }}</div>
+<div class="lbl">例外 Exceptions</div>
+{% for x in c.exceptions %}{{ element('', x) }}{% else %}<div class="mut small">null</div>{% endfor %}
+<div class="lbl">前提 Assumptions</div>
+{% for a in c.assumptions %}{{ element('', a, '<span class="mut small">［' ~ a.kind ~ '］</span>') }}{% else %}<div class="mut small">null（沒有找到原文或詮釋層明示的前提）</div>{% endfor %}
+{% if c.alternatives %}<div class="lbl">同一段文字的其他讀法</div>
+<div class="small">{% for a in c.alternatives %}<a href="#{{ a }}">{{ kb.claims[a].title_zh if a in kb.claims else a }}</a>{% if not loop.last %}；{% endif %}{% endfor %}</div>{% endif %}
+{% if c.known_issues_zh %}<div class="lbl">已知問題</div>{% for k in c.known_issues_zh %}<div class="small">• {{ k }}</div>{% endfor %}{% endif %}
+{% set d = derive_cn(c) %}
+<details><summary>衍生的 Conditional Norm 檢視（非原文）</summary>
+{% if d.applicable %}<table>{% for r in d.rules %}<tr><td>{{ r.rule }}</td><td>若 {{ r.if_zh }}</td><td>{{ r.bearer_zh or '' }}</td><td>{{ r.modality }}</td><td>{{ r.action_zh or '' }}</td></tr>{% endfor %}</table><div class="mut small">{{ d.caveat_zh }}</div>
+{% else %}<div class="small">不適用：{{ d.reason_zh }}</div>{% endif %}</details>
+<details><summary>來源與驗證</summary>
+<div class="small">抽取：{% if c.provenance.extraction %}{{ c.provenance.extraction.run_id }} / {{ c.provenance.extraction.unit_id }} / 候選 {{ c.provenance.extraction.candidate_ids|join(', ') }}（{{ c.provenance.extraction.relation_to_candidates }}）{% else %}無（整理者直接建立）{% endif %}</div>
+<div class="small">整理：{{ c.provenance.curation.by }} · {{ c.provenance.curation.date }} — {{ c.provenance.curation.notes_zh }}</div>
+<div class="small">機械驗證：{% if issues %}{% for i in issues %}<div class="{{ 'warn' if i.level=='error' else 'mut' }}">{{ i.level }} · {{ i.where }} · {{ i.message }}</div>{% endfor %}{% else %}<span class="ok">全部引文逐字相符，層級規則通過</span>{% endif %}</div>
+</details>
+</div>
+{%- endmacro %}
