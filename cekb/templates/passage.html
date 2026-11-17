@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% from "macros.html" import claim_card %}
+{% block title %}{{ seg.label }}{% endblock %}
+{% block body %}
+<div class="mut">{{ WORK_ZH[seg.work] }} · {{ kb.registry[seg.tradition].name_zh }} · {% for k, v in seg.locators.items() %}{{ k }}: {{ v }}{% if not loop.last %}；{% endif %}{% endfor %}</div>
+<h1>{{ seg.label }}</h1>
+{% if seg.notes %}{% for n in seg.notes %}<div class="small mut">⚠ {{ n }}</div>{% endfor %}{% endif %}
+
+<h2>原文與譯文</h2>
+{% for t in seg.texts %}
+<div class="card"><div class="mut small">{{ '原文' if t.role=='original' else '譯文（譯文本身也是一種詮釋）' }} · {{ t.lang }} · 來源 {{ t.source_id }}</div>
+<div class="{{ 'orig' if t.role=='original' else '' }}">{{ t.text }}</div>
+{% if t.embedded_commentary %}<details><summary>同版印行的朱熹《集注》（傳統詮釋層，與原文分開保存）</summary>
+{% for b in t.embedded_commentary.blocks %}<p class="small">{{ b }}</p>{% endfor %}</details>{% endif %}
+</div>
+{% endfor %}
+
+<h2>不同詮釋（依詮釋社群分列，互不覆寫）</h2>
+{% if interps %}
+{% for comm, items in interps|groupby('interpreter') %}{% endfor %}
+<table><tr><th>詮釋者／社群</th><th>讀法</th><th>逐字引文</th><th>驗證</th></tr>
+{% for it in interps %}{% set who = kb.registry[it.interpreter] %}{% set chk = interp_check(it) %}
+<tr><td>{{ who.name_zh }}<div class="mut small">{{ kb.registry[who.community].name_zh }} · <span class="L-{{ it.layer }}">{{ LAYER_ZH[it.layer] }}</span></div></td>
+<td>{{ it.reading_label_zh }}<div class="mut small">整理者摘要：{{ it.summary_zh }}</div></td>
+<td><span class="q">{{ it.quote }}</span><div class="mut small">{{ it.location.locator or it.location.source_id or it.location.segment_id }}{% if it.location.url %} · <a href="{{ it.location.url }}">原始頁面</a>{% endif %}</div></td>
+<td class="{{ 'ok' if chk.status=='verified' else 'warn' }} small">{{ chk.status }}<div class="mut">{{ chk.method }}</div></td></tr>
+{% endfor %}</table>
+{% else %}<p class="mut">本段沒有收錄額外的詮釋紀錄。</p>{% endif %}
+
+<h2>倫理主張（AI 代理整理，尚待人工審閱）</h2>
+{% for c in claims %}{{ claim_card(c) }}{% else %}<p class="mut">尚無整理過的主張。</p>{% endfor %}
+
+<h2>模型原始候選（未經整理）</h2>
+{% for r in runs %}
+<details><summary>執行 {{ r.run.run_id }} · 模型 {{ r.run.model }} · 自報：{{ r.output.model_self_report }} · 候選 {{ r.output.candidates|length }} 筆</summary>
+<div class="small">模型對本段的判斷：{{ r.output.passage_assessment_zh }}</div>
+{% if r.output.no_claim_reason_zh %}<div class="small">無主張理由：{{ r.output.no_claim_reason_zh }}</div>{% endif %}
+{% for c in r.output.candidates %}{% set ck = (r.checks.candidates|selectattr('candidate_id','equalto',c.candidate_id)|list) %}
+<div class="card small"><b>{{ c.candidate_id }}</b> <span class="b">{{ TYPE_ZH[c.claim_type] }}</span><span class="b">{{ ISTATUS_ZH[c.interpretation_status] }}</span>
+{% if ck %}<span class="b {{ 'ok' if ck[0].verbatim == ck[0].quotes else 'warn' }}">引文逐字 {{ ck[0].verbatim }}/{{ ck[0].quotes }}</span>{% endif %}
+<div>{{ c.principle.statement_zh }}</div><div class="mut">不確定性：{{ c.uncertainty_zh }}</div>
+{% if ck and ck[0].failures %}<div class="warn">機械檢查失敗：{% for f in ck[0].failures %}<div>{{ f.where }} · {{ f.source_ref or f.rule }} · {{ (f.quote or '')[:60] }}</div>{% endfor %}</div>{% endif %}
+<details><summary>完整原始輸出</summary><pre>{{ tojson(c) }}</pre></details></div>
+{% endfor %}</details>
+{% else %}<p class="mut">尚無模型執行紀錄。</p>{% endfor %}
+{% endblock %}

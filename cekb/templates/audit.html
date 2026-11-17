@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}稽核與執行紀錄{% endblock %}
+{% block body %}
+<h1>稽核與執行紀錄</h1>
+<h2>模型執行</h2>
+{% for r in runs %}
+<div class="card small"><b>{{ r.run_id }}</b> · 狀態 {{ r.status }} · 模型 {{ r.model }} · 執行方式 {{ r.runner }}<br>
+prompt 模板 {{ r.template }}（sha256 {{ r.template_sha256[:12] }}）· 輸出 schema sha256 {{ r.output_schema_sha256[:12] }} · 語料 manifest {{ r.corpus_manifest_version }}<br>
+建立 {{ r.created_at }} · 匯入 {{ r.ingested_at or '—' }}
+{% if r.summary %}<table><tr><th>單元</th><th>狀態</th><th>候選</th><th>逐字引文</th><th>模型自報</th></tr>
+{% for s in r.summary %}<tr><td>{{ s.unit_id }}</td><td>{{ s.status }}</td><td>{{ s.candidates }}</td><td class="{{ 'ok' if s.verbatim_quotes == s.quotes else 'warn' }}">{{ s.verbatim_quotes }}/{{ s.quotes }}</td><td class="mut">{{ s.model_self_report }}</td></tr>{% endfor %}</table>{% endif %}
+{% if r.notes %}<div class="mut">{{ r.notes }}</div>{% endif %}
+</div>
+{% endfor %}
+<h2>語料 manifest（{{ kb.manifest.manifest_version }}）</h2>
+<table><tr><th>來源</th><th>授權</th><th>sha256</th><th>擷取</th></tr>
+{% for s in kb.manifest.sources %}<tr><td><a href="{{ s.url }}">{{ s.title }}</a><div class="mut small">{{ s.edition }}</div>{% for n in s.notes %}<div class="mut small">⚠ {{ n }}</div>{% endfor %}</td><td class="small">{{ s.license }}</td><td class="small">{{ s.sha256[:16] }}{% if not s.snapshot_committed %}<div class="mut">快照未納入 repo</div>{% endif %}</td><td class="small">{{ s.retrieved_at }}</td></tr>{% endfor %}</table>
+<h2>人工審閱紀錄（data/reviews.jsonl）</h2>
+{% if kb.reviews %}<table>{% for r in kb.reviews %}<tr><td>{{ r.at }}</td><td>{{ r.reviewer }}</td><td>{{ r.record_id }}</td><td>{{ r.decision }}</td><td>{{ r.note }}</td></tr>{% endfor %}</table>
+{% else %}<p class="warn">尚無人工審閱紀錄。</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,430 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "model_self_report",
+    "passage_assessment_zh",
+    "candidates"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string"
+    },
+    "model_self_report": {
+      "type": "string"
+    },
+    "passage_assessment_zh": {
+      "type": "string"
+    },
+    "no_claim_reason_zh": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "claim_type",
+          "reading_basis",
+          "commentary_refs",
+          "principle",
+          "justifications",
+          "claimed_consequences",
+          "scope_zh",
+          "conditions_zh",
+          "exceptions",
+          "assumptions",
+          "interpretation_status",
+          "uncertainty_zh"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "claim_type": {
+            "enum": [
+              "action_obligation",
+              "action_prohibition",
+              "virtue_or_character",
+              "ideal_or_exhortation",
+              "voluntary_commitment",
+              "constitutive_rule",
+              "value_ranking",
+              "other"
+            ]
+          },
+          "reading_basis": {
+            "enum": [
+              "primary_text",
+              "commentary"
+            ]
+          },
+          "commentary_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "principle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "statement_zh",
+              "support"
+            ],
+            "properties": {
+              "statement_zh": {
+                "type": "string"
+              },
+              "support": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "layer",
+                  "evidence"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "explicit",
+                      "interpretive",
+                      "contested",
+                      "unsupported",
+                      "undetermined"
+                    ]
+                  },
+                  "layer": {
+                    "enum": [
+                      "primary_text",
+                      "tradition_commentary",
+                      "translation",
+                      "model_inference"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "source_ref",
+                        "quote"
+                      ],
+                      "properties": {
+                        "source_ref": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "justifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement_zh",
+                "support",
+                "kind"
+              ],
+              "properties": {
+                "statement_zh": {
+                  "type": "string"
+                },
+                "support": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "layer",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "explicit",
+                        "interpretive",
+                        "contested",
+                        "unsupported",
+                        "undetermined"
+                      ]
+                    },
+                    "layer": {
+                      "enum": [
+                        "primary_text",
+                        "tradition_commentary",
+                        "translation",
+                        "model_inference"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "source_ref",
+                          "quote"
+                        ],
+                        "properties": {
+                          "source_ref": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "kind": {
+                  "enum": [
+                    "analogy",
+                    "thought_experiment",
+                    "conceptual_definition",
+                    "reciprocity",
+                    "appeal_to_authority",
+                    "divine_command",
+                    "imitation_of_god",
+                    "appeal_to_consequence",
+                    "appeal_to_human_nature",
+                    "rhetorical_question",
+                    "exemplar",
+                    "other"
+                  ]
+                }
+              }
+            }
+          },
+          "claimed_consequences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement_zh",
+                "support"
+              ],
+              "properties": {
+                "statement_zh": {
+                  "type": "string"
+                },
+                "support": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "layer",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "explicit",
+                        "interpretive",
+                        "contested",
+                        "unsupported",
+                        "undetermined"
+                      ]
+                    },
+                    "layer": {
+                      "enum": [
+                        "primary_text",
+                        "tradition_commentary",
+                        "translation",
+                        "model_inference"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "source_ref",
+                          "quote"
+                        ],
+                        "properties": {
+                          "source_ref": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "scope_zh": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conditions_zh": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement_zh",
+                "support"
+              ],
+              "properties": {
+                "statement_zh": {
+                  "type": "string"
+                },
+                "support": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "layer",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "explicit",
+                        "interpretive",
+                        "contested",
+                        "unsupported",
+                        "undetermined"
+                      ]
+                    },
+                    "layer": {
+                      "enum": [
+                        "primary_text",
+                        "tradition_commentary",
+                        "translation",
+                        "model_inference"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "source_ref",
+                          "quote"
+                        ],
+                        "properties": {
+                          "source_ref": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement_zh",
+                "support"
+              ],
+              "properties": {
+                "statement_zh": {
+                  "type": "string"
+                },
+                "support": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "layer",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "explicit",
+                        "interpretive",
+                        "contested",
+                        "unsupported",
+                        "undetermined"
+                      ]
+                    },
+                    "layer": {
+                      "enum": [
+                        "primary_text",
+                        "tradition_commentary",
+                        "translation",
+                        "model_inference"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "source_ref",
+                          "quote"
+                        ],
+                        "properties": {
+                          "source_ref": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "interpretation_status": {
+            "enum": [
+              "direct_textual_claim",
+              "reasonable_interpretation",
+              "contested",
+              "undeterminable"
+            ]
+          },
+          "uncertainty_zh": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
