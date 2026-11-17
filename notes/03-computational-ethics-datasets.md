@@ -339,7 +339,7 @@ DOI：[10.3384/nejlt.2000-1533.2026.6366](https://doi.org/10.3384/nejlt.2000-153
   - **Sermon on the Mount**：每節一條，共 107 條。
   - **Quran**：100 筆出處中 7 筆重複，剩 93 條；每條誡命對應單一經節。
   - **Last Sermon**：引述穆罕默德的段落，每段一條，共 13 條。
-  - **Hammurabi**：每行一條，共 254 條（247 條法律＋序後結語行）。程式註解寫「Laws 66 to 99 are missing」（所用來源文本缺）。
+  - **Hammurabi**：每行一條，共 254 條（247 條法律＋7 行結語 epilogue）。程式註解寫「Laws 66 to 99 are missing」（所用來源文本缺）。
   - **US Constitution**：每段一條，共 137 條，並以旗標標註 preamble、article、bill_of_rights、amendment。
 - **表示**：輸出表的欄位是 source、book、book_number、chapter、starting_verse、ending_verse、ten_commandments、hammurabi_law、hammurabi_epilogue、preamble、article、bill_of_rights、amendment、ethic（全文）。
   - 「標準化」只做一件事：用正則把 Lord／Father／Jehovah／Yahweh／Allah 換成「God」，影響 191 條。
