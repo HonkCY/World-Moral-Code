@@ -42,6 +42,12 @@
 <details><summary>衍生的 Conditional Norm 檢視（非原文）</summary>
 {% if d.applicable %}<table>{% for r in d.rules %}<tr><td>{{ r.rule }}</td><td>若 {{ r.if_zh }}</td><td>{{ r.bearer_zh or '' }}</td><td>{{ r.modality }}</td><td>{{ r.action_zh or '' }}</td></tr>{% endfor %}</table><div class="mut small">{{ d.caveat_zh }}</div>
 {% else %}<div class="small">不適用：{{ d.reason_zh }}</div>{% endif %}</details>
+{% set audits = kb_audits.get(c.id, []) %}
+{% if audits %}<details{% if audits|selectattr('verdict','ne','faithful')|list %} open{% endif %}><summary>獨立複核（其他 AI 代理，非人工）：{% for a in audits %}{{ a.auditor.split(' ')[0] }} → <span class="{{ 'ok' if a.verdict=='faithful' else 'warn' }}">{{ {'faithful':'忠實','minor_issues':'小問題','unfaithful':'不忠實'}[a.verdict] }}</span>{% if not loop.last %}；{% endif %}{% endfor %}</summary>
+{% for a in audits %}<div class="small"><b>{{ a.auditor }}</b>：{{ a.summary_zh }}</div>
+{% for i in a.issues %}<div class="small el">{{ i.element }} · {{ i.problem_type }} — {{ i.explanation_zh }}<div class="mut">建議：{{ i.suggested_fix_zh }}</div></div>{% endfor %}{% endfor %}
+{% if c.id in kb_audit_resolutions %}<div class="small"><b>整理者處理：</b>{{ kb_audit_resolutions[c.id] }}</div>{% endif %}
+</details>{% endif %}
 <details><summary>來源與驗證</summary>
 <div class="small">抽取：{% if c.provenance.extraction %}{{ c.provenance.extraction.run_id }} / {{ c.provenance.extraction.unit_id }} / 候選 {{ c.provenance.extraction.candidate_ids|join(', ') }}（{{ c.provenance.extraction.relation_to_candidates }}）{% else %}無（整理者直接建立）{% endif %}</div>
 <div class="small">整理：{{ c.provenance.curation.by }} · {{ c.provenance.curation.date }} — {{ c.provenance.curation.notes_zh }}</div>

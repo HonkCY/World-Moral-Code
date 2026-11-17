@@ -182,6 +182,7 @@ ASSESSMENT = {
         "confidence": {"enum": ["low", "medium", "high"]},
         "assessed_by": {"type": "string", "pattern": r"^(agent|human):"},
         "date": {"type": "string"},
+        "revision_note_zh": {"type": "string"},   # why an earlier judgement was changed
     },
 }
 
@@ -205,7 +206,7 @@ FAILURE = {
     "required": ["id", "kind", "title_zh", "what_happened_zh", "why_zh", "handling_zh", "refs"],
     "properties": {
         "id": {"type": "string", "pattern": r"^fail\."},
-        "kind": {"enum": ["extraction", "alignment", "source"]},
+        "kind": {"enum": ["extraction", "curation", "alignment", "source"]},
         "title_zh": {"type": "string"},
         "what_happened_zh": {"type": "string"},
         "why_zh": {"type": "string"},

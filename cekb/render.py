@@ -56,7 +56,10 @@ def main() -> None:
     kb = load()
     report = build_report(kb)
     env = Environment(loader=FileSystemLoader(TPL_DIR), autoescape=select_autoescape(["html"]))
-    env.globals.update(LAYER_ZH=LAYER_ZH, STATUS_ZH=STATUS_ZH, TYPE_ZH=TYPE_ZH, ISTATUS_ZH=ISTATUS_ZH,
+    audits_path = REVIEW_OUT.parent / "curation" / "verification" / "results.json"
+    audits = load_json(audits_path) if audits_path.exists() else {"claims": {}, "relations": {}}
+    env.globals.update(kb_audits=audits["claims"], kb_audit_resolutions=audits.get("resolutions", {}),
+                       LAYER_ZH=LAYER_ZH, STATUS_ZH=STATUS_ZH, TYPE_ZH=TYPE_ZH, ISTATUS_ZH=ISTATUS_ZH,
                        REL_ZH=REL_ZH, JKIND_ZH=JKIND_ZH, OUTCOME_ZH=OUTCOME_ZH, WORK_ZH=WORK_ZH,
                        kb=kb, generated_at=now_iso(), derive_cn=cn.derive,
                        rel_type=relation_display_type, report=report,
