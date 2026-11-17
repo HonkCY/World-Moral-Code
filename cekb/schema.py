@@ -33,7 +33,7 @@ EVIDENCE = {
     "properties": {
         "segment_id": {"type": "string"},
         "interpretation_id": {"type": "string"},
-        "role": {"enum": ["original", "translation"]},
+        "role": {"enum": ["original", "translation", "commentary"]},
         "quote": {"type": "string", "minLength": 1},
     },
 }

@@ -1,1 +1,50 @@
-{"failures": []}
+{
+  "note": "Cases the system could not handle reliably, and what it did instead.",
+  "failures": [
+    {
+      "id": "fail.extract.an0207",
+      "kind": "extraction",
+      "title_zh": "引文逐字正確，詮釋卻被當成原文：論語 2.7「犬馬」",
+      "what_happened_zh": "模型（Sonnet 5.5）在以原文為依據的候選 c1 中，把理由寫成「犬馬也能得到『養』」，並標為原文明確（explicit）。引文「至於犬馬，皆能有養」是逐字正確的，所以機械核對全部通過。",
+      "why_zh": "原文沒有決定「養」的主詞：朱熹讀成人養犬馬，包咸第一說與 Legge 英譯讀成犬馬養人，邢昺疏明說「其說有二」。模型在同一回覆裡其實也輸出了兩種讀法（c2、c3），卻在原文層的候選中默默採用了其中一種。逐字引文只能證明「這幾個字在原文裡」，不能證明「原文支持這個解讀」。",
+      "handling_zh": "整理時把該理由改為 contested，並把兩種讀法並列為各自的理由、各附詮釋層證據（clm.an0207.a）。這個失敗只有靠理解內容的審閱才抓得到；它是為什麼需要獨立複核與人工審閱的具體例子。",
+      "refs": ["clm.an0207.a", "runs/2026-11-17-sonnet-v1/units/analects.02.07/raw_output.json"]
+    },
+    {
+      "id": "fail.extract.community-merge",
+      "kind": "extraction",
+      "title_zh": "模型把不同詮釋社群合併成一筆",
+      "what_happened_zh": "prompt 要求「每種讀法一筆、不要合併」，模型仍有三次把不同社群放在同一筆候選：論語 2.6 的 c3（馬融＋朱熹所記舊說）、馬太 5:38–42 的 c3（奧古斯丁＋阿奎那）與 c7（門諾會＋托爾斯泰）。",
+      "why_zh": "這些讀法在內容上相近（阿奎那本來就引用奧古斯丁），模型以「內容相同」為合併標準；但本知識庫的單位是「某社群的讀法」，內容相近的不同社群仍要分開，否則會抹掉傳承與權威來源的差異。",
+      "handling_zh": "驗證器有一條規則：一筆主張引用的詮釋必須屬於同一個詮釋社群，違反即報錯。整理時把三筆各拆成兩筆；內容相同的兩筆另用關係紀錄（rel.marong-jiushuo，判為等價）連起來，而不是合併。",
+      "refs": ["clm.an0206.b", "clm.an0206.c", "clm.mt0538.augustine", "clm.mt0538.aquinas", "clm.mt0538.mennonite", "clm.mt0538.tolstoy", "rel.marong-jiushuo"]
+    },
+    {
+      "id": "fail.extract.an0206",
+      "kind": "extraction",
+      "title_zh": "只看原文，抽不出確定的規範：論語 2.6「父母唯其疾之憂」",
+      "what_happened_zh": "六字答語的「其」可以指子女，也可以指父母（模型在候選 c1 把類型標為 other，並說明原文本身沒有說要子女做什麼）。",
+      "why_zh": "指涉不明，規範的內容隨之改變：讀法甲要求子女謹慎守身；讀法乙要求子女不做不義之事。沒有任何一種讀法可以宣稱就是「原文的主張」。",
+      "handling_zh": "本段不建立以原文為依據的主張，只保存三筆分屬不同詮釋者的讀法（朱熹主解、馬融、朱熹所記舊說），各自標為 contested 並互相連結。系統的正確輸出是「多種讀法」，而不是一筆看似確定的規範。",
+      "refs": ["clm.an0206.a", "clm.an0206.b", "clm.an0206.c", "runs/2026-11-17-sonnet-v1/units/analects.02.06/raw_output.json"]
+    },
+    {
+      "id": "fail.align.ren-agape",
+      "kind": "alignment",
+      "title_zh": "無法對齊：孟子「惻隱之心（仁之端）」與耶穌「愛仇敵」",
+      "what_happened_zh": "兩筆主張表面上都屬於「仁愛」類，很容易被自動歸為重疊。",
+      "why_zh": "對象範圍（受苦的孺子 vs 仇敵）、根據（人性本有 vs 效法天父）、概念邊界（仁 vs ἀγάπη）都不一致；判斷它們的關係所需的段落（例如孟子論愛有差等）不在本輪語料中。",
+      "handling_zh": "比較紀錄 rel.ren-agape 明確判為「無法判定」，並列出缺少的證據。系統的規則是：未經評估或證據不足的配對一律顯示「無法判定」，不得預設為重疊。",
+      "refs": ["rel.ren-agape", "clm.m2a6.a", "clm.mt0543.a"]
+    },
+    {
+      "id": "fail.source.luther",
+      "kind": "source",
+      "title_zh": "來源摘錄太短：路德的兩國度讀法",
+      "what_happened_zh": "本輪即時核實的路德引文只到「兩種法」這一句；研究筆記裡有更完整的轉述（基督徒以私人身分不抵抗、世俗職分可用刀劍），但那段話沒有在本輪逐字核實。",
+      "why_zh": "若用研究摘要補齊，就等於把未核實的二手轉述寫成路德的主張。",
+      "handling_zh": "clm.mt0538.luther 的主張只寫到已核實的內容，詮釋狀態標為「無法判定」；模型的候選 c5 也做了同樣的判斷。另一個由路德轉述的「給完全者的勸諭」讀法，因為找不到持此說者的一手文獻，不建立為主張。",
+      "refs": ["clm.mt0538.luther", "int.mt0538.luther", "int.mt0538.luther.counsels"]
+    }
+  ]
+}
