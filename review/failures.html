@@ -38,36 +38,48 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
 <h1>無法可靠抽取或對齊的案例</h1>
 <p class="small">記錄失敗是設計的一部分：系統應該說「做不到」，而不是產生看似完整的錯誤結果。</p>
 
-<div class="card" id="fail.extract.an0207"><div class="mut small">fail.extract.an0207 · extraction</div><h3>引文逐字正確，詮釋卻被當成原文：論語 2.7「犬馬」</h3>
+<div class="card" id="fail.extract.an0207"><div class="mut small">fail.extract.an0207 · 抽取</div><h3>引文逐字正確，詮釋卻被當成原文：論語 2.7「犬馬」</h3>
 <div class="lbl">發生了什麼</div><p>模型（Sonnet 5.5）在以原文為依據的候選 c1 中，把理由寫成「犬馬也能得到『養』」，並標為原文明確（explicit）。引文「至於犬馬，皆能有養」是逐字正確的，所以機械核對全部通過。</p>
 <div class="lbl">為什麼</div><p>原文沒有決定「養」的主詞：朱熹讀成人養犬馬，包咸第一說與 Legge 英譯讀成犬馬養人，邢昺疏明說「其說有二」。模型在同一回覆裡其實也輸出了兩種讀法（c2、c3），卻在原文層的候選中默默採用了其中一種。逐字引文只能證明「這幾個字在原文裡」，不能證明「原文支持這個解讀」。</p>
 <div class="lbl">系統如何處理</div><p>整理時把該理由改為 contested，並把兩種讀法並列為各自的理由、各附詮釋層證據（clm.an0207.a）。這個失敗只有靠理解內容的審閱才抓得到；它是為什麼需要獨立複核與人工審閱的具體例子。</p>
 <div class="small mut">相關紀錄：clm.an0207.a、runs/2026-11-17-sonnet-v1/units/analects.02.07/raw_output.json</div></div>
 
-<div class="card" id="fail.extract.community-merge"><div class="mut small">fail.extract.community-merge · extraction</div><h3>模型把不同詮釋社群合併成一筆</h3>
+<div class="card" id="fail.extract.community-merge"><div class="mut small">fail.extract.community-merge · 抽取</div><h3>模型把不同詮釋社群合併成一筆</h3>
 <div class="lbl">發生了什麼</div><p>prompt 要求「每種讀法一筆、不要合併」，模型仍有三次把不同社群放在同一筆候選：論語 2.6 的 c3（馬融＋朱熹所記舊說）、馬太 5:38–42 的 c3（奧古斯丁＋阿奎那）與 c7（門諾會＋托爾斯泰）。</p>
 <div class="lbl">為什麼</div><p>這些讀法在內容上相近（阿奎那本來就引用奧古斯丁），模型以「內容相同」為合併標準；但本知識庫的單位是「某社群的讀法」，內容相近的不同社群仍要分開，否則會抹掉傳承與權威來源的差異。</p>
 <div class="lbl">系統如何處理</div><p>驗證器有一條規則：一筆主張引用的詮釋必須屬於同一個詮釋社群，違反即報錯。整理時把三筆各拆成兩筆；內容相同的兩筆另用關係紀錄（rel.marong-jiushuo，判為等價）連起來，而不是合併。</p>
 <div class="small mut">相關紀錄：clm.an0206.b、clm.an0206.c、clm.mt0538.augustine、clm.mt0538.aquinas、clm.mt0538.mennonite、clm.mt0538.tolstoy、rel.marong-jiushuo</div></div>
 
-<div class="card" id="fail.extract.an0206"><div class="mut small">fail.extract.an0206 · extraction</div><h3>只看原文，抽不出確定的規範：論語 2.6「父母唯其疾之憂」</h3>
+<div class="card" id="fail.extract.an0206"><div class="mut small">fail.extract.an0206 · 抽取</div><h3>只看原文，抽不出確定的規範：論語 2.6「父母唯其疾之憂」</h3>
 <div class="lbl">發生了什麼</div><p>六字答語的「其」可以指子女，也可以指父母（模型在候選 c1 把類型標為 other，並說明原文本身沒有說要子女做什麼）。</p>
 <div class="lbl">為什麼</div><p>指涉不明，規範的內容隨之改變：讀法甲要求子女謹慎守身；讀法乙要求子女不做不義之事。沒有任何一種讀法可以宣稱就是「原文的主張」。</p>
 <div class="lbl">系統如何處理</div><p>本段不建立以原文為依據的主張，只保存三筆分屬不同詮釋者的讀法（朱熹主解、馬融、朱熹所記舊說），各自標為 contested 並互相連結。系統的正確輸出是「多種讀法」，而不是一筆看似確定的規範。</p>
 <div class="small mut">相關紀錄：clm.an0206.a、clm.an0206.b、clm.an0206.c、runs/2026-11-17-sonnet-v1/units/analects.02.06/raw_output.json</div></div>
 
-<div class="card" id="fail.align.ren-agape"><div class="mut small">fail.align.ren-agape · alignment</div><h3>無法對齊：孟子「惻隱之心（仁之端）」與耶穌「愛仇敵」</h3>
+<div class="card" id="fail.align.ren-agape"><div class="mut small">fail.align.ren-agape · 對齊</div><h3>無法對齊：孟子「惻隱之心（仁之端）」與耶穌「愛仇敵」</h3>
 <div class="lbl">發生了什麼</div><p>兩筆主張表面上都屬於「仁愛」類，很容易被自動歸為重疊。</p>
 <div class="lbl">為什麼</div><p>對象範圍（受苦的孺子 vs 仇敵）、根據（人性本有 vs 效法天父）、概念邊界（仁 vs ἀγάπη）都不一致；判斷它們的關係所需的段落（例如孟子論愛有差等）不在本輪語料中。</p>
 <div class="lbl">系統如何處理</div><p>比較紀錄 rel.ren-agape 明確判為「無法判定」，並列出缺少的證據。系統的規則是：未經評估或證據不足的配對一律顯示「無法判定」，不得預設為重疊。</p>
 <div class="small mut">相關紀錄：rel.ren-agape、clm.m2a6.a、clm.mt0543.a</div></div>
 
-<div class="card" id="fail.source.luther"><div class="mut small">fail.source.luther · source</div><h3>來源摘錄太短：路德的兩國度讀法</h3>
+<div class="card" id="fail.source.luther"><div class="mut small">fail.source.luther · 來源</div><h3>來源摘錄太短：路德的兩國度讀法</h3>
 <div class="lbl">發生了什麼</div><p>本輪即時核實的路德引文只到「兩種法」這一句；研究筆記裡有更完整的轉述（基督徒以私人身分不抵抗、世俗職分可用刀劍），但那段話沒有在本輪逐字核實。</p>
 <div class="lbl">為什麼</div><p>若用研究摘要補齊，就等於把未核實的二手轉述寫成路德的主張。</p>
 <div class="lbl">系統如何處理</div><p>clm.mt0538.luther 的主張只寫到已核實的內容，詮釋狀態標為「無法判定」；模型的候選 c5 也做了同樣的判斷。另一個由路德轉述的「給完全者的勸諭」讀法，因為找不到持此說者的一手文獻，不建立為主張。</p>
 <div class="small mut">相關紀錄：clm.mt0538.luther、int.mt0538.luther、int.mt0538.luther.counsels</div></div>
 
+<div class="card" id="fail.curation.paraphrase-leakage"><div class="mut small">fail.curation.paraphrase-leakage · 整理</div><h3>整理者的中文轉述混入注疏與譯文的意思</h3>
+<div class="lbl">發生了什麼</div><p>第一輪整理後，所有引文都逐字核對通過，但獨立複核指出：整理者（Claude Opus 5.5）寫的中文陳述常常比引文多說了一點。例如把論語 14.36 的「怨」寫成「傷害」（來自 Legge 的 injury）、「德」寫成「恩德」（來自朱注）；把孟子 6A10 的「所識窮乏者得我」寫成「受惠者的感恩」（來自朱注）；把孟子 2A6「非惡其聲」寫成「厭惡哭聲」（與朱注、Legge 都相反）；把論語 2.8「先生饌」誤解為「先給長輩吃」；在奧古斯丁的主張裡補上摘錄中沒有的「忍耐與善意」。這些都放在原文層或詮釋層的陳述裡，看起來有引文支持。</p>
+<div class="lbl">為什麼</div><p>逐字核對只檢查引文，不檢查陳述是否忠於引文。整理者讀過注疏和譯文，寫中文時很容易把它們的意思帶進來，而且自己不容易察覺。更糟的是，錯誤會往下游擴散：比較 rel.zhi-inward 的「部分重疊」判斷，部分就是建立在補寫的「忍耐與善意」上。</p>
+<div class="lbl">系統如何處理</div><p>每筆主張由兩位看不到彼此意見的 AI 複核者逐條比對陳述與引文，整理者依意見修訂（處理紀錄見各主張卡的「獨立複核」）。陳述改回原字，注疏或譯文的解釋改放在備註並標明來源；rel.zhi-inward 因失去依據改判為互補。這類錯誤無法用機械規則完全擋下，所以人工審閱時應優先看陳述與引文之間的距離。</p>
+<div class="small mut">相關紀錄：clm.an1436.a、clm.m6a10.a、clm.m2a6.a、clm.an0208.a、clm.mt0538.augustine、rel.zhi-inward、curation/verification/results.json</div></div>
 
-<p class="mut" style="margin-top:40px">產生時間 2026-11-17T09:32:28+00:00 · 這是審閱用的靜態頁面，所有內容由 data/ 與 runs/ 產生。</p>
+<div class="card" id="fail.curation.translation-as-original"><div class="mut small">fail.curation.translation-as-original · 整理</div><h3>只引譯文卻標為原文層：馬太福音的異文進了經文主張</h3>
+<div class="lbl">發生了什麼</div><p>第一輪的馬太福音主張大多只引 WEB 英譯，卻標為原文層、原文明確。WEB 的底本和 SBLGNT 不同：5:44 多出「祝福咒詛你們的、善待恨你們的」，6:4 多出「公開地」，6:1 把「義」（δικαιοσύνην）譯成 charitable giving。這些只在譯本裡的內容因此被寫成「經文明說」，也進入了跨傳統比較的證據（rel.injury-kindness）。</p>
+<div class="lbl">為什麼</div><p>驗證器只要求原文層的要素「有段落引文」，沒有區分引的是原文還是譯文；譯文引文逐字正確，所以全部通過。</p>
+<div class="lbl">系統如何處理</div><p>驗證器新增規則：原文層的要素至少要有一段原文語言的引文，只引譯文時必須改標譯文層。馬太的主張全部改引希臘文，WEB 只作輔助，異文寫進已知問題；比較紀錄的證據也改為希臘文。底本的選擇列為待決的產品問題（docs/data-model.md）。</p>
+<div class="small mut">相關紀錄：clm.mt0543.a、clm.mt0601.a、clm.mt0510.a、rel.injury-kindness、cekb/verify.py</div></div>
+
+
+<p class="mut" style="margin-top:40px">產生時間 2026-11-17T09:53:23+00:00 · 這是審閱用的靜態頁面，所有內容由 data/ 與 runs/ 產生。</p>
 </main></body></html>

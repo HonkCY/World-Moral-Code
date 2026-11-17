@@ -1,51 +1,82 @@
-# World Moral Code（探索性研究）
+# 跨文明倫理知識庫（Comparative Ethics Knowledge Base）
 
-這個資料夾是一項探索性研究的工作區。研究問題是：
+這是一個長期探索的開源 side project。目標是讓不同思想傳統的倫理主張，以可查證、可比較、可審閱的形式呈現，最後由人自己判斷哪些值得理解、採納與實踐。
 
-> 人類不同文化與知識體系提出的行為規範——宗教戒律、世俗倫理與哲學、現代科學與公共衛生指引——能不能系統性地蒐集、形式化（例如 Conditional Norm），再互相比較？
+它不替人決定善惡，也不比較哪個傳統比較好。
 
-這不是軟體專案，目前沒有程式碼，也還沒有確定的 schema。
+- 產品願景：原始構想文件（2026-11-08，含 11-10 延伸）
+- 方法與文獻：`report.md`、`notes/`（第一輪探索性研究，保留不動）
 
-## 結論摘要（2026-11-17）
+## 目前狀態：第一階段 vertical slice（2026-11-17）
 
-- **照原始構想的做法，不建議投入**：共同表示 → coverage／density／complexity／conflicts 比較。
-  - 以條數為基礎的指標跨體系沒有意義。同一段十誡，依切分規則可以數出 10 到 29 條。
-  - 共同表示只對法典文類大致可行。
-- **值得投入的是四個收窄的版本**：
-  - 規範體系的結構類型學
-  - 宗教實踐 × 醫療建議的情境式衝突分析
-  - 宗教補救義務的形式化
-  - 個體化政策的方法論研究
-- **第一步**：信度前測。
+| 項目 | 數量 |
+|---|---|
+| 語料段落 | 15 段：論語 2.5–2.8、XIV.36、XV.23；孟子 2A6、4A17、4A26、6A10；馬太福音 5:10–12、5:38–42、5:43–48、6:1–4、7:12 |
+| 詮釋紀錄 | 37 筆：朱熹《集注》及其所引諸家、何晏《集解》所收古注、邢昺疏、Legge 英譯，以及奧古斯丁、阿奎那、天主教教理、路德、門諾會、托爾斯泰；所有引文都已逐字核實 |
+| 主張 | 33 筆，全部由 AI 代理整理，**尚無人工審閱** |
+| 比較 | 8 筆（6 筆跨傳統、2 筆同傳統內），每筆另有 3 位盲評 |
+| 獨立複核 | 66 份（每筆主張 2 位），約 330 個問題，已逐條處理 |
+| 失敗案例 | 7 個 |
 
-詳見 `report.md` 第 0、9、11 節。
+模型抽取紀錄在 `runs/2026-11-17-sonnet-v1/`：Claude Sonnet 5.5，51 筆候選，205/205 段引文逐字相符。
 
-## 檔案
+整理之後，另外請 AI 代理做了一輪獨立複核（`curation/verification/`）。複核抓到的主要問題是：中文轉述混入注疏或譯文的意思，以及馬太福音只引英譯卻標為原文層。修訂後，原文層一律引原文語言（馬太引 SBLGNT 希臘文），每筆主張卡上都列出複核意見與處理方式。複核者也是 AI，不等於人工審閱。
 
-- `report.md`：研究報告，主要交付物。
-  - 文獻地圖、資料來源盤點。
-  - 15 張完整紀錄卡，加 28 筆補充紀錄。
-  - 分析、風險、可行性判斷、後續方向。
-- `notes/`：八條研究支線的底稿。每項主張都附來源與證據等級：
-  - **V1**：讀過全文或相關章節。
-  - **V2**：讀過官方摘要頁、出版社頁或資料庫紀錄。
-  - **V3**：只在搜尋結果的摘要裡看到，不能當成「已讀」。
+## 怎麼看
 
-  | 檔案 | 內容 |
-  |---|---|
-  | `01-formal-foundations-conflicts.md` | 義務邏輯、規範體系、衝突理論、單一傳統的形式化 |
-  | `02-representation-extraction-guidelines.md` | IG、LegalRuleML、規範抽取、臨床指引的形式化與衝突 |
-  | `03-computational-ethics-datasets.md` | 計算倫理、道德資料集、宗教文本 NLP、業餘專案 |
-  | `04-comparative-ethics-crosscultural.md` | 比較宗教倫理學、倫理人類學、跨文化資料庫 |
-  | `05a-primary-sources-abrahamic.md` | 伊斯蘭、猶太教、基督宗教原文與詮釋 |
-  | `05b-primary-sources-indic-sikh-chinese.md` | 佛教、瑜伽、耆那教、錫克教、儒家、道教原文與詮釋 |
-  | `06-primary-sources-secular-health.md` | 世俗倫理、醫學倫理、公共衛生指引原文 |
-  | `07-individuation-comparability.md` | 規範個體化與指標的跨體系可比性 |
+用瀏覽器打開 `review/index.html`，不需要伺服器。審閱頁包括：
+
+- **段落頁**：原文、譯文、依詮釋社群並列的讀法、整理後的主張，以及模型原始候選。
+- **跨傳統比較頁**：等價、部分重疊、互補、張力、無法判定，並列出盲評結果與分歧。
+- **失敗案例頁**。
+- **稽核頁**：模型、prompt 雜湊、語料 manifest、人工審閱紀錄。
+
+## 怎麼用
+
+需要 Python 3.10 以上，以及 `jsonschema`、`jinja2`（見 `requirements.txt`）。
+
+```bash
+python -m cekb fetch            # 依 data/corpus/spec.json 抓取來源、更新 manifest、抽出段落
+python -m cekb validate         # schema 檢查、引用完整性、引文逐字核對、層級規則
+python -m cekb verify-sources   # 重新抓取線上詮釋來源，即時核對引文
+python -m cekb render           # 重新產生 review/
+python -m unittest discover -s tests -v
+
+# 抽取：先準備 prompt，再交給模型執行，最後匯入
+python -m cekb prepare --run-id <新的 id>
+python -m cekb ingest --run-id <id> --outputs outputs.json --model "<模型>" --runner "<執行方式>"
+python -m cekb run-api --run-id <id>   # 選用：用 Anthropic SDK 執行（需要安裝 anthropic 並設定憑證）
+
+# 人工審閱：只能追加，不會覆寫原資料
+python -m cekb review clm.an0207.a --decision accept --reviewer <你的名字> --note "..."
+```
+
+## 目錄
+
+| 位置 | 內容 |
+|---|---|
+| `cekb/` | 程式：語料、抽取、驗證、審閱頁 |
+| `data/` | 知識庫資料。說明見 `docs/data-model.md` |
+| `prompts/` | 抽取 prompt（含版本）與輸出 schema |
+| `runs/` | 每次模型執行的完整紀錄：prompt、原始輸出、核對結果、workflow journal |
+| `curation/` | 整理紀錄（`build_claims.py`）與獨立複核結果 |
+| `review/` | 產生出來的靜態審閱頁 |
+| `report.md`、`notes/` | 第一輪探索性研究 |
 
 ## 標示約定
 
-報告把三種內容分開標示：
+| 層級 | 意思 |
+|---|---|
+| 原文 | 規範原文 |
+| 傳統詮釋 | 傳統內部的注疏或官方詮釋 |
+| 譯文詮釋 | 譯文本身所隱含的讀法 |
+| 模型推論 | 模型自己的推論 |
+| 整理者分析 | 整理者的分析 |
 
-- 【原文】（L0）：規範原文，附出處。
-- 【詮釋】（L1）：傳統註釋或學者的解讀，附出處。
-- 【本報告推論】（L2）：本研究自己的分析與形式化，不代表任何來源的主張。
+支持程度分五級：原文明確、需詮釋、多種解讀、來源不支持、無法判定。
+
+## 授權
+
+專案本身的授權尚未決定。各來源的授權記在 `data/corpus/manifest.json`。
+
+維基文庫的轉錄是 CC BY-SA 4.0。WEB 譯本和 Legge 譯本是公有領域。SBLGNT 的授權說法不一致，見 manifest。天主教教理等受版權保護的來源，只保存簡短引文。
