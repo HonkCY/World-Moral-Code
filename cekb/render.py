@@ -9,7 +9,7 @@ import json
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import cn
+from . import cn, mdlite
 from .kb import list_runs, load
 from .util import REVIEW_OUT, RUNS, load_json, now_iso
 from .verify import build_report, check_interpretation, relation_display_type
@@ -87,4 +87,11 @@ def main() -> None:
         html = env.get_template(f"{name}.html").render(
             pages=pages, runs=list_runs(), claims_by_seg=claims_by_seg)
         (REVIEW_OUT / f"{name}.html").write_text(html, encoding="utf-8")
-    print(f"wrote {len(pages) + 4} pages to {REVIEW_OUT}")
+    docs = [("phase1-report.md", "report.html", "第一階段報告"), ("data-model.md", "data-model.html", "資料模型")]
+    for src, out, title in docs:
+        path = REVIEW_OUT.parent / "docs" / src
+        if path.exists():
+            html = env.get_template("doc.html").render(doc_title=title, doc_src=f"docs/{src}",
+                                                       doc_html=mdlite.render(path.read_text(encoding="utf-8")))
+            (REVIEW_OUT / out).write_text(html, encoding="utf-8")
+    print(f"wrote {len(pages) + 4 + len(docs)} pages to {REVIEW_OUT}")

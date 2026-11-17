@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料模型</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#22201c;--mut:#6b665d;--line:#e2ddd3;--card:#fff;--acc:#2f5d8a;
+--pt:#1f6f43;--tc:#7a4b12;--sc:#4a3d8f;--tr:#8a2f62;--mi:#b03030;--cu:#555;}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece8e1;--mut:#a59f94;--line:#3a3732;--card:#24221f;--acc:#8ab4e0;
+--pt:#6fcf97;--tc:#e0a85a;--sc:#a99ae8;--tr:#e48ab9;--mi:#ff7b7b;--cu:#bbb;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--acc)} nav{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:18px;font-size:14px}
+h1{font-size:1.5rem;margin:.2em 0} h2{font-size:1.2rem;margin-top:1.8em;border-bottom:1px solid var(--line);padding-bottom:4px} h3{font-size:1.05rem;margin:.2em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.orig{font-size:1.15rem;line-height:1.9;font-family:"Noto Serif TC","Songti TC",serif}
+.mut{color:var(--mut);font-size:.88rem} .small{font-size:.85rem}
+.b{display:inline-block;border-radius:999px;padding:0 8px;font-size:.75rem;line-height:1.6;border:1px solid currentColor;margin-right:4px;white-space:nowrap}
+.L-primary_text{color:var(--pt)} .L-tradition_commentary{color:var(--tc)} .L-scholarly{color:var(--sc)}
+.L-translation{color:var(--tr)} .L-model_inference{color:var(--mi)} .L-curator{color:var(--cu)}
+.S-explicit{color:var(--pt)} .S-interpretive{color:var(--tc)} .S-contested{color:var(--sc)} .S-unsupported,.S-undetermined{color:var(--mi)}
+.el{border-left:3px solid var(--line);padding:4px 0 4px 10px;margin:8px 0}
+.q{font-family:"Noto Serif TC",serif;background:rgba(127,127,127,.09);padding:1px 5px;border-radius:4px}
+.lbl{font-weight:600;font-size:.82rem;color:var(--mut);text-transform:none;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+details{margin:8px 0} summary{cursor:pointer;color:var(--acc)}
+.warn{color:var(--mi)} .ok{color:var(--pt)}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px} @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.doc blockquote{border-left:3px solid var(--line);margin:8px 0;padding:2px 12px;color:var(--mut)} .doc code{background:rgba(127,127,127,.12);padding:0 4px;border-radius:4px;font-size:.88em} .doc li{margin:2px 0} .doc table{margin:10px 0} .doc hr{border:0;border-top:1px solid var(--line);margin:24px 0} .doc{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
+.R-equivalent{color:var(--pt)} .R-partial_overlap{color:var(--acc)} .R-complementary{color:var(--sc)} .R-tension,.R-contradiction{color:var(--tc)} .R-undetermined{color:var(--mi)}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">首頁</a><a href="comparisons.html">跨傳統比較</a><a href="failures.html">失敗案例</a><a href="audit.html">稽核與執行紀錄</a><a href="report.html">第一階段報告</a><a href="data-model.html">資料模型</a></nav>
+
+<div class="mut small">來源：docs/data-model.md（由 Markdown 產生）</div>
+<article class="doc"><h1 id="資料模型說明-第一階段">資料模型說明（第一階段）</h1>
+<h2 id="1-五種紀錄">1. 五種紀錄</h2>
+<table><thead><tr><th>紀錄</th><th>檔案</th><th>是什麼</th></tr></thead><tbody><tr><td>段落 segment</td><td><code>data/corpus/segments/*.json</code></td><td>一段原文，加上譯文。同版印行的注釋另外存放，不混進原文</td></tr><tr><td>詮釋 interpretation</td><td><code>data/interpretations/*.json</code></td><td>某位詮釋者對某段的讀法：逐字引文、出處、層級</td></tr><tr><td>主張 claim</td><td><code>data/claims/*.json</code></td><td>一筆倫理主張，依某種讀法整理而成</td></tr><tr><td>比較 relation</td><td><code>data/relations.json</code></td><td>兩筆主張之間的關係評估</td></tr><tr><td>失敗 failure</td><td><code>data/failures.json</code></td><td>無法可靠抽取或對齊的案例</td></tr></tbody></table>
+<p>另外還有：</p>
+<ul><li><code>data/registry.json</code>：傳統、分支／學派、典籍傳承、詮釋社群、詮釋者。</li><li><code>data/corpus/manifest.json</code>：來源、版本、授權、sha256。</li></ul>
+<h2 id="2-主張紀錄">2. 主張紀錄</h2>
+<p>以原始構想（2026-11-08）的八個欄位為核心：</p>
+<table><thead><tr><th>欄位</th><th>說明</th></tr></thead><tbody><tr><td><code>principle</code></td><td>規範原則</td></tr><tr><td><code>justifications[]</code></td><td>理由；每筆有 <code>kind</code>，例如類比、思想實驗、效法神</td></tr><tr><td><code>claimed_consequences[]</code></td><td>宣稱後果；每筆有 <code>outcome_type</code> 與 <code>direction</code></td></tr><tr><td><code>scope</code></td><td>對象與條件</td></tr><tr><td><code>exceptions[]</code></td><td>例外</td></tr><tr><td><code>assumptions[]</code></td><td>前提，分為人性、神學、形上學、社會秩序</td></tr><tr><td><code>segment_ids</code> 與 <code>provenance</code></td><td>出處，以及抽取和整理的紀錄</td></tr><tr><td><code>interpretation_status</code></td><td>直接文本主張／合理詮釋／存在爭議／無法判定</td></tr></tbody></table>
+<p><code>claim_type</code>（主張類型）的可選值：</p>
+<ul><li>行為義務、行為禁止</li><li>德性／態度</li><li>理想／勸勉</li><li>自願承諾</li><li>構成性規則</li><li>價值排序</li><li>其他</li></ul>
+<p>類型依照探索報告的發現分開。德性和勸勉不會被硬改寫成「必須做什麼」。</p>
+<h3 id="每個要素都有-support">每個要素都有 <code>support</code></h3>
+<p><code>support</code> 記錄三件事：</p>
+<ul><li><strong><code>layer</code>：內容從哪一層來</strong><ul><li><code>primary_text</code>：原文</li><li><code>tradition_commentary</code>：傳統內部詮釋</li><li><code>scholarly</code>：現代學術</li><li><code>translation</code>：譯文所隱含的詮釋</li><li><code>model_inference</code>：模型推論</li><li><code>curator</code>：整理者分析</li></ul></li><li><strong><code>status</code>：支持程度</strong><ul><li><code>explicit</code>：原文明確</li><li><code>interpretive</code>：需要詮釋</li><li><code>contested</code>：多種解讀</li><li><code>unsupported</code>：來源不支持</li><li><code>undetermined</code>：無法判定</li></ul></li><li><strong><code>evidence</code>：逐字引文</strong>，以及它在哪個段落、哪一層、哪筆詮釋</li></ul>
+<p>沒有的理由、後果、前提，就是空陣列。模型和整理者都不得自行補上。</p>
+<p>兩點使用約定：</p>
+<ul><li><strong>詮釋層的 <code>interpretive</code> 不表示轉述不確定。</strong> 它表示「這是某位注釋者對經文的讀法」。注釋者確實這樣說，只代表引文核對通過；<code>explicit</code> 仍然只保留給原文層。</li><li><strong>原文層要引原文語言。</strong> 中文主張是整理者的翻譯；英譯（WEB、Legge）只作輔助證據。譯文和原文有出入時（例如 WEB 的馬太 5:44 多出 bless those who curse you），以原文為準，差異寫進已知問題。</li></ul>
+<h3 id="驗證器強制執行的規則-cekb-verify-py">驗證器強制執行的規則（<code>cekb/verify.py</code>）</h3>
+<ol><li>引文必須逐字出現在所標示的位置。比對前只做 NFC 正規化和空白合併，不合併異體字、不忽略標點。</li><li><code>explicit</code> 只能用在 <code>primary_text</code> 層，而且必須附原文引文。</li><li>標為 <code>tradition_commentary</code> 的要素，必須引用詮釋紀錄或同版注釋。</li><li><code>model_inference</code> 和 <code>curator</code> 永遠不能標為 <code>explicit</code>。</li><li>一筆主張只能依據一個詮釋社群的讀法。不同社群即使內容相同，也各存一筆，再用比較紀錄連起來。</li><li><code>reading.community</code> 必須是 <code>interpretive_community</code>。典籍傳承（例如漢譯阿含）、分支（例如漢傳大乘）、傳統，都不能拿來代替。</li><li>比較紀錄沒有評估時，一律顯示「無法判定」。評估成任何類型，都必須附理由和引文。</li><li>標為 <code>primary_text</code> 的要素，如果狀態是 <code>explicit</code> 或 <code>interpretive</code>，至少要有一段原文語言的引文；只引譯文時，層級必須改標 <code>translation</code>。</li><li>比較紀錄的獨立盲評（<code>independent_check</code>）多數意見和整理者判斷不同時，驗證器會發出警告，審閱頁也會並列兩邊。</li></ol>
+<h2 id="3-詮釋不互相覆寫">3. 詮釋不互相覆寫</h2>
+<ul><li>同一段文字的不同讀法，各自存成一筆主張，用 <code>alternatives</code> 互相連結。</li><li>如果原則相同、只有理由的讀法不同，就在同一筆主張裡並列多個理由，各自標出層級與證據。2.7 的「犬馬」就是這樣處理。</li><li>人工審閱的決定寫進 <code>data/reviews.jsonl</code>。這是只能追加的 log，不會改動原紀錄。</li></ul>
+<h2 id="4-conditional-norm-是衍生檢視">4. Conditional Norm 是衍生檢視</h2>
+<p><code>cekb/cn.py</code> 在需要時從主張推導出 CN，不把它存成原始資料。</p>
+<ul><li><strong>適用</strong>：行為義務和行為禁止。</li><li><strong>不適用</strong>：德性、理想、價值排序、構成性規則。這時會回傳不適用的理由，而不是硬套。</li></ul>
+<h2 id="5-審閱狀態的三個層次">5. 審閱狀態的三個層次</h2>
+<table><thead><tr><th>層次</th><th>意思</th><th>本輪狀況</th></tr></thead><tbody><tr><td>模型候選</td><td><code>runs/</code> 裡的原始輸出</td><td>Sonnet 5.5 產生，未經整理</td></tr><tr><td>AI 代理已審</td><td><code>provenance.curation.by = agent:…</code></td><td>本輪所有主張</td></tr><tr><td>人工審閱</td><td><code>data/reviews.jsonl</code></td><td>本輪為零</td></tr></tbody></table>
+<p>另外，<code>curation/verification/</code> 保存其他 AI 代理所做的獨立複核結果。它們也是 AI，不等於人工審閱。</p>
+<p>本輪複核的做法：</p>
+<ul><li>每筆主張由兩位複核者（Claude Sonnet 5.5、Claude Opus 5.5）各自對照原文、譯文、注疏檢查。他們看不到模型候選，也看不到彼此的意見。</li><li>每筆比較由三位盲評者重新判斷關係類型，看不到整理者的判斷。</li><li>66 份複核共提出 364 個問題。最常見的是：整理者的轉述混入了注疏或譯文的意思、證據只引譯文卻標為原文層、漏列其他讀法。</li><li>整理者逐條修訂，每筆主張的處理寫在 <code>curation/verification/results.json</code> 的 <code>resolutions</code>，並顯示在審閱頁的主張卡上。</li></ul>
+<h2 id="6-尚未決定-需要你判斷的產品問題">6. 尚未決定、需要你判斷的產品問題</h2>
+<p>以下都只列出選項和證據，沒有替你定案。</p>
+<ol><li><strong>類型政策：「什麼算孝」這類界定句屬於哪一型？</strong> 模型判為構成性規則，整理者判為德性（clm.an0208.a、clm.m2a6.a）。<ul><li>選項 A：把「構成性規則」保留給制度性規則，也就是「X 算作 Y、否則不成立」，例如禮的有效性。</li><li>選項 B：新增「定義性主張」類型。</li></ul></li><li><strong>比較的單位。</strong> 本輪的比較都在「主張對主張」之間。<ul><li>另一種做法是「主題對主題」，例如「對傷害者的回應」，一次比較多筆主張。這對個人 Portfolio 可能更有用，但需要先建立主題分類，原始構想 Step 5 的八個類別是候選。</li></ul></li><li><strong>語料授權。</strong> 維基文庫的轉錄是 CC BY-SA 4.0。如果公開資料集收錄這些段落，資料集本身可能必須以 CC BY-SA 釋出。<ul><li>選項 A：公開 repo 只放定位和雜湊，使用者自行抓取原文。</li><li>選項 B：整個資料集採用 CC BY-SA。</li></ul></li><li><strong>比較的標準要多嚴？</strong> 本輪採嚴格標準（對象、條件、方向、強度都相同才算等價），結果跨傳統沒有任何一組等價。如果採寬鬆標準，金律那一組可能會被歸為等價，但會抹掉「消極禁止」和「積極要求」的差別。盲評顯示，同樣的問題也出現在等價以下的各級：<ul><li><code>rel.righteousness-over-life</code>：整理者判部分重疊（共同核心是「義重於自身安全」），三位盲評者都判互補（認為沒有共享的核心規範）。差別在「共享核心」要多具體。</li><li><code>rel.ren-agape</code>：整理者判無法判定（「仁」與「愛」的概念對齊需要本輪語料之外的段落），三位盲評者都判互補。差別在什麼時候應該拒絕給出關係。</li><li>選項 A：寫出每一級的操作定義和檢核問題，讓評估者照表判斷。選項 B：保留整理者的判斷，但把盲評分佈當成比較結果的一部分呈現。兩者可以並用。</li></ul></li><li><strong>經文層用哪個底本？</strong> 馬太福音的原文層目前以 SBLGNT 為準，WEB 英譯依據的底本不同（5:44、6:1、6:4 都有出入）。<ul><li>選項 A：以一個學術校勘本（SBLGNT 或 NA28）為原文層，其他讀法記為異文。</li><li>選項 B：依詮釋社群各自使用的經文（例如拉丁通行本、KJV 一系）分別建段落。這比較忠於各傳統的實際讀法，但段落數會倍增。</li></ul></li><li><strong>經文層的 deontic 類型要不要定案？</strong> 馬太 5:38–42 的經文層主張現在標為「其他」：語法上是命令式，但它是誡命還是勸勉，正是各詮釋社群的爭點。另一種做法是經文層一律依語法標類型，爭點只放在詮釋層。</li><li><strong>獨立複核的定位。</strong> 另一個 AI 的複核可以減少單一模型的盲點，但不能取代人工審閱。人工審閱要抽樣做，還是全數做，取決於這個知識庫要公開到什麼程度。</li></ol></article>
+
+<p class="mut" style="margin-top:40px">產生時間 2026-11-17T09:59:25+00:00 · 這是審閱用的靜態頁面，所有內容由 data/ 與 runs/ 產生。</p>
+</main></body></html>
