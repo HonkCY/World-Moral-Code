@@ -60,6 +60,7 @@ def main() -> None:
     audits = load_json(audits_path) if audits_path.exists() else {"claims": {}, "relations": {}}
     env.globals.update(kb_audits=audits["claims"], kb_audit_resolutions=audits.get("resolutions", {}),
                        kb_recheck=audits.get("recheck", {}), kb_round3=audits.get("round3", {}),
+                       kb_round3_rel=audits.get("round3_relations", {}),
                        LAYER_ZH=LAYER_ZH, STATUS_ZH=STATUS_ZH, TYPE_ZH=TYPE_ZH, ISTATUS_ZH=ISTATUS_ZH,
                        REL_ZH=REL_ZH, JKIND_ZH=JKIND_ZH, OUTCOME_ZH=OUTCOME_ZH, WORK_ZH=WORK_ZH,
                        kb=kb, generated_at=now_iso(), derive_cn=cn.derive,

@@ -38,12 +38,12 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
 
 <div class="mut small">來源：docs/phase1-report.md（由 Markdown 產生）</div>
 <article class="doc"><h1 id="跨文明倫理知識庫-第一階段報告">跨文明倫理知識庫：第一階段報告</h1>
-<p>日期：2026-11-17 範圍：第一階段 vertical slice（論語、孟子、馬太福音） 狀態：全部主張由 AI 代理整理並經 AI 獨立複核；<strong>尚無人工審閱</strong></p>
+<p>日期：2026-11-17 範圍：第一階段 vertical slice（論語、孟子、馬太福音） 狀態：全部主張由 AI 代理整理，經三輪 AI 獨立複核與修訂；<strong>尚無人工審閱</strong></p>
 <hr>
 <h2 id="1-摘要">1. 摘要</h2>
 <p>第一階段要回答的是：能不能把不同傳統的倫理主張，整理成「可追溯到原文、分得清原文與詮釋、能並列多種讀法、能誠實比較」的資料，而且全程標明哪些是驗證過的、哪些是推論。</p>
 <p>結論是<strong>可以，但最難的部分不在機械驗證，而在轉述的忠實度</strong>。</p>
-<ul><li>33 筆主張、185 段引文全部逐字核對通過，原文與注疏分層存放，多種讀法並列、互不覆寫。</li><li>但逐字核對擋不住兩類錯誤：整理者的中文轉述混入注疏或譯文的意思；以及只引譯文卻標為原文。這兩類錯誤是靠另外的 AI 代理獨立複核抓到的（66 份複核、364 個問題），已逐條修訂。</li><li>跨傳統比較裡，沒有任何一組達到「真正等價」；部分重疊、互補、張力、無法判定都有實例。盲評在 8 組中有 2 組和整理者判斷不同，分歧的根源是「比較標準要多嚴」，這需要你決定。</li></ul>
+<ul><li>33 筆主張、185 段引文全部逐字核對通過，原文與注疏分層存放，多種讀法並列、互不覆寫。</li><li>但逐字核對擋不住兩類錯誤：整理者的中文轉述混入注疏或譯文的意思；以及只引譯文卻標為原文。這兩類錯誤是靠另外的 AI 代理獨立複核抓到的（66 份複核、364 個問題）。</li><li>修訂之後的再複核顯示，第一次修訂並沒有全部到位（154 次判為沒修好，另有 182 個新問題）。第三輪由修訂代理逐項處理、通過檢查程式，再由另一個模型驗證，33 筆主張與 8 筆比較目前都沒有實質異議。</li><li>跨傳統比較裡，沒有任何一組達到「真正等價」；部分重疊、互補、張力、無法判定都有實例。盲評在 8 組中有 2 組和整理者判斷不同，分歧的根源是「比較標準要多嚴」，這需要你決定。</li></ul>
 <hr>
 <h2 id="2-做了什麼">2. 做了什麼</h2>
 <h3 id="2-1-語料">2.1 語料</h3>
@@ -57,10 +57,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
 <ul><li><strong>一筆主張只依一個詮釋社群的讀法。</strong> 朱熹和馬融對論語 2.6 的讀法即使內容幾乎相同，也各存一筆，再用比較紀錄連起來。</li><li><strong>典籍傳承、宗派分支、詮釋社群是三種不同的東西。</strong> 例如漢譯阿含是典籍傳承，不能代表漢傳大乘；驗證器會擋下這種混用（有測試）。</li><li><strong>Conditional Norm 只是衍生檢視。</strong> 只對行為義務和行為禁止推導（33 筆中有 14 筆適用）；德性、勸勉、價值排序會明確回報「不適用」，不硬套。</li><li><strong>沒有的就留空。</strong> 原文沒給理由，理由欄就是空的，模型和整理者都不得補上。</li></ul>
 <p>細節見 <code>docs/data-model.md</code>。</p>
 <h3 id="2-3-流程">2.3 流程</h3>
-<ol><li><strong>抽取。</strong> 每段準備固定的 prompt（含原文、譯文、注疏引文），交給 Claude Sonnet 5.5，產出 51 筆候選主張。205 段引文全部逐字相符。prompt、模型資訊、原始輸出都保存在 <code>runs/2026-11-17-sonnet-v1/</code>，之後不再改動。</li><li><strong>整理。</strong> 由 Claude Opus 5.5 合併、拆分、修正候選，寫成 33 筆主張。每筆都記下來自哪些候選、做了什麼改動、為什麼（<code>curation/build_claims.py</code>）。</li><li><strong>機械驗證。</strong> 9 條規則，包括：<ul><li>引文必須逐字出現在標示的位置；</li><li>「原文明確」只能用在原文層；</li><li>一筆主張不能混合詮釋社群；</li><li>原文層必須引原文語言。</li></ul></li><li><strong>獨立複核。</strong> 每筆主張由 2 位看不到彼此意見的 AI 代理（Sonnet、Opus）對照來源逐條挑錯；每筆比較由 3 位看不到整理者判斷的 AI 代理盲評。</li><li><strong>修訂。</strong> 整理者逐條處理，處理方式顯示在審閱頁的每張主張卡上。</li><li><strong>第二輪複核</strong>（見第 6 節）：檢查每個問題是否真的修好，以及修訂有沒有引入新問題。</li></ol>
+<ol><li><strong>抽取。</strong> 每段準備固定的 prompt（含原文、譯文、注疏引文），交給 Claude Sonnet 5.5，產出 51 筆候選主張。205 段引文全部逐字相符。prompt、模型資訊、原始輸出都保存在 <code>runs/2026-11-17-sonnet-v1/</code>，之後不再改動。</li><li><strong>整理。</strong> 由 Claude Opus 5.5 合併、拆分、修正候選，寫成 33 筆主張。每筆都記下來自哪些候選、做了什麼改動、為什麼（<code>curation/build_claims.py</code>）。</li><li><strong>機械驗證。</strong> 9 條規則，包括：<ul><li>引文必須逐字出現在標示的位置；</li><li>「原文明確」只能用在原文層；</li><li>一筆主張不能混合詮釋社群；</li><li>原文層必須引原文語言。</li></ul></li><li><strong>獨立複核。</strong> 每筆主張由 2 位看不到彼此意見的 AI 代理（Sonnet、Opus）對照來源逐條挑錯；每筆比較由 3 位看不到整理者判斷的 AI 代理盲評。</li><li><strong>修訂。</strong> 整理者逐條處理，處理方式顯示在審閱頁的每張主張卡上。</li><li><strong>再複核與第三輪修訂</strong>（見第 6 節）：檢查每個問題是否真的修好；沒修好的再交給修訂代理處理，修訂必須通過檢查程式和另一個模型的驗證。</li></ol>
 <hr>
 <h2 id="3-成果總覽">3. 成果總覽</h2>
-<table><thead><tr><th>項目</th><th>數量</th></tr></thead><tbody><tr><td>段落</td><td>15</td></tr><tr><td>詮釋紀錄</td><td>37（12 個詮釋社群）</td></tr><tr><td>主張</td><td>33（儒家 21、基督宗教 12）</td></tr><tr><td>主張中的要素</td><td>132 個，附 185 段引文</td></tr><tr><td>比較</td><td>8（6 組跨傳統、2 組同傳統內）</td></tr><tr><td>失敗案例</td><td>7</td></tr><tr><td>測試</td><td>20，全部通過</td></tr></tbody></table>
+<table><thead><tr><th>項目</th><th>數量</th></tr></thead><tbody><tr><td>段落</td><td>15</td></tr><tr><td>詮釋紀錄</td><td>37（12 個詮釋社群）</td></tr><tr><td>主張</td><td>33（儒家 21、基督宗教 12）</td></tr><tr><td>主張中的要素</td><td>132 個，附 185 段引文</td></tr><tr><td>比較</td><td>8（6 組跨傳統、2 組同傳統內）</td></tr><tr><td>失敗案例</td><td>7</td></tr><tr><td>測試</td><td>21，全部通過</td></tr></tbody></table>
 <p>主張類型的分布：</p>
 <table><thead><tr><th>類型</th><th>筆數</th></tr></thead><tbody><tr><td>德性／態度</td><td>9</td></tr><tr><td>行為禁止</td><td>8</td></tr><tr><td>行為義務</td><td>6</td></tr><tr><td>理想／勸勉</td><td>5</td></tr><tr><td>價值排序</td><td>2</td></tr><tr><td>其他</td><td>2</td></tr><tr><td>構成性規則</td><td>1</td></tr></tbody></table>
 <p>依據：15 筆依原文、18 筆依某個詮釋社群的讀法。詮釋狀態：直接文本主張 13、存在爭議 12、合理詮釋 7、無法判定 1。</p>
@@ -79,7 +79,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
 <h3 id="4-4-失敗案例">4.4 失敗案例</h3>
 <table><thead><tr><th>案例</th><th>類別</th><th>學到什麼</th></tr></thead><tbody><tr><td><code>fail.extract.an0207</code></td><td>抽取</td><td>引文逐字正確，模型卻把其中一種讀法標成「原文明確」</td></tr><tr><td><code>fail.extract.community-merge</code></td><td>抽取</td><td>模型三次把不同詮釋社群合成一筆（例如奧古斯丁加阿奎那）</td></tr><tr><td><code>fail.extract.an0206</code></td><td>抽取</td><td>只看原文抽不出確定的規範（「父母唯其疾之憂」的「其」指誰）</td></tr><tr><td><code>fail.align.ren-agape</code></td><td>對齊</td><td>「惻隱之心」與「愛仇敵」無法可靠對齊</td></tr><tr><td><code>fail.source.luther</code></td><td>來源</td><td>路德的摘錄太短，無法判定他怎麼讀不抵抗</td></tr><tr><td><code>fail.curation.paraphrase-leakage</code></td><td>整理</td><td>整理者的中文轉述混入注疏與譯文的意思</td></tr><tr><td><code>fail.curation.translation-as-original</code></td><td>整理</td><td>只引英譯卻標為原文，WEB 的異文因此被寫成「經文明說」</td></tr></tbody></table>
 <h3 id="4-5-跨傳統比較">4.5 跨傳統比較</h3>
-<table><thead><tr><th>比較</th><th>A</th><th>B</th><th>整理者判斷</th><th>盲評（3 位）</th></tr></thead><tbody><tr><td>金律</td><td>論語 15.23 己所不欲，勿施於人</td><td>馬太 7:12</td><td>部分重疊</td><td>部分重疊 ×3</td></tr><tr><td>如何回應怨</td><td>論語 14.36 以直報怨</td><td>馬太 5:44 愛仇敵</td><td>張力</td><td>張力 ×3</td></tr><tr><td>直與內心</td><td>朱熹「直」</td><td>奧古斯丁</td><td>互補（由部分重疊改判）</td><td>互補 ×2、張力 ×1</td></tr><tr><td>義重於生</td><td>孟子 6A10 舍生取義</td><td>馬太 5:10 為義受逼迫</td><td>部分重疊</td><td><strong>互補 ×3</strong></td></tr><tr><td>內在重於外在</td><td>論語 2.7 敬</td><td>馬太 6:1–4 暗中行義</td><td>互補</td><td>互補 ×3</td></tr><tr><td>仁與愛</td><td>孟子 2A6 擴充四端</td><td>馬太 5:44 愛仇敵</td><td>無法判定</td><td><strong>互補 ×3</strong></td></tr><tr><td>不盲從（同傳統）</td><td>朱熹「無違」</td><td>趙岐「阿意曲從」</td><td>部分重疊</td><td>部分重疊 ×3</td></tr><tr><td>馬融與舊說（同傳統）</td><td>馬融注</td><td>朱熹所記舊說</td><td>真正等價</td><td>真正等價 ×3</td></tr></tbody></table>
+<table><thead><tr><th>比較</th><th>A</th><th>B</th><th>整理者判斷</th><th>盲評（3 位）</th></tr></thead><tbody><tr><td>金律</td><td>論語 15.23 己所不欲，勿施於人</td><td>馬太 7:12</td><td>部分重疊</td><td>部分重疊 ×3</td></tr><tr><td>如何回應怨</td><td>論語 14.36 以直報怨</td><td>馬太 5:44 愛仇敵</td><td>張力</td><td>張力 ×3</td></tr><tr><td>直與內心</td><td>朱熹「直」</td><td>奧古斯丁</td><td>互補（由部分重疊改判；理由中註明「無法判定」也站得住）</td><td>互補 ×2、張力 ×1</td></tr><tr><td>義重於生</td><td>孟子 6A10 舍生取義</td><td>馬太 5:10 為義受逼迫</td><td>部分重疊</td><td><strong>互補 ×3</strong></td></tr><tr><td>內在重於外在</td><td>論語 2.7 敬</td><td>馬太 6:1–4 暗中行義</td><td>互補</td><td>互補 ×3</td></tr><tr><td>仁與愛</td><td>孟子 2A6 擴充四端</td><td>馬太 5:44 愛仇敵</td><td>無法判定</td><td><strong>互補 ×3</strong></td></tr><tr><td>不盲從（同傳統）</td><td>朱熹「無違」</td><td>趙岐「阿意曲從」</td><td>部分重疊</td><td>部分重疊 ×3</td></tr><tr><td>馬融與舊說（同傳統）</td><td>馬融注</td><td>朱熹所記舊說</td><td>真正等價</td><td>真正等價 ×3</td></tr></tbody></table>
 <p>觀察：</p>
 <ul><li><strong>跨傳統沒有任何一組達到「真正等價」。</strong> 最接近的金律，也有「消極禁止」和「積極要求」的差別。唯一的等價出現在同一傳統內的兩種傳述。</li><li><strong>換用不同詮釋社群的讀法，比較結果會改變。</strong> 論語 14.36 對馬太 5:44 是張力；換成朱熹的「直」對奧古斯丁的讀法，就變成互補。</li><li><strong>未經評估的配對一律顯示「無法判定」</strong>，不會預設為重疊。</li></ul>
 <hr>
@@ -100,22 +100,38 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem}
 <h3 id="5-4-這一輪說明了什麼">5.4 這一輪說明了什麼</h3>
 <p>逐字核對是必要的，但只能證明「這幾個字在來源裡」，不能證明「陳述忠於這幾個字」。最容易出錯的，是陳述和引文之間的那段距離。所以人工審閱最值得花時間的地方就在這裡。</p>
 <hr>
-<h2 id="6-第二輪複核-修訂後再檢查">6. 第二輪複核（修訂後再檢查）</h2>
-<blockquote><p>執行中（workflow <code>wf_d1a82db3-3c9</code>）。完成後補上結果。</p></blockquote>
-<p>做法：</p>
-<ul><li>每筆修訂後的主張由 2 位 AI 代理檢查。他們看得到第一輪的問題和整理者的處理說明，但被要求直接比對修訂後的內容，不採信說明。</li><li>對每個第一輪問題，判斷是已修好、部分修好、沒修好、合理不採納、不合理不採納，或原問題本身有誤。</li><li>同時找修訂引入的新問題。</li><li>8 筆比較也各由 2 位檢查，重點是理由是否還依賴已刪除的內容。</li></ul>
-<hr>
+<h2 id="6-再複核與第三輪修訂">6. 再複核與第三輪修訂</h2>
+<p>第一輪修訂之後，又做了兩步：先檢查修訂是否真的到位，再把沒處理好的地方修完。</p>
+<h3 id="6-1-再複核-workflow-wf_d1a82db3-3c9">6.1 再複核（workflow <code>wf_d1a82db3-3c9</code>）</h3>
+<ul><li>每筆修訂後的主張由 2 位 AI 代理檢查。他們看得到第一輪的問題和整理者的說明，但被要求直接比對修訂後的內容，不採信說明。</li><li>每筆比較也由 2 位檢查，重點是理由是否還依賴已刪除的內容。</li></ul>
+<p>結果（兩位檢查者對 364 個第一輪問題的判斷，共 727 次）：</p>
+<table><thead><tr><th>判斷</th><th>次數</th></tr></thead><tbody><tr><td>已修好</td><td>437</td></tr><tr><td>部分修好</td><td>96</td></tr><tr><td>沒修好</td><td>154</td></tr><tr><td>合理不採納</td><td>32</td></tr><tr><td>不採納理由不足</td><td>5</td></tr><tr><td>原意見有誤</td><td>3</td></tr></tbody></table>
+<p>另外提出 182 個新問題。</p>
+<ul><li><strong>馬太福音大致到位。</strong> 7:12 兩位都判「忠實」，其餘多半只剩小問題。</li><li><strong>論語、孟子缺口較大。</strong> 第一輪只修了較嚴重的問題，分類、漏列讀法、證據不完整等都還在。</li><li><strong>比較紀錄</strong>：每筆有 3–8 處理由超出證據。例如金律那筆，把「積極版範圍比消極版大」寫成定論，其實是整理者的推論，而且邏輯上不成立。</li></ul>
+<p>這一步說明：<strong>「整理者說修好了」不等於修好了</strong>，修訂本身也需要被檢查。</p>
+<h3 id="6-2-第三輪修訂">6.2 第三輪修訂</h3>
+<p><strong>主張</strong>（workflow <code>wf_221ace5e-fae</code>）：</p>
+<ul><li>32 筆有未完成項目的主張，每筆由一位 Opus 代理逐項處理。改好的主張必須通過檢查程式（<code>curation/round3/check.py</code>）才算完成。檢查內容：schema、引文逐字、層級規則，以及鎖定欄位（id、段落、傳統、相關讀法、出處紀錄）不得改動。</li><li>再由一位 Sonnet 代理獨立驗證。不通過就修一次、再驗一次。</li><li>結果：32 筆全部通過驗證，只有 1 筆用到第二次修訂。</li></ul>
+<table><thead><tr><th>處理</th><th>項數</th></tr></thead><tbody><tr><td>修好</td><td>222</td></tr><tr><td>與其他項目重複</td><td>78</td></tr><tr><td>不採納（附理由）</td><td>24</td></tr><tr><td>原意見有誤</td><td>2</td></tr></tbody></table>
+<p>不採納的主要是三類：</p>
+<ul><li>分類政策問題，留給你決定；</li><li>會違反「一筆主張只依一個詮釋社群」的建議；</li><li>沒有來源可依、硬補就等於捏造的建議（例如奧古斯丁摘錄的章節上下文）。</li></ul>
+<p>另外，有幾項指出的是整理紀錄本身的措辭錯誤。修訂代理不能改出處紀錄，所以由整理者另外改正；馬融注的引文也延長到包含「馬曰」標記，讓歸屬可以直接核對。</p>
+<p><strong>比較</strong>（workflow <code>wf_73b827a8-26e</code>）：</p>
+<ul><li>8 筆比較用同樣的方式修訂理由、維度與證據。關係類型鎖定不改，因為那是待你決定的比較標準。</li><li>結果：8 筆全部一次通過驗證（修好 62 項、重複 17 項、不採納 1 項）。</li><li>有 3 筆，修訂者在理由中加註〔整理者註〕，說明另一個類型也站得住：<ul><li><code>rel.zhi-inward</code>：「無法判定」至少與「互補」同樣站得住；</li><li><code>rel.righteousness-over-life</code>：若要求共享同一規範內容，較合「互補」，與盲評一致；</li><li><code>rel.ren-agape</code>：盲評的「互補」也有合理辯護空間。</li></ul></li></ul>
+<p>所有處理紀錄都在 <code>curation/verification/results.json</code> 和 <code>curation/round3/</code>，並顯示在審閱頁的主張卡與比較頁上。</p>
+<h3 id="6-3-這三輪說明了什麼">6.3 這三輪說明了什麼</h3>
+<ul><li>每一輪都抓到上一輪沒抓到的問題。目前的狀態是「兩家 AI 模型交叉檢查後沒有實質異議」，不是「確定正確」。</li><li>修訂者和驗證者都是 Claude 系列模型。同一家族的共同盲點，這個流程抓不到；人工審閱仍然必要。</li></ul>
 <h2 id="7-需要你決定的問題">7. 需要你決定的問題</h2>
 <p>完整的選項和證據見 <code>docs/data-model.md</code> 第 6 節。這裡只列問題：</p>
 <ol><li><strong>比較標準要多嚴？</strong> 主要分歧在兩組：<ul><li>「舍生取義 vs 為義受逼迫」：整理者判部分重疊，盲評一致判互補。</li><li>「仁 vs 愛仇敵」：整理者判無法判定，盲評一致判互補。</li></ul></li></ol>
-<p>差別在「共享核心」要多具體，以及什麼時候應該拒絕給出關係。可以寫出每一級的操作定義，或者把盲評分佈當作比較結果的一部分呈現。</p>
+<p>差別在「共享核心」要多具體，以及什麼時候應該拒絕給出關係。第三輪的修訂者也在這兩筆和 <code>rel.zhi-inward</code> 的理由裡加註，指出另一個類型同樣站得住。可以寫出每一級的操作定義，或者把盲評分佈當作比較結果的一部分呈現。</p>
 <ol start="2"><li><strong>馬太福音以哪個底本為原文？</strong> 選項：一個學術校勘本，其他讀法記為異文；或依各詮釋社群實際使用的經文分別建段落。</li><li><strong>經文層的規範類型要不要定案？</strong> 馬太 5:38–42 現在標「其他」。</li><li><strong>類型政策。</strong> 「什麼算孝」這類界定句，要歸為構成性規則、德性，還是新增類型？</li><li><strong>比較的單位。</strong> 主張對主張，還是主題對主題？</li><li><strong>語料授權。</strong> 維基文庫的轉錄是 CC BY-SA 4.0。</li><li><strong>人工審閱要抽樣還是全數。</strong></li></ol>
 <hr>
 <h2 id="8-限制">8. 限制</h2>
 <ul><li><strong>沒有人工審閱。</strong> 所有判斷都來自 AI。複核用的模型和整理者同一家族，可能有共同的盲點。</li><li><strong>語料小。</strong> 只有兩個傳統、15 段，不足以支持任何關於傳統整體的結論。</li><li><strong>轉引的注疏。</strong> 趙岐的話經朱熹轉引，本輪沒有讀到趙岐《孟子章句》原本。</li><li><strong>摘錄太短。</strong> 路德只核實了一句。</li><li><strong>異體字。</strong> 引文核對不合併異體字（爲／為），只做 NFC 和空白正規化。這是刻意的嚴格，但會讓不同版本的引文難以互相比對。</li><li><strong>馬太 5:48</strong> 沒有收錄任何傳統詮釋。</li></ul>
 <hr>
 <h2 id="9-建議的下一步">9. 建議的下一步</h2>
-<ol><li><strong>人工抽審。</strong> 優先看陳述和引文的距離、原文層與詮釋層的分界。可以用 <code>python -m cekb review &lt;主張&gt; --decision ...</code> 記錄，紀錄只能追加。</li><li><strong>決定第 7 節的第 1、2 個問題。</strong> 它們會影響之後所有比較和經文段落的做法。</li><li><strong>補來源。</strong> 路德原文的較長段落、趙岐《孟子章句》、馬太 5:48 的傳統詮釋。</li><li><strong>擴充第三個傳統。</strong> 用這次的流程（抽取 → 整理 → 獨立複核 → 修訂 → 再複核）加入第三個傳統，順便檢驗「典籍傳承／分支／詮釋社群」的區分。依原始構想，佛教要分南傳、漢傳大乘、藏傳。</li><li><strong>把第二輪複核變成固定步驟。</strong> 只要修訂，就再查一次修訂本身。</li></ol>
+<ol><li><strong>人工抽審。</strong> 優先看陳述和引文的距離、原文層與詮釋層的分界。可以用 <code>python -m cekb review &lt;主張&gt; --decision ...</code> 記錄，紀錄只能追加。</li><li><strong>決定第 7 節的第 1、2 個問題。</strong> 它們會影響之後所有比較和經文段落的做法。</li><li><strong>補來源。</strong> 路德原文的較長段落、趙岐《孟子章句》、馬太 5:48 的傳統詮釋。</li><li><strong>擴充第三個傳統。</strong> 用這次的流程（抽取 → 整理 → 獨立複核 → 修訂 → 再複核）加入第三個傳統，順便檢驗「典籍傳承／分支／詮釋社群」的區分。依原始構想，佛教要分南傳、漢傳大乘、藏傳。</li><li><strong>把「修訂 → 檢查程式 → 另一模型驗證」變成固定步驟。</strong> 這次三輪下來，每輪都抓到新問題；之後新增的主張也應該照這個流程走。</li></ol>
 <hr>
 <h2 id="附錄-怎麼看-怎麼重跑">附錄：怎麼看、怎麼重跑</h2>
 <pre><code>python -m cekb validate          # schema、逐字引文、層級規則
@@ -124,7 +140,7 @@ python -m cekb render            # 產生 review/（靜態 HTML）
 python -m unittest discover -s tests -v
 python3 curation/build_claims.py # 由整理紀錄重新產生 data/claims/
 python3 -m http.server 8765 --bind 0.0.0.0 --directory review   # 在區網分享審閱頁</code></pre>
-<table><thead><tr><th>位置</th><th>內容</th></tr></thead><tbody><tr><td><code>review/index.html</code></td><td>審閱頁：段落、主張、比較、失敗案例、稽核</td></tr><tr><td><code>data/</code></td><td>知識庫資料</td></tr><tr><td><code>runs/2026-11-17-sonnet-v1/</code></td><td>模型抽取的完整紀錄</td></tr><tr><td><code>curation/build_claims.py</code></td><td>每筆主張的整理紀錄</td></tr><tr><td><code>curation/verification/</code></td><td>兩輪獨立複核的任務、結果與 workflow journal</td></tr><tr><td><code>docs/data-model.md</code></td><td>資料模型與待決問題</td></tr><tr><td><code>report.md</code>、<code>notes/</code></td><td>第一輪探索性研究（未改動）</td></tr></tbody></table></article>
+<table><thead><tr><th>位置</th><th>內容</th></tr></thead><tbody><tr><td><code>review/index.html</code></td><td>審閱頁：段落、主張、比較、失敗案例、稽核</td></tr><tr><td><code>data/</code></td><td>知識庫資料</td></tr><tr><td><code>runs/2026-11-17-sonnet-v1/</code></td><td>模型抽取的完整紀錄</td></tr><tr><td><code>curation/build_claims.py</code></td><td>每筆主張的整理紀錄</td></tr><tr><td><code>curation/verification/</code></td><td>第一輪複核與再複核的任務、結果與 workflow journal</td></tr><tr><td><code>curation/round3/</code></td><td>第三輪修訂：任務、修訂後的主張與比較、檢查程式、決定紀錄、journal</td></tr><tr><td><code>docs/data-model.md</code></td><td>資料模型與待決問題</td></tr><tr><td><code>report.md</code>、<code>notes/</code></td><td>第一輪探索性研究（未改動）</td></tr></tbody></table></article>
 
-<p class="mut" style="margin-top:40px">產生時間 2026-11-17T10:12:12+00:00 · 這是審閱用的靜態頁面，所有內容由 data/ 與 runs/ 產生。</p>
+<p class="mut" style="margin-top:40px">產生時間 2026-11-17T10:15:06+00:00 · 這是審閱用的靜態頁面，所有內容由 data/ 與 runs/ 產生。</p>
 </main></body></html>
