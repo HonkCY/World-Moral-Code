@@ -76,7 +76,10 @@ def build(site: Path = REVIEW_OUT) -> str:
             if attr == "action":
                 return f'{attr}="#{name}" data-search-form' if name == "search.html" else m.group(0)
             if not name:
-                dest = f"main--{page}" if frag == "main" else (f"{page}--{frag}" if page in DOC_PAGES and frag else frag)
+                if frag == "main" or frag.startswith("main--"):
+                    dest = f"main--{page}"
+                else:
+                    dest = f"{page}--{frag}" if page in DOC_PAGES and frag else frag
             elif name in page_set:
                 dest = (f"{name}--{frag}" if name in DOC_PAGES else frag) if frag else name
             else:

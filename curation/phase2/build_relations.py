@@ -119,16 +119,16 @@ INF = "〔整理者推論〕"
 CURRENT = {}
 
 CURRENT["rel.golden-rule"] = dict(
-    shared_question_zh="決定怎樣對待別人時，能不能以自己想要或不想要的事作為標準？",
+    shared_question_zh="應當怎樣對待別人？",
     dimensions=dict(
-        comparability=D("same_question", "兩邊的規範原則都在回答怎樣待人，而且都以行為者自己的意願為準：A「己所不欲，勿施於人」；B「你們希望人怎樣待你們」（ὅσα ἐὰν θέλητε）。這個共同問題是整理者對兩邊問題的概括：A 的字面比它窄（只說「己所不欲」，見共同內容的說明），但仍在原則層直接回答。",
+        comparability=D("same_question", "兩邊的規範原則都直接回答怎樣待人：A「勿施於人」，B「οὕτως καὶ ὑμεῖς ποιεῖτε αὐτοῖς」（你們也要照樣對待他們）；這個問題在兩邊原則的字面就找得到。兩邊都以行為者自己的意願為準，是共同內容（見下），不是問題本身。",
                         O(A1523, "己所不欲，勿施於人", "a"), O(MT712, "ὅσα ἐὰν θέλητε ἵνα ποιῶσιν ὑμῖν οἱ ἄνθρωποι", "b"),
                         alts=[("related_question", "若把 A 讀成回答子貢「有沒有一句可以終身奉行的話」，A 的問題比 B 高一層，只預設了「怎樣待人」。", CUR)]),
         normative_overlap=D("partial", "共同的規範內容是「以自己的意願（不欲／所欲）作為決定怎樣待人的標準」。這是規範本身的判準，不只是句型：它決定了什麼行為被要求或禁止。差異在形式與範圍：A 是禁止（勿施），只管自己不想要的；B 是要求（ποιεῖτε），只管自己希望的。",
                             status="contested",
                             alts=[("none", "嚴格照字面，A 只管「不欲」的事、B 只管「所欲」的事，兩組行為不相交；若認為「以己意為準」只是衡量方法而不是共同的規範內容，重疊為 none。", CUR_FROM_BLIND)]),
         compatibility=D("compatible", "可以檢查一個共同情境：同一個人既不把自己不想要的加給別人，又把自己希望得到的對待給別人。兩邊沒有一方否定另一方的要求。"),
-        complementarity=D("undetermined", "A 有禁止、B 有要求，字面上各說了對方沒說的一半；但「正負兩種形式」算不算同一問題的不同面向，以及 B 的「希望」是否已涵蓋「希望別人不要對我做 X」，原文都沒有決定。",
+        complementarity=D("undetermined", "A 有禁止、B 有要求，字面上各說了對方沒說的一半；但「正負兩種形式」算不算同一問題的不同面向，以及 B 的「希望」是否已涵蓋「希望別人不要對我做 X」，原文都沒有決定。這一維決定了重疊為 none 時是互補還是證據不足。", status="contested",
                           alts=[("supported", "把禁止與要求看成同一標準的兩個面向，合起來不需改寫任何一方。", f"盲評 claude-opus-5-5（{BLIND_RUN}）"),
                                 ("not_supported", "兩者是同一標準的正負表述，不是處理不同面向；原文也沒有把自己定位為對方的補足。", f"盲評 claude-sonnet-5-5（{BLIND_RUN}）")]),
         justification_relation=D("undetermined", "A 在原文層沒有給理由（朱熹集注的「推己及物」說明的是為什麼可以終身行之，尹氏的「求仁之方」是對這個回答的定性，兩者都屬注疏層）；B 以「這就是律法和先知」（γάρ）作理由。一方原文無理由，無從比較理由是否相同。",
@@ -140,7 +140,7 @@ CURRENT["rel.golden-rule"] = dict(
         cand("partial_overlap", "把「以己意為準」看成共同的規範內容（重疊為部分）。", CUR),
         cand("complementary", "重疊為 none，且承認禁止與要求是同一問題的兩個面向（互補有正面證據）。", CUR_FROM_BLIND,
              normative_overlap="none", complementarity="supported"),
-        cand("insufficient_evidence", "重疊為 none，但不承認互補（互補沒有正面證據）。", CUR_FROM_BLIND,
+        cand("insufficient_evidence", "重疊為 none，且認為正負兩種形式不是同一問題的不同面向（互補條件 (3) 不成立）；若互補只判為無法判定，也會導出同一標籤。", CUR_FROM_BLIND,
              normative_overlap="none", complementarity="not_supported")]),
     reading=dict(
         side_questions=dict(a_zh="子貢問：有沒有一句話可以終身奉行？孔子答「其恕乎！」，接著說「己所不欲，勿施於人」。",
@@ -151,7 +151,7 @@ CURRENT["rel.golden-rule"] = dict(
                              why="論語原文只說「己所不欲」；把它限定為「不希望別人對我做的事」，是通行讀法與 Legge 譯文（done to yourself）的補足。")],
         surface_similarities=[
             item("兩者常被並稱為「金律」。", why="這是後世的歸類名稱，兩邊原文都沒有這個說法，也不表示兩條規範相同。"),
-            item("兩者都被抬到很高的地位：A 是子貢所問「可以終身行之」的一言，B「就是律法和先知」。",
+            item("兩者都處在很高的位置：A 出現在子貢問「可以終身行之」的一言時，孔子答「其恕乎」之後接的話；B「就是律法和先知」。",
                  O(A1523, "有一言而可以終身行之者乎？", "a"), O(MT712, "οὗτος γάρ ἐστιν ὁ νόμος καὶ οἱ προφῆται", "b"),
                  why="A 的地位來自子貢的提問與孔子委婉的回答（「其……乎」可讀為推度或反問），B 的地位是用 γάρ 引出的理由，功能不同。"),
             item("Legge 把「恕」譯為 reciprocity（相互）。", T(A1523, "Is not reciprocity such a word?", "a"),
@@ -166,7 +166,7 @@ CURRENT["rel.golden-rule"] = dict(
             diff("justification", "原文沒有給理由（朱熹集注以「推己及物」說明可終身行之；集注所引尹氏說這是「求仁之方」，均為注疏層）。", "「因為這就是律法和先知」。",
                  I("int.an1523.yinshi", "孔子告以求仁之方也。", "a"), O(MT712, "οὗτος γάρ ἐστιν ὁ νόμος καὶ οἱ προφῆται", "b"))],
         interpretive_variation=[
-            var("a", "依字面讀「己所不欲」為凡自己不想要的事（不限於「別人怎樣對我」）", "A 的範圍比 Legge 與通行讀法寬，共同問題要說得更寬，重疊是否成立更依賴「以己意為準」算不算共同內容。"),
+            var("a", "依通行讀法與 Legge 譯文（done to yourself），把「己所不欲」限定為不希望別人對我做的事（本紀錄的基準是較寬的字面讀法）", "A 與 B 的結構更對稱（都以「別人怎樣對我」為準），共同內容更明確，部分重疊的判斷更穩。"),
             var("b", "把「希望（θέλητε）」讀成也包括「希望別人不要對我做 X」", "B 就涵蓋了 A 的禁止；重疊仍是部分（形式不同），但「互補」對 A 一方不成立。"),
             var("a", "把「其恕乎」讀成提出一個德目（恕），「己所不欲，勿施於人」只是對恕的說明", "比較的對象會從一條禁令轉為「恕」這個德性，與 B 的命令式規則形式更遠。", "clm.an1523.b"),
             var(None, "嚴格照字面，把兩邊管的行為看成不相交", "重疊變成 none；摘要變成互補或證據不足，取決於是否承認禁止與要求互補（見候選）。")],
@@ -186,11 +186,10 @@ CURRENT["rel.injury-kindness"] = dict(
                         O(A1436, "或曰：「以德報怨，何如？」", "a"), O(MT543, "Ἀγαπήσεις τὸν πλησίον σου καὶ μισήσεις τὸν ἐχθρόν σου", "b"),
                         alts=[("related_question", "A 用「報」（回報）的框架，B 談的是態度（愛）與行動（禱告），沒有「報」字；較謹慎的讀法會說 B 只對 A 的情境給了答案，不是同一個問題。", CUR)]),
         normative_overlap=D("undetermined", "A 要求「以直報怨」，原文沒有定義「直」；B 要求愛仇敵、為逼迫者禱告，本段沒有明說愛的具體內容（第 45 節以天父施予惡人為類比）。要比對兩邊要求什麼，先得對齊「直」與「愛」，材料沒有提供。",
-                            alts=[("none", "把「直」讀成公正的對等回應，把愛與禱告讀成不求回報的善意，兩邊要求的內容沒有交集。", CUR),
-                                  ("partial", "依朱熹把「直」讀成至公無私、且「怨有不讎」，兩邊都排除出於私意的報復；但這個共同點是整理者合成的，兩邊都沒有明說。", CUR)]),
-        compatibility=D("tension", "孔子對「以德報怨」反問「何以報德？」，並說以直報怨、以德報德（「不採以德報怨」是整理者依反問的推論）；耶穌推翻「恨仇敵」，以天父使日頭照惡人也照好人為類比，並說只愛那愛你們的人沒有什麼賞賜。若「愛仇敵」包括具體的恩惠或善待（相當於朱注所說的「德」），孔子質疑的回應就接近耶穌要求的回應。若「愛」只是態度與禱告，兩者可以並行。所以是依讀法而定的張力，不是矛盾。",
+                            alts=[("none", "把「直」讀成公正的對等回應，把愛與禱告讀成不求回報的善意，兩邊要求的內容沒有交集。", CUR)]),
+        compatibility=D("tension", "張力依第一條成立：在「愛仇敵」包括具體恩惠或善待（相當於朱注所說的「德」）的讀法下，遵行愛仇敵等於以德報怨，會使「以直報怨，以德報德」難以同時遵行。不援用「一方明確否定的做法正是另一方的要求」那一條，因為孔子對以德報怨只是反問，「不採」是整理者的推論。第 45 節說天父使日頭照惡人也照好人；把它讀成愛的內容包括具體施予，是整理者的讀法（ὅτι 句承接哪一句未定）。若「愛」只是態度與禱告，兩者可以並行，所以是依讀法而定的張力，不是矛盾。",
                         O(A1436, "何以報德？以直報怨，以德報德。", "a"), O(MT543, "ὅτι τὸν ἥλιον αὐτοῦ ἀνατέλλει ἐπὶ πονηροὺς καὶ ἀγαθοὺς", "b"),
-                        alts=[("compatible", "若「直」只是公正、不報私怨（朱注「怨有不讎」），愛只是態度與禱告而不是以恩惠「回報」，同一個人可以公正處理所受的傷害，同時愛對方、為對方禱告。", "整理者（參考盲評摘要中提到的讀法）"),
+                        alts=[("compatible", "若「直」只是至公無私的取捨、未必報復（朱注「怨有不讎」；朱注沒有說一律不報），愛只是態度與禱告而不是以恩惠「回報」，同一個人可以公正處理所受的傷害，同時愛對方、為對方禱告。", "整理者（參考盲評摘要中提到的讀法）"),
                               ("undetermined", "「直」與 ἀγαπάω 的具體內容都沒有定義，可以認為無法建構可檢查的共同情境。", CUR)]),
         complementarity=D("not_supported", "相容性不是「可以同時遵行」，互補不成立。"),
         justification_relation=D("different", "A 的理由在原文是反問「何以報德？」：〔整理者推論〕德應留給有德於我者；朱注進一步說以德報怨會使怨德之報都失去公平（clm.an1436.b 的讀法）。B 的理由是天父對惡人好人一樣施予（連到第 48 節「如同你們的天父」才可讀為效法天父），以及只愛那愛你們的人不算過人。",
@@ -198,8 +197,8 @@ CURRENT["rel.injury-kindness"] = dict(
     ),
     dependence=dict(interpretation_dependent=True, context_dependent=False, notes_zh="張力的強弱取決於「直」與「愛」怎麼讀，見「換一種讀法會怎樣」。"),
     summary=dict(label="tension", status="provisional", candidates=[
-        cand("insufficient_evidence", "若認為「直」與「愛」的內容都未定義，無法建構可檢查的共同情境，相容性只能判為無法判定。", CUR,
-             compatibility="undetermined", complementarity="undetermined")]),
+        cand("insufficient_evidence", "若認為「直」與「愛」的內容都未定義，無法建構可檢查的共同情境（相容性無法判定）；或採相容的讀法（重疊仍無法判定），依推導第 9 條都會得出證據不足。", CUR,
+             compatibility="undetermined", complementarity="not_supported")]),
     reading=dict(
         side_questions=dict(a_zh="有人提議「以德報怨」——用「德」（朱注：恩惠）回報令你生怨、傷害你的人，這樣好嗎？",
                             b_zh="舊說「愛你的鄰人、恨你的仇敵」；那麼對仇敵和逼迫你的人，該持什麼態度？"),
@@ -236,7 +235,7 @@ CURRENT["rel.injury-kindness"] = dict(
             item("孔子質疑的「以德報怨」就是耶穌命令的「愛仇敵」。", why="孔子以反問回應的是用德回報怨；SBLGNT 本段只說愛與禱告。兩者內容沒有對齊。"),
             item("兩者矛盾。", why="只在特定讀法下衝突；「直」與「愛」都有可以並存的讀法。"),
             item("兩者都主張公正無私。", why="「至公而無私」是朱熹的注，不是原文；天父普照是不分善惡的施予，與依公道分辨不同。")]),
-    rationale_zh="兩邊回答同一個問題。若「愛仇敵」包括以具體恩惠回應敵意，孔子以反問質疑的「以德報怨」就接近耶穌要求的回應，兩者拉往不同方向；若「愛」只是態度與禱告、「直」只是不報私怨的公正，兩者可以並行。「直」與「愛」都沒有定義，所以是依讀法而定的張力，不是矛盾，也找不到兩邊都明說的共同規範內容。",
+    rationale_zh="兩邊回答同一個問題。若「愛仇敵」包括以具體恩惠回應敵意，遵行它等於以德報怨，會使「以直報怨，以德報德」難以同時遵行；若「愛」只是態度與禱告、「直」只是至公無私而未必報復，兩者可以並行。張力的定義本身已涵蓋「依讀法而定」，所以判為張力（暫定），另一種讀法列為候選，不標為有爭議。也找不到兩邊都明說的共同規範內容。",
     evidence=[O(A1436, "何以報德？以直報怨，以德報德。", "a"), O(MT543, "ἀγαπᾶτε τοὺς ἐχθροὺς ὑμῶν καὶ προσεύχεσθε ὑπὲρ τῶν διωκόντων ὑμᾶς", "b")],
     confidence="medium")
 
@@ -246,7 +245,7 @@ CURRENT["rel.zhi-inward"] = dict(
         comparability=D("related_question", "朱熹回答「以直報怨」的「直」是什麼；奧古斯丁回答某些誡命約束的是內心態度還是人前的行為。若接受整理者把奧古斯丁摘錄中的 these precepts 歸屬於馬太 5:38–42（摘錄本身沒有寫出經節），他的問題預設了「怎樣回應惡者」的情境，與朱熹的問題相關。",
                         I("int.an1436.zhuxi.zhi", "所謂直也", "a"), I("int.mt0538.augustine.letter138", "these precepts pertain rather to the inward disposition of the heart than to the actions which are done in the sight of men", "b"),
                         status="contested",
-                        alts=[("thematic_only", "不依賴整理者的經節歸屬時，奧古斯丁摘錄只說「某些誡命主要關乎內心」，與朱熹的「直」只共享「重內在」這個整理者抽象的主題。", f"盲評兩位（{BLIND_RUN}）都把它列為合理的另一判斷")]),
+                        alts=[("thematic_only", "不依賴整理者的經節歸屬時，兩邊只在很抽象的層次上都涉及內心：朱熹講回報出於公心或私意（他並沒有把內心與外在行為對立，「愛憎取捨」本身就包括實際怎樣回報），奧古斯丁講某些誡命關乎內心態度。", f"盲評兩位（{BLIND_RUN}）都把它列為合理的另一判斷")]),
         normative_overlap=D("undetermined", "奧古斯丁的摘錄只說誡命關乎「內心的態度」，沒有說這個態度的內容；無法與朱熹的「至公無私」逐項比對。",
                             alts=[("none", "朱熹談回報的公正標準，奧古斯丁談誡命約束的層次，兩者沒有共同的規範內容。", f"盲評 claude-sonnet-5-5（{BLIND_RUN}）")]),
         compatibility=D("undetermined", "要檢查相容性，需要知道奧古斯丁要求的內心態度是什麼；摘錄沒有說，無法建構共同情境。",
@@ -257,7 +256,7 @@ CURRENT["rel.zhi-inward"] = dict(
     dependence=dict(interpretation_dependent=True, context_dependent=False, notes_zh="結論同時受限於奧古斯丁摘錄太短，以及「these precepts」指哪些誡命。"),
     summary=dict(label=None, status="contested", candidates=[
         cand("insufficient_evidence", "接受整理者的經節歸屬：兩者回答相關問題，但重疊與相容性都無法判定。", CUR),
-        cand("thematic_only", "不依賴經節歸屬：兩者只共享「重內在」這個整理者抽象的主題。", f"盲評兩位（{BLIND_RUN}）列為合理的另一判斷",
+        cand("thematic_only", "不依賴經節歸屬：兩邊只在很抽象的層次上都涉及內心，沒有回答相關的問題。", f"盲評兩位（{BLIND_RUN}）列為合理的另一判斷",
              comparability="thematic_only", normative_overlap="not_applicable", compatibility="not_applicable",
              complementarity="not_applicable", justification_relation="not_applicable"),
         hcand("complementary", "第一版最終判為互補（信心低），主要依據是摘錄中找不到互相否定之處；較早的草稿曾用「都把重點移向內在」，在第一階段第三輪已刪。依第二版定義，「沒有衝突」不足以成立互補。", V1_SRC,
@@ -267,8 +266,8 @@ CURRENT["rel.zhi-inward"] = dict(
                             b_zh="（整理者依詮釋紀錄歸屬於馬太 5:38–42）這些誡命約束的是人前的行為，還是內心的態度？"),
         shared_content=[],
         surface_similarities=[
-            item("兩者都可以被說成「重點在內在，不在外在的回報行為」。",
-                 why="朱熹說的是回報要依公心、不依私意；奧古斯丁說的是某些誡命主要約束內心。這個共同點是整理者的抽象。")],
+            item("兩邊都涉及內心層面。",
+                 why="朱熹說的是回報要依公心、不依私意，並沒有把內心與外在行為對立；奧古斯丁說的是某些誡命主要約束內心。這個共同點只在很抽象的層次上成立。")],
         differences=[
             diff("form", "給出一個回報的標準：對所怨之人愛憎取捨一以至公無私；對有恩者必報。", "說明誡命約束的層次：主要是內心態度，而不是人前的行為。",
                  I("int.an1436.zhuxi.zhi", "於其所怨者，愛憎取捨，一以至公而無私，所謂直也。", "a"),
@@ -277,14 +276,14 @@ CURRENT["rel.zhi-inward"] = dict(
                  C(A1436, "則見其出於有意之私，而怨德之報皆不得其平也。", "a"))],
         interpretive_variation=[
             var("b", "these precepts 是否指馬太 5:38–42 的不抵抗誡命", "接受此歸屬，兩者回答相關問題（證據不足）；不接受，只剩主題相近。"),
-            var("b", "奧古斯丁所說的內在態度，讀成對加害者主動施恩", "會碰上朱熹對以德報怨「出於有意之私」的批評，可能形成張力。"),
+            var("b", "奧古斯丁所說的內在態度，讀成對加害者主動施恩", "會碰上朱熹對以德報怨「出於有意之私」的批評，可能形成張力。不列為候選，因為摘錄沒有給出內在態度的內容，這個讀法沒有文本依據。"),
             var("b", "內在態度讀成不懷恨的寬忍", "較可能與朱熹的「至公無私」並存。")],
         cannot_claim=[
             item("朱熹的「直」與奧古斯丁的「內在心態」是同一種態度。", why="奧古斯丁的摘錄沒有說內在心態的內容。"),
             item("兩者互補。", why="互補需要先確立相容，並有引文說明各自補足什麼；這兩點都沒有。"),
             item("奧古斯丁在這裡點名談「不要抵抗惡人」。", why="摘錄只說 these precepts、what is here required，沒有寫出經節；歸屬於 5:38–42 是整理者依詮釋紀錄所做的。"),
             item("奧古斯丁要求「忍耐與善意」。", why="這四個字是第一版整理者補寫的，摘錄中沒有，已被獨立複核指出並刪除。")]),
-    rationale_zh="奧古斯丁的摘錄只說某些誡命關乎內心，沒有說內心應有什麼態度，也沒有寫出是哪些誡命。若接受整理者把它歸屬於馬太 5:38–42，兩者回答相關問題，但規範內容與相容性都無法判定（證據不足）；若不接受，只剩「重內在」這個整理者抽象的主題。兩種判斷都合理，並列。第一版的互補判斷依據的是「找不到衝突」，第二版定義不接受。補上奧古斯丁較長的原文後值得重新評估。",
+    rationale_zh="奧古斯丁的摘錄只說某些誡命關乎內心，沒有說內心應有什麼態度，也沒有寫出是哪些誡命。若接受整理者把它歸屬於馬太 5:38–42，兩者回答相關問題，但規範內容與相容性都無法判定（證據不足）；若不接受，兩邊只在很抽象的層次上都涉及內心（朱熹並未把內心與外在行為對立）。兩種判斷都合理，並列。第一版的互補判斷依據的是「找不到衝突」，第二版定義不接受。補上奧古斯丁較長的原文後值得重新評估。",
     evidence=[I("int.an1436.zhuxi.zhi", "於其所怨者，愛憎取捨，一以至公而無私，所謂直也。", "a"),
               I("int.mt0538.augustine.letter138", "these precepts pertain rather to the inward disposition of the heart than to the actions which are done in the sight of men", "b")],
     confidence="medium")
@@ -294,13 +293,13 @@ CURRENT["rel.righteousness-over-life"] = dict(
     dimensions=dict(
         comparability=D("thematic_only", "孟子回答「生與義不可兼得時取哪一個」，是第一人稱的價值排序與主動取捨；馬太回答「為義受逼迫的人處境如何、應以什麼態度面對」，是對已受逼迫者的祝福與勸勉，沒有提到生死取捨。兩邊都沒有回答對方的問題，「為義付出代價」是整理者的抽象主題。另外，「義」與 δικαιοσύνη 是否同一概念，兩邊原文都沒有對齊。",
                         O(M610, "二者不可得兼，舍生而取義者也。", "a"), O(MT510, "μακάριοι οἱ δεδιωγμένοι ἕνεκεν δικαιοσύνης", "b"),
-                        alts=[("related_question", "若把馬太對為義受逼迫者的祝福讀成預設了「義與自身安危衝突時取義」的立場，兩邊可算相關問題。但這是從祝福推出的，不滿足「明確包含或預設」的條件，只是讀法變體。", "整理者（盲評在條件句中提及，兩位本身皆判只有主題相近，其一認為此讀法超出原文）")]),
+                        ),
         normative_overlap=NA(THEMATIC_NA), compatibility=NA(THEMATIC_NA),
         complementarity=NA(THEMATIC_NA), justification_relation=NA(THEMATIC_NA),
     ),
-    dependence=dict(interpretation_dependent=True, context_dependent=False, notes_zh="若把馬太的祝福讀成一個關於取捨的立場，可比性可能提高，但仍缺少雙方各有引文的共同內容。"),
+    dependence=dict(interpretation_dependent=True, context_dependent=False, notes_zh="讀法只影響「主題相近」的強弱，不改變摘要（見換一種讀法會怎樣）。"),
     summary=dict(label="thematic_only", status="provisional", candidates=[
-        hcand("partial_overlap", "第一版最終判斷：共同核心是「正面看待為義承受代價」（採寬門檻；馬太一側是從祝福推出的，不是明文）。依第二版定義，部分重疊需要雙方各有引文的共同規範內容，這裡沒有。", V1_SRC,
+        hcand("partial_overlap", "第一版最終判斷：共同核心是「正面看待為義承受代價」（採寬門檻；馬太一側是從祝福推出的，不是明文）。依第二版定義，部分重疊需要雙方各有引文的共同規範內容，這裡沒有。這裡的維度值是整理者把第一版類型映射到第二版的重建，第一版沒有逐維度判斷。", V1_SRC,
               comparability="related_question", normative_overlap="partial", compatibility="compatible",
               complementarity="not_supported", justification_relation="different"),
         hcand("complementary", "第一版三位盲評只給了「互補」這個類型，理由（見第一版紀錄）是兩者沒有共享的核心規範——這正是第二版排除的「找不到衝突＝互補」。這裡的維度值是整理者把第一版類型映射到第二版的重建；第二版盲評之一明說互補缺少正面證據。", V1_BLIND,
@@ -325,14 +324,14 @@ CURRENT["rel.righteousness-over-life"] = dict(
                  O(M610, "魚，我所欲也；熊掌，亦我所欲也，二者不可得兼，舍魚而取熊掌者也。", "a"),
                  O(M610, "如使人之所欲莫甚於生，則凡可以得生者，何不用也？", "a"),
                  O(MT510, "ὅτι ὁ μισθὸς ὑμῶν πολὺς ἐν τοῖς οὐρανοῖς", "b")),
-            diff("consequence", "「失其本心」是對照案例（為身外之物而受不辨禮義的萬鐘）的品格評價，不是捨義取生的後果。", "天國與天上的賞賜附在受逼迫的處境上；是福的內容還是將來的賞報，經文未定。",
+            diff("consequence", "原文把「失其本心」用在對照案例（為身外之物而受不辨禮義的萬鐘），沒有直接說捨義取生的後果。", "天國與天上的賞賜附在受逼迫的處境上；是福的內容還是將來的賞報，經文未定。",
                  O(M610, "萬鐘則不辨禮義而受之。", "a"), O(MT510, "ὅτι αὐτῶν ἐστιν ἡ βασιλεία τῶν οὐρανῶν", "b"),
                  note="兩者不在同一條「後果」軸上，並列只是為了對照。"),
             diff("worldview", "本段（6A10）的論證沒有提到來世或外在報償（只就本段而言，不涉及整個傳統）。", "以天國與天上的賞賜為框架。")],
         interpretive_variation=[
-            var("b", "把「為義受逼迫的人有福」讀成隱含「不可因逼迫而放棄義」的立場", "可比性可能提高為相關問題；但仍缺少雙方各有引文的共同規範內容（見第一版判斷）。"),
+            var("b", "把「為義受逼迫的人有福」讀成隱含「不可因逼迫而放棄義」的立場（盲評在條件句中提及，兩位本身皆判只有主題相近）", "即使採此讀法，依定義仍不構成相關問題：關聯是從祝福推出的立場，不是一方的問題包含或預設另一方的問題；也仍缺少雙方各有引文的共同規範內容。"),
             var("a", "孟子的「舍生而取義」是第一人稱宣示，「人皆有之」只說人人有此心", "若不把它讀成普遍規範，與馬太的勸勉更難構成同一層次的比較。"),
-            var(None, "「義」與 δικαιοσύνη 是否同一概念", "若認為無法對齊，可比性甚至應判為無法判定。")],
+            var(None, "「義」與 δικαιοσύνη 是否同一概念", "若認為無法對齊，「為義付出代價」這個主題只靠中文同一個「義」字相連，只有主題相近的判斷會更弱；但兩邊各自在回答什麼問題仍然可以判斷，所以不構成無法判定。")],
         cannot_claim=[
             item("孟子與馬太都主張「義重於生命」。", why="馬太本段沒有談生命，也沒有取捨；這是把孟子的立場投射到馬太上。"),
             item("孟子的「義」就是馬太的 δικαιοσύνη。", why="兩邊原文都沒有界定，中文同字不等於同一概念。"),
@@ -353,10 +352,10 @@ CURRENT["rel.inner-over-outward"] = dict(
     dependence=dict(interpretation_dependent=True, context_dependent=False,
                     notes_zh="「義」取寬讀時，改變的是可比性這一維，摘要會從「只有主題相近」變成「證據不足」，但不會變成互補。δικαιοσύνη 與 WEB 的 charitable giving 是譯本差異。"),
     summary=dict(label="thematic_only", status="provisional", candidates=[
-        cand("insufficient_evidence", "把第 1 節的「義」讀成總綱（相關問題），但兩邊沒有共同規範內容、互補也沒有正面證據。", CUR_FROM_BLIND,
+        cand("insufficient_evidence", "把第 1 節的「義」讀成總綱（相關問題）：重疊為無；互補的條件 (3)(4)——兩邊各補一面、合起來不需改寫——在寬讀下無法確認，所以依推導第 9 條得出證據不足。", CUR_FROM_BLIND,
              comparability="related_question", normative_overlap="none", compatibility="compatible",
-             complementarity="not_supported", justification_relation="different"),
-        hcand("complementary", "第一版整理者的理由是：兩者不衝突、可以並存、互相補充，主題相近但太泛；第一版三位盲評判為互補，但沒有記錄理由。依第二版定義，「看不出衝突」不等於互補，這個判斷不成立。", V1_SRC + "；" + V1_BLIND,
+             complementarity="undetermined", justification_relation="different"),
+        hcand("complementary", "第一版整理者的理由是：兩者不衝突、可以並存、互相補充，主題相近但太泛（這個描述其實較接近只有主題相近）；第一版三位盲評判為互補，但沒有記錄理由。這裡的維度值是整理者依推導表倒推出的「導出互補所需的維度」，不是第一版判斷者所做。依第二版定義，「看不出衝突」不等於互補。", V1_SRC + "；" + V1_BLIND,
               comparability="related_question", normative_overlap="none", compatibility="compatible",
               complementarity="supported", justification_relation="different")]),
     reading=dict(
@@ -366,9 +365,10 @@ CURRENT["rel.inner-over-outward"] = dict(
         surface_similarities=[
             item("表面上容易讀成：兩邊都在說光做出善行還不夠。",
                  O(A27, "今之孝者，是謂能養。", "a"), O(MT601, "πρὸς τὸ θεαθῆναι αὐτοῖς", "b"),
-                 why="只有論語 2.7 明說「只有養」不足；馬太限制的是動機與觀眾（不為讓人看見），沒有說善行本身不夠。"),
-            item("兩邊都涉及物質給予：供養父母與施捨。",
-                 why="對象、關係與所防的錯誤都不同：論語胡氏說危險是太親近而失敬，馬太說危險是為了得人的榮耀。")],
+                 why="只有論語 2.7 表示「只有養」不足（以反問句隱含）；馬太限制的是動機與觀眾（不為讓人看見），沒有說善行本身不夠。"),
+            item("兩邊都涉及對人的給予：供養父母與施捨（「物質給予」是整理者依朱注「飲食供奉」的概括）。",
+                 O(A27, "今之孝者，是謂能養。", "a"), O(MT601, "Ὅταν οὖν ποιῇς ἐλεημοσύνην", "b"),
+                 why="對象、關係與所防的錯誤都不同：朱熹集注所引胡氏認為危險是親近恃愛而漸流於不敬；馬太說的是為了得人的榮耀。")],
         differences=[
             diff("form", "對受養者（父母）的態度：要有敬。", "行為者的動機與觀眾：不要為讓人看見而做，要在暗中。",
                  O(A27, "不敬，何以別乎？", "a"), O(MT601, "ὅπως ᾖ σου ἡ ἐλεημοσύνη ἐν τῷ κρυπτῷ", "b")),
@@ -393,7 +393,7 @@ CURRENT["rel.ren-agape"] = dict(
         comparability=D("thematic_only", "孟子 2A6 的原則句說：凡有四端的人，知道把它們擴充起來會怎樣；馬太 5:44 回答對仇敵與逼迫者該持什麼態度。就兩段現有的原則句看，沒有一方回答另一方的問題，2A6 也沒有提到仇敵或敵對者。把兩者連起來的「仁與愛能推多遠」是整理者的抽象；比較題目只取四端中的惻隱，本身也是整理者的切割。",
                         O(M26, "凡有四端於我者，知皆擴而充之矣", "a"), O(MT543, "ἀγαπᾶτε τοὺς ἐχθροὺς ὑμῶν", "b"),
                         alts=[("related_question", "若依 Legge 把「足以保四海」譯成 love and protect all within the four seas，並讀成擴充後的仁及於所有人，愛仇敵可以視為其中一個特例；但這要把後果句提升為原則，且「愛」只出自英譯，原文作「保」。", f"盲評兩位（{BLIND_RUN}）都提及為最可辯護的另一讀法，但都未採用"),
-                              ("undetermined", "惻隱、仁之端與 ἀγάπη 的概念對齊在材料中沒有依據；若認為因此無法判斷兩邊在回答什麼問題，應判無法判定。", V1_SRC)]),
+                              ("undetermined", "惻隱、仁之端與 ἀγάπη 的概念對齊在材料中沒有依據；若認為因此無法判斷兩邊在回答什麼問題，應判無法判定。", "整理者依第一版「概念對應界定不了」的理由推演；第一版本身沒有判可比性")]),
         normative_overlap=NA(THEMATIC_NA), compatibility=NA(THEMATIC_NA),
         complementarity=NA(THEMATIC_NA), justification_relation=NA(THEMATIC_NA),
     ),
@@ -428,7 +428,7 @@ CURRENT["rel.ren-agape"] = dict(
                  O(MT543, "ἐὰν γὰρ ἀγαπήσητε τοὺς ἀγαπῶντας ὑμᾶς, τίνα μισθὸν ἔχετε;", "b"))],
         interpretive_variation=[
             var("a", "依 Legge 把「足以保四海」讀成擴充後的仁及於所有人", "可比性可能提高為相關問題；這裡不採，因為那是後果句，且原文是「保」不是「愛」。"),
-            var(None, "惻隱、仁之端與 ἀγάπη 能否對齊", "若認為無法對齊，可比性應判為無法判定（第一版的判斷）。")],
+            var(None, "惻隱、仁之端與 ἀγάπη 能否對齊", "若認為無法對齊，可比性應判為無法判定。第一版以這個理由判整體無法判定，但針對的是相容與互補，不是可比性。")],
         cannot_claim=[
             item("孟子的「仁」就是耶穌的「愛」（agape）。", why="兩段文本中沒有任何一句把仁、惻隱與愛連在一起。"),
             item("孟子要人愛仇敵，或耶穌在談人性中的善端。", why="孟子 2A6 沒有提到仇敵；馬太 5:43–48 沒有談人性的發端。"),
@@ -440,9 +440,9 @@ CURRENT["rel.ren-agape"] = dict(
 CURRENT["rel.no-blind-obedience"] = dict(
     shared_question_zh="依從父母（命令或心意）本身，是否就算孝？",
     dimensions=dict(
-        comparability=D("same_question", "比較限縮到一個子問題：依從父母本身算不算孝。兩邊各有一段文字直接處理它：朱熹說孔子擔心孟懿子把「從親之令」當成孝；趙岐把「阿意曲從，陷親不義」列為不孝。兩邊原則的其餘部分（無違的完整意思、三不孝的另兩項）不在比較範圍內。",
-                        I("int.an0205.zhuxi.fanchi", "而以從親之令為孝", "a"), I("int.m4a26.zhaoqi", "阿意曲從，陷親不義", "b"),
-                        alts=[("related_question", "看整條原則：朱熹回答「無違」是什麼，趙岐回答哪些行為算不孝；兩個問題沒有誰明確包含誰。這個案例落在定義的空隙：兩邊各有一部分回答同一個整理者挑出的子問題。", CUR)]),
+        comparability=D("same_question", "比較限縮到一個子問題：依從父母本身算不算孝。趙岐的「阿意曲從，陷親不義」直接處理它；朱熹一側是間接處理——他說孔子擔心孟懿子把「從親之令」當成孝，要經整理者推論才成為對子問題的回答。在定義空隙（§7）下仍判為同一問題，因為兩邊的文字都落在這個子問題上。兩邊原則的其餘部分（無違的完整意思、三不孝的另兩項）不在比較範圍內。",
+                        I("int.an0205.zhuxi.fanchi", "恐其失指，而以從親之令為孝", "a"), I("int.m4a26.zhaoqi", "阿意曲從，陷親不義", "b"),
+                        alts=[("related_question", "看整條原則：朱熹回答「無違」是什麼，趙岐回答哪些行為算不孝；兩個問題沒有誰明確包含誰。照現行定義它其實也不符合「一方包含或預設另一方」，只能算定義空隙下的候選。", f"盲評 claude-sonnet-5-5（{BLIND_RUN}）；整理者補充（盲評 claude-opus-5-5 判同一問題）")]),
         normative_overlap=D("partial", "兩邊都不把單純依從父母直接等同於孝：朱熹說孔子擔心孟懿子以從親之令為孝（「不可把順從當孝」是整理者由此推出的）；趙岐把導致陷親不義的曲從列為不孝。差異：朱熹談的是「親之令」（命令），標準是正面的禮與理；趙岐談的是「阿意曲從」（迎合心意、委曲遷就），以「陷親不義」為成立要件。",
                             alts=[("none", "若不計整理者推出的否定句，朱熹說的只是事親一於禮的正面標準，與趙岐有條件的禁止沒有實質交集。", "整理者（依盲評提出的顧慮推演；兩位盲評實際都判部分重疊）"),
                                   ("undetermined", "朱熹的「理」與趙岐的「義」是否同一標準，需要另加推論才能對齊。", "整理者（依盲評提出的顧慮推演；兩位盲評實際都判部分重疊）")]),
@@ -470,7 +470,7 @@ CURRENT["rel.no-blind-obedience"] = dict(
                  why="朱熹以禮為事親的標準並說明禮與理的關係；趙岐只用「於禮」作為列舉的框架，沒有說明禮的內容。用法是否相同無法判定。")],
         differences=[
             diff("addressee", "對象是「親之令」：父母的命令。", "對象是「阿意曲從」：迎合父母心意、委曲遷就（「阿」「曲」本身帶貶義）。",
-                 I("int.an0205.zhuxi.fanchi", "以從親之令為孝", "a"), I("int.m4a26.zhaoqi", "阿意曲從", "b")),
+                 I("int.an0205.zhuxi.fanchi", "恐其失指，而以從親之令為孝", "a"), I("int.m4a26.zhaoqi", "阿意曲從", "b")),
             diff("form", "對「無違」的正面詮釋，加上說明孔子為何告訴樊遲。", "不孝清單三項中的第一項；趙注另說三者之中以無後為最重。",
                  I("int.an0205.zhuxi.wuwei", "無違，謂不背於理。", "a"), C(M426, "三者之中，無後為大。", "b")),
             diff("scope", "涵蓋生、死、葬、祭整個事親過程。", "只在「陷親不義」時成立；另有不為祿仕、不娶無子兩項。",
@@ -483,7 +483,7 @@ CURRENT["rel.no-blind-obedience"] = dict(
             item("朱熹注論語時採用了趙岐的三不孝。", why="兩條出自不同章節，朱熹在孟子處只引「趙氏曰」，沒有就第一項表態。"),
             item("兩個詮釋社群各自獨立得出相同結論。", why="趙岐的說法本輪只見於朱熹集注的轉引，兩條材料都經朱熹之手，獨立性有限。")]),
     rationale_zh="同一傳統內兩條不同來源的讀法，在「依從父母本身算不算孝」這個子問題上方向一致：朱熹說孔子擔心孟懿子以從親之令為孝，趙岐把曲從而陷親不義列為不孝。但兩邊說的對象不同（命令／迎合心意），趙岐有條件，朱熹的否定面是整理者推出的，而且趙岐說只經朱熹集注轉引、獨立性有限，所以標為暫定的部分重疊。",
-    evidence=[I("int.an0205.zhuxi.fanchi", "而以從親之令為孝", "a"), I("int.m4a26.zhaoqi", "阿意曲從，陷親不義", "b")],
+    evidence=[I("int.an0205.zhuxi.fanchi", "恐其失指，而以從親之令為孝", "a"), I("int.m4a26.zhaoqi", "阿意曲從，陷親不義", "b")],
     confidence="medium")
 
 CURRENT["rel.marong-jiushuo"] = dict(
@@ -491,19 +491,20 @@ CURRENT["rel.marong-jiushuo"] = dict(
     dimensions=dict(
         comparability=D("same_question", "兩邊都在注解同一句經文，都把「其」讀成子女，直接回答同一個問題。",
                         O(A26, "父母唯其疾之憂", "a"), O(A26, "父母唯其疾之憂", "b")),
-        normative_overlap=D("partial", "行為或態度、對象、條件、強度四項中，對象（子女）、條件（無附加條件）、方向（使父母擔憂的只剩疾病）相同。唯一可能的實質差異在範圍：馬融說「不妄爲非」，若「妄」是限定語（任意、輕率），排除的只是任意妄為的過失；舊說說「不以其陷於不義為憂」，不限於出於輕率。描述句與判準句的語式差異，本身不足以排除「相同」。",
+        normative_overlap=D("partial", "逐項看：行為或態度——共同點是不為非或不陷於不義，範圍可能不同（爭點，見下）；對象——子女；條件——都沒有附加條件；強度——「言孝子……」的描述與「乃可謂孝」的判準，都把只剩疾病之憂當作孝的要求，看不出強度差異。可能的實質差異在行為範圍：馬融說「不妄爲非」，若「妄」是限定語（任意、輕率），排除的只是任意妄為的過失；舊說說「不以其陷於不義為憂」，「陷」可能包括非出於自身作為而落入不義的處境。描述句與判準句的語式差異，本身不足以排除「相同」。",
                             I("int.an0206.marong", "言孝子不妄爲非唯疾病然後使父母憂", "a"),
                             I("int.an0206.jiushuo", "人子能使父母不以其陷於不義為憂，而獨以其疾為憂，乃可謂孝。", "b"),
                             status="contested",
-                            alts=[("same", "若把「不妄爲非」當成「不為非」的慣用說法，「非」與「不義」同義，範圍就沒有差異，四項都相同。第一版整理者與第一版三位盲評都採此讀；第二版兩位盲評也承認這是可辯護的判斷。", V1_SRC + "；" + V1_BLIND)]),
+                            alts=[("same", "若「妄」不構成限定，而且「爲非」與「陷於不義」的範圍相同（「陷」不另外涵蓋非出於自身作為的情形），四項都相同。", f"整理者（第二版），依盲評提示（claude-sonnet-5-5 明言 same 可辯護；claude-opus-5-5 以條件句提及）")]),
         compatibility=D("compatible", "兩邊要求的方向一致，任何情境下遵行一方都不妨礙另一方。"),
         complementarity=D("not_supported", "兩邊處理同一個面向；不論差異算實質或措辭，都沒有一方補上另一方沒談的內容。"),
         justification_relation=D("undetermined", "兩邊都沒有給理由。"),
     ),
-    dependence=dict(interpretation_dependent=True, context_dependent=False, notes_zh="取決於「妄」字是否構成限定。"),
+    dependence=dict(interpretation_dependent=True, context_dependent=False, notes_zh="取決於「妄」字是否構成限定，以及「陷於不義」的範圍。"),
     summary=dict(label=None, status="contested", candidates=[
-        cand("partial_overlap", "把「妄」讀成限定語：馬融只排除任意妄為的過失，範圍可能比舊說的「陷於不義」窄。", "整理者（第二版）；" + BLIND_SRC),
-        cand("equivalent", "把「不妄爲非」讀成「不為非」的慣用說法：範圍相同，差異只是措辭。", V1_SRC + "；" + V1_BLIND, normative_overlap="same")]),
+        cand("partial_overlap", "把「妄」讀成限定語，或認為「陷於不義」涵蓋非出於自身作為的情形：兩邊行為範圍可能不同。第二版兩位盲評也判部分重疊，但理由較寬（含語式與表述角度，本紀錄認為這兩項不足以排除相同）。", "整理者（第二版）；" + BLIND_SRC),
+        cand("equivalent", "「妄」不構成限定，且「爲非」與「陷於不義」範圍相同：差異只是措辭。", "整理者（第二版），依盲評提示", normative_overlap="same"),
+        hcand("equivalent", "第一版判為等價，理由是「爲非」與「不義」在此處看不出可辨的實質範圍差別，「妄」當作用語差異處理；第一版三位盲評也判等價（沒有記錄理由）。", V1_SRC + "；" + V1_BLIND, normative_overlap="same")]),
     reading=dict(
         side_questions=dict(a_zh="孟武伯問孝，孔子說「父母唯其疾之憂」：這句話要孝子怎樣？（馬融注）",
                             b_zh="同一句話：怎樣才算孝？（朱熹所記的舊說）"),
@@ -521,12 +522,13 @@ CURRENT["rel.marong-jiushuo"] = dict(
                  I("int.an0206.marong", "言孝子", "a"), I("int.an0206.jiushuo", "乃可謂孝", "b"),
                  note="語式差異本身不足以排除「相同」，列出供讀者參考。")],
         interpretive_variation=[
-            var("a", "「妄」只是慣用語，不構成限定", "兩邊的行為範圍相同，重疊升為「相同」，摘要變成真正等價。", "clm.an0206.b")],
+            var("a", "「妄」只是慣用語，不構成限定", "若同時「陷於不義」與「爲非」範圍相同，重疊升為「相同」，摘要變成真正等價。", "clm.an0206.b"),
+            var("b", "「陷於不義」包括非出於自身作為而落入不義的處境（例如被牽連）", "舊說的範圍比「爲非」寬，部分重疊更確定。", "clm.an0206.c")],
         cannot_claim=[
             item("朱熹所記的「舊說」就是馬融注，或出自馬融。", why="舊說未具名，材料中看不到兩者的傳承關係。"),
             item("朱熹認為舊說比他的主說好。", why="朱熹只評「亦通」，並把自己的讀法放在前面。"),
-            item("這個讀法就是經文的本意。", why="經文沒有「不義」或「非」，是兩種注各自補入的。")]),
-    rationale_zh="兩條同一傳統內、不同來源的讀法，核心內容一致：子女不做或不陷於不好的事，使父母擔憂的只剩疾病。是否「真正等價」只取決於一點：馬融「不妄爲非」的「妄」是否構成限定。是的話，範圍可能較窄，是部分重疊；不是的話，差異只是措辭，是真正等價。兩者都保留。",
+            item("兩邊任一方的讀法就是經文的本意。", why="經文沒有「不義」或「非」，是注文補入的。")]),
+    rationale_zh="兩條同一傳統內、不同來源的讀法，核心內容一致：子女不做或不陷於不好的事，使父母擔憂的只剩疾病。是否「真正等價」主要取決於兩點：馬融「不妄爲非」的「妄」是否構成限定，以及「陷於不義」是否涵蓋非出於自身作為的情形。若兩者都否，差異只是措辭，是真正等價；否則是部分重疊。兩者都保留。",
     evidence=[I("int.an0206.marong", "言孝子不妄爲非唯疾病然後使父母憂", "a"),
               I("int.an0206.jiushuo", "人子能使父母不以其陷於不義為憂，而獨以其疾為憂，乃可謂孝。", "b")],
     confidence="medium")
@@ -539,7 +541,7 @@ REASONS = {
     "rel.righteousness-over-life": "第二版重新評估：兩邊回答不同問題，判為只有主題相近（暫定）；第一版的部分重疊與互補保留為歷史判斷。",
     "rel.inner-over-outward": "第二版重新評估：只有主題相近；第一版的互補是把「沒有衝突」當成互補。",
     "rel.ren-agape": "第二版重新評估：只有主題相近；「無法判定」一詞拆分後，原理由屬次一層問題。",
-    "rel.no-blind-obedience": "第二版重新評估：類型不變，可比性改為相關問題，標為暫定。",
+    "rel.no-blind-obedience": "第二版重新評估：類型不變；可比性判為同一問題（限縮到子問題，相關問題列為替代），標為暫定。",
     "rel.marong-jiushuo": "第二版重新評估：「相同」的排除條件下有可指認的差異，等價與部分重疊並列為候選。",
 }
 
@@ -568,6 +570,7 @@ def blind_v2() -> dict[str, list[dict]]:
     return out
 
 
+V1_GENERIC = "（第二階段補註：此盲評依第一版類型定義進行，「與整理者判斷一致」指的是第一版判斷（見 history），不代表目前的結論；第二版盲評見 independent_checks_v2。）"
 V1_CHECK_NOTES = {
     "rel.injury-kindness": "（第二階段補註：盲評時馬太一側含 WEB 異文「善待恨你們的人」等，這可能強化張力判斷；整理後已移除，這次盲評對現行版本的參考價值有限。）",
 }
@@ -575,11 +578,23 @@ V1_CHECK_NOTES = {
 
 def annotate_v1_check(rid: str, ic: dict | None) -> dict | None:
     """Phase-1 blind-check records are kept; phase-2 remarks are appended and marked, never replacing text."""
-    if ic is None or rid not in V1_CHECK_NOTES:
+    if ic is None:
         return ic
     out = dict(ic)
-    out["note_zh"] = (out.get("note_zh") or "") + V1_CHECK_NOTES[rid]
+    note = out.get("note_zh") or ""
+    note = note.replace("判斷方向不受影響。", "判斷方向不受影響（第一版當時的說法，已由下方補註撤回）。")
+    note = note.replace("整理者判部分重疊（以「義重於自身安全」為共同核心）", "整理者判部分重疊（第一版第三輪前以「義重於自身安全」為共同核心；第一版最終改為「正面看待為義承受代價」，第二版改判只有主題相近）")
+    note = note.replace("整理者判無法判定（「仁」與「愛」的概念對齊需要本輪語料之外的段落）", "整理者判無法判定（此處轉述的理由寫於第一版第三輪修訂前；第一版最終理由是：只靠兩段文本無法確認擴充是否及於仇敵，也界定不了惻隱與 ἀγάπη 的對應）")
+    out["note_zh"] = note + V1_CHECK_NOTES.get(rid, "") + V1_GENERIC
     return out
+
+
+QUESTION_OVERRIDES = {   # phase-1 titles that stated an inference as fact; the old title is kept in history
+    "rel.injury-kindness": "孔子對「以德報怨」反問「何以報德？」，耶穌要人「愛仇敵」——兩者衝突嗎？",
+    "rel.zhi-inward": "在詮釋層比較：朱熹的「直＝至公無私」與奧古斯丁對（整理者歸屬於）馬太 5:38–42 的「內在心態」讀法，是什麼關係？",
+    "rel.no-blind-obedience": "（傳統內部）朱熹讀論語「無違」與趙岐列「三不孝」（經朱熹轉引），對「依從父母」的看法一致嗎？",
+    "rel.marong-jiushuo": "（傳統內部）馬融說與朱熹所記「舊說」是同一個讀法嗎？",
+}
 
 
 def main() -> None:
@@ -590,14 +605,15 @@ def main() -> None:
         cur = dict(CURRENT[r["id"]])
         cur.update(assessed_by=BY, date=DATE)
         rels.append({
-            "id": r["id"], "a": r["a"], "b": r["b"], "question_zh": r["question_zh"],
+            "id": r["id"], "a": r["a"], "b": r["b"], "question_zh": QUESTION_OVERRIDES.get(r["id"], r["question_zh"]),
             "schema_version": 2, "status": "assessed", "current": cur,
             "independent_check": annotate_v1_check(r["id"], r["independent_check"]),
             "independent_checks_v2": [{
                 "method_zh": "盲評（第二版定義）：評估者只看到定義、兩筆主張與來源，看不到任何先前判斷；逐維度判斷。結果作為論證參考，不作為投票。",
                 "workflow_run_id": BLIND_RUN, "date": DATE, "assessments": blind[r["id"]]}],
             "history": [{"version": 1, "superseded_on": DATE, "reason_zh": REASONS[r["id"]],
-                         "assessment": r["assessment"]}],
+                         "assessment": r["assessment"],
+                         **({"question_zh": r["question_zh"]} if r["id"] in QUESTION_OVERRIDES else {})}],
         })
     dump_json({"note": "Comparisons between claims, relation model v2 (docs/relation-taxonomy.md). Each assessed pair "
                        "answers independent dimensions; the summary label is derived from them, or null with candidate "

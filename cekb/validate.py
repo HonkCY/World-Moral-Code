@@ -45,9 +45,12 @@ def collect_errors(kb) -> list[str]:
             comm = kb.registry.get(e.get("community", ""))
             if not comm or comm["kind"] != "interpretive_community":
                 errs.append(f"registry {e['id']}: interpreter.community must be an interpretive_community")
+    target = kb
     if schema_bad & set(kb.relations):   # semantic checks assume schema-valid records; report, don't crash
-        kb.relations = {k: v for k, v in kb.relations.items() if k not in schema_bad}
-    rep = build_report(kb)
+        import copy as _copy
+        target = _copy.copy(kb)          # never mutate the caller's KB (render uses it afterwards)
+        target.relations = {k: v for k, v in kb.relations.items() if k not in schema_bad}
+    rep = build_report(target)
     for k, v in rep["interpretations"].items():
         if v["status"] not in ("verified",):
             errs.append(f"{k}: interpretation quote {v['status']}")
