@@ -1,0 +1,48 @@
+# 第三階段：修訂規範（給修訂代理）
+
+一位獨立驗證者檢查了一批抽取結果並提出意見。你的工作是**逐條處理**：對照原文判斷意見是否成立，成立就改，
+不成立就說明理由拒絕。驗證者也可能錯；不要因為是意見就照單全收，也不要為了省事而拒絕。
+
+倉庫：`/run/media/honk/Data/SideProjects/world-moral-code`。只讀：`prompts/v3/extract-guide.md`（規則以它為準）、
+`prompts/v3/ontology-list.md`、`prompts/v3/example-claims.json`、你的批次檔、抽取結果與驗證意見。不要瀏覽其他檔案。
+
+## 輸入
+
+- 批次檔 `work/phase3/batches/<work>/<batch>.md`／`.json`
+- 抽取結果 `runs/phase3/extract/<work>/<batch>.json`（**不要修改**；它是不可變紀錄）
+- 驗證意見 `runs/phase3/verify/<work>/<batch>.json`
+
+## 輸出：只寫修改的部分（補丁）
+
+1. 補丁 `runs/phase3/revise/<work>/<batch>.patch.json`：
+
+```json
+{"batch_id": "...", "model": "<你的模型 id>",
+ "replace_claims": [ 完整的修改後主張紀錄（id 不變） ],
+ "add_claims": [ 驗證者指出的遺漏且成立的新主張（id 用該段下一個未用的字母） ],
+ "remove_claims": [ "要刪除的主張 id（重複、或根本不是文本的主張）" ],
+ "replace_screening": [ 修改後的篩選紀錄 ],
+ "add_interpretations": [], "replace_interpretations": [], "remove_interpretations": []}
+```
+
+   - 修改的主張：`provenance.extraction.relation_to_candidates` 改為 `"edited"`，`provenance.curation.notes_zh`
+     末尾加一句「修訂：…」。新增的主張用 `"curator_added"`。沒有要改的類別就給空陣列。
+2. 套用補丁產生完整的修訂批次並檢查：
+
+```
+python3 -m cekb apply-patch runs/phase3/extract/<work>/<batch>.json runs/phase3/revise/<work>/<batch>.patch.json runs/phase3/revise/<work>/<batch>.json
+python3 -m cekb check-batch runs/phase3/revise/<work>/<batch>.json --batch work/phase3/batches/<work>/<batch>.json
+```
+
+   有錯就改補丁、重新套用，直到 `OK`。
+3. 處理紀錄 `runs/phase3/revise/<work>/<batch>.resolutions.json`：
+
+```json
+{"batch_id": "...", "model": "<你的模型 id>",
+ "resolutions": [{"claim_id": "...", "issue": 0, "action": "fixed|rejected|partly_fixed", "note_zh": "怎麼改，或為何不改"}],
+ "missing": [{"segment_id": "...", "action": "added|rejected", "claim_id": "新主張 id 或 null", "note_zh": "..."}],
+ "screening": [{"segment_id": "...", "action": "fixed|rejected", "note_zh": "..."}],
+ "removed_claims": [{"claim_id": "...", "note_zh": "..."}]}
+```
+
+`issue` 是該主張 `issues` 陣列中的索引。每一條意見都要有一筆處理紀錄。最後只回傳任務要求的簡短 JSON。

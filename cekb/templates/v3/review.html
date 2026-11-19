@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}審閱{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>人工審閱</h1>
+<p class="lead">知識庫的每一筆主張都由 AI 整理、由另一個 AI 驗證，還沒有人看過。這一頁幫你有系統地抽查：選一個傳統或典籍，從「驗證意見未解決」的開始，或隨機抽樣估計整體的錯誤率。</p>
+<details class="box small"><summary>審閱的結果存在哪裡</summary>
+<ul>
+<li>在主張頁按「審閱這筆主張」記下判斷（忠實／需要修改／不成立／意見）。</li>
+<li>判斷先存在瀏覽器；用 <code>python3 -m cekb serve</code> 開啟時直接寫入 <code>data/reviews.jsonl</code>（只追加，不會改動原紀錄）。也可以在這裡匯出，再用 <code>python3 -m cekb import-reviews 檔案</code> 匯入。</li>
+<li>人工審閱與 AI 的判斷分開保存，主張頁會並列兩者。</li>
+</ul></details>
+<div id="rv-app" class="js-only"></div>
+<noscript><p class="empty">審閱佇列需要 JavaScript；沒有 JavaScript 時仍可用命令列 <code>python3 -m cekb review &lt;主張 id&gt; --decision accept --reviewer 名字</code>。</p></noscript>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}data/meta.js"></script>{% for s in sd.systems if sd.claims_by_system.get(s.id) %}<script src="{{ root }}data/claims-{{ s.id }}.js"></script>{% endfor %}<script src="{{ root }}assets/review.js"></script>{% endblock %}

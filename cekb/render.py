@@ -20,7 +20,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from . import cn, mdlite
 from . import relations as R
 from . import site as S
-from .kb import list_runs, load
+from .kb import list_runs, load_phase12
 from .util import REVIEW_OUT, ROOT, RUNS, load_json
 from .verify import build_report, check_interpretation, relation_display_type
 
@@ -89,7 +89,7 @@ def _clean(out: Path) -> None:
 
 
 def build(out: Path = REVIEW_OUT, kb=None) -> list[str]:
-    kb = kb or load()
+    kb = kb or load_phase12()
     report = build_report(kb)
     idx = S.build_indexes(kb)
     audits_path = ROOT / "curation" / "verification" / "results.json"

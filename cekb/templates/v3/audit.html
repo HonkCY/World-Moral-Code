@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}處理與驗證紀錄{% endblock %}
+{% block body %}
+{% set ps = sd.stats.pipeline or {} %}
+<div class="wide">
+<h1>處理與驗證紀錄</h1>
+<p class="lead">知識庫怎麼產生的：每部典籍切成段落 → AI 逐段篩選並抽取主張 → 程式逐字核對每一段引文與層級規則 → 另一個 AI 獨立驗證 → 依驗證意見修訂 → 再次核對。全部紀錄保存在 <code>runs/phase3/</code>。</p>
+{% if ps.works %}
+<div class="table-scroll"><table class="tbl small">
+<thead><tr><th>典籍</th><th class="num">段</th><th class="num">有規範內容</th><th class="num">主張</th><th class="num">驗證無問題</th><th class="num">依意見修訂</th><th class="num">意見未解決</th><th class="num">未驗證</th></tr></thead>
+<tbody>{% for wid, r in ps.works.items() %}<tr><td><a href="{{ root }}{{ work_url(wid) }}">{{ sd.work_title(wid) }}</a></td><td class="num">{{ r.segments }}</td><td class="num">{{ r.normative }}</td><td class="num">{{ r.claims }}</td><td class="num">{{ r.ok }}</td><td class="num">{{ r.revised }}</td><td class="num">{{ r.flagged }}</td><td class="num">{{ r.not_checked }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+<h2>第一、二階段</h2>
+<p>第一、二階段的 33 筆主張、8 組逐對比較與三輪複核紀錄，保留在原本的審閱網站：<a href="{{ root }}../review/audit-index.html">review/（稽核模式）</a>。</p>
+<h2>這些紀錄不能保證的事</h2>
+<ul>
+<li>逐字核對只保證引文確實出自所標的文本，不保證轉述或解讀正確。</li>
+<li>獨立驗證者與整理者都是 Claude 模型家族（抽取與修訂：Opus；驗證：Sonnet），可能有共同盲點。它們的一致不等於人工確認。</li>
+<li>人工審閱的結果記在 <code>data/reviews.jsonl</code>；目前{% if kb.reviews %}有 {{ kb.reviews | length }} 筆{% else %}沒有{% endif %}。</li>
+</ul>
+</div>
+{% endblock %}

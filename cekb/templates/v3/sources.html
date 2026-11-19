@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}來源與授權{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>來源與授權</h1>
+<p class="lead">每部典籍用了哪個版本的原文與譯文、從哪裡取得、授權如何、怎麼分段、收錄是否完整。所有原文都由程式從下列來源下載，未經人工或模型改寫。</p>
+{% for s in sd.systems %}{% set ws = sd.works.values() | selectattr('system', 'equalto', s.id) | sort(attribute='id') | list %}
+{% if ws %}<h2>{{ s.name_zh }}</h2>
+{% for w in ws %}
+<section class="card small" id="{{ w.id }}">
+<h3><a href="{{ root }}{{ work_url(w.id) }}">{{ w.title_zh }}</a> <span class="muted">{{ w.title_orig }}</span></h3>
+<p>{{ (w.coverage or {}).scope_zh }}{% if w.coverage and not w.coverage.complete %} <span class="warn">不完整：{{ w.coverage.excluded_zh }}</span>{% endif %}</p>
+{% if w.unitization_zh %}<p><span class="k">分段</span>{{ w.unitization_zh }}</p>{% endif %}
+<ul>{% for sid in w.sources or [] %}{% set src = sd.sources.get(sid) %}{% if src %}<li><b>{{ src.title }}</b>{% if src.version %}（{{ src.version }}）{% endif %}<br>授權：{{ src.license }}{% if src.redistributable and src.redistributable != 'yes' %} <span class="warn">〔{{ {'non_commercial':'限非商業','quotes_only':'只宜引用','unclear':'授權不明'}.get(src.redistributable) }}〕</span>{% endif %}{% if src.urls %} · <a href="{{ src.urls[0] }}" rel="noopener">來源</a>{% endif %}{% if src.license_url %} · <a href="{{ src.license_url }}" rel="noopener">授權說明</a>{% endif %}</li>{% else %}<li>{{ sid }}</li>{% endif %}{% endfor %}</ul>
+{% if w.notes %}<details><summary>處理說明（{{ w.notes | length }}）</summary><ul>{% for n in w.notes %}<li>{{ n }}</li>{% endfor %}</ul></details>{% endif %}
+</section>
+{% endfor %}{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

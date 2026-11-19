@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}衝突與張力{% endblock %}
+{% block body %}
+{% set cfs = sd.an.conflicts.values() | list %}
+<div class="wide">
+<h1>衝突與張力</h1>
+<p class="lead">兩條規範「看起來相反」不等於衝突。這裡把每一組可能的衝突分類，說明在什麼條件下才真的互相衝突、能不能靠適用範圍化解，以及對同時接受兩者的人意味著什麼。</p>
+<div class="card small">
+<p><b>分類</b></p>
+<ul>
+<li><b>邏輯衝突</b>：在相同條件下，一方要求的正是另一方禁止的。</li>
+<li><b>表面衝突</b>：看似相反，但適用的對象、時間或前提不同（例如出家眾與在家眾、病人與健康者）。</li>
+<li><b>資源衝突</b>：邏輯上可以同時遵行，但合計需要的時間、金錢或精力超過一個人能負擔的範圍。</li>
+<li><b>理由不同、要求相近</b>：不是衝突，但值得注意——同樣的行為被不同理由支持。</li>
+<li><b>取決於詮釋</b>：只有在某些讀法下才衝突。</li>
+<li><b>同一傳統內的分歧</b>、<b>翻譯或切分造成的假衝突</b>、<b>檢查後不構成衝突</b>。</li>
+</ul>
+<p class="tiny muted">衝突是相對於「一個人同時接受哪些規範」而言的；這裡的分析由整理者（AI）完成，尚無人工審閱。</p>
+</div>
+{% for ty, label in CONFLICT_ZH.items() %}{% set xs = cfs | selectattr('type', 'equalto', ty) | list %}
+{% if xs %}<h2>{{ label }}（{{ xs | length }}）</h2>
+<ul class="conf-list">{% for cf in xs | sort(attribute='title_zh') %}<li><a href="{{ root }}{{ conflict_url(cf.id) }}">{{ cf.title_zh }}</a> <span class="tiny muted">{{ cf.systems | map('sysname_of') | join('、') }}</span></li>{% endfor %}</ul>{% endif %}
+{% endfor %}
+{% if not cfs %}<p class="empty">衝突分析尚未完成。</p>{% endif %}
+</div>
+{% endblock %}

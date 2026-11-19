@@ -152,7 +152,12 @@ def _extract(raw: str, rule: dict) -> dict:
     raise ValueError(f"unknown extraction mode {mode}")
 
 
-def build_segments(spec: dict) -> dict[str, list[dict]]:
+def build_segments(spec: dict, out_dir: Path | None = None) -> dict[str, list[dict]]:
+    """Rebuild the phase-1 segments from the committed snapshots.
+
+    Phase-1 works (analects, mencius, matthew) now also hold phase-3 segments, so the rebuilt
+    phase-1 records are MERGED into the existing files (same ids replaced, others kept) — this
+    function must never shrink a segment file. `out_dir` lets tests write elsewhere."""
     by_work: dict[str, list[dict]] = {}
     for seg in spec["segments"]:
         texts = []
@@ -182,16 +187,34 @@ def build_segments(spec: dict) -> dict[str, list[dict]]:
         if seg.get("notes"):
             out["notes"] = seg["notes"]
         by_work.setdefault(seg["work"], []).append(out)
+    target_dir = out_dir or SEGMENTS
     for work, segs in by_work.items():
-        dump_json({"work": work, "segments": segs}, SEGMENTS / f"{work}.json")
+        path = target_dir / f"{work}.json"
+        existing = load_json(SEGMENTS / f"{work}.json")["segments"] if (SEGMENTS / f"{work}.json").exists() else []
+        rebuilt = {s["id"]: s for s in segs}
+        merged = [rebuilt.pop(s["id"], s) for s in existing] + list(rebuilt.values())
+        if out_dir is None:
+            if len(merged) < len(existing):
+                raise RuntimeError(f"refusing to shrink {path}")
+            from .corpus3 import WORKS_DIR
+            if (WORKS_DIR / f"{work}.json").exists():
+                # keep the compact one-segment-per-line layout of phase-3 files
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write('{"work": ' + json.dumps(work, ensure_ascii=False) + ', "segments": [\n')
+                    fh.write(",\n".join(json.dumps(s, ensure_ascii=False) for s in merged))
+                    fh.write("\n]}\n")
+                continue
+        dump_json({"work": work, "segments": merged if out_dir is None else segs}, path)
     return by_work
 
 
 def load_segments() -> dict[str, dict]:
+    """All segments of all works; line-aligned (phase-3) segments get derived `texts`."""
+    from .corpus3 import normalise
     out = {}
     for p in sorted(SEGMENTS.glob("*.json")):
         for s in load_json(p)["segments"]:
-            out[s["id"]] = s
+            out[s["id"]] = normalise(s)
     return out
 
 

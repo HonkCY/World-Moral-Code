@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import sys_badge with context %}
+{% block title %}概念對照{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>概念對照</h1>
+<p class="lead">各傳統的核心術語（仁、慈、agapē、ahiṃsā、tzedakah、aretē……），以及它們與參考概念的關係：相同、相近、較寬、較窄或只是相關。對照是整理者的分析；術語之間不預設等同。</p>
+{% if sd.an.term_comparisons %}
+<h2>術語比較</h2>
+{% for tc in sd.an.term_comparisons.values() %}
+<section class="card" id="{{ tc.id }}">
+<h3>{{ tc.question_zh }}</h3>
+<p class="small">{% for tid in tc.terms if tid in sd.an.terms %}{% set t = sd.an.terms[tid] %}<a href="#{{ t.id }}"><b lang="{{ t.lang or '' }}">{{ t.term }}</b></a>（{{ sd.sysname(t.system) }}）{% if not loop.last %}、{% endif %}{% endfor %}</p>
+{% if tc.shared_zh %}<p class="k">共同之處</p><ul class="shared">{% for x in tc.shared_zh %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+{% if tc.differences %}<p class="k">差異</p><div class="table-scroll"><table class="tbl small"><thead><tr><th>面向</th>{% for tid in tc.terms if tid in sd.an.terms %}<th>{{ sd.an.terms[tid].term }}</th>{% endfor %}</tr></thead><tbody>
+{% for d in tc.differences %}<tr><th>{{ d.aspect_zh }}</th>{% for tid in tc.terms if tid in sd.an.terms %}<td>{{ d.by_term.get(tid, '') }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% if tc.cannot_claim_zh %}<p class="k">目前不能這樣說</p><ul class="cannot">{% for x in tc.cannot_claim_zh %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% endfor %}
+{% endif %}
+<h2>各傳統的術語</h2>
+{% for s in sd.systems %}{% set ts = sd.terms_by_system.get(s.id, []) %}
+{% if ts %}<details class="box"><summary>{{ s.name_zh }}（{{ ts | length }}）</summary>
+{% for t in ts %}
+<div class="term" id="{{ t.id }}">
+<p><b lang="{{ t.lang or '' }}">{{ t.term }}</b>{% if t.translit %} <i>{{ t.translit }}</i>{% endif %}：{{ t.gloss_zh }}</p>
+<ul class="small">{% for m in t.mappings %}<li><span class="b fill">{{ SKOS_ZH.get(m.relation) }}</span><a href="{{ root }}{{ concept_url(m.concept) }}">{{ sd.concept_label(m.concept) }}</a>：{{ m.basis_zh }}</li>{% endfor %}</ul>
+{% if t.claims %}<p class="tiny">見：{% for cid in t.claims[:6] if cid in sd.claims %}<a href="{{ root }}{{ claim_url(cid) }}">{{ sd.claims[cid].title_zh or cid }}</a>{% if not loop.last %}、{% endif %}{% endfor %}</p>{% endif %}
+</div>
+{% endfor %}
+</details>{% endif %}
+{% endfor %}
+{% if not sd.an.terms %}<p class="empty">概念對照尚未完成。</p>{% endif %}
+</div>
+{% endblock %}

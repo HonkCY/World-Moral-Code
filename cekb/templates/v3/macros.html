@@ -1,0 +1,50 @@
+{% macro sys_badge(sid) -%}
+<a class="b sysb" href="{{ root }}{{ system_url(sid) }}">{{ sd.sysname(sid) }}</a>
+{%- endmacro %}
+
+{% macro stance_badges(c, limit=4) -%}
+{% for st in (c.stances or [])[:limit] %}<a class="b st P-{{ sd.stance_polarity(st.stance) }}" href="{{ root }}{{ concept_url(st.concept) if not st.concept.startswith('proposed:') else 'domains.html' }}" title="{{ sd.stance_label(st.stance) }}：{{ sd.concept_label(st.concept) }}">{{ sd.stance_label(st.stance) }}・{{ sd.concept_label(st.concept) }}</a>{% endfor %}
+{%- endmacro %}
+
+{% macro verdict_mark(c) -%}
+{% set v = sd.verdict(c) %}{% if v == 'flagged' %}<span class="b vf" title="{{ VERDICT_ZH[v] }}">驗證意見未解決</span>{% elif v == 'not_checked' %}<span class="b vn" title="{{ VERDICT_ZH[v] }}">未獨立驗證</span>{% endif %}
+{%- endmacro %}
+
+{% macro claim_card(c, show_system=True, show_source=True, quotes=1) -%}
+<article class="card claim-card">
+<h3><a href="{{ root }}{{ claim_url(c.id) }}">{{ c.title_zh or short(c.principle.statement_zh, 28) }}</a></h3>
+<div class="meta-line">{% if show_system %}{{ sys_badge(sd.system_of(c)) }}{% endif %}<span class="b fill">{{ TYPE_ZH.get(c.claim_type, c.claim_type) }}</span>{% if c.reading.basis != 'primary_text' %}<span class="b L-tradition_commentary">{{ '注釋者的讀法' if c.reading.basis == 'interpretation' else '注釋書／教理' }}</span>{% endif %}{{ verdict_mark(c) }}</div>
+<p class="statement">{{ c.principle.statement_zh }}</p>
+{% for ev in claim_quotes(c, quotes) %}{{ quote(ev) }}{% endfor %}
+{% if show_source %}<p class="tiny muted src-line">出處：<a href="{{ root }}{{ sd.page_of_seg.get(c.segment_ids[0], '') }}#{{ c.segment_ids[0] }}">{{ sd.segment_label(c.segment_ids[0]) }}</a>{% if c.stances %} · {{ stance_badges(c, 3) }}{% endif %}</p>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro quote(ev) -%}
+{% set seg = kb.segments.get(ev.segment_id) if ev.segment_id else None %}
+<blockquote class="quote"{% if seg %} lang="{{ (seg.texts | selectattr('role','equalto', ev.role or 'original') | map(attribute='lang') | first) or '' }}"{% endif %}>{{ ev.quote }}<span class="src">{% if seg %}{{ seg.label_zh or seg.label }}・{{ {'original':'原文','translation':'譯文','commentary':'注釋'}.get(ev.role or 'original') }}{% elif ev.interpretation_id %}{{ (kb.interpretations.get(ev.interpretation_id) or {}).get('reading_label_zh', '注釋') }}{% endif %}</span></blockquote>
+{%- endmacro %}
+
+{% macro support_line(sup) -%}
+<span class="b L-{{ sup.layer }}">{{ LAYER_PLAIN.get(sup.layer, sup.layer) }}</span>{% if sup.layer in ('primary_text','translation') %}<span class="b fill">{{ STATUS_PLAIN.get(sup.status, sup.status) }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro segment_text(seg, open_comm=False) -%}
+{% if seg.lines and seg.line_meta %}
+<div class="lines">
+{% for ln in seg.lines %}
+<div class="ln" id="{{ seg.id }}-l{{ loop.index }}"><span class="ref">{{ ln.ref }}</span>{% for key, meta in seg.line_meta.items() %}{% if ln[key] %}<span class="lt {{ 'o' if meta.role == 'original' else 't' }}" lang="{{ meta.lang }}">{{ ln[key] }}</span>{% endif %}{% endfor %}</div>
+{% endfor %}
+</div>
+{% else %}
+{% for t in seg.texts if not t.derived_from_lines %}
+<div class="txt {{ 'o' if t.role == 'original' else 't' }}" lang="{{ t.lang }}"><span class="tlab">{{ '原文' if t.role == 'original' else '譯文' }}・{{ t.lang }}</span>{{ t.text }}</div>
+{% endfor %}
+{% endif %}
+{% set cb = commentary_blocks(seg) %}
+{% if cb %}<details class="comm"{% if open_comm %} open{% endif %}><summary>注釋（{{ cb | length }} 段）</summary>
+{% for who, block in cb %}<p class="cblock"><span class="who">{{ (kb.registry.get(who) or {}).get('name_zh', who or '注釋') }}</span>{{ block }}</p>{% endfor %}
+</details>{% endif %}
+{%- endmacro %}
+
+{% macro count_pill(n, label) -%}<span class="pill"><b>{{ '{:,}'.format(n) }}</b> {{ label }}</span>{%- endmacro %}

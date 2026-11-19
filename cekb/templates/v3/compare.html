@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}比較兩個傳統{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>比較兩個傳統</h1>
+<p class="lead">選兩個傳統（可再限定一個生活領域），逐一看它們在同一個概念上的立場：要求什麼、允許什麼、禁止什麼，各自的主張連到原文。</p>
+<form class="cmp-form js-only" id="cmp-form">
+<div class="filters">
+<div><label for="cmp-a">傳統 A</label><select id="cmp-a" name="a"></select></div>
+<div><label for="cmp-b">傳統 B</label><select id="cmp-b" name="b"></select></div>
+<div><label for="cmp-d">生活領域</label><select id="cmp-d" name="d"><option value="">全部領域</option>{% for did, d in sd.domains.items() %}<option value="{{ did }}">{{ d.label_zh }}</option>{% endfor %}</select></div>
+<div><label for="cmp-m">顯示</label><select id="cmp-m" name="m"><option value="both">兩邊都有主張的概念</option><option value="any">任一邊有主張的概念</option><option value="diff">立場方向不同的概念</option></select></div>
+</div>
+</form>
+<div id="cmp-out" class="js-only" aria-live="polite"></div>
+<noscript><p class="empty">互動比較需要 JavaScript。沒有 JavaScript 時，可以從<a href="{{ root }}domains.html">生活領域</a>進入每個概念的頁面，那裡列出各傳統的立場與主張。</p></noscript>
+<p class="small muted">立場方向：「必須、建議、允許、讚揚」為正向，「禁止、勸阻、譴責」為負向，「例外、排序、界定」為說明。方向不同不等於衝突——要看對象、條件與理由；請到<a href="{{ root }}conflicts.html">衝突分析</a>。</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}data/meta.js"></script>{% for s in sd.systems if sd.claims_by_system.get(s.id) %}<script src="{{ root }}data/claims-{{ s.id }}.js"></script>{% endfor %}<script src="{{ root }}assets/compare.js"></script>{% endblock %}

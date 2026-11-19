@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import sys_badge, segment_text, claim_card with context %}
+{% block title %}{{ w.title_zh }}・{{ pg.title }}{% endblock %}
+{% block body %}
+<div class="wide">
+<p class="crumbs"><a href="{{ root }}systems.html">傳統與典籍</a> › <a href="{{ root }}{{ system_url(w.system) }}">{{ sd.sysname(w.system) }}</a> › <a href="{{ root }}{{ work_url(w.id) }}">{{ w.title_zh }}</a></p>
+<h1>{{ w.title_zh }}：{{ pg.title }}</h1>
+<nav class="pager">{% if prev %}<a href="{{ root }}{{ prev.url }}">← {{ prev.title }}</a>{% endif %}<a href="{{ root }}{{ work_url(w.id) }}">目錄</a>{% if next %}<a href="{{ root }}{{ next.url }}">{{ next.title }} →</a>{% endif %}</nav>
+{% for seg in pg.segments %}
+{% set cs = sd.claims_by_seg.get(seg.id, []) %}
+{% set scr = sd.screening.get(seg.id) %}
+<section class="seg" id="{{ seg.id }}">
+<h2 class="seg-h">{{ seg.label_zh or seg.label }}{% if seg.label_zh and seg.label != seg.label_zh %} <small class="muted">{{ seg.label }}</small>{% endif %}</h2>
+<div class="seg-grid">
+<div class="seg-text">{{ segment_text(seg) }}</div>
+<div class="seg-claims">
+{% if cs %}<h3 class="tiny-h">從這段整理出的主張（{{ cs | length }}）</h3>
+{% for c in cs %}
+<a class="claim-line" href="{{ root }}{{ claim_url(c.id) }}"><b>{{ c.title_zh or short(c.principle.statement_zh, 24) }}</b><span>{{ short(c.principle.statement_zh, 70) }}</span></a>
+{% endfor %}
+{% elif scr %}<p class="small muted">{% if scr.normative == 'no' %}這段沒有整理出倫理主張：{{ scr.note_zh }}{% else %}{{ scr.note_zh }}{% endif %}</p>
+{% else %}<p class="small muted">這段尚未篩選或整理。</p>{% endif %}
+</div>
+</div>
+</section>
+{% endfor %}
+<nav class="pager">{% if prev %}<a href="{{ root }}{{ prev.url }}">← {{ prev.title }}</a>{% endif %}<a href="{{ root }}{{ work_url(w.id) }}">目錄</a>{% if next %}<a href="{{ root }}{{ next.url }}">{{ next.title }} →</a>{% endif %}</nav>
+</div>
+{% endblock %}

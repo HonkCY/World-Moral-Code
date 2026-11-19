@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ d.label_zh }}{% endblock %}
+{% block body %}
+{% set cons = sd.concepts.values() | selectattr('domain', 'equalto', d.id) | list %}
+{% set syss = sd.systems | selectattr('id', 'in', sd.claims_by_system) | list %}
+<div class="wide">
+<p class="crumbs"><a href="{{ root }}domains.html">生活領域</a></p>
+<h1>{{ d.label_zh }}</h1>
+<p class="lead">{{ d.scope_zh }}</p>
+<h2>概念與各傳統的主張數</h2>
+<div class="table-scroll"><table class="tbl heat-tbl">
+<thead><tr><th>概念</th>{% for s in syss %}<th class="vert"><span>{{ s.name_zh }}</span></th>{% endfor %}<th class="num">合計</th></tr></thead>
+<tbody>
+{% for con in cons %}{% set cc = sd.claims_by_concept.get(con.id, []) %}
+<tr><th><a href="{{ root }}{{ concept_url(con.id) }}">{{ con.label_zh }}</a></th>
+{% for s in syss %}{% set k = cc | selectattr('system', 'equalto', s.id) | list | length + (cc | selectattr('system', 'undefined') | selectattr('tradition', 'equalto', s.id) | list | length) %}<td class="num{% if k %} has{% endif %}">{{ k or '' }}</td>{% endfor %}
+<td class="num"><b>{{ cc | length }}</b></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% set cfs = [] %}{% for con in cons %}{% for cf in sd.conflicts_by_concept.get(con.id, []) %}{% if cf not in cfs %}{% set _ = cfs.append(cf) %}{% endif %}{% endfor %}{% endfor %}
+{% if cfs %}<h2>這個領域的衝突與張力</h2>
+<ul>{% for cf in cfs %}<li><a href="{{ root }}{{ conflict_url(cf.id) }}">{{ cf.title_zh }}</a> <span class="b fill">{{ CONFLICT_ZH.get(cf.type) }}</span></li>{% endfor %}</ul>{% endif %}
+</div>
+{% endblock %}

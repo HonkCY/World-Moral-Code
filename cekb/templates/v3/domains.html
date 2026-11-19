@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}生活領域{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>生活領域</h1>
+<p class="lead">26 個生活與倫理領域、{{ sd.concepts | length }} 個對照概念。概念是整理者為了跨傳統對照而設的參考點（例如「說謊」「孝」「酒與致醉物」），各傳統自己的術語另外對照，不假設彼此等同。</p>
+{% if sd.stats.coverage_svg %}
+<h2>各傳統在各領域的主張數</h2>
+<p class="section-note">顏色深淺是該傳統的主張中、涉及此領域的比例；數字是主張筆數。點方格可以看該領域。這反映所收語料的內容與篇幅，不是重要性的排名。</p>
+<div class="chart-wrap">{{ sd.stats.coverage_svg | safe }}</div>
+{% endif %}
+<div class="grid">
+{% for did, d in sd.domains.items() %}
+{% set cons = sd.concepts.values() | selectattr('domain', 'equalto', did) | list %}
+<a class="card" href="{{ root }}{{ domain_url(did) }}"><h3>{{ d.label_zh }}</h3><p class="small">{{ d.scope_zh }}</p>
+<p class="tiny muted">{{ cons | length }} 個概念 · {{ cons | map(attribute='id') | map('concept_claims_n') | sum }} 筆主張</p></a>
+{% endfor %}
+</div>
+</div>
+{% endblock %}

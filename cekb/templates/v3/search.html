@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}搜尋{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>搜尋</h1>
+<form class="search-bar" id="search-form" action="search.html" method="get" role="search">
+<input type="search" id="q" name="q" placeholder="輸入字詞，例如：孝、說謊、酒、enemy、ahiṃsā" aria-label="搜尋字詞" autofocus>
+<button type="submit">搜尋</button>
+</form>
+<div class="filters js-only">
+<div><label for="f-sys">傳統</label><select id="f-sys" name="sys"><option value="">全部</option>{% for s in sd.systems if sd.claims_by_system.get(s.id) %}<option value="{{ s.id }}">{{ s.name_zh }}</option>{% endfor %}</select></div>
+<div><label for="f-dom">生活領域</label><select id="f-dom" name="dom"><option value="">全部</option>{% for did, d in sd.domains.items() %}<option value="{{ did }}">{{ d.label_zh }}</option>{% endfor %}</select></div>
+<div><label for="f-type">主張類型</label><select id="f-type" name="type"><option value="">全部</option>{% for k, v in TYPE_ZH.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+<div><label for="f-stance">立場</label><select id="f-stance" name="stance"><option value="">全部</option>{% for k, v in sd.vocab.stances.items() %}<option value="{{ k }}">{{ v.label_zh }}</option>{% endfor %}</select></div>
+</div>
+<p class="result-count" id="count" aria-live="polite"></p>
+<div id="results"></div>
+<noscript><p class="empty">搜尋需要 JavaScript。沒有 JavaScript 時，請從<a href="{{ root }}systems.html">傳統與典籍</a>或<a href="{{ root }}domains.html">生活領域</a>瀏覽。</p></noscript>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}data/meta.js"></script>{% for s in sd.systems if sd.claims_by_system.get(s.id) %}<script src="{{ root }}data/claims-{{ s.id }}.js"></script>{% endfor %}<script src="{{ root }}assets/search3.js"></script>{% endblock %}

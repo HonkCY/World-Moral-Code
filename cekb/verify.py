@@ -111,9 +111,13 @@ def check_claim(kb: KB, claim: dict) -> list[dict]:
                 quotes_ok = False
                 add("error", where, f"quote not verbatim ({how}): {ev['quote'][:40]}")
         layer, status = sup["layer"], sup["status"]
+
+        def _comm_seg(e):   # quote taken from a commentary/catechism WORK (phase 3)
+            return "segment_id" in e and kb.is_commentary_segment(e["segment_id"]) and e.get("role", "original") == "original"
         has_primary = any("segment_id" in e and e.get("role", "original") in ("original", "translation")
-                          for e in sup["evidence"])
-        has_interp = any("interpretation_id" in e or e.get("role") == "commentary" for e in sup["evidence"])
+                          and not _comm_seg(e) for e in sup["evidence"])
+        has_interp = any("interpretation_id" in e or e.get("role") == "commentary" or _comm_seg(e)
+                         for e in sup["evidence"])
         if status == "explicit" and layer != "primary_text":
             add("error", where, f"`explicit` is reserved for the primary-text layer (got {layer})")
         if status == "explicit" and not has_primary:
@@ -125,7 +129,8 @@ def check_claim(kb: KB, claim: dict) -> list[dict]:
         if layer == "primary_text" and not has_primary and status != "undetermined":
             add("error", where, "primary_text layer without primary-text evidence")
         if layer == "primary_text" and status in ("explicit", "interpretive") and has_primary and not any(
-                "segment_id" in e and e.get("role", "original") == "original" for e in sup["evidence"]):
+                "segment_id" in e and e.get("role", "original") == "original" and not _comm_seg(e)
+                for e in sup["evidence"]):
             add("error", where, "primary_text layer cites only a translation — quote the original language, "
                                 "or label the element with layer `translation`")
         if not sup["evidence"] and layer not in ("curator", "model_inference") and status != "undetermined":
@@ -135,6 +140,16 @@ def check_claim(kb: KB, claim: dict) -> list[dict]:
 
     # reading rules
     rd = claim["reading"]
+    comm_segs = [sid for sid in claim["segment_ids"] if kb.is_commentary_segment(sid)]
+    if rd["basis"] == "commentary_work":
+        if not comm_segs:
+            add("error", "reading", "basis commentary_work but none of the claim's segments belongs to a commentary work")
+        interp = {kb.work_of(sid).get("interpreter") for sid in comm_segs} - {None}
+        comms = {kb.registry.get(i, {}).get("community") for i in interp}
+        if rd["community"] not in comms:
+            add("error", "reading", f"reading.community {rd['community']} is not the community of the work's interpreter {sorted(interp)}")
+    elif comm_segs and rd["basis"] == "primary_text":
+        add("error", "reading", "claim rests on a commentary/catechism work — use basis commentary_work with its community")
     if rd["basis"] == "interpretation":
         if not rd["interpretation_ids"]:
             add("error", "reading", "interpretation-based reading lists no interpretations")

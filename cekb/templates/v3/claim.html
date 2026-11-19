@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "macros.html" import sys_badge, stance_badges, quote, support_line, claim_card, verdict_mark with context %}
+{% set sysid = sd.system_of(c) %}
+{% set seg = kb.segments.get(c.segment_ids[0]) %}
+{% set w = sd.works.get(seg.work) if seg else None %}
+{% block title %}{{ c.title_zh or short(c.principle.statement_zh, 24) }}{% endblock %}
+{% block body %}
+<article class="read claim-page">
+<p class="crumbs"><a href="{{ root }}systems.html">傳統與典籍</a> › <a href="{{ root }}{{ system_url(sysid) }}">{{ sd.sysname(sysid) }}</a>{% if w %} › <a href="{{ root }}{{ work_url(w.id) }}">{{ w.title_zh }}</a>{% endif %} › <a href="{{ root }}{{ sd.page_of_seg.get(c.segment_ids[0], '') }}#{{ c.segment_ids[0] }}">{{ sd.segment_label(c.segment_ids[0]) }}</a></p>
+<h1>{{ c.title_zh or short(c.principle.statement_zh, 30) }}</h1>
+<div class="meta-line">{{ sys_badge(sysid) }}<span class="b fill">{{ TYPE_ZH.get(c.claim_type, c.claim_type) }}</span>{% if c.strength and c.strength.level != 'unspecified' %}<span class="b fill" title="文本或傳統自己給的分量">分量：{{ sd.vocab.strength_levels[c.strength.level].label_zh }}{% if c.strength.native_label %}（{{ c.strength.native_label }}）{% endif %}</span>{% endif %}<span class="b fill">{{ ISTATUS_PLAIN.get(c.interpretation_status) }}</span>{{ verdict_mark(c) }}</div>
+
+<p class="statement big">{{ c.principle.statement_zh }}</p>
+{% for ev in claim_quotes(c, 3) %}{{ quote(ev) }}{% endfor %}
+<p class="tiny muted">上面的中文是整理者（AI）的轉述，依據是引文。<a href="{{ root }}{{ sd.page_of_seg.get(c.segment_ids[0], '') }}#{{ c.segment_ids[0] }}">讀整段原文 →</a></p>
+
+<div class="actions js-only" data-claim-actions>
+<button type="button" class="btn" data-add-portfolio>加入我的倫理準則</button>
+<button type="button" class="btn ghost" data-open-review>審閱這筆主張</button>
+<span class="act-status" aria-live="polite"></span>
+</div>
+<script type="application/json" id="claim-data">{{ tojson(portfolio_payload(c)) | safe }}</script>
+
+<h2>這是誰說的、對誰說</h2>
+<ul class="facts">
+{% if c.speech_act %}<li><span class="k">說話者</span>{{ c.speech_act.speaker_zh or '原文未明示' }}（{{ SPEECH_ZH.get(c.speech_act.mode, c.speech_act.mode) }}）</li>{% endif %}
+<li><span class="k">對象</span>{{ c.scope.addressees_zh or '原文未明示' }}{% if c.population and c.population.tags %} <span class="tiny muted">〔{{ pop_labels(c.population.tags) }}〕</span>{% endif %}</li>
+<li><span class="k">適用條件</span>{{ c.scope.conditions_zh or '原文未明示' }}</li>
+<li><span class="k">讀法</span>{% if c.reading.basis == 'primary_text' %}依原文{% elif c.reading.basis == 'interpretation' %}依 {{ (kb.registry.get(c.reading.community) or {}).get('name_zh', c.reading.community) }} 的讀法{% else %}注釋書／教理本身的主張：{{ (kb.registry.get(c.reading.community) or {}).get('name_zh', c.reading.community) }}{% endif %}</li>
+</ul>
+
+{% if c.justifications %}<h2>理由</h2>
+<ul class="el-list">{% for j in c.justifications %}<li><div>{{ j.statement_zh }}</div><div class="meta">{{ sd.vocab.justification_kinds.get(j.kind, {}).get('label_zh', j.kind) }} · {{ support_line(j.support) }}</div></li>{% endfor %}</ul>
+{% else %}<h2>理由</h2><p class="muted small">原文在這裡沒有給理由。</p>{% endif %}
+
+{% if c.claimed_consequences %}<h2>文本宣稱的後果</h2>
+<ul class="el-list">{% for x in c.claimed_consequences %}<li><div>{{ x.statement_zh }}</div><div class="meta">{{ sd.vocab.outcome_types.get(x.outcome_type, {}).get('label_zh', x.outcome_type) }}{% if x.direction == 'if_followed' %} · 遵行時{% elif x.direction == 'if_violated' %} · 違反時{% endif %} · {{ support_line(x.support) }}</div></li>{% endfor %}</ul>{% endif %}
+
+{% if c.exceptions %}<h2>例外</h2>
+<ul class="el-list">{% for x in c.exceptions %}<li><div>{{ x.statement_zh }}</div><div class="meta">{{ support_line(x.support) }}</div></li>{% endfor %}</ul>{% endif %}
+
+{% if c.assumptions %}<h2>背後的前提</h2>
+<ul class="el-list">{% for x in c.assumptions %}<li><div>{{ x.statement_zh }}</div><div class="meta">{{ {'anthropological':'人性論','theological':'神學','metaphysical':'形上學','social_order':'社會秩序','other':'其他'}.get(x.kind, x.kind) }} · {{ support_line(x.support) }}</div></li>{% endfor %}</ul>{% endif %}
+
+{% if c.stances %}<h2>涉及的倫理概念</h2>
+<p>{{ stance_badges(c, 8) }}</p>
+<p class="tiny muted">概念是整理者用來跨傳統對照的參考點，不表示各傳統的術語彼此等同。</p>{% endif %}
+
+{% set alts = (c.alternatives or []) | select('in', sd.claims) | list %}
+{% if alts %}<h2>同一段文字的其他讀法</h2>
+{% for a in alts %}{{ claim_card(sd.claims[a], show_source=False) }}{% endfor %}{% endif %}
+
+{% set cls = sd.clusters_by_claim.get(c.id, []) %}
+{% if cls %}<h2>其他傳統怎麼說同一件事</h2>
+{% for cl in cls %}
+<section class="cluster-box">
+<h3><a href="{{ root }}{{ concept_url(cl.concept) }}#{{ cl.id }}">{{ cl.label_zh }}</a></h3>
+<p class="small muted">{{ cl.norm_zh }}</p>
+<ul class="mini-list">
+{% for m in cl.members if m.claim_id != c.id and m.claim_id in sd.claims %}{% if loop.index <= 12 %}{% set o = sd.claims[m.claim_id] %}<li>{{ sys_badge(sd.system_of(o)) }}<a href="{{ root }}{{ claim_url(o.id) }}">{{ o.title_zh or short(o.principle.statement_zh, 30) }}</a></li>{% endif %}{% endfor %}
+</ul>
+</section>
+{% endfor %}{% endif %}
+
+{% set cfs = sd.conflicts_by_claim.get(c.id, []) %}
+{% if cfs %}<h2>可能的衝突或張力</h2>
+<ul>{% for cf in cfs %}<li><a href="{{ root }}{{ conflict_url(cf.id) }}">{{ cf.title_zh }}</a> <span class="b fill">{{ CONFLICT_ZH.get(cf.type, cf.type) }}</span></li>{% endfor %}</ul>{% endif %}
+
+{% set rels = sd.relations_by_claim.get(c.id, []) %}
+{% if rels %}<h2>逐對比較（第二階段）</h2>
+<ul>{% for r in rels %}<li><a href="{{ root }}../review/compare-{{ r.id }}.html">{{ r.question_zh }}</a></li>{% endfor %}</ul>{% endif %}
+
+{% set tps = sd.topics_by_claim.get(c.id, []) %}
+{% if tps %}<h2>相關的倫理問題</h2>
+<ul>{% for t in tps %}<li><a href="{{ root }}{{ topic_url(t.id) }}">{{ t.question_zh }}</a></li>{% endfor %}</ul>{% endif %}
+
+{% if c.known_issues_zh %}<h2>注意事項</h2>
+<ul class="small">{% for k in c.known_issues_zh %}<li>{{ k }}</li>{% endfor %}</ul>{% endif %}
+
+<details class="box audit-details" id="audit">
+<summary>稽核資料：每個要素的來源層級、逐字引文、處理與驗證紀錄</summary>
+<div class="audit-el"><div class="lbl">主張</div><p>{{ c.principle.statement_zh }}</p>{{ support_line(c.principle.support) }}{% for ev in c.principle.support.evidence %}{{ quote(ev) }}{% endfor %}{% if c.principle.support.note_zh %}<p class="small muted">{{ c.principle.support.note_zh }}</p>{% endif %}</div>
+{% for name, items in [('理由', c.justifications), ('宣稱後果', c.claimed_consequences), ('例外', c.exceptions), ('前提', c.assumptions)] %}{% for el in items %}
+<div class="audit-el"><div class="lbl">{{ name }} {{ loop.index }}</div><p>{{ el.statement_zh }}</p>{{ support_line(el.support) }}{% for ev in el.support.evidence %}{{ quote(ev) }}{% endfor %}{% if el.support.note_zh %}<p class="small muted">{{ el.support.note_zh }}</p>{% endif %}</div>
+{% endfor %}{% endfor %}
+<div class="audit-el"><div class="lbl">適用範圍</div>{{ support_line(c.scope.support) }}{% for ev in c.scope.support.evidence %}{{ quote(ev) }}{% endfor %}{% if c.scope.support.note_zh %}<p class="small muted">{{ c.scope.support.note_zh }}</p>{% endif %}</div>
+{% set cnv = derive_cn(c) %}
+<div class="audit-el"><div class="lbl">條件式規範（Conditional Norm）檢視</div>
+{% if cnv.applicable %}<ul class="small">{% for r in cnv.rules %}<li><code>{{ r.rule }}</code> 若「{{ r.if_zh }}」→ {{ r.modality }}{% if r.action_zh %}：{{ r.action_zh }}{% endif %}{% if r.bearer_zh %}（承擔者：{{ r.bearer_zh }}）{% endif %}</li>{% endfor %}</ul><p class="tiny muted">{{ cnv.caveat_zh }}</p>
+{% else %}<p class="small muted">不適用：{{ cnv.reason_zh }}</p>{% endif %}</div>
+<div class="audit-el"><div class="lbl">處理紀錄</div>
+<ul class="small">
+<li>主張 id：<code>{{ c.id }}</code>；段落：{% for s in c.segment_ids %}<code>{{ s }}</code> {% endfor %}</li>
+{% if c.provenance.extraction %}<li>抽取：{{ c.provenance.extraction.run_id }} / 批次 <code>{{ c.provenance.extraction.unit_id }}</code>（{{ c.provenance.extraction.relation_to_candidates }}）</li>{% endif %}
+<li>整理：{{ c.provenance.curation.by }}，{{ c.provenance.curation.date }}。{{ c.provenance.curation.notes_zh }}</li>
+{% if c.provenance.verification %}<li>獨立驗證：{{ c.provenance.verification.by }}，{{ VERDICT_ZH.get(c.provenance.verification.verdict, c.provenance.verification.verdict) }}{% if c.provenance.verification.issues %}（意見 {{ c.provenance.verification.issues }} 則）{% endif %}{% if c.provenance.verification.note_zh %}；{{ c.provenance.verification.note_zh }}{% endif %}</li>{% endif %}
+{% set vl = sd.vlog.get(c.id) %}{% if vl %}<li>獨立驗證的意見與處理：<ul>{% for it in vl.issues %}<li><span class="b fill">{{ {'major':'重大','minor':'次要'}.get(it.severity, it.severity) }}</span>{{ it.field }}：{{ it.problem_zh }}{% if it.resolution %} → <b>{{ {'fixed':'已修正','rejected':'未採納','partly_fixed':'部分修正'}.get(it.resolution.action, it.resolution.action) }}</b>{% if it.resolution.note_zh %}：{{ it.resolution.note_zh }}{% endif %}{% endif %}</li>{% endfor %}</ul></li>{% endif %}
+{% set hr = kb.latest_human_review(c.id) %}<li>人工審閱：{% if hr %}{{ hr.reviewer }}，{{ hr.decision }}，{{ hr.at }}{% if hr.note %}：{{ hr.note }}{% endif %}{% else %}尚無{% endif %}</li>
+</ul></div>
+</details>
+</article>
+
+<dialog id="review-dialog" class="dlg">
+<form method="dialog" class="review-form">
+<h2>審閱：{{ c.title_zh or short(c.principle.statement_zh, 20) }}</h2>
+<p class="small muted">對照引文與原文判斷這筆整理是否忠實。你的判斷記在這台電腦的瀏覽器；用 <code>python3 -m cekb serve</code> 開啟網站時會直接寫入 <code>data/reviews.jsonl</code>。</p>
+<fieldset><legend>判斷</legend>
+<label><input type="radio" name="decision" value="accept" required> 忠實，可以接受</label>
+<label><input type="radio" name="decision" value="needs_revision"> 需要修改</label>
+<label><input type="radio" name="decision" value="reject"> 不成立（不是原文的主張）</label>
+<label><input type="radio" name="decision" value="comment"> 只留意見</label>
+</fieldset>
+<label>說明<textarea name="note" rows="4" placeholder="哪裡不對、應該怎麼改"></textarea></label>
+<label>審閱者名稱<input name="reviewer" autocomplete="nickname"></label>
+<menu><button value="cancel" formnovalidate class="btn ghost">取消</button><button value="save" class="btn">儲存</button></menu>
+</form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/claim.js"></script>{% endblock %}

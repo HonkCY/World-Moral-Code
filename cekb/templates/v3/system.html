@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "macros.html" import count_pill, claim_card, sys_badge with context %}
+{% block title %}{{ s.name_zh }}{% endblock %}
+{% block body %}
+{% set cs = sd.claims_by_system.get(s.id, []) %}
+{% set ws = sd.works.values() | selectattr('system', 'equalto', s.id) | list %}
+{% set st = (sd.stats.systems or {}).get(s.id, {}) %}
+<div class="wide">
+<p class="crumbs"><a href="{{ root }}systems.html">傳統與典籍</a></p>
+<h1>{{ s.name_zh }} <small class="muted">{{ s.name_en }}</small></h1>
+{% if s.note %}<p class="small muted">{{ s.note }}</p>{% endif %}
+<p>{{ count_pill(ws | length, '部典籍') }} {{ count_pill(cs | length, '筆主張') }}{% if st.segments %} {{ count_pill(st.segments, '段原文') }}{% endif %}</p>
+{% set ov = sd.overview_by_system.get(s.id) %}
+{% if ov %}
+<section class="overview">
+<p class="lead">{{ ov.summary_zh }}</p>
+{% for sec in ov.sections %}
+<h2>{{ sec.title_zh }}</h2>
+<ul class="ov-points">{% for pt in sec.points %}<li>{{ pt.text_zh }} <span class="tiny">{% for cid in pt.claims if cid in sd.claims %}<a href="{{ root }}{{ claim_url(cid) }}" title="{{ sd.claims[cid].title_zh }}">［{{ loop.index }}］</a>{% endfor %}</span></li>{% endfor %}</ul>
+{% endfor %}
+<p class="small muted"><b>語料範圍：</b>{{ ov.coverage_zh }}</p>
+{% if ov.cannot_claim_zh %}<h3>不能從這些語料推出的話</h3><ul class="cannot small">{% for x in ov.cannot_claim_zh %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+<p class="tiny muted">這份總覽是整理者（AI）依所收主張寫的概括，［n］連到依據的主張。</p>
+</section>
+{% endif %}
+
+<h2>典籍</h2>
+<div class="table-scroll"><table class="tbl">
+<thead><tr><th>典籍</th><th>性質</th><th>收錄範圍</th><th class="num">主張</th></tr></thead>
+<tbody>
+{% for w in ws | sort(attribute='id') %}
+<tr><td><a href="{{ root }}{{ work_url(w.id) }}">{{ w.title_zh }}</a><br><span class="tiny muted">{{ w.title_orig }}</span></td>
+<td class="small">{{ {'primary_text':'原典','tradition_commentary':'注釋／教理','scholarly':'學術','guideline':'健康指引'}.get(w.layer, w.layer) }}</td>
+<td class="small">{{ (w.coverage or {}).scope_zh }}{% if w.coverage and not w.coverage.complete %} <span class="warn">（不完整）</span>{% endif %}</td>
+<td class="num">{{ sd.claims_by_work.get(w.id, []) | length }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+
+{% if st.by_domain %}
+<h2>關注的生活領域</h2>
+<p class="section-note">每個領域有多少筆主張談到它（一筆主張可涉及多個領域）。數量反映語料的篇幅與性質，不代表重要性或正確性。</p>
+{{ svg_bars(st.by_domain_rows) | safe }}
+{% endif %}
+{% if st.justification_rows %}
+<div class="two">
+<div><h3>理由的類型</h3>{{ svg_bars(st.justification_rows) | safe }}</div>
+<div><h3>宣稱後果的類型</h3>{{ svg_bars(st.outcome_rows) | safe }}</div>
+</div>
+{% endif %}
+
+{% set terms = sd.terms_by_system.get(s.id, []) %}
+{% if terms %}
+<h2>核心術語與概念對照</h2>
+<ul class="term-list">{% for t in terms %}<li><a href="{{ root }}terms.html#{{ t.id }}"><b lang="{{ t.lang or '' }}">{{ t.term }}</b></a>{% if t.translit %} <i>{{ t.translit }}</i>{% endif %}：{{ t.gloss_zh }}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>依領域瀏覽主張</h2>
+{% set by_dom = {} %}
+{% for c in cs %}{% for x in (c.stances or [])[:1] %}{% set d = sd.domain_of(x.concept) or 'other' %}{% set _ = by_dom.setdefault(d, []).append(c) %}{% endfor %}{% if not c.stances %}{% set _ = by_dom.setdefault('other', []).append(c) %}{% endif %}{% endfor %}
+{% for did, d in sd.domains.items() if did in by_dom %}
+<details class="box"><summary>{{ d.label_zh }}（{{ by_dom[did] | length }}）</summary>
+<ul class="mini-list">{% for c in by_dom[did][:200] %}<li><a href="{{ root }}{{ claim_url(c.id) }}">{{ c.title_zh or short(c.principle.statement_zh, 30) }}</a> <span class="tiny muted">{{ sd.segment_label(c.segment_ids[0]) }}</span></li>{% endfor %}</ul>
+{% if by_dom[did] | length > 200 %}<p class="tiny muted">只列前 200 筆；完整清單請用<a href="{{ root }}search.html?sys={{ s.id }}&amp;dom={{ did }}">搜尋</a>。</p>{% endif %}
+</details>
+{% endfor %}
+{% if 'other' in by_dom %}<details class="box"><summary>未標領域（{{ by_dom['other'] | length }}）</summary><ul class="mini-list">{% for c in by_dom['other'][:200] %}<li><a href="{{ root }}{{ claim_url(c.id) }}">{{ c.title_zh or short(c.principle.statement_zh, 30) }}</a></li>{% endfor %}</ul></details>{% endif %}
+<p class="small"><a href="{{ root }}compare.html?a={{ s.id }}">拿 {{ s.name_zh }} 和其他傳統比較 →</a></p>
+</div>
+{% endblock %}

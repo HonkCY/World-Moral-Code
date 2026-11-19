@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import sys_badge, claim_card, quote with context %}
+{% block title %}{{ cf.title_zh }}{% endblock %}
+{% block body %}
+<div class="wide">
+<p class="crumbs"><a href="{{ root }}conflicts.html">衝突與張力</a></p>
+<h1>{{ cf.title_zh }}</h1>
+<div class="meta-line"><span class="b fill">{{ CONFLICT_ZH.get(cf.type) }}</span>{% for t in cf.alternative_types or [] %}<span class="b R-contested">也可能是：{{ CONFLICT_ZH.get(t) }}</span>{% endfor %}<span class="b fill">{{ {'provisional':'暫定','contested':'有爭議','settled':'目前無已知反對意見'}.get(cf.status) }}</span>{% for con in cf.concepts %}<a class="b fill" href="{{ root }}{{ concept_url(con) }}">{{ sd.concept_label(con) }}</a>{% endfor %}</div>
+{% if cf.question_zh %}<p class="lead">{{ cf.question_zh }}</p>{% endif %}
+<div class="two">
+{% for cid in cf.claims if cid in sd.claims %}{{ claim_card(sd.claims[cid], quotes=2) }}{% endfor %}
+</div>
+<h2>分析</h2>
+<p>{{ cf.description_zh }}</p>
+<h3>什麼條件下才真的衝突</h3><p>{{ cf.conditions_zh }}</p>
+<h3>能不能化解</h3><p>{{ cf.resolution_zh }}</p>
+{% if cf.for_person_zh %}<h3>對同時接受兩者的人</h3><p>{{ cf.for_person_zh }}</p>{% endif %}
+{% if cf.resource %}<h3>資源估計</h3><p>{{ cf.resource.estimate_zh }}</p><p class="small muted">假設：{{ cf.resource.assumptions_zh }}</p>{% endif %}
+<h2>引文依據</h2>
+{% for ev in cf.evidence %}{{ quote(ev) }}{% endfor %}
+<p class="tiny muted">分析者：{{ cf.by }}。這是整理者（AI）的分析，不是任何傳統的主張。</p>
+</div>
+{% endblock %}
