@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}倫理問題{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>倫理問題</h1>
+<p class="lead">從一個你可能會問的問題進入。每個問題下列出直接回答它的主張，依傳統分組；每一筆都附上為什麼歸在這裡、以及引文依據。</p>
+<div class="grid">
+{% for t in sd.topics.values() %}
+<a class="card" href="{{ root }}{{ topic_url(t.id) }}"><h3>{{ t.title_zh }}</h3><p>{{ t.question_zh }}</p>
+<p class="tiny muted">{{ t.members | length }} 筆主張 · {{ t.members | map(attribute='claim_id') | select('in', sd.claims) | map('system_of_id') | unique | list | length }} 個傳統</p></a>
+{% endfor %}
+</div>
+</div>
+{% endblock %}

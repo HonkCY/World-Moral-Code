@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import count_pill with context %}
+{% block title %}傳統與典籍{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>傳統與典籍</h1>
+<p class="lead">每個傳統是一個比較單位。佛教分成南傳上座部、漢傳大乘、藏傳三個傳統；道家與道教善書分開；希伯來聖經收在猶太教，基督宗教也以它為舊約。</p>
+<div class="grid">
+{% for s in sd.systems %}{% set n = sd.claims_by_system.get(s.id, []) | length %}{% set ws = sd.works.values() | selectattr('system', 'equalto', s.id) | list %}
+{% if n or ws %}<a class="card sys-card" href="{{ root }}{{ system_url(s.id) }}">
+<h3>{{ s.name_zh }}</h3>
+<p class="small muted">{{ s.name_en }}</p>
+<p>{{ count_pill(ws | length, '部典籍') }} {{ count_pill(n, '筆主張') }}</p>
+<p class="tiny muted">{{ ws | map(attribute='title_zh') | list | join('、') | truncate(80) }}</p>
+</a>{% endif %}
+{% endfor %}
+</div>
+</div>
+{% endblock %}

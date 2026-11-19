@@ -1,0 +1,47 @@
+{
+  "id": "analects",
+  "collection": "sishu",
+  "tradition": "confucianism",
+  "system": "confucianism",
+  "layer": "primary_text",
+  "genre": "classic",
+  "languages": [
+    "lzh",
+    "en"
+  ],
+  "acquired_by": "agent:claude-opus-5-5",
+  "acquired_at": "2026-11-19",
+  "script": "curation/phase3/acquire/confucian-four-books/build.py",
+  "title_zh": "論語",
+  "title_orig": "論語",
+  "title_en": "The Analects (Lunyu)",
+  "authority_zh": "儒家核心經典，四書之一；記孔子及其弟子言行。南宋以後通行朱熹《論語集注》本，元明清科舉以之為標準注本。",
+  "date_zh": "孔子（前551–前479）弟子與再傳弟子陸續編成，約戰國前中期定型；今本出於西漢《張侯論》系統。朱熹《論語集注》成於南宋淳熙年間（1177 年前後，其後屢有修訂）。",
+  "sources": [
+    "ws-zh-sishu-jizhu",
+    "ws-en-legge-analects",
+    "ws-lunyu-jizhu-1",
+    "ws-lunyu-jizhu-7",
+    "ws-lunyu-jizhu-8",
+    "ws-legge-analects-2",
+    "ws-legge-analects-14",
+    "ws-legge-analects-15"
+  ],
+  "unitization_zh": "依朱熹《論語集注》分章，一章一段（20 篇共 499 段）。鄉黨篇朱熹「分為十七節」，連同其標為「重出」的「入太廟，每事問」一節依 Legge 編為 18 段（10.01–10.18）。",
+  "coverage": {
+    "complete": true,
+    "scope_zh": "全部 20 篇、499 段，各段附朱熹《集注》全文與 Legge 英譯",
+    "excluded_zh": null
+  },
+  "translation_note_zh": "英譯為 James Legge《The Chinese Classics》第一卷（1861；1893 年第二版），英文維基文庫轉錄本（保留 Legge 拼法但略去附加符號）；英文已去除各章前的「Chapter N.」標題，Legge 章號記於 locators.legge。中文由整理者依原文與朱注轉述。",
+  "notes": [
+    "Original text and Zhu Xi's commentary: zh.wikisource 《四書章句集註》 (source ws-zh-sishu-jizhu). Cleaning: wikitext markup removed ({{ProperNoun}}, {{gap}}, links [[…|x]] -> x, language-conversion marks -{x}- -> x); paragraph indentation and line breaks removed; circled footnote markers (①…) removed; modern collation notes (<ref>…</ref>, ①… paragraphs, 〔一〕… inside notes) moved out of the commentary into segment notes.",
+    "Every {{annotate}} of the transcription is one Zhu Xi commentary block, kept in reading order; Zhu Xi's quotations of earlier scholars (程子, 尹氏, 趙氏 …) stay inside his blocks. The ◯/○ separators of the edition are kept.",
+    "The main text was checked against the independent Chinese text printed on Legge's Wikisource pages: apart from three Zhu Xi notes that the transcription had left unmarked (corrected, see segment notes) the two differ only in single graphs, nearly all variant forms (於/于, 舉/擧 …). 15 places in the Mencius look like transcription errors of the 集注 page (e.g. 袂 for 決, simplified 东/孙, a missing 不); they are NOT corrected but flagged in segment notes. Every difference is listed in curation/phase3/acquire/confucian-four-books/legge-zh-differences.tsv (verify.py --diffs).",
+    "Completeness check (verify.py --chars): every Han character of the source pages is found in the segments (original + Zhu Xi blocks + collation notes); the only characters not stored are the numerals of bracketed reference markers (〔一〕), page titles and standalone chapter markers 右第N章.",
+    "Legge's English per chapter is the text between his 'Chapter N' headings on the page; page-break paragraphs are joined; small-caps and italics markup removed; the 'Chapter N.' heading itself is not stored. Chapters were matched to Zhu Xi's by their Chinese text: Legge and Zhu Xi divide the Analects identically (Legge X.1–X.18 = Zhu Xi's 17 節 of 鄉黨 + the duplicate 「入太廟」).",
+    "Zhu Xi's note on each book (篇題注) is attached to the first chapter of the book as a separate commentary entry.",
+    "Ten phase-1 segments (2.5–2.8, 14.36, 15.23) are kept unchanged; they use the older format (embedded_commentary, English with 'Chapter N.' heading)."
+  ],
+  "segment_count": 499
+}

@@ -145,3 +145,56 @@
    - 選項 B：依詮釋社群各自使用的經文（例如拉丁通行本、KJV 一系）分別建段落。這比較忠於各傳統的實際讀法，但段落數會倍增。
 6. **經文層的 deontic 類型要不要定案？** 馬太 5:38–42 的經文層主張現在標為「其他」：語法上是命令式，但它是誡命還是勸勉，正是各詮釋社群的爭點。另一種做法是經文層一律依語法標類型，爭點只放在詮釋層。
 7. **獨立複核的定位。** 另一個 AI 的複核可以減少單一模型的盲點，但不能取代人工審閱。人工審閱要抽樣做，還是全數做，取決於這個知識庫要公開到什麼程度。
+
+## 7. 第三階段（2026-11-19 起）新增
+
+第三階段把語料從 15 段擴充到數十部典籍、數萬段，主張由抽取代理逐批整理、另一個模型獨立驗證、修訂代理處理意見。資料格式在第一、二階段的基礎上擴充，舊紀錄全部保留、仍然有效。
+
+### 7.1 語料：作品、來源、段落
+
+| 檔案 | 內容 |
+|---|---|
+| `data/corpus/works/<work>.json` | 作品：所屬傳統與比較單位（`system`）、層級（原典、傳統注釋、指引）、文類、地位、年代、分段方式、收錄範圍是否完整 |
+| `data/corpus/sources/<source>.json` | 來源版本：網址、版本（git commit、版次）、雜湊、授權、可否再散布、`ai_input`（是否可交給 AI） |
+| `data/corpus/segments/<work>.json` | 段落。可以用 `texts`（第一階段格式），或用逐行對齊的 `lines` + `line_meta`（每行一個原文編號，原文與各譯文並列）；載入時自動推導出 `texts`，引文核對照舊 |
+
+- 注釋放在 `commentaries`（或第一階段的 `embedded_commentary`），永遠不混進原文。
+- 已提交的段落不可修改；`python3 -m cekb corpus-check` 會比對 git 中的版本。
+- **比較單位（system）**：統計與比較以 `data/registry.json` 中標了 `comparison_system: true` 的實體為單位。佛教分成南傳上座部、漢傳大乘、藏傳三個單位；道家與道教善書分開；希伯來聖經歸猶太教，並標 `also_scripture_of: ["christianity"]`。
+- **不交給 AI 的譯文**：譯者或出版者請求不要把譯文用於 AI 的（SuttaCentral 的巴利英譯），來源紀錄標 `ai_input: "excluded"`；抽取、驗證、分析代理只拿到原文，譯文只在網站上給人閱讀。
+
+### 7.2 主張的新欄位（第三階段的主張必填）
+
+| 欄位 | 說明 |
+|---|---|
+| `system` | 比較單位 |
+| `stances[]` | 對哪些參考概念採什麼立場：必須、建議、允許、讚揚、勸阻、禁止、譴責、例外、排序、界定 |
+| `population` | 適用對象（受控詞彙＋原文說法），例如比丘、在家眾、君子、18–64 歲成人 |
+| `strength` | 文本或傳統自己給的分量（根本、強、中、弱、未說明）與原生分類名（波羅夷、ḥarām、GRADE 強烈建議…） |
+| `speech_act` | 說話者與語態（直接教導、對話中的回答、制定的規則、偈頌、敘事中的典範、教理問答…） |
+| `authority` | 只用於有證據分級的指引：證據確定性、建議強度 |
+| `concept_proposals[]` | 參考概念不夠用時的提議 |
+| `provenance.verification` | 獨立驗證的結果：無問題、依意見修訂、意見未解決、未驗證 |
+
+主張類型新增 `recommendation`（非強制的建議）與 `permission`（允許或豁免）。理由類型與後果類型的受控詞彙擴充（業報、解脫、天道、實證研究、健康風險……），全部列在 `data/ontology/vocab.json`。
+
+第三階段的規則比第一階段更嚴：依原文的主張不得含注釋層的要素；注釋者的讀法一律另立一筆主張，以 `alternatives` 連結（第一階段 2.7「犬馬」那種在同一主張裡並列多個讀法的做法不再使用，舊紀錄保留）。注釋書與教理問答本身是作品時，主張的 `reading.basis` 是 `commentary_work`。
+
+### 7.3 參考本體與分析紀錄
+
+| 檔案 | 內容 |
+|---|---|
+| `data/ontology/domains.json`、`concepts.json`、`vocab.json` | 26 個生活領域、237 個參考概念、立場與各種受控詞彙（`curation/phase3/build_ontology.py` 產生） |
+| `data/ontology/alignments.json` | 各傳統核心術語與參考概念的對應（SKOS：相同、相近、較寬、較窄、相關），以及跨傳統的術語比較 |
+| `data/analysis/clusters.json` | 規範分群：同一概念下要求內容相同或相近的主張（跨傳統） |
+| `data/analysis/comparisons.json` | 每個概念一筆跨傳統比較：各傳統的立場、共同點、差異、目前不能這樣說的話 |
+| `data/analysis/conflicts.json` | 衝突紀錄：邏輯衝突、表面（條件不同）衝突、資源衝突、只是理由不同、取決於詮釋、同傳統內分歧、翻譯或切分造成的假衝突 |
+| `data/analysis/burden.json` | 時間與資源負擔情境（每一項連到主張，假設寫明） |
+| `data/analysis/overviews.json` | 每個傳統的總覽，每一點連到主張 |
+| `data/topics3.json` | 第三階段的倫理問題（入口） |
+| `data/analysis/stats.json` | 描述性統計（`python3 -m cekb stats`） |
+| `data/screening/<work>.json` | 每一段的篩選紀錄：有無規範內容、內容類型、一句說明 |
+
+### 7.4 處理紀錄（不可變）
+
+`runs/phase3/` 保存每一批的原始輸出：`screen/`（篩選）、`extract/`（抽取）、`verify/`（獨立驗證意見）、`revise/`（修訂補丁、處理紀錄與套用後的批次）、`analysis/`（分析與其驗證、修訂）。`curation/phase3/merge.py` 與 `merge_analysis.py` 把通過機械檢查的結果合併進 `data/`；不通過的批次列在 `work/phase3/merge-report.json`。

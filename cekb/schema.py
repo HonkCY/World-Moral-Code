@@ -18,7 +18,7 @@ LAYERS = ["primary_text", "tradition_commentary", "scholarly", "translation",
 SUPPORT_STATUS = ["explicit", "interpretive", "contested", "unsupported", "undetermined"]
 CLAIM_TYPES = ["action_obligation", "action_prohibition", "virtue_or_character",
                "ideal_or_exhortation", "voluntary_commitment", "constitutive_rule",
-               "value_ranking", "other"]
+               "value_ranking", "recommendation", "permission", "other"]
 INTERPRETATION_STATUS = ["direct_textual_claim", "reasonable_interpretation",
                          "contested", "undeterminable"]
 RELATION_TYPES = ["equivalent", "partial_overlap", "complementary", "tension",
@@ -58,12 +58,33 @@ def _element(extra_props: dict | None = None, required_extra: list | None = None
             "required": ["statement_zh", "support"] + (required_extra or []), "properties": props}
 
 
-JUSTIFICATION_KINDS = ["analogy", "thought_experiment", "conceptual_definition", "reciprocity",
-                       "appeal_to_authority", "divine_command", "imitation_of_god",
-                       "appeal_to_consequence", "appeal_to_human_nature", "rhetorical_question",
-                       "exemplar", "other"]
-OUTCOME_TYPES = ["character", "relational", "social_political", "supernatural_reward",
-                 "supernatural_status", "moral_evaluation", "other"]
+def _vocab(key: str, fallback: list[str]) -> list[str]:
+    """Controlled vocabularies live in data/ontology/vocab.json (built by
+    curation/phase3/build_ontology.py); the phase-1 values are always included."""
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(__file__).resolve().parent.parent / "data" / "ontology" / "vocab.json"
+    vals = list(fallback)
+    if p.exists():
+        for item in _json.loads(p.read_text(encoding="utf-8")).get(key, []):
+            if item["id"] not in vals:
+                vals.append(item["id"])
+    return vals
+
+
+JUSTIFICATION_KINDS = _vocab("justification_kinds", [
+    "analogy", "thought_experiment", "conceptual_definition", "reciprocity",
+    "appeal_to_authority", "divine_command", "imitation_of_god",
+    "appeal_to_consequence", "appeal_to_human_nature", "rhetorical_question",
+    "exemplar", "other"])
+OUTCOME_TYPES = _vocab("outcome_types", ["character", "relational", "social_political", "supernatural_reward",
+                                         "supernatural_status", "moral_evaluation", "other"])
+STANCES = _vocab("stances", [])
+POPULATIONS = _vocab("populations", [])
+STRENGTH_LEVELS = _vocab("strength_levels", [])
+SPEECH_MODES = ["direct_teaching", "dialogue_answer", "rule_formulation", "verse_maxim",
+                "narrative_example", "narrative_character_speech", "commentary", "catechism_answer",
+                "argument", "recommendation_statement", "prayer_hymn", "other"]
 ASSUMPTION_KINDS = ["anthropological", "theological", "metaphysical", "social_order", "other"]
 
 CLAIM = {
@@ -82,7 +103,7 @@ CLAIM = {
             "type": "object", "additionalProperties": False,
             "required": ["basis", "interpretation_ids", "community"],
             "properties": {
-                "basis": {"enum": ["primary_text", "interpretation"]},
+                "basis": {"enum": ["primary_text", "interpretation", "commentary_work"]},
                 "interpretation_ids": {"type": "array", "items": {"type": "string"}},
                 "community": {"type": ["string", "null"]},
                 "label_zh": {"type": "string"},
@@ -107,6 +128,34 @@ CLAIM = {
         "interpretation_status": {"enum": INTERPRETATION_STATUS},
         "alternatives": {"type": "array", "items": {"type": "string"}},
         "known_issues_zh": {"type": "array", "items": {"type": "string"}},
+        # ---- phase 3 (optional for phase-1 records, required by check3 for new ones)
+        "system": {"type": "string"},
+        "stances": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["concept", "stance"],
+            "properties": {"concept": {"type": "string", "pattern": r"^([a-z_]+\.[a-z0-9_]+|proposed:.+)$"},
+                           "stance": {"enum": STANCES or ["require"]},
+                           "note_zh": {"type": "string"}}}},
+        "population": {"type": "object", "additionalProperties": False, "required": ["tags"],
+                       "properties": {"tags": {"type": "array", "items": {"enum": POPULATIONS or ["all_people"]}},
+                                      "zh": {"type": ["string", "null"]}}},
+        "strength": {"type": "object", "additionalProperties": False, "required": ["level"],
+                     "properties": {"level": {"enum": STRENGTH_LEVELS or ["unspecified"]},
+                                    "native_label": {"type": ["string", "null"]},
+                                    "note_zh": {"type": ["string", "null"]}}},
+        "authority": {"type": "object", "additionalProperties": False,
+                      "properties": {"evidence_certainty": {"enum": ["high", "moderate", "low", "very_low",
+                                                                     "not_graded", None]},
+                                     "recommendation_strength": {"type": ["string", "null"]},
+                                     "note_zh": {"type": ["string", "null"]}}},
+        "speech_act": {"type": "object", "additionalProperties": False, "required": ["mode"],
+                       "properties": {"speaker_zh": {"type": ["string", "null"]},
+                                      "mode": {"enum": SPEECH_MODES}}},
+        "concept_proposals": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["label_zh", "domain", "why_zh"],
+            "properties": {"label_zh": {"type": "string"}, "label_en": {"type": "string"},
+                           "domain": {"type": "string"}, "definition_zh": {"type": "string"},
+                           "why_zh": {"type": "string"}}}},
+        "repeats": {"type": "array", "items": {"type": "string"}},
         "provenance": {
             "type": "object", "additionalProperties": False,
             "required": ["extraction", "curation"],
@@ -131,8 +180,38 @@ CLAIM = {
                         "notes_zh": {"type": "string"},
                     },
                 },
+                "verification": {   # phase 3: independent AI check of this claim (not a human review)
+                    "type": "object", "additionalProperties": False,
+                    "required": ["by", "date", "verdict"],
+                    "properties": {
+                        "by": {"type": "string", "pattern": r"^(agent|human):"},
+                        "date": {"type": "string"},
+                        "verdict": {"enum": ["ok", "revised", "flagged", "not_checked"]},
+                        "issues": {"type": "integer"},
+                        "note_zh": {"type": "string"},
+                    },
+                },
             },
         },
+    },
+}
+
+CLAIM_V3 = {**CLAIM, "required": CLAIM["required"] + ["system", "stances", "population", "strength", "speech_act"],
+            "properties": {**CLAIM["properties"],
+                           "stances": {**CLAIM["properties"]["stances"], "minItems": 1}}}
+
+SCREENING = {
+    "type": "object", "additionalProperties": False,
+    "required": ["segment_id", "normative", "kinds", "note_zh"],
+    "properties": {
+        "segment_id": {"type": "string"},
+        "normative": {"enum": ["yes", "partial", "no"]},
+        "kinds": {"type": "array", "minItems": 1, "items": {"enum": [
+            "normative_teaching", "rule", "virtue_description", "exemplar_narrative", "narrative",
+            "doctrine", "ritual_instruction", "praise_or_prayer", "dialogue", "argument", "title_or_list",
+            "procedural", "consequence_story", "other"]}},
+        "note_zh": {"type": "string"},
+        "claims": {"type": "integer"},
     },
 }
 

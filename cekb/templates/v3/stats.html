@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}統計{% endblock %}
+{% block body %}
+<div class="wide stats">
+<h1>統計</h1>
+<p class="lead">各傳統的主張分布在哪些生活領域、用什麼形式表達、給什麼理由、宣稱什麼後果、條件與例外有多複雜，以及彼此有多少共同的關注。</p>
+<div class="card caveat">
+<p><b>讀這些數字之前</b></p>
+<ul class="small">
+<li><b>出現次數不等於正當性。</b>統計只描述「收進來的文本說了什麼」，不表示哪個傳統比較好或哪條規範比較對。</li>
+<li><b>語料不對等。</b>各傳統收錄的篇幅、文類（經典、律典、注釋、哲學論著、健康指引）差別很大；數字大多反映語料，而不是傳統本身。比例比筆數更有意義，但也只是相對於所收語料。</li>
+<li><b>切分方式會改變數字。</b>一筆主張的大小依抽取規則而定（見〈怎麼讀〉），清單會被拆成多筆、重複出現的教導每處各算一筆。因此同時列出「主張筆數」與「規範分群數」。</li>
+<li><b>傳統不是獨立樣本。</b>它們彼此影響（例如道教善書吸收了佛教的業報觀），不能當成獨立的觀察來推論普遍性。</li>
+<li>分類（領域、概念、立場、理由類型）由 AI 標注、另一個 AI 驗證，尚無人工審閱。</li>
+</ul>
+</div>
+{% for sec in sd.stats.sections or [] %}
+<section class="stat-sec" id="{{ sec.id }}">
+<h2>{{ sec.title }}</h2>
+{% if sec.note %}<p class="section-note">{{ sec.note }}</p>{% endif %}
+{% for ch in sec.charts or [] %}<div class="chart-wrap">{% if ch.title %}<h3>{{ ch.title }}</h3>{% endif %}{{ ch.svg | safe }}</div>{% endfor %}
+{% for tb in sec.tables or [] %}
+{% if tb.title %}<h3>{{ tb.title }}</h3>{% endif %}
+<div class="table-scroll"><table class="tbl small">
+<thead><tr>{% for col in tb.columns %}<th{% if loop.index > 1 %} class="num"{% endif %}>{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in tb.rows %}<tr>{% for v in row %}{% if loop.first %}<th>{{ v | safe if tb.html_first else v }}</th>{% else %}<td class="num">{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% if tb.note %}<p class="tiny muted">{{ tb.note }}</p>{% endif %}
+{% endfor %}
+</section>
+{% endfor %}
+{% if not sd.stats.sections %}<p class="empty">統計尚未產生（<code>python3 -m cekb stats</code>）。</p>{% endif %}
+{% if sd.stats.downloads %}<h2>下載</h2><ul>{% for name, label in sd.stats.downloads %}<li><a href="{{ root }}data/{{ name }}" download>{{ label }}</a></li>{% endfor %}</ul>{% endif %}
+</div>
+{% endblock %}

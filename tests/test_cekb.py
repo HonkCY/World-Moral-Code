@@ -42,10 +42,15 @@ class TestText(unittest.TestCase):
 
 class TestCorpus(unittest.TestCase):
     def test_segments_reproducible_from_snapshots(self):
-        before = {p.name: p.read_text(encoding="utf-8") for p in SEGMENTS.glob("*.json")}
-        corpus.build_segments(load_json(corpus.SPEC))
-        after = {p.name: p.read_text(encoding="utf-8") for p in SEGMENTS.glob("*.json")}
-        self.assertEqual(before, after)
+        """Phase-1 segments rebuilt from the committed snapshots (into a temp dir — never into data/)
+        are identical to the records in the segment files."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            built = corpus.build_segments(load_json(corpus.SPEC), out_dir=Path(td))
+            for work, segs in built.items():
+                current = {s["id"]: s for s in load_json(SEGMENTS / f"{work}.json")["segments"]}
+                for s in segs:
+                    self.assertEqual(current.get(s["id"]), json.loads(json.dumps(s)), s["id"])
 
     def test_commentary_kept_out_of_primary_text(self):
         segs = corpus.load_segments()
@@ -54,12 +59,20 @@ class TestCorpus(unittest.TestCase):
         self.assertIn("犬馬待人而食", "".join(orig["embedded_commentary"]["blocks"]))
 
     def test_every_segment_has_original_and_manifest_source(self):
-        kb = load()
+        """Phase-1 segments: original text + a manifest source. Phase-3 segments: every text has a
+        source record (data/corpus/sources); translation-only works are allowed (flagged by corpus-check)."""
+        from cekb.corpus3 import load_sources
+        from cekb.kb import load_phase12
+        kb = load_phase12()
         ids = {s["id"] for s in kb.manifest["sources"]}
         for s in kb.segments.values():
             self.assertTrue(any(t["role"] == "original" and t["text"] for t in s["texts"]), s["id"])
             for t in s["texts"]:
                 self.assertIn(t["source_id"], ids)
+        known = set(load_sources())
+        for s in load().segments.values():
+            for t in s["texts"]:
+                self.assertIn(t["source_id"], known, s["id"])
 
 
 class TestRules(unittest.TestCase):

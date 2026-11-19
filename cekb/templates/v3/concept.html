@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "macros.html" import sys_badge, claim_card, stance_badges with context %}
+{% block title %}{{ con.label_zh }}{% endblock %}
+{% block body %}
+{% set cc = sd.claims_by_concept.get(con.id, []) %}
+{% set cmp = sd.comparison_by_concept.get(con.id) %}
+{% set d = sd.domains[con.domain] %}
+<div class="wide">
+<p class="crumbs"><a href="{{ root }}domains.html">生活領域</a> › <a href="{{ root }}{{ domain_url(d.id) }}">{{ d.label_zh }}</a></p>
+<h1>{{ con.label_zh }}</h1>
+<p class="small muted">{{ con.label_en }}{% if con.definition_zh %} · {{ con.definition_zh }}{% endif %} · 共 {{ cc | length }} 筆主張</p>
+
+{% if cmp %}
+<section class="cmp-summary card">
+<h2 class="no-rule">{{ cmp.question_zh }}</h2>
+<p>{{ cmp.summary_zh }}</p>
+<p class="tiny muted">整理者（AI）的比較分析，{{ {'provisional':'暫定','contested':'有爭議','settled':'目前無已知反對意見'}.get(cmp.status) }}。</p>
+</section>
+<h2>各傳統的立場</h2>
+<div class="positions">
+{% for p in cmp.positions %}
+<section class="card pos">
+<h3>{{ sys_badge(p.system) }}</h3>
+<p>{{ p.position_zh }}</p>
+{% if p.scope_zh %}<p class="small"><span class="k">對象與條件</span>{{ p.scope_zh }}</p>{% endif %}
+{% if p.reasons_zh %}<p class="small"><span class="k">理由</span>{{ p.reasons_zh }}</p>{% endif %}
+{% if p.consequences_zh %}<p class="small"><span class="k">宣稱後果</span>{{ p.consequences_zh }}</p>{% endif %}
+{% if p.internal_variation_zh %}<p class="small"><span class="k">內部差異</span>{{ p.internal_variation_zh }}</p>{% endif %}
+<p class="tiny">依據：{% for cid in p.claims[:8] if cid in sd.claims %}<a href="{{ root }}{{ claim_url(cid) }}">{{ sd.claims[cid].title_zh or cid }}</a>{% if not loop.last %}、{% endif %}{% endfor %}{% if p.claims | length > 8 %} 等 {{ p.claims | length }} 筆{% endif %}</p>
+</section>
+{% endfor %}
+</div>
+{% if cmp.agreements %}<h2>共同點</h2><ul class="shared">{% for a in cmp.agreements %}<li>{{ a.statement_zh }} <span class="tiny muted">（{{ a.systems | map('sysname_of') | join('、') }}{% if a.kind == 'same_norm_different_reasons' %}；要求相近、理由不同{% endif %}）</span></li>{% endfor %}</ul>{% endif %}
+{% if cmp.differences %}<h2>差異</h2><ul>{% for x in cmp.differences %}<li><span class="b fill">{{ DIFF_ZH.get(x.aspect, x.aspect) }}</span>{{ x.statement_zh }}</li>{% endfor %}</ul>{% endif %}
+{% if cmp.cannot_claim %}<h2>目前不能這樣說</h2><ul class="cannot">{% for x in cmp.cannot_claim %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+
+{% set terms = sd.terms_by_concept.get(con.id, []) %}
+{% if terms %}<h2>各傳統的相關術語</h2>
+<ul class="term-list">{% for t, m in terms %}<li>{{ sys_badge(t.system) }}<a href="{{ root }}terms.html#{{ t.id }}"><b lang="{{ t.lang or '' }}">{{ t.term }}</b></a>{% if t.translit %} <i>{{ t.translit }}</i>{% endif %} <span class="b fill">{{ SKOS_ZH.get(m.relation) }}</span><span class="small">{{ m.basis_zh }}</span></li>{% endfor %}</ul>{% endif %}
+
+{% set cls = sd.clusters_by_concept.get(con.id, []) %}
+{% if cls %}<h2>同類規範的分群</h2>
+<p class="section-note">把要求內容相同或相近的主張放在一起（跨傳統）。分群由整理者（AI）判斷，僅供瀏覽。</p>
+{% for cl in cls %}
+<section class="cluster-box" id="{{ cl.id }}">
+<h3>{{ cl.label_zh }} <small class="muted">（{{ cl.members | length }} 筆）</small></h3>
+<p class="small">{{ cl.norm_zh }}</p>
+<ul class="mini-list">{% for m in cl.members if m.claim_id in sd.claims %}{% set o = sd.claims[m.claim_id] %}<li>{{ sys_badge(sd.system_of(o)) }}<a href="{{ root }}{{ claim_url(o.id) }}">{{ o.title_zh or short(o.principle.statement_zh, 30) }}</a>{% if m.fit != 'core' %} <span class="tiny muted">（{{ {'variant':'變體','peripheral':'邊緣'}.get(m.fit) }}）</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endfor %}{% endif %}
+
+{% set cfs = sd.conflicts_by_concept.get(con.id, []) %}
+{% if cfs %}<h2>衝突與張力</h2><ul>{% for cf in cfs %}<li><a href="{{ root }}{{ conflict_url(cf.id) }}">{{ cf.title_zh }}</a> <span class="b fill">{{ CONFLICT_ZH.get(cf.type) }}</span></li>{% endfor %}</ul>{% endif %}
+
+<h2>全部主張（依傳統）</h2>
+{% for s in sd.systems %}{% set xs = cc | selectattr('id', 'in', sd.claims_by_system.get(s.id, []) | map(attribute='id') | list) | list %}
+{% if xs %}<details class="box"{% if cc | length < 25 %} open{% endif %}><summary>{{ s.name_zh }}（{{ xs | length }}）</summary>
+<ul class="mini-list">{% for c in xs[:300] %}{% set st = (c.stances or []) | selectattr('concept', 'equalto', con.id) | first %}<li><span class="b st P-{{ sd.stance_polarity(st.stance) }}">{{ sd.stance_label(st.stance) }}</span><a href="{{ root }}{{ claim_url(c.id) }}">{{ c.title_zh or short(c.principle.statement_zh, 30) }}</a> <span class="tiny muted">{{ sd.segment_label(c.segment_ids[0]) }}</span></li>{% endfor %}</ul>
+</details>{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

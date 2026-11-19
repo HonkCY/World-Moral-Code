@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "macros.html" import count_pill with context %}
+{% block title %}首頁{% endblock %}
+{% block body %}
+{% set n_claims = sd.claims | length %}
+<div class="wide home">
+<section class="hero">
+<h1>不同文明怎樣回答「人該怎樣生活」</h1>
+<p class="lead">這裡收集了 {{ sd.claims_by_system | length }} 個宗教、哲學與思想傳統，以及現代健康指引的原典，逐段整理出它們提出的生活準則：要求什麼、為什麼、宣稱會有什麼後果、對誰、在什麼條件下、有什麼例外。每一筆都連回原文。</p>
+<p>{{ count_pill(sd.works | length, '部典籍') }} {{ count_pill(kb.segments | length, '段原文') }} {{ count_pill(n_claims, '筆主張') }} {{ count_pill(sd.concepts | length, '個對照概念') }} {{ count_pill(sd.an.conflicts | length, '筆衝突分析') }}</p>
+<p class="small muted">全部由 AI 整理、由另一個 AI 獨立驗證，尚無人工審閱。這個網站不判斷哪個傳統對；它讓你看見各家的說法與理由，再由你自己判斷。</p>
+</section>
+
+<h2>從哪裡開始</h2>
+<div class="grid">
+<a class="card" href="{{ root }}topics.html"><h3>從一個問題開始</h3><p>可以說謊嗎？該怎樣對待傷害你的人？酒可以喝嗎？看各傳統怎麼回答。</p></a>
+<a class="card" href="{{ root }}domains.html"><h3>依生活領域</h3><p>飲食、言語、財物、家庭、性、工作、健康……每個領域裡各傳統的規範。</p></a>
+<a class="card" href="{{ root }}compare.html"><h3>比較兩個傳統</h3><p>選兩個傳統，逐一對照它們在同一件事上的立場、理由與例外。</p></a>
+<a class="card" href="{{ root }}conflicts.html"><h3>衝突與張力</h3><p>哪些是真正的衝突，哪些只是適用對象不同，哪些是時間與資源不夠。</p></a>
+<a class="card" href="{{ root }}stats.html"><h3>統計</h3><p>各傳統關注哪些領域、給什麼樣的理由、宣稱什麼後果。附方法與限制。</p></a>
+<a class="card" href="{{ root }}portfolio.html"><h3>建立我的倫理準則</h3><p>挑選你認同的準則，寫下理由、例外與衝突時的取捨，隨時修訂。</p></a>
+</div>
+
+<h2>傳統</h2>
+<div class="chips">
+{% for s in sd.systems if sd.claims_by_system.get(s.id) %}<a class="chip" href="{{ root }}{{ system_url(s.id) }}">{{ s.name_zh }} <small>{{ sd.claims_by_system[s.id] | length }}</small></a>{% endfor %}
+</div>
+
+<h2>生活領域</h2>
+<div class="chips">
+{% for did, d in sd.domains.items() %}<a class="chip" href="{{ root }}{{ domain_url(did) }}">{{ d.label_zh }}</a>{% endfor %}
+</div>
+</div>
+{% endblock %}

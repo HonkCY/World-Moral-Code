@@ -1,0 +1,48 @@
+{
+  "id": "mencius",
+  "collection": "sishu",
+  "tradition": "confucianism",
+  "system": "confucianism",
+  "layer": "primary_text",
+  "genre": "classic",
+  "languages": [
+    "lzh",
+    "en"
+  ],
+  "acquired_by": "agent:claude-opus-5-5",
+  "acquired_at": "2026-11-19",
+  "script": "curation/phase3/acquire/confucian-four-books/build.py",
+  "title_zh": "孟子",
+  "title_orig": "孟子",
+  "title_en": "The Mencius (Mengzi)",
+  "authority_zh": "儒家核心經典，四書之一；記孟軻言論與事蹟。北宋起升為經，南宋朱熹《孟子集注》為元明清科舉標準注本。",
+  "date_zh": "孟軻（約前372–前289）與弟子萬章、公孫丑等編成，戰國中期；東漢趙岐《孟子章句》定其七篇十四卷之分。朱熹《孟子集注》成於南宋淳熙年間。",
+  "sources": [
+    "ws-zh-sishu-jizhu",
+    "ws-en-legge-pinyin",
+    "ws-mengzi-jizhu-3",
+    "ws-mengzi-jizhu-7",
+    "ws-mengzi-jizhu-11",
+    "ws-legge-mencius-03",
+    "ws-legge-mencius-07",
+    "ws-legge-mencius-11"
+  ],
+  "unitization_zh": "依朱熹《孟子集注》分章（7 篇 14 卷共 260 章），一章一段；英譯過長（超過約 3,600 字元）或原文超過 1,200 字的章，在 Legge 段落與朱注節點重合處切成數段（.p01、.p02…，group 記章號）。每段內以 Legge 英譯段落為行，與原文逐段對齊。",
+  "coverage": {
+    "complete": true,
+    "scope_zh": "全部 7 篇 14 卷 260 章，各章附朱熹《集注》全文與 Legge 英譯",
+    "excluded_zh": null
+  },
+  "translation_note_zh": "英譯為 James Legge《The Works of Mencius》（1861；1895 年第二版）英文維基文庫本；該本人名地名已被改為漢語拼音（非 Legge 原拼法），且來源未註明。中文由整理者依原文與朱注轉述。",
+  "notes": [
+    "Original text and Zhu Xi's commentary: zh.wikisource 《四書章句集註》 (source ws-zh-sishu-jizhu). Cleaning: wikitext markup removed ({{ProperNoun}}, {{gap}}, links [[…|x]] -> x, language-conversion marks -{x}- -> x); paragraph indentation and line breaks removed; circled footnote markers (①…) removed; modern collation notes (<ref>…</ref>, ①… paragraphs, 〔一〕… inside notes) moved out of the commentary into segment notes.",
+    "Every {{annotate}} of the transcription is one Zhu Xi commentary block, kept in reading order; Zhu Xi's quotations of earlier scholars (程子, 尹氏, 趙氏 …) stay inside his blocks. The ◯/○ separators of the edition are kept.",
+    "The main text was checked against the independent Chinese text printed on Legge's Wikisource pages: apart from three Zhu Xi notes that the transcription had left unmarked (corrected, see segment notes) the two differ only in single graphs, nearly all variant forms (於/于, 舉/擧 …). 15 places in the Mencius look like transcription errors of the 集注 page (e.g. 袂 for 決, simplified 东/孙, a missing 不); they are NOT corrected but flagged in segment notes. Every difference is listed in curation/phase3/acquire/confucian-four-books/legge-zh-differences.tsv (verify.py --diffs).",
+    "Completeness check (verify.py --chars): every Han character of the source pages is found in the segments (original + Zhu Xi blocks + collation notes); the only characters not stored are the numerals of bracketed reference markers (〔一〕), page titles and standalone chapter markers 右第N章.",
+    "Line-aligned segments: each line pairs the stretch of Zhu Xi's main text that a Legge paragraph translates with that paragraph (alignment by the Chinese text printed on Legge's page; cut points placed before the first character of the next paragraph, opening quotation marks moving with it). Joining the 'o' lines reproduces the chapter text exactly.",
+    "Line refs are <chapter>:<n>, n = paragraph of the Wikisource Legge page within the chapter.",
+    "Zhu Xi's note on each book (篇題注, e.g. 凡七章) is attached to the first chapter of the book.",
+    "Four phase-1 segments (2A6, 4A17, 4A26, 6A10) are kept unchanged in their older format."
+  ],
+  "segment_count": 279
+}

@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 from cekb import linkcheck, render
-from cekb.kb import load
+from cekb.kb import load_phase12 as load
 
 
 def build(kb=None) -> Path:

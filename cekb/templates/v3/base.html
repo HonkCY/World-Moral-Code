@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{% endblock %} · World Moral Code</title>
+<script>(function(d){d.className=d.className.replace("no-js","js");try{var t=localStorage.getItem("cekb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+<link rel="stylesheet" href="{{ root }}assets/v3.css">
+</head>
+<body class="explore v3" data-root="{{ root }}">
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-head">
+<div class="in">
+<a class="brand" href="{{ root }}index.html">World Moral Code<small>跨文明倫理知識庫</small></a>
+<form class="head-search" action="{{ root }}search.html" method="get" role="search">
+<input type="search" name="q" placeholder="搜尋主張、原文、概念…" aria-label="搜尋">
+<button type="submit">搜尋</button>
+</form>
+<button class="theme-btn" data-theme-toggle type="button">切換為深色</button>
+</div>
+<nav class="site-nav" aria-label="主選單">
+{% for href, label, key in [("index.html","首頁","home"),("systems.html","傳統與典籍","systems"),("domains.html","生活領域","domains"),("topics.html","倫理問題","topics"),("compare.html","比較","compare"),("conflicts.html","衝突","conflicts"),("terms.html","概念對照","terms"),("stats.html","統計","stats"),("portfolio.html","我的倫理準則","portfolio"),("review.html","審閱","review"),("guide.html","怎麼讀","guide")] %}
+<a href="{{ root }}{{ href }}"{% if nav == key %} class="here" aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+</header>
+<main id="main">
+{% block body %}{% endblock %}
+</main>
+<footer class="foot">
+這裡整理各傳統<b>說了什麼、理由是什麼、宣稱會有什麼後果</b>，連回原文。所有主張由 AI 依原文整理、經另一個 AI 獨立驗證，<b>尚無人工審閱</b>；中文是整理者的轉述，請以引文為準。哪些值得採納，由你自己判斷。
+<br><a href="{{ root }}sources.html">來源與授權</a> · <a href="{{ root }}audit.html">處理與驗證紀錄</a> · <a href="{{ root }}guide.html">怎麼讀</a> · 產生時間 {{ generated_at }} · commit {{ source_commit }}
+</footer>
+<script src="{{ root }}assets/app3.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

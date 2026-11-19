@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}我的倫理準則{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>我的倫理準則</h1>
+<p class="lead">從各傳統的主張中挑選你認同的，寫下你自己的說法、你接受的理由、你不接受的前提或後果、它在什麼情況下適用、什麼例外，以及和其他準則衝突時怎麼取捨。可以隨時修改或撤回，每次變更都會留下紀錄。</p>
+<details class="box small"><summary>這個工具怎麼運作、資料存在哪裡</summary>
+<ul>
+<li>在任何主張頁按「加入我的倫理準則」，就會把那筆主張連同它的理由、後果、前提、例外帶進來。你也可以從空白開始寫一條自己的準則。</li>
+<li>系統會依「同一概念上方向相反的立場」與已知的衝突分析，提示哪些準則可能彼此衝突，請你事先寫下取捨原則——以免「遇到不同情況就引用對自己有利的哲學」。它不會替你判斷誰對。</li>
+<li>資料預設存在這台電腦的瀏覽器裡（localStorage）。用 <code>python3 -m cekb serve</code> 開啟網站時，會同步存到 <code>portfolio/portfolio.json</code>，變更紀錄存到 <code>portfolio/history.jsonl</code>。可以隨時匯出成 Markdown 或 JSON。</li>
+</ul></details>
+<div id="pf-app" class="js-only" aria-live="polite"></div>
+<noscript><p class="empty">這個工具需要 JavaScript。</p></noscript>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}data/meta.js"></script><script src="{{ root }}assets/portfolio.js"></script>{% endblock %}

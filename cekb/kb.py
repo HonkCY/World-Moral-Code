@@ -24,7 +24,16 @@ class KB:
     reviews: list[dict] = field(default_factory=list)
     live_checks: dict = field(default_factory=dict)
     topics: dict[str, dict] = field(default_factory=dict)
+    works: dict[str, dict] = field(default_factory=dict)
     _snapshot_cache: dict = field(default_factory=dict)
+
+    def work_of(self, seg_id: str) -> dict:
+        """Work metadata of a segment ({} for phase-1 works without metadata)."""
+        seg = self.segments.get(seg_id)
+        return self.works.get(seg["work"], {}) if seg else {}
+
+    def is_commentary_segment(self, seg_id: str) -> bool:
+        return self.work_of(seg_id).get("layer") == "tradition_commentary"
 
     # ---------------------------------------------------------- text access
     def segment_text(self, seg_id: str, role: str) -> str:
@@ -32,11 +41,8 @@ class KB:
         return " ".join(t["text"] for t in seg["texts"] if t["role"] == role)
 
     def segment_commentary(self, seg_id: str) -> str:
-        seg = self.segments[seg_id]
-        blocks = []
-        for t in seg["texts"]:
-            blocks.extend(t.get("embedded_commentary", {}).get("blocks", []))
-        return "\n".join(blocks)
+        from .corpus3 import commentary_blocks
+        return "\n".join(b for _, b in commentary_blocks(self.segments[seg_id]))
 
     def snapshot_text(self, source_id: str) -> str:
         if source_id not in self._snapshot_cache:
@@ -83,10 +89,36 @@ def load() -> KB:
         if (DATA / "topics.json").exists() else {}
     live = load_json(DATA / "verification" / "live_sources.json") \
         if (DATA / "verification" / "live_sources.json").exists() else {}
-    return KB(spec=spec, manifest=manifest, registry=registry, segments=load_segments(),
+    from .corpus3 import load_works
+    return KB(spec=spec, manifest=manifest, registry=registry, segments=load_segments(), works=load_works(),
               interpretations=_collect(DATA / "interpretations", "interpretations"),
               claims=_collect(DATA / "claims", "claims"), relations=relations,
               failures=failures, reviews=reviews, live_checks=live, topics=topics)
+
+
+def _is_p3(rec: dict) -> bool:
+    return rec.get("_file", "").rsplit("/", 1)[-1].startswith("p3-")
+
+
+def load_phase12() -> KB:
+    """The knowledge base as it was in phases 1–2 (33 curated claims, their 15 segments, 37
+    interpretations, 8 relations, 7 topics). The phase-1/2 review site in review/ is built from this
+    view so that it stays what it was; the phase-3 site (site/) uses the full KB."""
+    import copy as _copy
+    kb = load()
+    claims = {k: v for k, v in kb.claims.items() if not _is_p3(v)}
+    interps = {k: v for k, v in kb.interpretations.items() if not _is_p3(v)}
+    segs = set()
+    for c in claims.values():
+        segs.update(c["segment_ids"])
+    for it in interps.values():
+        segs.update(it["segment_ids"])
+    out = _copy.copy(kb)
+    out.claims = claims
+    out.interpretations = interps
+    out.segments = {k: v for k, v in kb.segments.items() if k in segs}
+    out.works = {}
+    return out
 
 
 def list_runs() -> list[dict]:

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import sys_badge, count_pill with context %}
+{% block title %}{{ w.title_zh }}{% endblock %}
+{% block body %}
+{% set cs = sd.claims_by_work.get(w.id, []) %}
+<div class="read">
+<p class="crumbs"><a href="{{ root }}systems.html">傳統與典籍</a> › <a href="{{ root }}{{ system_url(w.system) }}">{{ sd.sysname(w.system) }}</a></p>
+<h1>{{ w.title_zh }} <small class="muted">{{ w.title_orig }}</small></h1>
+<div class="meta-line">{{ sys_badge(w.system) }}<span class="b fill">{{ {'primary_text':'原典','tradition_commentary':'傳統注釋／教理','scholarly':'學術','guideline':'健康指引'}.get(w.layer, w.layer) }}</span>{% if w.also_scripture_of %}<span class="b fill">亦為{{ w.also_scripture_of | map('sysname_of') | join('、') }}經典</span>{% endif %}</div>
+<ul class="facts">
+{% if w.authority_zh %}<li><span class="k">地位</span>{{ w.authority_zh }}</li>{% endif %}
+{% if w.date_zh %}<li><span class="k">年代</span>{{ w.date_zh }}</li>{% endif %}
+{% if w.translation_note_zh %}<li><span class="k">譯文</span>{{ w.translation_note_zh }}</li>{% endif %}
+{% if w.unitization_zh %}<li><span class="k">分段方式</span>{{ w.unitization_zh }}</li>{% endif %}
+{% if w.coverage %}<li><span class="k">收錄範圍</span>{{ w.coverage.scope_zh }}{% if not w.coverage.complete %}（不完整{% if w.coverage.excluded_zh %}：{{ w.coverage.excluded_zh }}{% endif %}）{% endif %}</li>{% endif %}
+{% if w.interpreter %}<li><span class="k">注釋者</span>{{ (kb.registry.get(w.interpreter) or {}).get('name_zh', w.interpreter) }}</li>{% endif %}
+</ul>
+{% set segs = pages | sum(attribute='segments', start=[]) %}
+{% set n_yes = segs | selectattr('id', 'in', sd.screening) | map(attribute='id') | map('screen_of') | selectattr('normative', 'equalto', 'yes') | list | length %}
+<p>{{ count_pill(segs | length, '段') }} {{ count_pill(cs | length, '筆主張') }}{% if sd.screening %} {{ count_pill(n_yes, '段有規範內容') }}{% endif %}</p>
+<p class="small"><a href="{{ root }}sources.html#{{ w.id }}">來源與授權 →</a></p>
+<h2>目錄</h2>
+<ol class="toc">
+{% for pg in pages %}{% set k = pg.segments | map(attribute='id') | map('claims_n') | sum %}
+<li><a href="{{ root }}{{ pg.url }}">{{ pg.title }}</a>{% if k %} <span class="tiny muted">{{ k }} 筆主張</span>{% endif %}</li>
+{% endfor %}
+</ol>
+</div>
+{% endblock %}
