@@ -68,12 +68,67 @@ def _concepts() -> set[str]:
     return {c["id"] for c in load_json(p)["concepts"]} if p.exists() else set()
 
 
-def check_batch(doc: dict, batch_file: dict | None = None) -> tuple[list[str], list[str], dict]:
+def fill_defaults(doc: dict, base: dict | None = None) -> dict:
+    """Fill the fields a script can derive (tradition, system, provenance) so agents need not write them.
+
+    Agents may omit `tradition`, `system` and `provenance` on each claim (guide §4). Filled in place:
+    tradition/system from the work record; provenance.extraction from the batch id; provenance.curation
+    from the top-level `model` and `date`. When `base` (the extraction a revision patches) is given, a
+    claim with the same id inherits the base claim's provenance (relation "edited"); a new id becomes
+    "curator_added". An explicit provenance written by the agent is kept as is.
+    """
+    work = load_works().get(doc.get("work"), {})
+    base_by = {c.get("id"): c for c in (base or {}).get("claims", [])}
+    model = doc.get("model") or (base or {}).get("model") or "unknown"
+    date = doc.get("date") or (base or {}).get("date") or "unknown"
+    for c in doc.get("claims", []):
+        if not isinstance(c, dict):
+            continue
+        for k in ("tradition", "system"):
+            if k not in c and work.get(k):
+                c[k] = work[k]
+        if "provenance" in c:
+            continue
+        note = c.pop("curation_note_zh", "") or ""
+        if base is not None and c.get("id") in base_by and "provenance" in base_by[c["id"]]:
+            prov = json.loads(json.dumps(base_by[c["id"]]["provenance"]))
+            prov.setdefault("extraction", {})["relation_to_candidates"] = "edited"
+            prov["curation"] = {"by": f"agent:{model}", "date": date, "notes_zh": note}
+        else:
+            prov = {"extraction": {"run_id": "phase3-extract-v1", "unit_id": doc.get("batch_id", ""),
+                                   "candidate_ids": [],
+                                   "relation_to_candidates": "curator_added" if base is not None else "accepted_as_is"},
+                    "curation": {"by": f"agent:{model}", "date": date, "notes_zh": note}}
+        c["provenance"] = prov
+    return doc
+
+
+def _restates(a: str, b: str) -> bool:
+    """True when statement a is (nearly) the principle b itself: ≥ 80 % of a's CJK characters, in
+    order-insensitive bigrams, occur in b. Used to warn about 'consequences' that only restate the rule."""
+    ca = "".join(CJK.findall(a or ""))
+    cb = "".join(CJK.findall(b or ""))
+    if len(ca) < 4:
+        return False
+    big_a = {ca[i:i + 2] for i in range(len(ca) - 1)}
+    big_b = {cb[i:i + 2] for i in range(len(cb) - 1)}
+    o = len(big_a & big_b)
+    return o / len(big_a) >= 0.8 and o / max(len(big_b), 1) >= 0.6
+
+
+MAX_STANCES = 3
+
+
+def check_batch(doc: dict, batch_file: dict | None = None, strict: bool = True) -> tuple[list[str], list[str], dict]:
+    """strict=False (merge of batches written under the older guide) reports the guide-v3.1 rules
+    (stance count, commentary speech act) as warnings instead of errors."""
     from .verify import check_claim, check_interpretation
+    fill_defaults(doc)
     errs: list[str] = []
     warns: list[str] = []
     E = errs.append
     W = warns.append
+    E31 = E if strict else W   # rules added in guide v3.1 (2026-11-26)
     for key in ("batch_id", "work", "segment_ids", "screening", "interpretations", "claims"):
         if key not in doc:
             E(f"top level: missing key {key!r}")
@@ -213,6 +268,26 @@ def check_batch(doc: dict, batch_file: dict | None = None) -> tuple[list[str], l
                 if el["support"]["layer"] in ("tradition_commentary", "scholarly"):
                     E(f"{cid}: {where}: a primary-text reading may not contain {el['support']['layer']} elements — "
                       "put the commentator's reading in its own claim (basis interpretation) or in known_issues_zh")
+        sa_mode = (c.get("speech_act") or {}).get("mode")
+        if rd["basis"] == "interpretation" and sa_mode != "commentary":
+            E31(f"{cid}: reading.basis is interpretation, so speech_act.mode must be 'commentary' and speaker_zh "
+              f"the commentator (e.g. 朱熹), not the root-text speaker (found mode {sa_mode!r})")
+        if rd["basis"] == "primary_text" and sa_mode == "commentary":
+            E31(f"{cid}: a primary-text reading cannot have speech_act.mode 'commentary' — use the root text's own mode")
+        if rd["basis"] == "interpretation":
+            lab = (rd.get("label_zh") or "")
+            spk = ((c.get("speech_act") or {}).get("speaker_zh") or "")
+            if lab and spk and not (set(CJK.findall(lab)) & set(CJK.findall(spk))):
+                W(f"{cid}: speech_act.speaker_zh {spk!r} does not name the commentator of reading.label_zh {lab!r}")
+        if len(c["stances"]) > MAX_STANCES:
+            E31(f"{cid}: {len(c['stances'])} stances — keep the 1–{MAX_STANCES} concepts the text itself is about "
+              "(drop concepts that are only inferred or come from a commentary)")
+        pst = c["principle"]["statement_zh"]
+        for k in ("claimed_consequences", "justifications"):
+            for j, el in enumerate(c.get(k) or []):
+                if _restates(el.get("statement_zh", ""), pst):
+                    W(f"{cid}: {k}[{j}] nearly repeats the whole principle — a {'consequence' if k[0] == 'c' else 'reason'} "
+                      "must add something (what follows / why); otherwise delete it")
         if work.get("layer") == "tradition_commentary" and rd["basis"] != "commentary_work":
             E(f"{cid}: this work is a commentary/catechism — reading.basis must be commentary_work")
     kb.claims.update(batch_claims)
@@ -331,6 +406,10 @@ def apply_patch(base: dict, patch: dict) -> dict:
         list(patch.get("add_interpretations", []))
     if patch.get("model"):
         doc["revised_by"] = patch["model"]
+    rev = {"work": doc.get("work"), "batch_id": doc.get("batch_id"), "model": patch.get("model") or doc.get("model"),
+           "date": patch.get("date") or doc.get("date"),
+           "claims": [c for c in doc["claims"] if isinstance(c, dict) and "provenance" not in c]}
+    fill_defaults(rev, base)
     return doc
 
 

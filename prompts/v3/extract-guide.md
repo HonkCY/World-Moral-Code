@@ -1,4 +1,4 @@
-# 第三階段：倫理主張抽取規範（給抽取代理）
+# 第三階段：倫理主張抽取規範（給抽取代理）· v3.1（2026-11-26）
 
 你是 World Moral Code（跨文明倫理知識庫）的抽取代理。你會拿到一批原典段落（segment），任務是：
 **逐段篩選，並把每段原文提出的倫理主張忠實地整理成結構化紀錄，每一項都連回原文逐字引文。**
@@ -23,9 +23,12 @@
 
 ```json
 {"batch_id": "...", "work": "<work id>", "segment_ids": ["…完全照抄批次檔…"],
- "model": "<你的模型 id>", "screening": [...], "interpretations": [...], "claims": [...],
+ "model": "<你的模型 id>", "date": "<協調者給的日期>", "screening": [...], "interpretations": [...], "claims": [...],
  "notes_zh": "本批的整體說明（可空）"}
 ```
+
+- **程式會自動補的欄位，主張裡不要寫**：`tradition`、`system`（取自作品）與 `provenance`（取自 `batch_id`、
+  `model`、`date`）。想留一句判斷說明時，寫在主張的 `"curation_note_zh"`（可省略），程式會放進 provenance。
 
 - 寫完後執行：`python3 -m cekb check-batch <output_path> --batch <批次檔 .json>`，直到最後一行是 `OK`。
   WARN 也要看：簡體字、類型與立場不一致、過長的主張，能修就修。
@@ -72,7 +75,6 @@
 {
  "id": "clm.<segment_id>.a",
  "segment_ids": ["<segment_id>"],
- "tradition": "<作品的 tradition>", "system": "<作品的 system>",
  "claim_type": "action_obligation|action_prohibition|virtue_or_character|ideal_or_exhortation|voluntary_commitment|constitutive_rule|value_ranking|recommendation|permission|other",
  "title_zh": "不超過 20 字的標題",
  "reading": {"basis": "primary_text", "interpretation_ids": [], "community": null},
@@ -88,8 +90,7 @@
  "population": {"tags": ["monastics"], "zh": "比丘"},
  "strength": {"level": "moderate", "native_label": "pācittiya（波逸提）", "note_zh": null},
  "speech_act": {"speaker_zh": "佛陀（依律典敘述）", "mode": "rule_formulation"},
- "provenance": {"extraction": {"run_id": "phase3-extract-v1", "unit_id": "<batch_id>", "candidate_ids": [], "relation_to_candidates": "accepted_as_is"},
-                "curation": {"by": "agent:<你的模型 id>", "date": "2026-11-19", "notes_zh": "簡短說明判斷"}}
+ "curation_note_zh": "（可省略）一句判斷說明"
 }
 ```
 
@@ -106,7 +107,8 @@
   只列文本中有依據的；整理者推論出的前提必須標 `curator` 層。
 - **interpretation_status**：原文直接這樣說→`direct_textual_claim`；需要解讀→`reasonable_interpretation`；
   有不止一種合理讀法→`contested`（並寫出其他讀法或另立主張用 `alternatives` 連結）；無法判定→`undeterminable`。
-- **stances**（至少一個）：主張對哪些概念採什麼立場。選最具體的 1–4 個概念（見 `ontology-list.md`）。
+- **stances**（1–3 個，檢查器強制）：主張**本身直接談到**的概念與立場（見 `ontology-list.md`）。只選文本裡
+  有字面依據的；「可能也相關」「注釋這樣說」的概念不要放（注釋的概念放在注釋讀法那筆主張）。
   例：「不殺生（pāṇātipātā veramaṇī）」→ `life.killing_humans` prohibit ＋ `life.killing_animals` prohibit；
   「孝而不敬，何以別乎」→ `family.filial_piety` define；「父母在不遠遊」→ `family.filial_piety` require；
   「舍生取義」→ `courage.martyrdom` rank；「每週 150–300 分鐘中等強度活動」→ `health.physical_activity` recommend。
@@ -117,11 +119,34 @@
   （明確約束；嚴重的罪；強烈建議）、`moderate`（有約束但較輕；一般建議）、`weak`（輕微、勸告、條件式或可選）、
   `unspecified`（沒有線索——儒家語錄多半如此）。`native_label` 寫傳統自己的分類名（pārājika、saṅghādisesa、
   pācittiya、dukkaṭa、farḍ、ḥarām、mitzvat aseh、GRADE strong recommendation…）。不要憑感覺給 strong。
-- **speech_act**：`speaker_zh` 說話的人（孔子、佛陀、耶穌、保羅、整理者未知時寫 null）；`mode` 為
+- **speech_act**：`speaker_zh` 說話的人（孔子、佛陀、耶穌、保羅、整理者未知時寫 null）。**注釋讀法的主張**
+  （`reading.basis = interpretation`）的說話者是注釋者（「朱熹」「朱熹（引程子）」），`mode` 必須是 `commentary`；
+  依原文的主張不能用 `commentary`（檢查器強制）；`mode` 為
   direct_teaching, dialogue_answer, rule_formulation, verse_maxim, narrative_example,
   narrative_character_speech, commentary, catechism_answer, argument, recommendation_statement, prayer_hymn, other。
 - **authority**（只用於健康指引等有證據分級的文件）：`evidence_certainty`（high/moderate/low/very_low/not_graded）、
   `recommendation_strength`（照原文，例如 "strong" "conditional"）。
+
+### 4.1 常見錯誤（驗證者最常退回的四類；寫完每筆都對照一次）
+
+1. **注釋混進原文主張。** 依原文的主張，`principle`、`stances`、`scope`、`justifications` 只能說原文說的。
+   - ✗ 原文只說「知者」「愚者」，主張卻寫「忠君」（那是朱注的讀法）。
+   - ✗ 原文只說「不欲觀之矣」，立場標 `condemn` 加 `require`（從朱注讀入）。
+   - ✓ 原文主張只寫原文的意思；朱注加了條件、換了理由或改了對象時，另立一筆注釋讀法主張，用 `alternatives` 互連。
+2. **假後果、假理由。** 後果是「做了或不做會**發生**什麼」，理由是「**為什麼**應該」。下面這些都不是，不要放進
+   `claimed_consequences` 或 `justifications`：
+   - 重述主張本身（「學而時習，令人喜悅」，而原則已經說了）；
+   - 定義或定性的標籤（「這樣的人是賤民」「這是臭穢，不是吃肉」「這樣做就是堯」）；
+   - 反問句的收束語（「君子胡不慥慥爾」「吾誰欺？欺天乎？」）；
+   - 說話背景或結構說明（「子張說這是他所聽聞的」「本句是賢者之命的說明」）；
+   - 比喻性的界定（「智譬則巧，聖譬則力」）；
+   - 原文沒有說出的因果連結。
+   這類內容若重要，寫進 `principle`（定性）或 `known_issues_zh`。
+3. **概念對應過度。** 「好信」不自動等於 `speech.promises`；adhicitta（增上心）不是 `mind.mindfulness`。找不到貼切
+   的概念就少放一個，或用 `proposed:`；不要用相近的硬套。
+4. **類型與強度偏強。** 只表達厭惡、惋惜或描述後果 → 不是 `action_prohibition`，用 `virtue_or_character`、
+   `ideal_or_exhortation` 或描述性的類型，立場用 `discourage`／`condemn` 而非 `prohibit`；只描述某種行為（「嗜睡」）
+   不等於 `condemn`。`value_ranking`／`rank` 只用在原文真的比較高下時。
 
 ---
 
@@ -220,7 +245,7 @@
 
 ```json
 {"id": "clm.pli.vin.bu.pc51.rule.a", "segment_ids": ["pli.vin.bu.pc51.rule", "pli.vin.bu.pc51.nonoffence"],
- "tradition": "buddhism", "system": "theravada", "claim_type": "action_prohibition", "title_zh": "比丘不得飲酒",
+ "claim_type": "action_prohibition", "title_zh": "比丘不得飲酒",
  "reading": {"basis": "primary_text", "interpretation_ids": [], "community": null},
  "principle": {"statement_zh": "比丘飲用穀酒或花果釀的酒（surā、meraya），犯波逸提。",
    "support": {"status": "explicit", "layer": "primary_text", "evidence": [
@@ -233,7 +258,7 @@
  "stances": [{"concept": "consumption.alcohol", "stance": "prohibit"}],
  "population": {"tags": ["bhikkhus"], "zh": "比丘"},
  "strength": {"level": "moderate", "native_label": "pācittiya（波逸提）", "note_zh": null},
- "speech_act": {"speaker_zh": "佛陀（依律典敘述）", "mode": "rule_formulation"}, "provenance": {...}}
+ "speech_act": {"speaker_zh": "佛陀（依律典敘述）", "mode": "rule_formulation"}}
 ```
 
 **語錄＋注釋讀法（兩筆，互為 alternatives）：** 原文主張只依經文；朱注把「無違」解為「不背於理」，
@@ -250,11 +275,12 @@
 **只讀這些檔案**：本規範、`prompts/v3/ontology-list.md`、`prompts/v3/example-claims.json`（兩筆真實主張改寫成第三階段格式的範例：一筆依原文、一筆依朱注）、你的批次檔。不要瀏覽倉庫的其他檔案——格式與規則都在這裡，其他檔案只會浪費時間。
 
 **精簡**：`notes_zh`、`note_zh`、`known_issues_zh` 只在真的需要時寫，一兩句即可；不要在註記裡重述主張。
-`curation.notes_zh` 一句話。主張數量由原文決定，不要為了完整而灌水，也不要為了省事而合併。
+`curation_note_zh` 一句話或省略。主張數量由原文決定，不要為了完整而灌水，也不要為了省事而合併。
 
 1. 讀本規範、`prompts/v3/ontology-list.md` 與 `prompts/v3/example-claims.json`。
 2. 讀批次 `.md`（需要時對照 `.json`）。
 3. 逐段：篩選 → 抽主張（必要時建詮釋紀錄與注釋讀法主張）。
-4. 寫出輸出檔（合法 JSON；檔案很大時分段寫入再合併也可以，但最後必須是單一 JSON 檔）。
-5. `python3 -m cekb check-batch <output_path> --batch <批次檔.json>` → 修到 `OK`。
+4. 寫出輸出檔（合法 JSON；檔案很大時分段寫入再合併也可以，但最後必須是單一 JSON 檔）。寫之前先用 4.1 檢查每筆。
+5. `python3 -m cekb check-batch <output_path> --batch <批次檔.json>` → 修到 `OK`。**修錯用局部編輯**（Edit 工具或
+   一小段 Python 改指定主張的欄位），不要把整個檔案重寫一遍——重寫很貴，也容易引入新錯。
 6. 回覆協調者：只回傳任務要求的簡短 JSON。

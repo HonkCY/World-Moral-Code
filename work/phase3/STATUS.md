@@ -31,6 +31,40 @@ Tools: `python3 -m cekb check-batch|check-screen|apply-patch|check-concept|analy
 - 17:44 INCIDENT: legacy test test_segments_reproducible_from_snapshots rewrote analects/mencius/matthew segment files with phase-1 content only. Fixed the test (temp dir) and corpus.build_segments (merge, never shrink); rebuilt Four Books via curation/phase3/acquire/confucian-four-books/build.py; Bible agent rewrote matthew. Confucian batches that ran check-batch during 17:44–17:50 may have FAILed → rerun failed ones.
 - 17:47 pilot mt-deot.b001 extraction OK (13 claims / 7 segs, good quality, ~23 min). Launched: Judaism (85 batches) wf_1d8f1fc5-453; Pali SN+Iti/Ud/Thag/Thig/Vv/Pv (79) wf_9b0f60a8-c63; Pali AN (65) wf_7951f913-104; Vinaya bu/bi/kd (176) wf_62419843-37b.
 
+- 17:52 Confucian workflow restarted (resume) with the Four Books only (analects, mencius, daxue, zhongyong) —
+  wf_81d6d4cc-38d / task w3xciuhaj. jinsilu, chuanxilu, dizigui, zhuzi-jiaxun, xiaojing, xunzi were still being
+  rewritten by their acquisition agents after batching → rebuild their batches after those groups finish, then run.
+  RULE: only batch works whose acquisition group has finished (journal "result" line).
+- 17:50 Bible screening (201 batches, translation-only display) — wf_20d66e00-e1d.
+- 17:51 commit 511ce86 (foundations + finished corpus groups).
+- 17:57 Bible screening done (yes 1706 / partial 2251 / no 845). Bible extraction batches: CUV excluded from agent input
+  (efficiency + unclear licence of the 1988 revision; still shown to readers); budget 75k, ≤12 'yes' segments per batch
+  → 219 batches. Launched OT wf_07117b47-9a7 (w6v75flpm) and NT+deuterocanon wf_44cb6fd4-1ff (w3ea8gpkf).
+- 17:58 Pali commentary acquisition done (10 works, 4,722 segs; VRI CSCD: non-commercial, attribution). Screening of
+  commentaries + Milindapañha (158 batches) — wf_00ec9020-0ce (wwmkcbmrv). pli-vism (40 segs) not screen-first.
+
+- 18:0x Neo-Confucian extraction (66 batches) wf_070e54d5-ff8 (wx3zuovkp); Xiaojing+Xunzi (54) wf_991316f8-a39 (w93xsi3vw).
+- 18:0x Commentary/Mil screening done (yes 1754 / partial 2069 / no 859). Commentary extraction (424 batches; context = commented
+  sutta, Pali only): wf_d388b688-bb5 (wbgifjfn2: att-dn, att-kp, att-pm, vism, mil), wf_1dd9b8f6-325 (w0niopwgx: att-mn, att-snp),
+  wf_54e9ab3c-e5f (wnr87lnbp: att-an, att-sn, att-dhp).
+- 18:1x Liji: 1703 segs; screening (yes 1024 / partial 545 / no 134); extraction 150 batches wf_050908b6-71e (wha7o1oxq).
+  Liji open items for the user: 〈緇衣〉 uses Wikisource's excavated-text-collated version (5 marked changes); Zheng Xuan
+  commentary absent for 43 chapters (interleaved transcription); Legge (sacred-texts) non-commercial.
+- 18:2x East-Asian Mahāyāna (fanwang, sifen-bhiksu, sifen-bhiksuni, youposai; CBETA CC BY-NC-SA 3.0 TW) 42 batches wf_02a32583-340 (wds5ax0k7).
+- 18:3x Hinduism (gita, manu, apastamba-ds, gautama-ds, yoga-sutra+Vyasa, upanisads tait/isa/brhad5, vidura-niti) 89 batches
+  wf_280d5a8d-c6a (w7y77xo8a). Open: BORI critical-edition e-text licence unclear (Gita, Vidura-nīti); Woods OCR unproofed.
+- 18:3x Christian interpretation: aquinas-st, didache, luther-sc, roman-catechism, wesley, westminster-lc/sc → 78 batches
+  wf_c66a7b95-bd7 (wc1ogorue); chrysostom-matthew screening wf_de397a6d-42c (w984axhmp) → extract after.
+  Open: OCR multi-witness collation (Roman Catechism, Wesley, Chrysostom); CCEL non-commercial; Latin Summa not included
+  (Corpus Thomisticum all rights reserved); Luther German lacks preface/household table.
+- 18:4x Chrysostom extraction 21 batches wf_2d47714a-e01 (wnrazl7dm). Mozi+Hanfeizi 56 batches wf_8618ddff-299 (wa55r5a7y);
+  open: Mei 1929 English PD only in the US (Taiwan protected to 2047).
+- 18:4x Daoism: daodejing(+Wang Bi, Heshang Gong, Legge), ganying, gongguoge, liaofan, yinzhiwen → 32 batches wf_85976409-ec0
+  (w3wb4vpq6); zhuangzi screening wf_160cb115-1d3 (w7lrf1636) → extract after. Open: Cheng Xuanying sub-commentary not
+  included; Legge (sacred-texts) non-commercial; 了凡四訓 syncretic, filed under daojiao.
+- Pending tools: proposals.js (after extraction), analyze.js, terms.js, topics.js, overviews.js, audit.js (+ audit_sample.py).
+  progress: python3 curation/phase3/progress.py [--check]
+
 ## Decisions (keep)
 
 - Comparison unit = registry entity with `comparison_system: true` (Theravāda, East-Asian Mahāyāna,
@@ -59,3 +93,14 @@ Tools: `python3 -m cekb check-batch|check-screen|apply-patch|check-concept|analy
 
 - Google Drive concept link requires sign-in; used the uploaded copy (same title, 2026-11-08 + 11-10).
 - Phase-1 open decisions still open (type policy for definitions, Matthew base text, licensing of a public dataset, human-review sampling).
+
+## 2026-11-26 extraction guide v3.1
+
+- Measured on 384 extracted / 203 verified batches: 65 % ok, 34 % minor, 0.7 % major; top issues = commentary leaking into
+  primary-text claims (stances/principle/speaker), false consequences/reasons, over-mapped concepts, too-strong types.
+  Extract agent ≈ 75k output + 1.06M cache-read per batch; verify (Sonnet) ≈ 3–4k, revise ≈ 6k → extraction dominates.
+- Changes: guide §4.1 (common errors with negative examples); stances 1–3 (was 1–4); commentary-reading claims must use
+  speech_act.mode commentary (primary-text claims must not); tradition/system/provenance filled by
+  `check3.fill_defaults` (also in apply-patch: edited / curator_added); agents fix check failures by local edits.
+- New rules are ERRORS for agents (CLI check-batch) and WARNINGS in merge/progress (`strict=False`), so batches written
+  under v3.0 still merge. Old guide: scratchpad backup only; git history has it.
