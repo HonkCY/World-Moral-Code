@@ -6,6 +6,13 @@
 倉庫：`/run/media/honk/Data/SideProjects/world-moral-code`。只讀：`prompts/v3/extract-guide.md`（規則以它為準）、
 `prompts/v3/ontology-list.md`、`prompts/v3/example-claims.json`、你的批次檔、抽取結果與驗證意見。不要瀏覽其他檔案。
 
+## 立場（stances）的小問題可以延後
+
+立場只是粗分類，之後逐概念分析時會再校正。驗證者對 `stances` 的 **minor** 意見：
+- 一眼就能改對的（刪掉沒有字面依據的概念、依 `ontology-list.md` 的 ▸ 邊界說明換成正確概念）→ 改，`fixed`。
+- 需要斟酌才能決定的 → 不改，`action: "deferred"`，`note_zh` 寫「立場留待逐概念分析」。不要為它花時間查證。
+`stances` 的 **major** 意見、以及其他欄位的意見，照常逐條處理。
+
 ## 輸入
 
 - 批次檔 `work/phase3/batches/<work>/<batch>.md`／`.json`
@@ -43,7 +50,7 @@ python3 -m cekb check-batch runs/phase3/revise/<work>/<batch>.json --batch work/
 
 ```json
 {"batch_id": "...", "model": "<你的模型 id>", "date": "<協調者給的日期>",
- "resolutions": [{"claim_id": "...", "issue": 0, "action": "fixed|rejected|partly_fixed", "note_zh": "怎麼改，或為何不改"}],
+ "resolutions": [{"claim_id": "...", "issue": 0, "action": "fixed|rejected|partly_fixed|deferred", "note_zh": "怎麼改，或為何不改"}],
  "missing": [{"segment_id": "...", "action": "added|rejected", "claim_id": "新主張 id 或 null", "note_zh": "..."}],
  "screening": [{"segment_id": "...", "action": "fixed|rejected", "note_zh": "..."}],
  "removed_claims": [{"claim_id": "...", "note_zh": "..."}]}

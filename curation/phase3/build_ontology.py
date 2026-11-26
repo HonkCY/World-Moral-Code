@@ -20,6 +20,7 @@ Design
   merged (see `concept_proposals` in claims).
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -420,6 +421,18 @@ def main():
         for cid, zh, en, df in items:
             concepts.append({"id": f"{dom}.{cid}", "domain": dom, "label_zh": zh, "label_en": en,
                              "definition_zh": df or None, "origin": "reference-v1"})
+    pm = OUT / "proposal-map.json"
+    if pm.exists():
+        for nc in json.loads(pm.read_text(encoding="utf-8")).get("new_concepts", []):
+            assert nc["domain"] in known, nc
+            concepts.append({"id": nc["id"], "domain": nc["domain"], "label_zh": nc["label_zh"],
+                             "label_en": nc.get("label_en", ""), "definition_zh": nc.get("definition_zh"),
+                             "origin": "proposals-v1"})
+    sys.path.insert(0, str(Path(__file__).parent))
+    from scope_notes import SCOPE_NOTES
+    for c in concepts:
+        if c["id"] in SCOPE_NOTES:
+            c["scope_note_zh"] = SCOPE_NOTES[c["id"]]
     ids = [c["id"] for c in concepts]
     assert len(ids) == len(set(ids))
     note = ("Reference ontology for World Moral Code phase 3 (curation/phase3/build_ontology.py). "

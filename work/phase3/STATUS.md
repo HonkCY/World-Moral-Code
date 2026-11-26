@@ -104,3 +104,7 @@ Tools: `python3 -m cekb check-batch|check-screen|apply-patch|check-concept|analy
   `check3.fill_defaults` (also in apply-patch: edited / curator_added); agents fix check failures by local edits.
 - New rules are ERRORS for agents (CLI check-batch) and WARNINGS in merge/progress (`strict=False`), so batches written
   under v3.0 still merge. Old guide: scratchpad backup only; git history has it.
+- Trial v3.1 (8 batches re-extracted to runs/phase3/trial-v31, not merged): ok 56 % → 64 %, chars/claim −21 %,
+  speaker issues 8 → 0; stance-fit issues unchanged (29 → 33) → added boundary notes (▸) for the 38 most mis-assigned
+  concepts (curation/phase3/scope_notes.py → concepts.json scope_note_zh + ontology-list.md) and a `define` note;
+  revise agents may mark stance-only minor findings `deferred` (re-examined in per-concept analysis).
