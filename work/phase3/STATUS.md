@@ -108,3 +108,7 @@ Tools: `python3 -m cekb check-batch|check-screen|apply-patch|check-concept|analy
   speaker issues 8 → 0; stance-fit issues unchanged (29 → 33) → added boundary notes (▸) for the 38 most mis-assigned
   concepts (curation/phase3/scope_notes.py → concepts.json scope_note_zh + ontology-list.md) and a `define` note;
   revise agents may mark stance-only minor findings `deferred` (re-examined in per-concept analysis).
+- 2026-11-26 run wf_0e7c08e8-7b6 (Pali, 55→59 %): 34 new extractions under v3.1 + notes, 62 verifications of v3.0
+  extractions, 0 revisions. LESSON: the workflow scheduler runs earlier stages first (all extract, then verify, then
+  revise), so ordering the batch list does not prioritise revise-only batches. Under a tight budget, run revise-only
+  batches in their own workflow. The 34 v3.1 extractions are not verified yet (no quality data for the notes).
