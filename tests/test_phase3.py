@@ -137,6 +137,39 @@ class BatchChecks(unittest.TestCase):
         d["claims"][0]["principle"]["support"]["layer"] = "translation"
         self.assertTrue(any("explicit" in e for e in self.errs(d)))
 
+    def test_v31_auto_fields_are_filled(self):
+        d = copy.deepcopy(self.doc)
+        d["model"], d["date"] = "m-test", "2026-11-26"
+        for k in ("provenance", "tradition", "system"):
+            d["claims"][0].pop(k, None)
+        d["claims"][0]["curation_note_zh"] = "說明"
+        self.assertEqual(self.errs(d), [])
+        c = d["claims"][0]
+        self.assertEqual(c["provenance"]["extraction"]["unit_id"], "test.b001")
+        self.assertEqual(c["provenance"]["curation"], {"by": "agent:m-test", "date": "2026-11-26", "notes_zh": "說明"})
+        self.assertEqual(c["system"], KB.works["analects"]["system"])
+
+    def test_v31_stance_cap_and_commentary_mode(self):
+        d = copy.deepcopy(self.doc)
+        d["claims"][0]["stances"] = [{"concept": "family.filial_piety", "stance": "require"}] * 4
+        d["claims"][0]["speech_act"]["mode"] = "commentary"
+        e = self.errs(d)
+        self.assertTrue(any("4 stances" in x for x in e))
+        self.assertTrue(any("cannot have speech_act.mode 'commentary'" in x for x in e))
+        lenient = check3.check_batch(copy.deepcopy(d), strict=False)
+        self.assertFalse(any("stances" in x or "commentary" in x for x in lenient[0]))
+        self.assertTrue(any("4 stances" in x for x in lenient[1]))
+
+    def test_v31_patch_fills_provenance(self):
+        base = copy.deepcopy(self.doc)
+        rep = copy.deepcopy(base["claims"][0]); rep.pop("provenance")
+        add = copy.deepcopy(base["claims"][0]); add.pop("provenance"); add["id"] = add["id"][:-1] + "z"
+        out = check3.apply_patch(base, {"model": "m-rev", "date": "2026-11-26", "replace_claims": [rep], "add_claims": [add]})
+        self.assertEqual(out["claims"][0]["provenance"]["extraction"]["relation_to_candidates"], "edited")
+        self.assertEqual(out["claims"][0]["provenance"]["extraction"]["run_id"], "test")
+        self.assertEqual(out["claims"][1]["provenance"]["extraction"]["relation_to_candidates"], "curator_added")
+        self.assertEqual(out["claims"][1]["provenance"]["curation"]["by"], "agent:m-rev")
+
     def test_patch_replaces_adds_removes(self):
         base = copy.deepcopy(self.doc)
         c2 = _claim_for(self.seg, "b")

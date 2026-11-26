@@ -17,7 +17,7 @@
 1. 補丁 `runs/phase3/revise/<work>/<batch>.patch.json`：
 
 ```json
-{"batch_id": "...", "model": "<你的模型 id>",
+{"batch_id": "...", "model": "<你的模型 id>", "date": "<協調者給的日期>",
  "replace_claims": [ 完整的修改後主張紀錄（id 不變） ],
  "add_claims": [ 驗證者指出的遺漏且成立的新主張（id 用該段下一個未用的字母） ],
  "remove_claims": [ "要刪除的主張 id（重複、或根本不是文本的主張）" ],
@@ -25,8 +25,12 @@
  "add_interpretations": [], "replace_interpretations": [], "remove_interpretations": []}
 ```
 
-   - 修改的主張：`provenance.extraction.relation_to_candidates` 改為 `"edited"`，`provenance.curation.notes_zh`
-     末尾加一句「修訂：…」。新增的主張用 `"curator_added"`。沒有要改的類別就給空陣列。
+   - 修改或新增的主張**不要寫** `provenance`、`tradition`、`system`：apply-patch 會自動補（修改的沿用原主張的
+     provenance 並標 `"edited"`，新增的標 `"curator_added"`）。判斷說明寫在 `"curation_note_zh": "修訂：…"`。
+     沒有要改的類別就給空陣列。
+   - 抽取規範已更新到 v3.1（立場最多 3 個；注釋讀法的主張 `speech_act.mode` 必須是 `commentary`；見
+     extract-guide 4.1 的常見錯誤）。check-batch 若在**驗證者沒點名**的主張報這類錯，也一併修，放進
+     `replace_claims`，並在處理紀錄註明「v3.1 規則」。
 2. 套用補丁產生完整的修訂批次並檢查：
 
 ```
@@ -38,7 +42,7 @@ python3 -m cekb check-batch runs/phase3/revise/<work>/<batch>.json --batch work/
 3. 處理紀錄 `runs/phase3/revise/<work>/<batch>.resolutions.json`：
 
 ```json
-{"batch_id": "...", "model": "<你的模型 id>",
+{"batch_id": "...", "model": "<你的模型 id>", "date": "<協調者給的日期>",
  "resolutions": [{"claim_id": "...", "issue": 0, "action": "fixed|rejected|partly_fixed", "note_zh": "怎麼改，或為何不改"}],
  "missing": [{"segment_id": "...", "action": "added|rejected", "claim_id": "新主張 id 或 null", "note_zh": "..."}],
  "screening": [{"segment_id": "...", "action": "fixed|rejected", "note_zh": "..."}],

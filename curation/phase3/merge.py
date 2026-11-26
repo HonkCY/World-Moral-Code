@@ -35,6 +35,36 @@ def _read(p: Path):
         return None
 
 
+def _proposal_map() -> dict:
+    p = DATA / "ontology" / "proposal-map.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("map", {}) if p.exists() else {}
+
+
+PMAP = _proposal_map()
+
+
+def _remap(c: dict) -> dict:
+    """Rewrite proposed:<label> stances through the consolidation map (raw outputs keep the proposal)."""
+    if not PMAP or not any(st["concept"].startswith("proposed:") for st in c.get("stances", [])):
+        return c
+    c = dict(c)
+    out, seen = [], set()
+    for st in c["stances"]:
+        st = dict(st)
+        tgt = PMAP.get(st["concept"])
+        if tgt:
+            note = f"（抽取時提議的概念「{st['concept'].split(':', 1)[1]}」，整合後歸入此概念）"
+            st["note_zh"] = (st.get("note_zh", "") + note) if st.get("note_zh") else note
+            st["concept"] = tgt
+        k = (st["concept"], st["stance"])
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(st)
+    c["stances"] = out
+    return c
+
+
 def merge_work(wid: str, batches: list[dict], report: dict) -> dict:
     claims, interps, screening = [], [], []
     vlog: dict = {}
@@ -47,7 +77,7 @@ def merge_work(wid: str, batches: list[dict], report: dict) -> dict:
             doc = _read(RUNS / kind / wid / f"{bid}.json")
             if doc is None:
                 continue
-            errs, _warns, _ = check_batch(doc, bfile)
+            errs, _warns, _ = check_batch(doc, bfile, strict=False)
             if errs:
                 report.setdefault("failed", []).append({"batch": bid, "stage": kind, "errors": errs[:20], "n_errors": len(errs)})
                 continue
@@ -92,7 +122,7 @@ def merge_work(wid: str, batches: list[dict], report: dict) -> dict:
                                "note_zh": "驗證者提出的重大意見被修訂者以理由駁回，見處理紀錄"}
                 else:
                     verdict = {"verdict": "revised" if source == "revise" else "flagged", "issues": len(issues)}
-            c = dict(c)
+            c = _remap(dict(c))
             c["provenance"] = dict(c["provenance"])
             c["provenance"]["verification"] = {"by": f"agent:{vmodel}", "date": ver.get("date", "2026-11-19"), **verdict}
             claims.append(c)
