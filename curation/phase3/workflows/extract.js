@@ -13,9 +13,12 @@ const REPO = '/run/media/honk/Data/SideProjects/world-moral-code'
 const DATE = (args && args.date) || '2026-11-19'
 const EFF = (args && args.effort) || {}   // e.g. {extract:'medium', verify:'low', revise:'medium'}
 const eff = k => (EFF[k] ? { effort: EFF[k] } : {})
+const OUT = (args && args.out) || 'runs/phase3'   // trial runs write elsewhere, e.g. runs/phase3/trial-v31
 const pad = n => String(n).padStart(3, '0')
 // args.works: { work: [first, last] } expands to <work>.b<first>..<work>.b<last> (full pipeline)
-const BATCHES = (args && args.batches) || Object.entries((args && args.works) || {}).flatMap(([w, r]) => {
+// args.sets: [{need:[...], works:{work:[n,...]}}] — compact explicit lists, run in the given order
+const fromSets = sets => sets.flatMap(st => Object.entries(st.works).flatMap(([w, ns]) => ns.map(n => ({ work: w, batch_id: `${w}.b${pad(n)}`, need: st.need }))))
+const BATCHES = (args && args.sets && fromSets(args.sets)) || (args && args.batches) || Object.entries((args && args.works) || {}).flatMap(([w, r]) => {
   const out = []; for (let i = r[0]; i <= r[1]; i++) { const id = `${w}.b${pad(i)}`; if ((args.done || []).includes(id)) continue; out.push({ work: w, batch_id: id, need: (args.extracted || []).includes(id) ? ['verify', 'revise'] : ['extract', 'verify', 'revise'] }) }; return out })
 
 const X_SCHEMA = { type: 'object', properties: {
@@ -35,10 +38,10 @@ const R_SCHEMA = { type: 'object', properties: {
 const paths = b => ({
   bjson: `work/phase3/batches/${b.work}/${b.batch_id}.json`,
   bmd: `work/phase3/batches/${b.work}/${b.batch_id}.md`,
-  xout: `runs/phase3/extract/${b.work}/${b.batch_id}.json`,
-  vout: `runs/phase3/verify/${b.work}/${b.batch_id}.json`,
-  rout: `runs/phase3/revise/${b.work}/${b.batch_id}.json`,
-  rres: `runs/phase3/revise/${b.work}/${b.batch_id}.resolutions.json`,
+  xout: `${OUT}/extract/${b.work}/${b.batch_id}.json`,
+  vout: `${OUT}/verify/${b.work}/${b.batch_id}.json`,
+  rout: `${OUT}/revise/${b.work}/${b.batch_id}.json`,
+  rres: `${OUT}/revise/${b.work}/${b.batch_id}.resolutions.json`,
 })
 
 const extract = b => {
@@ -47,7 +50,7 @@ const extract = b => {
   return agent(
 `You are an extraction agent for World Moral Code (phase 3). Date: ${DATE}. Repository: ${REPO} — cd there first.
 1. Read ${REPO}/prompts/v3/extract-guide.md completely (your contract), ${REPO}/prompts/v3/ontology-list.md and ${REPO}/prompts/v3/example-claims.json. Do not browse any other repository file.
-2. Read the batch ${REPO}/${p.bmd} (use ${REPO}/${p.bjson} for exact ids/text when needed).
+2. Read the batch ${REPO}/${p.bmd} (use ${REPO}/${p.bjson} for exact ids/text when needed). Write your output ONLY to the path given below, even if the batch file names another output_path.
 3. Screen every segment and extract every normative claim as the guide specifies. Write the output JSON to ${REPO}/${p.xout} (create the directory). Top-level "model" = your model id and "date" = "${DATE}"; do NOT write tradition/system/provenance on claims (filled automatically).
 4. Run: python3 -m cekb check-batch ${p.xout} --batch ${p.bjson}  — fix every ERROR (and reasonable WARNs) until the last line is OK.
 ${(args && args.note) ? 'Scope note from the coordinator: ' + args.note + '\n' : ''}Faithfulness first: never add meaning the quotes do not carry; never invent reasons, consequences, premises or exceptions.
@@ -78,7 +81,7 @@ const revise = (v, b) => {
 `You are a revision agent for World Moral Code (phase 3). Date: ${DATE}. Repository: ${REPO} — cd there first.
 1. Read ${REPO}/prompts/v3/revise-guide.md (your contract), ${REPO}/prompts/v3/extract-guide.md, ${REPO}/prompts/v3/ontology-list.md and ${REPO}/prompts/v3/example-claims.json. Do not browse other repository files.
 2. Inputs: batch ${REPO}/${p.bmd} (+ ${p.bjson}); extraction ${REPO}/${p.xout} (DO NOT modify it); findings ${REPO}/${p.vout}.
-3. Resolve every finding against the source text (fix if right, reject with a reason if wrong; add missing claims that are real). Write ONLY the changes as a patch (with "model" = your model id, "date" = "${DATE}") to ${REPO}/runs/phase3/revise/${b.work}/${b.batch_id}.patch.json, apply it with python3 -m cekb apply-patch ${p.xout} runs/phase3/revise/${b.work}/${b.batch_id}.patch.json ${p.rout}, and write the resolutions to ${REPO}/${p.rres}.
+3. Resolve every finding against the source text (fix if right, reject with a reason if wrong; add missing claims that are real). Write ONLY the changes as a patch (with "model" = your model id, "date" = "${DATE}") to ${REPO}/${OUT}/revise/${b.work}/${b.batch_id}.patch.json, apply it with python3 -m cekb apply-patch ${p.xout} ${OUT}/revise/${b.work}/${b.batch_id}.patch.json ${p.rout}, and write the resolutions to ${REPO}/${p.rres}.
 4. Run: python3 -m cekb check-batch ${p.rout} --batch ${p.bjson} until the last line is OK (fix the patch and re-apply as needed).
 Return the JSON object: batch_id, fixed, rejected, added, removed, check ("OK" only if the last run printed OK).`,
     { label: `r:${b.batch_id}`, phase: 'Revise', schema: R_SCHEMA, ...eff('revise') }).then(r => r && { ...r, verify: v })
