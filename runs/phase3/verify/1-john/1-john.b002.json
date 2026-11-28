@@ -1,0 +1,189 @@
+{
+ "batch_id": "1-john.b002",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "多數主張大致忠實，但有若干問題：5.01-05.a 把「憑據」與原則混寫；5.01-05.c 的原則是「受到肯定」，屬抽取者的推論，且與後果重疊；5.13-17.a 把條件句當成「後果」並標 praise 祈禱；5.13-17.c 的類型與立場過強；5.18-21.b 強度標 strong 缺乏文本依據。5.06-12 與 5.18-21 另有漏抽。",
+ "claims": [
+  {
+   "claim_id": "clm.1-john.05.01-05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 5:1 說愛生者者也愛所生者，5:2 說愛上帝並行誡命是「知道愛上帝兒女」的標準。兩者合併成一筆，且 5:1 未明示「那生者」是上帝（5:1 前半才說從上帝生），補〔他〕不精確。",
+     "suggestion_zh": "拆成兩筆或明確標示：愛父者也愛所生者；以愛上帝並守誡命為辨識愛兒女的標準。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.benevolence 並非原文所談，原文是愛上帝與愛信徒（弟兄之愛）的連帶，define 也過度。",
+     "suggestion_zh": "改用 community.religious_community 或 proposed:愛上帝的兒女；方向用 require/define 需謹慎。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.01-05.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「凡從上帝而生的都勝過世界」（5:4 的 ὅτι）與「誡命不沉重」相連，抽取者把它當作理由並標 kind other，連結可接受，但 5:4 的 ὅτι 是否為 5:3b 的理由是詮釋。",
+     "suggestion_zh": "support 標 interpretive，或寫入 known_issues_zh。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「他的誡命並不沉重」是描述而非規範，與「愛上帝就是守誡命」混在一筆。",
+     "suggestion_zh": "可保留，但 known_issues_zh 註明後半是描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.01-05.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原則寫「信耶穌是基督、是上帝兒子的信，受到肯定」，原文並無讚揚信的命令，是抽取者的推論；且 claim 的 principle 與 consequence、assumption 重述同一資料。",
+     "suggestion_zh": "改寫為原文所述：信耶穌是上帝兒子者勝過世界、從上帝而生；principle 的 support 與 stance 保守處理，或標 contested。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「勝過世界」是對信者的定性（5:5 反問句），不一定是做了會發生的後果。",
+     "suggestion_zh": "改放 principle 或 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 是正見，用於基督論信仰屬過度套用。",
+     "suggestion_zh": "改用 worship.devotion 或 proposed:信耶穌是基督。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.06-12.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 套用過度，原文談的是不信上帝的見證。",
+     "suggestion_zh": "改用 worship.devotion 的 condemn 或 proposed:。"
+    },
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "5:11 的見證內容被放成假設，更像是主張的內容或理由。",
+     "suggestion_zh": "改放 justifications 或維持但註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.13-17.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "兩條「後果」只是 5:14、5:15 條件句本身的重述，與 principle 重複，違反 4.1 第 2 點（重述主張本身）。",
+     "suggestion_zh": "移除，或只保留「上帝垂聽」於 principle。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "worship.prayer praise 無依據：原文是陳述確信（παρρησία），不是讚揚祈禱。",
+     "suggestion_zh": "改為 recommend 並降低或標 interpretive，或改用 define／其他；claim_type 'other' 亦宜重考。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "5:13 的對象「信上帝兒子之名的人」，但 5:14 的「我們」才是祈求者；conditions 寫「知道他聽所求」把 5:15 的推論當作適用條件。",
+     "suggestion_zh": "conditions 只寫按旨意祈求。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.13-17.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "δώσει 的主詞（上帝）在英譯中明說，原文可讀為上帝；若寫成「將獲賜生命」未保留代求者與受賜者的關係（人祈求、上帝賜給弟兄）。",
+     "suggestion_zh": "說明是祈求者祈求後，上帝賜生命給他。"
+    },
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「不說要為它祈求」寫成例外合理，但 known_issues_zh 的「不是禁止代求」有所判斷，應標 interpretive。",
+     "suggestion_zh": "維持並標註讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.13-17.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "major",
+     "problem_zh": "5:17 是對不義的定性（不義是罪）及有不至死之罪的描述，不是行為義務；claim_type virtue_or_character 加 condemn 偏強，且概念 proposed:犯罪 可能與既有概念重疊。",
+     "suggestion_zh": "改為 define 立場（界定罪），claim_type 用 other 或 virtue_or_character 加 define；檢查是否有更貼切概念（如 repair.* 或 meta.*）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.18-21.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文是品格陳述（οὐχ ἁμαρτάνει），標 condemn 犯罪方向錯：它是描述從上帝生者不犯罪，不是譴責。",
+     "suggestion_zh": "改用 praise 或 define，或標 contested（與 1:8 的張力可記入 known_issues_zh）。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文同句還說「從上帝生的保守他，那惡者也不能害他」，被省略，後者是理由／後果。",
+     "suggestion_zh": "補 claimed_consequences 或 justifications：被保守、惡者不觸及。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-john.05.18-21.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 的理由「命令式」不是文本給的分量，違反強度規則（不憑感覺）。",
+     "suggestion_zh": "改 unspecified。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「保守自己遠離偶像」是勸勉，action_prohibition 可，但「εἴδωλα」範圍（實物或假神）未說明。",
+     "suggestion_zh": "known_issues_zh 註明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "1-john.05.18-21",
+   "what_zh": "5:18 後半：從上帝生的被保守，惡者不能觸及他（可併入 5.18-21.a 的後果／理由）。",
+   "quote": "ἀλλʼ ὁ γεννηθεὶς ἐκ τοῦ θεοῦ τηρεῖ αὐτόν, καὶ ὁ πονηρὸς οὐχ ἅπτεται αὐτοῦ."
+  },
+  {
+   "segment_id": "1-john.05.06-12",
+   "what_zh": "5:12 有子者有生命、無子者無生命，是有後果的規範性陳述，篩選說「未另改寫」但可抽為一筆後果／立場。",
+   "quote": "ὁ ἔχων τὸν υἱὸν ἔχει τὴν ζωήν· ὁ μὴ ἔχων τὸν υἱὸν τοῦ θεοῦ τὴν ζωὴν οὐκ ἔχει."
+  }
+ ],
+ "screening": []
+}

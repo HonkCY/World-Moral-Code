@@ -23,6 +23,7 @@
 {% macro quote(ev) -%}
 {% set seg = kb.segments.get(ev.segment_id) if ev.segment_id else None %}
 <blockquote class="quote"{% if seg %} lang="{{ (seg.texts | selectattr('role','equalto', ev.role or 'original') | map(attribute='lang') | first) or '' }}"{% endif %}>{{ ev.quote }}<span class="src">{% if seg %}{{ seg.label_zh or seg.label }}・{{ {'original':'原文','translation':'譯文','commentary':'注釋'}.get(ev.role or 'original') }}{% elif ev.interpretation_id %}{{ (kb.interpretations.get(ev.interpretation_id) or {}).get('reading_label_zh', '注釋') }}{% endif %}</span></blockquote>
+{% for label, lang, text in parallel_for_quote(ev) %}<div class="par-tr" lang="{{ lang }}"><span class="tlab">同一行的譯文・{{ label }}</span>{{ text }}</div>{% endfor %}
 {%- endmacro %}
 
 {% macro support_line(sup) -%}

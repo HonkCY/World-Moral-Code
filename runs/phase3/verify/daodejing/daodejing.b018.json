@@ -1,0 +1,405 @@
+{
+ "batch_id": "daodejing.b018",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但有數處層級與歸屬問題：61.a 把類比寫成理由並過度普遍化；62.a 把「道為天下貴」與引文層級處理不當；63.d 把「不為大」併入主張；64.b 將經文與注釋式界定混合；64.c 的主張過短。另有少數條目的 stance、類型和 population 不精確。",
+ "claims": [
+  {
+   "claim_id": "clm.daodejing.61.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「大者宜為下」才是明確規範；「大國與小國相交宜處下」把小國也當成同等被要求，與「大者宜為下」的重點不同。",
+     "suggestion_zh": "改為「大國宜自處於下；大國以下小國則取小國，小國以下大國則取大國」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "牝以靜勝牡、以靜為下是類比，標為理由可，但「兩者各得其所欲」已放在後果，兩處引文重疊。",
+     "suggestion_zh": "後果引文只用「大國以下小國，則取小國」等句。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.61.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "王弼注「唯修卑下」，未明說「大國尤其宜為下」，後半是引用經文。",
+     "suggestion_zh": "只寫注文意思：大小國皆修卑下；並註明大國修下才能令天下歸之。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.61.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不逆細微」的主詞是治理者或所治之事不清，〔者〕的補字推定了對象。",
+     "suggestion_zh": "保留原文措辭，不補〔者〕，並在 known_issues 說明主語未明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.61.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「兼併小國而牧畜之」是河上公對「取」的解讀，與 61.d 其他處「以義相取」並列，語氣上互相拉扯；後果與規範的意思需另標示。",
+     "suggestion_zh": "在 known_issues 註明河上公以兼併解「取」，與原文及王弼的歸附說不同。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.62.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把「立天子、置三公時獻璧馬不如進道」寫成價值排序並加上「道為天下所貴」，但原文「故為天下貴」是對道的描述；且「坐進此道」可能指向天子進獻教導，並非一般人。population 標 all_people 過廣。",
+     "suggestion_zh": "說明對象為天子、三公即位時；population 改為 rulers 或 null。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「不曰以求得，有罪以免邪」是反問，譯文才說明可求得；寫成實質理由略強。",
+     "suggestion_zh": "註明為反問句，語義依譯文。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.62.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「人之不善，何棄之有？」的主語，Legge 譯為道不拋棄不善者；抽取者採「勸人不棄」，卻用 primary_text、direct 之外的 contested 並標 recommend，將描述道之性質讀成人的規範，增添了意思。",
+     "suggestion_zh": "principle 保留反問，主語標為未定，或以「道不棄不善者」為主讀，並另列另一讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.62.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "王弼是說立天子置三公是「為道」，把它說成「尊重位與人是為了道」勉強可通，但「珍寶璧馬比不上進道」重複經文。",
+     "suggestion_zh": "簡化為注文獨有的解釋。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.62.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不善當保道以免放」被標為 recommend 且 scope 為 all_people，但注文只對不善者。",
+     "suggestion_zh": "population 改為不善者，stance 可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.62.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.62.f",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "河上公只是描述不善人遭患時自知悔卑下，並非勸人如此；寫成 virtue 並標 praise 把描述當成讚揚。",
+     "suggestion_zh": "改為描述性類型，stance 去除 praise，或不立為規範主張。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.62.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.62.h",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「道可為天下所貴」是描述而非規範，stance praise meta.supreme_principle 對應過度。",
+     "suggestion_zh": "說明為對道之價值的陳述，概念可用 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「恬淡為味」的概念來自王弼注，不屬原文主張；原文只說「味無味」。",
+     "suggestion_zh": "stances 只留無為，移除恬淡為味。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「大小多少」只有四字，引文不含動詞；「把小看作大」是 Legge 譯文之讀法，非原文，且證據層應為 translation。",
+     "suggestion_zh": "support 層級標 translation，並加 known_issues 說明原文無動詞。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies 概念只選一項，宜加 relationships.forgiveness 或 retaliation 較貼切。",
+     "suggestion_zh": "加 relationships.retaliation 立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「聖人終不為大」併入「圖難於易」主張，兩者主題不同，且後果「故能成其大」是聖人的陳述。",
+     "suggestion_zh": "拆為兩筆，或說明合併理由。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "support",
+     "severity": "minor",
+     "problem_zh": "原則標 interpretive 但 layer 為 primary_text 且原文為陳述，合理；但 claim_type recommendation 與 recommend 偏強。",
+     "suggestion_zh": "改為 discourage。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「多易必多難」「聖人猶難之」，寫成「不輕視事情的難處」為推論。",
+     "suggestion_zh": "principle 貼近原文：多把事看得容易必多遇難；聖人猶以為難。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.63.h",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.punishment recommend 把「天下所欲誅」讀入，王弼並未建議刑罰。",
+     "suggestion_zh": "移除 justice.punishment。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.63.j",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.63.k",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.63.l",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "outcome_type 標 worldly_benefit 但 direction if_violated，欲大反小是損害。",
+     "suggestion_zh": "改為 worldly_harm。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.63.m",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.63.n",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.63.o",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不敢造為」與「聖人無為」合寫，stance 為 praise 但原文為描述聖人。",
+     "suggestion_zh": "可保留，但說明為對聖人的描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.64.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「聖人無執」過短，缺「為者敗之，執者失之」的論據。",
+     "suggestion_zh": "principle 補入。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.64.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.j",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.k",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.l",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.m",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.n",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.o",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.poor praise 與 knowledge.teaching 是注文描述聖人，配合度尚可，但「praise」略強。",
+     "suggestion_zh": "保留，標明為描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.64.p",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.q",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.r",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.64.s",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "daodejing.62",
+   "what_zh": "「美言可以市，尊行可以加人」作為道的價值，未另立主張，可接受。",
+   "quote": "美言可以市，尊行可以加人。"
+  }
+ ],
+ "screening": []
+}

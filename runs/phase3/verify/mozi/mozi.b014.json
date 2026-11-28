@@ -1,0 +1,202 @@
+{
+ "batch_id": "mozi.b014",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "主幹（兼愛、仁人興利除害、士君子當務兼愛）大致忠實。主要問題：15.02 與 15.07 把兼愛寫成僅適用於特定對象或標為 recommend；15.06 的武王兩筆以敘事語句硬抽成規範、立場過度；15.03/15.05 的互惠後果被標成 if_violated 有誤並與兼愛讀法混淆；15.01.b 的概念與標題有偏差；15.04 篩選為 no 可接受。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.15.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "原文只對「仁人」說，標成 all_people 擴大了對象。",
+     "suggestion_zh": "population 改為不特定或另行說明，並在 known_issues 註明僅言仁人。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.public_good 是「公共事務與公益」，與「興天下之利、除天下之害」只是近似；meta.supreme_principle 也非原文字面。",
+     "suggestion_zh": "保留一個最貼切者，或用 proposed:興利除害。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 說「仁者譴責不相愛」，引文拼接了四處，但並未說明「只愛己國己家己身」才是被譴責的核心，易讀成泛指所有不相愛。",
+     "suggestion_zh": "保持現有表述但強調「偏愛己方而不愛他人」，並以單一引文支持。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.benevolence 並非原文字面；claim_type 用 virtue_or_character 而實際是譴責偏私之愛。",
+     "suggestion_zh": "只保留 meta.universality condemn，或補 proposed:兼愛。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "兩筆後果的 direction 為 unspecified，實為 if_violated（不相愛則發生）。",
+     "suggestion_zh": "改為 if_violated。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.public_service 與原文無字面依據；強度用 recommend 偏弱，原文是要用此法「易之」。",
+     "suggestion_zh": "刪除 community.public_service，以 meta.universality 為主，立場可用 require 或 recommend 並註明。"
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「仁者譽之」是評價，可作為 praise 依據，未列入。",
+     "suggestion_zh": "可加一條 praise 或寫入 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.03.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "「惡人者人必惡之、害人者人必害之」是互惠的一般陳述，不是不實行兼愛的後果；標 if_violated 把它與兼愛要求綁定，是原文沒有的連結。",
+     "suggestion_zh": "四句合為互惠後果，direction 用 unspecified，或移到 justifications（reciprocity）。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 混合了「在上者應以為政」與「反駁難行說」，後半是論辯而非規範。",
+     "suggestion_zh": "只寫上與士未以兼愛為政為行是兼愛難行的真正原因，並說明這是批評。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 analogy，實為「連難事都能做，何況兼愛」的比較論證，可接受但不精確。",
+     "suggestion_zh": "可改 other 並說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.public_service 無字面依據。",
+     "suggestion_zh": "移除，可改 governance.ruler_virtue。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.05.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "同 15.03：惡人惡之、害人害之被標 if_violated，原文只是互惠的一般陳述。",
+     "suggestion_zh": "改為 unspecified 或移入互惠理由。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "與 15.03.a 幾乎重複，未用 repeats 互指。",
+     "suggestion_zh": "加 repeats 連結。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.public_service 無字面依據。",
+     "suggestion_zh": "移除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.06.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是「墨子以聖王事蹟肯定兼愛」，是論證的描述而非規範原則；stances 標 praise 兼愛與 community.public_service 缺乏字面依據。",
+     "suggestion_zh": "可併入前述兼愛主張作為 exemplar 理由，或改寫為「古之聖王行兼愛，故兼愛可行」並僅留 meta.universality。"
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "武王引文被列為行兼愛的先例，但「雖有周親，不若仁人」是否屬兼愛並未由文本直言，只有墨子的歸類。",
+     "suggestion_zh": "在 known_issues 註明是墨子的歸類。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.06.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "「雖有周親，不若仁人」原文只是武王（引傳）的陳述，把它標為 value_ranking／rank 且歸屬親疏優先，過度；文本未說明比較的是何種事務（上下文為討伐商夏、以仁人輔佐）。",
+     "suggestion_zh": "降為敘事中人物言語，stances 可去掉或標 proposed，known_issues 說明推廣有限。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 填「武王所言」不是對象。",
+     "suggestion_zh": "改為武王自述或 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.06.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「萬方有罪，維予一人」是武王的自責祈告，不是規範；以 voluntary_commitment 加 justice.responsibility require 把敘事言語當規範主張。",
+     "suggestion_zh": "刪除此筆，或改為 narrative_character_speech 並僅在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.15.07.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「聖王之法、治道」是對兼愛的定性，可作為理由，但 kind 標 tradition_precedent 與 cosmic_order 皆可，不精確。",
+     "suggestion_zh": "可保留，並在 note 說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.public_service 無字面依據；欲富欲治亦可能 relate governance.benevolent_rule。",
+     "suggestion_zh": "移除 community.public_service。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「必須致力」略強於「不可不務為」，且「若確實希望」為條件已放入。",
+     "suggestion_zh": "可維持，無須改。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.15.01",
+   "what_zh": "「強必執弱…詐必欺愚」等欺壓行為被視為不相愛之害，單獨的反對強凌弱已含於 15.01.b 後果，可不另抽；唯「君臣不惠忠、父子不慈孝」作為天下之害的界定未獨立呈現。",
+   "quote": "君臣不惠忠，父子不慈孝，兄弟不和調，此則天下之害也。"
+  }
+ ],
+ "screening": []
+}

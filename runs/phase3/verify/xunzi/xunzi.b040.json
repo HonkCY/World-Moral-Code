@@ -1,0 +1,94 @@
+{
+ "batch_id": "xunzi.b040",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "四段的主張大致忠實，沒有捏造或歸屬錯誤；主要問題是把原則的重述或描述性定性放進後果、少數概念對應偏弱，以及自訂概念未附 concept_proposals。未發現漏掉的重要主張。",
+ "claims": [
+  {
+   "claim_id": "clm.xunzi.22.17.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「離開道而內心自行選擇，就不知禍福寄託在哪裡」與 principle 後半完全重複（原文「離道而內自擇，則不知禍福之所託」），屬重述主張本身。",
+     "suggestion_zh": "刪除該後果，或改寫成文本真正的後果（如「從道而出，猶以一易兩也，奚喪」「離道而內自擇，是猶以兩易一也，奚得」）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`meta.moral_knowledge` require 偏弱：本段談的是以道為衡量標準而不惑於禍福，不是『如何知道善惡』。",
+     "suggestion_zh": "可改為 `self.cultivation` 或使用 proposed 概念，或保留並在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.22.18.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把『志輕理必重物』『重外物必內憂』的必然陳述與『欲養而反害』清單與定性混成一筆，過長；『行離理必外危、內恐』只出現在後果中。",
+     "suggestion_zh": "精簡 principle 為『以己為物役』的定性與貶斥，必然陳述留在後果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自訂概念『役物與役於物』被使用，但輸出沒有 concept_proposals；且 `property.wealth_use` 或 `mind.contentment` 可能已部分涵蓋。",
+     "suggestion_zh": "補 concept_proposals，或改用既有概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.22.19.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『若把天下加給他，為天下做得多、私樂少』是對這種人的描述／定性，並非行為的後果；原文是假設情境。",
+     "suggestion_zh": "移到 principle 或 known_issues_zh，或在後果中標明為假設性描述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自訂概念『役物與役於物』未附 concept_proposals。",
+     "suggestion_zh": "補 concept_proposals。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.22.20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`speech.restraint` 只涵蓋言語，而原文所慎的是言、行、謀三者；概念對應偏窄。",
+     "suggestion_zh": "可加 `self.cultivation`，或在 known_issues 說明只對應『言』。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.22.20.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`self.integrity` 是『言行一致與表裡如一』；慎獨在楊倞引文中是在幽隱處戒慎，與表裡如一不完全相同。",
+     "suggestion_zh": "改為 `self.cultivation`，或用 proposed:慎獨。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "引《中庸》是楊倞的佐證引用，歸入理由略強，不是楊倞給出的『為什麼』。",
+     "suggestion_zh": "可保留為 evidence 或移到 known_issues_zh。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

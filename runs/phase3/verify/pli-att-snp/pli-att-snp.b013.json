@@ -1,0 +1,187 @@
+{
+ "batch_id": "pli-att-snp.b013",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，但有數筆把敘事或注釋說明推廣為勸修規範，並有概念、類型與一處理由／後果的錯置。最嚴重的是 p01 把敘事中的命令寫成普遍規則，以及 p04.a 的 stances 與 p05.c 的歸屬。另有漏抽 p03/p04 的重要規範內容。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.snp1.11.p01.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是敘事中佛陀對特定比丘尼（輪到時不得派人代替）的指示，被寫成比丘尼的一般規則；且 speech_act 應為佛陀在敘事中說話（narrative_character_speech），而非注釋者的 commentary 規範。",
+     "suggestion_zh": "說明這是注釋敘事中佛陀對當時眾比丘尼的指示，mode 改為 narrative_character_speech，並在 known_issues 註明推廣程度。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed 概念，但可用 monastic.nuns 或 monastic.sangha_procedures 之類既有概念。",
+     "suggestion_zh": "改用既有概念。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 引文並未支持「輪到自己時」之外的條件。",
+     "suggestion_zh": "精簡 scope。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為 passitabbo（應如此觀），但「認識身體的不淨」「身內污穢」為引申，且「慧眼看穿皮膚」已是主張主體，尚可；但 strength 為 unspecified 與 recommend 不相稱（passitabbo 為義務式）。",
+     "suggestion_zh": "考慮 stance 用 require，或在 known_issues 說明。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope support 使用 primary_text 層 undetermined，而本批為注釋作品，且對象為受教的修行者。",
+     "suggestion_zh": "修正 layer 或說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p04.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "mind.attachment 標 discourage 方向偏弱且對應不準；原文談的是「我所」之執與美淨想（subhasaññā），並含對愚者之想的貶斥，不是單純 discourage。",
+     "suggestion_zh": "拆為捨棄美淨想／我所執的勸修，與愚者視身為美的貶斥兩筆，或調整立場（recommend／condemn）。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "無明驅使是對「愚者為何視身為美」的解釋，不是為何應捨棄的理由，被放到了 justifications。",
+     "suggestion_zh": "若保留，標明其解釋的對象；或移入 principle 的定性部分。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併兩個原則（捨執取、定性愚者之想）。",
+     "suggestion_zh": "拆分。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「屍身顯示……」是注釋以屍相說明各驕慢如何被捨，屬方法說明而非獨立理由，且原文是 niyojeti（促使）而非明說「應」。",
+     "suggestion_zh": "保留但註明為注釋對各屍相與驕慢的對應；stance 可用 recommend。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.pride discourage 可，但漏掉「捨棄」的勸修面向。",
+     "suggestion_zh": "可改 recommend 捨慢。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p04.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "這是對 parijānāti 的教理界定（三遍知是什麼），不是勸修規範；用 virtue_or_character 加 define 於 proposed 概念不貼切，且「具觀智的比丘〔……〕」為添補。",
+     "suggestion_zh": "可降為不抽，或明示為教理界定並放入 known_issues；若保留，justification「聞佛語」與注釋 p05 的說明屬不同段，應確認 segment_ids 與證據一致。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「appeal_to_authority」標籤不準，原文說的是聞佛語為智的因。",
+     "suggestion_zh": "改 other 或敘述性說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「前行階段捨除瞋、貪、癡」與「漸達阿羅漢」兩者拆開合理，但 principle 寫「〔應〕」為推論，注釋是說明偈頌的意思，並未直接命令。",
+     "suggestion_zh": "保留〔〕並在 known_issues 說明；strength unspecified 沒問題。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "涅槃的各種稱號（不死、寂靜、不壞滅）屬釋詞，非後果的內容。",
+     "suggestion_zh": "簡化為證得涅槃。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p05.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "與 principle 的「因為它妨礙」重複，是重述主張而非獨立後果；原文也未給後果。",
+     "suggestion_zh": "刪除此後果，原因留在 principle。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "可用 self.diligence 的反面說明，proposed 概念重複；且原文 garahanto 是 condemn 但指向「放逸生活」整體。",
+     "suggestion_zh": "考慮 self.diligence（discourage 放逸）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.snp1.11.p05.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是修辭問句 kimaññatra adassanā（除了不見聖諦還有什麼原因？），被寫成「是愚昧的表現」並加上「男女」「出身」；「愚昧」只部分對應 bālo，而「根由是未見聖諦」是反問的答案，屬解釋。",
+     "suggestion_zh": "principle 只寫譴責憑身自高與輕人；將不見聖諦作為對成因的說明，標明來自反問句。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "all_people 過廣，原文是 bālo。",
+     "suggestion_zh": "可標 null 或說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.snp1.11.p03",
+   "what_zh": "注釋教導以此身不淨之說，讓愚者不得見身真相；並以身體九孔流出不淨說明『應觀身常流不淨』。",
+   "quote": "asuci savatīti sabbalokapākaṭanānappakāraparamaduggandhajegucchaasuciyeva savati"
+  },
+  {
+   "segment_id": "pli-att.snp1.11.p02",
+   "what_zh": "注釋說明佛陀為使難陀得上位道，教以空性觀；並引偈教『於有離欲、得寂靜而行』，含勸修離欲。",
+   "quote": "Bhave chandaṃ virājetvā, upasantā carissasī"
+  },
+  {
+   "segment_id": "pli-att.snp1.11.p01",
+   "what_zh": "佛陀為除色慢，以化現之女身示美色漸衰以至死屍，用以對治色慢與欲貪（敘事中的教導方法）。",
+   "quote": "rūpeneva rūpamadaṃ vinetuṃ"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.snp1.11.p02",
+   "problem_zh": "含引偈的修行指引（離欲、觀身如死屍）與注釋說明，標 partial 偏低；且未抽出任何主張，漏掉規範內容。"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "batch_id": "sefer-hamitzvot.b008",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但有幾筆把論述內容誤寫成義務或禁令，並加入原文沒有的理由與後果；強度也普遍偏強，pos096 的細分過度。pos089 的食用期限與 pos090 的節日例外需要修正。",
+ "claims": [
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos089.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "原文說「祭司食用，擁有者得贖罪」，並說食用使贖罪完成。把這句標成 supernatural_status 不精確，也不是對違反或遵守的後果描述，而是贖罪機制。",
+     "suggestion_zh": "outcome_type 改為 other，或改為 supernatural_reward。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「一日及夜間至午夜」忠實，但原文的「男性限定」是 Maimonides 對本條對象的說明，不是其他地方的限定。整體可接受。",
+     "suggestion_zh": "可在 known_issues 註明對象限定來自作者說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos089.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是「女子不負此誡命之義務，因為經文說至聖祭肉女子不吃」，其內容是對 Exodus 29:33 食用義務的男性限定，不是在此獨立制定一條禁令。把「女子不得吃」標成 action_prohibition 並 prohibit 是過度解讀。",
+     "suggestion_zh": "可併入 a 的 scope，或改為 permission／exempt。若保留，須標明依據是引述經文。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos089.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把「較低聖物可由女子食用」與「食用屬誡命的延伸」合為一筆，並標 permit。原文實際強調較低聖物與舉祭的食用「不同於」祭肉食用義務，而且「食用者在履行誡命」。這兩點方向不一致，混為一筆有誤導。",
+     "suggestion_zh": "拆成兩筆（女子可食、食用屬誡命的延伸），或改寫以反映原文的區分。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文「兩日一夜」是食用時限，不是 permit 的條件，且 addressees 填 null，但原文有說女子也可食。",
+     "suggestion_zh": "addressees 填食用者含女子。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos089.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "引文來自 Sifrei 的類比（食用聖物如聖殿服務，先潔手再食）。主張寫成「使雙手成聖」，且 stance 標為 worship.purity require，但原文用 מקדש ידיו（洗手／聖化雙手）。「成聖」與「潔淨」不同；且這是引述 Sifrei，說話者應標引用。",
+     "suggestion_zh": "principle 改為「先洗手（聖化雙手）再吃」，並在 known_issues 標明引自 Sifrei 的詮釋；stance 改為 worship.sacrifice 或 proposed:。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos090.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「焚燒的積極誡命不能排除節日休工的誡命」是例外的成因，不是焚燒誡命的理由，且 kind 標 rational_principle 並無依據。",
+     "suggestion_zh": "移出 justifications，放入 exceptions 的說明。"
+    },
+    {
+     "field": "exceptions[0]",
+     "severity": "major",
+     "problem_zh": "原文是「節日不得焚燒染污聖物」，是因原則「積極誡命不推翻消極加積極誡命」；但此例外的主體是節日休工，文中「點燃染污舉祭油」是 Gemara 討論的問題背景，可接受。主要問題在於把原則的證據放錯地方。",
+     "suggestion_zh": "理由放在例外之下。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos090.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "這是 Maimonides 在說明 Gemara 論證時重述的節日禁止工作，並非本條所制定。作為獨立主張，且 strength 標 strong 無依據。",
+     "suggestion_zh": "標為轉述 Gemara（speaker 為 Gemara），或併入 a 的例外。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos091.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文說的是焚燒祭肉的「剩餘」與 פגול 同法；「逾期」是抽取者的補充，文中未說明何時成為剩餘。",
+     "suggestion_zh": "改為「剩餘的祭肉」，去掉「逾期」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos091.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「不處鞭刑」是法學結論，原文說因 לאו 被積極誡命補正，所以不鞭打。標為 legal_penalty 後果並把理由併入同一欄，混淆後果與理由。",
+     "suggestion_zh": "改為在 principle 或 known_issues 說明：因有積極補正，不處鞭刑。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「〔超過規定期限〕」是抽取者補字，原文只說不得留下。",
+     "suggestion_zh": "刪除或標明為補充。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos092.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "留髮標為 worship.vows。拿細耳人與誓願相關，但本段原文並未談誓願。",
+     "suggestion_zh": "改為 proposed:拿細耳人的留髮。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos092.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 a，worship.vows 對應過度。",
+     "suggestion_zh": "改用 proposed:。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos093.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文提到「染污時剃髮獻祭，再從頭計日」，抽取正確。但 worship.vows 對應同前。",
+     "suggestion_zh": "改為 proposed:。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos093.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只說 מצורע 的剃髮是一誡命、世代適用，並說會在後文（積極 111）說明；並未在本條制定此義務。把它寫成須履行的義務並加上 worship.purity require 是過度。",
+     "suggestion_zh": "改為依 Sifra 的說明性主張，標明細節在他處，或不另立。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos094.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.promises 與 worship.vows 皆適用，大致合理。strength 的 native_label 同時寫兩種誡命可接受。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos095.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文明確說「不是要求我們一定要撤銷誓願」，誡命是「依法處理」。抽取者標 require，且把丈夫、父親、智者的權限合寫，其中智者解除出自傳統，並非經文。",
+     "suggestion_zh": "改為 constitutive_rule，stance 改為 define；智者的權限另立一筆，層級標為傳統。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "這是對智者解除之來源的說明，不是為什麼要依法處理的理由。",
+     "suggestion_zh": "改放 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos096.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文明說這條誡命不是要求人成為不潔，而是把不潔法列為積極誡命。「須將符合條件的人認定為不潔」是合理改寫，但 stance 標為 worship.purity require 會誤導讀者以為要求潔淨。",
+     "suggestion_zh": "stance 改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos096.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "weak 並無依據，原文用「可自行選擇」，不是強度。",
+     "suggestion_zh": "改 unspecified，native_label 保留 רשות。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos096.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文列出不潔者「須退出聖臨營、不吃聖物、不碰聖物」是在說明誡命內容，並非三條獨立的規範；且未寫「須遵守」。把「退出聖臨營」寫成 action_obligation 是過強。",
+     "suggestion_zh": "三項合為一筆，說明為不潔身分的法律後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos096.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 c、e 同一列舉的拆分，證據是同一句，屬過度拆分。",
+     "suggestion_zh": "與 c、e 合併。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos096.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同上，過度拆分。",
+     "suggestion_zh": "合併。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos097.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "purity require 與 096 同樣有方向誤導風險；且原文用「不潔」而非要求潔淨。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos098.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 097。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos099.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 097。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos100.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 097。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.pos101.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 097。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "sefer-hamitzvot.pos094",
+   "what_zh": "違反言語承諾也違反消極誡命（日後於消極誡命 157 說明），並且該誡命在民數記 30:3 重複。",
+   "quote": "והעובר עליו עובר על מצות לא תעשה"
+  },
+  {
+   "segment_id": "sefer-hamitzvot.pos089",
+   "what_zh": "感恩祭與拿細耳人公羊的食用限一日夜至午夜，可另列為較低聖物的例外期限。",
+   "quote": "זולתי תודה ואיל נזיר שהם ליום ולילה עד חצות"
+  }
+ ],
+ "screening": []
+}

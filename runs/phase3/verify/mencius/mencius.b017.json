@@ -1,0 +1,137 @@
+{
+ "batch_id": "mencius.b017",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "整體忠實，多數主張有逐字引文支持。主要問題：2B.05.a 把蚳鼃去職的敘事當成孟子的理由；數筆原文層主張混入朱注內容，注釋型主張的說話者標成孟子。2B.06 原文層漏掉『既或治之』一句。",
+ "claims": [
+  {
+   "claim_id": "clm.mencius.2B.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mencius.2B.03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文主張層寫入「因有人欲加害而戒備」，此為朱注（時人有欲害孟子者），原文只說「予有戒心」「為兵餽之」。",
+     "suggestion_zh": "刪去「有人欲加害」，改為「有戒心而需備兵時」，朱注內容只留在 known_issues_zh。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "support 標 explicit，但推廣為一般允許（known_issues 自承是整理者概括），層級與 interpretation_status 不一致。",
+     "suggestion_zh": "改標 interpretive，或把主張限縮為孟子自己兩次受金的辯護。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.2B.03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者標「孟子」、mode 為 dialogue_answer，但本主張內容是尹氏／朱熹的注釋。",
+     "suggestion_zh": "speaker_zh 改為尹氏（朱注引）／朱熹，mode 改 commentary。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「辭受取予惟當於理」標 property.wealth_acquisition require 與 generosity.giving define，概念偏窄，且 require 方向值得商榷。",
+     "suggestion_zh": "改用較貼切的概念或 proposed 概念；方向改為 define／rank。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "把標準之界定標為 action_obligation，與指引的類型政策（界定用 virtue_or_character＋define）不一致。",
+     "suggestion_zh": "視政策調整。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.2B.04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mencius.2B.04.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mencius.2B.05.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "major",
+     "problem_zh": "以蚳鼃進諫不用而去作為理由（exemplar），但孟子並未以此為據；該事是前文敘事，齊人的評語也不是孟子的理由，屬文本沒有的理由。",
+     "suggestion_zh": "刪除此理由，或移到 known_issues_zh 說明語境。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler define 與內容（官守、言責者去留）關係薄弱。",
+     "suggestion_zh": "可只保留 governance.remonstrance 與 work.professional_duty。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.2B.05.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mencius.2B.05.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mencius.2B.06.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "speaker_zh 標孟子、mode narrative_example，但規範內容完全來自朱熹的評語。",
+     "suggestion_zh": "speaker_zh 改朱熹，mode 改 commentary。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.2B.07.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由中夾入朱注「周公制禮時」，而本主張為 primary_text 讀法，混入注釋內容。",
+     "suggestion_zh": "刪去括號中的朱注，只留原文「中古棺七寸」。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「堅厚」是朱注對棺槨意圖的說法；原文只說棺槨七寸、盡人心、不儉其親。",
+     "suggestion_zh": "改為「備辦合於古制的棺槨」或標〔〕。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_use rank 與內容不太相符。",
+     "suggestion_zh": "改為 death.funeral require 與 family.filial_piety require 即可。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mencius.2B.06",
+   "what_zh": "孟子答公孫丑：已有主管官員處理公事，自己不必過問（不越權干預他人職掌）。可視為對職守分際的規範性說法，目前只有朱注讀法一筆，沒有原文層的主張。",
+   "quote": "夫既或治之，予何言哉"
+  }
+ ],
+ "screening": []
+}

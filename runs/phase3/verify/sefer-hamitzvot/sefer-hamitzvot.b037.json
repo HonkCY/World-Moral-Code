@@ -1,0 +1,236 @@
+{
+ "batch_id": "sefer-hamitzvot.b037",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但有數筆有實質問題：neg233 的方向與立場錯置（原文禁止空手遣返，等於要求給予，卻標 justice.slavery prohibit）；neg237.c 與 neg236 重複且多處把引述當新主張；neg241 把 neg242 的後果併入；neg243.b 把「不得出售」連到不確定的條件；neg238 的夜工期限與說明句有出入。另外 neg234 的「不得經過其前」等條件與 neg237 的「作證者」描述需謹慎。",
+ "claims": [
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg233.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文禁止空手遣返，實質要求給予資財（「נעניקהו דבר מהוננו」），立場只標 justice.slavery prohibit，漏掉給予義務，且概念不貼切（主題是釋奴時的贈與，近 generosity.giving 或 property.wages）。",
+     "suggestion_zh": "改為 generosity.giving require（或 proposed:釋奴贈與），保留 prohibit 於不得空手遣返的部分，或另立 require 主張。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「須從自己的財物給他一些資財」＋「無論如何」中的 עכ\"פ 未表達。",
+     "suggestion_zh": "補「無論情況如何」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg234.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不得從他面前經過」是引述的革馬拉說法，「時常出現在他眼前」是引述的 Mekhilta，與主張主句混寫成一個原則，且 principle 未標明來自引述。",
+     "suggestion_zh": "註明這是革馬拉與 Mekhilta 對該禁令的引述解釋。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg234.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不得追討利息債務」與「收息放貸者違反本禁令」是兩件事，合為一句，且與 neg235、neg237 重複。",
+     "suggestion_zh": "精簡為本段所說利息債務也在禁令範圍內，並以 repeats 互指。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg235.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg236.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不能因為他是受損的一方，就把他視為沒有違反」把作者提出又用禁令排除的類推寫成主張內容，語氣偏強。",
+     "suggestion_zh": "只寫借款人不得付息借款，類推放進 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg237.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "本段指出僅擔保人與證人只違反「לא תשימון」，書記是否違反有拉比爭議（智者說連書記也違反）；主張未提這個爭議。",
+     "suggestion_zh": "在 known_issues_zh 補一句書記的爭議。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg237.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張標題為「放貸人不得加收利息」，但內容是六項禁句的計算；其中「לא תשימון」被說成約束放貸人，與標題的重點不同。",
+     "suggestion_zh": "標題改為「放貸人違反六項禁句」或把六項列入 known_issues_zh。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「取回並歸還」是法律處置，標 legal_penalty 尚可，但原文是「רבית קצוצה」（約定利息），未說明含意。",
+     "suggestion_zh": "說明這指預先約定的利息。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg237.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 neg236.a 重複同一內容（借款人違反不得付息借款與絆腳石），不同段重複應互指。",
+     "suggestion_zh": "加 repeats 連到 neg236.a，並把「絆腳石」概念說明清楚。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg238.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「日間受僱者須在早晨前付清」把 גובה（可領取）寫成義務期限，語氣略強；夜工期限在說明句與密西拿有「整夜整日」與「整日」之差，已在 known_issues 提及，但 principle 與 scope 仍採混合表達。",
+     "suggestion_zh": "principle 只寫不得拖延，期限放 scope 並如實標出差異。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg239.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「違法取來的抵押物須歸還」是另一條積極誡命（השב תשיב），本段稱該禁令為「可由積極誡命補救」；寫進原則而非後果，易誤為禁令本身內容。",
+     "suggestion_zh": "歸還放後果或 known_issues_zh，並說明是另一積極誡命。"
+    },
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「由法官下令者不在禁令內」其實是規則本身的條件，不算例外。",
+     "suggestion_zh": "改放 scope.conditions_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg240.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「須在白天歸還／夜間歸還」是積極歸還義務；禁令本身是「不得扣留」，混寫可，但「例如夜還枕頭」是引述密西拿。",
+     "suggestion_zh": "標明為引述的密西拿例子。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg241.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "後果引自 neg242 的結尾（「וכן הדין בבגד אלמנה」），neg241 本段完全沒有後果；把另一條誡命末句當作本條後果，並把 segment_ids 加入 neg242。",
+     "suggestion_zh": "刪除此後果與 neg242 的 segment_ids；如要保留，放 known_issues_zh 註明來自 neg242 末句的類推。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg242.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 appeal_to_authority 不貼切；引句「כי נפש הוא חובל」是經文給出的理由，說扣取器具等於把性命作抵押，近 conceptual_definition 或 other。",
+     "suggestion_zh": "改 kind。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「每件各自計責」是計罪方式，把它與鞭刑塞同一筆後果，且「燒毀前須受鞭刑」的條件寫得含糊。",
+     "suggestion_zh": "拆為兩項後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg243.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「不得綁架以色列人」引文只有「הזהיר שלא לגנוב איש מישראל」，英譯括號補 kidnap；原文 לגנוב 實指偷人。把十誡「不可偷盜」說成綁架人口是 Mekhilta 的解釋，寫成作者的規範固然可，但 principle 與 stances 未標明 Mekhilta 的讀法。",
+     "suggestion_zh": "註明這是 Mekhilta/Sanhedrin 的解讀。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "「須在綁架並出售…才施以絞刑」寫成要件條件，原文意思是法庭不會執行刑罰，除非偷並賣；也應註明這是處刑條件，而非勸阻。與 .b 後果完全重複。",
+     "suggestion_zh": "只保留於一筆，另一筆互指。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg243.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「出售」禁令來自拉比約哈南引的利未記 25:42，主張未寫經文出處，且「被綁架的以色列人」是補入語。",
+     "suggestion_zh": "保留〔〕，並以 repeats 與 .a 互指，後果不重複列。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg244.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「為使物主受苦、打算歸還」引自 Sifra，是對「לא תגנוב」範圍的拉比解釋，principle 未標引述來源。",
+     "suggestion_zh": "註明引自 Sifra。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "sefer-hamitzvot.neg239",
+   "what_zh": "另有積極誡命「השב תשיב לו את העבוט」要求歸還抵押物，被當作後果提及，未作為獨立規範（但屬另一條誡命，可不抽）。",
+   "quote": "והוא אמרו השב תשיב לו את העבוט"
+  },
+  {
+   "segment_id": "sefer-hamitzvot.neg240",
+   "what_zh": "Sifrei 引句說明必須歸還貧窮者無法缺少之物，已在 scope 提及，但可獨立為貧窮者的保護原則。",
+   "quote": "אבל החזר לו מה שאי אפשר לו לעמוד בלעדיו מפני עניותו"
+  }
+ ],
+ "screening": []
+}

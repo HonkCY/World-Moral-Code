@@ -1,0 +1,218 @@
+{
+ "batch_id": "mozi.b018",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "本批核心主張大致忠實，但有數筆在層級、立場、後果方向與概念選擇上偏差。clm.mozi.19.01.e 把事神寫成知者之道的一部分，clm.mozi.19.01.a 的概念選擇有誤，clm.mozi.19.04.a 與 19.05.a 的詮釋跳躍較大。19.02.a 與 19.03.a 的後果方向標示為 if_violated 並不精確，19.03 另有重要主張被漏掉。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.19.01.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文談的是以利天、鬼、人作為稱譽善的準據，stance 卻標成 meta.duty_vs_consequence。該概念是『依義務或依結果判斷』，而原文並未在義務與結果之間作比較。原文還說論敵與天下人也都這樣稱譽，屬描述性的論證前提。",
+     "suggestion_zh": "改用 meta.supreme_principle 或 meta.moral_knowledge，或用 proposed: 概念；claim_type 也可改為 virtue_or_character 搭配 define。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『稱善應以…為依據』是從反問與假設答語推出的規範化轉述。原文是描述世人稱譽的理由，並說『天下所同義者，聖王之法也』。",
+     "suggestion_zh": "改寫成『世人稱譽為善，是因為它上利天、中利鬼、下利人』，並保留interpretive 標示。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "war.just_cause 是『戰爭何時正當』，而本句批評的是諸侯稱譽義而仍攻伐兼併，言行不一。",
+     "suggestion_zh": "可加 self.integrity，或保留 war.just_cause 並說明。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "譴責的是行為，並非理想或勸勉。",
+     "suggestion_zh": "考慮改用 virtue_or_character，或在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.01.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode 標為 narrative_example，但文本是墨子直接論述知者之道，不是敘事人物的言行。",
+     "suggestion_zh": "改為 argument 或 direct_teaching。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『動則不疑…得其所欲』屬知者行事的描述，可算後果，但與『順天鬼百姓之利』混在一筆，而且後者本身是『知者之道』的界定。",
+     "suggestion_zh": "把『順天鬼百姓之利』移進 principle，只保留不疑、速成、得所欲為後果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 knowledge.wisdom praise 為唯一立場，未涵蓋『先慮義而後行』。",
+     "suggestion_zh": "可加 meta.supreme_principle，或者用 proposed: 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.01.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『天賞、鬼富、人譽，貴為天子、富有天下』與其前一句『利人多，功故又大』相連，賞報是以『利人多』為因，而不是因為『一天下之和』。把賞報直接掛在整筆原則上，因果連結略強。",
+     "suggestion_zh": "在 principle 中納入『利人多』，讓賞報對應到廣利於人。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "narrative_example 的標示偏弱，墨子是在自己的論證中舉古仁人為典範。",
+     "suggestion_zh": "改為 argument。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.01.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只說仁人『率天下百姓以農臣事上帝山川鬼神』，並未把它明說為『知者之道的一部分』。引文中『此則知者之道也』是總結全段，把它標成明確的 explicit 且單獨成立一個規範，略有拆過度之嫌。",
+     "suggestion_zh": "考慮併入 .d，或把 support 改為 interpretive，並說明是整體典範的一部分。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 指虔信皈依；這裡是率民事奉神祇，較接近 worship.sacrifice 或 worship.one_god，且原文沒有談虔信。",
+     "suggestion_zh": "改為 worship.sacrifice 或 proposed:事奉鬼神。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『萬民受殘害、百姓離散』是該行為本身的內容，不是後果；『鬼神之主與先王奉祀遭廢滅』與原文的『滅鬼神之主，廢滅先王』相符，但這些是論證說明為何不利於鬼，其實是 justification。direction 標 if_violated 也不精確，因為主張談的是攻伐行為本身的害處。",
+     "suggestion_zh": "把對鬼與對人的論證改放 justifications，並分別對應天、鬼、人三項；後果只保留財用耗竭等。"
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "只列出對天的論證，對鬼、對人的論證被放進後果欄，三項結構不一致。",
+     "suggestion_zh": "三項統一放 justifications。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『兼國覆軍而殘害萬民不合利』與引文『夫無兼國覆軍』的語意（原文疑有誤字）相關，譯文為『capture a state and destroy an army』，轉述尚可，但未註明文字問題。",
+     "suggestion_zh": "在 known_issues 註明原文『夫無』疑為訛字。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.03.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "所列後果其實是出兵作戰本身的耗費與傷亡，應歸為攻伐之害的論證內容，把它們標為 if_violated 並不恰當；『君上無暇聽政…百姓易務』也僅是推論，不是原文所說的違反規範後果。",
+     "suggestion_zh": "direction 改為 unspecified，或移到 justifications。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆塞進兩個論點：『樂於害民是悖』與『爭地是虧不足而重有餘』，後者是理由而不是原則。",
+     "suggestion_zh": "把土地有餘、人口不足一句放進 justifications。"
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "『齊晉楚越人口十倍仍不能食其地』是對『爭地不智』的論證，卻被用來證明『樂於害民是悖』，兩者連結不夠清楚。",
+     "suggestion_zh": "說明這是支持『爭地是虧不足而重有餘』的理由。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.04.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是墨子辯稱三聖王所為不是『攻』而是『誅』，並以天命為根據；『〔可獲認可為〕』是抽取者補上的意思，把辯解寫成允許性的規範，超出原文。",
+     "suggestion_zh": "改為『墨子稱禹、湯、武王的征伐是受天命的誅，不屬他所非的攻』，claim_type 考慮用 other。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "permission 與 permit 把一個區分概念的辯解寫成『允許』，也暗示可以推廣到後世。",
+     "suggestion_zh": "改為 other 或 virtue_or_character，stance 用 define（界定攻與誅）。"
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "此處的『誅』以天命為條件，條件在 principle 沒有明寫。",
+     "suggestion_zh": "在 scope.conditions_zh 與 principle 中寫明以天命為前提。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.19.05.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "『〔不能〕因四國靠兼併而擴大，就認定兼併有利』是抽取者的推論。原文只是以醫者類比，說兼併使萬國滅亡而僅四國獨存，如同醫者治萬人僅癒四人，不得稱良醫。原則本身並非明文，且『不能…認定』的主張方向由補字寫成。",
+     "suggestion_zh": "改為『墨子以醫者萬人僅癒四人為喻，說兼併使萬餘國滅亡只存四國，不能算有利』。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『萬國滅亡只剩四國』是論敵事例中的事實陳述，標成 if_violated 後果並不恰當。",
+     "suggestion_zh": "改為 unspecified 或移到理由。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "ideal_or_exhortation 與內容不符，這是對攻伐有利論的反駁。",
+     "suggestion_zh": "改為 virtue_or_character 搭配 condemn，或 other。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.19.03",
+   "what_zh": "王公大人樂於攻伐，被評為『樂賊滅天下之萬民，豈不悖哉』，已有；但『不利於人，天下之害厚矣』作為對攻伐的整體評價，與主張 .a 合併。另外，本段第一部分以『將不勇…疑』說明軍事強弱對盟國諸侯的影響，屬描述性，不必抽取。",
+   "quote": "此其爲不利於人也，天下之害厚矣。"
+  },
+  {
+   "segment_id": "mozi.19.02",
+   "what_zh": "墨子對攻伐中殘害無辜（芟刈禾稼、殺民、毀祖廟）的描述性譴責，可另立譴責攻伐殘害平民的主張。",
+   "quote": "勁殺其萬民，覆其老弱，遷其重器。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "mozi.19.04",
+   "problem_zh": "標為 partial 偏低。本段是墨子對論敵反駁的核心，區分『攻』與『誅』，帶有明確的規範內容，應標 yes。"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "youposai",
+  "tradition": "buddhism",
+  "system": "east-asian-mahayana",
+  "layer": "primary_text",
+  "languages": [
+    "lzh"
+  ],
+  "acquired_by": "agent:claude-opus-5-5",
+  "acquired_at": "2026-11-19",
+  "script": "curation/phase3/acquire/chinese-mahayana/build.py",
+  "title_zh": "優婆塞戒經",
+  "title_orig": "優婆塞戒經",
+  "title_en": "Upāsaka-śīla Sūtra (Sūtra on the Precepts of Lay Followers)",
+  "collection": "taisho-tripitaka",
+  "genre": "scripture",
+  "authority_zh": "大乘在家菩薩戒的根本經典：佛為善生長者子說在家菩薩的發心、悲心、自利利他、供養、六波羅蜜與戒法；〈受戒品〉所列六重法與二十八條「失意罪」（後世稱「六重二十八輕」）是漢傳寺院傳授在家菩薩戒（優婆塞戒）所依的戒相。",
+  "date_zh": "北涼曇無讖（385–433）譯，一般記為 426 年譯於姑臧（今甘肅武威）。",
+  "sources": [
+    "cbeta-t1488"
+  ],
+  "unitization_zh": "以品為單位（youposai.01–28）；超過約 1,500 字的品在段落處分成 .p01、.p02…（分段數取最少，各段長度儘量平均，不跨卷）。〈受戒品第十四〉的戒條另行切出：六重法每重一段（.major01–06，依原文「是名初重……是名六重」在段落內切開）、六重法結文一段、失意罪每條一段（.minor01–28），其餘經文照一般規則分段。",
+  "coverage": {
+    "complete": true,
+    "scope_zh": "全經七卷二十八品全文，共 72690 字（含 CBETA 新式標點；未超過約 120,000 字，故依指示收全經而非只收第 14–28 品）。",
+    "excluded_zh": "大正藏與 CBETA 校勘記不收。"
+  },
+  "translation_note_zh": "只收漢文原典（CBETA 新式標點本），無外文譯本；中文轉述由整理者依原文撰寫。",
+  "notes": [
+    "Text: CBETA XML P5, T/T24/T24n1488.xml (source cbeta-t1488; commit 8ebac86d0071); punctuation by 波羅, re-proofed by 張革豐.",
+    "Scope decision: the task asked for the whole sūtra if it is ≤ ~120,000 characters, otherwise chapters 14–28; the cleaned text of all 28 chapters is 72690 characters, so the whole sūtra is included.",
+    "Chapter names come from CBETA's <head> (e.g. 優婆塞戒經受戒品第十四 → 受戒品第十四; 業品第二十四之一 → 業品第二十四); chapters 19 (雜品) and 24 (業品) run across a juan break (卷第四/五, 卷第六/七) and are split there.",
+    "〈受戒品〉: the six grave rules are one CBETA paragraph; it is cut after each 「是名初重。」 … 「是名六重。」, so .major01 also carries the opening words 「既授戒已，復作是言：『優婆塞者有六重法。」. The 28 失意罪 are one paragraph each (build.py requires exactly 28 consecutive paragraphs containing 得失意罪).",
+    "Cleaning (cbetaxml.py): text of the CBETA <body> only. Dropped: <lb>/<pb> line and page markers (kept as locators), <anchor> apparatus anchors, <milestone>, <cb:docNumber>, <cb:mulu> table-of-contents entries, headings (<head>, <cb:jhead>) and translator/compiler lines (<byline>), which are used for labels and `context` only. Kept: every <p> paragraph (including CBETA's run-in paragraphs, cb:place='inline') as one line, lines joined with '\\n'; every verse group (<lg>) with one <l> per line; <caesura/> adds nothing (the CBETA punctuation already ends each half-line). Small-type interlinear notes printed in the Taishō line (<note place='inline'>, e.g. 「（如是三說）」, the respondents' answers in the opening ritual, the decade counters （一十）…（一百）) are kept in fullwidth parentheses （…）. Layout whitespace inside paragraphs was removed (Chinese has no inter-word spaces). CBETA's modern punctuation (新式標點) and its corrections of the Taishō are kept as published; nothing else was changed.",
+    "Gaiji: <g> elements are replaced by the character of the file's own <charDecl> unicode mapping; CB00595 [麩-夫+少], which has no Unicode code point, is rendered 麨 by CBETA's declared normal_unicode mapping (U+9EA8); every segment where this happens says so in its `notes`.",
+    "Locators: `taisho` = Taishō volume, number, page + column (a/b/c) + line, e.g. 'T24, no. 1484, p. 1004b16–20', computed from CBETA's <lb> ids of the first and last character of the segment; `cbeta` = CBETA line id of the first character (e.g. T24n1484_p1004b16); `conventional` = position inside the work; `number` = rule or precept number where there is one.",
+    "Completeness is checked by build.py: the segments, in order, cover every character of the in-scope paragraphs exactly once (no gap, overlap or reordering), and rule/precept counts equal the counts stated in the text; any mismatch aborts the build.",
+    "label_zh is navigation metadata written by the acquisition agent, not text. Quoted words in label_zh (「…」) are the first words of the segment (quotation marks and small-type notes removed, cut at a punctuation mark; for rules, after the opening 若比丘！/若比丘尼，and before the penalty clause)."
+  ],
+  "segment_count": 100
+}

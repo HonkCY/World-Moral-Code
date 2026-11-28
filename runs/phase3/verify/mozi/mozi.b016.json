@@ -1,0 +1,350 @@
+{
+ "batch_id": "mozi.b016",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但有數筆將論證的結論或原文未說的內容寫入主張。16.06.a 把「取法聖王」寫成建議且對象為所有人；16.07.a 的主張與理由有錯置；16.07.b 把可行性論證寫成理想；17.01.c 的理由多為捏造或誤分類；17.02.b 的理由與主張層次不符。另有數筆概念選擇不精確，並漏掉一些主張。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.16.06.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是在回應「兼不可行」的反駁：先聖六王親自實行過兼愛，所以可行。墨子說自己的兼愛「於文王取法焉」是陳述學說的來源，並非要求他人取法聖王的命令。主張把可行性論證與取法來源混為一筆，並標成 ideal_or_exhortation。",
+     "suggestion_zh": "主張改寫為「兼相愛、交相利可行，因為先聖六王親自實行過」，claim_type 改用其他類型，或把「墨子之兼取法於聖王」放進 known_issues_zh 或 justifications。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "self.exemplar 的 recommend 在原文沒有字面依據。原文只說墨子所說的兼取法於聖王，沒有要求人效法聖王。meta.universality 的 praise 也只是勉強。",
+     "suggestion_zh": "拿掉 self.exemplar recommend，或改為 define／praise 並說明依據；概念選 relationships.benevolence 或 meta.universality（依文意）。"
+    },
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "主張直接引用《泰誓》《禹誓》《湯說》與周《詩》，這些引書中的言行（如禹征有苗、湯以身為犧牲）被當作支持材料。禹征有苗與湯禱告在原文是用來印證「兼」，而 justification 把「禹征有苗不為私利」直接寫成理由，並不是原文所謂普遍原則的理由。",
+     "suggestion_zh": "justification 的 kind 保持 exemplar 可以，但中文應註明這是墨子對古書事例的解讀。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "all_people 缺乏文本依據；原文在回應天下之士的反對，並無對象限定。",
+     "suggestion_zh": "population 可改為 all_people 並註明未限定，或只在 scope 填 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.07.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是以孝子「欲人愛利其親」的需求，推出「必先愛利人之親」，論證孝與兼愛不衝突；主張寫成對孝子的義務沒有問題，但把「為親打算」的動機寫進原則句，容易被讀成孝子的義務是出於自利，而原文結論是反問句「毋先從事愛利人之親者與？」",
+     "suggestion_zh": "原則改為「欲使自己的父母受人愛利的孝子，應先愛利他人的父母」，並註明這是以反問形式表達。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「孝子希望別人愛利其親」是論證的前提，kind 標 relationship_role 不貼切，原文沒有說角色關係。另外《大雅》的引文是 reciprocity，與第二條分得對，但第一條應改為 self_interest 或 appeal_to_human_nature。",
+     "suggestion_zh": "第一條 kind 改為 self_interest 或 other。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只選 relationships.benevolence，缺 family.filial_piety 與 relationships.golden_rule；整段正是在談孝與互惠。",
+     "suggestion_zh": "加入 family.filial_piety、relationships.golden_rule。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 為 children，但原文對象是「孝子」，children 與 sons 都不精確。",
+     "suggestion_zh": "改為 sons 或 children 並在 zh 註明孝子。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.07.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文論證的是兼愛「有利且易為」，只是缺少在上者的提倡；這是描述性的判斷，不是理想或勸勉。claim_type 標 ideal_or_exhortation 偏強，stance 標 praise 也缺文本依據。原文「我以為則無有上說之者而已矣」是墨子的推論。",
+     "suggestion_zh": "claim_type 改用 other 或 recommendation 並降低；stance 改為 meta.universality 以外更貼近的概念或少放；interpretation_status 標 reasonable_interpretation，因為是墨子的推論。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "節食、焚舟、苴服的事例被標成 analogy 並放在主張理由，但原文是以「更難的事都做到了」作類比，結論是「兼愛不難」。理由應是這個類比，不是三個事例本身。",
+     "suggestion_zh": "改寫為「連更難的事（節食、焚舟、苴服）在上位者喜好後，百姓一世之內也能改變，所以兼愛不難」。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「在上者若喜好兼愛，……天下無法阻止」是墨子的預測，原文以「我以為」引出，應標 interpretive 或註明是墨子的判斷，不宜標 explicit。",
+     "suggestion_zh": "support.status 改為 interpretive，或在 note_zh 說明「我以為」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只有 meta.universality require；原文談的是兼愛作為成就各角色之德的方法，relationships.benevolence 也很貼切。",
+     "suggestion_zh": "可加 relationships.benevolence。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「聖王之道而萬民之大利」同時是 appeal_to_authority 與 utility，只標 utility 略有遺漏。",
+     "suggestion_zh": "可增一條 appeal_to_authority（聖王之道）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 並以「必」為 native_label 是抽取者推測；原文用「必」是語法上的強調，指導原則未給 strong 的依據。",
+     "suggestion_zh": "改為 unspecified，或在 note_zh 說明這是語氣詞「必」的字面意思。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔人民〕是抽取者補字，已用括號標出；但「惠」的對象未必只是人民。",
+     "suggestion_zh": "保留括號並在 known_issues_zh 註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同 16.08.b：strong 是推測。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同 16.08.b：strong 是推測。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同 16.08.b：strong 是推測。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 all_people 不符「人兄」的限定。",
+     "suggestion_zh": "改為 siblings 相關的 tag，或 men 以外的合適項，或在 zh 說明。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同 16.08.b。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.16.08.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "同 16.08.f。",
+     "suggestion_zh": "同上。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同 16.08.b。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.17.01.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文論的是：偷桃李、攘犬豕雞豚、取馬牛，是遞增的不義與不仁。主張寫成「偷取……是虧人自利的不義行為」，並把三種不同程度的偷盜合為一筆，漏掉層遞比較（又甚於）。「罪益厚」也是遞增的。",
+     "suggestion_zh": "principle 保留遞增關係；claim_type 用 virtue_or_character 可以，但明說「虧人愈多愈不義」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「虧人自利」「虧人愈多愈不仁」是原文給的理由，但 kind 標 appeal_to_consequence 不貼切，因為這是對行為性質的界定（損人利己），不是後果。",
+     "suggestion_zh": "kind 改為 conceptual_definition 或 other。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「眾聞則非之，上為政者得則罰之」只提到偷桃李被處罰，並且原文也包含公眾譴責（moral_evaluation）。主張只寫 legal_penalty，漏掉眾人非議。",
+     "suggestion_zh": "增加 moral_evaluation 一條，或在後果句中同時寫入。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 用 condemn 合理；但 property.theft 之外，原文以「不義」「不仁」為標準，可加 meta.supreme_principle 以外的概念，視情況。",
+     "suggestion_zh": "維持，或加 justice.fairness 不必。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.17.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「殺不辜人，扡其衣裘，取戈劒者」，主張寫成「殺害無辜者並奪取其衣裘、戈劍」，與原文一致；但把「殺不辜」與「奪取財物」放在同一筆，stance 同時標 killing_humans 與 theft，合理。",
+     "suggestion_zh": "可維持。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "同 17.01.a：appeal_to_consequence 不貼切。",
+     "suggestion_zh": "改為 conceptual_definition 或 other。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.17.01.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「故當攻戰而不可不非」是說王公大人希望安定，因此攻戰不可不非；而後面「今至大為攻國，則弗知非，從而譽之」是批評世人。主張把兩者合為一筆，並說「攻國應受譴責」與「不能算是分清義與不義」兩個不同命題。",
+     "suggestion_zh": "拆為兩筆：攻戰不可不非（附理由），以及批評世人非小惡而譽大惡。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「王公大人情欲得而惡失，欲安而惡危」是原文給的理由（因此攻戰不可不非），標 self_interest 可以接受，但主張句沒有交代這是為什麼攻戰須非；理由與主張之間的連結是原文隱含，需標 interpretive。",
+     "suggestion_zh": "support.status 改為 interpretive，並在 note_zh 說明原文以「故」連接。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "major",
+     "problem_zh": "第二條 justification 以 analogy 標，但「從偷盜到殺人，虧人愈多愈不仁；不能到攻國反而讚為義」其實就是主張本身的論證，並非另一個理由；與 principle 重複。",
+     "suggestion_zh": "刪除，或併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.17.02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「殺一人謂之不義，必有一死罪矣」是陳述世人的看法，並非墨子自己對死刑的主張。",
+     "suggestion_zh": "principle 註明「依世人所說」。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "「死罪」是不義的程度量化，不是宣稱會發生的後果；主張把它標成 legal_penalty 的 if_violated，讀者會誤以為墨子主張殺人者實際被處死多次。這部分已在 known_issues_zh 提到，但後果欄仍顯示為後果。",
+     "suggestion_zh": "刪除 claimed_consequences，把死罪累計寫進 principle 或 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "可加 justice.retribution（罪罰相當）。",
+     "suggestion_zh": "加入。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.17.02.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文說「今至大為不義攻國，則弗知而非，從而譽之，謂之義。情不知其不義也」，是批評世人不知攻國不義；主張把「攻國是大不義」寫成墨子的結論，沒問題；但後半「讚譽攻國為義，是不知其不義」的推斷（情不知）應標 interpretive，因為原文是以「若知其不義，何說書其不義以遺後世」作反證。",
+     "suggestion_zh": "保持，但在 known_issues_zh 說明「情不知」的論證方式。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "以殺十人、百人的累加作為理由，不是 analogy 而是類推到攻國的前提，與 17.02.a 重複；而原文「若知其不義也，奚說書其不義以遺後世」的反證沒有被抽出。",
+     "suggestion_zh": "保留，並加入反證論證（kind 可為 rhetorical_question）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.17.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張寫成「是混淆義與不義」，與原文「辯義與不義之亂也」一致；但 claim_type 標 virtue_or_character 偏弱，stance condemn 對的是攻國，而主張實際批評的是君子的辨別混亂。",
+     "suggestion_zh": "加入 knowledge.wisdom 之類的概念；或註明被批評者是「天下之君子」。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 為 null，但原文明指「天下之君子」是被批評的對象。",
+     "suggestion_zh": "scope.addressees_zh 填「天下之君子」。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.16.06",
+   "what_zh": "周《詩》與文武之事例所帶出的主張：王道不偏不黨，賞賢罰暴不阿親戚兄弟（公正無私）。",
+   "quote": "古者文武爲正，均分賞賢罰暴，勿有親戚弟兄之所阿，卽此文武兼也。"
+  },
+  {
+   "segment_id": "mozi.17.01",
+   "what_zh": "「攻國被稱為義」的批評已被抽出，但「偷盜要受處罰」這個原則（公眾譴責與官府刑罰）也值得單獨成筆，或至少加入後果的公眾非議。",
+   "quote": "衆聞則非之，上爲政者得則罰之。"
+  },
+  {
+   "segment_id": "mozi.16.07",
+   "what_zh": "《大雅》互惠格言「愛人者必見愛，惡人者必見惡」可作為獨立的互惠主張，目前只放在孝子主張的理由裡。",
+   "quote": "卽此言愛人者必見愛也，而惡人者必見惡也。"
+  }
+ ],
+ "screening": []
+}

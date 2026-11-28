@@ -1,0 +1,88 @@
+{
+ "batch_id": "mencius.b042",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "整體忠實，無捏造。主要問題是少數分類與理由欄位次優：(c)的 rank 立場、(a)把定義與例證放進 justifications、(b)與(e)的立場方向。篩選合理。",
+ "claims": [
+  {
+   "claim_id": "clm.mencius.5B.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「友也者，友其德也」已在 principle 引文中，又重複列為理由（conceptual_definition）。",
+     "suggestion_zh": "刪除或僅保留於 principle。"
+    },
+    {
+     "field": "justifications[1..3]",
+     "severity": "minor",
+     "problem_zh": "孟獻子、費惠公、舜的事例是孟子舉的例證，不是文本給的「為什麼應該」的理由，標 explicit 理由略強。",
+     "suggestion_zh": "改放 known_issues_zh 或標為 exemplar 且說明僅為例證。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.ruler_virtue 用 define 不貼切；文本談的是王公是否與賢者共位、職、祿，立場應為 require／praise 而非定義德性。",
+     "suggestion_zh": "改為 governance.officials require 加較貼近的君主尊賢概念。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只描述平公「止於此」並說那是士之尊賢，非王公之尊賢；「王公應與賢者共位職祿」是推論，已標〔〕與 interpretive，可接受，但 claim_type action_obligation 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation，或在 known_issues_zh 註明為推論。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "「其義一也」是說兩者同義，不是價值排序；claim_type value_ranking 與 relationships.respect rank 立場會讓讀者以為有高下。",
+     "suggestion_zh": "改為 virtue_or_character 搭配 define，去掉 rank。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.03.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "朱注是在說明兩者皆為合宜之事，並以朋友輔仁解釋天子友匹夫不為屈，非排序，同樣不宜用 rank／value_ranking。",
+     "suggestion_zh": "改用 virtue_or_character 加 define。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「當時人只知貴貴而不知尊賢」是朱注對孟子為何強調「其義一」的說明，並非該原則的理由。",
+     "suggestion_zh": "改放 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.03.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "范氏語是說位祿屬天、非人君所得專，governance.officials require 方向推得過強，governance.ruler_virtue define 不貼切。",
+     "suggestion_zh": "改用較貼近的概念或標 proposed，並說明為描述性說法。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

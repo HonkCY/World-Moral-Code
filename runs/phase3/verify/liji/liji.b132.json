@@ -1,0 +1,136 @@
+{
+ "batch_id": "liji.b132",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "第 023 段的主張大致忠實，但理由與後果的處理有瑕疵。第 024 段把「無恆」「恆其德偵」「純而祭祀」過度當成規範，d、e 兩筆的立場與強度有明顯問題；「爵無及惡德」一筆的轉述也有偏差。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.33.023.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「言從而行之，則言不可飾」是說言行相隨則無從文飾，這是一個因果或條件的說明，原文沒有說明它為何要求寡言；kind 標 rational_principle 並不貼切。",
+     "suggestion_zh": "kind 改 other，或把此句寫成對「寡言躬行」的前提說明，並註明理由關係為推論。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "白圭之玷出自《詩》的引文，是以言語之失難補作比；它支持的是慎言，而非「以行成信」。標為 analogy 且 explicit 是可以的，但應註明是引《詩》。",
+     "suggestion_zh": "在 note_zh 註明引《詩》，並說明它只支持慎言這一半。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity 的邊界說明是言行一致，而此句講的是少言而以行取信，勉強符合；speech.restraint 較切。",
+     "suggestion_zh": "保留 speech.restraint，self.integrity 可以保留，但需謹慎。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.33.024.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「人而無恆，不可以為卜筮」是引宋人之言，孔子以「古之遺言與」表示認同，並以「龜筮猶不能知也，而況於人乎」作推論；摘要把整句轉成「缺乏恆常操守受到否定」，說得比原文更強，且 stance 用 condemn 過強。原文主要是述說無恆者連龜筮也無法知他、更何況人，以及「不恆其德，或承之羞」的後果。",
+     "suggestion_zh": "principle 改寫為「不恆其德者，或承羞辱；無恆之人連龜筮也無法知，更不要說人」，stance 改為 discourage 或 condemn 但註明依據，並把「宋人有言」的轉述歸屬寫明。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「承之羞」是被他人加以羞辱或自己承受羞恥，標 social_political 不精確。",
+     "suggestion_zh": "改為 moral_evaluation 或 other。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「或承之羞」中「或」表示不確定，後果強度應註明為「可能」，已有體現，但引文為《易》，speaker 應註明孔子引《易》。",
+     "suggestion_zh": "speech_act.speaker_zh 改為「孔子（引宋人言、《易》）」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.33.024.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "《兌命》原文是「爵無及惡德，民立而正事」，譯文作「Dignities should not be conferred on men of evil practices. (If they be), how can the people set themselves to correct their ways?」，其中「民立而正事」被譯者當作爵授惡德的後果或反問。抽取者說句法關係未明，這是合理的，但 principle 寫成「爵位不得授予品德惡劣的人」，並使用 action_prohibition 與 prohibit，強度偏強；原文只是「爵無及惡德」，是格言式的陳述。",
+     "suggestion_zh": "claim_type 改 recommendation 或 ideal_or_exhortation，stance 改 discourage，或保留 prohibit 但在 known_issues 說明譯文與原文的差異。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 為 null，但原文談授爵者應是統治者，且 population 為空。",
+     "suggestion_zh": "如果原文沒有，保留 null 即可，並在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.33.024.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「純而祭祀，是為不敬」原文的「純」意義不明；principle 寫成「文本將『純而祭祀』這種祭祀方式判為不敬」，近乎同義反覆，讀者得不到有用資訊。claimed_consequences 把「事煩則亂，事神則難」標為 other 與 unspecified，並與祭祀無明確連結，卻放入此筆，容易被讀成這種祭祀方式的後果。",
+     "suggestion_zh": "principle 加上譯文給出的讀法並註明為 Legge 的理解，或標 contested；把「事煩則亂，事神則難」移到 known_issues 或另立一筆。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice condemn 的對象是未確定的祭祀方式，可能過強。",
+     "suggestion_zh": "改為 discourage，或維持但註明不確定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.33.024.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "這句是《易》的占辭：「恆其德偵，婦人吉，夫子凶」，是按爻位判斷吉凶，不是對婦人或男子的行為要求。抽取者把它當成獨立的規範主張，並標為 virtue_or_character 與 praise，將占辭轉為讚揚，說得過強；而且 principle 只複述原文，沒有給出規範內容。",
+     "suggestion_zh": "刪除此筆，或合併成一筆「引《易》：恆其德偵，婦人吉、夫子凶」，並標 contested，不給 praise。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "self.integrity praise 無字面依據；「德偵」的意義不明，且與「言行一致」無關。",
+     "suggestion_zh": "移除，或改用 proposed。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "把 d、e 拆成兩筆而不是一筆對舉，割裂了「婦人吉，夫子凶」的對比。",
+     "suggestion_zh": "合併。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.33.024.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同 d：這是占辭，把它抽成規範性主張而且 stance 為 discourage，是從占辭推出的規範，原文沒有勸阻恆其德。這與 a 筆「不恆其德，或承之羞」的立場互相矛盾，讀者會得到混亂的印象。",
+     "suggestion_zh": "與 d 合併為一筆，標 contested，不用 discourage，並在 known_issues 說明它與上句的緊張關係。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "self.integrity discourage 無字面依據，且與同段 a 筆的 condemn 方向相反。",
+     "suggestion_zh": "移除或改用 proposed。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

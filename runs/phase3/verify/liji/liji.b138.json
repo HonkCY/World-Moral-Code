@@ -1,0 +1,227 @@
+{
+ "batch_id": "liji.b138",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，但有數筆類型、立場與強度偏強或不精確（如 38.001.a 的 prohibit、38.001.b 的 require），38.008.c 的理由為假理由，38.001.b、38.003.a、38.005.a 各有小問題；38.004、38.002 的篩選與漏抽也有疑慮。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.38.001.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "major",
+     "problem_zh": "原文「弗可損益也，故曰無易之道」是描述喪禮文不可增減的定性，抽取者標為 action_prohibition 與 prohibit，比原文強。",
+     "suggestion_zh": "改為 constitutive_rule，立場用 define；或在 principle 明說這是禮文不可增損之說。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 是抽取者推斷；原文並未給強度分級。",
+     "suggestion_zh": "改為 unspecified，native_label 可保留「無易之道」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "該句主要在說明禮文的功能（稱情立文、飾羣、別親疏貴賤），並非「為何不可增減」的理由，kind 也不精確。",
+     "suggestion_zh": "可併入 principle 或調整為描述禮文功能。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.001.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文是說明喪服以二十五月為斷、哀痛未盡仍釋服，不是要求人服喪；require 方向偏強，且「斬衰…」等是飾哀的形式描述。",
+     "suggestion_zh": "改為 define，或另拆服喪形式與二十五月終止兩筆。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "兩個不同內容（服喪形式與終止期限）合為一筆。",
+     "suggestion_zh": "考慮拆分。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「豈不送死有已，復生有節也哉」是反問收束語，原則上應視為理由時要小心，kind rational_principle 不貼切。",
+     "suggestion_zh": "kind 改 other 或併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.003.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "原文「朝死而夕忘之」的主語在原文並未明言為親人，補足為「親人」不在本段；原文「邪淫之人」被略去，且「則是曾鳥獸之不若」的指涉是效法此類人。stance condemn 對象是人與行為。",
+     "suggestion_zh": "principle 加入〔邪淫之人〕，保留〔親人〕的括號標示並移到 known_issues。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「夫焉能…而不亂乎」是反問句，改寫為後果「群居不能免於混亂」稍強。",
+     "suggestion_zh": "改寫為文本以反問暗示群居將亂，或移入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/support",
+     "severity": "minor",
+     "problem_zh": "principle 用「適中的節度」尚可，但原文「釋之」指解除喪服，抽取者未點明；support 標 interpretive 卻同時 interpretation_status 為 reasonable_interpretation，而 explicit 引文足以支持。",
+     "suggestion_zh": "說明「釋之」為解除喪服；support 可為 explicit。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.006.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.38.007.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「加隆焉爾也」是說明三年的由來（加隆倍之，故再期），譯文中說「為了更隆重」；抽取者略去「加隆」的動機，且「在期喪之上」的「期喪」是補字。",
+     "suggestion_zh": "principle 明說原因為加隆；補字保留〔〕。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.008.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "漏掉前一句「由九月以下，何也？曰：焉使弗及也」，即九月以下的喪期是為了避免與較長者相及，這是重要的界定。",
+     "suggestion_zh": "補入或另立一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.008.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文是「人道之至文」「至隆」的描述性評價，ideal_or_exhortation 加 praise 可接受，但「被推崇為」帶有受動語氣，未指明說話者。",
+     "suggestion_zh": "改為直述：三年之喪是人道最充分的禮文。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「百王所同，古今所壹」並未被原文列為理由，只是並列的陳述。",
+     "suggestion_zh": "可保留，但 kind 與 support 標 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.38.008.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「子生三年，然後免於父母之懷」被列為理由 relationship_role；原文以此作為達喪的根據，這點尚可，但 kind 與 support 的「explicit」過強，且原文並未明說服喪要報三年之愛，與 known_issues 的自我限制互相矛盾。",
+     "suggestion_zh": "保留孔子之語作理由，kind 改 other 或 appeal_to_human_nature，support 標 interpretive。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文與原文「達喪」為通行之喪；「孔子曰」在段落中是被引述的話，speech_act 標 direct_teaching 稍強，宜標 verse_maxim 或 other 並註明是 Liji 引述。",
+     "suggestion_zh": "speech_act 註明為禮記引孔子。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.39.001.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/split",
+     "severity": "minor",
+     "problem_zh": "一筆把尺寸、形狀、帶、袖緣等許多獨立形制合併，過長，也把「古者深衣，蓋有制度」的敘述（古時之制）當成現行要求；stance require 可能偏強。",
+     "suggestion_zh": "改用描述語氣（古者深衣如此製作），可考慮拆為長度、帶、幅數等幾筆。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念為服飾形制；可接受，但 require 方向在原文只是描述古制。",
+     "suggestion_zh": "改用 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.39.001.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/justifications",
+     "severity": "minor",
+     "problem_zh": "「五法已施，故聖人服之」「先王貴之」是敘述聖人與先王的作為，抽取為 praise 尚可；但 justifications 把「可以為文、可以為武…」列為理由，與 principle 並無明確的規範要求。",
+     "suggestion_zh": "說明這是服制之價值的陳述，並避免 utility 這個 kind。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把規矩繩權衡的寓意（直其政、方其義、安志平心）合為一個理由，其中有些是警戒（「直其政、方其義」）可獨立為德性教導。",
+     "suggestion_zh": "考慮另抽「穿著者當政直義方、安志平心」一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.39.001.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「具父母、大父母」譯為「父母及祖父母俱在」可，但「繢」譯為「彩繪」不精確（Legge 為 embroidered）。",
+     "suggestion_zh": "改為「繡飾／彩色紋飾」並註明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文為描述各種情形的用色，require 偏強。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.38.008",
+   "what_zh": "九月以下喪期的設置目的（避免與較長者相及）漏抽。",
+   "quote": "由九月以下，何也？曰：焉使弗及也。"
+  },
+  {
+   "segment_id": "liji.39.001",
+   "what_zh": "深衣之寓意含對穿著者的告誡：直其政、方其義，安志平心，可獨立為德性主張。",
+   "quote": "負繩、抱方者，以直其政、方其義也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.38.002",
+   "problem_zh": "以鳥獸之愛與人至死不窮之哀作為三年喪的根據，雖屬論證，但含人對親「至死不窮」之情的人性論前提；標 no 偏嚴，建議 partial。"
+  },
+  {
+   "segment_id": "liji.38.004",
+   "problem_zh": "標 partial 並未抽取任何主張；「遂之則是無窮也」是對縱情延長喪期的批評，與 38.005 的中制說明相關，應考慮抽出或在 note 說明。"
+  }
+ ]
+}

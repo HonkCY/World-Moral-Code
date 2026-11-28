@@ -1,0 +1,81 @@
+{
+ "batch_id": "1-samuel.b004",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "兩筆主張大致忠實，30:23–25 的分配規則抽取合理。主要問題：30:16-22 的主張把人物（敘事中的「惡人與無賴」）之詞與敘事者評價混合，歸屬為「敘事者」並不精確，且立場概念選擇偏差；30:23-25 的理由種類與強度、概念有可商榷之處。另外 30:26-31 與 30:07-15 等段的篩選與遺漏尚可接受，但 30:26-31 的贈禮與 30:11-12 的餵食陌生人有微弱的規範性線索。",
+ "claims": [
+  {
+   "claim_id": "clm.1-samuel.30.16-22.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「כָּל־אִישׁ־רָע וּבְלִיַּעַל」是敘事者對隨大衛者中一群人的稱呼，這個貶稱附在發言者身上，並不是對「拒絕分配」這一行為的明確譴責。抽取者把它轉成「敘事者把主張……的人稱為惡人」，大致尚可，但其後立場標 condemn 且標題「拒絕分配戰利品者受貶斥」暗示貶斥針對該主張，這比原文多了一層因果連結（原文只是稱人為惡人，同時記他們說了這話）。",
+     "suggestion_zh": "標題與說明改成較中性的描述，如「敘事者稱提議不分戰利品者為惡人」，並在 known_issues_zh 註明貶稱與其提議的關聯只是敘事上的並置；大衛在 30:23–25 的反駁才是對該提議的明確回應，可互指。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_use 的邊界是儉約、積蓄、分享；此處談的是戰利品分配的公平，condemn 一個「人」而非一種財物使用方式，概念對應偏鬆。",
+     "suggestion_zh": "可改為 justice.fairness 或 proposed:戰利品分配，立場 condemn，並說明是敘事者對人的評價。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "evidence 引用了 30:21 的長句與 30:22 的重複引文，addressees 寫「隨大衛出征而提出這項主張的人」，但原文「惡人」是敘事者的稱呼，不是對誰說的命令；且 addressees_zh 中夾了希伯來字（דוד）。",
+     "suggestion_zh": "scope 寫成敘事者對這群人的評價，不指定遵守對象；中文不必夾希伯來字。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode 為 narrative_example，但這段並非把人物當典範，而是敘事者評價；而主張內容本身是人物（惡人）的發言，歸屬需說明清楚。",
+     "suggestion_zh": "known_issues_zh 說明：被貶斥者的提議是人物發言，不是本書主張；推廣程度有限。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-samuel.30.23-25.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "大衛的理由（耶和華賜予並保護我們）屬「所得之物來自神的賜予，故不應只分給部分人」，文本確有「אֵת אֲשֶׁר־נָתַן יְהוָה לָנוּ」，但原文開頭是「לֹא־תַעֲשׂוּ כֵן אֶחָי אֵת אֲשֶׁר…」（不要這樣處理神所賜的），把它放進理由合理；kind 用 other 可改為 divine_command 以外的更貼切選項，目前尚可。",
+     "suggestion_zh": "kind 可保留 other；中文「賜給眾人」改為「賜給我們」以貼近原文第一人稱複數。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement_zh 的〔戰利品〕是補字，已用括號標出，符合規範；但「應」比原文祈使／未來式「יַחֲלֹקוּ」（他們要一同分取）略強或略弱均可，無明顯錯誤。",
+     "suggestion_zh": "可維持。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只標 property.wealth_use require，更貼切的概念可能是 justice.fairness 或 property.ownership（共有）；wealth_use 的邊界是儉約、分享，戰利品分配不完全吻合。",
+     "suggestion_zh": "增加或改用 justice.fairness，或用 proposed:戰利品的分配。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 的依據是「חֹק וּמִשְׁפָּט」，文本確實把它定為法度，尚屬合理；但 native_label 是抽取者自行翻成的，原文用語在「חֹק וּמִשְׁפָּט」，沒問題。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "1-samuel.30.07-15",
+   "what_zh": "大衛要求埃及人起誓不殺他、不把他交給主人，並以餵食救助這名病弱被棄者（30:11-12）；敘事隱含對待陌生人與病人的善意，但未被明示為規範，屬可選。",
+   "quote": "וַיִּתְּנוּ־ל֥וֹ לֶ֨חֶם֙ וַיֹּ֔אכַל וַיַּשְׁקֻ֖הוּ מָֽיִם׃"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "1-samuel.30.26-31",
+   "problem_zh": "標 no 大致可接受；但大衛把戰利品稱為「禮物」（בְּרָכָה）分送猶大長老，與前段分配成為連續敘述，屬敘事典範，沒有明示推廣，維持 no 亦可。"
+  }
+ ]
+}

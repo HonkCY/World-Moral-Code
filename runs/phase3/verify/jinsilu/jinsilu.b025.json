@@ -1,0 +1,124 @@
+{
+ "batch_id": "jinsilu.b025",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "09.025 的原文主張大致忠實，但有幾處把原文拆解與理由分類不當，並將葉采讀法拆分得不夠精確。09.026、09.027 的「井田」「封建」提案概念尚可，但 09.027 的 principle 對「乃定」的轉述過度補字，且原文主張混入葉采的理由。",
+ "claims": [
+  {
+   "claim_id": "clm.jinsilu.09.025.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "major",
+     "problem_zh": "原文「異宮乃容子得伸其私。所以『避子之私也。子不私其父，則不成爲子』」是在說異宮是為了「避」子之私（引古禮文），並不是說異宮「容許」表達偏愛為其價值。抽取者將引語中的「避子之私」與「容子伸其私」混成一句，並把「子不私其父則不成為子」當成人子的定義，標 relationship_role 尚可，但 statement 的因果次序與原文不完全一致。",
+     "suggestion_zh": "改寫為：異宮使人子能對自己的父親有所偏私；原文引『避子之私』並說子若不私其父則不成為子。"
+    },
+    {
+     "field": "justifications[2]",
+     "severity": "major",
+     "problem_zh": "這是一串反問，其內容是「若同宮而有叔伯，為子者何以獨厚其父？為父者又焉能當之」，作者的意思是同宮會使人子難以獨厚其父。抽取者標 kind 為 rhetorical_question，但規範依據的實質是『同宮的不便』，且『必也同宮』在原文語氣上是『古之人曲盡人情，必也同宮』後的假設，抽取者已在 known_issues 提及；statement 的「父親也難以承受」可接受，但 kind 應反映實質理由而非修辭形式。",
+     "suggestion_zh": "kind 改為 relationship_role 或 social_harmony，並保留反問句式的說明。"
+    },
+    {
+     "field": "scope",
+     "severity": "major",
+     "problem_zh": "「父子異宮，為命士以上。愈貴則愈嚴」是說父子異宮的適用層級（命士以上），不是「異宮同財」之禮對「數十百口之家」的適用條件。將「數十百口之家」當作 addressees 是把理由中的描述當作對象；而 population 標 householders 也沒有原文依據。",
+     "suggestion_zh": "addressees_zh 改為 null 或「古禮中的命士以上之家」；「數十百口之家」放入 conditions_zh 作為理由情境。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.ownership 對應過度：原文談「同財」，是共有財物，但主旨為家居安排，且財產權的立場 recommend 不貼切。",
+     "suggestion_zh": "拿掉 property.ownership 或改用 proposed:同財共居。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「此禮亦可行」是對古制的評價為可行，並非 recommend；claim_type 以 recommendation 偏強。",
+     "suggestion_zh": "可用 permission 或 recommendation 並在 known_issues 註明語氣為「可行」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.09.025.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "葉采「同宮合處則怨爭之風或作」與「不然則交相病矣」是兩項不同的後果，合併為一筆；且「不異宮則彼此為難」把 if_violated 的主詞補成『不異宮』，與注語「不然」相符，可接受，但合併後讀者難分辨。",
+     "suggestion_zh": "拆為兩個後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.09.026.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "support.status 標 interpretive 但 layer 為 primary_text，而 justifications 與 consequences 卻標 explicit，前後不一；principle 把「不由井地，終無由得平」轉成「要經由井地」是合理轉換，但 interpretation_status 與 explicit 後果並存矛盾。",
+     "suggestion_zh": "統一狀態：原則為 interpretive，後果可為 explicit，並在 known_issues 說明。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「周道止是均平」是對周制的描述，並非『訴諸權威』；原文沒有說因周道如此所以應如此，抽取者將其作為理由是補入連結。",
+     "suggestion_zh": "移除此理由或改 kind 為 tradition_precedent 並標 interpretive。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "「不由井地終無由得平」本身就是主張的原文，是前提條件而非後果；此處與 principle 重複，屬假後果（重述主張）。",
+     "suggestion_zh": "刪除，改把該句作為 principle 的原文證據。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者「張載〔依本卷條目次序推定〕」原文沒有標明，批次中未見張載；屬推定，應寫 null 或寫入 known_issues。",
+     "suggestion_zh": "speaker_zh 改為 null 並於 known_issues 說明推定。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rulers 無原文依據。",
+     "suggestion_zh": "改為空或 governments 並註明依語境。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.09.027.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「井田卒歸於封建乃定」是描述性陳述（井田終歸於封建才安定），抽取者補入「〔要使〕」並歸為 recommendation，將描述寫成建議；interpretation 不明。",
+     "suggestion_zh": "principle 照原文寫「井田最終歸於封建，才會安定」，claim_type 改 ideal_or_exhortation 或標 undeterminable，並於 known_issues 說明。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者同 026，屬推定。",
+     "suggestion_zh": "改 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.09.027.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「後世長吏更易不常相仍苟且」是描述，與後果有一部分重疊；且後果[0]「國有定君官有定守故民有定業」是封建的好處，但寫成 if_followed 後果可，與 principle 之間可，但 principle「即使恢復井田也須歸於封建」是條件讀法，轉述可接受。",
+     "suggestion_zh": "保留，但將 justifications 的 kind 改 social_harmony。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

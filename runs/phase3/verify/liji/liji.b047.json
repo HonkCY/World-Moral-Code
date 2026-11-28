@@ -1,0 +1,382 @@
+{
+ "batch_id": "liji.b047",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，敘事示例多已標為 narrative_example。但有數筆主張有實質問題：0014.b 與 0008 的立場／概念對應不當，0015.a 將「不必備，唯其人」寫成要求，0011 兩筆有解讀過度或誤置，0008 對「春官」的誤讀較嚴重。另外 08.003 的篩選與 08.011 後半的規範內容有疏漏。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.08.001.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 social.roles define 標示並不貼切；原文是描述文王侍奉父親的事蹟，沒有界定角色義務。孝行（family.filial_piety）才是原文直接涉及的概念。",
+     "suggestion_zh": "改用 family.filial_piety（praise 或 define），並維持 narrative_example。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population.tags 為空，且 speaker 為 null；文意是以文王為世子典範。",
+     "suggestion_zh": "保持 narrative_example，可在 known_issues 說明典範性質。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.002.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 補出主語「文王」並把侍膳、命膳宰與武王仿行、養疾合為一筆；原文第 002 段首句沒有主語，而且後半說的是武王。合併兩個行為者與兩種行為，且主語屬補充而非原文。",
+     "suggestion_zh": "拆成：世子侍膳（承 001）與武王仿行並侍疾兩筆，或明確標註主語為承前補出。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles define 不貼切；侍疾、侍膳屬孝行。",
+     "suggestion_zh": "改用 family.filial_piety。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「末有原」的意思譯文為「不要再端上（同樣菜餚）」，抽取者僅保留原詞，可讀性不足。",
+     "suggestion_zh": "於 known_issues 註明譯文理解。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.004.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "以 constitutive_rule 描述敘事；本段是周公教導成王的敘事示例，原文說明目的（「欲令成王之知父子、君臣、長幼之道」），應為理由／目的而非定義規則。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation，目的放入 justifications。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching define 不貼切；定義未發生。",
+     "suggestion_zh": "改用 relationships.teachers 或 social.roles，或去除 define。"
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「欲令成王知父子君臣長幼之道」「所以示成王世子之道」是原文給的目的，卻寫進 principle，未放入 justifications。",
+     "suggestion_zh": "拆出為理由。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「必時」被擴寫為完整課程表；principle 過長，混合了「必時」通則與具體課程。",
+     "suggestion_zh": "principle 只寫「必依時」，課程表另列或放 scope.conditions。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching require 勉強可用，但原文偏重課程時序。",
+     "suggestion_zh": "可保留，或加 knowledge.learning。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.005.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "是職掌分工，並無規範性立場；define 對應「德目是什麼」，此處不適用。",
+     "suggestion_zh": "考慮改為 proposed: 或降為 partial 不抽取。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.006.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 08.005.b，職掌分工不屬 define。",
+     "suggestion_zh": "改用 proposed 或不抽。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「大樂正學舞干戚、語說、命乞言」中「學」是授業；原文「大樂正學」而轉述為「大樂正教授並授其數」，略含譯文意思。",
+     "suggestion_zh": "註明依譯文。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.007.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「可以問」被略去，且主語「終」補為「問答終了」；status 標 interpretive 是合理的。",
+     "suggestion_zh": "principle 可明確保留「可發問」並與 007.b 區隔。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 用 students，原文為「侍坐者」，可能不限學生。",
+     "suggestion_zh": "tags 可留空，zh 保留原文說法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.007.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 不貼切：原文是時機（待師講完再問），並非慎言少言。",
+     "suggestion_zh": "改用 knowledge.learning 或 relationships.teachers，或 proposed。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「列事未盡，不問」譯文為「尚未講完某點，不問另一點」；轉述為「所列之事尚未講完時，不得發問」可能超出，也可能偏窄，並把 prohibit 說得偏強。",
+     "suggestion_zh": "保留 Legge 的讀法並於 known_issues 註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.008.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把「春官」讀成「春季由官員」並放入 known_issues，但原文「春官釋奠于其先師，秋冬亦如之」按文法是「春，官釋奠……」，抽取者以「春季」解釋是對的，但 principle 寫成「春季……秋冬也如此」，漏掉「其先師」（各自的先師），且主語為「學校之官」屬補充。",
+     "suggestion_zh": "principle 補「各學自己的先師」，主語標〔〕。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice 可，但釋奠同時屬 death.ancestor_rites 之類祭祀，此處為學校祭先師。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.009.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.08.010.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「合」未說明；譯文為「伴以歌舞」，抽取者選擇保留原詞是合理的，但讀者難以理解。",
+     "suggestion_zh": "在 known_issues 註明 Legge 譯為 accompaniments。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.010.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.elderly 為家庭概念；本句是國家／學校禮儀中的養老。",
+     "suggestion_zh": "可用 proposed:養老禮 或保留並註記。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.011.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「語于郊」被解成「郊學論評」，該解釋缺乏原文依據；Legge 作 examinations in the suburban schools。且「進、舉、揚」是被選者的三種途徑，轉述為論評者依此進舉，主詞方向改動。",
+     "suggestion_zh": "principle 寫成：在郊〔學〕必須選取賢者、收聚才者；或以德進、或以事舉、或以言揚；並於 known_issues 註明解讀。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "knowledge.teaching require 對應錯誤；這是取士、選賢，應為 governance.officials。",
+     "suggestion_zh": "改為 governance.officials。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.011.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「曲藝皆誓之」被轉述為「加以告誡」；譯文為 encouraged，原意不確定。同時漏掉「遠之，於成均以及取爵於上尊」的內容，抽取者僅在 known_issues 說不增列，造成後半規範被忽略。",
+     "suggestion_zh": "保留不確定性並標 contested；將後半以原詞另述，不作禁令。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "constitutive_rule 與 define 對應「稱為郊人」的稱名，立場不貼切。",
+     "suggestion_zh": "改用 governance.officials 或 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.012.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「興器用幣」被拆解為「興器、用幣之後」，把興器與用幣兩項各自為前置步驟，與 Legge 讀法一致，但原文是否為先後仍有疑問。",
+     "suggestion_zh": "known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.012.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「無介、語，可也」讀成「可以沒有介與語」是合理的，但 principle 同時包含「儐于東序，一獻」的程序，與許可混在同一筆。",
+     "suggestion_zh": "程序與許可拆開，或明確以許可為重點。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.014.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「教世子者（三王之教）」；原文說的是三王的教世子之法，這是歷史陳述，是否為對今日的命令未明。",
+     "suggestion_zh": "known_issues 註明是追述三王做法。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「其成也懌，恭敬而溫文」屬禮樂教育的成果，歸為後果尚可，但「懌」被轉述為「和悅」，與譯文 peaceful serenity 略有不同。",
+     "suggestion_zh": "可保留，註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.014.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "一筆塞入大傅、少傅、保、師的多項職責，違反一原則一筆；且 principle 過長。",
+     "suggestion_zh": "拆為設傅教養、師與保的職責等筆。"
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「欲其知父子、君臣之道」被標為 relationship_role 理由，實為目的，種類欠準。",
+     "suggestion_zh": "改為 other 或 virtue_character。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching define 不貼切。",
+     "suggestion_zh": "改為 relationships.teachers 或 proposed。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "漏掉段末「記曰：虞、夏、商、周，有師保，有疑丞」（引《記》的歷史陳述，只引一半），並未處理。",
+     "suggestion_zh": "可補一筆或在 known_issues 說明，後半在 08.015。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.015.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為引《記》之語：「設四輔及三公，不必備，唯其人」，是說官職不必備齊、只看人選；抽取者標為 require 的 rule_formulation，並把「語使能也」轉成「也就是任用有能力的人」。require 偏強，且說話者「《記》」對應不明。",
+     "suggestion_zh": "改為 recommend，或 define；speech_act 用 verse_maxim 或 direct_teaching 並註明為引文；「語使能也」是解說語，作 justification 或另註。"
+    },
+    {
+     "field": "segment_ids",
+     "severity": "minor",
+     "problem_zh": "引文自 08.014 延續至 08.015，兩段 ids 皆列，這點正確，但 08.014 引文末的「記曰：虞、夏、商、周，有師保，有疑丞」未被引用。",
+     "suggestion_zh": "補入證據。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.08.015.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「為君之道，以德行成就來說明」是對原文的空洞改寫，沒有原則；原文「德成而教尊，教尊而官正，官正而國治」是以君德為根本的主張。且把因果鏈放入 consequences、principle 卻說「說明」，造成主張內容模糊。",
+     "suggestion_zh": "principle 寫成：君主的德行成就，則教化受尊、官員端正、國家治理；或理解為對君德的讚揚（praise），類型改為 ideal_or_exhortation。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "consequences 與 principle 幾乎重複，連鎖句被當成後果但同時是主張本身。",
+     "suggestion_zh": "將因果鏈作為 principle，或只留一處。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.ruler_virtue define 不準，這是讚揚／要求君主成德。",
+     "suggestion_zh": "改為 praise 或 require。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.08.014",
+   "what_zh": "引《記》：虞夏商周設師、保、疑、丞，是對官制的歷史陳述，連同 015 的「唯其人」為同一論述，未被抽取或引用。",
+   "quote": "記曰：「虞、夏、商、周，有師保，有疑丞。"
+  },
+  {
+   "segment_id": "liji.08.011",
+   "what_zh": "「遠之，於成均以及取爵於上尊也」為對郊人進等的限制，抽取者只在 known_issues 寫不抽。",
+   "quote": "遠之，於成均以及取爵於上尊也。"
+  },
+  {
+   "segment_id": "liji.08.002",
+   "what_zh": "武王「不敢有加」是對文王之道「不逾越」的子孝表現，原文以此作典範，未單獨抽成孝行主張。",
+   "quote": "武王帥而行之，不敢有加焉。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.08.003",
+   "problem_zh": "標為 no，但文王「吾與爾三焉」是把壽數分給武王的孝慈敘事，原文有對後世的垂範意味，至少應標 partial 並說明未抽取。"
+  },
+  {
+   "segment_id": "liji.08.013",
+   "problem_zh": "標為 title_or_list 且 no，原文「教世子」是對前述各段的歸結語，正確性尚可，但可標 partial 註明其為總結。"
+  }
+ ]
+}

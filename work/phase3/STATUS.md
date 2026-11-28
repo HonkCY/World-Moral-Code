@@ -112,3 +112,28 @@ Tools: `python3 -m cekb check-batch|check-screen|apply-patch|check-concept|analy
   extractions, 0 revisions. LESSON: the workflow scheduler runs earlier stages first (all extract, then verify, then
   revise), so ordering the batch list does not prioritise revise-only batches. Under a tight budget, run revise-only
   batches in their own workflow. The 34 v3.1 extractions are not verified yet (no quality data for the notes).
+
+## 2026-11-27/28 Codex subscription + API run
+
+- Harnesses: extraction = Codex CLI on the ChatGPT subscription (`curation/phase3/codex/run.py` → `extract_one.sh`, coordinator
+  note `codex/note.txt`, per-work notes `codex/notes/<work>.txt`); verification = Sonnet 5.5 single call on the Anthropic API
+  (`api/pipeline.py`); revision = pi agent in bubblewrap on both APIs (`api/revise_one.sh pi`, router `api/revise_router.py`,
+  Opus 5.5 / gpt-5.6-terra) or Codex on the subscription (`revise_one.sh codex-sub`, `codex/revise_sub.py`).
+  Claude Code cannot use the API credits ("Credit balance is too low" while the SDK works). pi 0.73.1 lacks Claude 5.5 /
+  GPT-5.6 → `~/.pi/agent/models.json` adds them; Claude models run with pi thinking off (pi sends thinking.enabled).
+- Every API call is costed in `work/phase3/api_ledger.jsonl`. Ledger at stop: Anthropic $141.76 (Console showed $146.18,
+  ledger ≈ 3 % low), OpenAI $139.30 (credit balance left $27.41, expires 2026-12-15).
+- Trial (same Sonnet verifier, 3 batches): Claude agent > Codex agent ≈ Opus single call > terra/sol single call. Codex
+  over-splits and turns descriptions of custom into "require"; the coordinator note halves claims and majors on liji.
+- Result: 1,006 / 1,853 batches extracted + verified + revised; 127 verified not revised; ~700 not extracted (Codex burn 2 running).
+- Open: 3 verifications with broken JSON to redo (liji.b141, jinsilu.b008, pli-sn.b027); Codex extractions after the API caps
+  are unverified. Codex usage: `curation/phase3/codex/usage.sh` (max over sessions of the last 15 min).
+
+## Public repository (github.com/HonkCY/World-Moral-Code)
+
+Pushed by the user's request (2026-11-28). Not published (see .gitignore): agent/API transcripts, and the segment files of
+works whose texts may not be redistributed — rehat-maryada (© SGPC), gita and vidura-niti (BORI e-text via GRETIL,
+"reference only"), mozi (Mei 1929 English, not public domain in Taiwan), chuanxilu (Henke 1916, translator's death year
+unknown) — plus all run outputs of rehat-maryada, gita and vidura-niti. Still published, for the user to decide:
+sefer-hamitzvot (Nataf English, Sefaria lists no licence; already in history), non-commercial texts (CBETA, GRETIL
+CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the translators' request not to use them for AI).

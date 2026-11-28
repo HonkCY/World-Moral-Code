@@ -215,14 +215,14 @@ def check(kb, an: dict | None = None) -> list[str]:
     errs = []
     for name, (_, _, sch) in FILES.items():
         v = jsonschema.Draft202012Validator(sch)
-        for rid, rec in an[name].items():
+        for rid, rec in an.get(name, {}).items():
             for e in v.iter_errors(rec):
                 errs.append(f"{rid}: schema: {'/'.join(map(str, e.path))} {e.message[:150]}")
     def claims_ok(rid, ids):
         for cid in ids:
             if cid not in kb.claims:
                 errs.append(f"{rid}: unknown claim {cid}")
-    for rid, t in an["terms"].items():
+    for rid, t in an.get("terms", {}).items():
         claims_ok(rid, t.get("claims", []))
         if t.get("system") not in systems:
             errs.append(f"{rid}: unknown system {t.get('system')}")
@@ -233,7 +233,7 @@ def check(kb, an: dict | None = None) -> list[str]:
                 ok, how = _check_evidence(kb, ev)
                 if not ok:
                     errs.append(f"{rid}: quote not verbatim ({how}): {ev['quote'][:40]}")
-    for rid, t in an["term_comparisons"].items():
+    for rid, t in an.get("term_comparisons", {}).items():
         for tid in t.get("terms", []):
             if tid not in an["terms"]:
                 errs.append(f"{rid}: unknown term {tid}")
@@ -276,13 +276,13 @@ def check(kb, an: dict | None = None) -> list[str]:
             for pt in sec.get("points", []):
                 claims_ok(rid, pt.get("claims", []))
     from .verify import check_topic
-    for rid, t in an["topics"].items():
+    for rid, t in an.get("topics", {}).items():
         for i in check_topic(kb, t):
             errs.append(f"{rid}: {i['where']}: {i['message']}")
         for con in t.get("concepts", []):
             if con not in concepts:
                 errs.append(f"{rid}: unknown concept {con}")
-    for rid, b in an["burden"].items():
+    for rid, b in an.get("burden", {}).items():
         for it in b.get("items", []):
             claims_ok(rid, it.get("claims", []))
             lo, hi = it["minutes_per_week"]

@@ -1,0 +1,656 @@
+{
+ "batch_id": "daodejing.b016",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，注釋讀法已另立主張，但有數處嚴重問題：原文主張被加入注釋或原文沒有的內容（如 53.a 加「若我稍有知識」、53.b 補統治者、55.c 以朱注式讀法定為警惕）、後果與理由有誤植（54.a、55.a、56.b）、少數概念與立場對應過度（54.o、56.l、55.d、54.m），並有重複的注釋主張與漏抽的原文主張（54.b 修之於身，53 的『非道也哉』等）。",
+ "claims": [
+  {
+   "claim_id": "clm.daodejing.53.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「〔若我稍有知識，〕」把「介然有知」解為稍有知識，並寫成假設句；原文「使我介然有知」意義未定（Legge 譯為『突然成名並被任用』，河上公解『介』為大），此補字是未標明的詮釋。",
+     "suggestion_zh": "改為忠實轉述：「使我介然有知，行於大道，唯施是畏」，不替「介然有知」作釋，並寫進 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "meta.supreme_principle 未見原文直接談最高原則；原文是行大道並畏「施」。",
+     "suggestion_zh": "改用 proposed 概念（如行大道），或少放。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "all_people 缺乏依據，原文說話者為「我」，並涉及行大道者，未指所有人。",
+     "suggestion_zh": "population 改為 unspecified 或空，或依 scope 填 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.53.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「〔居其位者〕」把主詞補成居位者，原文未寫主詞（Legge 譯為 princes 也是譯者所補）；且 support 標為 interpretive 卻同時 interpretation_status 為 reasonable_interpretation，並把「朝甚除，田甚蕪，倉甚虛」整體當成斥責，沒有分清描述與批評。",
+     "suggestion_zh": "principle 只轉述「朝甚除而田甚蕪、倉甚虛；服文綵、帶利劍、厭飲食、財貨有餘，這稱為盜夸，非道也」，主詞補字用〔〕並移入 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.ruler_virtue 以原文看不出，原文並未說到統治者。",
+     "suggestion_zh": "若保留須說明依據；否則僅用 property.wealth_use。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.53.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "所列「理由」其實是王弼對「大道甚夷而民好徑」的解釋，近乎重述主張。",
+     "suggestion_zh": "可併入 principle 或移到 known_issues_zh。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population.tags 為 all_people，但 scope 為行大道於天下者。",
+     "suggestion_zh": "改為 rulers。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.53.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「不宜只求宮室潔好而使田地荒蕪」是命令式；王弼注只是說「朝甚除則田甚蕪、倉甚虛，設一而眾害生也」，是描述因果，不是勸告；且「宮室潔好」未談禁止。",
+     "suggestion_zh": "改為描述性類型並用 discourage 以下的立場，或把它降為 known_issues_zh；principle 寫成「王弼：宮室潔好則田荒倉虛，設一事而眾害生」。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "governance.benevolent_rule recommend 與 property.wealth_use discourage 無原句依據。",
+     "suggestion_zh": "刪除 benevolent_rule。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.53.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_acquisition condemn 夠用，但「竊位」是指位的取得，並非財富。",
+     "suggestion_zh": "可補一條 proposed 或在 known_issues_zh 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.53.f",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「〔知政事者〕當行大道」把假設（使我有知於政事）改成對知政事者的命令，並用 rulers 作 population；河上公原話是老子自述假設，並非對他人的要求。",
+     "suggestion_zh": "principle 改成：「河上公：若我有知於政事，則行大道，躬行無為之化，唯畏有所施為」，addressees 只保留老子自述。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「欲賞善，恐偽善生」是畏施為的理由，並非違反的後果。",
+     "suggestion_zh": "改放 justifications。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.53.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把七條注文串成一段，其中「修高臺宮室而廢農事、傷五穀」，原文並無「修高臺」。",
+     "suggestion_zh": "保持注文原意，不要補寫或擴大。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「身死家破」是河上公明說的後果，但標 worldly_harm 可接受；請確認 if_violated 方向。",
+     "suggestion_zh": "可接受。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「以善於建立、善於抱持為〔長久之〕理想」完全沒有「理想」、「長久」的字面；原文是描述「善建者不拔，善抱者不脫」。",
+     "suggestion_zh": "改為描述句：「善建者不被拔起，善抱者不脫落，子孫祭祀不輟」，claim_type 不要用 ideal_or_exhortation。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「不拔、不脫」就是主張本身，並非另外的後果，屬重述。",
+     "suggestion_zh": "刪除，或併入 principle。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「子孫祭祀不輟」是原文並列句，視為後果需解讀，已標 interpretive 但 outcome_type 為 other。",
+     "suggestion_zh": "可保留，並在 known_issues_zh 提及。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念「善建善抱」只是重述句子。",
+     "suggestion_zh": "改用較貼切的概念或少放。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「〔修道〕應從自身及於家、鄉、國與天下」把描述（修之於身，其德乃真……）改寫成應當；原文沒有「應」，亦無「從身及於……」的順序要求。",
+     "suggestion_zh": "改為：「修之於身，其德乃真；修之於家，其德乃餘；……修之於天下，其德乃普。」，類型用 virtue_or_character 或描述性，stance 用 praise。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "後果整句重述原文，且「德乃真」等是德的狀態而非後果。",
+     "suggestion_zh": "刪除後果或改成 principle 的內容。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「藉此知天下」是對「吾何以知天下然哉？以此」的轉述，但此處是認知方法，並非道德要求。",
+     "suggestion_zh": "claim_type 與 stance 不宜用 recommendation/recommend，可用 other 或改為 virtue 描述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.inquiry 勉強。",
+     "suggestion_zh": "可保留但註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不被拔除」是王弼對經文的解釋，並非獨立後果。",
+     "suggestion_zh": "可移進 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.greed discourage 可接受，但 proposed「量力持守」與內容重疊。",
+     "suggestion_zh": "可刪 proposed，只留 mind.greed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.f",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「子孫傳承此道以祭祀〔祖先〕」：王弼注是說「子孫傳此道以祭祀則不輟也」，是描述，並非命令。",
+     "suggestion_zh": "改為描述句，並刪去 recommend 立場。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "children 是「子女」，不等於「子孫」。",
+     "suggestion_zh": "改填 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「持續而不廢」為「修之不廢」，可以接受；但「由自身及於他人」是王弼『以身及人』，已有。",
+     "suggestion_zh": "無須大改。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.h",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 analogy，王弼說「天下之道，逆順吉凶，亦皆如人之道」，近乎類比但亦是其前提。",
+     "suggestion_zh": "可改為 assumptions。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.i",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原注為「善以道立身立國者，不可得引而拔之」，是描述；「善於以道立身、立國」改成勸勉。",
+     "suggestion_zh": "改為描述句。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.j",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「終不能被拔引解脫」即主張重述。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.k",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「為人子孫能如此修道，世世祭祀先祖」把「長生不死」留在後果，沒有問題；但命令語氣是補出。",
+     "suggestion_zh": "改為描述語氣。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.l",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.54.m",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「夫信妻貞」，family.spouses 可，但 family.filial_piety 只對應「子孝」；social.roles 也寬。",
+     "suggestion_zh": "可保留 filial_piety，並加 family.siblings。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.n",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.54.o",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "governance.law_vs_virtue 與 governance.loyalty_ruler 無依據：注文只說「君信臣忠，仁義自生，禮樂自興，政平無私」，是結果描述；「忠」在此並非要求臣民盡忠；law_vs_virtue 也不是這句的主題。",
+     "suggestion_zh": "刪除 law_vs_virtue 與 loyalty_ruler；保留 justice.fairness 或改為 governance.ruler_virtue。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.p",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「人主修道於天下，不言而化，不教而治」是描述。",
+     "suggestion_zh": "可改為描述語氣。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.54.q",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "「修道者昌，背道者亡」是河上公明說的看法，視為前提可接受。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「含德深厚者如同赤子」被標為 explicit 和 define core_virtue；原文是比喻，並非界定德目。",
+     "suggestion_zh": "stance 改 praise 或移除 define；說明為比喻。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「蜂蠆虺蛇不螫」原文接在「比於赤子」之後，主詞未明；把它當成厚德者的後果，是把比喻讀成因果。",
+     "suggestion_zh": "刪除後果，把它寫進 principle 或 known_issues_zh 作為比喻性描寫。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「知和曰常，知常曰明」是定義性語句，stance 用 praise 稍強；不是明說讚揚。",
+     "suggestion_zh": "stance 改 define，並考慮 claim_type。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「〔應警惕〕」不在原文；「益生曰祥。心使氣曰強」本身未見貶義（「祥」可作吉祥解，Legge 譯為 evil，河上公解為「長」），把它合併「物壯則老，謂之不道」成同一個警惕主張，且包含不同讀法，是 contested 卻只呈現一種讀法。",
+     "suggestion_zh": "把「物壯則老，謂之不道」分開；對「益生曰祥」「心使氣曰強」分別列出不同讀法，principle 不加「應警惕」。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「物強壯便走向衰老，不道則早早終止」是原文對「不道」的說明，可接受，但須與主張分清。",
+     "suggestion_zh": "保留，並說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.nonviolence 和 mind.contentment 是對「不犯眾物」「無求無欲」的近似對應，過度。",
+     "suggestion_zh": "刪除 life.nonviolence。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "把王弼的幾個描述一起寫成一個後果。",
+     "suggestion_zh": "可拆開。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不可〔刻意〕增益生命」：王弼只說「生不可益」，〔刻意〕為補字。",
+     "suggestion_zh": "可保留但要說明補字。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「〔不宜以心〕使氣」把「心宜無有，使氣則強」補成不宜使氣；注文只是說心宜無有，並接「使氣則強」。",
+     "suggestion_zh": "改為忠實轉述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「以……為理想」是整理者語；注文只是說明含德厚如赤子、受保佑。",
+     "suggestion_zh": "改為描述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.nonviolence 對應過度。",
+     "suggestion_zh": "刪除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.h",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「知道之常而行〔之〕」中的「行」是對「知道之常行」的斷句，與前一句重複；斷句有疑義。",
+     "suggestion_zh": "說明斷句不確定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.55.i",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「神氣實內，故形體柔和」為其理由／描述，與 if_violated 後果成對，可接受。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint praise 是對「知者不言」的詮釋，原文是定性：知者不言，言者不知；且「explicit」與 reasonable 皆可。",
+     "suggestion_zh": "可保留，並說明概念為近似。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「不可得而親……賤」是對玄同者的描述，標為 if_followed 後果並混用 interpretive 與 explicit，兩條合併欠清楚。",
+     "suggestion_zh": "保留一個後果條目並標示，或改為描述。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「是謂玄同」是定名，stance 用 define 可，但 claim_type 不是規範。",
+     "suggestion_zh": "說明這是理想人格描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「〔知者以〕不言為宜」將王弼的「因自然也」「造事端也」改成規範，注文本身只是對「知者不言，言者不知」的說明。",
+     "suggestion_zh": "改為：王弼：「知者不言」因於自然；「言者」造事端。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「不言因於自然，言則造作事端」是注文直接說明，可接受。",
+     "suggestion_zh": "保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「除爭原」「含守質」是對塞兌等語的訓解，「不特別貶賤」是後半句。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "value_ranking／rank 只在原文真的比較高下時用；河上公「知者貴行不貴言」確是貴行不貴言，可接受，但「駟不及舌，多言多患」屬後果／理由；理由 kind other。",
+     "suggestion_zh": "保留，可把 justifications 改為 appeal_to_consequence。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.56.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.ill_will 概念尚可，但注文是對「解其分」的訓釋。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.56.i",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果與 principle 的「志靜無欲」重複，並把理由「故與人無怨」放成後果。",
+     "suggestion_zh": "可保留一處。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.j",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.56.k",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.56.l",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "governance.officials discourage 並非注文所說，「不為亂世主，不處暗君位」是談君位。",
+     "suggestion_zh": "改用 proposed 或 governance.ruler_virtue。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "rulers 並未在注文中說明。",
+     "suggestion_zh": "改 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.daodejing.56.m",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.daodejing.56.n",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「具有這樣德行者，不受天子、諸侯屈制」是河上公描述，已放在 principle 與後果重複。",
+     "suggestion_zh": "可只保留於後果。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "daodejing.53",
+   "what_zh": "原文「非道也哉」本身及「大道甚夷，而民好徑」的民眾批評，未單獨列主張。",
+   "quote": "大道甚夷，而民好徑。"
+  },
+  {
+   "segment_id": "daodejing.55",
+   "what_zh": "「心使氣曰強」與「益生曰祥」未分別抽主張。",
+   "quote": "益生曰祥。心使氣曰強。"
+  }
+ ],
+ "screening": []
+}

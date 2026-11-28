@@ -90,9 +90,19 @@ def load() -> KB:
     live = load_json(DATA / "verification" / "live_sources.json") \
         if (DATA / "verification" / "live_sources.json").exists() else {}
     from .corpus3 import load_works
+    claims = _collect(DATA / "claims", "claims")
+    # phase-3 annotations of the curated phase-1 claims (stances, population, …) — kept in a separate file so
+    # the phase-1 records themselves are never rewritten; merged here only where a field is absent
+    ann_p = DATA / "claims" / "annotations" / "phase1.json"
+    if ann_p.exists():
+        for cid, extra in load_json(ann_p)["annotations"].items():
+            if cid in claims:
+                for k, v in extra.items():
+                    claims[cid].setdefault(k, v)
+                claims[cid]["_annotated"] = True
     return KB(spec=spec, manifest=manifest, registry=registry, segments=load_segments(), works=load_works(),
               interpretations=_collect(DATA / "interpretations", "interpretations"),
-              claims=_collect(DATA / "claims", "claims"), relations=relations,
+              claims=claims, relations=relations,
               failures=failures, reviews=reviews, live_checks=live, topics=topics)
 
 

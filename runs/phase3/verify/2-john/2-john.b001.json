@@ -1,0 +1,160 @@
+{
+ "batch_id": "2-john.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實，但有若干分類與標示問題：claim d 與 f 的層級、立場與類型偏強或偏弱；claim e 把目的子句寫成後果；claim h 的 stance 對應過度；部分主張遺漏 2-john.01.04-11 之外的內容。",
+ "claims": [
+  {
+   "claim_id": "clm.2-john.01.04-11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「夫人的子女及『我們』」，但 1:4 只是報告作者看見部分子女，命令對象為「我們」，推廣到所有收信者並無原文依據；support 的引文只是敘述喜悅。",
+     "suggestion_zh": "addressees 寫「我們（作者與收信者）」，並在 known_issues 註明推廣程度。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是從父領受的命令」只是重述主張中的「καθὼς」子句，不是獨立理由。",
+     "suggestion_zh": "刪除此理由，把父命令寫進 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「從起初已有、並非新命令」是對命令來歷的說明，kind 標 appeal_to_authority 略強；原文未說明訴諸誰的權威。",
+     "suggestion_zh": "改為 tradition_precedent，或移入 principle/known_issues。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「彼此相愛」(ἀγαπῶμεν ἀλλήλους) 選 relationships.benevolence 可接受，但 b 與 c 皆用同一概念，c 的 define 並未界定仁愛本身而是界定愛即遵行誡命。",
+     "suggestion_zh": "保留 b；c 可考慮另加 proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 並寫 native_label ἐντολή，但本句是界定「愛是什麼」，並非命令句；強度是由 1:6 後半句「這是命令」才帶來。",
+     "suggestion_zh": "強度改 unspecified，或把後半句另處理。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1:6 後半「這是你們從起初所聽見的命令，要你們行在其中」未被抽出。",
+     "suggestion_zh": "可在 c 加入此點，或另立一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "此處是對一類人的定性（「這是迷惑者與敵基督」），並非要求行為；principle 把定性寫成「被斥為」，但實際文本只說「這就是迷惑者和敵基督」。譴責意味由抽取者加入。",
+     "suggestion_zh": "principle 改為「不承認耶穌基督在肉身中來臨者，就是迷惑者與敵基督」，stance 改用 define 或描述性處理。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view condemn 的方向由「定性」推出；「承認」(ὁμολογεῖν) 是公開宣認，不全等於持有正見。",
+     "suggestion_zh": "可改用 proposed:承認基督成為肉身。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "「警戒自己的目的是……」只是 ἵνα 目的子句，重述主張；且第一項「免於失去所做成的」並非文本說的後果類型 other。",
+     "suggestion_zh": "將目的子句保留在 principle，claimed_consequences 清空或僅留賞報一項並標明為目的。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "ἵνα μὴ ἀπολέσητε ἃ εἰργασάμεθα 的主詞「你們」與「我們」，譯文「失去我們所做成的」，與 known_issues 一致，但 principle 寫「〔你們〕要警戒」合理，賞報為「你們」領受。",
+     "suggestion_zh": "無需修改，確認即可。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.f",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只有描述句（「越出而不持守者沒有上帝；持守者有父與子」），「應持守基督教導」是抽取者轉成規範；雖承認為解讀，但 support.status 標 interpretive 卻附原文引文，且 claimed_consequences 描述的是神學身分而非行為後果。",
+     "suggestion_zh": "保留並標 reasonable_interpretation，但 principle 以「持守者有父與子；越出者沒有上帝」為主，並強調非命令句。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 all_people 無依據；原文只說「凡」越出者與持守者。",
+     "suggestion_zh": "改為空 tags，zh 保留原文說法。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「教導」(διδαχή) 對應 knowledge.right_view recommend，需解讀才成立；與 d 重複。",
+     "suggestion_zh": "可保留但標示為解讀。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.hospitality prohibit 的方向有語意落差：原文是禁止接待某類人，並非禁止款待本身。",
+     "suggestion_zh": "改為 community.outsiders prohibit，或加 known_issues 說明。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1:10 的 μὴ λαμβάνετε 與 μὴ λέγετε 同屬一個條件，11 節理由「問安者有分於惡行」是同一句的理由，拆成 g 與 h 兩筆，g 缺了 11 節理由，h 才有。",
+     "suggestion_zh": "g 也補上 1:11 的理由，或合併為一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.2-john.01.04-11.h",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association 的邊界說明為「交往對象的選擇：親近善人、遠離惡人」，此處是不問安，勉強可用；但與 g 的 stance 不一致且兩者其實談同一件事。",
+     "suggestion_zh": "兩筆統一概念。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification kind 標 other，其實更貼近 relationship_role 或 social_harmony，但文本給的是「有分於惡行」的歸責，kind other 可接受。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

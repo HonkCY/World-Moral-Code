@@ -1,0 +1,197 @@
+{
+ "batch_id": "pli-att-dhp.b045",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實，多數主張貼近注釋。主要問題：clm.26.07.b 把兩個讀法（不還擊／還擊者更受譴責）合併且 stance 偏強；07.c 的理由與後果有捏造或錯置；26.08.a 與 26.08.b 的後果、立場、類型有問題；26.07.a 範圍偏窄；部分被標 partial 或 yes 的段落有小遺漏（26.09 敘事中的佛陀教導、26.12 篩選合理）。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.dhp.26.06.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念「出家者的德性」其實是對 samaṇa／pabbajita 字義的訓詁；且段落內佛陀的教導是『我不因此稱為出家，而因除去煩惱垢穢才是出家』，未被明確表達。",
+     "suggestion_zh": "可在 known_issues 註明此為字義界定，並補上佛陀『不以形式、以除垢為出家』的對比。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.07.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "注釋說的是『自知為漏盡婆羅門者』不應打『漏盡者或任何出身婆羅門者』，原則寫成一般性「不應毆打婆羅門」，標題易誤導為所有人。stance 用 prohibit 但強度與主體限於漏盡者。",
+     "suggestion_zh": "標題改為「自知為漏盡者不打婆羅門」，並說明適用主體限於漏盡者；population 空白可補 renunciants 或留 null 並註記。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.07.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "三個不同注釋句被併為一筆：不起瞋怨（Nāssa muñcetha）、還擊者更受譴責（Tato dhī）、不還罵不還擊是大善（Etadakiñci seyyo）。其中「不應起瞋」是對受打者的要求，「更受譴責」是對還擊者的評價，「大善」是讚揚，方向不同。",
+     "suggestion_zh": "拆為：(1) 受打者不懷怨起瞋（prohibit）；(2) 對還擊報怨者的譴責（condemn）；(3) 不還罵不還擊的讚揚（praise）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.retaliation 與 mind.anger 都標 prohibit，但注釋對還擊者的態度是 garahāmi（我呵責），屬 condemn。",
+     "suggestion_zh": "依拆分後各筆分別用 condemn／praise。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.07.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「好怒者以瞋怒的生起為心所愛；瞋怒甚至冒犯父母、佛」是注釋對『心所愛』一語的解釋，並非『為什麼應制伏瞋心』的理由；kind 標 appeal_to_consequence 不當。",
+     "suggestion_zh": "移入 principle 作語義說明，或刪除該 justification。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "注釋原文說的是瞋心隨不還道斷除而止息、各所緣的整個輪迴苦也止息；寫成『做了就解脫』並標 if_followed 把它當作制伏瞋心的普遍後果，過強。",
+     "suggestion_zh": "改為描述性後果並註明限於不還道斷瞋的情形，outcome_type 不宜用 liberation_salvation。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 讚揚制伏瞋心，但 stance 用 discourage mind.anger，方向不對。",
+     "suggestion_zh": "改為 praise 或 recommend，概念可加 self.patience。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.08.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "佛陀的話是對比丘尼說：對已離身惡行等的漏盡者不應起疑悔（kukkucca）。kukkucca 是疑悔、不安，並非『質疑資格』；抽取者把它寫成『起疑慮』並新立「對清淨漏盡者的疑慮」概念，且標 prohibit，強度與概念都偏強。",
+     "suggestion_zh": "改為 discourage／ideal_or_exhortation，中文用「不應對…懷疑悔」；概念可用 knowledge.right_view 附說明或保留 proposed 但降低強度。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「故事中向佛陀陳報疑慮的比丘尼」，原文是比丘尼因疑悔而不與大愛道同做布薩與自恣，仍可說明。但 conditions 寫得合理。",
+     "suggestion_zh": "保持，但補述這是佛陀針對該事件的回答。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.08.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "『dukkaṭa 是有過咎、產生苦、導向惡趣的業』是名詞釋義，不是『若違反會…』的後果；direction 標 if_violated 屬於把定義當成後果（4.1 第 2 類）。",
+     "suggestion_zh": "刪除此後果，改寫入 principle 或 known_issues。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張談的是守護身語意三業，卻只用 proposed:婆羅門的德性，未連到 life/speech 等現有概念，也未標 self.integrity 或 mind.* 之類；此處選擇偏窄。",
+     "suggestion_zh": "可補 proposed:三業清淨，或接受現有說法但在 notes 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「依老師而理解佛法的比丘」，原文是佛陀對舍利弗被誤會的事件說：『比丘依某師理解法，就應如婆羅門恭敬火般恭敬禮拜』。比丘限定有依據，但 claim_type action_obligation 與 strength unspecified 配合 require 是合理的。主要問題：justification 的 analogy 是注釋所引的比喻，沒問題，但缺佛陀在敘事中對舍利弗所為的說明。",
+     "suggestion_zh": "可補一句：舍利弗是依此理由禮拜阿說示長老。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張只引了第 393.1 的注釋，但同段佛陀對 jaṭilabrāhmaṇa 說的『不因結髮、出身而稱婆羅門，而以通達諦』（0.3）才是規範性主題（否定身分標準），被遺漏，只抽了諦智定義。",
+     "suggestion_zh": "另立一筆：婆羅門不以髮髻、出身而以證諦為準（可標 social.caste 相關立場）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 是反問句式的斥責，寫成「又有何用」可以；但 stance 的 proposed 概念與 monastic 領域較勉強，可考慮 worship.sincerity 或 self.integrity（表裡如一）。",
+     "suggestion_zh": "改用 self.integrity condemn 較貼切，或說明為何不用。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "故事中本身是『詐取財物者』的批評，已標示。無嚴重問題。",
+     "suggestion_zh": "無。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.13.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同段佛陀開示『不僅因出身婆羅門而稱婆羅門；有煩惱者只是 bhovādi』（0.3、396.1）未被抽出，只抽了定義項。",
+     "suggestion_zh": "另立一筆或在 principle 補入出身不足為準的對比。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.26.14.a",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.dhp.26.10",
+   "what_zh": "佛陀說不以結髮、出身、種姓，而以證得諦者為婆羅門（否定身分標準）。",
+   "quote": "nāhaṃ, brāhmaṇa, jaṭāmattena, na jātigottamattena brāhmaṇaṃ vadāmi, paṭividdhasaccameva panāhaṃ brāhmaṇoti vadāmī"
+  },
+  {
+   "segment_id": "pli-att.dhp.26.13",
+   "what_zh": "佛陀說不以出身婆羅門而稱婆羅門，無煩惱者才是。",
+   "quote": "nāhaṃ, brāhmaṇa, brāhmaṇayoniyaṃ nibbattamattenevaṃ vadāmi, yo pana akiñcano agahaṇo, tamahaṃ brāhmaṇaṃ vadāmī"
+  },
+  {
+   "segment_id": "pli-att.dhp.26.06",
+   "what_zh": "佛陀說不僅因形式出家就是出家，而是因除去煩惱垢穢才名為出家。",
+   "quote": "nāhaṃ ettakena ‘pabbajito’ti vadāmi, kilesamalānaṃ pana pabbājitattā pabbajito nāma hotī"
+  },
+  {
+   "segment_id": "pli-att.dhp.26.07",
+   "what_zh": "佛陀說瞋怒由不還道根除；並說婆羅門不打婆羅門，注釋把毆打漏盡者等同於被毆者受害的情節。",
+   "quote": "kodho nāmesa anāgāmimaggena samugghātaṃ gacchatī"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.dhp.26.12",
+   "problem_zh": "標 partial 合理；唯注釋說持糞掃衣者依其行道而瘦削、獨處林中修禪，描述頭陀行者的樣貌，可視為 virtue_description，若不抽應在 note_zh 說明理由為純描述。"
+  }
+ ]
+}

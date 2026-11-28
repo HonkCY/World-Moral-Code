@@ -1,0 +1,227 @@
+{
+ "batch_id": "liji.b043",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "多數主張忠實，但有幾筆在層級、歸屬、理由後果與立場上有問題：二孤二主一筆把孔子「未知其為禮」寫得過強；巡守一筆與分析性推論混淆；慈母一筆的後果與理由有誤；個別 stances 與 speech_act 不精確；婚嫁風俗與廟見的規範性內容被漏掉。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.07.012.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文本段只有「女在塗，而女之父母死，則女反」，條件是『婚行途中』是由[]補入；且本段原文無孔子答語標示，speaker 為 null 但 mode 標 dialogue_answer，不一致。",
+     "suggestion_zh": "把 speaker 寫為孔子（依前後文）並於 known_issues 說明，或維持 null 但說明結構。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.mourning require 偏離原文，原文講的是返回（歸家奔喪），並未說守喪。",
+     "suggestion_zh": "考慮 death.mourning 加註或改用 proposed:女子婚行遇親喪返家。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.012.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「男不入」「女入」是指壻與女各自改服；譯文以君子/lady 說明。『男方／女方』的轉述可，但引文用問句與答語分跨兩段，原則的 speaker 與規範主體是否為親迎雙方需注明。",
+     "suggestion_zh": "可維持，補一句 known_issues 說明引文跨段。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.013.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "原文是問「除喪則不復昏禮乎」，孔子答以『祭過時不祭，禮也。又何反於初？』——是以反問表示不必重行，並非『禁止』重行婚禮；action_prohibition 與 prohibit 偏強。",
+     "suggestion_zh": "改為 virtue_or_character 或 recommendation，立場用 discourage，或在 known_issues 說明反問性質並標 contested。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "祭過時不祭是類比先例（原文自稱為禮），kind 用 analogy 尚可，但 tradition_precedent 或 rule 更貼切。",
+     "suggestion_zh": "改用 tradition_precedent。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.014.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『示未成婦也』是定性/說明，近於 4.1 所列的定性標籤，但亦可視為制度理由；kind relationship_role 尚可。",
+     "suggestion_zh": "可保留，或併入 principle。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「杖、菲、次」的解釋為抽取者讀入，並非原文。",
+     "suggestion_zh": "標註為譯文或鄭注式解讀，並說明不確定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.014.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「夫死亦如之」依 Legge 是『另一方（女方）』照辦，抽取者寫成『若夫去世，也照此辦理』，沒說明由誰服。",
+     "suggestion_zh": "改為『若是壻死，女方亦依此辦理』。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.015.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "孔子說『未知其爲禮也』，是表示不知其為禮，並非判定不合禮；principle 寫成『否定其合禮性』偏強，並把『尊無二上』限制為四種祭祀。",
+     "suggestion_zh": "改寫為孔子以天無二日、尊無二上說明，並言『未知其為禮』，並標 interpretive。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "condemn 兩個立場過強，且 death.ancestor_rites 並非原文直接談的『二孤』。",
+     "suggestion_zh": "改為 discourage，或用 proposed:喪主與神主的唯一性。"
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "以 direct_textual_claim 標示，但原文是『未知其為禮』，需解讀。",
+     "suggestion_zh": "改為 reasonable_interpretation。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.016.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是敘述『天子巡守，以遷廟主行』，並非命令『應攜』；且孔子其後說『今也取七廟之主以行則失之』，作者並未把遷廟主之行定為義務。",
+     "suggestion_zh": "改為描述古制，claim_type 用 other/virtue 或標 interpretive，說明對比關係。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "明示用 explicit，與 principle 的 interpretive 不一致。",
+     "suggestion_zh": "一致標 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.016.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『七廟五廟無虚主』的原則與『失之矣』是批評當時取七廟之主出行，並非全面禁止；稱『禁止』稍強。",
+     "suggestion_zh": "stance 改 discourage 或 condemn 取七廟之主以行。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.016.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.07.016.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.07.016.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.07.016.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「蹕」解為清道止行是〔〕補入的訓詁；原文僅『必蹕』，譯文為 all were required to keep out of the way。",
+     "suggestion_zh": "可保留，但在 known_issues 說明解釋來源。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.016.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把多項儀節合成一筆，且『主命』的答語只問者孔子所述，原則中『須』偏強。",
+     "suggestion_zh": "可保留，但說明為孔子所述古制。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『蓋貴命也』是結語性說明，可視為理由，但 kind 用 relationship_role 不貼切。",
+     "suggestion_zh": "改 other 或 tradition_precedent。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.07.017.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "『古之禮，慈母無服』與『今也君爲之服…』是有司向昭公說的，並非孔子所說；principle 把有司的話當作孔子所引並用同一筆處理，歸屬需分清。",
+     "suggestion_zh": "principle 只寫孔子『非禮也』及理由，有司之言放 known_issues。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "兩項『後果』是有司對昭公的警告（逆古禮、亂國法、記於後世），屬敘事人物之言，且『逆古之禮而亂國法』為定性標籤，違反 4.1；『將書之』也是人物言辭而非孔子主張的後果。",
+     "suggestion_zh": "移入 known_issues，或明註為人物言；去除定性式後果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.mourning condemn 偏強，孔子只說非禮。",
+     "suggestion_zh": "改為 discourage 或 prohibit，並說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.07.013",
+   "what_zh": "嫁女之家三夜不息燭、娶婦之家三日不舉樂，皆為孔子所述的禮俗，並附有理由（思相離、思嗣親），未抽出。",
+   "quote": "嫁女之家，三夜不息燭，思相離也。取婦之家，三日不舉樂，思嗣親也。"
+  },
+  {
+   "segment_id": "liji.07.014",
+   "what_zh": "三月廟見、稱來婦，擇日祭於禰以成婦之義，亦屬禮制規定，未抽出。",
+   "quote": "三月而廟見，稱來婦也。擇日而祭於禰，成婦之義也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.07.013",
+   "problem_zh": "標為 partial 可，但實際含兩項禮制規範，應視為 yes 並抽取。"
+  }
+ ]
+}

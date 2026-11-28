@@ -1,0 +1,98 @@
+{
+ "batch_id": "pli-vin-bu.b028",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "整體忠實，未發現捏造或方向錯誤；僧殘第十三條的主張、語釋中的程序與不犯條款都與原文相符。問題集中在少數概念標籤、一筆把多個義務併在同一原則，以及緣起中呵責與被驅出者行為的小遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.vin.bu.ss13.rule.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆原則同時包含「其他比丘應勸他離開」「被指責僧眾偏私時應勸他勿說」「三諫不捨犯僧殘」三個義務，且 claim_type 只標 action_prohibition，過長。",
+     "suggestion_zh": "可保留單筆，但在 known_issues_zh 註明包含他比丘的勸告義務，或把勸告義務與犯僧殘的條件分開敘述。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "佛陀的原文是詢問句（saccaṁ kira…），比丘答「是真的」；把這些事實列為制戒理由是整理者的讀法，卻放在 primary_text 層。",
+     "suggestion_zh": "把此項層級改為 curator 或移入 known_issues_zh，僅保留 justifications[0]。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 把「已被驅出者」寫成本戒對象，來源是語釋 yo so kammakato bhikkhu；戒條本身只說 kuladūsako，兩者混在一起。conditions_zh 也塞入大量語釋與犯相等級，可讀性差。",
+     "suggestion_zh": "addressees 寫「比丘（戒條）；語釋把要捨棄的對象限定為已被驅出者」；等級與犯相另列。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.ss13.analysis-p01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.ss13.origin-p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本筆其實是佛陀對特定比丘的呵責（反問句 kathañhi nāma），principle 是對呵責內容的描述，不是規範表述；以 action_prohibition 標示讀者易當成普遍禁令。known_issues_zh 已提醒，但類型仍偏強。",
+     "suggestion_zh": "claim_type 改為 other 或 ideal_or_exhortation，並讓 principle 以「佛陀呵責……」開頭，維持敘事性質。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "呵責本文在 origin-p02 以 …pe… 省略，列舉的行為是呵責句中的反問，其中象馬車、拳鬥、舞台等見於 origin-p03；statement 一次寫出約十類行為，過長。",
+     "suggestion_zh": "可略縮，或把酒、非時食、與女眾同床等主要項目分開。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.ss13.origin-p03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`justice.courts` define 與本主張不合：這是僧團內的驅出羯磨程序，不是法庭。",
+     "suggestion_zh": "改用 monastic.sangha_procedures（已有）加最貼近的僧團處分概念，或 proposed 標籤。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 寫「比丘僧團（佛陀交付舍利弗、目犍連……）」，指令「Evañca pana, bhikkhave, kātabbaṁ」對象是諸比丘，而交付舍利弗與目犍連是針對本案；兩者混在一起。",
+     "suggestion_zh": "分開寫：程序是對諸比丘說，本案由舍利弗與目犍連執行。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.ss.conclusion.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.ss.conclusion.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`monastic.confession` define 不貼切：二十人僧團出罪（abbhāna）是恢復清淨的僧團程序，不是發露。",
+     "suggestion_zh": "改用 monastic.sangha_procedures 與 repair.atonement 一類概念。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.vin.bu.ss13.origin-p03",
+   "what_zh": "被驅出羯磨的比丘不依規矩行事（不正當行止、不收斂、不求出罪、不向僧眾道歉）並辱罵、因偏私指責僧團；少欲的比丘對此表示譏嫌。這隱含被處分者應如法行止的規範，未被抽取或在 known_issues_zh 說明。",
+   "quote": "Te saṅghena pabbājanīyakammakatā na sammā vattanti, na lomaṁ pātenti, na netthāraṁ vattanti, na bhikkhū khamāpenti, akkosanti paribhāsanti"
+  }
+ ],
+ "screening": []
+}

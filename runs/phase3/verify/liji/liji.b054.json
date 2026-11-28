@@ -1,0 +1,198 @@
+{
+ "batch_id": "liji.b054",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "多數主張忠實於原文，但有數處把描述性的事例或結果寫得過強，或把一句話裡的不同內容壓在一起。主要問題是：001.a 的後果與主張重複，並把「物無不懷仁」誤入「外諧內無怨」之下；002.b 的原則混入了評價與後果；003.a 漏掉了後文說明五項的分類；004.a、005–008 以 define 標示禮制分類，語意偏弱且立場及對象標示不穩。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.10.001.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "statement 寫「外諧內無怨，物無不懷仁」，但引文也包含「鬼神饗德」。「故物無不懷仁」原文是獨立一句，結果與下一筆「鬼神享其德」拆得不一致，且「外諧內無怨」已出現在 principle，屬重述主張本身。",
+     "suggestion_zh": "後果只保留「物無不懷仁」與「鬼神饗德」，把「外諧內無怨」留在主張或標為後果，不要重複。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「禮釋回，增美質……」是原文對禮的功用描述，主語是禮而非君子，放在 if_followed 稍重；另外 principle 只寫「禮被稱為盛德」，沒有涵蓋「禮釋回、增美質」。",
+     "suggestion_zh": "把禮的功用併入 principle，或明確標示是對禮的描述。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「大備，盛德也」的主語是禮的大備，原文並非單純稱禮為盛德；claim_type 為 ideal_or_exhortation 偏強，文本沒有要求。",
+     "suggestion_zh": "改為 virtue_or_character，principle 寫「禮之大備是盛德」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.002.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本句界定禮的本與文，用 virtue_or_character 加 define 勉強符合政策，但「忠信」未出現在 stances，應有 define 對象之外的概念。",
+     "suggestion_zh": "可加 self.sincerity 或略去，維持單一 define 即可。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.002.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把一般性的定義（禮合天時、設地財……）、君子不用不產之物，以及「君子謂之不知禮」的評論合成一筆；「居山用魚鱉」是舉例，被寫成被評為不知禮的行為，其實屬論敵式例示而非獨立主張。「理萬物者也」是禮的描述，不是要求。",
+     "suggestion_zh": "principle 只寫：君子不以天不生、地不養之物行禮；禮的合天時地財人心列為理由或定性。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「鬼神弗饗也」與主張句同句，是說明用此物鬼神也不享，近乎重述；且與 principle 重複。",
+     "suggestion_zh": "保留可，但請不要同時在 principle 重述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只有 social.ritual_propriety require，漏掉原文提到的祭祀與鬼神相關概念（如 worship.sacrifice）。",
+     "suggestion_zh": "可加 worship.sacrifice。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.002.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_use 的 require 是從「禮之薄厚與年之上下」推出；原文談的是禮制隨國力和年成調整，標 require 偏強。",
+     "suggestion_zh": "可改為 recommend，或改用 governance.benevolent_rule；claim_type 同時考慮用 recommendation。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「在上制禮者」，原文是「上之制禮」，可接受；但 population 標 rulers 略為擴大。",
+     "suggestion_zh": "可保留，或改為 officials/rulers 並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.003.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle / known_issues_zh",
+     "severity": "major",
+     "problem_zh": "原文接著說明五項各指什麼（時＝堯舜授受、湯武；倫＝天地之祭、宗廟、父子、君臣；體＝社稷山川鬼神；義＝喪祭賓客；稱＝羔豚大牢），抽取者把「稱」另立一筆而漏掉其他四項的歸類；known_issues 還說「起首順、宜在後文分別作倫、義」，這是推論性的對應，原文用的是「順次之」「宜次之」，與後文「倫、義」不是逐字對應。",
+     "suggestion_zh": "在 principle 或另筆補錄時、倫、體、義四類的歸屬；對應關係須標為解讀。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.003.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此句只是舉例說明何謂「稱」，原文並未要求用羔豚或大牢；用 virtue_or_character 加 define 勉強可，但 title「祭禮之稱重在相稱」重複主張。",
+     "suggestion_zh": "改 title，並在 principle 保留「稱」是依資用多寡而用牲相稱。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.004.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「言有稱也」是以諸侯與家的物制差別說明相稱，stance 用 define 可以，但概念宜加 social.hierarchy；population 標 rulers 不涵蓋「家」。",
+     "suggestion_zh": "加 social.hierarchy；population 可再加 officials。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "constitutive_rule 把說明性的分類當作規則；並且把「以多為貴」列為原則，但所列各項是尊卑的數量差等，雖在 principle 已說明，仍是描述制度而非要求。",
+     "suggestion_zh": "可保留，但請在 known_issues_zh 註明是描述制度而非命令。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.006.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把「天子無介、特牲、犢膳、朝聘無籩豆、脯醢、食數、繁纓、圭璋琥璜、單席、視朝」十餘項不同的制度混為一筆；其中「次路繁纓七就」「大夫特，士旅之」等並非「少」，原文也沒有逐項說明為何以少為貴。Legge 的「七就」「七玉」也與原文不同，抽取者未提。",
+     "suggestion_zh": "至少拆成祭祀用牲、燕享與朝聘、食數、車飾與玉器、席與朝見等；並在 known_issues_zh 註明譯文差異。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.007.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.10.007.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「貴者、賤者、尊者、卑者、君」，這是禮制中的人，不是遵守者，且「五獻之尊」是酒器的擺放，不是對人。",
+     "suggestion_zh": "addressees 改為祭祀參與者與主祭者，或寫 null。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.008.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.10.008.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「至敬不壇，埽地而祭」是以下為貴的核心，與「廢禁、棜禁」的尊制是兩件不同的禮制，混為一筆；claim_type 用 virtue_or_character 但內容是祭祀的方式與器物，stance 用 social.ritual_propriety define 也未標示祭祀。",
+     "suggestion_zh": "拆成至敬不設壇、置尊用禁兩筆；前者可加 worship.sacrifice，並考慮 recommend/ideal 而非 define。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.10.001",
+   "what_zh": "禮的作用：「禮釋回，增美質」原文是對禮的普遍描述，未有獨立主張涵蓋禮作為修身工具的價值（禮器是成就人品格的器具）。",
+   "quote": "禮釋回，增美質，措則正，施則行。"
+  },
+  {
+   "segment_id": "liji.10.003",
+   "what_zh": "「時為大」之下四類（倫、體、義）的歸屬，未抽出。",
+   "quote": "天地之祭，宗廟之事，父子之道，君臣之義，倫也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.10.003",
+   "problem_zh": "標為 partial，但本段第一句是明確的價值排序，並有分類說明，實質上是 yes。"
+  }
+ ]
+}

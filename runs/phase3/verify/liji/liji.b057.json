@@ -1,0 +1,130 @@
+{
+ "batch_id": "liji.b057",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，但有數處概念、層級與分類問題：037 的拆分與立場過強、036 的 principle 與 scope 失真、035 的理由並非理由。038 的兩筆敘事主張尚可，但標籤與對象不精確。034 篩選為 no 大致合理。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.10.035.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「祀帝於郊，敬之至也……」是對各禮所表現德性的描述，不是「為什麼禮是根本」的理由；kind 標 conceptual_definition 不貼切，且備服器、喪禮等內容與主張的連結是抽取者推出的。",
+     "suggestion_zh": "改以 principle 補述這些禮各是某德之至，或在 known_issues_zh 說明其為論據性描述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談禮是仁義之道之本，只標 social.ritual_propriety praise，缺少讀者可見的『禮為根本』的立場；praise 方向尚可。",
+     "suggestion_zh": "可補 self.core_virtue 或維持現狀，並確認 praise 非過強。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.036.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「忠信之人可以學禮」「苟無忠信之人，則禮不虛道」「得其人之爲貴」；statement 寫成「以得到這樣的人學禮為貴」，把「得其人」（得到合適的人來行禮）轉成「學禮」，並略去「禮不虛道」的條件；Legge 譯為行禮之人，意思不同。",
+     "suggestion_zh": "改為：忠信之人可以學禮；若無忠信之人，禮不會徒然施行或傳授；因此得到合適的人可貴。並於 known_issues_zh 註明「得其人」與「道」的讀法。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 填「忠信之人」，但這是被描述的對象，並非被命令者；原文未明確對誰說。",
+     "suggestion_zh": "addressees 改 null 或寫明主張針對行禮與傳禮者。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念「學禮者的忠信」過於狹窄；原文是以忠信為學禮的資質。",
+     "suggestion_zh": "可改用 social.ritual_propriety 加 praise 之類較貼切的概念，或保留 proposed 並確認。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.037.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "「毋輕議禮」是禁令，但把前面「誦詩三百不足以一獻……」的能力遞進當作 justification（kind other），原文並未明說此為不可輕議的理由；且該遞進本身是獨立的描述性教導。",
+     "suggestion_zh": "justification 改為 note 或在 known_issues_zh 說明「前文與禁令之關係為推論」，support 改 interpretive。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "speech.restraint 的邊界為言語時機之外問題；此處是議論『禮』這一特定主題要慎重，可能更接近 social.ritual_propriety；用 restraint 加 prohibit 過強。",
+     "suggestion_zh": "stances 改為 social.ritual_propriety discourage 或 proposed，並確認 prohibit 的合理性。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "對象全空，但孔子語中「誦詩三百不足以一獻」顯示針對有志於禮者。",
+     "suggestion_zh": "可寫 known_issues_zh 說明對象未明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.038.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions 寫「季氏祭祀延至參祭者倦怠之時」；原文是敘事中的評價，並非適用條件。",
+     "suggestion_zh": "conditions 改 null，或寫明僅適用於此敘事情境。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "concept worship.sacrifice 是獻祭本身，此處譴責的是祭祀人員的不敬態度，較合適 worship.sincerity 或 social.deference。",
+     "suggestion_zh": "改選更貼切的概念。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "敘事說「其爲不敬大矣」是評價，被抽為 virtue_or_character 並 condemn，但出自敘述者而非明確說話者；speaker 為 null 可接受。",
+     "suggestion_zh": "known_issues_zh 註明為敘述者評語。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.038.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是轉述事件並加「孔子稱許他知禮」，沒有抽出可讀的規範；原文孔子之言是「誰謂由也而不知禮乎」的反問，實為稱許子路知禮，而非稱許具體安排為通則。",
+     "suggestion_zh": "以典範方式寫：孔子以子路如此安排祭事為知禮；可加 justification kind exemplar，並維持不推廣。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice praise 不貼切，所讚為知禮與安排合宜。",
+     "suggestion_zh": "可改 social.ritual_propriety praise。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "孔子之語標 narrative_character_speech 正確，但 population 標 officials 對 子路不夠精確。",
+     "suggestion_zh": "可保留，註明是特定人物。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.10.034",
+   "what_zh": "「其出也，肆夏而送之，蓋重禮也」說明送賓奏樂是重禮之表現，屬禮儀描述，可視為零星規範性內容，但無明確行為指引，漏抽可接受。",
+   "quote": "其出也，肆夏而送之，蓋重禮也。"
+  }
+ ],
+ "screening": []
+}

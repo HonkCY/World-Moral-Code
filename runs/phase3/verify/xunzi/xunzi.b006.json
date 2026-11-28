@@ -1,0 +1,116 @@
+{
+ "batch_id": "xunzi.b006",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "整體忠實，無捏造或方向錯誤。主要問題是 b 的假理由與 self.exemplar 對應、c 把條件句寫成推崇、a/d 的理由欄混入重述或掛錯位置、f 的 justice.equality 對應偏強。未發現遺漏的規範內容。",
+ "claims": [
+  {
+   "claim_id": "clm.xunzi.04.07.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 大半是敘述「人養了雞豚、有餘錢卻不敢吃酒肉」的現象，並把楊倞的字義讀法（幾讀為豈、反問）寫成荀子「稱為甚善」；原則本身（為自己長慮顧後、節用御欲是善）被淹沒。",
+     "suggestion_zh": "principle 精簡為：節用御欲、為自己長慮顧後是好的；現象描述放進 scope 或前提。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是為自己長慮顧後」其實是重述主張本身，不是另一個理由；恐無以繼之是被描述的動機，不是荀子給出的應然理由。",
+     "suggestion_zh": "可刪除，或改歸 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.04.07.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "兩條「analogy」並非為「先王之道為天下長慮」這個稱許給理由：「況夫……乎」是修辭推進（作者自承方向不明），「短綆不可汲深井」是說庸人為何不能知，不是為先王之道的理由。屬假理由。",
+     "suggestion_zh": "justifications 清空，改寫入 principle 的「庸人不能知」與 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar 沒有字面依據（文本只說君子能知，沒有以君子為典範）；governance.benevolent_rule 也只是由「仁義之統」間接推得。",
+     "suggestion_zh": "移除 self.exemplar；benevolent_rule 視需要保留或改用 proposed。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本主張是對先王之道的描述與稱許，沒有行為指引；ideal_or_exhortation 偏強。",
+     "suggestion_zh": "可改 virtue_or_character 或維持但在 known_issues_zh 註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.04.07.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 開頭〔推崇〕與「專一於、持有、擴展、思慮、反覆依循考察」把「一之而可再」等條件句改寫成動作要求；「一之」的字義不確定（楊倞讀作知一務二），原文並無命令。strength 與立場 recommend 全由整理者歸納。",
+     "suggestion_zh": "principle 改為「以詩書禮樂之分治情、處羣、獨處，各有其益」之類中性寫法，recommend 標示為整理者歸納。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 junzi，但此段並未說明誰用它們；上文只說庸人不能知。",
+     "suggestion_zh": "population 改 null／undetermined。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.04.07.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "楊倞大半是字義注解（既知一則務知二、不可中道而廢），把「所學對象是禮樂」寫成其讀法有據，但「不可中道而廢」注的是「有之而可久」，成為一項勸學要求略微加強；known_issues 已承認「不可」可有兩讀。",
+     "suggestion_zh": "statement 用楊倞原話，不加「要求」語氣；或標 weak。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "《禮記》引文是楊倞注「以治情則利」，不是為「務知二」的理由，掛錯主張。",
+     "suggestion_zh": "移到 claim c 的注釋說明，或另立詮釋紀錄。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.04.07.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.xunzi.04.07.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.equality define：「至平」指各當其分、貴賤不同而各盡其職，並非平等；歸入平等易誤導（known_issues 已承認是整理者分類）。",
+     "suggestion_zh": "改用 justice 下較貼切的概念（如分配／各得其宜）或 proposed。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是對仁人在上時各階層狀態的描述，加上「這叫做至平」的定性，規範方向不明。",
+     "suggestion_zh": "註明為描述性理想，claim_type 維持 virtue_or_character 可接受。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xunzi.04.07.g",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

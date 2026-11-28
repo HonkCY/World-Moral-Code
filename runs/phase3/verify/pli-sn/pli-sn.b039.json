@@ -1,0 +1,227 @@
+{
+ "batch_id": "pli-sn.b039",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實，但有數處問題。clm.pli.sn44.2.p02.b 的方向與概念選擇偏差，其理由欄亦不是文本給的理由。clm.pli.sn44.1.p01.a 的概念與敘事推廣有疑義。sn45.1 的兩筆把因果描述當成讚貶，並使用了自創概念。另有幾個段落的篩選與漏抽問題（sn44.2.p02 的「厭離」、sn44.10 的沉默理由）。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.sn44.1.p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "侍從勸國王親近一位聲譽良好的比丘尼，是單次敘事中的具體建議；community.association（擇友、近善知識）略有過度套用之嫌。",
+     "suggestion_zh": "可保留但在 known_issues_zh 註明僅為敘事人物的具體勸告；或改用 monastic.laity_relations／proposed 概念。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「前往親近」對應 payirupāsatū（願陛下親近）；中文以「勸國王」補足，已用〔〕標示，可接受。justification 的「賢智、能幹……」是聲譽內容，非嚴格理由。",
+     "suggestion_zh": "justification 的 kind 改為 other 或 exemplar，並說明這是侍從引述的聲譽。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn44.2.p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 的邊界說明為「正見、正確信念的要求」，這裡談的是如實觀五蘊非我（無我觀）。可接受，但 require 偏強。",
+     "suggestion_zh": "原文為 daṭṭhabbaṁ（應被看作）的應然句，保留 require 無不可；建議另補 proposed:觀五蘊無我 或在 known_issues_zh 說明。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標為 rational_principle，實為佛陀的問答式論證（無常→苦→不宜視為我），歸類不精確；引文大量使用 …pe… 省略號與重複，證據冗長。",
+     "suggestion_zh": "kind 改為 conceptual_definition 或 other，並精簡引文。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 只標 bhikkhus，但原文說「多聞聖弟子」並無指定僧俗，對話對象是阿努羅陀（比丘）。",
+     "suggestion_zh": "可加 adherents，或在 zh 欄寫明「多聞聖弟子」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn44.2.p02.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是佛陀反問「你這樣的答語恰當嗎？」，阿努羅陀答「不」，佛陀稱善。抽取者把它寫成「不宜回答……另行指認」，並標 recommendation／discourage，將一個對特定答語的評斷擴為準規範；而且是以 sn44.2.p01 的答語為對象，該答語在本段引文中只以 …pe… 呈現。",
+     "suggestion_zh": "改寫為「佛陀問阿努羅陀此答語是否恰當，阿努羅陀答不恰當，佛陀稱許」，claim_type 改為 other 或 virtue_or_character，註明是評價特定答語。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "knowledge.right_view discourage 並非文本直接談到；本段是關於如來不可指認，並非對信念的勸阻。",
+     "suggestion_zh": "改用 proposed:如來死後之問的答語 或移除立場並說明概念不足。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「即使在現世也無法把如來當作真實確固的實體找到」是佛陀論證的前提，標 rational_principle 可接受，但「實體」二字為抽取者補入；原文是 saccato thetato anupalabbhiyamāne（真實、確固地不可得）。",
+     "suggestion_zh": "改為「在現世就不能真實、確固地得到如來」，避免「實體」一詞。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "scope 引文含 …pe… 省略，檢查器雖通過，但引文跨越被省略的內容。",
+     "suggestion_zh": "拆成不含 …pe… 的獨立引文。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn45.1.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是因果描述：無明是進入不善法的先導，無慚無愧隨之。抽取者標 virtue_or_character 並給 condemn，將描述當成譴責；且 principle 的 support 標 interpretive 而 interpretation_status 為 reasonable_interpretation，兩者一致，但 claim_type 與立場超出原文。",
+     "suggestion_zh": "若保留，claim_type 改為 other（描述性），立場改為 discourage 或不加 condemn；known_issues_zh 說明「不善」一詞本身帶有負面評價。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自創概念 proposed:明與無明，但既有 knowledge.right_view、knowledge.wisdom 已可部分涵蓋；concept_proposals 的 why_zh 自相矛盾（寫「把明與正見區分為先導與後續」）。",
+     "suggestion_zh": "可簡化為 knowledge.right_view，或重寫 why_zh 清楚說明為何現有概念不足。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "outcome_type 標 character、direction unspecified。原文是條件式生起序列（pahoti），屬依緣生起的描述，不是行為的賞罰後果。",
+     "suggestion_zh": "可改放入 principle 作為序列說明，或在 known_issues_zh 標明這是因緣次第的描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn45.1.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同 sn45.1.a：原文是因果次第的描述，卻被標為 virtue_or_character 並給 praise；「明」是否被讚揚，文本只是以 kusala（善）定性，抽取者自行推出 praise。",
+     "suggestion_zh": "改為描述性類型，立場改用 recommend 的前提需有文本依據，否則不加立場。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 a，proposed 概念可疑。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn45.2.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association 的邊界說明為「交往對象的選擇」，這裡是 kalyāṇamittatā 作為梵行全部的界定（sakala）。更接近 define 或 rank，praise 也算合理。",
+     "suggestion_zh": "可加 define，或保留現狀並在 known_issues_zh 說明。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「依靠佛陀這位善友，眾生得脫離生老死」是佛陀自述，與主張（善友是梵行全部）並非嚴格的後果，更像是佛陀所舉的理由（tadamināpetaṁ pariyāyena veditabbaṁ，「由此方式應知」）。",
+     "suggestion_zh": "改放入 justifications，kind 為 exemplar 或 liberation。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "pāṭikaṅkhaṁ 是「可期待」，已寫為「可望」，沒問題；direction 標 if_followed 可接受。",
+     "suggestion_zh": "無需修改。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn45.2.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 為略述，把八支各支都列為「比丘修習」，而原文中間道支以 …pe… 省略，抽取者引用省略號並補全了各支名稱；以對應的支名補全是合理的，但證據不能完全證明各支的修習形式。",
+     "suggestion_zh": "在 known_issues_zh 註明各支依原文省略號推補，修習式與正見相同。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "屬描述佛陀回答「如何」(kathañca) 的方式，標 ideal_or_exhortation 與 recommend 略強；本段並沒有命令，只是說明善友比丘如何修習。",
+     "suggestion_zh": "可改 recommendation 或 virtue_or_character，立場用 praise 之類，強度 unspecified。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:八支聖道 不是不合理，但 knowledge.right_view 與 mind.mindfulness 也部分涵蓋；整體概念合理。",
+     "suggestion_zh": "保留，並確認 concept_proposals 完整。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn45.3.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "同 sn45.2.a：佛陀自述的解脫是 tadamināpetaṁ pariyāyena（由此方式）說明善友為梵行全部的理由。",
+     "suggestion_zh": "改放 justifications。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 sn45.2.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn45.3.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同 sn45.2.b：描述性回答，標 ideal_or_exhortation／recommend 略強。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.sn44.2.p02",
+   "what_zh": "佛陀在 sn44.2.p02 中陳述的「厭離→離貪→解脫」之道，已寫入 claim a 的後果，但沒有單獨抽取「對五蘊生厭離」的價值判斷；影響不大。",
+   "quote": "Evaṁ passaṁ, anurādha, sutavā ariyasāvako rūpasmimpi nibbindati"
+  },
+  {
+   "segment_id": "pli.sn44.10",
+   "what_zh": "佛陀解釋為何不答「有我」「無我」：答「有」會與常見論者同調，答「無」會增加婆蹉的迷惑，且不隨順『一切法無我』的智慧。這是關於回答方式的規範性理由（何時沉默、不答），可抽為一筆；篩選標 no 過嚴。",
+   "quote": "Ahañcānanda, vacchagottassa paribbājakassa ‘atthattā’ti puṭṭho samāno ‘atthattā’ti byākareyyaṁ, ye te, ānanda, samaṇabrāhmaṇā sassatavādā tesametaṁ saddhiṁ abhavissa."
+  },
+  {
+   "segment_id": "pli.sn44.9",
+   "what_zh": "佛陀斥婆蹉的疑惑：「你有疑惑是對的，在可疑惑之處生起疑惑」，並指出有取者才有再生。屬於教義，但「不宜對無分別之處疑惑」的評價可略作注記；非必抽。",
+   "quote": "Alañhi te, vaccha, kaṅkhituṁ, alaṁ vicikicchituṁ."
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli.sn44.10",
+   "problem_zh": "標為 no，但佛陀說明沉默的理由並涉及如何回答他人的提問（避免加深迷惑），含有規範成分，建議改 partial。"
+  },
+  {
+   "segment_id": "pli.sn44.11",
+   "problem_zh": "標為 no 大致合理，但說「於可指認的因緣全部滅盡時不可指認」屬教義；sabhiya 對婆蹉的最後回覆有勸退的意味，屬敘事，無需改。"
+  }
+ ]
+}

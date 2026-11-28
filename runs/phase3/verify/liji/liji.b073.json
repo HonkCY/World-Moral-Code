@@ -1,0 +1,103 @@
+{
+ "batch_id": "liji.b073",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "三筆主張大致可讀，但有歸屬與推廣上的問題。最嚴重的是 clm.liji.14.003.a 把原文沒有的發令者「成王」寫進主張，並標成 explicit。另兩筆有把敘事當成規範的風險：14.005 的普遍化較寬，14.031 把描述寫成讚揚並缺少原文所稱的後果層次。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.14.003.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「命魯公世世祀周公以天子之禮樂」沒有主語。statement_zh 補上「成王」，並標 explicit；但「成王」只出現在第 2 段，且 14.003 譯文才有 king Khang。補入是從語境推出，不是本段原文所說。",
+     "suggestion_zh": "principle 的主語改為〔天子／王〕並用〔〕標出，或不寫主語；speaker_zh 寫「未明（依語境似為成王）」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.ancestor_rites 指一般祭祖，而本句是授予魯公以天子禮樂祭周公的特殊禮制安排，概念套用偏寬。",
+     "suggestion_zh": "保留該概念但在 known_issues_zh 註明其特殊性，或加 social.hierarchy 或 social.ritual_propriety 之類更貼切的概念。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode 標 narrative_character_speech，但原文是敘述者轉述命令，不是人物的話。",
+     "suggestion_zh": "改為 narrative_example 或 rule_formulation，並在 known_issues_zh 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.14.005.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是敘述魯國祭祀時君、夫人、卿大夫、命婦各行其事（「各揚其職」），並說百官廢職受大刑。把它寫成「應各盡其職」的規範，並加上「祭祀中」的限定，是推廣；「百官廢職」是否限於祭祀，原文沒說。",
+     "suggestion_zh": "principle 改為描述性：魯祭祀時各人分擔其職，百官廢職者受大刑；或把祭祀限定放入 conditions 並註明是推斷。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 列「百官」，但「廢職服大刑」的後果只針對百官，與君、夫人無關；範圍混在一起。population 的 women 標籤也偏離原文（命婦、夫人是特定身分）。",
+     "suggestion_zh": "後果的對象限定為百官；population 的 women 拿掉，或改為說明身分。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 的依據只是「服大刑」，刑種不詳，且敘事語境。",
+     "suggestion_zh": "改為 unspecified，或維持 strong 並於 note 說明。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "整段是敘事描寫，是否為規則表述存疑；speech_act 標 rule_formulation 偏強。",
+     "suggestion_zh": "speech_act 改為 narrative_example，interpretation_status 改為 reasonable_interpretation。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.14.031.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把整段敘述寫成魯被稱有道，並自行串成「守禮制」。原文只說天下以魯為有道之國，未把「禮樂刑法未變」寫成德性標準；title「魯守禮制」稍強。",
+     "suggestion_zh": "title 改為「魯被視為有道之國」，並在 known_issues 保留不推為通則的說明。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「天下資禮樂」是說天下因以魯為有道而取資其禮樂，屬於評價所致的結果；direction 標 unspecified 可以，但與 principle 重複，價值有限。",
+     "suggestion_zh": "可保留，但註明這是魯被視為有道的結果，而非遵守某規範的後果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.custom praise 的依據是描述性敘述，且「未嘗相弑」另涉政治穩定，概念選擇偏窄。",
+     "suggestion_zh": "可補 governance.ruler_virtue 之外的適當概念，或保持現狀並在 known_issues 說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.14.001",
+   "what_zh": "明堂的功能定性：明堂是用以明諸侯尊卑，含有位次依尊卑排定的規範意涵。篩選標 no，但可抽一筆 value 或定義主張。",
+   "quote": "明堂也者，明諸侯之尊卑也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.14.001",
+   "problem_zh": "篩選為 no，但末句界定明堂的用途為「明諸侯之尊卑」，與 social.hierarchy 相關，宜標 partial。"
+  },
+  {
+   "segment_id": "liji.14.004",
+   "problem_zh": "末句「納夷蠻之樂於大廟，言廣魯於天下也」給出納夷蠻樂的目的，帶有評價與禮制理由，標 no 偏嚴，宜標 partial。"
+  }
+ ]
+}

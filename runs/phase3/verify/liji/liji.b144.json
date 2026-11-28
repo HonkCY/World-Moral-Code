@@ -1,0 +1,209 @@
+{
+ "batch_id": "liji.b144",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，多數主張貼近原文；主要問題是 001 的後果標籤與漏掉「聖人制之以道」、003.d 的概念與漏掉「古之學術道者」、004 與 003.a 的範圍與概念，以及 006 被篩為 no 而漏掉重要主張。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.45.001.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「暴亂之禍」「人禍」標為 worldly_harm 並以 if_followed 表述，結果類型勉強；也可視為 social_political。",
+     "suggestion_zh": "改用 social_political 或保留並說明。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「準則」略強；原文僅說尊讓、絜、敬是君子相接之所憑，並說聖人以道制定此禮（「故聖人制之以道」）而未納入。",
+     "suggestion_zh": "principle 改為描述性語氣；將「聖人制之以道」寫入 known_issues 或另列。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.002.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「尊中有玄酒便表現這一取向」把原文「貴其質」說成全禮的普遍取向，略過度；原文只說玄酒貴其質。",
+     "suggestion_zh": "改為「尊中設玄酒，以其質樸為可貴」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 proposed 概念處理，標 praise 合理，但 claim_type virtue_or_character 偏強。",
+     "suggestion_zh": "可用 ideal_or_exhortation 或維持並備註。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.003.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把座位安排和仁義角色兩件事混在一筆，而且「賓與介分坐西北、西南，主人與僎分坐東南、東北」是座次儀節，被稱為 constitutive_rule 但 stance 只用 social.roles define，且沒有表達「賓接人以義、主人接人以仁」這個核心。",
+     "suggestion_zh": "拆為兩筆：賓以義、主以仁接人（可用 proposed 或 social.roles define）；座次安排作為儀節描述。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文以天地氣方位說明座位的理由，被標為 cosmic_order 尚可，但「天地之義氣／仁氣」只是氣的稱名，並非直接為主張提供的理由。",
+     "suggestion_zh": "說明這是象徵性對應，或降為 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.003.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念「鄉飲酒禮之聖」過於細碎，且原文「曰聖」之主詞語境是仁義接、賓主有事、俎豆有數，較像界定而非規範。",
+     "suggestion_zh": "可併入 003.c／d 的定義鏈，或維持但降低重要度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.003.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.003.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "self.core_virtue 的邊界是「德目總體或某一德為根本」，此處只是界定「德」為得於身，不符。",
+     "suggestion_zh": "改用 proposed 或 self.cultivation define。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "major",
+     "problem_zh": "「故曰：古之學術道者，將以得身也，是故聖人務焉」含有學道以得身的規範性勸勉，被當成歷史描述而不抽取。",
+     "suggestion_zh": "另立一筆，stance 為 knowledge.learning 或 self.cultivation 的 praise／recommend。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.004.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 證據引祭薦、嚌肺等儀節句，卻不支持「鄉飲酒禮」之外的推廣範圍判斷；addressees 為 null 可接受。",
+     "suggestion_zh": "conditions 引「是席之正，非專爲飲食也，爲行禮也」較貼切。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "可補 property.wealth_use 或 proposed：重財輕禮的價值排序，目前僅 social.ritual_propriety rank，未涉及財。",
+     "suggestion_zh": "加 proposed:以禮先於財。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文為儀節描述句「六十者坐，五十者立侍」，歸為 action_obligation 並以 require 標示，強度偏強。",
+     "suggestion_zh": "改為 constitutive_rule 或 rule_formulation 之外維持，stance 可用 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.005.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同 005.a：增豆數是禮制規定，require 偏強；stance family.elderly 仍可。",
+     "suggestion_zh": "考慮 constitutive_rule。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.005.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「君子之所謂孝者，非家至而日見之也」是對孝教化方式的界定，抽取成「教成孝弟之行，可將民眾集合……」並加入「民眾」補字，且把主要旨意「尊長養老→入孝弟→成教→國安」的因果鏈放進 justifications 為理由，其實更像後果。",
+     "suggestion_zh": "將因果鏈移入 claimed_consequences（social_political：國可安）；principle 保留教以鄉飲酒禮使孝弟行立。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "漏掉 family.filial_piety 與 relationships.elders。",
+     "suggestion_zh": "補入。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.007.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「貴賤之義別矣」是儀節描述，歸 constitutive_rule 可，但 social.hierarchy define 偏描述；主張並未規範誰應如何行。",
+     "suggestion_zh": "可保留，並在 known_issues 註明為描述性。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.008.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆把多項儀節合併，「這些差別表現禮節隆重與減省之義」過於籠統。",
+     "suggestion_zh": "可拆賓／介／眾賓，或維持但清楚標示為描述。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.45.001",
+   "what_zh": "聖人以道制定此禮，為免人禍。",
+   "quote": "故聖人制之以道。"
+  },
+  {
+   "segment_id": "liji.45.001",
+   "what_zh": "賓主儀節中的盥洗、拜致敬，作為致尊讓、絜、敬的方法。",
+   "quote": "盥洗揚觶，所以致絜也。"
+  },
+  {
+   "segment_id": "liji.45.003",
+   "what_zh": "古之學者學術道，目的在於使人得其德，聖人致力於此。",
+   "quote": "古之學術道者，將以得身也，是故聖人務焉。"
+  },
+  {
+   "segment_id": "liji.45.006",
+   "what_zh": "孔子由鄉飲酒觀察，主張王道易行，帶有以鄉禮推行王道的規範意涵。",
+   "quote": "吾觀於鄉，而知王道之易易也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.45.006",
+   "problem_zh": "標為 no 不妥；孔子之語把鄉飲酒禮與王道易行連結，是對治道和禮教的價值判斷，至少應為 partial 並抽取一筆。"
+  }
+ ]
+}

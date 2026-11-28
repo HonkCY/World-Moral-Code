@@ -1,0 +1,46 @@
+{
+ "batch_id": "liji.b107",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "本批只有一筆主張，大致忠實，但有兩處失準：把「列入祀典的資格」與「受祭祀」的立場標為 require，並把「此皆有功烈於民者也」以及日月星辰的說明當成整體理由，混淆了範圍與理由。另外把規範合為一筆，並漏列部分內容。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.23.009.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是界定哪些對象屬於祀典（「則祀之」「不在祀典」），不是要求人必須祭祀；標 require 偏強，也未反映「非此族不在祀典」的排除意涵。",
+     "suggestion_zh": "考慮改用 define，或 define 加 require，並在 known_issues_zh 說明。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把兩處原文合為一句，且日月星辰與山林川谷的段落原文並未明言「也在祭祀之列」，是由「非此族也，不在祀典」推出；「法施於民」被轉述為「法度施於民」，主詞（施法度者）未標明。",
+     "suggestion_zh": "以〔〕標出補字，如「〔其餘〕日月星辰及山林川谷…屬祀典之族」，並準確表述「以法施於民者」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此皆有功烈於民者也」是總結列舉的歷史人物，並非整個制度的理由；將其與日月星辰、山林的說明合併為 utility，混合了兩種不同的說明。",
+     "suggestion_zh": "可拆為兩條，並把歷史人物名單的功績寫進 known_issues_zh 或另列為說明。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 為 null、population 標 rulers 略有矛盾：原文講的是聖王的制度，並未對統治者下命令。",
+     "suggestion_zh": "population 可改 all_people 或留空並在 note 說明，或把 addressees 寫為「祭祀制度的制定者」。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.23.009",
+   "what_zh": "篇中以歷史人物（如稷、后土、舜、鯀、禹等）列舉受祀的實例，說明何種功績可受祀（例如「共工氏之霸九州也，其子曰后土，能平九州，故祀以爲社」）。這是說明祀典資格的例證，目前未列入，可在 known_issues_zh 提及或另立典範主張。",
+   "quote": "此皆有功烈於民者也。"
+  }
+ ],
+ "screening": []
+}
