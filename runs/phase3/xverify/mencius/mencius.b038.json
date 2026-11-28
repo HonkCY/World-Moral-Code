@@ -1,0 +1,91 @@
+{
+  "batch_id": "mencius.b038",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b038.json",
+  "summary_zh": "八筆主張的主要轉述大致忠實，未見捏造理由、後果或明顯反轉原意。四筆有概念、立場或理由欄位的小問題；另漏了孟子在本章說明瞽瞍不作舜之臣的角色界限，兩段的規範性篩選均無問題。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5A.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[1]",
+          "severity": "minor",
+          "problem_zh": "「以舜封象為例」只是結構說明，而且「封之有庳，富貴之也」已完整寫入 principle；此欄沒有增加獨立的規範理由。依抽取規範，不應把這種說明及原則重述另放理由欄。",
+          "suggestion_zh": "刪除此理由項；舜封象的內容保留在 principle，必要時將例證性質放入註記。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本筆原則直接界定的是親愛弟弟與希望他富貴的關係。「對親人可與他人不同處置」只見於 known_issues_zh 的推論，未寫成本筆原則；列 family.kin_priority praise 超出本筆直接表達的概念。",
+          "suggestion_zh": "移除 family.kin_priority praise，保留 family.siblings define；親疏差別的推論留在 known_issues_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「象不得有為於其國……豈得暴彼民哉？」說的是限制象的治權以免其虐民，並未界定親疏優先義務；family.kin_priority define 與本筆原則不合。",
+          "suggestion_zh": "刪除 family.kin_priority define，保留直接對應不虐民的 governance.benevolent_rule。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.03.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "吳氏的「不以公義廢私恩，亦不以私恩害公義」提出兼顧兩者的原則，接著讚舜為「仁之至，義之盡」；並不是對 family.kin_priority 或 governance.public_good 各自下定義。兩項一律用 define 不能準確表達方向。",
+          "suggestion_zh": "依兼顧公義與私恩的勸勉或讚揚語氣改用 recommend／praise；若既有概念無法準確表達此原則，可提出專用概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.04.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「天無二日，民無二王」是孟子引作論證前提的王權秩序命題，沒有談臣民如何忠君或事君，故 governance.loyalty_ruler 不符合概念邊界；兩個 define 也沒有清楚對應某德或義務的界定。",
+          "suggestion_zh": "移除 governance.loyalty_ruler，改用能表達君王唯一性或政治角色秩序的概念及立場；若保留獨立主張，應維持其詮釋性，且 speech_act.speaker_zh 宜寫「孟子（引孔子）」以涵蓋後半的孟子推論。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.5A.04",
+      "what_zh": "本章答語針對「瞽瞍之非臣」的提問，以尊親及天下養說明：舜雖為天子，其父瞽瞍並不因此成為他的臣。現有 .a 只抽孝的價值排序，.c 只述敬事父親，尚未表達這項父子與君臣角色的界限。可依對話標為合理解讀，限於舜與瞽瞍的情境；朱注另明說「非謂天子可臣其父也」，若採其普遍化讀法應另列注釋層主張。",
+      "quote": "而舜既為天子矣，敢問瞽瞍之非臣，如何？"
+    }
+  ],
+  "screening": []
+}

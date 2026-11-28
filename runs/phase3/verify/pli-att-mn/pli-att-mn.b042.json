@@ -1,0 +1,205 @@
+{
+ "batch_id": "pli-att-mn.b042",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體抽取尚稱謹慎，但有數筆問題：clm.pli-att.mn44.p04.b 把論辯情境下對論敵的指示推廣成對所有答問者的普遍要求；mn44.p06.b 的憂受「可修習」讀法與 stance 有偏差；mn45.p02 的 a、b、c 三筆本是對經文的訓釋，並非規範主張，卻立了 discourage 立場，且 c 的「僧院事務疏失」為概念硬造；mn44.p06.a、c 把描述性的斷除程序標成 discourage 並選了不貼切的概念。另外 mn44.p04 的 normative 篩選與段落中被忽略的教導有出入。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.mn44.p04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「應向（持此說的）論辯者說：拿出經來；再問是不是待解義」。譯成「應要求他提出經文」大致正確，但結尾對論敵「不被說服就遣去喝粥」的處理未涉及，且 strength 與 claim_type 標 action_obligation 略強，注釋用 vattabbo 為應說之語，近 recommendation。",
+     "suggestion_zh": "claim_type 改 recommendation，並在 known_issues 說明這是論辯指示。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.inquiry（求真與探究）不貼切，主張談的是質疑論敵所引經證，而非求真。",
+     "suggestion_zh": "可改 proposed:論辯中檢驗經證，或保留並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn44.p04.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文：對引 suttaṃ me laddhaṃ 的論敵，應告訴他「回答問題者須先在老師身邊住、學佛語、知義味再說」。這是對特定論敵的回應，抽取者轉為「回答經義問題者」的普遍要求，並加了「不可任意說解」之意。",
+     "suggestion_zh": "限縮為：對引經自辯的論辯者，應提醒答問者須從師學佛語、知義味；普遍化的程度寫入 known_issues。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching（教導與傳授）不貼切；主張談的是學習者答問前須從師受學，較近 knowledge.learning 或 knowledge.scripture_study。",
+     "suggestion_zh": "改 knowledge.scripture_study。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 列 teachers 與 students，但原文是答問者／論辯者，並非教師與學生。",
+     "suggestion_zh": "tags 留空，zh 寫答問者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn44.p06.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "原文只是解釋「以初禪斷貪、貪隨眠不隨眠」的機制，是教義說明，並無「應當這樣修」的勸勉，抽成 ideal_or_exhortation 偏強。",
+     "suggestion_zh": "改為描述性類型，或視為 doctrine 不抽。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "mind.attachment discourage 在原文無依據；段落談的是隨眠的鎮伏與斷除。",
+     "suggestion_zh": "改 proposed 概念或移除該主張。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「貪隨眠由不還道斷除」是機制本身、是原則的重述，非後果。",
+     "suggestion_zh": "移入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn44.p06.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是 vadanti（「他們說」）：此憂 vaṭṭati（可、適當）。譯為「可以修習」，且 permit 的 stance 與 wellbeing.suffering 不貼切；claim_type permission 可接受，但 sevitabbaṃ 是「應親近、可實行」，而 vaṭṭati 偏「可容許」。",
+     "suggestion_zh": "principle 寫為『有人說：這種憂是可接受的憂』，並加限定。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "這段 justification 其實是對「以憂斷憂」教義的說明，把「反省戒、精進、慧」寫成理由並歸於憂受本身，注釋並未說憂是這個作法的理由。",
+     "suggestion_zh": "刪除或改入 known_issues。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「三、六、九個月內斷瞋」的時限是該比丘所定期限，不是行此憂受的必然後果；寫成後果有過度之嫌。",
+     "suggestion_zh": "改為條件式敘述，或刪除。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.suffering 是「苦的理解與回應」，憂（domanassa）在此屬 mind.*，概念對應偏離。",
+     "suggestion_zh": "改 proposed:修行中的憂受，或 mind.fear 之外另選。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn44.p06.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "同 .a：描述斷無明隨眠的機制，不是勸勉。",
+     "suggestion_zh": "改描述性或不抽。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "proposed:無明的斷除 搭配 discourage 方向錯誤，原文並非勸阻。",
+     "suggestion_zh": "改 recommend/define，或刪除主張。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn45.p02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "注釋是訓釋經文中「貪性強者因苦憂而梵行」的內容，並未提出規範；抽成 claim 並使用 discourage 是無根據的。",
+     "suggestion_zh": "刪除此主張（screening 已標 partial，可不抽）。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「阿闍梨與和尚命他作處罰性勞務」是注釋所述的情節，不是後果；且另一個後果中的苦憂則為主張本身重述。",
+     "suggestion_zh": "刪除。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "proposed:感官取相 discourage：注釋沒有責備取相，只說因取相而受罰。",
+     "suggestion_zh": "移除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn45.p02.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "同上，只是訓釋，並非規範主張；mind.anger discourage 無文本依據。",
+     "suggestion_zh": "刪除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn45.p02.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "同上，訓釋而非規範；「僧院事務疏失」概念是硬造，原文只說 tāni tāni kiccāni virādheti（弄錯各種事務）。",
+     "suggestion_zh": "刪除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn45.p02.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "這是描述性業果機制，非倫理主張；原文並未表達任何行為要求或價值判斷，只有性情的描述，用 define 立場並不符合 define（界定德目是什麼）的邊界說明。",
+     "suggestion_zh": "若保留，claim_type 用描述性類型，立場不可用 define；或不抽，改記為 doctrine。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "八個後果是同一機制的分支，且 direction 皆 unspecified；若保留，應合併表述。",
+     "suggestion_zh": "合併為一筆說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.mn44.p04",
+   "what_zh": "注釋說對論敵若他不明白，就遣他『明早進寺喝粥』，並說明答問者須知義味、不可隨意；此段與 .b 重疊，已被部分抽出。",
+   "quote": "Sace sañjānāti, sañjānātu, no ce sañjānāti, gaccha pātova vihāraṃ pavisitvā yāguṃ pivāhī"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.mn44.p01",
+   "problem_zh": "篩選 no 大致可接受；段內有 Visākha 勸 Dhammadinnā 與其受護等敘述，屬敘事。"
+  },
+  {
+   "segment_id": "pli-att.mn45.p02",
+   "problem_zh": "標 partial 但實際內容全是訓釋與業果機制，應為 no 或僅作 doctrine。"
+  }
+ ]
+}

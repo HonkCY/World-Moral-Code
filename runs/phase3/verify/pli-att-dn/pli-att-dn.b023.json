@@ -1,0 +1,62 @@
+{
+ "batch_id": "pli-att-dn.b023",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "唯一一筆主張大意與原文相符，「第八解脫最上」有據。但有幾處標註不準確：`interpretation_status` 與 `interpretive` 狀態不一致，interpreter 標為匿名而非作品所屬的覺音，population 為空。另外，段落中仍有一些規範性或半規範性內容未抽取，篩選的說明也不夠完整。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.dn15.p14.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "所有要素的 support 狀態都是 interpretive，層級是 tradition_commentary，但 interpretation_status 卻標為 direct_textual_claim，內部不一致。注釋是直接這樣說，但依本規範，注釋讀法應標為 reasonable_interpretation。",
+     "suggestion_zh": "改為 reasonable_interpretation，或說明採用此標註的理由。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文「四蘊完全清淨、解脫」是注釋者給的定性原因，但 kind 用 purity（宗教潔淨）並不貼切；這裡說的是蘊的解脫，不是儀式潔淨。",
+     "suggestion_zh": "改用 other 或 conceptual_definition，並在說明中標明。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者寫「atthakatha-anon」，但作品的 interpreter 是 buddhaghosa（覺音，依傳統歸屬），詮釋紀錄也用匿名 interpreter id，與作品資料不一致。",
+     "suggestion_zh": "說話者與 interpreter 與作品資料一致，例如「覺音（傳統歸屬）」，並確認 community 對應。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 為空陣列。第八解脫是修行者證得的境界，注釋沒有明指對象；留空雖然誠實，但與 scope.addressees 的 null 並存，缺少統一說明。",
+     "suggestion_zh": "維持空值也可，或在 known_issues_zh 註明對象未指明。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這是對解脫的價值判斷，並非行為規範。`value_ranking` 與 `rank` 勉強可接受，因為注釋確實用了 uttamo（最上）；但該句更像是對第八解脫的描述性讚歎。",
+     "suggestion_zh": "可維持；若要更保守，可改為 praise 並在 known_issues_zh 說明比較範圍。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.dn15.p14",
+   "what_zh": "注釋說明「解脫」的意義是完全放下反對法並對所緣勝解，這是對修行目標的界定；規範性不強，但可考慮作為 define 立場的主張。",
+   "quote": "Paccanīkadhammehi ca suṭṭhu muccanaṭṭho, ārammaṇe ca abhirativasena suṭṭhu muccanaṭṭho"
+  },
+  {
+   "segment_id": "pli-att.dn15.p14",
+   "what_zh": "注釋對「俱分解脫」的分類：五種人，包括從無色定起證阿羅漢者與由滅盡定起者；也有「有人說」從色界第四禪起亦是，並引三藏小蘇摩長老的見解，以離煩惱的近緣處說明須以無色定壓伏煩惱。這是對修行成就類型的教理界定，有一定的價值判斷。",
+   "quote": "Tasmā sabbaso rūpaṃ nivattetvā arūpajjhānavasena kilese vikkhambhetvā arahattaṃ pattova ubhatobhāgavimuttoti"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.dn15.p14",
+   "problem_zh": "標為 partial 大致合理。但 note 說「慈、捨修習的說明……未另轉為行為命令」，而該段引的《無礙解道》確實有修習慈悲喜捨的指引。可在 note 補一句說明為何不抽。"
+  }
+ ]
+}

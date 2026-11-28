@@ -1,0 +1,136 @@
+{
+  "batch_id": "mencius.b044",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b044.json",
+  "summary_zh": "十二筆主張的主要原文轉述大致可靠，但朱注「非竊祿之官」被錯接到居卑位者，改變了高位者負有行道責任的論證。另有五筆存在概念、立場或標題問題；孔子任小官時對本職工作的要求，以及失國諸侯可托於他國諸侯的許可，尚未成為主張。兩段均篩選為 yes，沒有篩選錯誤。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5B.05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「為貧者，辭尊居卑，辭富居貧」要求選擇較低官位與較薄俸祿，沒有直接要求知足或少欲的心態；mind.contentment require 加入了未直接表達的心理德目。governance.officials define 也把任職選擇的要求標成了界定。",
+          "suggestion_zh": "刪除 mind.contentment；保留 work.livelihood require，並將 governance.officials 改為 require。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.05.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.05.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「立乎人之本朝，而道不行，恥也」是在譴責一種在朝為官的狀態，不是在界定「知恥」這項德性。self.shame define 不符合規範對 define 的限制。",
+          "suggestion_zh": "改以 governance.officials condemn 表達任官而道不行的負面評價；勿將「恥也」直接標成德性定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.05.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.05.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[0].statement_zh",
+          "severity": "major",
+          "problem_zh": "轉述把「以廢道為恥，則非竊祿之官」解成「居卑位便不是竊祿之官」，與朱注的高低官位對比錯置。前半「以出位為罪，則無行道之責」說卑位無行道之責；後半承接「立乎人之本朝，而道不行，恥也」，說在朝居尊者不能只取俸祿而不負行道之責。末引尹氏「居尊者必欲以行道」亦可核對。int.mencius.5B.05.zhu-xi.3 的 summary_zh 有同一錯誤。",
+          "suggestion_zh": "將後半改為「居尊位、立朝者不能只取俸祿而不行道」，保留與卑位無行道之責的對比；同步修正詮釋紀錄的摘要。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "李氏「若不能然，則是貪位慕祿而已矣」是在將違反者定性為貪位慕祿，並未描述違反以後會發生的後果。抽取規範明定這類定性不放 claimed_consequences。",
+          "suggestion_zh": "清空此後果項，將李氏的負面定性移入原則或註記，保留其注釋歸屬。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆要求為貧者選擇合宜職位，並非界定官吏德目；governance.officials define 與要求性的原則不符。",
+          "suggestion_zh": "將 governance.officials 的 stance 改為 require。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「士之托於諸侯，非禮也」是對士寄食行為的負面判斷，不是界定禮這項德目；social.ritual_propriety define 將定性誤作定義。",
+          "suggestion_zh": "將 social.ritual_propriety 的 stance 改為 condemn 或 prohibit，對應本筆對該行為的否定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.06.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.06.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆「以君命將之，再拜稽首而受。其後廩人繼粟，庖人繼肉，不以君命將之」規定饋養君子的致送與拜受方式；尚未涉及舉用任官，也不是對官吏德目或職責的界定。governance.officials define 不貼合這筆原則。",
+          "suggestion_zh": "改用 social.etiquette require 表達具體致送、拜受儀節，保留 relationships.respect require。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.06.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "title_zh",
+          "severity": "minor",
+          "problem_zh": "標題「悅賢須能養能舉」使舉用與供養都成為悅賢的必要條件，比原則與引文更強。「悅賢不能舉，又不能養也，可謂悅賢乎？」否定的是既不能舉、又不能養的情形；朱注「能養者未必能用也，況又不能養乎？」亦保留能養而未能用的情形。",
+          "suggestion_zh": "改為「不能舉又不能養，難稱悅賢」等與原則一致的標題；不要由雙重欠缺的否定推出兩項缺一不可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.06.f",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.5B.05",
+      "what_zh": "孔子任小官時以完成本職為務：任委吏求會計準確，任乘田求牛羊茁壯成長。現有 5B.05.b 的典範理由只說他曾任小官；5B.05.c 的註記雖引兩語，仍未表達這項積極的職務要求。宜依此典範補出各盡本職的主張，或補全既有典範所表達的規範，並保留敘事例證的適用程度。",
+      "quote": "孔子嘗為委吏矣，曰『會計當而已矣』。嘗為乘田矣，曰『牛羊茁壯，長而已矣』。"
+    },
+    {
+      "segment_id": "mencius.5B.06",
+      "what_zh": "諸侯失國之後寄食於另一諸侯，合乎禮，是明白肯定的有條件許可。現有 5B.06.a 只在 known_issues_zh 提及其與士的對比，未抽出這項對不同對象成立的規範；宜另立失國諸侯的許可，而非當作士的例外。",
+      "quote": "諸侯失國，而後托於諸侯，禮也；"
+    }
+  ],
+  "screening": []
+}

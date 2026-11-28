@@ -1,0 +1,82 @@
+{
+  "batch_id": "mencius.b010",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b010.json",
+  "summary_zh": "五筆主張的主要轉述大致有原文依據，但兩筆有重大問題：朱注的條件性守死義務被弱化為讚揚，樂正子問句中的假設被寫成孟子實際身分變化。另有三筆概念或立場標籤不準，並漏列兩處朱注新增的規範；三段篩選未見問題。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.1B.14.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「若夫成功，則天也」是成功歸於天的前提，並非界定某德目或義務是什麼；wellbeing.fate 的 define 不符合立場清單對 define 的限定。此內容已在 assumptions 中保存。",
+          "suggestion_zh": "刪去這個 define 標籤，保留勉力為善的 recommend 與天命前提。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.15.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君子不以其所以養人者害人」直接表達的是不以養民之資害民；governance.benevolent_rule 的 require 將這條特定禁止擴成一般仁政與養民的正面要求，標籤範圍比本筆原則寬。",
+          "suggestion_zh": "保留 proposed:為土地而使人民受害 的 prohibit，刪去一般仁政的 require；無須為湊足概念而增加標籤。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.15.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君請擇於斯二者」所允許選擇的是遷避或效死。governance.benevolent_rule 的 permit 無法準確表示遷避，會使概念檢索呈現為孟子在允許仁政；known_issues_zh 的對應說明不能改變概念本身的範圍。",
+          "suggestion_zh": "將遷避一途改用貼切的 proposed 概念及 permit，或僅保留能直接對應效死的標籤；原則中繼續完整保留兩途。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.15.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "朱注不只是讚美守死：它說「但當致死守之，不可舍去」，並以「能如大王則避之，不能則謹守常法」限定選擇。courage.martyrdom 標 praise 漏掉不能如大王時必須守死的約束，使朱注的規範力度與原文「請擇」之別未能正確進入結構化立場。",
+          "suggestion_zh": "將守死標為條件性的 require，保留「能如大王」的遷避例外；可用 action_obligation 表達此常法，並保留對權變的說明。不能因存在例外而將義務弱化為 praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.16.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "population.zh",
+          "severity": "major",
+          "problem_zh": "「孟子個案（治喪者，前以士、後以大夫）」把問句提出的情況寫成事實。樂正子問「前以士，後以大夫；前以三鼎，而後以五鼎與？」後，魯平公答「否。謂棺槨衣衾之美也」。本段沒有斷言孟子前後實際採用了士禮、大夫禮。",
+          "suggestion_zh": "對象只寫孟子的兩次治喪個案，刪除實際「前以士、後以大夫」的斷言；士、大夫與鼎數僅作樂正子問句所舉情況保留。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.1B.14",
+      "what_zh": "朱注新增一般人君應竭力履行所當為、不可僥倖求取難以保證的成功之規範。現有原文主張的 known_issues_zh 已承認這個推廣，卻未依抽取規範將改變對象並明加禁止的注釋讀法另立主張。",
+      "quote": "此章言人君但當竭力於其所當為，不可徼幸於其所難必。"
+    },
+    {
+      "segment_id": "mencius.1B.15",
+      "what_zh": "朱注所引楊氏另外譴責務求辦成事情、專在智謀末節求必成而不循天理正道，判其不合聖賢之道。這是有別於遷國與守死條件的倫理方法及動機規範，應另立注釋讀法主張，說話者註明朱熹引楊氏。",
+      "quote": "凡事求可，功求成。取必於智謀之末而不循天理之正者，非聖賢之道也。"
+    }
+  ],
+  "screening": []
+}

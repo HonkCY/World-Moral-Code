@@ -1,0 +1,91 @@
+{
+  "batch_id": "mencius.b027",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b027.json",
+  "summary_zh": "兩段篩選正確，主要規範及論證均已涵蓋，未發現另需抽取的重要主張。主要問題是見面例外漏掉適用條件，以及子路語將朱注補出的讀法標成原文明示；另有概念立場與賦稅表述需調整。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.3B.07.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions[1].statement_zh",
+          "severity": "major",
+          "problem_zh": "此例外寫成大夫先有贈物，士便須往拜且不能不見，漏掉「不得受於其家」這個條件。原文是「大夫有賜於士，不得受於其家，則往拜其門」，並非凡受贈物都須登門；漏掉條件會擴大拜訪義務。",
+          "suggestion_zh": "補入士未能在家受領的條件，並把「不能不見」保留為陽貨先行加禮之敘事中的說明，避免寫成所有贈物均觸發見面的通則。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3B.07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「是皆已甚」貶評的是拒見過甚；以 self.mean 配 condemn，沒有清楚區分所譴責的過度行為與所肯定的適度，容易讀成譴責中道本身。",
+          "suggestion_zh": "若保留 self.mean，可用 recommend 表達避免過甚的意旨，並保留其為解讀的說明；或以準確指向過度拒見的提議概念配 condemn。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本句是在評斷段干木、泄柳的具體行為「已甚」，沒有界定禮或某項義務是什麼。social.ritual_propriety 的 define 不符合抽取規範對界定立場的限制。",
+          "suggestion_zh": "移除此 define 立場，保留能直接表達過甚之評價的概念與方向。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3B.07.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.07.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.07.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support; reading",
+          "severity": "major",
+          "problem_zh": "原文是「未同而言，觀其色赧赧然，非由之所知也」；主張卻指定為「意氣」未合而「勉強」交談，並在 known_issues_zh 承認補字依朱注「與人未合而強與之言」。這種把「未同」的內容及所批評行為具體化的讀法，仍標 primary_text／explicit，會使讀者把詮釋當作原文直接說出的規範。括號及註記不足以取代正確的證據狀態與讀法歸屬。",
+          "suggestion_zh": "原文主張刪去對「未同」及「強言」的特定補義，必要解讀標 interpretive；若保留朱注對所批評行為的具體說明，建立相應詮釋紀錄及注釋讀法主張，以 tradition_commentary／interpretive 支持，說話者標朱熹。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "self.integrity 指言行一致、表裡如一或不改操守；「未同而言」及面赧本身尚未直接說到這些德性。以 self.integrity／condemn 表示子路對該行為的負面態度，既增加操守不一的定性，也使立場的對象不清楚。",
+          "suggestion_zh": "選用直接描述本句所評行為的提議概念，或在依朱注的主張中另行選擇有該注支持的概念；不要把未合而交談直接等同表裡不一。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3B.07.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「就不應先減輕、等來年才停止，而應立即去除」沒有寫清停止或去除的對象。前面同時列「行什一之稅」與「廢除關卡與市場的征稅」，末句容易使人以為連什一之稅本身也須停止；原文「什一，去關市之征」區分了稅制與所去除的徵稅。",
+          "suggestion_zh": "改為「應立即實行什一之稅並廢除關市之征，不應僅先減輕而拖到來年」，繼續保留此為由孟子答語推得之讀法的標示。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

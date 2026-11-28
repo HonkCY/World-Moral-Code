@@ -1,0 +1,136 @@
+{
+  "batch_id": "mencius.b048",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b048.json",
+  "summary_zh": "六段篩選均適當，多數轉述與原文或所標注釋相符。仍有兩筆注釋主張的說話者歸屬錯誤，以及把小人、大人的定性誤作後果的問題；另有概念標籤、證據狀態及兩處規範內容未充分結構化的缺漏。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.6A.08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.08.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support.status",
+          "severity": "minor",
+          "problem_zh": "條件寫成「學習技藝時（以下棋為例）」，但原文「今夫弈之為數，小數也」直接談的是弈。主張自己的註記也承認推廣為一般學習原則屬解讀，範圍的證據狀態卻仍標 explicit。",
+          "suggestion_zh": "保留技藝學習的推廣時，把範圍證據標為 interpretive；若維持 explicit，條件限於學弈。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.09.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.11.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.11.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.11.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "major",
+          "problem_zh": "此筆以朱注及朱注所引程子為依據，所述「志氣清明，義理昭著，而可以上達」等也出自注釋，說話者卻標成「孟子（朱熹注釋）」。這把另立的注釋讀法重新歸給孟子，違反注釋主張以注釋者為說話者的要求。",
+          "suggestion_zh": "改為「朱熹（引程子）」，保留 commentary 模式與現有注釋層級。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.12.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "self.shame 把「心不若人，則不知惡」的自我不滿具體標成知恥。原文直接責備的是不知道厭惡心之不如人，並未明確指認羞恥這種德性或情緒；此標籤比現有轉述更具體。",
+          "suggestion_zh": "移除 self.shame，保留與養心改善自身相符的 self.cultivation；不要另補原文沒有說出的羞恥心理。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.13.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.14.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "major",
+          "problem_zh": "「養其小者為小人，養其大者為大人」是依所養對人作出的定性，已恰當寫入 principle；把兩句再標為 if_violated、if_followed 的後果，會把分類讀成養小或養大之後發生的品格變化。抽取規範 4.1 明確排除把這類定性標籤列為後果。",
+          "suggestion_zh": "刪除這兩筆 claimed_consequences，將小人、大人的評價保留在 principle。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "self.exemplar 的邊界要求以理想人格為範本、勸人效法；本句依所養區分小人與大人，並未提出效法某人格的教導。define 也不宜只因句中有人格分類便套用。",
+          "suggestion_zh": "移除 self.exemplar／define，保留直接表達大小貴賤優先次序的 self.cultivation／rank。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.14.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文批評飲食之人是「為其養小以失大也」，並以「飲食之人無有失也」提出限制。mind.sensual_pleasure／condemn 容易把此條件下對專事口腹的批評擴成對感官享樂本身的譴責；consumption.moderation／recommend 則把養護的優先次序換成飲食節制，原文未直接要求少吃或節量。",
+          "suggestion_zh": "改用直接表達偏養口腹、因而忽略較重要養護的概念；可提議「專養口腹而失大」概念。保留原有例外，避免把它改寫為一般飲食節制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.14.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "major",
+          "problem_zh": "以「口腹」解賤小、「心志」解貴大，並說「軀命所關」，是此筆明確依據的朱熹讀法，說話者卻填「孟子（朱熹注釋）」。這些注釋所增的界定不能歸為孟子的發言。",
+          "suggestion_zh": "說話者改為「朱熹」，保留 interpretation 讀法及 commentary 模式。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "朱注說「口腹雖所當養，而終不可以小害大，賤害貴也」，要求的是心志與口腹之養的優先次序。consumption.moderation／recommend 並不能精確表示這一要求，也沒有直接的飲食節量教導作依據。",
+          "suggestion_zh": "刪除此標籤，保留 self.cultivation／rank，或為心志之養優先於口腹之養提出更精確的概念。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.6A.09",
+      "what_zh": "原文用一日暴、十日寒解釋王之不智：孟子見王稀少，退後寒之者接踵而至，即使萌生也難以成長。現有原文主張只結構化弈喻，這個關於養護與反覆破壞的主論證僅被放在 known_issues 的背景說明；應補入原文層的相關理由或主張，不能以指定諂諛者的注釋主張代替，也不要把它強化為無條件的普遍命令。",
+      "quote": "無或乎王之不智也。雖有天下易生之物也，一日暴之，十日寒之，未有能生者也。吾見亦罕矣，吾退而寒之者至矣。吾如有萌焉何哉？"
+    },
+    {
+      "segment_id": "mencius.6A.11",
+      "what_zh": "朱注把義解作行事之宜，將人路解為往來必由之道，進而要求不可片刻捨棄；這個比原文更具體的義之界定與約束，未被現有注釋主張的求放心及上達之說涵蓋。應以朱熹的注釋讀法補入，避免混入原文主張。",
+      "quote": "義者行事之宜，謂之人路，則可以見其為出入往來必由之道，而不可須臾舍矣。"
+    }
+  ],
+  "screening": []
+}

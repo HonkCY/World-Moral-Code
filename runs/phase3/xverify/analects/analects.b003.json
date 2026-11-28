@@ -1,0 +1,361 @@
+{
+  "batch_id": "analects.b003",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b003.json",
+  "summary_zh": "已逐筆核對 45 筆主張，並檢查全部 20 段的經文與所附注釋；未發現可確定的規範主張遺漏或篩選錯誤。主要實質問題是把程子「則能」加強成「才能」的必要條件，其餘問題以概念邊界、立場標籤及理由／後果的編排為主。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.02.01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果只是把 principle 已有的「居其所而眾星共之」換成喻體所指的人事，沒有增加另一項文本後果。抽取規範 4.1 要求避免把原則本身再列為後果；此處不是沒有引文，而是重複編碼。",
+          "suggestion_zh": "保留原則中的比喻，刪除這項重複後果；比喻所指及推廣程度可留在 known_issues_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「政之為言正也……德之為言得也」是政、德的訓解，注釋沒有在這裡把它們連成應當以德為政的理由。單列為 justifications，會把詞義說明表現成一項規範論證。",
+          "suggestion_zh": "將這段訓解移至原則所需的術語說明或 known_issues_zh，理由欄只保留注釋實際提出的論證。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "兩項後果逐項重述 principle 已經完整列出的「民免而無恥」與「有恥且格」。抽取規範 4.1 不把原則本身的重述當作額外後果。",
+          "suggestion_zh": "避免兩處完整重述：可在原則簡述兩種治理方式的比較，保留其效果於後果欄；若將偏好德禮寫入原則，須標示為由對比推得的解讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "經文是孔子對顏回「回也不愚」的個別肯定，沒有要求效法顏回。self.exemplar 的邊界要求文本以理想人格為效法範本，不能只因人物受到稱許就加上。known_issues_zh 也承認推廣為典範是整理者的讀法。",
+          "suggestion_zh": "移除 self.exemplar，保留有文本依據的學習讚許與 narrative_example；典範推廣程度繼續留在註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「人焉廋哉？人焉廋哉？」是觀人之法後的反問收束；規範 4.1 特別要求不把這類收束語另外編成行為後果。這段的重點是如此察人便無所隱的判斷，不是另報一項結果。",
+          "suggestion_zh": "將「人無所隱」併入觀人之法的原則敘述，刪除單獨的後果項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.10.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "major",
+          "problem_zh": "程子說「在己者能知言窮理，則能以此察人如聖人也」，本項卻寫成自己能知言窮理「才能」察人，把文本的「則能」加強為必要條件。引文沒有排除其他察人途徑，也沒有明說只有具備這項條件才可能察人。",
+          "suggestion_zh": "改為「程子說：自己若能知言、窮理，就能用這方法像聖人一樣察人」，或將此作為注釋的能力說明；不要用「才能」增設排他性的必要條件。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "朱注以所為、用意與心之所樂辨君子小人，沒有勸人效法某個理想人格。self.exemplar define 把人物判別標成了效法聖賢，超出此概念的邊界。",
+          "suggestion_zh": "移除 self.exemplar，保留觀人與心念道德地位等直接相關概念；若要標出真偽之別，可選有注釋依據的誠或表裡一致概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.11.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.11.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.12.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「君子不器」描述君子的特徵，並未以君子為對象提出效法指引。self.exemplar 的明文邊界排除了只有理想人格特徵描述、沒有要求效法的情形。",
+          "suggestion_zh": "改用針對「不器」這一特徵的適切概念；清單沒有貼切項時，提出如「不拘一用」的概念，避免以 self.exemplar 代替具體內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.12.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "朱注「成德之士，體無不具，故用無不周」是在說明君子不止一才一藝，沒有另外要求效法某人。self.exemplar define 仍落入僅因描述君子便套用效法概念的情況。",
+          "suggestion_zh": "刪除 self.exemplar；可保留表達德性整體的概念，或為不拘一才一藝提出更貼切的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.13.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "答「子貢問君子」的內容是先行後言，已有 self.integrity 與 speech.restraint 對應。self.exemplar 不用於僅描述君子特徵的句子；問君子是什麼不自動等於提出效法聖賢的另一原則。",
+          "suggestion_zh": "移除 self.exemplar define，保留先行後言直接涉及的兩個概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.14.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君子周而不比，小人比而不周」正是君子、小人的德性對舉；ontology 明文要求此類句子使用具體德性，而非 self.exemplar。",
+          "suggestion_zh": "刪除 self.exemplar define，保留 relationships.impartiality 等直接對應周、比的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.14.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「察乎兩閒，而審其取捨之幾」要求辨察公私之分及審慎取捨，沒有明說反省自己的過失。self.self_examination 的邊界是反省、內省自己的過失，不能涵蓋一般辨察。",
+          "suggestion_zh": "刪除 self.self_examination，或改以 knowledge.wisdom recommend 表達辨察公私與取捨。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.15.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "原則已完整說出「學而不思則罔，思而不學則殆」，兩項後果再逐句重複；這屬規範 4.1 所列的原則重述。",
+          "suggestion_zh": "只在一處完整承載兩個結果；若將原則改寫為學思相配合的勸勉，應將這一勸勉標為解讀，再把罔、殆留作有原文支持的後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.15.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.16.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.16.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.16.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.17.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.17.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.18.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.18.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.18.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「使定其心而不為利祿動」是在糾正以利祿為學習目的，沒有把子張的心態直接定性為貪。將它映為 mind.greed discourage，加入了比原文更具體的惡德判定。",
+          "suggestion_zh": "移除 mind.greed，保留義理與利祿之間的取捨；若需補概念，可用有引文支持的行善動機。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.19.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.19.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.20.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.20.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.20.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.20.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.21.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.21.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.22.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "經文只說「信」，沒有談到承諾或約定。known_issues_zh 已承認 speech.promises 只是可能讀法，仍把它放進本筆主張的直接概念標籤，違反「可能相關不列」及「信不自動等於守諾」的規則。",
+          "suggestion_zh": "至少刪除 speech.promises；以較廣的忠信或可信表達本筆。若採特定言語讀法，應清楚限定詮釋依據，不能把各種可能讀法同時當成本筆直接立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.23.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列了 social.ritual_propriety、social.hierarchy、social.gender_roles、self.core_virtue 共四個概念，超過抽取規範要求的 1–3 個。這是結構限制，並不表示引文中沒有三綱五常。",
+          "suggestion_zh": "將概念縮減至最直接的三個以內；不要單為容納標籤而拆碎「三綱五常為禮之大體」這個整體界定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.23.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "胡氏「或太過則當損，或不足則當益……與時宜之，而所因者不壞」是在提出如何調整制度的準則，不是在界定某德或某義務是什麼。other 加 social.custom define 未準確呈現這個勸行方向。",
+          "suggestion_zh": "改為 recommendation 或 ideal_or_exhortation，採 recommend 表達隨時損益且不破壞所因的準則；必要時提出禮制調整的具體概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.23.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.24.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.02.24.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「見義不為，無勇也」是對見義不為的負面定性，不是正面說明勇這一德目由什麼構成。依 define 的邊界，對行為作有無某德的歸類，不宜直接標為德目的定義。",
+          "suggestion_zh": "以適當概念及 condemn 呈現對見義不為的貶評；若改成正面倡勇，則應標示其為由負面判斷推得的解讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.02.02.d",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

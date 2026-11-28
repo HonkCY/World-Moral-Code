@@ -1,0 +1,185 @@
+{
+  "batch_id": "mencius.b029",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b029.json",
+  "summary_zh": "三段原典的主要規範內容均已有涵蓋，三筆篩選也適當；但多筆立場標籤把評價或必要條件誤作德目定義，另有措辭與重複後果問題。「陳善閉邪」一筆仍把已註明須經解讀的對象補足標為原文明示；注釋新增的治理要求、條件及理由亦未完整另立注釋讀法。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.3B.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「仲子惡能廉」「是尚為能充其類也乎」是在否定仲子的廉及其操守的一致性，並未界定求財之道是什麼。known_issues 已承認原文沒有直接界定廉，仍用 property.wealth_acquisition／define，不符 define 的使用限制；self.integrity／require 也把對此人的批評轉成正面要求。",
+          "suggestion_zh": "以對操守不一致的 condemn 表達這筆批評，刪除不成立的 define；如需廉的專門概念，可提出概念，不把此段當成一般求財方法的定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3B.10.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "范氏說「豈有無人倫而可以為廉哉」，提出的是人倫為廉的必要條件，未比較親人與其他人應受何種優先待遇；family.kin_priority／rank 因而不貼切，value_ranking 也把必要條件寫成價值高下。",
+          "suggestion_zh": "改為 virtue_or_character，以社會角色義務或適切的廉概念表達必要條件；保留避兄離母所支持的孝親內容，刪去親疏優先的排序。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「有仁心仁聞而民不被其澤……不行先王之道也」說明仁心仁聞不足、還須實行仁政，沒有界定統治者的個人德性是什麼。governance.ruler_virtue／define 增加了原句沒有的定義關係。",
+          "suggestion_zh": "刪去 governance.ruler_virtue／define，保留 governance.benevolent_rule／require 即足以表達這筆主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "「徒善不足以為政，徒法不能以自行」陳述善與法各自的不足，並非界定某德目或義務是什麼。governance.law_vs_virtue／define 不合 define 的限定用途，constitutive_rule 也不是這種治理條件陳述最貼切的類型。",
+          "suggestion_zh": "將類型改為 other，或在清楚標示解讀後以 ideal_or_exhortation 表達善與法須相配；相應刪改 define，勿把關係論斷當作德目定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "principle 已完整表達「遵先王之法而過者，未之有也」，claimed_consequences 又只重述同一內容，沒有新增後果資訊，屬抽取規範 4.1.2 所列的重述主張本身。",
+          "suggestion_zh": "保留一次即可；可把原則改寫為依循先王之法的勸勉，將「未之有過」留在後果，或保留目前原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[1]; stances[1]",
+          "severity": "minor",
+          "problem_zh": "principle 已用「可謂智乎」表達不依先王之道為政不明智，justifications[1] 再重述此反問，並非另一個理由；knowledge.wisdom／define 也把否定某做法之明智的評價當成智慧的定義。",
+          "suggestion_zh": "刪除重複的反問理由，保留丘陵川澤的類比；刪除 wisdom／define，或以適當的負面評價方向表達。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "把「下無法守」寫成「在下者沒有法度可守」，容易使讀者理解為缺乏可用法規，而非在下者沒有依法自守。這也與緊接的「工不信度」「小人犯刑」所指的失守行為不相稱；所附朱注則明訓「法守，謂以法度自守」。",
+          "suggestion_zh": "改為「在下者未能依法自守」並保持 interpretive，或保留「下無法守」而說明其語義；避免加入無法可依的含義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0].support",
+          "severity": "minor",
+          "problem_zh": "理由寫「天正要顛覆〔周〕時」且標 primary_text／explicit，但引文「天之方蹶」沒有「周」這個對象；所附注釋才明說「天欲顛覆周室」。方括號雖指出補字，不能把注釋的具體對象變成原文明示。",
+          "suggestion_zh": "原文讀法刪去「〔周〕」，保留不懈怠的引詩理由；若要保留顛覆周室的說明，註明為朱注讀法，不標原文明示。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「責難於君謂之恭」界定的是「恭」，不是界定何謂諫諍。relationships.respect／define 有根據，governance.remonstrance／define 則把定義對象換成另一概念。",
+          "suggestion_zh": "保留 respect／define；諫諍若保留，可用 praise 表達責難於君受到恭的正面評價。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support; reading",
+          "severity": "major",
+          "problem_zh": "原文僅說「陳善閉邪謂之敬」，未明寫邪所屬的對象。原則卻補成「〔其〕邪僻」並標 explicit；本筆 known_issues 更明言把邪理解為君主邪心是依朱注所引范氏「禁閉君之邪心」。這項已承認須經詮釋的補足仍混入原文明示層，整體 reasonable_interpretation 不能取代要素層的正確標記。",
+          "suggestion_zh": "原文筆可只寫「陳述善道、阻閉邪僻，叫作敬」；若依本段語境補足君主為對象，須標 interpretive 並說明語境依據。若採范氏特指君主邪心的讀法，另立 interpretation 主張並以 commentary 為證。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「陳善閉邪謂之敬」界定的是敬，沒有界定諫諍本身。",
+          "suggestion_zh": "保留 relationships.respect／define；把 governance.remonstrance 的方向改為 praise，或刪除該概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4A.01.p02.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh; scope",
+          "severity": "minor",
+          "problem_zh": "「我的君主做不到」未交代做不到什麼，單獨閱讀容易被理解為任何承認君主能力限制的話都算害君。原文緊接「責難於君」「陳善閉邪」，所批評的是在此善道要求下認定君主不能；這個限制目前僅放在 known_issues，未進入原則或適用條件。",
+          "suggestion_zh": "依前文補為「認為君主不能〔行所要求的善道〕」，把補足標為 interpretive，或在 scope 明確限定為前兩句的事君情境；不要將范氏另加的「不以告」直接當作原文條件。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.4A.01.p01",
+      "what_zh": "朱注把徒善、徒法解為心與政彼此缺一，新增「徒法」指有政而無心的條件；現僅在 known_issues 提及，未依規範另立心與政須兼具的注釋讀法。",
+      "quote": "有其心，無其政，是謂徒善；有其政，無其心，是為徒法。"
+    },
+    {
+      "segment_id": "mencius.4A.01.p01",
+      "what_zh": "朱注引程子的明確治理要求全未抽出：為政須有綱紀文章，並不可缺謹權、審量、讀法、平價。應依注釋層抽取，獨立政務條目按清單規則拆分。",
+      "quote": "程子嘗言：「為政須要有綱紀文章，謹權、審量、讀法、平價，皆不可闕。」"
+    },
+    {
+      "segment_id": "mencius.4A.01.p01",
+      "what_zh": "朱注引程子另提出行周官法度須先具關雎麟趾之意的前提，這是原文未提出的規範條件，現無相應注釋主張。",
+      "quote": "必有關雎麟趾之意，然後可以行周官之法度"
+    },
+    {
+      "segment_id": "mencius.4A.01.p02",
+      "what_zh": "朱注對宜居高位的「仁者」另作有仁心仁聞、能擴充而實行先王之道的界定；原文筆僅保留仁者宜在高位，尚缺此增加實行條件的注釋讀法。",
+      "quote": "仁者，有仁心仁聞而能擴而充之，以行先王之道者也。"
+    },
+    {
+      "segment_id": "mencius.4A.01.p02",
+      "what_zh": "朱注新增在上者知禮是教民所需、在下者不知學則易參亂的因果理由，目前僅在 p02.d 的 known_issues 提及；依注釋新增理由須另立讀法的規則，應建立相應注釋主張，不混入原文筆。",
+      "quote": "上不知禮，則無以教民；下不知學，則易與為亂。"
+    }
+  ],
+  "screening": []
+}

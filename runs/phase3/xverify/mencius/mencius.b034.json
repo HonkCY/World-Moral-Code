@@ -1,0 +1,275 @@
+{
+  "batch_id": "mencius.b034",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b034.json",
+  "summary_zh": "已對照九段原文及所附朱注，核查全部二十三筆主張。多數原則保留了原意，但仍有補入解讀卻標為直接明說、擇人免禍的後果方向反轉，以及若干概念與定性後果分類問題；另漏掉三處改變規範內容的注釋讀法，其中《春秋》一段的 no 篩選也須修正。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.4B.18.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「聲聞過情，君子恥之」談名聲超過實情及以此為恥，未直接談言行一致、表裡如一或操守不變；self.integrity 是額外的概念推廣。",
+          "suggestion_zh": "保留 social.reputation 與 self.shame，刪去 self.integrity。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.18.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注「如人有實行」及鄒氏「學者其可以不務本乎」要求實行與務本，沒有直接提出 self.integrity 所指的言行一致或操守不變。",
+          "suggestion_zh": "保留 self.cultivation；刪去 self.integrity，或另提與務本直接相合的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.19.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.19.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "major",
+          "problem_zh": "原文只對舉「由仁義行，非行仁義也」，未明說「把仁義當作外在目標」；這是對兩種行動方式的解讀。用〔〕標出補語，仍不能將包含該解讀的整個原則標為 explicit；known_issues_zh 也承認原文未解釋此區別。",
+          "suggestion_zh": "若保留「外在目標」，把 support.status 改為 interpretive，交代這是依原文對比所作的解讀；若採朱注「仁義已根於心」的具體說明，另立注釋讀法。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「由仁義行」未直接使用「誠」或界定行善動機；self.sincerity praise 與 meta.motivation define 比原文更具體。原文明確談到的仁義反而沒有直接對應。",
+          "suggestion_zh": "刪除缺乏直接依據的 self.sincerity，優先對應仁義；如保留動機概念，須以解讀身分表述，避免當成原文明定的定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.19.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「名雖為人，而實無以異於禽獸」是朱注對捨棄人之所異者的定性評語。依抽取規範，這類定性不宜另列為會發生的 moral_evaluation 後果。",
+          "suggestion_zh": "將此句保留在原則的對照說明或 known_issues_zh，清空這筆定性後果；不要改寫成新的因果事件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「好善言」直接讚許的是喜聞善言，不等於已明確談到學習、求知或讀書；knowledge.learning 是較寬的推接。",
+          "suggestion_zh": "使用與樂聞善言相符的概念；現有概念無貼切者可提出概念，不必硬配 knowledge.learning。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「文王視民如傷」讚許統治者愛民的態度，並未描述養民、薄斂等施政措施。依 ontology 邊界，governance.benevolent_rule 不如 ruler_virtue 貼切。",
+          "suggestion_zh": "改用 governance.ruler_virtue praise，並可保留 relationships.compassion praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "interpretation_status",
+          "severity": "minor",
+          "problem_zh": "known_issues_zh 已列出「而」讀「如」與不改讀的兩種讀法，原則卻只採「像是」一讀並標 reasonable_interpretation。讀法分歧已有交代，狀態仍應一致。",
+          "suggestion_zh": "標為 contested，或將原則改為不預先決定「而／如」的表述；朱注特有的「道已至」仍留在注釋層。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.20.h",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status; interpretation_status",
+          "severity": "major",
+          "problem_zh": "「其有不合者」沒有直接說不合的是「於當時」；這個時間適用條件來自朱注「時異勢殊，故其事或有所不合」。原則補入此條件，卻標 explicit 與 direct_textual_claim，將注釋解讀提升成原文明說。",
+          "suggestion_zh": "刪去「於當時」，忠實保留原文未限定的不合；或將這一解讀標為 interpretive／reasonable_interpretation。若以朱注時勢之異為依據，另立注釋讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.23.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.23.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "known_issues_zh[0]",
+          "severity": "minor",
+          "problem_zh": "此筆談「與」，註記末句卻寫「字面可讀為『可取可不取的情況下』」，混入上一筆的對象。",
+          "suggestion_zh": "改成「可與可不與的情況下」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.23.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「可以死，可以無死，死傷勇」並未明指為義或信仰捨命，courage.martyrdom 把死的動機限縮了；「傷勇」是對赴死行為的負面評價，也不是直接界定勇是什麼。",
+          "suggestion_zh": "移除缺乏動機依據的 martyrdom；避免用 define 將定性評價當作定義，必要時提出「非必要的赴死」概念。"
+        },
+        {
+          "field": "known_issues_zh[0]",
+          "severity": "minor",
+          "problem_zh": "此筆談「死」，註記末句卻寫「字面可讀為『可取可不取的情況下』」。",
+          "suggestion_zh": "改成「可死可不死的情況下」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.24.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「是亦羿有罪焉」「惡得無罪」是在歸責、譴責羿，並沒有界定罪責或師生義務是什麼；兩個 define 均不合規範對此立場的限制。",
+          "suggestion_zh": "保留 justice.responsibility，將立場改為 condemn；刪去未直接界定的 relationships.teachers define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.24.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "major",
+          "problem_zh": "朱注「使羿如子濯孺子得尹公他而教之，則必無逄蒙之禍」說的是採取正面擇人做法便能免禍；目前 statement 也照此寫，direction 卻標 if_violated，將結構化條件反轉。",
+          "suggestion_zh": "將 direction 改為 if_followed；原則可聚焦擇端正之人，免禍的因果內容留在後果欄，避免兩處重述。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注的「取友」與「得尹公他而教之」是擇交、擇人而教的勸勉，沒有界定師生關係；relationships.teachers define 不準確。",
+          "suggestion_zh": "刪去此 define，保留直接對應取友的 community.association recommend 等立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.24.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1].stance",
+          "severity": "minor",
+          "problem_zh": "庾公之斯說「今日之事，君事也，我不敢廢」，是在此情境表達自己不能廢棄君事，沒有界定忠君或為臣之道。",
+          "suggestion_zh": "改用符合人物自述之約束／承諾的立場，並維持 narrative_character_speech 及具體情境，不標 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.25.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.25.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.26.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "assumptions[1].statement_zh",
+          "severity": "minor",
+          "problem_zh": "「千歲之日至」沒有標定千年「以後」。所附朱注亦只說「雖千歲之久」，不足以支持把推算方向限定為未來。",
+          "suggestion_zh": "刪去「以後」，寫成相隔千年的日至仍可推求；若要限定時間方向，須另有文本依據。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「如智者亦行其所無事，則智亦大矣」已完整寫在原則內，這裡再次以 moral_evaluation 後果重述對智慧的評價，不符合避免重複原則及定性後果的規定。",
+          "suggestion_zh": "保留在原則中，移除此重複的定性後果。"
+        },
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "本段譴責「鑿」、讚許如禹行水的智慧，並非直接給智慧下一個定義；單用 knowledge.wisdom define 弱化了文本的褒貶方向。",
+          "suggestion_zh": "依具體褒貶表述使用 praise／condemn 或相應勸勉立場，避免將「智亦大」這種定性當成 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.23.d",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.4B.21",
+      "what_zh": "朱注引尹氏將《春秋》之義界定為判定天下邪正、作為百王大法；這已是規範性標準，應以注釋讀法抽取，不能僅作無行為指引的文獻由來。",
+      "quote": "尹氏曰：「言孔子作《春秋》，亦以史之文載當時之事也，而其義則定天下之邪正，為百王之大法。」"
+    },
+    {
+      "segment_id": "mencius.4B.24",
+      "what_zh": "朱熹對庾公之斯保全私恩卻廢公義的負面評價，與原文人物自述「我不敢廢」不同，應另立注釋讀法；目前只在 known_issues_zh 提及，未抽成相應主張。",
+      "quote": "庾斯雖全私恩，亦廢公義。"
+    },
+    {
+      "segment_id": "mencius.4B.26",
+      "what_zh": "朱熹主張順循事物自然之理才是大智，並說以小智穿鑿自私會害性、反成不智；這比原文增加了明確原則與後果，不能只在 known_issues_zh 概述，應另立注釋讀法。",
+      "quote": "愚謂事物之理，莫非自然。順而循之，則為大智。若用小智而鑿以自私，則害於性而反為不智。"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "mencius.4B.21",
+      "problem_zh": "normative 標為 no，理由稱無行為指引，忽略所附朱注引尹氏明言《春秋》之義「定天下之邪正，為百王之大法」。原文本身可視為文獻敘述，但本段附注含規範性標準，至少應標 partial 並抽取注釋讀法。"
+    }
+  ]
+}

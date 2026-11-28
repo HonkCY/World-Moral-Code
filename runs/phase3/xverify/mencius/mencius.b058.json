@@ -1,0 +1,287 @@
+{
+  "batch_id": "mencius.b058",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b058.json",
+  "summary_zh": "已對照 18 段原文、所附朱注與全部 24 筆修訂主張。兩筆仍把注釋補足納入原文直接支持的理由；其餘問題主要是分類、證據範圍及重複後果。未發現明確漏抽的原文規範，7B.05 的 partial 與 7B.18 的 no 可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.7B.01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "主張補入「〔的心〕」「〔的禍害〕」，support.note_zh 也承認原文沒有寫出推及的內容；整筆已標 reasonable_interpretation，但此要素仍標 explicit，未反映這項解讀。",
+          "suggestion_zh": "保留原文層與現有補字說明，將 principle.support.status 改為 interpretive。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「盡信書，則不如無書」是在勸阻全盤相信記載，沒有界定「研讀經典」這種德目或義務是什麼；knowledge.scripture_study 的 define 不合立場定義。",
+          "suggestion_zh": "刪除此項 define，保留 knowledge.inquiry recommend；若保留研讀經典概念，改用與審慎讀書相符的勸勉立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "原文直接稱「大罪也」，已提供強烈譴責的分量；以「不是刑律上的罪名」為由填 unspecified，忽略 strength 也包括文本自身的倫理分量。",
+          "suggestion_zh": "依「大罪」記錄強烈譴責，可用 strong 並註明其非刑律罪等。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.04.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[0].support",
+          "severity": "major",
+          "problem_zh": "理由寫「湯與武王的征伐」，卻標 explicit／primary_text。原文「南面而征北狄怨，東面而征西夷怨」沒有寫出征伐者是湯；「此引湯之事」來自朱注。把此補足放在原文直接支持的理由中，混淆來源層級。",
+          "suggestion_zh": "原文讀法刪去「湯」，改述為未具名征伐者與武王的例子，並保留主語未明的註記；如要採朱注指定湯的讀法，另作注釋讀法或只記於 known_issues_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "原文說「知殺人親之重」並敘述報復後果，沒有直接禁止句；stances 已用 condemn，known_issues_zh 也承認只是推出的勸阻，action_prohibition 因而偏強。",
+          "suggestion_zh": "改為 virtue_or_character 或相應的勸戒類型，保留 condemn 及 reasonable_interpretation。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「殺人之父，人亦殺其父；殺人之兄，人亦殺其兄。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「古之為關也，將以禦暴。今之為關也，將以為暴」對比關卡用途並批評暴政，沒有界定仁政是什麼；governance.benevolent_rule define 過於泛化。",
+          "suggestion_zh": "保留 governance.tyranny condemn，刪除不必要的 define；如需記古代設關的正面評價，明確限於禦暴。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.evidence",
+          "severity": "minor",
+          "problem_zh": "原則還說「以園囿為阱」及孟子被任用便「必行文王之政而改正這些」，但列出的引文只有「徵稅出入」「此以賦斂為暴也」「譏察非常」，不足以支持這兩部分；兩筆引用的詮釋紀錄也沒有園囿及改政句。原批次注釋確有其文，故屬引證不完整。",
+          "suggestion_zh": "補引批次朱注中的「齊宣王之囿，為阱國中，此以園囿為暴也」及「若使孟子用於諸侯，必行文王之政」等相關句；或精簡原則到現有證據涵蓋的內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「身不行道」談自身是否實踐道，未談言行一致、表裡如一或處境改變時維持操守；self.integrity require 的概念依據不足。",
+          "suggestion_zh": "刪除此項，保留可支持的修身概念；使人須以道的部分可另選貼切概念，避免僅以個人修養概括兩句。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「身不行道，不行於妻子；使人不以道，不能行於妻子。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「周於德者，邪世不能亂。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.11.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.11.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.12.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「不信仁賢，則國空虛。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.12.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「無禮義，則上下亂。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.12.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「無政事，則財用不足。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.13.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「不仁而得天下，未之有也。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.14.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[0].support",
+          "severity": "major",
+          "problem_zh": "此理由把「得乎」補作得人之心，並把「是故」以下當作前述排序的根據；兩處註記明言「依朱注補足」「依朱注把它當作……根據」，卻仍將整個理由標 explicit／primary_text。原文排序本身直接成立，但不能因此把依注釋選定的理由也當作原文直接提出。",
+          "suggestion_zh": "原文主張保留排序；得乎丘民等句可依其原文關係另行整理並標明解讀，勿將朱注選定的說明方向標 explicit。如保留朱注的完整理由，建立 tradition_commentary 的注釋讀法。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「民為貴，社稷次之，君為輕」比較的是民、社稷與君的輕重，不是比較仁政措施與統治者個人德性；governance.ruler_virtue 尤其沒有相應的個人德目。",
+          "suggestion_zh": "用能表達民、社稷與君之地位排序的概念；現有清單不足時提出精確的新概念，避免以 ruler_virtue 代稱君主本身。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.14.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh",
+          "severity": "minor",
+          "problem_zh": "「諸侯危社稷，則變置」中的諸侯是被撤換的對象，並不是原文明示的變置執行者或受教者；known_issues_zh 也承認誰來變置未說，scope 卻以 explicit 把 addressees 填成諸侯。",
+          "suggestion_zh": "addressees_zh 填 null，保留「諸侯危害社稷時」的條件，並另在原則或註記指明被撤換者是諸侯。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本句制定危社稷者被變置的條件，不是界定統治者的某一德性；governance.ruler_virtue define 不貼切。",
+          "suggestion_zh": "刪除該項，保留與撤換危害社稷之君相關的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.14.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "本筆主張的是祭品、祭時合宜而仍旱澇時「則變置社稷」的條件規則，沒有在本原則中作價值高下比較。governance.benevolent_rule rank 把注釋或全章的排序意義套到這條具體規則，也沒有直接表達改置祭祀對象的內容。",
+          "suggestion_zh": "改用與社稷祭祀及其改置直接相關的概念與規則立場；需要時提出新概念。全章排序由 7B.14.a 承載。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.15.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「非聖人而能若是乎」是對聖人感化作用的反問收束，重申「聖人，百世之師也」，不是一項獨立的理由。抽取規範 4.1 明列不可把這類反問收束語充作理由。",
+          "suggestion_zh": "刪除該 justifications 要素，必要時將此反問的語氣記於原則或 known_issues_zh。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果欄重複 principle 已完整陳述的內容（「聞伯夷之風者，頑夫廉，懦夫有立志；聞柳下惠之風者，薄夫敦，鄙夫寬。」）；依抽取規範 4.1，不能把主張本身的重述再充作後果。",
+          "suggestion_zh": "將規範核心留在 principle，條件與實際結果集中於 claimed_consequences；或保留目前的完整原則而刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.16.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "原則刻意保留「仁也者，人也」的歧義，卻以 meta.human_nature define 固定為人性論的界定。這只契合已列為歧讀之一的「人之所以為人」解法，不能當作保留歧義的原則必然直接談到的概念。",
+          "suggestion_zh": "此筆只保留 relationships.benevolence define；若另採人性論讀法，再以相應詮釋層級及不確定性記錄。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.17.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

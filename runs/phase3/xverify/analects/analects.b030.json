@@ -1,0 +1,469 @@
+{
+  "batch_id": "analects.b030",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b030.json",
+  "summary_zh": "36 筆既有主張的中文原則大致忠實，原文各章主要規範與清單均有覆蓋；未發現須判為 major 的既有主張，但有概念越界、define 泛用、理由欄混入結構說明及重複後果等 minor 問題。較重要的完整性問題是多處朱注新增的理由、後果及限定只留在註記或完全未抽，未依規範另立注釋讀法；第 16.03 章的篩選說明也忽略了蘇氏的規範論證。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.16.01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「陳力就列，不能者止」談任職能力與去留；本體明列此句應歸 governance.officials。原文此處未界定忠君，governance.loyalty_ruler／define 多加了概念。",
+          "suggestion_zh": "改用 governance.officials，與 work.professional_duty 擇其適切者；不要標為忠君的界定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子疾夫舍曰欲之，而必為之辭」譴責掩飾欲望、另造託辭；self.integrity／require 把對特定做法的厭惡另寫成要求言行一致。原則文字本身並無此問題。",
+          "suggestion_zh": "保留 speech.deception／condemn；如要增列正面的誠實概念，應標明屬解讀，並避免提高為另一項要求。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.01.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.01.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以『夫如是，故』承接上文」是篇章銜接的說明，不是規範的理由；抽取規範明確排除結構說明作為 justification。",
+          "suggestion_zh": "把承接關係移入 known_issues_zh；如需記錄實質理由，應轉述並引用「均無貧，和無寡，安無傾」，清楚標示其論證連結屬解讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.01.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "原則忠實表達「何以伐為」的反對與責問，stances 也用 condemn；action_prohibition 卻把這種批評提高成禁止類型，與抽取規範對類型的限制不符。",
+          "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation，保留這次攻伐的具體範圍與 condemn。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「吾恐季孫之憂，不在顓臾，而在蕭牆之內也」是憂患所在的警告，未說攻伐會造成該憂患。紀錄自己也註明「不是明說的後果」，仍放入 claimed_consequences，會造成欄位意義不清。",
+          "suggestion_zh": "移至 known_issues_zh，保留孔子的憂慮與不確定語氣，不補出攻伐與內患的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.01.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.01.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "本筆原則及其朱注證據是在解釋「均」「安」及其政治後果，未實際轉述「不患寡而患不均，不患貧而患不安」的比較；value_ranking 及兩個 rank 因而缺少本筆呈現的比較內容。social.hierarchy／define 也不是對德目或義務的界定。",
+          "suggestion_zh": "若維持 value_ranking，須在朱注讀法中明確交代治理者應優先關切什麼並附注釋層依據；否則調整類型與立場，移除無對應內容的 rank／define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.01.i",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "朱注「不當勤兵於遠」指不應在遠方興兵、勞師；「不應當對遠方勤於用兵」容易被理解成只反對頻繁用兵，改變了語意。",
+          "suggestion_zh": "改為「也不應當對遠方興兵」或「也不應勞師遠征」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1:3]",
+          "severity": "minor",
+          "problem_zh": "「禮樂征伐自天子出」談禮樂與征伐權由誰掌握；不是在界定禮德或戰爭正當性的內容。兩個 define 把權限歸屬的敘述當成德目／義務的定義。",
+          "suggestion_zh": "以 social.roles 或 social.hierarchy 表達此處的權限秩序，保留規範讀法屬解讀的註記；不要用 define 泛指描述某制度。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「天下有道，則庶人不議」是條件敘述，不是在定義德目或義務；兩個 define 不合立場的限定。governance.benevolent_rule 專指養民等施政，此句也未談此類措施。",
+          "suggestion_zh": "刪除泛用的 define 與養民概念；依已保留的爭議狀態，選用能直接表達本句理想政治狀態的概念，沒有合適概念則提出新概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.02.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注「上無失政，則下無私議」談施政及其與民間議論的關係，未談統治者個人的修養，也未具體談養民。governance.ruler_virtue、governance.benevolent_rule 及 define 均過於泛用。",
+          "suggestion_zh": "改選直接對應施政與民間議論關係的概念，必要時提出新概念；不要把「無失政」等同個人德性或養民措施。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.04.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.04.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.04.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.04.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「樂道人之善」直接談以稱道別人的善為樂，未直接提出一般性的仁愛或善意原則；relationships.benevolence 對應超出了此句的具體內容。",
+          "suggestion_zh": "保留 mind.joy；需要第二概念時，提出「稱道他人之善」之類直接對應的概念，不以一般仁愛代替。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.05.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.05.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.05.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「佚遊」是安逸遊蕩，單憑此詞不能把被勸阻的對象等同感官享樂。mind.sensual_pleasure 會淡化本句針對佚遊的限定。",
+          "suggestion_zh": "改用直接對應安逸遊蕩的概念，必要時提出新概念；避免泛化為對感官享樂的勸阻。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.05.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有益／有損」已完整寫在 principle，後果欄只再重述相同內容。依抽取規範第 4.1 節，已含於原則的相同結果不應再作一個重述原則的後果項。",
+          "suggestion_zh": "保留原文的損益判斷一次：可讓 principle 只交代交友對象或所樂之事，將「有益／有損」集中放在後果欄；也可保留現有原則並清空這個重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.06.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「言及之而不言謂之隱」把當言不言定性為過失，並未界定慎言這項德目；define 不能用於一般行為的定性或歸類。",
+          "suggestion_zh": "以 social.etiquette／condemn 表示對此過失的負面評價，或以適切概念表達適時發言；刪除此 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.06.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「少之時……戒之在色」直接談年少戒色；self.cultivation 是對具體德目的泛化補充，違反該概念不作所有好行為總稱的邊界。",
+          "suggestion_zh": "刪除 self.cultivation／require，保留直接對應戒色的 sexuality.desire。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "原文戒的是「鬥」（爭鬥），不是「怒」。mind.anger 把應警戒的行為換成情緒，兩者不能直接等同。",
+          "suggestion_zh": "改用可直接表達爭鬥的概念；若理解為肢體爭鬥，可用 life.harm_injury，並註明解讀；否則提出「爭鬥」概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.07.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "此句描述君子與小人對天命的態度差別，並未要求效法某個人格範本。本體明確排除僅描述君子／小人分別的 self.exemplar 用法。",
+          "suggestion_zh": "刪除 self.exemplar／praise，保留直接表達敬畏天命的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.08.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「畏聖人之言」是敬畏聖人言語，不等於要求效法聖人的人格或行為。self.exemplar／require 增加了原文沒有的效法內容。",
+          "suggestion_zh": "刪除 self.exemplar，保留 social.deference；如有必要，另提直接表達敬重聖言的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.16.09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.01.j",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.16.02.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「天下有道，則政不在大夫」描述有道時的權力歸屬，不是在界定德目或義務；兩個 define 都把政治狀態的描述當成定義。",
+          "suggestion_zh": "保留對政治秩序的審慎解讀，改用與此理想秩序相符的立場；不要以 define 泛指制度描述。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.16.03",
+      "what_zh": "漏掉朱注所引蘇氏的政治秩序讀法：安定來自上下名分確定，僭越上位就無法號令下位，因而不能長久保有權力。這是注釋層的理由及政治後果，不宜把整段都視為沒有獨立主張的史實。",
+      "quote": "強生於安，安生於上下之分定。今諸侯大夫皆陵其上，則無以令其下矣。故皆不久而失之也。"
+    },
+    {
+      "segment_id": "analects.16.04",
+      "what_zh": "朱注為友直補出的具體益處是能聽到自己的過失；現僅在原文主張的 known_issues_zh 提及，應依新增後果另立注釋讀法並連結原文主張。",
+      "quote": "友直，則聞其過。"
+    },
+    {
+      "segment_id": "analects.16.04",
+      "what_zh": "朱注為友諒補出的具體益處是能進於誠；現僅列在註記，未建立帶此成德後果的注釋讀法。",
+      "quote": "友諒，則進於誠。"
+    },
+    {
+      "segment_id": "analects.16.04",
+      "what_zh": "朱注為友多聞補出的具體益處是能進於明；現僅列在註記，未建立帶此具體後果的注釋讀法。",
+      "quote": "友多聞，則進於明。"
+    },
+    {
+      "segment_id": "analects.16.04",
+      "what_zh": "朱注引尹氏另提出從天子到庶人都需要藉朋友成就自身，因而應謹慎擇友的理由與範圍；此內容未抽。應歸朱熹所引尹氏的注釋讀法。",
+      "quote": "自天子至於庶人，未有不須友以成者。而其損益有如是者，可不謹哉？"
+    },
+    {
+      "segment_id": "analects.16.05",
+      "what_zh": "朱注補出驕樂造成奢侈放肆、不知節制的具體後果；僅在 known_issues_zh 提及，未依規範另立帶此後果的注釋讀法。",
+      "quote": "驕樂，則侈肆而不知節。"
+    },
+    {
+      "segment_id": "analects.16.05",
+      "what_zh": "朱注補出佚遊導致怠惰傲慢、厭惡聽聞善言的具體後果；僅列註記，未建立注釋讀法。",
+      "quote": "佚遊，則惰慢而惡聞善。"
+    },
+    {
+      "segment_id": "analects.16.05",
+      "what_zh": "朱注補出宴樂導致沉溺、狎近小人的具體後果；僅列註記，未建立注釋讀法。",
+      "quote": "宴樂，則淫溺而狎小人。"
+    },
+    {
+      "segment_id": "analects.16.07",
+      "what_zh": "朱注進一步要求隨人生階段知所警戒、以理勝過血氣，並聲稱因此不受血氣役使；這是新增的方法及後果，不能僅作原文主張的註記。",
+      "quote": "隨時知戒，以理勝之，則不為血氣所使也。"
+    },
+    {
+      "segment_id": "analects.16.07",
+      "what_zh": "朱注所引范氏提出養志氣、不受血氣所動，因而年齡越高德性越進的修養讀法；原文三戒未包含此後果，現未另立注釋主張。",
+      "quote": "戒於色、戒於鬥、戒於得者，志氣也。君子養其志氣，故不為血氣所動，是以年彌高而德彌邵也。"
+    },
+    {
+      "segment_id": "analects.16.08",
+      "what_zh": "朱注將天命讀為天所賦的正理，並以天命說明大人與聖言何以當畏，另稱知畏能使戒慎自發、保住所受重任。這改變三畏的規範根據並新增後果；現只有部分註記，未建立注釋讀法及對應連結。",
+      "quote": "畏者，嚴憚之意也。天命者，天所賦之正理也。知其可畏，則其戒謹恐懼，自有不能已者。而付畀之重，可以不失矣。大人聖言，皆天命所當畏。知畏天命，則不得不畏之矣。"
+    },
+    {
+      "segment_id": "analects.16.08",
+      "what_zh": "朱注所引尹氏把三畏連結到修己之誠，並以不修身誠己解釋小人無所畏；這是新增的修身理由，現未抽取為注釋讀法。",
+      "quote": "三畏者，修己之誠當然也。小人不務修身誠己，則何畏之有？"
+    },
+    {
+      "segment_id": "analects.16.09",
+      "what_zh": "朱注所引楊氏強調不同資質的人一旦知曉則所知相同，因而君子以學為貴、困而不學才是下等。這補出對原文四等排序的重要限定與學習價值判斷；雖在 known_issues_zh 摘錄，仍未依新增規範內容另立注釋讀法。",
+      "quote": "生知學知以至困學，雖其質不同，然及其知之一也。故君子惟學之為貴。困而不學，然後為下。"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "analects.16.03",
+      "problem_zh": "partial 可以保留，但「無獨立主張，未抽」只適用於對史實的保守處理，未涵蓋所附蘇氏關於上下名分、僭越及失權後果的明確論證。應保留原文與注釋的層級區別，補抽注釋讀法並修正篩選說明。"
+    }
+  ]
+}

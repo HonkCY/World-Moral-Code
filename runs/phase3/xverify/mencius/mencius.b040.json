@@ -1,0 +1,201 @@
+{
+  "batch_id": "mencius.b040",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b040.json",
+  "summary_zh": "13 筆主張的中文原則大致忠於指定原文，說話者及原文、注釋的歸屬未見重大錯置，也未見捏造後果。2 筆無問題，11 筆有概念、規範語氣、理由重複或引文覆蓋等輕微問題；三段篩選均合理。另漏記伊尹由獨自樂道轉向使君民行堯舜之道的明確取捨，可補入現有主張的理由。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5A.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「非其義也，非其道也」所讚揚的是伊尹取與不苟的操守；本筆未提出效法聖賢的指引。self.exemplar 把典範敘事的呈現方式當成主張所談的德目，不合概念清單的邊界。",
+          "suggestion_zh": "刪去 self.exemplar；保留求財之道與操守的標籤即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.07.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「其自任以天下之重如此」直接讚揚以天下為己任，並未另提出效法聖賢的要求；self.exemplar 與敘事本身的典範性重複，超出該概念限定。",
+          "suggestion_zh": "保留 governance.public_good、relationships.compassion，刪去 self.exemplar。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.07.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「況辱己以正天下者乎？」是同一論點的反問收束，現有理由只是重述 principle，未增加獨立的「為什麼」。抽取規範 4.1 明列反問收束語不應另列理由。",
+          "suggestion_zh": "將 justifications 設為空陣列；反問保留在 principle 即可。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆已承認「不可枉己以求用」是由語境讀出的規範意涵，兩個 require 卻把反問式否定寫成直接要求；其中 self.cultivation 又把維持操守泛化為一般修身。",
+          "suggestion_zh": "以 self.integrity 的 condemn 表達對枉己、辱己的否定；刪去泛化的 self.cultivation。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.07.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「歸潔其身」在「枉己」「辱己」及出處去就的語境中指保持自身操守；譯成「使自身潔淨」容易被讀成身體或儀式潔淨。",
+          "suggestion_zh": "改為「終歸都在保持自身操守清白」。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「聖人之行不同也……歸潔其身而已矣」概括不同行跡共有的操守，沒有界定效法聖賢這項德目；self.exemplar／define 不合該概念及 define 的使用條件。",
+          "suggestion_zh": "刪去 self.exemplar／define；以 self.integrity 表達潔身的要求即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.07.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "principle 談的是先覺者覺悟未覺者的責任；「皆彼自有此理」已適當列為 assumptions。meta.human_nature／define 把附帶人性前提再當成主張本身所界定的德目或義務。",
+          "suggestion_zh": "刪去 meta.human_nature／define；保留 knowledge.teaching／require，並保留原有 assumptions。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "「是無義無命也」「何以為孔子？」是對假設行為的否定評價。principle 保留了這一點，但 action_prohibition 把評價標成禁令，不合抽取規範 4.1 對譴責與禁止的區分。",
+          "suggestion_zh": "改用 virtue_or_character，維持對孔子這一典範的評價範圍。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "community.association／require 比原文對特定寄居行為的譴責更強；governance.officials／condemn 又未說明究竟譴責何種任官行為。known_issues_zh 已承認以寄居求仕只是語境推讀。",
+          "suggestion_zh": "以 community.association／condemn 表達對寄居於這些人的否定；若不在 principle 中保留有標示的求仕讀法，刪去 governance.officials。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「何以為孔子？」已在 principle 作為反問式定性收束，理由欄只再次說「不成其為孔子」，屬抽取規範排除的反問收束語。",
+          "suggestion_zh": "清空 justifications，將此反問保留在 principle。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「觀近臣，以其所為主；觀遠臣，以其所主」提出觀察、識人的方法，並非界定交往義務是什麼。community.association／define 不合 define 的限定。",
+          "suggestion_zh": "刪去 community.association／define；保留 knowledge.wisdom／recommend 即可。"
+        },
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "「近臣」「遠臣」是被觀察、被評估者，並非這項觀人方法的遵行者；population 只列 officials 容易將兩者混同。",
+          "suggestion_zh": "不要把被觀察者逕作遵行者；可將 population 改為一般觀人者，並說明原文未限定觀察者身分。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "「不可諫而不諫，可謂不智乎？」與「不可謂不智也」直接評價百里奚的明智，未明白頒布不諫的許可。permission 及 governance.remonstrance／permit 把人物評價提升為許可條款，與 known_issues_zh 的保留不一致。",
+          "suggestion_zh": "改用 virtue_or_character，以 knowledge.wisdom／praise 表達現有內容；如保留不諫的許可讀法，須明確區別它是進一步的規範推讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.09.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「知穆公之可與有行也而相之」與「相秦而顯其君」讚揚擇君輔政的識見及才德，沒有談忠誠、盡忠或忠君義務。依概念清單，不能將官員能力或輔政表現逕標為 governance.loyalty_ruler。",
+          "suggestion_zh": "將 governance.loyalty_ruler／praise 改為 governance.officials／praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.09.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "「以食牛干秦穆公之為污」「鄉黨自好者不為」是在反駁傳聞時譴責自污求用，並非直接制定禁令。action_prohibition 及兩個 require 比本筆 principle 的人物評價更強，self.shame 也把「自好」「為污」另推成知恥義務。",
+          "suggestion_zh": "改用 virtue_or_character；以 self.integrity／condemn 或 governance.officials／condemn 表達對自污求用的否定，刪去沒有直接要求依據的 self.shame／require。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "此欄重述 principle 已收錄的「鄉黨自好者不為，而謂賢者為之乎？」。本筆規範結論已包含這個人物品格判斷，重列為理由並未提供獨立論據。",
+          "suggestion_zh": "將反問保留在 principle，清空這筆重複理由；若要保留由自好者推及賢者的論證結構，應先把 principle 收斂為被論證的結論。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.09.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "minor",
+          "problem_zh": "principle 包含「君主若不致敬盡禮就不得相見」，但兩筆 evidence.quote 只引不恥鄙事與不自污要君，漏掉支持這項重要條件的句子。完整 interpretations 紀錄雖包含該句，主張要素的引文仍不完整。",
+          "suggestion_zh": "補引同一詮釋紀錄中的「惟是人君不致敬盡禮，則不可得而見。」。"
+        },
+        {
+          "field": "claim_type / principle",
+          "severity": "minor",
+          "problem_zh": "本筆同時包含未遇時可以做鄙賤工作、君主須致敬盡禮方可相見、以及譴責自污要君，不能全由 action_prohibition 概括；兩個 stances 也未涵蓋致敬盡禮的會見條件。",
+          "suggestion_zh": "區分不恥鄙事與不自污要君的規範方向，必要時拆為許可與品格評價；將致敬盡禮明確列為會見的條件，或另立該注釋讀法的主張。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.5A.07",
+      "what_zh": "伊尹明確比較：與其留在田間獨自樂堯舜之道，不如使君主與人民成為堯舜之君民，並親見此道實行。5A.07.b、c 記了教民與以天下自任，卻未保留這個比較及改志出仕的理由；可補入 5A.07.c 的理由，不必另造普遍的出仕義務。",
+      "quote": "與我處畎畝之中，由是以樂堯舜之道，吾豈若使是君為堯舜之君哉？吾豈若使是民為堯舜之民哉？吾豈若於吾身親見之哉？"
+    }
+  ],
+  "screening": []
+}

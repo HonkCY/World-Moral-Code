@@ -1,0 +1,410 @@
+{
+  "batch_id": "analects.b026",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b026.json",
+  "summary_zh": "已逐筆核對34項主張並檢查23段來源；多數轉述保留了原文與朱注的區別，段落篩選大致合理。主要錯誤是程子自免圖後功的許可漏掉知其不義的條件，以及誅討弒君者的許可被標成義務；另有概念、注釋說話者、重複要素等較小問題，並漏抽五處注釋規範。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.14.18.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "原文譏評「匹夫匹婦之為諒」「自經於溝瀆」，並未把這種死界定為為義或信仰捨命。courage.martyrdom 容易把所貶的小信殉死標成舍生取義。",
+          "suggestion_zh": "保留對功業與小信的比較，移除 courage.martyrdom，或提出直接對應殉主／殉小信的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.18.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "major",
+          "problem_zh": "程子准許自免圖後功的原句是「知輔之爭為不義，將自免以圖後功亦可也」，含有知其所輔爭國不義的條件。現文只說「所以同死可以、自免以圖後功也可以」，把這項條件省掉，擴大了自免的許可。",
+          "suggestion_zh": "在自免圖後功的許可中保留「知輔之爭為不義」；與「仲始與之同謀，遂與之同死，可也」的另一許可分清。"
+        },
+        {
+          "field": "claim_type / principle / stances",
+          "severity": "minor",
+          "problem_zh": "這筆同時包含可同死、可自免、不可事殺害正當所輔者之仇，以及朱熹的功罪不相掩；不是單一價值排序。「嫡長」中的「嫡」也未見於所引注釋，注釋只說兄弟與所輔者正不正。",
+          "suggestion_zh": "依許可、禁止及功罪評價拆分，配置相應立場；適用條件刪除無引文依據的「嫡」。"
+        },
+        {
+          "field": "exceptions[0]",
+          "severity": "minor",
+          "problem_zh": "「如唐之王圭、魏徵……」是在舉所輔者正而不可事仇的例子，並非對已加上條件之許可的額外豁免。",
+          "suggestion_zh": "改放相關禁止主張的例證或 known_issues_zh，勿把例證當作例外。"
+        },
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹（引程子，並有朱熹按語）」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.19.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.20.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則已完整轉述三臣各掌其事而「奚其喪」，後果欄再說同一件事；依抽取規範，不應把原則本身重述成另一要素。",
+          "suggestion_zh": "可將原則寫為此案例中的用人之意，後果保留不失國；或保留現有描述性原則並刪除重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.21.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則與後果逐一重述同一命題「其言之不怍，則為之也難」，不是額外的後果要素。",
+          "suggestion_zh": "保留現有後果陳述為原則，claimed_consequences 留空；或在標明推讀的情況下將慎言勸戒作原則、踐言困難作後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.22.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "這裡說的是孔子請魯君討伐齊國弒君者，並非直接講述孔子對自己的君主應如何盡忠。governance.loyalty_ruler 把懲討弒君的規範擴成另一種為臣忠誠標籤。",
+          "suggestion_zh": "以 justice.punishment 或 war.just_cause 表達請討之事，刪去缺乏直接依據的忠君立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.22.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "「國有弒君這類大事時」把孔子對陳恆弒君這一事件的不敢不告，擴成未界定的「這類大事」通則；原文沒有列出其他大事。",
+          "suggestion_zh": "限定為陳恆弒簡公事件；如欲推廣為大夫的一般報告責任，須另標推讀並說明推廣限度。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.22.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "major",
+          "problem_zh": "原則轉述「人人都可以誅討」及「先發後聞也可以」，引文也是「人人得而誅之」「先發後聞可也」，卻分類為 action_obligation，兩個立場均用 require。這把誅討的許可提升成人人必須履行的義務。",
+          "suggestion_zh": "將此許可標為 permission、permit；如另外抽取朱注「弒君之賊，法所必討」的義務，應另以該句作證，分清誰負有何種義務。"
+        },
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹（引胡氏）」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.23.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.23.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.24.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子上達，小人下達」描述君子與小人的差別，沒有要求效法特定典範；ontology 明確排除這類句子使用 self.exemplar。",
+          "suggestion_zh": "改用直接對應上達／下達之修養方向的概念；內容未定時可提出概念並保留 contested。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.24.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "朱注說「君子循天理……小人殉人欲」，仍是德行及其進退的說明，不是以某位聖賢為效法範本；self.exemplar 不符合清單的邊界。",
+          "suggestion_zh": "改以 self.cultivation 等直接對應進德方向的概念，保留有注釋依據的欲望相關概念。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「君子循天理，小人殉人欲」在本筆是用來解釋上達與下達的因果前件，原則已完整包含；單獨列作規範理由，又只引「君子循天理」，未呈現另一半。",
+          "suggestion_zh": "把循天理／殉人欲及進乎高明／究乎污下安排成相應原則與後果，或保留完整描述並刪除重複理由。"
+        },
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.25.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本筆刻意不解釋「為人」，並註明其內容原文未說，卻用 social.reputation discourage 指定為求名。求他人知曉的動機是下一筆程子讀法「欲見知於人也」才明確提供的。",
+          "suggestion_zh": "原文筆移除名譽立場；將求知於人／求名的具體標籤保留在程子讀法那筆。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.25.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹（引程子）」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.26.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.26.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / population",
+          "severity": "minor",
+          "problem_zh": "前半讚蘧伯玉「省身克己，常若不及」，後半讚使者「深知君子之心，而善於辭令」，是兩類對象與兩種德行。合在一筆使伯玉的改過自省和使者的謙約辭令混用同組立場。",
+          "suggestion_zh": "拆成蘧伯玉省身寡過、使者謙約善辭兩筆，各自設定 population 與 stances。"
+        },
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.27.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "原文「不在其位」明確給了禁止謀政的條件，現 scope.conditions_zh 卻為 null；條件雖仍在原則中，結構化範圍不完整。",
+          "suggestion_zh": "填入「不在該職位時」，以「不在其位，不謀其政」支持。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.28.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.29.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.29.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.30.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「仁者不憂」說仁者具有不憂的特徵，不是在界定憂懼本身是什麼；mind.fear define 的定義對象放錯。",
+          "suggestion_zh": "保留對仁德／君子之道的界定；移除 mind.fear define，若另標不憂特質須使用適合的立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.30.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.30.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「勇者不懼」界定的是勇者的特徵，不是界定「恐懼」的意義；courage.bravery define 已表達此點，mind.fear define 的定義對象不對。",
+          "suggestion_zh": "刪除 mind.fear define，保留 courage.bravery define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.31.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.31.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹」，保留 mode: commentary。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.32.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「患其不能」直接勸人關注自己的能力，未直接談成德或修身。self.cultivation 依清單不能作一般正面自我改進的通用概念。",
+          "suggestion_zh": "改用直接表示重視自身能力的概念；現有清單無合適項目時提出概念，勿由「不能」擴成泛稱修身。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.33.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「不預先臆度別人不信」未說清是臆度別人不誠信，還是臆度別人不信任自己；本批朱注明釋「不信，謂人疑己」，兩者涉及不同的人際態度。",
+          "suggestion_zh": "明列所採讀法與賓語；若不採朱注，可保留原文並標出「不信」對象的歧義，不宜用同樣含混的現代中文帶過。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.34.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "轉述把「為佞」說成「逞口才」，但立場標為 speech.flattery condemn；口才本身與以口給悅人的諂佞不同，ontology 也特別區分二者。",
+          "suggestion_zh": "保留「佞」並用「以巧言悅人／諂佞」等詞說明所採讀法，避免使讀者以為孔子在貶斥口才本身。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.35.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0] / population",
+          "severity": "minor",
+          "problem_zh": "本筆原則只說馬之德與力，self.core_virtue 卻指人之德性總體，population 也直接標 all_people；由馬推及人的步驟雖在註記承認，標籤仍未與原文和注釋的不同對象一致。",
+          "suggestion_zh": "原文筆保持馬之良性與力的比較；若以人之德與才為規範對象，另立本批尹氏注釋讀法，並在該筆使用人的德性概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.37.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.37.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.38.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「道之將行……命也」是對道之行廢的歸因，沒有界定某種德目或義務「是什麼」。wellbeing.fate define 把命運歸因當成德性定義，不合 define 的限定。",
+          "suggestion_zh": "若抽為對命的態度，清楚標出由答語推讀的接受命運之意，使用相應立場；若只保留命運歸因，應作前提而非用 define 製造規範。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.39.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.39.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "reading.basis 是 interpretation，正文也明示朱注，但說話者欄仍以「孔子」為主語。抽取規範指定注釋讀法的說話者應是注釋者；目前括號雖提示詮釋來源，欄位歸屬仍不一致。",
+          "suggestion_zh": "改為「朱熹（引程子）」，保留 mode: commentary。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.14.22",
+      "what_zh": "朱注引程子提出討弒君者應以義而非兵力勝算為準，並正名其罪、上告天子、下告方伯、率與國討之。現有朱注筆只把部分程序寫在註記，沒有形成與胡氏「先發後聞可也」相區別的規範讀法。",
+      "quote": "誠若此言，是以力不以義也。若孔子之志，必將正名其罪，上告天子，下告方伯，而率與國以討之。"
+    },
+    {
+      "segment_id": "analects.14.25",
+      "what_zh": "朱熹勸學者明辨為己／為人之學並每天省察，以免不明白自己的所從。現有兩筆未抽這項明確自省勸勉，僅在註記引述。",
+      "quote": "於此明辨而日省之，則庶乎其不昧於所從矣。"
+    },
+    {
+      "segment_id": "analects.14.35",
+      "what_zh": "朱注引尹氏把馬的譬喻明確推及人，評價有才無德之人不足尊尚；這是改變適用對象的注釋規範，現有原文筆只在註記提到，未另立注釋讀法。",
+      "quote": "驥雖有力，其稱在德。人有才而無德，則亦奚足尚哉？"
+    },
+    {
+      "segment_id": "analects.14.37",
+      "what_zh": "朱注引程子以「下學上達」為學者須守的要領，具體解為下學人事而上達天理，並指出習而不察不能上達。原文自述筆未代替這項另有適用對象、原則及條件的注釋主張。",
+      "quote": "學者須守下學上達之語，乃學之要。蓋凡下學人事，便是上達天理。然習而不察，則亦不能以上達矣。"
+    },
+    {
+      "segment_id": "analects.14.41",
+      "what_zh": "晨門原話的褒貶可保留未定，但朱注引胡氏明確批評晨門知不可而不為，並以聖人任何時世皆視為有可為之處作對照；這項注釋對行道態度的評價未抽出。",
+      "quote": "晨門知世之不可而不為，故以是譏孔子。然不知聖人之視天下，無不可為之時也。"
+    }
+  ],
+  "screening": []
+}

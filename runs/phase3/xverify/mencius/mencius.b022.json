@@ -1,0 +1,106 @@
+{
+  "batch_id": "mencius.b022",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b022.json",
+  "summary_zh": "十筆主張大致忠實涵蓋孟子對並耕說的反駁、勞心勞力分工、教化與五倫，未把許行之說當成孟子的主張。四筆有概念標籤、重複欄位或來源標示等輕微問題；另有兩處改變規範理由或具體教導的朱注讀法，依抽取規範應另立主張，目前僅在註記中略述。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.3A.04.p01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆討論「有大人之事，有小人之事」及治天下與耕作的分工，並未界定統治者的個人德性；governance.ruler_virtue 不符合概念清單所定的範圍。",
+          "suggestion_zh": "刪除 governance.ruler_virtue；保留 social.roles，已足以表示此筆的角色分工主題。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "原文「飽食、暖衣、逸居而無教」描述衣食居處安適卻缺乏教化的情境，沒有直接表達「之後」的施教次序；本筆 known_issues 也已指出「衣食足，然後得以施教化」是朱注的讀法。",
+          "suggestion_zh": "改為「飽食、暖衣、逸居而缺乏教化的情境」，避免在原文層明標先後次第。"
+        },
+        {
+          "field": "justifications[0]; claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "principle 已完整敘述「無教則近禽獸」與「聖人憂之而使契施教」；理由欄只重複後半敘事，後果欄又重複前半，未依抽取規範第 4.1 節區分原則與其理由、後果。",
+          "suggestion_zh": "可將原則集中於施教以人倫的教導，把「飽食、暖衣、逸居而無教，則近於禽獸」作為支持教化的理由，刪去重複的理由／後果紀錄；保留聖人設官施教的敘事背景。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「君臣有義」說明君臣關係應有義，沒有特別提出臣對君的忠誠或事君之道；governance.loyalty_ruler 的邊界說明排除一般君臣相處，這個標籤把雙向關係縮成忠君。",
+          "suggestion_zh": "刪除 governance.loyalty_ruler，保留 social.roles 的 define；不要把「義」補寫成忠誠。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p02.i",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population.zh",
+          "severity": "minor",
+          "problem_zh": "本筆依據 primary_text，scope 亦正確保留受話者未定，但 population.zh 卻寫入「命契之辭，依朱注」，使原文主張的適用對象欄混入注釋讀法。原文可由施教治民的語境理解一般對象，不能因此把朱注所指定的契放進此欄。",
+          "suggestion_zh": "人口欄只保留原文語境可支持的「施教治民者」，並把推定性寫清楚；「命契」留在 known_issues，或放進另立的朱注讀法主張。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.3A.04.p02",
+      "what_zh": "缺少朱熹對勞心勞力分工的獨立注釋讀法：將被治者供養治理者具體解作出賦稅，並以君子無小人則饑、小人無君子則亂，說明治理與生產彼此相濟。這加入了原文未逐項提出的理由，不能只以「與原文讀法一致」略記；宜另立朱注主張，將饑、亂與相濟放入適當的理由／後果欄。",
+      "quote": "食人者，出賦稅以給公上也。食於人者，見食於人也。此四句皆古語，而孟子引之也。君子無小人則饑，小人無君子則亂。以此相易，正猶農夫陶冶以粟與械器相易，乃所以相濟而非所以相病也。"
+    },
+    {
+      "segment_id": "mencius.3A.04.p02",
+      "what_zh": "缺少朱熹對放勳施教語的獨立讀法：依受教者情形慰勞、招來、正邪直枉、扶立助行，使其自得本性後，仍須提撕警覺、加惠以防放逸怠惰。本批原文主張刻意保留「勞之來之」「振德之」原字；既然朱注明確補出受教情形、教化目標與後續要求，僅在 known_issues 提到「性」「惠」不足以呈現這個讀法，且既有 p02.c 未涵蓋這些具體指導。",
+      "quote": "堯言，勞者勞之，來者來之，邪者正之，枉者直之，輔以立之，翼以行之，使自得其性矣，又從而提撕警覺以加惠焉，不使其放逸怠惰而或失之。蓋命契之辭也。"
+    }
+  ],
+  "screening": []
+}

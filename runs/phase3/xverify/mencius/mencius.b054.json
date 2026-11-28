@@ -1,0 +1,346 @@
+{
+  "batch_id": "mencius.b054",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b054.json",
+  "summary_zh": "已逐筆核對三十筆主張及十五段原文與所附注釋；大多數轉述可由原文支持，但刑殺與施政對象有注釋讀法混入原文的問題，末句異讀也有支持狀態過強的情形。其餘問題主要涉及概念邊界、排序與界定標籤、範圍和證據完整性；另有五項未充分呈現的原文或注釋規範內容。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.7A.01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "assumptions[0].support.status",
+          "severity": "minor",
+          "problem_zh": "「盡其心者，知其性也。知其性，則知天矣」直接說的是認識的關係；附加的「心、性與天相通」是對此關係的概括，不能把整句一律標為 explicit。",
+          "suggestion_zh": "保留原文的認識關係；若保留「相通」，將這部分標為 interpretive，避免讀成原文明言三者具有某種形上同一性。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.02.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "「盡其道而死者，正命也。桎梏死者，非正命也」區分正命與非正命，沒有直接比較兩種死亡態度的高下；value_ranking 及 death.attitude/rank 把分類改成了排序。",
+          "suggestion_zh": "改用適合分類性說明的類型，保留正命的區分，刪除沒有直接比較依據的 death.attitude/rank。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "所引朱注界定「在我者」「在外者」，並說外物「不可妄求」「不可必得」，未直接比較核心德目與外物的高下；value_ranking 與 self.core_virtue/rank 偏強。",
+          "suggestion_zh": "以不可妄求外物的規範及內外之辨表述本筆；刪除 rank，必要時把獨立的求取規範與概念說明分開。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「沒有更大的快樂」已是 principle 所轉述的價值評語，claimed_consequences 再抄一次「樂莫大焉」，構成抽取規範 4.1 所說的主張重述，沒有新增獨立後果。",
+          "suggestion_zh": "將最大之樂保留在原則的評價中，刪除重複的 claimed_consequences。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「強恕而行，求仁莫近焉」是在說求仁的途徑，未界定仁是什麼，更未說仁為一切德目的根本；self.core_virtue/define 不合該概念及 define 的邊界。",
+          "suggestion_zh": "刪除此立場，保留 relationships.golden_rule/recommend；若另標仁，使用貼合本句的概念與方向。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "把「不知其道」譯成「不知道那是道」，容易變成不知道行為的名稱或歸類；前面的「不著」「不察」著重的是未明白所行之道。",
+          "suggestion_zh": "改為「終身依循，卻不明白其中的道理」等較保守說法，保留其描述性及已註明的推崇推論。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.07.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status; interpretation_status",
+          "severity": "major",
+          "problem_zh": "末句「不恥不若人，何若人有？」在本批朱注明列兩讀，紀錄也承認中文採「或曰」讀法，justifications[0] 已標 contested，principle 卻把同一選讀標成 explicit，整筆也只標 reasonable_interpretation。這掩蓋了末句是在說「不恥自身不如人」還是「無恥一事不如人」的實質差別。",
+          "suggestion_zh": "第一句的重要性評價可以保留直接支持；末句所採讀法須標 contested，並讓整筆的 interpretation_status 反映爭議，或分開記錄兩讀。"
+        },
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "「恥之於人大矣」讚揚羞恥心的重要性，沒有以另一德目或價值與之比較；value_ranking 與 self.shame/rank 沒有明確比較項。",
+          "suggestion_zh": "改為 virtue_or_character，使用 self.shame/praise；末句的勸勉另按其讀法處理。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「為機變之巧者，無所用恥焉」描述一類人不運用羞恥心，並未界定羞恥心或知恥的義務是什麼；self.shame/define 誤用定義立場。",
+          "suggestion_zh": "若保留已註明的語境性貶意，改用 condemn 並維持解讀標記；不要把人物行為的定性標作 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.mode",
+          "severity": "minor",
+          "problem_zh": "本筆以「古之賢王好善而忘勢」的歷史典範作德性讚揚，依抽取規範對典範敘述的規則，direct_teaching 未表明其典範性質。",
+          "suggestion_zh": "將 mode 改為 narrative_example，保留孟子為說話者。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]; speech_act.mode",
+          "severity": "minor",
+          "problem_zh": "本筆的直接內容是賢士樂道、不受他人權勢左右，未直接要求效法聖賢；self.exemplar 不能只因人物被稱為「賢士」就加入。此外所引是古代賢士的典範敘述。",
+          "suggestion_zh": "刪除 self.exemplar，保留與操守自主相應的具體概念；mode 可改為 narrative_example。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.09.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「窮不失義」沒有說遭受逼迫；紀錄本身也承認 courage.persecution 只因「窮」而加入。困窮或不得志不能直接等同受逼迫。",
+          "suggestion_zh": "刪除 courage.persecution，保留 self.integrity。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.09.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "同章仍是孟子答宋句踐，前兩筆均記明問者，本筆卻把 addressees_zh 留空；「窮則」「達則」也提供了明確的分情境適用條件。",
+          "suggestion_zh": "補記答語對象為宋句踐，並在 conditions_zh 保留窮與達兩種情境；不要因援引古人便丟失對話範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「豪傑之士，雖無文王猶興」讚揚不待外在感發即可奮起的特質，沒有要求效法文王或豪傑。self.exemplar/praise 違反該概念不得僅憑理想人物描述加入的限制。",
+          "suggestion_zh": "刪除 self.exemplar，保留貼合不待外在引導而奮起的 self.autonomy/praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.11.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.12.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.12.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances; reading",
+          "severity": "major",
+          "problem_zh": "原文只有「以生道殺民，雖死不怨殺者」，沒有刑罰或死刑用語；紀錄也明認「讀為刑殺是依程子」，卻在 primary_text 主張中加入 justice.capital_punishment/define 與 justice.punishment/define，將注釋限定的刑殺讀法當成原文分類。此外本句也未界定刑罰或死刑是什麼。",
+          "suggestion_zh": "原文筆保留「以生道殺民而不怨」及其讀法限制，刪除據注釋加入的刑罰定義標籤。若採程子「除害去惡」的規範解釋，另立 commentary 主張，並納入「不得已而為其所當為」的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.13.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「殺之而不怨，利之而不庸，民日遷善」著重王者治理及其在民眾身上的效果，沒有直接說統治者個人的修己、儉或不貪。governance.ruler_virtue 不如施政與養民的概念貼切。",
+          "suggestion_zh": "改用 governance.benevolent_rule 等與本句治理內容直接相應的概念，避免把施政效果一律列為個人德性。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.13.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子所過者化，所存者神」讚揚君子的感化作用，沒有直接要求讀者效法；唯一立場 self.exemplar/praise 與概念清單的明確限制不符。",
+          "suggestion_zh": "使用與感化作用相應的概念，清單無合適項時提出 proposed 概念。朱注「學者所當盡心」屬另一層的勸勉，應另行記錄。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.14.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "reading; population; stances",
+          "severity": "major",
+          "problem_zh": "原文「仁言，不如仁聲之入人深也」沒有把對象限為統治者；本筆也明說 population 的 rulers 是「依程子注，對民施政者」，卻仍屬 primary_text，並以 governance.ruler_virtue/rank 編碼。把注釋新增的施政對象納入原文筆，改變了主張適用者。",
+          "suggestion_zh": "原文筆保留仁言與仁聲的比較，使用不預設統治者的對象與概念；程子「加於民」「有仁之實而為眾所稱道」的具體化另立注釋讀法。"
+        },
+        {
+          "field": "principle.support.status; interpretation_status",
+          "severity": "minor",
+          "problem_zh": "known_issues_zh 自行列出「仁聲」有不同讀法，但 principle 仍以 explicit 支持選定的「仁的名聲」。所提供本批注釋支持仁聞讀法，未提供註記中樂聲讀法的來源，故不能只靠此註記確立另一讀法。",
+          "suggestion_zh": "選定讀法若需詮釋，標為 interpretive；若保留異讀爭議，明示其依據與 contested 狀態。不要把未在本批提供證據的異讀當成已驗證事實。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.14.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].support; claimed_consequences[1].support",
+          "severity": "minor",
+          "problem_zh": "第一項後果同時說「民愛之、得民心」，引文卻僅有「善教民愛之」；第二項同時說「民畏之、得民財」，引文卻僅有「善政得民財」。內容在同段原文中都有，但各後果的證據未完整覆蓋自己的陳述。",
+          "suggestion_zh": "各補入本段「善教得民心」及「善政民畏之」的原文引文，或縮小後果陳述至各自已引內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.15.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "「孩提之童」用來說明愛親的自然性，但原則「親親，仁也」並不只適用兒童；population.tags 只有 children，縮小了這筆仁之界定的範圍。",
+          "suggestion_zh": "以 all_people 表示普遍對象，在說明中保留孩提之童是原文舉出的例子。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.15.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "本筆原則是「敬長，義也」及長大後知敬兄；良知良能只在理由中出現。self.conscience/define 把理由層的概念當成主張本身所作的界定。",
+          "suggestion_zh": "刪除 self.conscience/define，保留直接對應敬長、敬兄的立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.mode; scope",
+          "severity": "minor",
+          "problem_zh": "本筆明確承認原文是古代賢士的條件性描述，卻仍用 direct_teaching；scope 也未保留王公欲見或欲使賢士為臣的情境。",
+          "suggestion_zh": "以 narrative_example 標明歷史典範的陳述性質，在 scope 記錄與賢士會見、任用相關的條件，保留其勸勉推廣只是解讀的說明。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.7A.01",
+      "what_zh": "朱熹新增知理與履事不可偏廢的修養要求：不知其理不能履事，僅知而不履亦不能使其實有於己。現有兩筆原文主張沒有呈現這項注釋讀法，應另立 commentary 主張。",
+      "quote": "不知其理，固不能履其事；然徒造其理而不履其事，則亦無以有諸己矣。"
+    },
+    {
+      "segment_id": "mencius.7A.07",
+      "what_zh": "朱熹對保存與失去羞惡之心給出不同的人格後果，超出原文只說恥的重要性；現有主張未記錄這項注釋層的理由及後果。",
+      "quote": "恥者，吾所固有羞惡之心也。存之則進於聖賢，失之則入於禽獸，故所繫為甚大。"
+    },
+    {
+      "segment_id": "mencius.7A.07",
+      "what_zh": "朱注所引程子區分面對不能的兩種反應：可以因羞恥而努力去做，不可因羞恥而掩藏不能。這是獨立於機變者無恥之描述的行為指引，應在注釋層記錄，並標明朱熹引程子。",
+      "quote": "恥其不能而為之可也，恥其不能而掩藏之不可也。"
+    },
+    {
+      "segment_id": "mencius.7A.13",
+      "what_zh": "朱熹明確勸學者盡心於王道之大，對象由原文描述的君子、王者轉為學者；原文兩筆的讚揚不能代替這項注釋層的勸勉。",
+      "quote": "此則王道之所以為大，而學者所當盡心也。"
+    },
+    {
+      "segment_id": "mencius.7A.15",
+      "what_zh": "末句對親親敬長之仁義與天下的關係尚未納入任何 principle 或 scope，只在 known_issues_zh 列讀法。應保留「推及天下」或「通行天下、人人同有」之間的爭議，將此普遍／推廣面向連到兩筆仁義主張，避免逕選一讀或另立無爭議的普遍命令。",
+      "quote": "親親，仁也；敬長，義也。無他，達之天下也。"
+    }
+  ],
+  "screening": []
+}

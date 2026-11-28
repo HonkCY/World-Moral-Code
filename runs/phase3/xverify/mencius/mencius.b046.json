@@ -1,0 +1,82 @@
+{
+  "batch_id": "mencius.b046",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b046.json",
+  "summary_zh": "已逐筆核對五筆主張，並檢查五段原文及所附朱注的規範性內容。主要問題是將「禍仁義」的解讀當作原文明示，以及將反問推得的結論標為 explicit；另有個別概念標記與字義轉述問題。未發現另須補抽的重要規範主張，現有段落篩選可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.6A.01.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "major",
+          "problem_zh": "原文是「率天下之人而禍仁義者，必子之言夫！」，其中「禍仁義」直接說的是使仁義受害。主張卻轉述為「帶領天下人把仁義當成禍害」，把受害的仁義改成被人視作禍害的對象，並以 primary_text／explicit 支持。這種心理反應的讀法可見於所附朱注「天下之人皆以仁義為害性而不肯為」，但不能因此當作原文直接表述；known_issues_zh 提到注釋仍不能修正要素本身的層級。",
+          "suggestion_zh": "原文主張改為「孟子批評告子的比喻，認為這種說法將引導天下人而危害仁義」。若保留「使人以仁義為害性而不肯為」的具體機制，依朱注另建 interpretation 及注釋讀法主張，使用 tradition_commentary／interpretive，並與原文主張連結。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "major",
+          "problem_zh": "此處再次把「率天下之人而禍仁義者」寫成「告子的說法會帶領天下人把仁義當作禍害」，且僅引原文就標為 explicit。原文支持危害仁義的警告，並未直接交代天下人將如何認知仁義；這個具體後果依賴附加解讀。",
+          "suggestion_zh": "改寫為告子的說法將危害仁義，或將人們視仁義為害的具體後果移入朱注讀法，並引用朱注作 interpretive 證據。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.04.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "major",
+          "problem_zh": "原文「且謂長者義乎？長之者義乎？」以問句呈現兩個選項。轉述末句「〔依反問語氣，孟子的意思是義在『長之者』。〕」已明確承認結論由反問推得，interpretation_status 也標為 reasonable_interpretation，但 principle.support.status 仍為 explicit。依抽取規範，需要解讀才成立的結論應標 interpretive；加上括號並不能讓它成為直接明示。",
+          "suggestion_zh": "將 principle.support.status 改為 interpretive，保留 primary_text 層與 reasonable_interpretation；原問句及所推結論可以保留，但須一致標示其證據狀態。"
+        },
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "self.core_virtue 的概念邊界是德目的總體，或某一德作為一切德的根本。本段「長者義乎？長之者義乎？」討論義的所在，未說義總攝諸德或為諸德之根本，使用此概念過廣。",
+          "suggestion_zh": "刪除 self.core_virtue，保留直接涉及敬長的 relationships.elders；如需另外標示義的內在根據，提出有明確定義的概念，不以核心德目概念代替。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0].statement_zh",
+          "severity": "minor",
+          "problem_zh": "「冬日則飲湯，夏日則飲水」的「湯」是熱水，與夏日所飲的水相對。轉述為「冬天喝熱湯」容易讓現代讀者理解成湯食，偏離以飲水冷熱隨季節而變的類比。",
+          "suggestion_zh": "改為「冬天喝熱水，夏天喝涼水，難道飲食也在外嗎？」。"
+        },
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "「行吾敬，故謂之內也」界說義與自身敬意的關係，沒有談德目的總體，也沒有把義立為一切德的根本，不符合 self.core_virtue 的限定範圍。",
+          "suggestion_zh": "刪除 self.core_virtue；保留直接關涉敬意的標記，或為義的內在根據提出專門概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "本筆「庸敬在兄，斯須之敬在鄉人」及「在位故也」說明常敬、暫敬與角色位置，並沒有界定禮本身。social.ritual_propriety／define 容易把論辯中的具體敬禮安排讀成禮的一般定義；概念清單也要求區分禮作為規範與具體儀節。",
+          "suggestion_zh": "刪除 social.ritual_propriety／define，保留直接涉及敬兄、敬長的標記；若需標示「在位故也」，可考慮 social.roles，以表示例中所呈現的角色義務。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

@@ -1,0 +1,356 @@
+{
+  "batch_id": "analects.b025",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b025.json",
+  "summary_zh": "多數經文轉述忠於原文，但六筆注釋主張仍將說話者標成孔子並使用經文言說模式，另有把教學背景當作規範理由、把歷史對舉加上恃力含意等問題。概念與立場亦有若干過度對應或重複記錄；漏項主要涉及任官適宜性的明確判斷，以及注釋新增的規範評價。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.14.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.01.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，內容來自朱熹的注釋（「邦有道不能有為，邦無道不能獨善」），speech_act 卻把說話者寫成孔子，mode 也不是 commentary，會把注釋新增的規範歸給經文人物。",
+          "suggestion_zh": "把 speaker_zh 改為「朱熹」，mode 改為 commentary；保留注釋層與社群。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "major",
+          "problem_zh": "「故夫子因其問而并言之，以廣其志」解釋孔子為何對原憲如此作答，不是為何只知食祿可恥的規範理由；目前把教學背景當成倫理論證。",
+          "suggestion_zh": "移至 known_issues_zh 或刪除，justifications 留空；不要把發言動機當成所述規範的理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.02.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，內容來自朱熹的注釋（「仁則天理渾然，自無四者之累」），speech_act 卻把說話者寫成孔子，mode 也不是 commentary，會把注釋新增的規範歸給經文人物。",
+          "suggestion_zh": "把 speaker_zh 改為「朱熹」，mode 改為 commentary；保留注釋層與社群。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文「士而懷居，不足以為士矣」貶斥士之懷居，沒有界定修身的方法或內容；self.cultivation define 把身分評價擴成修身定義。",
+          "suggestion_zh": "保留直接對應懷戀的 mind.attachment condemn，移除 self.cultivation define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.04.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，內容來自朱熹（引尹氏）的注釋（「君子之持身不可變也」），speech_act 卻把說話者寫成孔子，mode 也不是 commentary，會把注釋新增的規範歸給經文人物。",
+          "suggestion_zh": "把 speaker_zh 改為「朱熹（引尹氏）」，mode 改為 commentary；保留注釋層與社群。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「仁者必有勇，勇者不必有仁」說明仁與勇的必要、非充分關係，沒有說勇本身由什麼構成；courage.bravery define 的方向不精確。",
+          "suggestion_zh": "保留對仁之必要特徵的界說；若保留勇的概念，應交代其為仁所必具的德性，避免把本句標作勇的定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.06.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "major",
+          "problem_zh": "原文只說「羿善射，奡盪舟，俱不得其死然」，沒有說二人「恃射與力」，也沒有明定因恃力而不得好死。主張本身是孔子稱讚南宮适尚德，兩項歷史對舉並非尚德行為的後果；known_issues 已承認孔子未逐句確認因果，欄位仍把它們當作後果。",
+          "suggestion_zh": "刪去「恃」及無據的因果含意；把南宮适所舉事例留在 principle 或背景註記，勿作孔子所讚規範的 claimed_consequences。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君子哉若人！尚德哉若人！」稱讚南宮适崇尚德，未要求效法某位聖賢；self.exemplar 的概念邊界排除僅描述或稱許君子身分。",
+          "suggestion_zh": "移除 self.exemplar praise；以 self.core_virtue praise 表達尚德即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子而不仁者有矣夫，未有小人而仁者也」描述君子、小人與仁的關係，沒有以君子為效法範本；self.exemplar 不適用於這類身分差別描述。",
+          "suggestion_zh": "移除 self.exemplar define，保留對仁及其人格條件的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以反問表示愛必然包含『勞』」只是重述 principle 的反問內容，沒有增加原文提出的規範理由。抽取規範明確要求不要把重述主張放進 justifications。",
+          "suggestion_zh": "justifications 留空；反問形式可留在 principle 或簡短註記中。"
+        },
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "本筆已以 contested 處理「勞」的讀法，卻把選定的「使他勞〔勤勞〕」標作 explicit。原文「愛之，能勿勞乎？」沒有直接排除其他解讀。",
+          "suggestion_zh": "將這一具體釋義的 support.status 改為 interpretive 或 contested，保留歧義說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以反問表示忠必然包含教誨」重述「忠焉，能勿誨乎？」本身，並不是另一項為何應當教誨的理由。",
+          "suggestion_zh": "justifications 留空，反問形式毋須再作理由抽取。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「惠人也」直接稱讚子產的惠人品格，沒有討論任官條件、用人或官吏職責；governance.officials praise 是由被評者身分延伸的分類。",
+          "suggestion_zh": "保留 relationships.benevolence praise，移除僅由人物官職帶入的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.10.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.11.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「貧而無怨」說不怨恨，不必然就是知足或少欲；mind.contentment 把沒有怨言推成另一項心態。",
+          "suggestion_zh": "用 mind.ill_will discourage 對應「無怨」，不要額外肯定文本未說的知足。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.11.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，內容來自朱熹的注釋（「然人當勉其難，而不可忽其易也」），speech_act 卻把說話者寫成孔子，mode 也不是 commentary，會把注釋新增的規範歸給經文人物。",
+          "suggestion_zh": "把 speaker_zh 改為「朱熹」，mode 改為 commentary；保留注釋層與社群。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "注釋「人當勉其難」承接貧而無怨，沒有另說知足、少欲；mind.contentment recommend 仍把無怨擴成知足。",
+          "suggestion_zh": "改用直接對應無怨的概念，並保留富而無驕的勸誡。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.13.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.13.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "interpretation_status / speech_act",
+          "severity": "major",
+          "problem_zh": "本筆已承認第二個「曰」的說話者有異說，朱注所引胡氏說「今之成人以下，乃子路之言」，卻仍以 reasonable_interpretation 和未加限定的「孔子」處理歸屬。這會使原文未確定的答語來源看似已定。",
+          "suggestion_zh": "將 interpretation_status 改為 contested；speaker_zh 註明依續接孔子之讀法，或寫成說話者未明並列出孔子、子路兩讀。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列了四個 stance，超過規範的 1–3 個。且「亦可以為成人矣」在此提出一組足以稱為成人的條件，require 若脫離這個定義範圍，容易讀成對所有人的獨立命令。",
+          "suggestion_zh": "刪減至最多三個直接概念；在條件式成人界說的範圍內表達各項要求，必要時把獨立行為原則另拆而保留成人條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.14.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "principle 已包含「所以人不厭他的言」，claimed_consequences 又重複「人不厭其言」。這是同一要素重複記錄，違反不把已在原則內陳述的後果再次抽為後果的規則。",
+          "suggestion_zh": "讓 principle 只陳述公明賈所稱許的行為條件，將「人不厭其言」保留在 claimed_consequences，並維持人物描述的適用範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.14.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "principle 已包含「所以人不厭他的笑」，claimed_consequences 又重複「人不厭其笑」。這是同一要素重複記錄，違反不把已在原則內陳述的後果再次抽為後果的規則。",
+          "suggestion_zh": "讓 principle 只陳述公明賈所稱許的行為條件，將「人不厭其笑」保留在 claimed_consequences，並維持人物描述的適用範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.14.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "principle 已包含「所以人不厭他的取」，claimed_consequences 又重複「人不厭其取」。這是同一要素重複記錄，違反不把已在原則內陳述的後果再次抽為後果的規則。",
+          "suggestion_zh": "讓 principle 只陳述公明賈所稱許的行為條件，將「人不厭其取」保留在 claimed_consequences，並維持人物描述的適用範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.15.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.15.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，內容來自朱熹（引范氏、楊氏）的注釋（「要君者無上，罪之大者也」），speech_act 卻把說話者寫成孔子，mode 也不是 commentary，會把注釋新增的規範歸給經文人物。",
+          "suggestion_zh": "把 speaker_zh 改為「朱熹（引范氏、楊氏）」，mode 改為 commentary；保留注釋層與社群。"
+        },
+        {
+          "field": "claim_type / principle / stances",
+          "severity": "minor",
+          "problem_zh": "范氏的「要君者無上，罪之大者也」與楊氏的「其跡非要君者，而意實要之」分別討論要君的罪重及依意論罪的方法，合成一個 action_prohibition 使第二項無法獨立辨識。mind.intention define 也不是對某德或義務的界定。",
+          "suggestion_zh": "把依意論罪的評判方法另立注釋主張，使用對應罪責歸屬或評判方法的概念；要君之罪重則保留在前一筆。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.16.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.17.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「如其仁！如其仁！」是在特定事功上評價管仲，主張也已承認是否許其為仁有爭議；self.core_virtue define 卻把對人的稱許或定性標成德目的定義。",
+          "suggestion_zh": "保留 war.peacemaking praise；仁的部分依所選讀法標為 praise 並維持 contested，不要把人物定性當成 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.17.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，內容來自朱熹的注釋（「管仲雖未得為仁人，而其利澤及人，則有仁之功矣」），speech_act 卻把說話者寫成孔子，mode 也不是 commentary，會把注釋新增的規範歸給經文人物。",
+          "suggestion_zh": "把 speaker_zh 改為「朱熹」，mode 改為 commentary；保留注釋層與社群。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「未得為仁人」而「有仁之功」是朱熹對管仲的分層評價，並非把仁的定義等同於這項事功；define 會弱化注釋刻意保留的區別。",
+          "suggestion_zh": "用 praise 表達對利澤及人之功的稱許，並在原則中保留仁人與仁功的區別。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.14.09",
+      "what_zh": "朱注把四位大夫各盡所長、詳審製作文辭解為孔子的稱許，並明列外交少敗事的後果。原文可維持敘事篩選，但這項新增評價與後果應另立注釋讀法，不能因褒意只在注釋便全部不抽。",
+      "quote": "鄭國之為辭命，必更此四賢之手而成，詳審精密，各盡所長。是以應對諸侯，鮮有敗事。孔子言此，蓋善之也。"
+    },
+    {
+      "segment_id": "analects.14.12",
+      "what_zh": "孔子對孟公綽的任用有直接的適宜與不適宜判斷：可勝任趙魏家老，不可任滕薛大夫。應按特定人物、特定職位抽取，不必先推成普遍命令才算規範；朱注所引胡氏另有知人而不枉用其才的讀法，可分層記錄。",
+      "quote": "孟公綽為趙魏老則優，不可以為滕薛大夫。"
+    },
+    {
+      "segment_id": "analects.14.13",
+      "what_zh": "朱注將兩套成人條件分出層次：才知禮樂未備而有忠信之實，只是成人之次。這是新增的價值排序，並非兩筆原文條件的同義訓詁，應有獨立注釋讀法。",
+      "quote": "有是忠信之實，則雖其才知禮樂有所未備，亦可以為成人之次也。"
+    },
+    {
+      "segment_id": "analects.14.14",
+      "what_zh": "朱注以君子與人為善、不願直言否定他人，解釋孔子的委婉存疑；這項待人及批評方式的規範未見於三筆公明賈的人物描述，應另作注釋主張。",
+      "quote": "但君子與人為善，不欲正言其非也。"
+    },
+    {
+      "segment_id": "analects.14.16",
+      "what_zh": "朱注認為晉文公、齊桓公皆以力假仁、內心皆不正，只在行事方式上齊桓公較善；這改變了原文對齊桓公「正而不譎」的讀法，應另立注釋主張並與原文主張連結。",
+      "quote": "雖其以力假仁，心皆不正。然桓公伐楚，仗義執言，不由詭道，猶為彼善於此。"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "analects.14.09",
+      "problem_zh": "partial 本身可接受，但「褒意只見於朱注……不抽」的理由不符合注釋分層抽取要求；應保留原文敘事性質，另抽朱注的稱許及後果。"
+    },
+    {
+      "segment_id": "analects.14.12",
+      "problem_zh": "「只評一人，無一般規範，不抽」誤把普遍性當作必要條件。原文「不可以為滕薛大夫」已給出具體任官限制，宜標 yes 並按人物、職位限定範圍抽取。"
+    }
+  ]
+}

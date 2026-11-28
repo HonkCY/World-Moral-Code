@@ -1,0 +1,181 @@
+{
+  "batch_id": "daxue.b004",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/daxue/daxue.b004.json",
+  "summary_zh": "經文主要主張均有涵蓋，本段篩選為 yes 正確。主要問題是把朱熹增加的愛下、忠上等讀法視為與經文一致，未另立主張；章末與民同好惡、不專其利及初學讀者的學習要求也未完整抽取。另有注釋說話者、適用對象、理由欄位與概念標籤等次要問題。",
+  "claims": [
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆明確依據「呂氏曰」及「愚按」，說話者可以確定，卻填為 null；注釋讀法應以注釋者為說話者。",
+          "suggestion_zh": "填「朱熹（引呂氏並加按語）」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "原文主語是「仁者」「不仁者」，scope 也未限定對象，population.tags 卻只標 rulers。這使機器分類把未限定為統治者的德性對比縮限為統治者。",
+          "suggestion_zh": "採用不預先限為統治者的對象標籤；若保留治國語境下的限定，須在 scope 明列這是整理者的語境推定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "「發，猶起也。仁者散財以得民，不仁者亡身以殖貨」是朱熹的注釋，本筆說話者卻填 null。",
+          "suggestion_zh": "填「朱熹」。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「不仁者亡身以殖貨」被轉述為「不仁者不惜亡身來增殖財貨」，「不惜」額外加入當事人明知代價仍甘願承受的心理；所引注釋沒有明說這種態度。",
+          "suggestion_zh": "刪去「不惜」，保留「不仁者亡身以增殖財貨」；若解作不惜性命，另註明這是對其動機的推讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "known_issues_zh[0]",
+          "severity": "major",
+          "problem_zh": "把朱熹「上好仁以愛其下，則下好義以忠其上」稱為「與原文讀法一致，不另立主張」不成立。經文只說「上好仁」「下好義」，沒有把下之義限定為忠上，也沒有明寫愛下；朱注增加了具體的角色義務。",
+          "suggestion_zh": "另立朱熹注釋讀法，寫出愛下、忠上及事有終、府庫之財無悖出的後果，並與本筆互連；不要把忠上加入經文主張。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則已經完整轉述「未有上好仁而下不好義者也」，第一項後果又以同一引文重述「在下者好義」。依抽取規範，已寫在原則中的同一後果不應再重複列入後果欄。",
+          "suggestion_zh": "讓 principle 表述對在上者好仁的勸勉，把「下好義」留在後果欄；或維持目前原則並刪除此重複項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「此謂國不以利為利，以義為利也」在此以「此謂」總結孟獻子的教導。本欄只是轉述這個總結，卻標為 explicit 的理由，沒有區分原文明說的價值結論與整理者推定的論證關係。",
+          "suggestion_zh": "將總結移到註記並連結 j；若將義利原則用作本條理由，須標明這一理由關係是 interpretive。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.g",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆增加的「君子寧亡己之財，而不忍傷民之力」是朱熹的說明，不是所引孟獻子的原話；speaker_zh 目前以「孟獻子」為主體，與注釋讀法的說話者規則不符。",
+          "suggestion_zh": "改為「朱熹（釋孟獻子語）」。"
+        },
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "「不忍傷民之力」是在說明不用聚斂之臣的理由；再標 governance.benevolent_rule／require，會把此一具體理由擴為一般性的仁政義務。",
+          "suggestion_zh": "保留選用官吏、譴責聚斂的立場即可；如保留仁政概念，方向應貼合文本的稱許或勸勉。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "此欄寫「傳文在引完孟獻子語後總結」及「把這句總結連到本條是推論」，主要是整理者的結構與解讀說明，沒有直接表述為何不察雞豚的理由。規範要求這類結構說明放註記。",
+          "suggestion_zh": "移入 known_issues_zh；若仍保留理由，僅表述所推讀的義利價值根據，並維持 interpretive 標示。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.i",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "此欄與 h 相同，主要交代「此謂」總結的位置及整理者如何連結，而非不畜牛羊的理由本身。",
+          "suggestion_zh": "把結構與推論說明放進 known_issues_zh；理由欄留空，或只保留標為 interpretive 的義利價值根據。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.j",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「國不以利為利，以義為利」比較國家的利益標準，未直接談統治者個人的修己、儉、不貪或以身作則。governance.ruler_virtue 的概念邊界限定於統治者個人德性，此處對應不精確。",
+          "suggestion_zh": "保留 property.wealth_acquisition／rank 即可，或另提貼合國家義利標準的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.daxue.zhuan10.p03.k",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "interpretation_status",
+          "severity": "minor",
+          "problem_zh": "known_issues_zh 自己列出「自小人」可指受小人引導，也可指務財用者本身是小人；這是兩種歸屬不同的讀法。目前標 reasonable_interpretation，未依規範標示這個已承認的歧義。",
+          "suggestion_zh": "改標 contested，保留兩種讀法的說明；相應檢查 principle.support.status 是否也應改為 contested 或 interpretive。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「此謂國不以利為利，以義為利也」是災害論述之後的價值總結，欄位卻直接把它列為上述敘述的 explicit 理由；正文沒有明說這個反向的理由關係。",
+          "suggestion_zh": "移入註記或連結 j；如作理由使用，標明是對論證關係的解讀。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "daxue.zhuan10.p03",
+      "what_zh": "缺少朱熹對上好仁、下好義的獨立注釋讀法：把仁具體解為愛下，把義具體解為忠上，並以此說明事必有終、府庫之財無悖出之患。e 的註記不能代替這筆新增角色義務的主張。",
+      "quote": "上好仁以愛其下，則下好義以忠其上；所以事必有終，而府庫之財無悖出之患也。"
+    },
+    {
+      "segment_id": "daxue.zhuan10.p03",
+      "what_zh": "缺少朱熹要求在上者與人民同好惡的注釋主張。這是具體的治理要求，並非僅有「以義為利」的同義改寫；可附上親賢樂利各得其所、天下平的共同後果。",
+      "quote": "此章之義，務在與民同好惡而不專其利，皆推廣絜矩之意也。能如是，則親賢樂利各得其所，而天下平矣。"
+    },
+    {
+      "segment_id": "daxue.zhuan10.p03",
+      "what_zh": "缺少朱熹要求在上者不獨占其利的注釋主張。j 的註記雖提到此句，但本批沒有將這項利益分配要求抽為主張；它與「與民同好惡」是可區別的要求。",
+      "quote": "務在與民同好惡而不專其利"
+    },
+    {
+      "segment_id": "daxue.zhuan10.p03",
+      "what_zh": "章末並非全是非規範性的篇章說明。朱熹把第五章的明善、第六章的誠身列為初學者當務之急，並告誡讀者不可因其近易而忽略；應另立注釋層的學習優先與不可忽視之勸勉。",
+      "quote": "其第五章乃明善之要，第六章乃誠身之本，在初學尤為當務之急，讀者不可以其近而忽之也。"
+    }
+  ],
+  "screening": []
+}

@@ -1,0 +1,71 @@
+{
+  "batch_id": "mencius.b036",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b036.json",
+  "summary_zh": "五筆主張的主要意思與原文或所標注釋大致相符，原文與注釋的規範內容也有區分。問題主要是將評價或因處境應變標為德目定義、概念對應過度，以及把不同身分的行事對比列成例外；未見重大誤讀或重要規範內容遺漏。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.4B.31.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「曾子、子思同道」「易地則皆然」是在肯定二人因身分不同而有不同去留，並非界定某個德目或義務是什麼。social.roles 的 define 次優；meta.exceptions 的 define 又把身分不同的對比進一步分類為規則例外，原文並未提出一項規則及其破例。",
+          "suggestion_zh": "保留 social.roles，立場可用 praise 表示孟子肯定二人各依所處身分行事；刪除 meta.exceptions，將可能涉及權變的理解留在既有註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.31.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "exceptions[0]",
+          "severity": "minor",
+          "problem_zh": "本筆已把不急去限定為子思的處境，卻把「處師、父兄之位者」離去列為其例外。原文「曾子，師也，父兄也；子思，臣也，微也」及「易地則皆然」是在比較不同身分，並非為子思的行事設置一項例外；雖已標為推論，欄位仍容易讓人誤以為這是臣守國義務的豁免。",
+          "suggestion_zh": "清空 exceptions；把師、父兄之位者離去的對比留在 known_issues_zh，或交由 clm.mencius.4B.31.a 呈現。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.31.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "尹氏「君子之心，不繫於利害，惟其是而已」是對君子存心的肯定，孔氏「學者知此，則因所遇而應之」是應變的教導；兩者都不是在定義「效法聖賢」這項德目。self.exemplar 的 define 不合本體對 define 的限制，meta.exceptions 的 define 也未準確表達這裡的勸勉。",
+          "suggestion_zh": "若以孔氏的學者教導為本筆重點，可將 self.exemplar 改為 recommend，表示從聖賢事異道同的典範學習；若保留 meta.exceptions 表示因處境應變，宜用 recommend 並交代這是注釋層的權變讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.33.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「人之所以求富貴利達者，其妻妾不羞也，而不相泣者，幾希矣」是在評價求富貴的方法，並非界定「知恥」是什麼。self.shame 的 define 將妻妾的羞恥反應誤標為德目定義。",
+          "suggestion_zh": "刪除 self.shame define，保留 property.wealth_acquisition condemn；妻妾的羞恥與哭泣已在原則和故事理由中呈現。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.33.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "趙氏所說「以枉曲之道，昏夜乞哀以求之，而以驕人於白日」直接譴責的是枉曲求富貴及驕人。將其再標成 self.integrity condemn，需要把夜裡乞憐、白天驕人的反差解讀為表裡不一；注釋並未直接談言行一致或守持操守，而且這個標籤容易被讀成譴責正面的操守。",
+          "suggestion_zh": "刪除 self.integrity condemn，保留已有字面依據的 property.wealth_acquisition condemn 與 mind.pride condemn。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

@@ -1,0 +1,85 @@
+{
+  "batch_id": "mencius.b016",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b016.json",
+  "summary_zh": "已逐筆核對八筆主張，並逐段檢查兩段原文及所附朱注；主要規範內容已有覆蓋，兩段篩選可接受，未見另須補抽的主張。兩筆有重大問題：由史例推廣的勸勉誤標直接明文，以及人君與賢士兩類對象的規範混為一筆；另兩筆有概念映射或讀法措辭的小問題。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.2B.02.p01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "本筆界定的是如何敬王：「我非堯舜之道，不敢以陳於王前，故齊人莫如我敬王也。」並未直接談忠誠。概念清單明定敬君用 relationships.respect，不以一般敬君直接對應 governance.loyalty_ruler。",
+          "suggestion_zh": "將 governance.loyalty_ruler 改為 relationships.respect，保留其界定敬王的立場；social.deference 可保留。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh; known_issues_zh[1:3]",
+          "severity": "minor",
+          "problem_zh": "將「是或一道也」固定解為「或許是一種道理」，又兩次斷言孟子的認可帶保留語氣，沒有保留讀法的不確定性。前句「夫豈不義，而曾子言之」是以反問肯定曾子所言並非不義；本批朱注則釋為「是或別有一種道理也」，可理解為另有一種道理，而非對是否正當存疑。",
+          "suggestion_zh": "保留反問的肯定意義，將末句中性轉述為「這當中另有一種道理」，或將「或許」與「另有」列為讀法差異；不要把帶保留的認可當成唯一確定讀法。"
+        },
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "「彼以其富，我以吾仁；彼以其爵，我以吾義」是以仁義自持，並未說仁義為一切德目的總體或根本。self.core_virtue 的邊界說明排除個別德目的一般讚揚。",
+          "suggestion_zh": "刪除 self.core_virtue；保留能對應「吾何慊乎哉」的 mind.contentment。若要表達以仁義自持，另提更貼切的概念，不硬套核心德目。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p02.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "major",
+          "problem_zh": "原文「故湯之於伊尹，學焉而後臣之……桓公之於管仲，學焉而後臣之」敘述受肯定的史例。本筆改寫為一般君主對賢者「應先向他學習，然後才任他為臣」，是由史例及上下文概括出的勸勉；support.note_zh 也明認這一點，卻仍標 explicit。這會把合理推廣誤呈為直接明文的規範。",
+          "suggestion_zh": "將 principle.support.status 改為 interpretive，保留 primary_text 層與 reasonable_interpretation，並說明由史例和「不好臣其所受教」的批評推得勸勉；或將原則改寫為史例本身而不補一般性的「應」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.02.p02.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh; scope; population; stances",
+          "severity": "major",
+          "problem_zh": "本筆合併兩類行動者的不同規範：「人君不以崇高富貴為重，而以貴德尊士為賢」說人君；程子「古之人所以必待人君致敬盡禮而後往者」說受邀前往的古人。後一句已作為完整規範寫入 principle，但 scope、population 和 stances 全只涵蓋人君，因而把賢士待禮而往的條件混入人君主張，違反一筆一類對象的規則。",
+          "suggestion_zh": "本筆只保留人君貴德尊士的原則及其相應後果。若抽取程子待禮而往的規範，另立注釋讀法，對象標為受邀的賢士，將致敬盡禮列為前往的條件，並附非為自尊大及尊德樂道的理由；若只作背景說明，移入 known_issues_zh，不留在本筆原則內。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

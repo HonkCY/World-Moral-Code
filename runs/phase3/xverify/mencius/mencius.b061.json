@@ -1,0 +1,85 @@
+{
+  "batch_id": "mencius.b061",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b061.json",
+  "summary_zh": "五筆主張大致保留原文的擇人次序、鄉原批判及反經教導，但 a 將自行承認來自譯文的「傳道」補義仍標為原文明示，來源層級須修正。另有概念與分類問題；朱注對反經後果的不同解讀，以及第38章注釋所稱許的承傳聖學典範未被涵蓋，第38章整段標為 no 因而不完整。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.7B.37.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support; scope",
+          "severity": "major",
+          "problem_zh": "原文只說「不得中道而與之」及「欲得不屑不潔之士而與之」，未明定「與之」就是傳道。known_issues_zh 已承認「傳道」依譯文補足，但 principle.support 仍一概標 explicit／primary_text，scope 更直接把「傳道」列入所論範圍並標 explicit；加〔〕及註記沒有修正這個來源層級錯誤。",
+          "suggestion_zh": "刪去 principle 與 scope 中的「傳道」，保留擇人交往的排序；若確要保留傳道讀法，應將相應補義標為 interpretive 並標明實際來源，不能以原文明示背書。"
+        },
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "self.exemplar 的邊界要求以理想人格為範本、勸人效法；本筆是孔子選擇交往對象的排序，沒有要求讀者效法狂者或獧者。",
+          "suggestion_zh": "刪除 self.exemplar／rank；self.mean 及 community.association 已能表示本筆直接談到的內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.37.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.37.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7B.37.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子反經而已矣」要求君子反經，沒有要求他人以君子為範本。僅因句中出現「君子」便標 self.exemplar／recommend，不符合概念清單對效法理想人格的限制。",
+          "suggestion_zh": "刪除 self.exemplar；保留有文本依據的修養概念，或為「回復常道」提出更貼切的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7B.37.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "本筆所引注釋解釋「君子取夫狂獧者」的理由，並未在本筆陳述中比較中道、狂者與獧者的高下；self.mean／rank 及 value_ranking 因而與實際記錄的原則不合。與 a 互列 alternatives 不會使 a 的排序自動成為本筆內容。",
+          "suggestion_zh": "將本筆改為對擇取狂獧的讚許或建議，使用 community.association 的相應立場；若要保留 value_ranking，須在注釋層明確呈現所解釋的排序及其依據。"
+        },
+        {
+          "field": "principle; justifications",
+          "severity": "minor",
+          "problem_zh": "「取狂獧」與「厭惡鄉原」是對不同對象、方向不同的評價，現合於一筆且只標 rank，未表示後者的譴責方向。知恥自好的說明也主要是對獧者「有所不為」的界定。",
+          "suggestion_zh": "拆成注釋層的取狂獧與惡鄉原兩筆；各自把可進道、有為或惑人之深等理由歸入對應主張，將知恥自好的解釋放在獧者的說明中。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.7B.37",
+      "what_zh": "朱注對「君子反經」另給一種規範及後果讀法：回復常道可使民興於善、明辨是非；即使仍有邪慝，也不能再迷惑人。這與 d 所記原文「斯無邪慝矣」的結果有實質差別，不能只以 d 的註記提及「經」的訓詁代替；應另立注釋層主張並與 d 連結。",
+      "quote": "君子於此，亦復其常道而已。常道既復，則民興於善，而是非明白，無所回互，雖有邪慝，不足以惑之矣。"
+    },
+    {
+      "segment_id": "mencius.7B.38",
+      "what_zh": "朱注所引程頤稱許程顥以興起斯文為己任、辨異端辟邪說，使聖人之道復明的典範。這是注釋層對承傳與闡明聖學之行為的讚許，應以程頤為說話者、以典範的限度記錄，不能作為孟子原文的普遍命令。",
+      "quote": "先生生乎千四百年之後，得不傳之學於遺經，以興起斯文為己任。辨異端，辟邪說，使聖人之道渙然復明於世。蓋自孟子之後，一人而已。"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "mencius.7B.38",
+      "problem_zh": "經文本身主要歷敘見知、聞知與承傳之憂，謹慎不把它改寫成行為命令是合理的；但本段附注以「以興起斯文為己任」等具體行為稱許程顥，具備典範敘事的規範內容。將含注釋的整段標 no 並說無明確行為指引，漏掉了可抽取的注釋層主張；宜改 partial，註明經文主要為道統敘述、規範內容見附注。"
+    }
+  ]
+}

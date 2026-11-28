@@ -1,0 +1,57 @@
+{
+  "batch_id": "chuanxilu.b010",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/chuanxilu/chuanxilu.b010.json",
+  "summary_zh": "五筆主張的主要轉述、說話者歸屬與理由均符合原文，兩段篩選正確，未發現漏掉的獨立規範主張。三筆有立場標籤的小問題：將發端與生長的次第標為價值排序，以及將對特定行為的定性標為德目定義；未發現重大錯誤。",
+  "claims": [
+    {
+      "claim_id": "clm.chuanxilu.1.093.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "family.kin_priority 的 rank 不夠貼切。「父子、兄弟之愛，便是人心生意發端處」「自此而仁民，而愛物」說的是仁的發端與擴展；本筆轉述並未提出親族義務與其他義務相衝突時的高下排序。known_issues_zh 也承認沒有直接講義務的輕重，不能用註記使 rank 改指生長先後。",
+          "suggestion_zh": "刪去 family.kin_priority rank，保留 relationships.benevolence define 與 family.filial_piety praise；發端與擴展的次第保留在原則及理由中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.093.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本筆原則是在評斷「墨氏兼愛無差等」不能稱仁，所引「安得謂之仁？」是對這種做法的否定性定性。依規範對 define 的限制，不能只因以德目名稱評斷特定行為，便把該行為評價標為德目的定義；仁如何從孝弟發端已在前一筆處理。",
+          "suggestion_zh": "刪去 relationships.benevolence define，保留 meta.universality condemn；現有中文原則與理由可保留。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.093.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.094.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.094.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "「都只是成就他一個私己的心」是王守仁對問者所述釋氏作為的負面評價，並非說明私心這個德性或心態概念的定義。標為 define 會將本筆的批評誤編為中性的概念界定，與原則本身及前一筆真正的等同界定有別。",
+          "suggestion_zh": "將 proposed:私心與無私 的 stance 改為 condemn，保留說話者為王守仁及對問語、答語的區分。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

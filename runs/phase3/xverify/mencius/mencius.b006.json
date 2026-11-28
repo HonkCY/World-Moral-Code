@@ -1,0 +1,134 @@
+{
+  "batch_id": "mencius.b006",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b006.json",
+  "summary_zh": "九筆主張涵蓋三段原文的主要教導，三段篩選為 yes 均適當。仍有把殺鹿之禁改寫為入苑之禁、把涉及朱注異文解釋的讀法標為原文明說，以及把不可有／不可無僅記為價值排序等重大問題；另有若干分類與理由、後果配置問題，並漏記三處注釋中的規範內容。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.1B.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "把范氏的「救時之急務」及「必用韶舞，必放鄭聲」一起放入同樂行仁政的適用條件，混合了歷史說明與另一組禮樂規範。范氏是在區分孟子因時開導與孔子以禮樂治國的方式，並非說與民同樂本身只適用於救時；韶舞與鄭聲的取捨也不是同樂原則的條件。",
+          "suggestion_zh": "將正道與急務的區分移到 known_issues_zh；以禮樂治天下應用韶舞、應放鄭聲，各依范氏被朱注引用的讀法另立主張，保留其各自條件。"
+        },
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "將行仁政標為 require，強於此處所引的「開導其善心，深勸其與民同樂」；主張本身也以同樂的詮釋性界定為主，未另給必須履行的命令。",
+          "suggestion_zh": "改為 recommend，與本筆勸勉的類型及所引范氏的措辭一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1].concept",
+          "severity": "minor",
+          "problem_zh": "「芻蕘者往焉，雉兔者往焉，與民同之」直接談苑囿使用的安排，並未另外談君主個人的修己、操守等德性。governance.ruler_virtue 的概念邊界明確排除施政措施；已有 governance.benevolent_rule 可以表達此處的規範。",
+          "suggestion_zh": "刪除 governance.ruler_virtue，保留苑囿與民共用的仁政概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.02.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "major",
+          "problem_zh": "末句說孟子批評「以重刑禁止百姓進入苑囿」，改換了受罰行為。原文是「殺其麋鹿者如殺人之罪」，只說殺其中麋鹿與殺人同罪，沒有說單是進入苑囿就受這種刑罰；這會使讀者誤認齊國禁令的內容。",
+          "suggestion_zh": "改為批評把殺苑中麋鹿者按殺人同罪處置、使苑囿成為陷民之阱；不要增加禁止入苑或入苑即受重刑的規則。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[1]",
+          "severity": "minor",
+          "problem_zh": "「以大事小者，樂天者也」在此被原樣重述為理由，而同一內容已在 principle 中。這句首先是對以大事小者的定性，並沒有另說因何應如此；抽取規範要求不要把定性標籤或主張的重述另充理由。",
+          "suggestion_zh": "保留 principle 中樂天者的定性及「保天下」的後果，刪除這項重複理由；若要將其重建為天道論證，應標示為解讀並說明推論。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[1]",
+          "severity": "minor",
+          "problem_zh": "「以小事大者，畏天者也」是對行為者的定性，且已寫入 principle；再列為 cosmic_order 理由，並未增加文本給出的獨立理由。它與後文「畏天者保其國」所提供的後果應區分。",
+          "suggestion_zh": "刪除這項重複理由，保留 principle 的畏天定性、《詩》的權威引證及保國的後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.03.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[0].support",
+          "severity": "major",
+          "problem_zh": "將「整頓軍隊阻止〔敵眾〕進犯」標為 explicit／primary_text，隱去了此讀法涉及的異文處理。原文引《詩》作「以遏徂莒」，朱注另外指出「莒，詩作旅」，並把「徂旅」解為「密人侵阮徂共之眾」。現有轉述採用了敵眾進犯的解釋，卻沒有交代原文與注釋所據文字的差別；加〔〕不足以讓這項解釋成為原文明說。",
+          "suggestion_zh": "原文主張可只保留整頓軍旅及「一怒而安天下之民」的典範意義；若保留對「徂莒」的具體解釋，應標 interpretive 或 contested，註明異文與讀法來源，朱注所增內容置於相應注釋讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.03.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「包含遍覆，無不周遍，保天下之氣象也。制節謹度，不敢縱逸，保一國之規模也」是在形容保天下、保一國的氣象與規模，現有中文也只是說「是……」。它沒有另陳述遵行本筆原則後會發生的事件，不適合標作 if_followed 的後果。",
+          "suggestion_zh": "將這段描述移入原則的詮釋說明或 known_issues_zh；本筆若沒有另外抽出注釋明說的後果，claimed_consequences 可留空。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.03.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claim_type; stances; principle",
+          "severity": "major",
+          "problem_zh": "張敬夫的「血氣之怒不可有，理義之怒不可無」分別否定一種怒、要求另一種怒，具有相反方向與不同對象。現有 value_ranking／mind.anger rank 只記成高下比較，未保留「不可有／不可無」的禁止與要求；合為一筆也違反一個原則、一個方向的拆分規則。",
+          "suggestion_zh": "分成血氣之怒不可有、理義之怒不可無兩筆注釋讀法，分別標明 prohibit 與 require，保留朱熹所引張敬夫的歸屬；大小勇的界定與有依據的後果隨相應主張配置。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.1B.02",
+      "what_zh": "朱注對田獵時地的限制未抽：古者利用農隙田獵講武，避免在農田場圃中馳騖，因此選閒曠地設囿。這是注釋所給的行為安排，應以注釋讀法記錄，不能僅當苑囿名物說明。",
+      "quote": "古者四時之田，皆於農隙以講武事，然不欲馳騖於稼穡場圃之中，故度閒曠之地以為囿。"
+    },
+    {
+      "segment_id": "mencius.1B.02",
+      "what_zh": "朱注明確以禮規定入國應先問禁。孟子入境問禁的原文敘事本身可不推廣，但注釋另外給出的禮規仍屬規範內容，應另以朱注讀法抽取。",
+      "quote": "禮：入國而問禁。"
+    },
+    {
+      "segment_id": "mencius.1B.03",
+      "what_zh": "朱注把君主對有罪者與無罪者的處置分別解為得以誅罰、得以安定保護；現有 c 的「有罪無罪由我〔處置〕」未保留兩類對象及兩種處置的區分。應依朱注另記相應的規範性權責，不標為原文明說。",
+      "quote": "有罪者我得而誅之，無罪者我得而安之。"
+    }
+  ],
+  "screening": []
+}

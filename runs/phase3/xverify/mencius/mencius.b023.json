@@ -1,0 +1,98 @@
+{
+  "batch_id": "mencius.b023",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b023.json",
+  "summary_zh": "六筆主張大致忠實，且未把陳相轉述的許行主張當作孟子的主張；朱熹對惠、忠、仁的排序也已另立讀法。主要問題是曾子引語的指涉與歸屬存在異讀，理由卻仍標為 explicit；另有主張合併、立場標籤、轉述強度及適用條件的小問題，並漏抽三處朱注新增的規範性解釋。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.3A.04.p03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「分人以財謂之惠」「教人以善謂之忠」「為天下得人者謂之仁」是三項可獨立成立的德目界定，原文未將三者規定為不可分的一個原則。合成一筆違反最小主張單位，也使 stances 達四項，超過規範的三項上限；各句轉述本身則無明顯失真。",
+          "suggestion_zh": "拆為惠、忠、仁三筆界定，分別配置直接相關的概念；為天下得人一筆保留與朱注排序讀法的關聯。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文以堯舜求得人才與農夫憂耕作作職分對比，並非界定統治者的某項個人德性；治理用人也應優先歸 governance.officials，而非 ruler_virtue。「以天下與人易，為天下得人難」比較難易，不能單憑此句把用人標為價值排序 rank。",
+          "suggestion_zh": "以 governance.officials 的 praise，或配合已標示的規範解讀用 recommend，表達對求得人才的肯定；移除不合邊界的 ruler_virtue define 與缺乏明確價值比較的 rank。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p04.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[1].support",
+          "severity": "major",
+          "problem_zh": "理由寫成曾子拒絕的原因是「孔子如經江漢洗濯、秋陽曝曬」，卻標 explicit。原句「江漢以濯之，秋陽以暴之，皜皜乎不可尚已」並未明列其所指；本批朱注還明載「或曰：『此三語者，孟子讚美曾子之辭也。』」。抽取雖在 known_issues 提及異讀，結構化理由仍把其中一種指涉及說話者安排當成直接確定的事實。",
+          "suggestion_zh": "將這一理由的支持改為 interpretive 或 contested，明示採取三語由曾子讚孔子的讀法，保留另一歸屬讀法；若依朱注對孔子道德的具體解說，另建相應的注釋讀法。孟子責備陳相背師的主原則可以維持直接文本主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh / justifications[0]",
+          "severity": "minor",
+          "problem_zh": "原文是「吾聞……末聞……」，表達孟子未曾聽聞的類比；理由改成「不會從高樹下到幽谷」，把修辭強化成對鳥類行為的絕對斷言。所引原句也省略了「鳥」這個主語，轉述補出時未依規範加〔〕。",
+          "suggestion_zh": "改為「孟子說，聽說〔鳥〕從幽谷遷上高樹，未聽說從高樹下入幽谷」，保留原句的說話者與認知語氣。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3A.04.p04.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "條件留空，而 principle 僅說「把它們比齊同價」。本段的論敵方案明列「布帛長短同」「麻縷絲絮輕重同」「五穀多寡同」「屨大小同」等前提，孟子針對這種依外在數量尺度齊價的方案反駁；並不是凡有物品同價便一概擾亂天下。known_issues 已提到這項限制，但主張與 scope 沒有承接。",
+          "suggestion_zh": "在條件或主原則中補明：針對陳相所述、依長短輕重多寡大小等尺度齊價的許行方案；保留「不正面規定其他定價方式」的註記。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「或相倍蓰，或相什伯，或相千萬」依序列舉倍數，轉述成「數倍到千萬倍」容易把最後一組誤讀為一千萬倍，而非千倍、萬倍。",
+          "suggestion_zh": "將末尾分寫為「有的相差千倍、萬倍」，避免合寫造成數量歧義。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.3A.04.p03",
+      "what_zh": "朱熹把堯舜的職分對比進一步說成治者憂民應急於先務，因此不但無暇耕作，也不必耕作。p03.b 只在 known_issues 引述並稱與原文一致，尚未以注釋讀法承載這項優先原則及不必親耕的規範解釋。",
+      "quote": "堯舜之憂民，非事事而憂之也，急先務而已。所以憂民者其大如此，則不惟不暇耕，而亦不必耕矣。"
+    },
+    {
+      "segment_id": "mencius.3A.04.p03",
+      "what_zh": "朱熹將受讚揚的舜「不與」具體解為不以君位為樂，構成對統治者心態的德性解釋。p03.b 在理由中保留未解的「不與」，僅在 known_issues 提到朱注，未另立此一注釋讀法。",
+      "quote": "不與，猶言不相關，言其不以位為樂也。"
+    },
+    {
+      "segment_id": "mencius.3A.04.p04",
+      "what_zh": "朱注由孔門敘事提出古代為師心喪三年、如喪父而不著喪服的禮制說明；這比對陳相背師的個別責備更具體，且限定喪期與服制。p04.a 只在 known_issues 摘引，未建立相應的注釋讀法主張。",
+      "quote": "三年，古者為師心喪三年，若喪父而無服也。"
+    }
+  ],
+  "screening": []
+}

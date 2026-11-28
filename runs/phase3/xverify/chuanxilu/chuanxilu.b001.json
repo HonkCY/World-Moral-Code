@@ -1,0 +1,100 @@
+{
+  "batch_id": "chuanxilu.b001",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/chuanxilu/chuanxilu.b001.json",
+  "summary_zh": "九筆主張的主要轉述均可由中文原文支持，未發現意思顛倒、歸屬錯誤或捏造理由、後果的重大問題。四筆有概念或立場標籤的小問題；徐愛引言另漏了人物德性的稱許，以及對從遊者片面理解教導的批評。",
+  "claims": [
+    {
+      "claim_id": "clm.chuanxilu.1.xu-ai-preface.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.001.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.002.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "主張的中心是「至善是心之本體」及「明明德」到「至精至一」處，也就是界定至善及其所在；meta.moral_knowledge 的清單定義是「如何知道善惡」。目前用此概念加 define，未能準確區分至善的界定與取得道德知識的方法。",
+          "suggestion_zh": "至善的界定可改用 meta.supreme_principle／define；如仍保留 meta.moral_knowledge，宜以另個立場表達不向事物外求的求善方法，避免把至善本身當成道德知識的定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.003.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.003.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "原文「發之交友、治民，便是信與仁」分別說明交友之「信」與治民之「仁」由何而來，並不是界定交友或擇友本身。relationships.friendship／define 把所界定的德目「信」換成了關係或活動「交友」。",
+          "suggestion_zh": "將交友之信對應至 relationships.loyalty／define，並保留「交友」作為該德目的情境；若因四德的概念數量限制而拆成數筆，應各自保留共同的純乎天理之心前提，勿刪去治民之仁的內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.003.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.003.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.004.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「至善只是此心純乎天理之極便是」是在界定至善，meta.moral_knowledge／define 對應偏移；「若只是那些儀節求得是當，便謂至善」的戲子反例，則是否定儀節正確足以構成至善，未直接作出 social.ritual_propriety 所標的價值高下排序。",
+          "suggestion_zh": "以 meta.supreme_principle／define 表達至善的界定，將儀節正確不足以構成至善保留在 principle 與戲子反例中，移除缺乏明確價值比較的 rank 標籤。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.004.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "「惟於：溫清時，也只要此心純乎天理之極」及「此則非有學問思辨之功，將不免於毫釐千里之繆」是在指示學問思辨應用於何處，並勸人下這番工夫；並非在界定學習這一德目或義務是什麼。knowledge.learning／define 不如勸勉立場準確。",
+          "suggestion_zh": "將 knowledge.learning 的立場改為 recommend，與 ideal_or_exhortation 類型及本筆 self.cultivation／recommend 一致。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "chuanxilu.1.xu-ai-preface",
+      "what_zh": "徐愛稱許先生「和樂坦易、不事邊幅」的品格。這是人物德性的正面評價，依規範仍屬可抽取內容；宜保留徐愛對先生的評述範圍，不改寫成普遍命令。",
+      "quote": "先生明睿天授，然和樂坦易，不事邊幅。"
+    },
+    {
+      "segment_id": "chuanxilu.1.xu-ai-preface",
+      "what_zh": "徐愛也批評從遊門人聽教時得一遺二，只看外在表徵而捨棄重要實質。現有 preface.a 限於世人憑短暫接觸或傳聞臆斷先生之學，未涵蓋這個以門人片面領會為對象的批評；此規範意涵由「遺」「棄」及千里馬比喻讀出，宜標 interpretive。",
+      "quote": "從遊之士，聞先生之教，往往得一而遺二；見其牝牡驪黃而棄其所謂千里者。"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "chuanxilu.1.xu-ai-preface",
+      "problem_zh": "partial 的篩選結果可以保留，但 note_zh 以「稱頌先生……無行為指引，未抽」概括排除人物稱許，篩選標準偏窄。德性讚揚本身屬規範性內容；宜補記 virtue_description，並涵蓋對從遊門人得一遺二的批評。"
+    }
+  ]
+}

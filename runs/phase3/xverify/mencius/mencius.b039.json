@@ -1,0 +1,111 @@
+{
+  "batch_id": "mencius.b039",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b039.json",
+  "summary_zh": "八筆主張的主要意思及原文、朱注的歸屬大致忠實，兩段篩選皆正確。篡位主張把依上下文補出的先後條件標為 explicit，且類型偏強；另有概念對應、例證處理及適用條件的小問題。太甲悔過、處仁遷義而復歸的典範性內容未形成結構化主張。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5A.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "governance.ruler_virtue／define 不貼切。「天子能薦人於天，不能使天與之天下」談授位權限及推薦的限制，沒有界定統治者個人的德性。",
+          "suggestion_zh": "刪除 governance.ruler_virtue，保留直接對應本主張的政權正當性與授受概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.05.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "major",
+          "problem_zh": "原文是「夫然後之中國，踐天子位焉。而居堯之宮，逼堯之子，是篡也，非天與也」。主張補出的「在諸侯、訟獄者、謳歌者歸向他之前」是依前後文重建的反面假設，不是引文直接寫出的條件；support.note_zh 和 interpretation_status 已承認須解讀，principle.support 卻仍標 explicit，會使讀者誤認整個含條件的轉述都是直接原文。",
+          "suggestion_zh": "把 principle.support.status 改為 interpretive，補引「夫然後之中國，踐天子位焉」支持先後關係，保留〔〕與解讀說明；若保留 primary_text 層，說明這是依原文上下文作出的解讀。"
+        },
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "action_prohibition 比主張及引文更強。原文以「是篡也，非天與也」作負面定性，本筆也已用 condemn，並註明未明說可推廣為一般禁令。抽取規範要求這類譴責勿直接標為行為禁止。",
+          "suggestion_zh": "改為 other 或適合負面德性評價的類型，保留 condemn 及對假設情境的限定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.05.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "朱注「天下者，天下之天下，非一人之私有故也」說明天下不可由一人當私有物授受，沒有界定公共事務或公益本身；governance.public_good／define 把政權歸屬的論點對應成了較遠的概念。",
+          "suggestion_zh": "刪除 governance.public_good／define，以既有的 proposed:政權的正當性與授受 承載這個論點即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本筆結論是反對以傳子判定禹德衰，肯定「唐虞禪，夏後、殷、周繼，其義一也」；「莫之為而為者，天也；莫之致而至者，命也」則已作為前提收在 assumptions。wellbeing.fate／define 把前提中的天命說明當成結論本身的立場，也不是德性或義務的界定。",
+          "suggestion_zh": "刪除 wellbeing.fate／define；保留 assumptions 中的天命前提與政權授受的主題。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.06.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「天之所廢，必若桀紂者也」限定繼世君主被天廢棄的條件，沒有界定何謂暴君或暴政。governance.tyranny 的主題可相關，但 define 的方向不準確。",
+          "suggestion_zh": "刪除此項 define，保留對政權授受條件的分類；不要把必要條件改寫成暴君的定義。"
+        },
+        {
+          "field": "known_issues_zh[0]",
+          "severity": "minor",
+          "problem_zh": "註記一方面承認太甲、周公之事是「舉例說明……為何不有天下」，一方面斷言「原文沒有把它當成理由」，排除了例證在本段論證中的作用。原文以「周公之不有天下，猶益之於夏，伊尹之於殷也」明確連回結論；抽取規範也容許 exemplar 類理由。",
+          "suggestion_zh": "改為中性的「下文以太甲及周公之事例示此論點」，可在 justifications 以 exemplar 保留敘事；仍應避免由此另造普遍放逐君主的命令。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.06.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.06.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "本筆同時說「必有大惡如桀紂，則天乃廢之」和「但能嗣守先業，則天亦不廢之」，適用條件卻只填「世襲君主能嗣守先業」。這把後半句的不廢條件當成整筆前提，縮窄了前半句討論被廢者的範圍。",
+          "suggestion_zh": "整筆適用條件改為「繼世而有天下的情形」；將能嗣守先業保留為不廢分支的條件，並保持有大惡才廢的另一分支。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.5A.06",
+      "what_zh": "太甲由顛覆先王典刑，轉而悔過自新、處仁遷義、聽從伊尹教訓，遂復歸於亳，是本段用來說明繼世君主可以改過而復歸的典範性內容。現有 5A.06.c 只在註記略提悔過復歸，沒有保留處仁遷義及受教的規範內涵。宜以 narrative_example、解讀層級整理此改過事例，或納入相關主張的結構化例證；不可擴寫成所有被放逐君主悔過三年就必定復位的通則。",
+      "quote": "太甲顛覆湯之典刑，伊尹放之於桐。三年，太甲悔過，自怨自艾，於桐處仁遷義；三年，以聽伊尹之訓己也，復歸於亳。"
+    }
+  ],
+  "screening": []
+}

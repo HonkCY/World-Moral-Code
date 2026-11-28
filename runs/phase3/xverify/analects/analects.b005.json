@@ -1,0 +1,156 @@
+{
+  "batch_id": "analects.b005",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b005.json",
+  "summary_zh": "已逐筆核對十四項主張，並檢查六段原文及所附朱注的規範內容。主要問題為五項注釋讀法的說話者與發言模式仍錯歸原文人物，以及一項把譯文補充標為原文明示；另有概念或立場標籤不合清單邊界。未發現需新增的規範主張或篩選錯誤；3.23 的奏樂技藝說明保留 partial 且不抽取，尚屬合理。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.03.21.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.03.21.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注「故歷言此以深責之，欲使謹其後也」解讀孔子話語，reading.basis 已是 interpretation，但 speaker_zh 仍填孔子、mode 仍填 direct_teaching，把注釋者的規範解釋歸為原說話者的直接教導，違反注釋主張的說話者與模式規則。",
+          "suggestion_zh": "改為 speaker_zh「朱熹（含所引尹氏）」、mode「commentary」；孔子責備宰我的敘事保留在主張內容中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.22.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「管仲之器小哉」是對特定人物器量的負面評價，沒有要求效法聖賢或以理想人格為範本。self.exemplar 的清單邊界明確排除此類一般人物評價。",
+          "suggestion_zh": "移除 self.exemplar，改用貼合器量評價的 proposed: 概念並附提案；不要由朱注補入修身或王道的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.22.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆只轉述對管仲是否節儉的具體判斷：「管氏有三歸，官事不攝，焉得儉？」它沒有界定節儉本身是什麼；define 將對特定人物的評價標成德目的界定。",
+          "suggestion_zh": "可用 property.wealth_use 的 condemn 表示對其非儉的負面評價，並保留原有適用對象與不推廣為一般義務的註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.22.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「管氏而知禮，孰不知禮？」是在對比具體設置後否定管仲知禮。現有原則也是對管氏的判斷，沒有提出禮或知禮的構成性定義，define 與清單對一般評價、定性的排除規則不合。",
+          "suggestion_zh": "將 social.ritual_propriety 的立場改為 condemn，表達對管氏用禮的負面評價；保留 interpretive 及不擴張成一般等級義務的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.22.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "「不能正身修德以致主於王道」及「斥其奢」「斥其僭」是朱熹與所引諸家的解釋，不是本章孔子的原話；本筆卻把注釋讀法標成孔子的 direct_teaching。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子、蘇氏、楊氏）」、mode 改為「commentary」。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "self.exemplar 用於「器小」的譴責，仍未涉及效法理想人格；governance.loyalty_ruler／define 也把「致主於王道」的修德與輔政能力說成忠君之道的界定。引文沒有談忠誠，且清單將一般官吏能力與職責排除於忠君概念之外。",
+          "suggestion_zh": "保留 self.cultivation；可用 governance.officials 表達輔政才德，器量另用合適的 proposed: 概念；立場隨本筆對失德、器小的評價調整，避免憑空加上忠君定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.24.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "major",
+          "problem_zh": "原文只說「二三子，何患於喪乎？」；原則卻插入〔夫子失去職位〕，並自註此補語依譯文而來，整個原則仍標 explicit／primary_text。括號與註記不能讓原文未指明的所失內容變成原文明示；且本批另有朱注讀法專門處理「喪，謂失位去國」。",
+          "suggestion_zh": "原文主張刪去〔夫子失去職位〕，只說不必為「喪」憂慮，保留所指不明的註記；失位去國的解釋留在 clm.analects.03.24.b。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.24.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "「天必將使夫子得位設教，不久失位也」是朱注對封人之語的具體解釋。reading.basis 為 interpretation，speech_act 卻仍填儀封人／narrative_character_speech，混淆原文人物的發言與注釋者的解讀。",
+          "suggestion_zh": "改為 speaker_zh「朱熹」、mode「commentary」；在 principle 與 scope 繼續說明朱熹如何理解封人對從者的勸慰。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.25.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.03.25.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "得天下方式、德之「性之／反之」以及程子的時勢說，都出自朱注及所引程子；本筆卻將此注釋主張標為孔子的 direct_teaching，超出原文僅評「盡美／盡善」的發言歸屬。",
+          "suggestion_zh": "改為 speaker_zh「朱熹（含所引程子）」、mode「commentary」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.03.26.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.03.26.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.03.26.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.03.26.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆新增的理由「居上主於愛人，故以寬為本」及「既無其本」的解釋來自朱熹；reading.basis 為 interpretation，卻仍歸為孔子的 direct_teaching。",
+          "suggestion_zh": "改為 speaker_zh「朱熹」、mode「commentary」。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注「居上主於愛人，故以寬為本」談居上者的存心與德性，沒有提出養民、輕刑、薄斂等施政措施；governance.benevolent_rule 超過本筆引文，與概念清單對統治者個人德性的區分不合。",
+          "suggestion_zh": "保留 governance.ruler_virtue；如需另標「愛人」，可用 relationships.benevolence，移除 governance.benevolent_rule。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

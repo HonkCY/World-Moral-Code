@@ -1,0 +1,90 @@
+{
+  "batch_id": "mencius.b037",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b037.json",
+  "summary_zh": "八筆主張大致忠於原文，兩段篩選為 yes 均恰當；現有主張有三筆輕微問題，涉及「共」的轉述、求財概念的誤配、理想人格概念及引文涵蓋不足。另漏朱注所引程子以君主治理權解釋堯不告親的獨立讀法，這項理由與孟子所說「告焉則不得妻」不同。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5A.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "把「共為子職」轉述為「恭敬地盡為子的職分」，增加了原句未單獨表明的恭敬態度；此處「共」應按供奉、供盡子職理解，不宜直接當成「恭敬」的副詞。對「恝」及「於我何哉」的兩種讀法則已有適當保留。",
+          "suggestion_zh": "刪去「恭敬地」，改為「我盡力耕田，盡為人子的職分就夠了」，維持既有爭議標記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1].concept",
+          "severity": "minor",
+          "problem_zh": "「富有天下，而不足以解憂」比較財富與順親在舜心中的分量，沒有談財富可否追求或取得方式；property.wealth_acquisition 的概念邊界是求財之道，不能僅因出現「富」而套用。",
+          "suggestion_zh": "刪去 property.wealth_acquisition，保留 family.filial_piety 的 rank 即可。"
+        },
+        {
+          "field": "justifications[0].support.evidence",
+          "severity": "minor",
+          "problem_zh": "理由同時寫天下之士悅之、帝之二女、富有天下及貴為天子，引文卻只有「貴，人之所欲，貴為天子，而不足以解憂」，未涵蓋前三項。這些內容確在本段，並非捏造，但目前證據不足以核對整句。",
+          "suggestion_zh": "補上本段前三項的原文引文，或把這個理由縮至現有引文涵蓋的天子之貴。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5A.01.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5A.02.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子可欺以其方，難罔以非其道」描述君子受欺與否的情形，沒有以君子為效法範本；self.exemplar 的邊界明確排除僅描述君子特徵的句子。此外 define 用於界定德目或義務是什麼，本句不是在界定「效法聖賢」。",
+          "suggestion_zh": "刪去 self.exemplar／define，保留由「誠信而喜之，奚偽焉」支持的 self.sincerity／praise。"
+        },
+        {
+          "field": "justifications[0].support.evidence",
+          "severity": "minor",
+          "problem_zh": "類比理由說子產被校人所欺，但所引「子產曰『得其所哉！得其所哉！』」只呈現子產的反應，單憑此句看不出烹魚與欺騙。",
+          "suggestion_zh": "補引「校人烹之，反命曰」及校人自述「予既烹而食之」的相應原文，使類比理由可由所附證據核對。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.5A.02",
+      "what_zh": "朱熹所引程子另以君主治理的身分解釋堯嫁女而不告舜父母，並以官府治理民間私事類比。這增加了不同於孟子「告焉則不得妻」的理由與角色範圍，依注釋分層規則應建立詮釋紀錄及獨立注釋讀法主張，明確歸屬程子；不宜將其擴成君主可任意干涉一切私事的通則。",
+      "quote": "程子曰：「堯妻舜而不告者，以君治之而已，如今之官府治民之私者亦多。」"
+    }
+  ],
+  "screening": []
+}

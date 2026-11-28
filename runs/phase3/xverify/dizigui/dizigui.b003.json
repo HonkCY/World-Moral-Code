@@ -1,0 +1,112 @@
+{
+  "batch_id": "dizigui.b003",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/dizigui/dizigui.b003.json",
+  "summary_zh": "已逐筆核對 11 筆主張及全部 6 段，規範內容均有覆蓋，篩選均可維持 yes。兩筆將由負面後果或評價推導的義務標成直接明文，是主要問題；另有清單合併、條件範圍及個別欄位的次要問題。",
+  "claims": [
+    {
+      "claim_id": "clm.dizigui.7.01.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status / interpretation_status / claim_type / stances",
+          "severity": "major",
+          "problem_zh": "原文「不力行、但學文、長浮華、成何人」「但力行、不學文、任己見、昧理真」以後果與反問批評兩種偏失。轉述補出的兩個「不可」把這種批評整理成明確義務，support 卻標 explicit、整筆標 direct_textual_claim，並以 action_obligation 和 require 呈現；註記承認依文意補出，仍未在狀態與類型上區分推導出的要求和直接陳述的評價。",
+          "suggestion_zh": "保留兩者不可偏廢的整體讀法，但將推導出的規範標為 interpretive、reasonable_interpretation，類型改為 ideal_or_exhortation，立場依勸勉用 recommend；兩種偏廢的後果仍可保留為直接文本證據。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「成何人」是反問收束語，不是另述將發生的後果；目前把該反問也放入後果的 statement_zh，混入了抽取規範 4.1 明確排除的內容。",
+          "suggestion_zh": "後果只寫「不力行而只學文，會助長浮華」；反問的批評語氣如需保留，移入原則的評價表述或 known_issues_zh。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆已註明本段沒有說「力行」所行的是什麼；再加 self.cultivation require，把未明言的實踐對象固定成修身。原文直接支持的是學文與力行的關係，已有 proposed:學問與實踐的結合 表達。",
+          "suggestion_zh": "刪除 self.cultivation，保留學與行關係及學習的概念即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.dizigui.7.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.dizigui.7.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.dizigui.7.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.dizigui.7.03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.dizigui.7.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / 拆分",
+          "severity": "minor",
+          "problem_zh": "「房室清、牆壁淨、几案潔」是環境清潔，「筆硯正」是用具擺放；目前因同屬整潔而合併兩種可獨立遵守的行為，原文並未將它們界定為不可分的一個原則。",
+          "suggestion_zh": "至少將環境清潔與筆硯擺正拆成兩筆，分別使用 health.hygiene 與整理物品的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.dizigui.7.04.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status / interpretation_status / claim_type",
+          "severity": "major",
+          "problem_zh": "「墨磨偏、心不端、字不敬、心先病」直接陳述外在表現與內心毛病的關聯；本筆卻抽成「磨墨〔不可〕磨偏，寫字〔要〕恭敬」的 action_obligation，並標 explicit、direct_textual_claim。由否定評價推出兩個義務是解讀，尤其「心先病」是在說內心毛病在先，不能單靠補字把規範重構標為直接明文。",
+          "suggestion_zh": "將推導出的勸勉標為 interpretive、reasonable_interpretation，改用 ideal_or_exhortation；或將原則忠實寫成文本對磨墨偏、寫字不敬及其內心狀態的負面評價，使用 virtue_or_character。保留對「表示」和「先」的解讀註記。"
+        },
+        {
+          "field": "principle / 拆分",
+          "severity": "minor",
+          "problem_zh": "磨墨偏與寫字不敬各有對應的內心評價（「心不端」「心先病」），是兩個平行而可獨立理解的項目，現筆將兩項合併。",
+          "suggestion_zh": "拆成磨墨與寫字兩筆，各自連回其對應的內心評價，避免把兩組關聯混成共同理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.dizigui.7.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / scope.conditions_zh / 拆分",
+          "severity": "minor",
+          "problem_zh": "「列典籍、有定處、讀看畢、還原處」可作為固定位置與用畢歸位的一個連續做法；「雖有急、卷束齊」另要求急事中仍收束整齊，兩者不互為理由、後果或例外。合併後 scope 的「讀完之後」也不能涵蓋排列典籍有定處及急事中收齊的全部情境。",
+          "suggestion_zh": "將「即使有急事也要收束整齊」另立一筆，分別記錄歸位與急時收齊的條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.dizigui.7.05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.dizigui.7.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.dizigui.7.06.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

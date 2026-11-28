@@ -1,0 +1,104 @@
+{
+  "batch_id": "mencius.b007",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b007.json",
+  "summary_zh": "8 筆主張大致忠於原文，兩段的主要規範內容均有涵蓋，未見重大實義錯誤或重要漏抽。5 筆有輕微問題，主要是譴責與禁止的類型區分、概念邊界、清單合併，以及把評價性反問放成理由。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.1B.04.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "「不得而非其上者，非也」是對這種非議的負面評價；原則與 condemn 立場已準確保留此意，但 action_prohibition 把評價標成了禁止，類型偏強。",
+          "suggestion_zh": "改用 virtue_or_character 等評價性類型，保留 condemn 與「因不得樂而非議」的限縮。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p01.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「春省耕而補不足，秋省斂而助不給」談巡察與補助百姓的施政措施，未另談君主個人的修己、儉約等德性。governance.ruler_virtue 超出該概念清單對個人德性的邊界。",
+          "suggestion_zh": "刪除 governance.ruler_virtue，保留 governance.benevolent_rule praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "「今也不然」以下以先王對比當時「飢者弗食，勞者弗息」「方命虐民」的弊政，是譴責性陳述。本筆原則、condemn 立場與已列註記均如此處理，action_prohibition 卻將之標成禁止，與抽取規範對評價性主張的類型要求不合。",
+          "suggestion_zh": "改用 virtue_or_character 等評價性類型，保留 governance.tyranny condemn 及原有後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p02.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type/title_zh",
+          "severity": "minor",
+          "problem_zh": "「先王無流連之樂，荒亡之行。惟君所行也」以先王典範與當時弊行對照，配合「為諸侯憂」表達勸戒。action_prohibition 與標題「不可」比正文保留的譴責性陳述更強；原文並未直接制定禁止條款。",
+          "suggestion_zh": "改用評價性或勸勉性類型，標題改為「譴責流連荒亡」，與 condemn 立場一致。"
+        },
+        {
+          "field": "拆分",
+          "severity": "minor",
+          "problem_zh": "原文逐項區分「從流下而忘反」「從流上而忘反」「從獸無厭」「樂酒無厭」，各有獨立的行為與名稱。共同以「流連荒亡」概括、共同對比先王，尚不足以使四項成為不可分的單一行為原則；目前合併不符合清單原則上拆分的要求。",
+          "suggestion_zh": "按四項行為拆分主張，各自保留「忘反」或「無厭」條件，並共用先王對比與「為諸侯憂」的相關證據。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "mind.sensual_pleasure 的概念邊界是對感官享樂本身的評價；本段針對的卻是「忘反」「無厭」的耽溺，抽取自己的 known_issues_zh 也已明確作此限縮。此概念容易把針對過度享樂的譴責泛化為對感官享樂本身的譴責。",
+          "suggestion_zh": "移除 mind.sensual_pleasure，依拆分後各筆直接談到的行為選概念；節制方面可保留 mind.temperance，飲酒項則可用 consumption.alcohol 並明列「無厭」的限縮。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.04.p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「其詩曰：『畜君何尤？』畜君者，好君也」先引詩中「畜君有何過錯」的反問，再由孟子作正面解釋。「畜君何尤」本身是對行為的評價，未提供「為什麼約束君主就是愛君」的理由；放在 justifications 混淆了評價與理由。",
+          "suggestion_zh": "將詩的反問併入 principle 或註記作為相關評價，justifications 留空。"
+        },
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "「畜君者，好君也」把約束君主的行為肯定為愛君，是對特定事君行為的正面定性。依概念清單對 define 的限制，不宜僅因這種行為定性就標為 governance.loyalty_ruler define；praise 更貼近本句的肯定。",
+          "suggestion_zh": "把該立場改為 praise，保留原則對「畜君」的肯定。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}
