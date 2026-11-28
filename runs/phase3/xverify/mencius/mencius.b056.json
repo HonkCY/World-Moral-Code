@@ -1,0 +1,227 @@
+{
+  "batch_id": "mencius.b056",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b056.json",
+  "summary_zh": "已逐條核對18筆主張並檢查12段覆蓋；主要轉述大致忠實，兩筆概念立場卻將對虛偽或廢棄人倫的譴責，記成對正面德性或角色義務的譴責，構成方向錯誤。其餘問題主要是標籤不精確、評價句誤作直接禁令、重述或背景誤列理由，以及假設條件未明列；另漏掉第36章「居天下之廣居者」的理想人格意涵。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.7A.25.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文比較「孳孳為善」與「孳孳為利」的取向，並未把「利」限定為求取財富；known_issues_zh 也承認此點。property.wealth_acquisition 將較廣的求利取向縮成財富取得，標籤不夠準確。",
+          "suggestion_zh": "刪去 property.wealth_acquisition；保留能表達善、利取向對比的 meta.motivation，避免用財富概念代替原文未限定的「利」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.26.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.26.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.27.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.27.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "朱注「人能不以貧賤之故而動其心，則過人遠矣」是在評定這種人的德性高於他人，不是另說實踐後會發生什麼。將「遠過於人」再列為後果，重複了 principle 中的德性評價，屬規範 4.1 所排除的定性式後果。",
+          "suggestion_zh": "保留 principle 的「就遠遠超過別人」，刪除這筆 claimed_consequences。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.28.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「柳下惠不以三公易其介」直接稱述其不改操守，未另提出效法聖賢的要求。self.integrity praise 已貼合內容；依概念邊界，再加 self.exemplar praise 把具體德性描述擴成效法主張。",
+          "suggestion_zh": "保留 self.integrity praise，刪去 self.exemplar；narrative_example 與既有推廣程度註記可以保留。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.29.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.30.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances / principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文「堯舜，性之也；湯武，身之也；五霸，假之也」區分三種情形，這筆 principle 也只是描述三者；沒有具體說明何者高於何者。known_issues_zh 已承認排序是推讀，interpretation_status 也標 contested，卻仍用 value_ranking、兩個 rank 及整體 explicit，沒有把原句與有爭議的排序讀法分清。",
+          "suggestion_zh": "若維持中性的三類描述，改用 virtue_or_character 並取消未在 principle 中交代的 rank；若保留排序，明寫比較內容及其不確定處，相關 support 改為 interpretive 或 contested。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.30.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "major",
+          "problem_zh": "朱注批評的是「假借仁義之名，以求濟其貪慾之私」和「竊其名」，即表裡不一的借名濟私；self.integrity 的定義卻是言行一致、表裡如一。標 self.integrity condemn 會把譴責方向倒轉成反對操守一致。另外，self.sincerity require 也把負面評價改成了未直接提出的義務。",
+          "suggestion_zh": "刪除 self.integrity condemn；可用 speech.deception condemn、mind.greed condemn 表達朱注明確批評的借名與貪欲。勿從譴責虛偽另補普遍的誠意義務。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.31.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「有伊尹之志，則可；無伊尹之志，則篡也」界定的是放逐不賢君主何時可行，並未界定何謂忠君。governance.tyranny permit 能承載這項條件式允許；governance.loyalty_ruler define 則添加了原文沒有的德目定義。",
+          "suggestion_zh": "刪去 governance.loyalty_ruler define，保留帶有既有條件範圍的 governance.tyranny permit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.32.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「君子對國君與子弟的貢獻，就是最大的『不素餐』」是在重述 principle 的評價結論；所引「孰大於是」也是原論證的反問收束，不是另一項理由。真正支撐不屬素餐的是前文安富尊榮、孝弟忠信的貢獻。",
+          "suggestion_zh": "刪去此筆反問式理由，或改以國君任用及子弟跟從所帶來的具體貢獻說明不耕而食的根據。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文為君子不耕而食辯護，沒有界定某種職業責任的內容；work.professional_duty define 不符合 define 僅用於界定德性或義務的限制。",
+          "suggestion_zh": "保留 work.livelihood permit，刪去 work.professional_duty define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.33.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.7A.33.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "「殺一無罪，非仁也」直接作出不合仁的評價；principle 及 life.killing_humans condemn 也採此讀法。action_prohibition 卻把評價提升成直接禁令，與內容及既有立場不一致。",
+          "suggestion_zh": "改用 virtue_or_character，保留殺害無罪者不合仁的評價與對仁的界定。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以此說明什麼不合於仁」只描述本句的界定作用，同一引文已是 principle 本身，沒有提供另一步理由。",
+          "suggestion_zh": "刪除此筆結構說明，justifications 留空。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.33.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "「非其有而取之，非義也」直接評定此種取物不合義；principle 與 property.theft condemn 忠實保留評價，action_prohibition 則把它改成直接禁令。",
+          "suggestion_zh": "改用 virtue_or_character，保留對取非己有之物的負面評價。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以此說明什麼不合於義」是對 principle 的結構說明與重述，不是支持它的獨立理由。",
+          "suggestion_zh": "刪除此筆，justifications 留空。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.34.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以反問否定以小節推信大節」重述了 principle 的結論，並只說明反問句的作用。所引「以其小者信其大者，奚可哉」沒有再提供一項理由，屬規範 4.1 所排除的反問收束／結構說明。",
+          "suggestion_zh": "刪除此筆；如保留理由，應據原文說明不受非義之利僅屬小節，而親戚、君臣、上下的關係更為重大，不要把反問本身當理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.34.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "major",
+          "problem_zh": "原文譴責的是「亡親戚、君臣、上下」，不是親族優先、角色義務或為臣之道本身。social.roles condemn 及 governance.loyalty_ruler condemn 會把反對廢棄關係記成反對維繫關係，方向倒轉；family.kin_priority 另涉及親疏優先的比較，本句沒有作此比較。",
+          "suggestion_zh": "刪除上述 condemn 配對；可用 social.roles require 表達須維繫這些關係的讀法，並將間接規範標 interpretive；若要保留 condemn，須用明指「廢棄人倫關係」的 proposed 概念並依規範附提案。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.35.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以假設案例（天子之父殺人）說明」及所引「瞽瞍殺人，則如之何」只是提問的情境，並未說明為何應拘捕或為何舜不能禁止。本筆將說話背景列作理由；原文給的理由另是「夫有所受之也」，已列於下一項。",
+          "suggestion_zh": "刪去 justifications[0]，將案例保留在 principle／scope，保留「有所受之」那筆實際理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.7A.35.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "本筆依賴「舜為天子，皋陶為士，瞽瞍殺人」且皋陶應拘捕、舜不得禁止的假設，卻把 conditions_zh 留空；principle 僅以「〔在上述情形下〕」回指另一筆，不能獨立呈現適用條件。",
+          "suggestion_zh": "在 principle 或 scope 明寫舜為天子、父親殺人而司法官應拘捕的假設；addressees_zh 可記桃應，勿把案例推廣為所有子女的一般許可。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以假設案例說明舜的抉擇」是篇章結構說明，所引「然則舜如之何」只是問舜會如何做，並非支持其抉擇的理由。",
+          "suggestion_zh": "刪除這筆理由，將假設情境寫入 scope。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.7A.36",
+      "what_zh": "「況居天下之廣居者乎」將所居影響氣象的論述推及一種更受推重的人格處境，具有理想人格／德性養成的規範意涵，不能只因沒有命令句而略去。可抽為對「居天下之廣居者」之氣象的推重，標 reasonable_interpretation；保留「廣居」原詞，不擅補本段未明說的具體修養方法。",
+      "quote": "王子宮室、車馬、衣服多與人同，而王子若彼者，其居使之然也；況居天下之廣居者乎？"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "mencius.7A.36",
+      "problem_zh": "partial 可以保留，但「無明確行為指引，不抽」把篩選標準收窄成必須有直接指令；規範明定理想人格、德性讚揚也應抽取。本段「況居天下之廣居者乎」的推重不只是關於王子地位的純敘事，應補一筆有解讀標記的主張。"
+    }
+  ]
+}

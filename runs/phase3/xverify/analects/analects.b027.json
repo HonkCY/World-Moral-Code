@@ -1,0 +1,121 @@
+{
+  "batch_id": "analects.b027",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b027.json",
+  "summary_zh": "11 筆主張的原則大致忠實，原文與注釋也大多分開；個別注釋主張的說話者、立場標籤及問句轉述仍需修正。六段皆已涵蓋主要原文內容，但漏了四處會增加理由、後果或規範要求的注釋讀法，不能僅以註記代替抽取。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.14.42.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.42.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "這筆依朱熹的「聖人心同天地……不能一日忘也」等注語立論，說話者卻標成「孔子（朱熹詮釋）」。抽取規範要求注釋讀法的說話者標注釋者；目前雖有括注，欄位主體仍不準確。",
+          "suggestion_zh": "改為「朱熹」，保留 commentary 模式與注釋層級。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.43.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.43.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.44.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.45.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.45.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.45.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "「修己以敬」已盡、安人是「自然及物」以及使子路「反求諸近」都是本筆所依的朱熹注語，說話者應是朱熹，不能以「孔子（朱熹詮釋）」作為注釋主張的說話者。",
+          "suggestion_zh": "改為「朱熹」，保留 commentary 模式。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.46.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.14.47.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "開頭把或人的「益者與？」寫成問童子「是否求進益」，混入了孔子回答中的「求」字。問句問的是有無進益，回答才區分求益與欲速成；兩者不宜提前合併。",
+          "suggestion_zh": "改為「有人問闕黨童子是否有所進益」，保留孔子答語中的「求進益」。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「非求益者也，欲速成者也」是在評斷這名童子的志向，並非界定學習或學習義務是什麼；knowledge.learning 的 define 不符合本體對 define 的限制。",
+          "suggestion_zh": "刪除此 define 標籤；若要標出對急於求成的貶抑，另選有直接文本依據的概念與立場，並保留解讀性標示。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.14.47.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「蓋所以抑而教之，非寵而異之也」解釋孔子使童子傳命的用意，沒有界定教導是什麼，knowledge.teaching 的 define 過度。此外，「童子當隅坐隨行」及「習揖遜之容」是具體儀節，本體中的 social.etiquette 比 social.ritual_propriety 更精確。",
+          "suggestion_zh": "刪除 knowledge.teaching define，將具體坐次、行列與儀容要求標為 social.etiquette require；保留有依據的敬長要求。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.14.44",
+      "what_zh": "朱注所引謝氏以禮通達、名分確定解釋人民容易役使，新增了原文沒有的理由。現有原文主張只在 known_issues_zh 提到這點，未另立依謝氏讀法的注釋主張；應另立主張並附此理由，不可直接補入原文主張。",
+      "quote": "謝氏曰「禮達而分定，故民易使。」"
+    },
+    {
+      "segment_id": "analects.14.45",
+      "what_zh": "朱熹說聖人仍憂慮是否有任何事物未得其所，並否定自認治理已經足夠的態度。這是對聖人存心的規範性限制，現有 14.45.c 只涵蓋三層答語的關係與使子路反求切近之意，沒有涵蓋此項。",
+      "quote": "蓋聖人之心無窮，世雖極治，然豈能必知四海之內，果無一物不得其所哉？故堯舜猶以安百姓為病。若曰吾治已足，則非所以為聖人矣。"
+    },
+    {
+      "segment_id": "analects.14.45",
+      "what_zh": "朱注所引程子以篤恭修己、上下一於恭敬連到天下平、天地位、萬物育等後果，新增原文沒有的因果與宇宙秩序說明。14.45.c 的 known_issues_zh 明言未納入，但仍應另立「朱熹（引程子）」的注釋讀法，將相關後果依原句整理，不能當作孔子的原文主張。",
+      "quote": "君子修己以安百姓，篤恭而天下平。惟上下一於恭敬，則天地自位，萬物自育，氣無不和，而四靈畢至矣。"
+    },
+    {
+      "segment_id": "analects.14.46",
+      "what_zh": "朱熹把責原壤為賊的根據解作一生無善狀而久生只會敗常亂俗，新增了社會危害的理由。現有 14.46.a 只在註記交代「賊」為害人之名，未抽取這個理由；應另立朱熹讀法並與原文主張相連，保留其針對原壤一生行狀的範圍。",
+      "quote": "以其自幼至長，無一善狀，而久生於世，徒足以敗常亂俗，則是賊而已矣。"
+    }
+  ],
+  "screening": []
+}

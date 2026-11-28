@@ -1,0 +1,434 @@
+{
+  "batch_id": "avot.b009",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/avot/avot.b009.json",
+  "summary_zh": "已逐筆對照希伯來原文檢查全部 65 筆主張，並檢查八段的規範性內容與篩選；未發現尚未涵蓋的獨立教導，篩選結果可接受。判定 51 筆無問題、12 筆輕微問題、2 筆重大問題；重大問題是把有爭議的命令形式當作直接後果，以及為報酬添加不受原文支持的條件，輕微問題主要涉及概念對應、類型、中文可讀性與重複欄位。",
+  "claims": [
+    {
+      "claim_id": "clm.avot.6.01.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[2].support.status",
+          "severity": "major",
+          "problem_zh": "引文「וֶהֱוֵי צָנוּעַ וְאֶרֶךְ רוּחַ, וּמוֹחֵל עַל עֶלְבּוֹנוֹ」中的 הֱוֵי 是第二人稱命令形式。把這一部分寫成「他也成為……」的第三人稱後果，需要依上下文作解讀；本筆 known_issues_zh 已承認命令讀法，卻仍將整個後果標為 explicit，未保留此處規範形式與歸屬的爭議。",
+          "suggestion_zh": "把這一部分的 support.status 改為 contested 或 interpretive，並使 interpretation_status 反映爭議；將沒有爭議的品格後果與這一部分分開。若採命令讀法，將謙遜、恆忍及寬恕所受侮辱記為對讀者的勸勉，勿記成研習必然造成的後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「צָרִיךְ לִנְהוֹג בּוֹ כָבוֹד」要求尊敬曾教自己的人。relationships.teachers 已直接涵蓋此義；ontology-list 明定 relationships.respect 不包括對師長的恭敬，並列兩者跨越了該概念的邊界。",
+          "suggestion_zh": "保留 relationships.teachers require，刪除 relationships.respect require。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「וְאֵין כָּבוֹד אֶלָּא תוֹרָה」「וְאֵין טוֹב אֶלָּא תוֹרָה」稱許或指認的是妥拉，不是研讀妥拉這項行為；knowledge.scripture_study 把評價對象換成了研讀。",
+          "suggestion_zh": "使用能涵蓋經典本身受到尊崇的 worship.scripture praise，或提出更切合妥拉之價值的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.05.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "「יוֹתֵר מִלִּמּוּדְךָ עֲשֵׂה」直接要求做得多於所學，יוֹתֵר 比較的是所行與所學的量。將其標為 value_ranking、knowledge.learning rank，先行採取了「實行比學問更重要」的價值解讀；本筆註記也承認這不是唯一讀法。",
+          "suggestion_zh": "按直接勸勉採 ideal_or_exhortation 等類型；不要把量的比較直接標為價值高下。若保留價值排序讀法，須明標為詮釋並保留另一讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.05.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "major",
+          "problem_zh": "「וְנֶאֱמָן הוּא בַּעַל מְלַאכְתְּךָ שֶׁיְּשַׁלֵּם לְךָ שְׂכַר פְּעֻלָּתֶךָ」保證工作的主人會付勞作的報酬，沒有說報酬以「不渴慕君王筵席」為條件。把它接在本項禁止之下並標 if_followed，製造了原文沒有的條件關係。",
+          "suggestion_zh": "將雇主可信、會付勞作報酬作為不必羨慕君王筵席的勸誡理由；若保留後果形式，須把條件限於勞作，勿寫成遵守本項禁止的結果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「גְּדוֹלָה תוֹרָה יוֹתֵר מִן הַכְּהֻנָּה וּמִן הַמַּלְכוּת」比較的是妥拉、祭司職與王權。knowledge.scripture_study rank 將妥拉換成研讀行為；原則與 known_issues_zh 雖已保留原文，概念標籤仍沿用了較窄的讀法。",
+          "suggestion_zh": "將 knowledge.scripture_study 換成涵蓋妥拉本身價值的概念，例如 worship.scripture，保留 rank。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "title_zh / principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "把「בַּעֲרִיכַת שְׂפָתַיִם」逐詞寫成「嘴唇的排列」，在中文中不能清楚表達所列的言語或口述實踐。可能讀法只放在註記，主張本身難以單獨讀懂。",
+          "suggestion_zh": "在主張中用清楚的詮釋性轉述，例如「有條理地口述〔所學〕」，標 interpretive 並保留其他讀法；不確定時直接說明此詞義待定，勿以生硬直譯代替可理解的內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.i",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.j",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.k",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.l",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.m",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.n",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.o",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.p",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.q",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.r",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.s",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.t",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.u",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.v",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.w",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.x",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.y",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.z",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.aa",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ab",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ac",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ad",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ae",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.af",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「אָהוּב」表示被愛、蒙愛；它不直接表示名譽或榮辱。social.reputation 將人際或宗教上的被愛狀態改成聲譽，known_issues_zh 的整理者歸類不足以提供此概念的字面依據。",
+          "suggestion_zh": "採用切合「蒙愛／受人愛戴」的概念，必要時提出新概念；保留被誰所愛未明的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.ag",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ah",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ai",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「אוֹהֵב אֶת הַצְּדָקוֹת」稱許愛義行；沒有把某德說成一切德的根本，也沒有論述德性的總體。self.core_virtue 的邊界明確排除個別德目的一般讚揚。",
+          "suggestion_zh": "依所採讀法提出「喜愛義行」等較貼切的概念；若另採施捨讀法，須標明詮釋，不可用核心德目概念代替。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.aj",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ak",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.al",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.am",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.an",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「וְאֵינוֹ שָׂמֵחַ בְּהוֹרָאָה」直接談不以作出律法裁決為樂，未說原因是謙遜。self.humility 把一種可能動機當成主張直接談到的德性；本筆註記也承認原因未明。",
+          "suggestion_zh": "使用直接描述作律法裁決之態度的概念，必要時提出新概念；不要僅憑可能動機標謙遜。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.ao",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ap",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.aq",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ar",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.as",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.at",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.au",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.av",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.aw",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「וְהַלּוֹמֵד עַל מְנָת לַעֲשׂוֹת」說為實行而學，重點是學習目的。它沒有直接論述言行一致、表裡如一或處境改變下的操守，額外的 self.integrity 標籤超出該概念的界定。",
+          "suggestion_zh": "保留 knowledge.learning recommend；如需呈現實踐目的，可提出「為實踐而學」的概念，刪除 self.integrity。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.06.ax",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.ay",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.avot.6.06.az",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「וְהָאוֹמֵר דָּבָר בְּשֵׁם אוֹמְרוֹ」要求引述時交代原說者。speech.truthfulness 是言語與事實或內心一致，不能精確表達註明言論來源的要求；引述一段話並註明來源，不等於判斷那段話本身為真。",
+          "suggestion_zh": "提出「引述註明原說者／言論出處」的專門概念，避免以一般誠實言語取代來源歸屬規範。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0] / claimed_consequences[1]",
+          "severity": "minor",
+          "problem_zh": "前兩項後果把 principle 已完整表達的「今世與來世賜生命給遵行者」拆開重述，沒有補充新的後果內容。extract-guide 4.1 明定不把主張本身的重述再填成後果。",
+          "suggestion_zh": "保留「妥拉為大、稱許遵行」作原則，將今世與來世生命留在後果；或保留現有原則並刪除這兩項重複欄位。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.avot.6.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本段的評價是「נָאֶה לַצַּדִּיקִים וְנָאֶה לָעוֹלָם」，並列美貌、力量、財富、尊榮、智慧、年老、白髮與兒子；未談幸福或好的生活，wellbeing.happiness 缺乏直接依據。末尾說這些特質見於拉比與其子，也沒有直接要求效法他們，self.exemplar 容易把例證變成效法規範。",
+          "suggestion_zh": "以本段直接談到的尊榮等概念，或提出「義人與世間福分的相稱性」概念；保留拉比與其子的例證，但不要據此加上幸福或效法的概念。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

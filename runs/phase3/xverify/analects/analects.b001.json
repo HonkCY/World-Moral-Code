@@ -1,0 +1,735 @@
+{
+  "batch_id": "analects.b001",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b001.json",
+  "summary_zh": "十四段的原文規範內容大致都有收入，篩選未見錯把規範段落標為 no。二十筆注釋主張全數誤用經文人物的 speaker 與 speech_act.mode，另有「學則不固」的明示狀態不當；其餘問題主要是概念對應、後果重複及注釋規範內容的遺漏。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.01.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「人不知而不慍，不亦君子乎」稱許不慍的品格，沒有要求效法某個理想人物；self.exemplar 不符合概念清單所訂的效法邊界。",
+          "suggestion_zh": "刪除 self.exemplar，保留 mind.anger discourage，或用貼合不慍品格的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.01.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「學之為言效也。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子、謝氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.01.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「朋，同類也。自遠方來，則近者可知。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「以善及人，而信從者眾，故可樂」已完整寫在 principle，再將同一句的可樂列為後果，是規範 4.1 所提醒的重複。",
+          "suggestion_zh": "將 principle 聚焦於以善及人，把信從者眾、可樂放在後果；或保留現有 principle 而移除重複欄位。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.01.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「慍，含怒意。君子，成德之名。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引尹氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「惟成德者能之」在描述成德者的條件，並未要求效法人物；self.exemplar define 不合此概念的邊界。",
+          "suggestion_zh": "移除 self.exemplar；可依「德之所以成」使用 self.cultivation，並保留不慍的具體概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君子務本」直接談致力根本，沒有另提出效法理想人物的要求；self.exemplar praise 過於泛化。",
+          "suggestion_zh": "保留 self.cultivation recommend，刪除 self.exemplar。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.02.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「為仁，猶曰行仁。」），speech_act 卻把說話者寫成有子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列了四個立場，超過抽取規範明訂的每筆 1–3 個。",
+          "suggestion_zh": "依本筆核心規範保留最多三個最直接的概念；若有獨立原則，依最小單位拆分。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.03.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「好其言，善其色；致飾於外，務以悅人」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "「吾日三省吾身」以下是曾子自述的反省標準；本筆將它改寫成「要」，且 interpretation_status 已標 reasonable_interpretation，support.status 卻仍標 explicit，標示不一致。",
+          "suggestion_zh": "改用 interpretive，或將 principle 改為曾子以忠／信自省的自述，不直接向一般人發出要求。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.04.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "「吾日三省吾身」以下是曾子自述的反省標準；本筆將它改寫成「要」，且 interpretation_status 已標 reasonable_interpretation，support.status 卻仍標 explicit，標示不一致。",
+          "suggestion_zh": "改用 interpretive，或將 principle 改為曾子以忠／信自省的自述，不直接向一般人發出要求。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「與朋友交而不信乎」談可信、誠信，沒有明確的承諾或約定；直接標 speech.promises 將「信」收窄成履行承諾，違反概念清單對「信」的限制。",
+          "suggestion_zh": "刪除 speech.promises；視語境保留友誼、統治者德性，或採誠實可信的概念；轉述也避免只用守諾義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.04.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.04.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「曾子以此三者日省其身，有則改之，無則加勉」），speech_act 卻把說話者寫成曾子、mode 寫成 narrative_example，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「可謂得為學之本矣」是在評定曾子的自治，並未另外提出應如此自省的理由；目前把這項評價列成理由。",
+          "suggestion_zh": "把「得為學之本」併入 principle 的評價或註記，移除這筆 justification。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「敬事而信」談可信、誠信，沒有明確的承諾或約定；直接標 speech.promises 將「信」收窄成履行承諾，違反概念清單對「信」的限制。",
+          "suggestion_zh": "刪除 speech.promises；視語境保留友誼、統治者德性，或採誠實可信的概念；轉述也避免只用守諾義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.05.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.05.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.05.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.05.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「敬者，主一無適之謂。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子、楊氏、胡氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列了四個立場，超過抽取規範明訂的每筆 1–3 個。",
+          "suggestion_zh": "依本筆核心規範保留最多三個最直接的概念；若有獨立原則，依最小單位拆分。"
+        },
+        {
+          "field": "justifications[1]",
+          "severity": "minor",
+          "problem_zh": "「敬事而信，以身先之也」是把敬事而信說成以身作則，屬行為的說明，沒有單獨交代為何應如此。",
+          "suggestion_zh": "將以身作則併入 principle 或註記；除非引出文本另有的理由，否則不列為 justification。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.06.h",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「德行，本也。文藝，末也。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子、尹氏、洪氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "claimed_consequences[1]",
+          "severity": "minor",
+          "problem_zh": "「不修其職而先文，非為己之學也」是對這種學習的定性，並非違反後發生的結果。",
+          "suggestion_zh": "將「非為己之學」移入 principle 或 known_issues_zh，移除這筆後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「賢賢」及朱注「賢人之賢」談尊重、愛好賢德，並沒有說要模仿賢人的行為；self.exemplar rank 混同尊賢與效法。",
+          "suggestion_zh": "改用適合尊賢的概念，必要時提出新概念；不要以 self.exemplar 代替對賢德的尊重。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.07.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.07.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「與朋友交言而有信」談可信、誠信，沒有明確的承諾或約定；直接標 speech.promises 將「信」收窄成履行承諾，違反概念清單對「信」的限制。",
+          "suggestion_zh": "刪除 speech.promises；視語境保留友誼、統治者德性，或採誠實可信的概念；轉述也避免只用守諾義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.07.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「雖曰未學，吾必謂之學矣」是把能行四事者判作已學，與對「好學」這一德性的界定不同；define 把此人物評定直接當成德目定義。",
+          "suggestion_zh": "保留子夏的評定，避免把它標成德性定義；選擇能表示人倫實踐受肯定的概念與立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.07.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「四者皆人倫之大者，而行之必盡其誠，學求如是而已。」），speech_act 卻把說話者寫成子夏、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引游氏、吳氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.07.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「賢人之賢，而易其好色之心，好善有誠也。」），speech_act 卻把說話者寫成子夏、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「賢賢」及朱注「賢人之賢」談尊重、愛好賢德，並沒有說要模仿賢人的行為；self.exemplar rank 混同尊賢與效法。",
+          "suggestion_zh": "改用適合尊賢的概念，必要時提出新概念；不要以 self.exemplar 代替對賢德的尊重。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.08.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "major",
+          "problem_zh": "principle 包含「所學也不牢固」，卻整筆標 explicit／primary_text；本筆自己承認「學則不固」有「所學不牢固」與「學而不固陋」兩種讀法，且第二項後果也將所選讀法標為 translation／interpretive。註記沒有消除原則欄位的層級矛盾。",
+          "suggestion_zh": "將原則中「學則不固」的所選讀法標為 interpretive，並按採用的依據標示層級；保留 contested 及另一讀法，勿把整句標成無歧義的 explicit。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「不重則不威，學則不固」以品格及後果勸重，並未直接發出禮儀義務；social.etiquette require 把分量和範圍都寫得較強。",
+          "suggestion_zh": "使用貼合持重品格的概念及 praise／recommend，或提出持重概念，保留文本所述後果。"
+        },
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「不莊重就沒有威嚴、所學不牢固」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.08.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「無友不如己者」及其注釋直接限制擇友對象；概念清單已把交往對象的選擇歸 community.association。",
+          "suggestion_zh": "將 relationships.friendship 改為 community.association，保留 prohibit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.08.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.08.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「故學者必以是為主焉。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列了四個立場，超過抽取規範明訂的每筆 1–3 個。",
+          "suggestion_zh": "依本筆核心規範保留最多三個最直接的概念；若有獨立原則，依最小單位拆分。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.08.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「無、毋通，禁止辭也。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「無友不如己者」及其注釋直接限制擇友對象；概念清單已把交往對象的選擇歸 community.association。",
+          "suggestion_zh": "將 relationships.friendship 改為 community.association，保留 prohibit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.08.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「故有過則當速改，不可畏難而苟安也。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子、游氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.08.h",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「重，厚重。威，威嚴。固，堅固也。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "朱注以「厚重」對比「輕乎外」，本筆直接描述不厚重的後果；social.etiquette require 未準確表示持重的品格讚許。",
+          "suggestion_zh": "改用持重品格的概念及 praise／recommend，避免把它寫成具體儀節的要求。"
+        },
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「不厚重就沒有威嚴、所學不堅固」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「民德歸厚」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.09.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「慎終者，喪盡其禮。追遠者，祭盡其誠。」），speech_act 卻把說話者寫成曾子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「下民受感化而德歸厚」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列了四個立場，超過抽取規範明訂的每筆 1–3 個。",
+          "suggestion_zh": "依本筆核心規範保留最多三個最直接的概念；若有獨立原則，依最小單位拆分。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「儉」本身沒有指明飲食、享樂或欲望節制；mind.temperance 的具體欲望義由解釋帶入。self.exemplar 也要求有以人物為效法範本的內容，本筆卻明確說原文只描述孔子、一般效法是推廣。",
+          "suggestion_zh": "移除缺乏直接依據的 mind.temperance、self.exemplar，依原文五德選概念；需要效法立場時留給明說「學者所當…勉學」的朱注主張。"
+        },
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「溫、良、恭、儉、讓」是五種可獨立理解的品格，目前整組只列一筆，難以分別保留溫與良等德性的分類。原文共同說「以得之」，不等於五德不可分。",
+          "suggestion_zh": "按清單拆分規則分別記錄五德，共用得聞其政的語境與支持；避免把其中一德的概念套到整組。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.10.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「言夫子未嘗求之，但其德容如是，故時君敬信，自以其政就而問之耳」），speech_act 卻把說話者寫成子貢、mode 寫成 narrative_character_speech，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引謝氏、張敬夫）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.11.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "「父在，觀其志；父沒，觀其行」對觀人者說明觀察方法；「三年無改於父之道」才評定為人子者。整筆 scope 只寫「為人子者」，混合了觀察者與被評定者。",
+          "suggestion_zh": "把觀人的方法與孝的判準拆開，或至少分別說明觀察者、被觀察者及各自條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.11.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「父在，子不得自專，而志則可知。父沒，然後其行可見。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引尹氏、游氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.12.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.12.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「和者，從容不迫之意。」），speech_act 卻把說話者寫成有子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引程子、范氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本筆明確依朱注將「和」釋為「從容不迫」，卻仍標 social.harmony define；從容不迫與人際、社會和諧並不相同。",
+          "suggestion_zh": "移除 social.harmony，保留禮與中正的概念；若要標記從容，使用準確的新概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.13.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「言可復」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.13.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「遠恥辱」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.13.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "「亦可宗」已是 principle 的內容，後果欄位再次逐項重述；應依規範 4.1 避免把同一陳述重複收錄。",
+          "suggestion_zh": "將 principle 聚焦於行為或標準、後果集中放入 claimed_consequences；或保留原則完整轉述並刪除重複後果，勿增補原文沒有的因果。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「亦可宗」說的是所依之人可被尊奉的資格／可行性，不是依靠他之後會發生的人際結果。",
+          "suggestion_zh": "保留在原則或條件中，移除作為行為後果的記錄。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.13.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「言約信而合其宜，則言必可踐矣。」），speech_act 卻把說話者寫成有子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.14.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.14.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.14.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.14.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.14.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.14.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注讀法（如「然猶不敢自是，而必就有道之人，以正其是非，則可謂好學矣。」），speech_act 卻把說話者寫成孔子、mode 寫成 direct_teaching，把注釋者的規範判斷歸給經文人物；與 reading.basis 及證據層級矛盾。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（含所引尹氏）」，mode 改為 commentary；各要素中仍保留所引注家的具體歸屬。"
+        },
+        {
+          "field": "claimed_consequences[1]",
+          "severity": "minor",
+          "problem_zh": "「其流至於無父、無君」可以記為所引尹氏主張的流弊；但「謂之好學可乎」是反問評定，不是另一項後果，目前一起放進後果欄位。",
+          "suggestion_zh": "後果只保留尹氏所說的流弊，將不能稱為好學的反問評價移入原則或註記。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.01.01",
+      "what_zh": "朱注所引程子把由內在喜悅而來的樂，作為足以稱君子的條件；現有注釋主張未收入這一人格標準。應另以注釋層記錄，不歸給孔子。",
+      "quote": "樂由說而後得，非樂不足以語君子。"
+    },
+    {
+      "segment_id": "analects.01.02",
+      "what_zh": "朱熹對仁的界定「愛之理，心之德」只出現在 interpretation 紀錄，沒有成為主張中的規範內容；現有主張主要記性用、行仁與孝弟的關係。應補注釋層的仁之界定。",
+      "quote": "仁者，愛之理，心之德也。"
+    },
+    {
+      "segment_id": "analects.01.03",
+      "what_zh": "朱注所引程子提出由辨識巧言令色非仁而認識仁的德性辨識方法，現有兩筆只記巧言者少仁／無仁及戒惕，未收入這項注釋層的倫理認識主張。",
+      "quote": "知巧言令色之非仁，則知仁矣。"
+    },
+    {
+      "segment_id": "analects.01.04",
+      "what_zh": "朱注所引謝氏勸學者對尚存的曾子嘉言善行盡心；這是明確的學習勸勉，現有注釋主張只記日省與忠信為本。",
+      "quote": "其倖存而未泯者，學者其可不盡心乎？"
+    },
+    {
+      "segment_id": "analects.01.08",
+      "what_zh": "朱注所引游氏要求以勝過自己者輔助學習，並說威重為質而以學成之；「以勝己者輔之」比僅禁交不如己者更進一步，現有注釋主張未記這一選友標準。",
+      "quote": "君子之道，以威重為質，而學以成之。學之道，必以忠信為主，而以勝己者輔之。"
+    },
+    {
+      "segment_id": "analects.01.14",
+      "what_zh": "朱熹以志向另有所存、無暇顧及安飽解釋不求安飽，增加了經文沒有的理由。目前僅放在原文主張的 known_issues_zh，依規範 6.1 應另立注釋讀法主張並連結。",
+      "quote": "不求安飽者，志有在而不暇及也。"
+    }
+  ],
+  "screening": []
+}

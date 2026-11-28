@@ -1,0 +1,295 @@
+{
+  "batch_id": "mencius.b033",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b033.json",
+  "summary_zh": "逐條核對22筆主張及17段原文與所附朱注。主要問題是三有禮主張把注釋補義納入原文層；其餘多為概念與立場次優、理由或後果重複及結構化對象不一致。原文主要規範已覆蓋，但六段朱注新增的時機、方法、動機或義務尚缺獨立注釋讀法；篩選無須調整。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.4B.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君子平其政，行辟人可也」允許為政者在平政條件下令行人迴避，沒有界定統治者的個人德性。governance.ruler_virtue／define 混淆施政條件與個人德性。",
+          "suggestion_zh": "保留與出行身分待遇相應的 social.hierarchy／permit，刪除第二個立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.03.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "major",
+          "problem_zh": "原文只說「又先於其所往」，「〔為他稱道〕」出自朱注「稱道其賢，欲其收用之也」。本筆 reading.basis 為 primary_text，卻把注釋新增的具體行為放進原則並標 explicit；加〔〕及註明出處仍未滿足一主張一讀法的規則。",
+          "suggestion_zh": "原文層刪除「為他稱道」，只保留先遣人到其所往之地；若要保留稱賢求收用，另立朱注讀法，使用 tradition_commentary／interpretive 並互連。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "齊王問「何如斯可為服矣」，孟子答「如此，則為之服矣」，重點是為舊君服喪的禮義適用條件。現寫成君如此做，舊臣「就會」服喪的 relational 後果，弱化了條件性的禮制判斷。",
+          "suggestion_zh": "把符合三有禮即可為舊君服喪納入原則與條件，刪除行為預測式後果，並加入 death.mourning 的適當立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「寇讎何服之有？」就是不必為此舊君服喪的結論，現有理由僅重述此結論，沒有另給為什麼的理由；屬抽取規範排除的反問收束語。",
+          "suggestion_zh": "刪除此理由；君以寇讎待臣的事實保留在適用條件或作為角色關係理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.03.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「無罪而殺士，則大夫可以去」規定可離去的條件，沒有界定暴君或暴政是什麼；governance.tyranny／define 不是本主張所作的判斷。",
+          "suggestion_zh": "刪除此 define，保留適合去留許可的 governance.loyalty_ruler／permit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「無罪而戮民，則士可以徙」規定可離去的條件，沒有界定暴君或暴政是什麼；governance.tyranny／define 不是本主張所作的判斷。",
+          "suggestion_zh": "刪除此 define，保留適合去留許可的 governance.loyalty_ruler／permit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果「君仁義，則〔國人〕莫不仁義」與原則「君仁，就沒有人不仁；君義，就沒有人不義」是同一句條件陳述的重複，沒有新增後果。",
+          "suggestion_zh": "只保留一次；可將君之仁義及其效應整體留在原則，後果改為空陣列。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「非禮之禮，非義之義，大人弗為」描述大人的行為取捨，沒有以大人為範本要求效法，亦不是界定禮的內容。self.exemplar／praise 與 social.ritual_propriety／define 均不夠貼切。",
+          "suggestion_zh": "移除僅因出現「大人」而加入的 self.exemplar；以 social.ritual_propriety 的 discourage 或 condemn 表示對非禮之禮的否定，必要時另提貼切義行為取捨的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[1]",
+          "severity": "minor",
+          "problem_zh": "「賢不肖之相去，其閒不能以寸」是在評價棄養者與不肖者的品格差距，並非另一次會發生的事件，而且已逐字意譯在原則。",
+          "suggestion_zh": "保留原則中的品格定性，刪除此重複後果。"
+        },
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "scope 已承認原則對「中者、才者」，是否限於家庭未明；population 卻只有 parents、elders，將賢父兄這個例子當成全部適用者。",
+          "suggestion_zh": "使結構化對象與 scope 一致：中者、才者為主要對象，父兄是文中例子；避免只用父母、長者標籤限定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「人有不為也，而後可以有為」只說有所不為是有所作為的前提；沒有直接談修身，也沒有談言行一致或處境改變而持守操守。self.cultivation／define 與 self.integrity／praise 均超過引文的具體內容。",
+          "suggestion_zh": "選用或提出關於行為取捨的貼切概念；避免用修身與言行一致作泛用標籤。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「言人之不善」沒有說是毀謗、背後說壞話或離間；known_issues_zh 也承認不能確定等同毀謗，卻仍標 speech.slander，與概念邊界不符。",
+          "suggestion_zh": "改為與警戒言語後患相應的 speech.restraint／recommend，或提出專門表達揭人之惡的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.10.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.11.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "本筆明言選取「必＝一定」的爭議讀法，interpretation_status 也是 contested，但原則 support.status 仍是 explicit，未一致呈現讀法的不確定性。",
+          "suggestion_zh": "將此要素的 status 改為 contested，保留採用的讀法說明及另一筆朱注讀法的連結。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「大人者……惟義所在」表達信果與義的關係；self.exemplar 不應僅因出現理想人格名稱便加入。另外 meta.exceptions／define 沒有界定一種德或義務，不符 define 的限定。",
+          "suggestion_zh": "刪除 self.exemplar；保留信果與義的排序，若保留 meta.exceptions，使用能表達義對信果優先的 rank。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.11.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "這筆朱注談依義而行及信果的地位，並沒有另外要求效法某個範本。self.exemplar／define 把對大人言行的說明當成效法聖賢的主張。",
+          "suggestion_zh": "刪除 self.exemplar，保留對信果與義關係的分類。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.12.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「大人者，不失其赤子之心者也」確實界定大人，但沒有提出以聖賢為範本加以效法的行為指引；ontology 對 self.exemplar 要求範本與效法內容。",
+          "suggestion_zh": "保留直接相應的 self.conscience，刪除 self.exemplar；如需表達定義，可考慮以 self.conscience／define 表示大人之心的特徵。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.13.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]; population",
+          "severity": "minor",
+          "problem_zh": "原則維持未指明奉養與送死對象的讀法，註記也明認親子對象出自朱注；結構化欄位卻加入 family.filial_piety 與 children，將注釋限定的對象帶回原文層。",
+          "suggestion_zh": "原文層維持未指明對象，以 death.funeral／rank 為主；親子範圍放到另立的朱注讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.14.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「以道」轉為「依循正道」容易讀成道德上的正道；同筆註記承認「道」所指未說，而朱注訓為進修方法。此處不必把較具體的道德意義寫死。",
+          "suggestion_zh": "改為「君子循其道深入進修，求其自得」，或將「循合宜的方法」標作解讀。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子深造之以道，欲其自得之也」勸修學求自得，沒有界定學習或一項學習義務是什麼，knowledge.learning／define 不符 define 的使用限制。",
+          "suggestion_zh": "改為 knowledge.learning／recommend，保留 self.cultivation／recommend。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.15.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「博學而詳說之，將以反說約也」指出博學詳說的目的，並非界定學習這種德或義務；define 使目的性勸學被當成德目定義。",
+          "suggestion_zh": "將 knowledge.learning 的立場改為 recommend。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.16.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「以善養人」及天下心服的比較，沒有界定統治者的個人德性；governance.ruler_virtue／define 是額外的定義性標籤。",
+          "suggestion_zh": "刪除該立場，保留能表達以善養人之勸勉的分類。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.17.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.4B.04",
+      "what_zh": "朱注新增見危端即及早離去的勸勉，並以災禍逼近後即無法離去為理由；這比原文「可以去／徙」多出時機與理由，應另立注釋讀法。",
+      "quote": "言君子當見幾而作，禍已迫，則不能去矣。"
+    },
+    {
+      "segment_id": "mencius.4B.12",
+      "what_zh": "朱注不只訓赤子之心為無偽，還以不受外物引誘、保全純一無偽為大人之所以為大人，並說擴充此心的結果；現僅註記一句訓詁，未抽此新增讀法。",
+      "quote": "然大人之所以為大人，正以其不為物誘，而有以全其純一無偽之本然。是以擴而充之，則無所不知，無所不能，而極其大也。"
+    },
+    {
+      "segment_id": "mencius.4B.13",
+      "what_zh": "朱注新增事親生時應愛敬、送死尤其須誠信以免日後後悔的規範及其理由；只放 known_issues_zh 未形成獨立注釋主張。",
+      "quote": "事生固當愛敬，然亦人道之常耳；至於送死，則人道之大變。孝子之事親，舍是無以用其力矣。故尤以為大事，而必誠必信，不使少有後日之悔也。"
+    },
+    {
+      "segment_id": "mencius.4B.14",
+      "what_zh": "朱注引程子新增自得的修學條件：須潛心積慮、從容涵泳，不可安排造作或急迫求得；原文層只抽自得及其效應，沒有這個改變方法與條件的注釋讀法。",
+      "quote": "有安排布置者，皆非自得也。然必潛心積慮，優游厭飫於其間，然後可以有得。若急迫求之，則是私己而已，終不足以得之也。"
+    },
+    {
+      "segment_id": "mencius.4B.15",
+      "what_zh": "朱注另戒只求廣博及直接抄捷徑求簡約，增加修學方法的限制；現僅寫在註記，應作注釋層的主張而非原文層的補話。",
+      "quote": "學非欲其徒博，而亦不可以徑約也。"
+    },
+    {
+      "segment_id": "mencius.4B.16",
+      "what_zh": "朱注將服人與養人區分為取勝於人和使人同歸於善的動機差別，並明勸學者審察心之公私；現有政治後果主張未覆蓋此動機與適用對象新增的讀法。",
+      "quote": "服人者，欲以取勝於人；養人者，欲其同歸於善。蓋心之公私小異。而人之向背頓殊，學者於此不可以不審也。"
+    }
+  ],
+  "screening": []
+}

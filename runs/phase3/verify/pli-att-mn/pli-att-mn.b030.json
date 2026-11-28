@@ -1,0 +1,57 @@
+{
+ "batch_id": "pli-att-mn.b030",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "本批只有一筆主張，抓住了注釋的核心：未省察使用四資具仍是非聖求。但有三個問題：把鹿喻的對應關係寫成「後果」，原則中混入注釋沒有的說法，概念選擇次優。另外漏掉了注釋裡對「省察」的界定。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.mn26.p12.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "兩筆「後果」都是注釋對鹿喻的逐項對應（opammasaṃsandana）：未省察使用「如」鹿陷網、省察使用「如」鹿未縛。這是喻義對照，不是行為會發生什麼的後果陳述。前一筆寫「落入魔的支配，任其擺布」，注釋只說「māravasaṃ upagatabhāvo」是譬喻的意思。比較貼切的做法是改寫為譬喻或理由的說明，或寫進 known_issues_zh。若保留為後果，要標明是譬喻對照，且 outcome_type 不宜用 other。",
+     "suggestion_zh": "移出 claimed_consequences，改放 justifications（kind: analogy），或在 principle 之外另行說明。"
+    },
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 的「出家本身不表示其追求全是聖求」是推論性的補充；注釋說的是「為了駁斥說出家後只有聖求的人」，並非籠統地講「出家本身」。「依五欲而行的非聖求」也比注釋更具體。注釋原文是「pañcakāmaguṇavasena anariyapariyesanā hoti」，可以接受，但前述補充要刪掉或改用〔〕標示為補充。",
+     "suggestion_zh": "改寫為：注釋說，出家人若不省察而使用四資具，依五欲的角度也屬非聖求；此說是為駁斥「出家後只有聖求」的說法。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "用 proposed 概念「四資具的省察與使用」，但清單裡有 monastic.possessions、monastic.robes_dwelling、monastic.food 可以部分涵蓋，也有 mind.greed、mind.attachment（gadhitā、mucchitā 等）。方向 condemn 與注釋「anariyapariyesanā」的定性吻合，但 claim_type virtue_or_character 偏弱，也不盡貼切。",
+     "suggestion_zh": "至少補上 monastic.robes_dwelling 或 mind.attachment，並考慮把 claim_type 改為 ideal_or_exhortation。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者寫「注釋者（atthakatha-anon）」，把內部 id 寫進中文欄位，可讀性差。",
+     "suggestion_zh": "改為「中部注作者（傳統歸於覺音）」。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 在同一筆裡混合「出家人」與「沙門、婆羅門」；population.tags 又加上 brahmins，但這裡的 samaṇabrāhmaṇā 是經文泛指的修行者，並非婆羅門種姓。",
+     "suggestion_zh": "去掉 brahmins 標籤，並說明 samaṇabrāhmaṇā 是泛指修行者。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.mn26.p12",
+   "what_zh": "注釋界定「無出離智」（anissaraṇapaññā）：nissaraṇa 指省察智（paccavekkhaṇañāṇa），缺乏它的人就是沒有省察地受用。這是「省察」意義的界定，與主張直接相關，可寫進 principle 或 known_issues_zh；若要用 define 立場則另立主張。",
+   "quote": "nissaraṇaṃ vuccati paccavekkhaṇañāṇaṃ. Te tena virahitā."
+  },
+  {
+   "segment_id": "pli-att.mn26.p12",
+   "what_zh": "注釋說明經文在五欲中依受用物的對應：新缽衣等具四種，美食與藥具五種，住處與衣一樣四種，且其「味」是受用之味（paribhogarasa）。這說明未省察受用的欲樂是什麼，可補在 known_issues_zh。",
+   "quote": "Raso panettha paribhogaraso hoti."
+  }
+ ],
+ "screening": []
+}

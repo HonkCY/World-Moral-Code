@@ -1,0 +1,100 @@
+{
+  "batch_id": "mencius.b028",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b028.json",
+  "summary_zh": "九筆主張的核心轉述大致忠實，楊墨之說與孟子的批評歸屬清楚，朱熹讀法也有分層。三筆有拆分、後果方向或概念界定的小問題；第一段另漏了禹治水安民與周公征討的典範性肯定，其中後者涉及對征伐、誅戮的正面評價，屬重要覆蓋缺口。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.3B.09.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「臣弒其君」與「子弒其父」是兩種可獨立成立、對象也不同的行為，本筆把它們合為同一規範原則，不合清單分拆與一筆一類對象的要求。",
+          "suggestion_zh": "拆成譴責臣弒君、譴責子弒父兩筆，保留共同的衰世背景；不要反推成對所有殺人或反抗行為的普遍禁令。"
+        },
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "minor",
+          "problem_zh": "引文「孔子成春秋而亂臣賊子懼」把畏懼連於《春秋》的作成，並未把它說成違反本筆規範就會發生的後果。正文已寫清具體因果，但 if_violated 標籤使這個條件不準確。",
+          "suggestion_zh": "方向改為 unspecified，保留《春秋》作成這一條件；也可將這段典範效果留在相關的作《春秋》敘述或理由中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "concept_proposals[0].definition_zh",
+          "severity": "minor",
+          "problem_zh": "原則本身只轉述「楊氏為我，是無君也」，但新概念定義進一步寫成「不承擔對君上或他人的義務」。其中泛指對所有「他人」的義務，比本段實際展開的「無君」更廣，也與 known_issues_zh 承認具體內容未展開不一致。",
+          "suggestion_zh": "把新概念界定收窄為以自身為重的「為我」取向，將「無君」留作孟子的評價；不要增補原文未展開的全部他人義務。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.3B.09.p02.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「諸侯放恣」與「處士橫議」各指不同對象的不同失當行為；共同構成衰世背景，仍不足以使兩者成為不可分的一個規範原則。",
+          "suggestion_zh": "拆成對諸侯放恣與對處士橫議的兩筆評價，分別設定對象和概念，保留目前 interpretive 的謹慎標示。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "speech.restraint 是「慎言與少言」，而原文被譴責的是「橫議」。用 speech.restraint 搭配 condemn，容易把對肆意議論的譴責表示成對慎言本身的譴責；本段也沒有獨立提倡少言。",
+          "suggestion_zh": "用直接對應肆意議論的 proposed 概念搭配 condemn，或採取其他不會把慎言列為被譴責對象的概念表示。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.3B.09.p01",
+      "what_zh": "禹疏水、驅除危害人民的蛇龍鳥獸，使人民得以安居，被置於與暴君相反的治世典範中，後段又明以禹為所承繼的三聖之一。本段只抽暴君的負面敘述，漏掉這個安民典範；p02.e 引用另一段作理由，不能代替本段的覆蓋。宜以 narrative_example 保留其典範與安民效果，不改寫成普遍治水命令。",
+      "quote": "使禹治之，禹掘地而注之海，驅蛇龍而放之菹。水由地中行，江、淮、河、漢是也。險阻既遠，鳥獸之害人者消，然後人得平土而居之。"
+    },
+    {
+      "segment_id": "mencius.3B.09.p01",
+      "what_zh": "重要遺漏：孟子將周公助武王誅紂、征奄、戮飛廉、滅國與驅獸寫為平亂典範，以「天下大悅」及引《書》肯定其功業。這包含對特定征伐、誅戮的正面評價，不能只由暴君受譴責或 p02.e 泛述「兼夷狄驅猛獸」取代；宜另抽典範性肯定，限定於所敘事件，勿推成任意弒君或征伐的許可。",
+      "quote": "周公相武王，誅紂伐奄，三年討其君，驅飛廉於海隅而戮之。滅國者五十，驅虎、豹、犀、象而遠之。天下大悅。"
+    }
+  ],
+  "screening": []
+}

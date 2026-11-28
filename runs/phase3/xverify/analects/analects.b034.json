@@ -1,0 +1,260 @@
+{
+  "batch_id": "analects.b034",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b034.json",
+  "summary_zh": "17 筆主張的主要轉述大致貼合原文，兩筆有較嚴重的說話者歸屬或證據層級問題。多筆將人物德性描述誤標為效法典範，另有少量來源層級、分類與拆分問題；未發現需新增的原文主張，但有兩處注釋德性評價未獨立收錄。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.18.01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「殷有三仁焉」是稱許三人為仁，未要求效法。self.exemplar 的清單邊界要求以理想人格為範本、要人效法；單純評述人物德性不屬此概念。",
+          "suggestion_zh": "改用與仁之德性評價相符的概念；若既有概念不貼切，可提出「仁者的評價」概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "注釋以「至誠惻怛之意」「全其心之德」解釋三人之仁，未提出效法要求。self.exemplar 的清單邊界要求以理想人格為範本、要人效法；單純評述人物德性不屬此概念。",
+          "suggestion_zh": "保留 self.sincerity；刪除 self.exemplar，可按「惻怛」「愛之理」考慮悲憫或仁愛概念。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "此處「不咈乎愛之理，而有以全其心之德」是說明三人何以稱仁，已完整寫在 principle；不是另一個行為規範的獨立理由。抽取規範 4.1 不把定義或定性標籤重列為理由。",
+          "suggestion_zh": "保留 principle 的仁德說明，刪除此筆重複的 justifications。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.18.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / stances",
+          "severity": "minor",
+          "problem_zh": "同筆同時譴責季桓子「簡賢棄禮」，又稱許孔子「見幾而作，不俟終日」；是不同人物、不同方向的兩個可獨立成立的評價。",
+          "suggestion_zh": "拆為尹氏譴責季桓子怠政棄禮、尹氏稱許孔子見幾而離去兩筆，各保留相應證據與立場。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "此筆具體談「怠於政事」「簡賢棄禮」；governance.ruler_virtue 偏向統治者的個人德性，且季桓子在本段是魯大夫。",
+          "suggestion_zh": "優先用 governance.officials 表示怠於職責，並可用 social.ritual_propriety 對應棄禮。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.18.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "scope 將原文的「道之不行，已知之矣」與譯者補出的受話者共用 translation 層；現有證據只有原文，不能支持該譯文層的受話者補充。原文只記「至則行矣。子路曰」，未說向家人發言。",
+          "suggestion_zh": "addressees_zh 填 null，將受話者補充留在 known_issues_zh；conditions_zh 以原文 primary_text、interpretive 支持。"
+        },
+        {
+          "field": "justifications[0].support.status",
+          "severity": "minor",
+          "problem_zh": "「長幼之節，不可廢也」直接提出長幼之節不可廢，卻未明說「丈人既知」。〔丈人〕補字與「既知」是根據敘事或朱注的推讀，不宜整句標 explicit。",
+          "suggestion_zh": "將理由改為「長幼之節既不可廢，君臣之義也不可廢」；若保留丈人的認知，改標 interpretive 並交代推讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.07.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 為 interpretation，包含朱熹新增的「事之可否，身之去就，亦自有不可苟者」「亦非忘義以殉祿也」；說話者卻填「子路（朱注：述孔子之意）」。這會把注釋者對出仕去留的限制歸給子路，與一主張一社群及注釋主張的說話者規則衝突。",
+          "suggestion_zh": "改為「朱熹」；子路述孔子之意是朱熹的判斷，保留在 principle 或註記中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "本筆也自註「沒有明說應效法」；原文以「不降其志，不辱其身」評伯夷、叔齊。self.exemplar 的清單邊界要求以理想人格為範本、要人效法；單純評述人物德性不屬此概念。",
+          "suggestion_zh": "刪除 self.exemplar，保留 self.integrity praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「言中倫，行中慮，其斯而已矣」是對言行的有限肯定，與「降志辱身」並列。self.exemplar 的清單邊界要求以理想人格為範本、要人效法；單純評述人物德性不屬此概念。",
+          "suggestion_zh": "刪除 self.exemplar，選能對應合宜言行的概念，或提出「言行合於義理與思慮」概念；保留原有評價限度。"
+        },
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文的「倫」「慮」仍待解讀；本筆 known_issues_zh 已明確承認，卻把「倫理次序」「合於思慮」整體標 explicit。",
+          "suggestion_zh": "將 principle.support.status 改為 interpretive，與 reasonable_interpretation 一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文以「身中清，廢中權」評虞仲、夷逸，沒有提出效法要求。self.exemplar 的清單邊界要求以理想人格為範本、要人效法；單純評述人物德性不屬此概念。",
+          "suggestion_zh": "刪除 self.exemplar，依本筆確定採取的讀法選擇清操、權變等具體概念。"
+        },
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "「廢」轉述為「自廢〔不仕〕」需要解讀，本筆又承認「放言」有不同讀法；不宜將整體意譯標成 explicit。",
+          "suggestion_zh": "改為 interpretive；若要對「放言」作出實質判斷，應依列出的不同讀法使用 contested 或分開讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.08.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "major",
+          "problem_zh": "原文僅說「我則異於是，無可無不可」，沒有「預先認定」一語。本筆 known_issues_zh 也承認這是依譯者補入，卻仍將包含此限定的轉述標為 primary_text / explicit，混淆原文與解讀的證據強度。",
+          "suggestion_zh": "若保留此意譯，改為 primary_text / interpretive 並說明解讀；若只靠譯文成立，應標 translation / interpretive。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「無可無不可」沒有直接談中道、過與不及，也未明說某條規則的例外；self.mean 與 meta.exceptions 同時作 praise 超過此筆刻意保持未定的原文讀法。",
+          "suggestion_zh": "移除缺少直接支持的標籤，可提出「處事不預定可否」概念；不要把朱注的仕止權宜讀法倒放回原文主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.08.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "本筆所引孟子「可以仕則仕，可以止則止」與尹氏「常適其可」談出處去留的適宜；所引證據沒有明說中道、適度或過與不及，self.mean 不符合清單邊界。",
+          "suggestion_zh": "刪除 self.mean；可用 governance.officials 表示適宜出仕與去留，權宜讀法則按注釋證據保留相應概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "scope.addressees_zh 把朱注「周公子伯禽也」的身分說明放入原文層並標 explicit；原文「周公謂魯公曰」只能直接支持受話者為魯公。",
+          "suggestion_zh": "scope.addressees_zh 僅填「魯公」，把伯禽身分移到 known_issues_zh 並保留朱注歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.10.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "scope.addressees_zh 把朱注「周公子伯禽也」的身分說明放入原文層並標 explicit；原文「周公謂魯公曰」只能直接支持受話者為魯公。",
+          "suggestion_zh": "scope.addressees_zh 僅填「魯公」，把伯禽身分移到 known_issues_zh 並保留朱注歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.10.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "「故舊無大故，則不棄也」未限定故舊必為老臣，也未直接把「大故」定義成重大過失；本筆註記亦承認原文未說明，卻將這些限定整體標 explicit。",
+          "suggestion_zh": "改為「故舊若沒有重大緣故，就不拋棄」；若採老臣、重大過失讀法，標 interpretive 並說明。"
+        },
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "scope.addressees_zh 把朱注「周公子伯禽也」的身分說明放入原文層並標 explicit；原文「周公謂魯公曰」只能直接支持受話者為魯公。",
+          "suggestion_zh": "scope.addressees_zh 僅填「魯公」，把伯禽身分移到 known_issues_zh 並保留朱注歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.10.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「無求備於一人」明確禁止向一人求全；relationships.judging discourage 容易泛化為不鼓勵評斷他人，沒有準確保留「求備」這個禁止對象。",
+          "suggestion_zh": "用能表示「不苛求他人完備」的概念並標 prohibit；若保留 judging，需清楚限定為求全之評判。"
+        },
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "scope.addressees_zh 把朱注「周公子伯禽也」的身分說明放入原文層並標 explicit；原文「周公謂魯公曰」只能直接支持受話者為魯公。",
+          "suggestion_zh": "scope.addressees_zh 僅填「魯公」，把伯禽身分移到 known_issues_zh 並保留朱注歸屬。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.18.10.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "本筆為朱注讀法，scope 卻用 primary_text / explicit 並混入朱注的伯禽身分。原文「周公謂魯公曰」可作被注經文背景，不能令整個注釋範圍成為原文明示的內容。",
+          "suggestion_zh": "將受話者「魯公」作為被注經文背景記入 known_issues_zh，或以朱注證據、tradition_commentary / interpretive 支持其解讀範圍。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.18.02",
+      "what_zh": "朱熹對柳下惠三黜不去而辭氣雍容的「和」之稱許未形成注釋層主張；現有主張僅抽守直道，註記提及「和」不能替代新增德性評價的結構化紀錄。",
+      "quote": "柳下惠三黜不去，而其辭氣雍容如此，可謂和矣。"
+    },
+    {
+      "segment_id": "analects.18.08",
+      "what_zh": "朱注所引謝氏另解柳下惠、少連：降志辱身並不等於枉己求合，其內心仍有不屑。這為原文的人格評價加入關鍵限制，未見相應注釋主張。",
+      "quote": "柳下惠、少連，雖降志而不枉己，雖辱身而不求合，其心有不屑也；故言能中倫，行能中慮。"
+    }
+  ],
+  "screening": []
+}

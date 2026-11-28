@@ -1,0 +1,83 @@
+{
+  "batch_id": "chuanxilu.b015",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/chuanxilu/chuanxilu.b015.json",
+  "summary_zh": "七筆主張的核心轉述、說話者與適用情境大致忠實，未發現顛倒原意或捏造理由、後果的重大錯誤。三筆有拆分、重複欄位或分類上的小問題；序文另漏掉兩處已具體說出的修養方法，不能僅因它們出現在書信提要中便排除。",
+  "claims": [
+    {
+      "claim_id": "clm.chuanxilu.1.127.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.128.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.128.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「放鄭聲」與「遠佞人」分別規定音樂的取捨與交往對象，兩項可以各自遵行，並非不可分的單一行為。本筆以共同的「防範」統合兩項，仍未符合獨立清單項目應拆分的規則。",
+          "suggestion_zh": "將摒除鄭聲與疏遠佞人分成兩筆，各保留不可因本領已當而疏於防範的情境，分別配置音樂與交往對象的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.128.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「有了這些工夫，〔為政〕才做得成」有「方始做得」的原文依據，但 principle 已包含同一後果。此處逐義重複主張，屬規範所提醒的把主張本身再列為後果，並非另一項文本資訊。",
+          "suggestion_zh": "將「〔為政〕才做得成」只保留在 claimed_consequences，principle 專述所需工夫與萬世常行之道；或保留現有 principle，清空重複的後果欄位。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.1.129.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances[0]",
+          "severity": "minor",
+          "problem_zh": "「以『誠意』為主」與「誠意的工夫只是『格物』、『致知』」主要說明工夫的主旨及其實踐關係；目前 value_ranking／self.sincerity rank 未指明比較項，容易將此讀成誠意與格致之間的價值高下，而忽略文本認為兩者屬同一工夫的說明。",
+          "suggestion_zh": "宜以 ideal_or_exhortation 配合 self.sincerity require 表達以誠意為主的要求，並保留 self.cultivation define 表達工夫的界定；若保留排序分類，須限定排序究竟指哪兩種為學進路。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.chuanxilu.2.qian-dehong-preface.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.chuanxilu.2.qian-dehong-preface.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "chuanxilu.2.qian-dehong-preface",
+      "what_zh": "序文轉述先師將格物定位為學者用力、日可見之處，已給出具體的修養方法定位，現有兩筆稱述人物的主張均未涵蓋。可抽為錢德洪轉述陽明之說，限於本句，不補入所提書信的其他內容。",
+      "quote": "而謂『格物為學者用力日可見之地』，莫詳於《答羅整庵》一書。"
+    },
+    {
+      "segment_id": "chuanxilu.2.qian-dehong-preface",
+      "what_zh": "錢德洪肯定將「必有事焉」揭示為「致良知」工夫，並讚其明白簡切、使人當下能入手；這是明確的修養工夫說明及其教學效果，尚未抽取。應保留錢德洪轉述、評價書信的語境，不擴寫「必有事焉」的具體做法。",
+      "quote": "而揭『必有事焉』即『致良知』功夫，明白簡切，使人言下即得入手"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "chuanxilu.2.qian-dehong-preface",
+      "problem_zh": "標為 partial 符合本段以編刻說明為主的性質，但 note_zh 以「書信內容的提要」為由排除「必有事焉」即致良知等內容，漏掉序文本身已明確轉述、肯定的修養工夫；應補抽上述兩處，無須改成 yes。"
+    }
+  ]
+}

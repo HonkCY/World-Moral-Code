@@ -1,0 +1,95 @@
+{
+  "batch_id": "mencius.b051",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b051.json",
+  "summary_zh": "九筆主張的核心轉述大致忠實，三段皆應篩為有規範性內容。主要問題是把徐氏對後來訪見差異的解釋錯配為受禮後回報規則的理由；另有德目標籤與理由欄位的小問題，並漏抽朱注界定仁及所引楊氏對取天下之心的批評。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.6B.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6B.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6B.04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6B.05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6B.05.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "major",
+          "problem_zh": "朱注「來見則當報之，但以幣交，則不必報也」解釋孟子在兩地都受幣而不報的規則。徐氏「季子為君居守……禮意已備」「儲子為齊相……禮意不及其物」則解釋孟子後來為何見季子而不見儲子，並非前述回報規則的理由。把兩者接成理由，會使讀者把不同時點、不同判準的禮節判斷混為一談。",
+          "suggestion_zh": "移除本筆的徐氏理由。徐氏讀法若保留，應另就能否親往、禮意是否具備以及後來訪見的差異表述，或與原文第五章主張連結，不能作為此處回報規則的理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6B.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「三子者不同道，其趨一也。一者何也？曰：仁也。君子亦仁而已矣，何必同？」指出行事可以不同而同趨於仁，沒有界定仁由哪些內容構成。self.core_virtue 的 define 因此不精確；「無私心而合天理」才是朱注另外提出的定義。",
+          "suggestion_zh": "保留仁為共同追求的轉述，將此立場改為 recommend 或 praise；朱注的仁之定義另立注釋讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6B.06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6B.06.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以孔子的去就為例」只是這筆敘事的結構說明；所引「乃孔子則欲以微罪行，不欲為苟去」已在原則中陳述，並沒有另外給出為何應如此的理由。依抽取規範，不應把結構說明填入理由欄。",
+          "suggestion_zh": "將 justifications 留空；事例性質由 speech_act.mode = narrative_example 表示即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6B.06.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「其見幾明決，而用意忠厚，固非眾人所能識也」是朱熹對孔子做法的品格評價及對旁人不理解的說明，並非另行提出的行為理由。真正說明孔子為何如此離去的「不欲顯其君相之失」「又不欲為無故而苟去」已包含在原則中。",
+          "suggestion_zh": "將「見幾明決、用意忠厚」移入原則的評價部分或註記；理由欄可留空，或把不欲顯失、不欲苟去從原則整理到理由欄，避免重複。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.6B.06",
+      "what_zh": "朱熹把仁界定為無私心而合乎天理。這是原文未展開的德目定義，目前僅寫在 known_issues_zh，應另立 tradition_commentary 層的定義主張，與原文主張區分。",
+      "quote": "仁者，無私心而合天理之謂。"
+    },
+    {
+      "segment_id": "mencius.6B.06",
+      "what_zh": "朱熹所引楊氏批評以取得天下為用心：若湯求伊尹之初就意在伐桀，而伊尹以此輔佐，這種取天下之心不合聖人之心。這是對行事動機的獨立規範評價，應以朱熹引楊氏的注釋讀法收錄。",
+      "quote": "若湯初求伊尹，即有伐桀之心，而伊尹遂相之以伐桀，是以取天下為心也。以取天下為心，豈聖人之心哉？"
+    }
+  ],
+  "screening": []
+}

@@ -1,0 +1,130 @@
+{
+  "batch_id": "mencius.b018",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b018.json",
+  "summary_zh": "十筆主張的主要轉述大致忠實，原文與朱注多有分層，未見捏造理由或後果。五筆有概念、立場或讀法狀態等局部問題；另有三處注釋新增的規範內容只在註記中略提或未整理，依抽取規範應另立注釋讀法。四段篩選可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.2B.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「子噲不得與人燕，子之不得受燕於子噲」直接談國家授受的權限與名分，並非統治者個人修己、儉約等德性；governance.ruler_virtue 的映射不貼切。",
+          "suggestion_zh": "移除 governance.ruler_virtue condemn，保留直接對應授受權限的 social.roles prohibit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.08.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "「原文未說燕有何罪」不符合本章前半的論證：孟子答「燕可伐與」以「可」，隨即說「子噲不得與人燕，子之不得受燕於子噲」，並以私授祿爵作類比，已指出此次可伐的事由。",
+          "suggestion_zh": "刪去「原文未說燕有何罪」；如需交代事由，連到本章私相授受燕國的論證，不補入注釋所說的其他罪狀。"
+        },
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "「為天吏，則可以伐之」給出討伐的允許與主體資格，不是在界定一項德性或義務是什麼；war.just_cause define 不符合本體對 define 的限制。",
+          "suggestion_zh": "改以 permission、war.just_cause permit 表示附有主體資格的允許，並保留天吏的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.08.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「周公之過，不亦宜乎」是在評價周公這次用人的過失，沒有界定兄弟之德或兄弟義務的內容；family.siblings define 把個案評價標成定義。",
+          "suggestion_zh": "依選定的「宜」之讀法使用相應評價立場，並限定為此兄弟關係中的個案；不要使用 define。"
+        },
+        {
+          "field": "interpretation_status; principle.support.status",
+          "severity": "minor",
+          "problem_zh": "known_issues_zh 已並列「合理、難免」與「合於道理」兩種讀法；前者是對過錯可理解，後者涉及正當性，並非同一評價。主張保留「宜」避免定讀，但 reasonable_interpretation／interpretive 未顯示已承認的歧義。",
+          "suggestion_zh": "將相關狀態標為 contested，保留兩種讀法及不推廣至所有兄弟的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.09.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.09.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.10.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.2B.10.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注「其義不可以復留」及「復受其祿，則無以異此矣」提出本次去留受祿的限制，沒有界定忠君之德；governance.loyalty_ruler define 多出一項定義性立場。",
+          "suggestion_zh": "刪去 governance.loyalty_ruler define，保留與出仕條件直接相應的 governance.officials prohibit 即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.2B.11.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「子為長者慮，而不及子思，子絕長者乎？長者絕子乎？」是在責問此客的留行方式並分辨誰先絕誰，沒有界定選賢或官吏義務；governance.officials define 與主張的個案評價不符。",
+          "suggestion_zh": "將立場改為對此留賢方式的 condemn，保留 interpretive 及個案適用範圍。"
+        },
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "原文只有「有欲為王留行者」，未交代此客的官職。population.tags 的 officials 將欲為王留孟子的人直接歸成官員，超出文本。",
+          "suggestion_zh": "移除 officials 標籤；population.zh 保留「欲為王留孟子的客」，不推定其身分。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.2B.08",
+      "what_zh": "朱注所引楊氏另以誅君、弔民說明齊王何以可伐燕，並以殺父兄、虜子弟批評實際戰事且說明燕人叛離。這改變了允許討伐的條件並增加戰爭行為的評價；2B.08.c 僅在 known_issues 略提，應另建明確歸屬「朱熹引楊氏」的注釋讀法，條件與後果不混入原文主張。",
+      "quote": "使齊王能誅其君，吊其民，何不可之有？乃殺其父兄，虜其子弟，而後燕人畔之。"
+    },
+    {
+      "segment_id": "mencius.2B.09",
+      "what_zh": "朱注所引游氏以兄弟人倫說明：管叔之惡尚未顯露，周公不忍預探兄長之惡而棄之，愛兄應盡其心。這為原文未定讀的「宜」加入具體規範理由；2B.09.a 的註記僅略述，不足以替代另立的注釋讀法。須明標「朱熹引游氏」，保留惡未著與周公個案的限制。",
+      "quote": "周公詎忍逆探其兄之惡而棄之耶？周公愛兄，宜無不盡者。"
+    },
+    {
+      "segment_id": "mencius.2B.11",
+      "what_zh": "朱注把「在其側」具體解作尊禮賢者、遣人傳達誠意方能安留，又以義不苟容說明洩柳、申詳須有君側賢者調護方能安身。這新增留賢的方式、條件與理由；原文主張刻意排除這些內容，卻未另立朱熹的注釋讀法。",
+      "quote": "繆公尊禮子思，常使人候伺道達誠意於其側，乃能安而留之也。"
+    }
+  ],
+  "screening": []
+}

@@ -1,0 +1,132 @@
+{
+  "batch_id": "mencius.b045",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b045.json",
+  "summary_zh": "已逐筆對照十六筆主張，並檢查四個段落的規範內容。主要教導、孔子應召的適用條件及朱注對卿之去就的不同解讀均有涵蓋，未見重大誤讀或重要遺漏；五筆有概念標籤過度或原則與理由重複等輕微問題。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5B.07.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p01.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p01.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "governance.officials 是選賢、官吏職責或出仕條件；本筆的「欲見賢人而不以其道」及「天子不召師」談君主如何求見賢人、師者，沒有說要任官。求見賢人不足以直接對應選用官吏。",
+          "suggestion_zh": "刪除 governance.officials；可用 social.ritual_propriety 表達求見須合其道，保留有「不召師」依據的 relationships.teachers。"
+        },
+        {
+          "field": "justifications[1]",
+          "severity": "minor",
+          "problem_zh": "「想見賢人而不依其道，如同要人進來卻關上門」已完整寫在 principle，又在理由重複，未清楚區分規範結論與支持它的比喻。",
+          "suggestion_zh": "principle 集中轉述君主求見賢人須以其道、不可逕召的解讀，關門比喻留在 justifications。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p01.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p01.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.07.p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「惟君子能由是路，出入是門」描述君子依義禮而行，沒有要求效法君子，不符合 self.exemplar 的邊界；「義，路也；禮，門也」也沒有把某德說成一切德的根本或討論德目總體，不足以標 self.core_virtue。",
+          "suggestion_zh": "保留 social.ritual_propriety，刪除 self.exemplar 與 self.core_virtue；若需另標「義」，使用有明確定義的 proposed 概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注「己之善蓋於一鄉，然後能盡友一鄉之善士」說明自身善的高下與交友廣狹的條件關係，沒有直接說修養的方法、要求或界定何謂修身；self.cultivation define 多加了一層概念。",
+          "suggestion_zh": "刪除 self.cultivation define，保留 relationships.friendship define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「頌其詩，讀其書」指所尚友古人的詩與著述，沒有把這些著述限定為經典；knowledge.scripture_study 將一般古人著述收窄成經典研讀。",
+          "suggestion_zh": "刪除 knowledge.scripture_study；可保留 knowledge.learning，或以 knowledge.inquiry 對應知人、論世的探究。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.09.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.09.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.09.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.09.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "principle 將「以正對」轉述為以正〔道〕回答，並在 known_issues 承認「正」可指正理或實情；speech.truthfulness require 卻直接選定了言語與事實一致的讀法。依正理回答與陳述事實並非同一概念，這個標籤沒有與所採轉述保持一致。",
+          "suggestion_zh": "若維持「正道」讀法，刪除 speech.truthfulness；若要抽「實情」讀法，須明示其解讀性與其他讀法，並使 principle、support 狀態及 stances 一致。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

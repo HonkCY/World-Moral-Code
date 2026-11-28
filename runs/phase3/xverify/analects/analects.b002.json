@@ -1,0 +1,95 @@
+{
+  "batch_id": "analects.b002",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b002.json",
+  "summary_zh": "已逐項核對十筆主張及兩段原文與所附朱注；兩段篩選均合理，未發現遺漏的獨立規範主張。三筆有重大問題：一筆將「告往知來」逕作時間性的轉述，兩筆朱注讀法誤標為孔子的對話答語；另有「樂」與「知足」的概念對應問題。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.01.15.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "原文是「貧而樂」，沒有說知足或少欲；主張自身也只轉述為快樂。mind.contentment 所指的「知足與少欲」額外限定了「樂」的意思，與 known_issues_zh 承認所樂對象未明不相稱。",
+          "suggestion_zh": "改用直接對應喜樂的 mind.joy，保留 rank；不在原文主張的概念標籤補入知足或少欲。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.15.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.15.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.15.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / principle.support.status / interpretation_status",
+          "severity": "major",
+          "problem_zh": "「告諸往而知來者」接在子貢引《詩》、孔子稱許其能言《詩》的對話之後。轉述成「告訴他已往的，他就能知道將來的」，會把對推知能力的稱許讀成由過去得知未來事情；原文未明定這種時間性的讀法，所附朱注反而明確解作「往者，其所已言者。來者，其所未言者」。known_issues_zh 既承認所指未明，便不能仍把這個具體讀法標為 explicit、direct_textual_claim。",
+          "suggestion_zh": "保守轉述為孔子稱許子貢「告往知來」的理解能力，保留術語並說明所指待解；若解作從已告知者推知尚未告知者，標 interpretive、reasonable_interpretation，並將朱注的具體訓解清楚留在注釋層。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.15.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，理由含朱注「無諂無驕，則知自守矣，而未能超乎貧富之外也」及「樂則心廣體胖而忘其貧」，不是孔子的原文答語；speech_act 卻標 speaker_zh 為孔子、mode 為 dialogue_answer，錯置了這筆注釋讀法的歸屬與層級。",
+          "suggestion_zh": "改為 speaker_zh「朱熹」、mode「commentary」；孔子答子貢的歷史語境可保留在 scope 中。"
+        },
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "朱注以「心廣體胖而忘其貧」解「樂」，沒有把它界定為知足或少欲。mind.contentment 不是這段注釋直接表述的德目，容易將忘貧的喜樂狀態換成另一種欲望態度。",
+          "suggestion_zh": "以 mind.joy 對應「樂」並保留 rank；朱注的忘貧解釋留在本筆文字中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.15.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依朱注另立，採用「好禮則安處善，樂循理，亦不自知其富矣」等注釋內容；speech_act 卻仍標 speaker_zh 為孔子、mode 為 dialogue_answer，會將朱熹補出的詮釋歸為孔子原話，亦違反注釋讀法必須使用 commentary 的規定。",
+          "suggestion_zh": "改為 speaker_zh「朱熹」、mode「commentary」，與本筆 reading 及證據層級一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.01.15.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.15.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.16.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.01.16.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

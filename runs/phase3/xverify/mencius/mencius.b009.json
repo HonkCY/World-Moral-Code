@@ -1,0 +1,169 @@
+{
+  "batch_id": "mencius.b009",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b009.json",
+  "summary_zh": "五段經文的主要規範均有涵蓋，篩選均可維持 yes。兩筆注釋讀法的說話者與言語模式錯歸孟子，另有清單合併、評價與義務類型及概念對應問題；朱注及所引范氏增加的動機、治理典範、臣道、救濟與反己要求仍有遺漏。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.1B.09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.10.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.10.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆依據朱注所引「趙氏曰：征伐之道，當順民心」與張子「然命之絕否，何以知之？人情而已」，但 speaker_zh 寫「孟子」、mode 寫 dialogue_answer，將注釋的天意／天命論證錯歸給孟子。",
+          "suggestion_zh": "speaker_zh 改為「朱熹（引趙氏、張子）」，mode 改為 commentary；維持 tradition_commentary／interpretive。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.11.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.11.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「殺其父兄，係累其子弟，毀其宗廟，遷其重器」列舉四項可以分別遵守或違反的行為，本筆合成一筆，不符合抽取規範的清單拆分要求。",
+          "suggestion_zh": "依殺害、拘縛、毀廟、遷器分列，保留共同的燕民期待拯救之背景；「倍地而不行仁政」的後果應標明其整體適用條件，勿改成每項行為單獨必致同一後果。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "「以『如之何其可也』反問，表示這些行為不可」只是說明原則的表達形式與重述否定評價，並未提供「為什麼不可」的獨立理由；抽取規範排除此類結構說明。",
+          "suggestion_zh": "刪除此理由；可將「民以為將拯己於水火之中也」所表達的期待作為有文本依據的理由，或保持理由空陣列。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.11.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「反其旄倪，止其重器，謀於燕眾，置君而後去之」包含還俘、停止遷器與商議立君後撤離等不同措施，全部合併掩蓋各項規範，未依清單拆分。",
+          "suggestion_zh": "至少將還俘、停止遷器、與燕眾商議立君而後撤離分列；保留最後一組的商議對象與先立君後撤離的順序。共同後果須註明指整套補救措施。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "property.restitution 指賠償或歸還財物；本筆原文是「止其重器」，其中文轉述也是「停止遷走重器」，並沒有要求歸還已移走的財物。",
+          "suggestion_zh": "移除此 restitution 對應，使用 war.conduct 表示停止掠奪；拆分後另為商議立君、撤離選取有直接依據的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.12.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "「是上慢而殘下也」是對在上者行為的譴責，本筆中文與 condemn 立場也如此，卻標為 action_prohibition。已在 known_issues_zh 承認原文不是直接命令。",
+          "suggestion_zh": "改為 virtue_or_character 或合適的評價型類別，保留 condemn；不要據此增寫原文沒有的開倉禁令。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.12.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.1B.12.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "原文「君行仁政，斯民親其上、死其長矣」以仁政的後果勸說穆公；本筆自身也註明是條件句，stances 為 recommend，action_obligation 卻把同一勸說標為義務。",
+          "suggestion_zh": "改為 recommendation 或 ideal_or_exhortation。可將原則簡化為對穆公行仁政的勸告，並把「民親其上、死其長」留在後果欄，避免兩欄完整重複。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.13.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文「與民守之，效死而民弗去」談守城與致死守衛，沒有明言為義或信仰捨命；courage.martyrdom 的概念邊界不包含一般不怕死的準備。governance.ruler_virtue 也未能精確表達鑿池築城的防衛措施。",
+          "suggestion_zh": "以 courage.bravery 對應死守的勇氣；防衛措施若沒有合適既有概念，可提出防衛國土的概念，避免從朱注「守義」倒推經文的 martyrdom。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「無已，則有一焉」是若一定要說便提出一項辦法，轉述為「只有一個辦法」容易變成排除其他所有辦法的判斷，超出此處自限的答語。",
+          "suggestion_zh": "改為「若一定要說，有一個辦法」；維持對滕文公與其處境的限定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.1B.13.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆明確轉述朱注「此章言有國者當守義而愛民，不可僥倖而苟免」及「國君死社稷」，但 speaker_zh 仍為「孟子」、mode 仍為 dialogue_answer，錯把注釋者推廣的義務歸給經文說話者。",
+          "suggestion_zh": "speaker_zh 改為「朱熹」，mode 改為 commentary；維持本筆的 interpretation 讀法與注釋層證據。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.1B.09",
+      "what_zh": "朱熹另將王的作法定性為徇私慾而不任賢，並評為愛國家不如愛玉。這增加原文未明說的動機與價值比較，不能只在 1B.09.a 的註記稱為與原文一致，應另立注釋讀法。",
+      "quote": "治國家則殉私慾而不任賢，是愛國家不如愛玉也。"
+    },
+    {
+      "segment_id": "mencius.1B.11",
+      "what_zh": "朱注引范氏要求治理人民效法堯舜，並譴責不如此者為暴。既有湯征伐的經文典範沒有涵蓋此治理規範，應另立朱熹引范氏的注釋讀法。",
+      "quote": "蓋治民不法堯舜，則是為暴；"
+    },
+    {
+      "segment_id": "mencius.1B.11",
+      "what_zh": "朱注引范氏將效法湯武訂為行軍規範，並譴責不如此者為亂；比既有 1B.11.a 對湯的敘事讚揚更一般、更具約束性，應另立注釋讀法。",
+      "quote": "行師不法湯武，則是為亂。"
+    },
+    {
+      "segment_id": "mencius.1B.11",
+      "what_zh": "朱注引范氏反對臣下以自己的君主做不到為由，放棄所學而遷就君主。這是對臣下的要求，與 1B.09.a 對君主的要求對象不同，未被本段既有三筆涵蓋。",
+      "quote": "豈可謂吾君不能，而舍所學以徇之哉？"
+    },
+    {
+      "segment_id": "mencius.1B.12",
+      "what_zh": "朱熹把不恤民解釋為君主不仁求富，導致有司只知重斂；並補入仁政使有司愛民、民亦愛有司的因果環節。這些是改變理由與後果的注釋讀法，經文的 1B.12.a／c 均未收錄。",
+      "quote": "君不仁而求富，是以有司知重斂而不知恤民。故君行仁政，則有司皆愛其民，而民亦愛之矣。"
+    },
+    {
+      "segment_id": "mencius.1B.12",
+      "what_zh": "朱注引范氏明定倉廩府庫為人民而設、豐年收聚而凶年散發，以救饑寒疾苦。1B.12.a 的 known_issues_zh 雖提到此補充，仍未依規範另列增加具體救濟義務的注釋讀法。",
+      "quote": "有倉廩府庫，所以為民也。豐年則斂之，凶年則散之，恤其饑寒，救其疾苦。"
+    },
+    {
+      "segment_id": "mencius.1B.12",
+      "what_zh": "朱注引范氏譴責穆公不能反省自己卻歸罪百姓，加入反己的修養要求；既有 1B.12.b 只有勿尤民及互報的理由，未另收此注釋增義。",
+      "quote": "穆公不能反己，猶欲歸罪於民，豈不誤哉？"
+    }
+  ],
+  "screening": []
+}

@@ -1,0 +1,316 @@
+{
+  "batch_id": "analects.b008",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b008.json",
+  "summary_zh": "已逐筆核對29項主張及10個段落：7項無問題、10項輕微問題、12項重大問題；未發現另漏的規範性內容或篩選錯誤。主要問題是11項注釋讀法仍將經文人物列為說話者並使用非 commentary 模式，以及一項立場把對虛偽的譴責標到正面德性上。其餘問題集中於 define 的誤用、概念邊界，以及已承認歧義卻仍標 explicit 的支持狀態。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.05.18.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「忠矣」「未知，焉得仁？」是對子文的評價及暫不許仁，沒有直接界定仁是什麼；self.core_virtue 的 define 把個案判斷標成德目定義。",
+          "suggestion_zh": "移除 self.core_virtue／define；保留有依據的忠之讚許，未許其仁的限制留在 principle。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.18.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「清矣」「未知。焉得仁？」評價陳文子，並未直接界定仁；self.core_virtue／define 不符合 ontology 對 define 的限定。",
+          "suggestion_zh": "移除 self.core_virtue／define，保留潔身去國的讚許及未許其仁的表述。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.18.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「未知其皆出於天理而無人欲之私也」及「當理而無私心，則仁矣」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 dialogue_answer，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹（含所引師說）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.19.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.19.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「三則私意起而反惑矣」及「君子務窮理而貴果斷」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹（含所引程子）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.20.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.20.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「盡心竭力，不避艱險」及「卒保其身以濟其君」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.20.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「邦無道能沈晦以免患」及「亦有不當愚者，比干是也」；speech_act 卻把說話者記為「孔子（依朱注所引程子讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「程子（朱熹所引）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.21.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status; interpretation_status",
+          "severity": "minor",
+          "problem_zh": "原文「不知所以裁之」未明寫主語，本筆在年輕人之後承接「卻不知道怎樣裁正」，採取由弟子不知裁正的讀法；known_issues_zh 又列出朱注「故欲歸而裁之也」的另一解。將這一主語選擇標為 explicit、全筆僅標 reasonable_interpretation，與已承認的歧義不一致。",
+          "suggestion_zh": "principle 的 support.status 及 interpretation_status 改為 contested，並在轉述中標明這裡採弟子為主語的讀法，或保留原句而不補定主語。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.21.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「於是始欲成就後學，以傳道於來世」及「故欲歸而裁之也」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 narrative_character_speech，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.22.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.22.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「其所惡之人，能改即止」及「不念舊惡，此清者之量」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹（含所引程子）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.23.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「孰謂微生高直？」以一事質疑某人的直，是個案評價，沒有直接提出直的定義；self.integrity／define 將負面評價標作德性界定。",
+          "suggestion_zh": "移除 define；可用準確表示「不正直的行為」的概念配 condemn，必要時提出新概念。原文未交代為何不直，勿從朱注補入動機，也勿把正直本身標成受譴責的對象。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.23.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「曲意殉物，掠美市恩」及范氏「是曰是、非曰非、有謂有、無謂無，曰直」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹（含所引程子、范氏）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.24.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「巧言、令色、足恭，左丘明恥之，丘亦恥之」說的是將這些行為視為可恥，並未說明「知恥」這一德性是什麼；self.shame／define 是把道德定性誤標為定義。",
+          "suggestion_zh": "移除 self.shame／define，保留 speech.flattery／condemn；如另標足恭，須選能準確表示諂媚行為的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.24.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "major",
+          "problem_zh": "原文譴責的是「匿怨而友其人」的表裡不一。self.integrity 的概念定義是「言行一致與表裡如一」，卻配上 condemn，結構化立場因而把被否定的行為換成正面德性，方向相反。self.shame／define 也把「恥之」的定性誤當成德性定義。",
+          "suggestion_zh": "刪除 self.integrity／condemn 及 self.shame／define；可保留 speech.deception／condemn 來表示隱藏怨恨而佯作交好的譴責。若要另表不一致，使用明確以虛偽為對象的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.24.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「二者之可恥，有甚於穿窬也」及「使察乎此而立心以直也」；speech_act 卻把說話者記為「孔子（依朱注所引謝氏讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「謝氏（朱熹所引）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        },
+        {
+          "field": "stances",
+          "severity": "major",
+          "problem_zh": "本筆依謝氏譴責巧言與匿怨交好，self.integrity／condemn 卻以「言行一致與表裡如一」這一正面德性作為譴責對象；另有「使察乎此而立心以直也」的正面告誡，兩者方向須分清。",
+          "suggestion_zh": "對匿怨交好可用 speech.deception／condemn；若保留 self.integrity，應對應立心以直的正面勸勉，不應用 condemn。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.25.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "「無施勞」採「不張揚自己的功勞」，而注文同時承認「勞，勞事也……不欲施之於人」亦通。本筆已標 interpretation_status=contested 並列另一讀法，但 principle.support.status 仍為 explicit，未反映這項詞義選擇。",
+          "suggestion_zh": "把 principle.support.status 改為 contested，保留原文證據及兩讀的說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「勞，勞事也。勞事非己所欲，故亦不欲施之於人」；speech_act 卻把說話者記為「顏淵（依朱注所記或說）」、mode 記為 dialogue_answer，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹（記未具名的或說）」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文「老者安之」被轉述為「使老年人得到安頓」，但本筆已記注文另有「安之，安我也」且認為亦通。interpretation_status 正確標為 contested，principle 的 explicit 卻仍把所選施受關係當成無須解讀的直接內容。",
+          "suggestion_zh": "將 principle.support.status 改為 contested，與已列的歧義及 interpretation_status 一致；不必把原文自身可支持的讀法一律移到注釋層。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文「朋友信之」被轉述為「對朋友以信相待」，但本筆已記注文另有「信之，信我也」且認為亦通。interpretation_status 正確標為 contested，principle 的 explicit 卻仍把所選施受關係當成無須解讀的直接內容。",
+          "suggestion_zh": "將 principle.support.status 改為 contested，與已列的歧義及 interpretation_status 一致；不必把原文自身可支持的讀法一律移到注釋層。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文「少者懷之」被轉述為「關懷愛護年輕人」，但本筆已記注文另有「懷之，懷我也」且認為亦通。interpretation_status 正確標為 contested，principle 的 explicit 卻仍把所選施受關係當成無須解讀的直接內容。",
+          "suggestion_zh": "將 principle.support.status 改為 contested，與已列的歧義及 interpretation_status 一致；不必把原文自身可支持的讀法一律移到注釋層。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.g",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "程子「夫子安仁，顏淵不違仁，子路求仁」及「但有小大之差爾」是在比較三人的仁境與志向，並未在本筆提出效法他們的行為要求。self.exemplar 的邊界明定須以人物為範本、要人效法，不能只因談到聖賢便使用。",
+          "suggestion_zh": "移除 self.exemplar／rank，保留能對應仁境及有意與自然之別的 self.core_virtue／rank、mind.intention／rank。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.25.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.26.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.26.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「能內自訟，則其悔悟深切而能改必矣」及「其警學者深矣」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.05.27.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.05.27.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，新增內容出自注文：「故言此以勉人」及「學之至則可以為聖人」；speech_act 卻把說話者記為「孔子（依朱注讀法）」、mode 記為 direct_teaching，將注釋者提出的規範或理由歸入經文人物的發言。這違反抽取規範對注釋讀法的說話者與 mode 要求。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹」，mode 改為 commentary；原文人物作為被解釋的對象，可留在 principle 或說明中。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

@@ -1,0 +1,197 @@
+{
+  "batch_id": "mencius.b035",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b035.json",
+  "summary_zh": "已逐條對照四段原文及所附朱注，核驗全部 21 筆主張；未發現重要規範內容遺漏，四段篩選可接受。主要問題是朱注主張的說話者誤標為孟子，以及將父子責善的負面評價提升為禁止；另有概念標籤、後果拆分和少量轉述不精確。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.4B.27.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「不歷位」被轉述為「不越過自己的位次」，把原文未指明的「位」定為自己的位次，容易讀成不得離開自己的位置。所附朱注反而明確解為「位，他人之位也」，並分別說明右師歷己之位、己歷右師之位。",
+          "suggestion_zh": "原文層保守寫成「不越位與人交談」；若採「經過他人位次」的訓解，註明訓詁依據，避免寫成不得離開自己的位置。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.28.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「君子所以異於人者，以其存心也」是在說明君子的仁禮存心，並沒有提出效法某位聖賢的要求。self.exemplar 的概念邊界明確排除僅描述君子特徵的句子，故 self.exemplar／define 不合。",
+          "suggestion_zh": "刪除 self.exemplar／define，保留直接界定的仁與禮；若另拆「仁者愛人」「有禮者敬人」，仍以各自德目分類。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.28.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]; claim segmentation",
+          "severity": "minor",
+          "problem_zh": "原則已完整陳述「愛人者人恆愛之，敬人者人恆敬之」，後果欄又逐義重述同一內容。這兩句也是前筆仁禮、愛人敬人的後果說明；依抽取規範，原則及其後果應合為一筆，不宜將後果單獨立筆再重複填入後果欄。",
+          "suggestion_zh": "把愛人獲愛、敬人獲敬併入相應愛人敬人主張的 claimed_consequences，刪除獨立的後果主張及重複敘述。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.28.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.28.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.28.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「非仁無為也，非禮無行也」談依仁、禮而行，未說仁是眾德之總或一切德目的根本。self.core_virtue 的邊界不包括個別德目的通常要求，這裡使用該概念擴大了分類。",
+          "suggestion_zh": "將 self.core_virtue 換為直接談到的 relationships.benevolence，依「非仁無為」採合適立場；保留 social.ritual_propriety。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.29.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.29.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.29.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「禹、稷、顏回同道」「易地則皆然」是對三人之道及處境互換的評斷，並未界定「理想人格是什麼」。self.exemplar／define 把人物的同道評斷當成德性定義，與 define 不用於單純定性、歸類的規定不合。",
+          "suggestion_zh": "若保留為聖賢典範的評價，可將立場改為 praise；不要用 define 表示三人同道。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.29.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh; principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文「雖被髮纓冠而救之，可也」直接允許披髮纓冠往救；「來不及束髮」增加了時間不足的解釋。該解釋在朱注「不暇束髮，而結纓往救，言急也」中才明確出現，目前卻未作區分而將整句標為 explicit。",
+          "suggestion_zh": "原文主張改成「即使披著頭髮、繫上冠纓去救，也是可以的」；時間急迫的解釋留在已標明朱注出處的 known_issues_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.29.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.29.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "major",
+          "problem_zh": "本筆 reading.basis 是 interpretation，原則「進則救民，退則修己」及救鬥譬喻的對應皆引自朱熹注釋，說話者卻標成「孟子（依朱注讀法）」。原文只說「同道」「易地則皆然」，未直接提出這組進退規範；目前的說話者欄把朱熹的規範解釋歸給孟子。",
+          "suggestion_zh": "將 speaker_zh 改為「朱熹」，保留 commentary 模式及 tradition_commentary 證據層。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "self.exemplar／define 仍以人物類型代替本筆實際界定的「聖賢之道」。朱注的實質規範是進而救民、退而修己；概念清單不將一切聖賢描述都算作效法聖賢。",
+          "suggestion_zh": "以已列的 governance.public_good 與 self.cultivation 表示實質內容，刪除 self.exemplar／define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claim_type; title_zh",
+          "severity": "major",
+          "problem_zh": "原文「父子責善，賊恩之大者」是對父子責善傷害恩情的負面評價，主張正文及 stances 也採評價語，卻仍使用 action_prohibition 和「父子不責善」的禁令式標題。known_issues_zh 已承認原文沒有禁止語；註記不能消除結構欄位把譴責提升為禁止的問題。",
+          "suggestion_zh": "改用 virtue_or_character 或合適的評價型 claim_type，標題改成「父子責善傷恩」，保留 condemn 方向，避免把它擴為明文禁令。"
+        },
+        {
+          "field": "principle.statement_zh; claimed_consequences[0].statement_zh",
+          "severity": "minor",
+          "problem_zh": "「賊恩之大者」指嚴重傷害恩情之事，轉述為「最大的傷害」增加了唯一最高程度的比較，原文沒有作這種比較。",
+          "suggestion_zh": "改為「是嚴重傷害父子恩情的事」或「是傷害恩情的大事」。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本句評價父子間責善的危害，沒有界定孝的內容；family.filial_piety／define 把負面評斷當成孝的定義。",
+          "suggestion_zh": "刪除 family.filial_piety／define；可用 speech.admonish／condemn 表示父子相互責善，並以 population 保留父子範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.4B.30.i",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "interpretations[id=int.mencius.4B.30.zhu-xi.1].summary_zh",
+          "severity": "minor",
+          "problem_zh": "本筆所依的詮釋紀錄仍將「於眾所惡而必察焉」概括為「必須親自察看」。「察」要求考察辨明，未指定必須親自觀察；雖本筆 principle 已用「加以考察」，詮釋紀錄仍保留額外的方式限制。",
+          "suggestion_zh": "將相關 interpretation.summary_zh 的「必須親自察看」改為「必須加以考察」。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

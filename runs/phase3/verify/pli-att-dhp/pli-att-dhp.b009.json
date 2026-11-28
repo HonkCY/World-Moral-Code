@@ -1,0 +1,321 @@
+{
+ "batch_id": "pli-att-dhp.b009",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但有數處把敘事中的細節或人物言行推成規範性主張，也有幾處主張缺乏文本依據的方向或立場。最主要的問題：02.03.p02.a 的業報敘事被改成帶有勸阻立場的主張；p02.b–d 把偈頌的描述句寫成「應去除」；p03.b 把誦習口訣的建議混入原文；02.06.b 把比丘的片段勸誡拔高成普遍主張；02.06.d 以描述性成果句為基礎推出讚許。另外有重要的規範性內容被漏掉。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只敘述前世嘲弄遲緩比丘（parihāsakeḷiṃ akāsi）導致今生學習遲鈍，並未明言「勸阻」；『此果報敘事勸阻』是抽取者加上的讀法，立場 discourage 與 relationships.respect 也屬推論。",
+     "suggestion_zh": "改為描述性：注釋把小路的遲緩歸因於前世嘲弄遲緩學習者的業；把立場標為 interpretive，或在 known_issues 註明未明說禁止，並考慮刪去 relationships.respect 這個概念。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "被嘲弄比丘羞愧停止學習是敘事事件，並非施行者行為的『後果』；outcome_type 標 relational 也不貼切。",
+     "suggestion_zh": "併入敘事說明，或移到 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p02.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "佛陀的偈頌是描述『比丘捨此塵而住於離塵者教法中』，並非直接下命令；但佛陀對小路說的 te harāhī 確為命令。兩者混在同一筆，且 stances 用 discourage／mind.attachment 偏離「rāga」的字面（貪染），與 sexuality.desire、mind.greed 等相比，概念選擇次優。",
+     "suggestion_zh": "principle 只寫「去除內在貪染」並以 te harāhī 為主；stance 改用 mind.greed 並說明，或標 define 的部分另拆。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 同時列小路與偈中比丘，後者並非被命令對象。",
+     "suggestion_zh": "addressees 只寫小路，偈中比丘放 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p02.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "偈文是描述「捨此塵之比丘住於離塵者教法中」，沒有『應捨去』的命令句；此處的命令只存在於前面對小路說的 te harāhī（只針對 rāgarajādayo 整體）。『應捨去瞋』超出此偈字面。",
+     "suggestion_zh": "改為「注釋引偈指出瞋是應被捨去的塵，捨去者住於離塵者教法中」，並標 interpretive；或與 .b、.d 合併為一筆「去除貪、瞋、癡之塵」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "三筆（b、c、d）由同一組偈三行逐字重複，拆分過度，造成重複。",
+     "suggestion_zh": "考慮合併為一筆，stances 放 mind.greed／mind.anger／proposed:愚癡。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p02.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同 .c：偈文為描述句，『應捨去癡』超出字面。",
+     "suggestion_zh": "同 .c，改為描述並與其他兩筆合併。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "提議新概念『愚癡』；ontology 有 knowledge.wisdom、knowledge.right_view 但無對應惡德，proposed 合理，但 definition_zh 說『原文直接要求捨去 moha』與前述字面問題一致，需調整。",
+     "suggestion_zh": "definition／why 依修改後主張調整。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p03.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是故事角色（老師）的內心獨白（avassaṃ mayā imassa paccupakāro kātabbo），不是注釋者自己提出的規範；以 commentary 讀法、stance require 立為『應報答所受恩惠』易被讀成普遍義務，且 mode 為 commentary 但說話者實為敘事角色。",
+     "suggestion_zh": "speech_act.mode 改 narrative_character_speech，speaker 寫故事中的老師；title 改為『老師認為應回報弟子的幫助』；known_issues 保留不普遍化。"
+    },
+    {
+     "field": "reading",
+     "severity": "minor",
+     "problem_zh": "此段是故事敘述（jātaka 前世故事），不是注釋者對偈頌的詮釋；以 commentary_work 讀法可以接受，但 interpretations 紀錄被標為『老師報答弟子的幫助』也是敘事。",
+     "suggestion_zh": "在 known_issues 說明為敘事內容。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p03.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "『經常誦習所授的這段口訣』是故事中老師對特定弟子說的話（niccaṃ sajjhāyaṃ kareyyāsī），並非一般勸學；claim_type recommendation 加 knowledge.learning recommend 偏強，同時 speech_act 標 commentary 不合——說話者是故事角色。",
+     "suggestion_zh": "mode 改 narrative_character_speech；stance 可改為 knowledge.learning 但標弱；scope 寫明限於該弟子。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『使所學口訣不致忘失』是理由（apalāyanatthāya，為了不遺失），不是後果。",
+     "suggestion_zh": "移到 justifications，kind 可用 other。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "所引本生偈是佛陀對故事的總結，說的是明智者能以少量資本起家，是德性描述／讚許，抽取尚可，但主張說「發展自己」未區分財務與一般成長，原文 attānaṃ 為自己。",
+     "suggestion_zh": "如現狀可保留；建議補 known_issues 說明偈文並無明言財務或修行。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.wisdom praise 可接受，但 property.wealth_acquisition 的讚許可能更貼近原本本生脈絡；原文沒有說，故不增加。",
+     "suggestion_zh": "不須修改。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.03.p04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness 對應 appamāda 解作 satiyā avippavāsākāra（不離念），可接受；但 wellbeing.liberation recommend 對應的是結果（阿羅漢果），三個 stance 都放 recommend 略強，原文只是釋義。",
+     "suggestion_zh": "考慮 wellbeing.liberation 改 define 或刪去，僅留 self.diligence 與 mind.mindfulness。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『阿羅漢果不能被洪流摧毀』是對所建立之洲的性質描述，而非行為的後果。",
+     "suggestion_zh": "改放 principle 的定性或 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『初禪、三明、六神通』與『道果』是智者心中的期望（ānisaṃsaṃ passanto），並非注釋者斷言；已標〔注釋中的智者期望〕，但 outcome_type 用 supernatural_status／liberation_salvation 仍可，唯 Satthā 引文把『amatamahānibbāna』算作後果為合理。",
+     "suggestion_zh": "可保留。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把『護持不放逸』與『不要以放逸虛度日』合併，兩者來自注釋的不同句（rakkhati 為描述、mā pamāda 為命令）。",
+     "suggestion_zh": "可拆或在 principle 標明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.attachment prohibit 與 mind.sensual_pleasure prohibit 皆有依據（taṇhāsanthava、vatthukāmakilesakāma），但原文是『不要從事』的命令，強度標 unspecified 合理；claim_type action_prohibition 對心理傾向略重。",
+     "suggestion_zh": "claim_type 改為 virtue_or_character 或 ideal_or_exhortation 較穩妥。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.04.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "『注釋肯定以念現前而不放逸的禪修者』只是解釋偈文結果句（appamatto hi jhāyanto … pāpuṇāti），principle 本身沒有規範內容（既無要求也無讚揚之字眼），『肯定』『praise』是抽取者加上去的；且 proposed:禪修 對應 jhāyanto 屬於合理，但整筆與 .a 重複（.a 已涵蓋不放逸的利益與涅槃後果）。",
+     "suggestion_zh": "併入 clm.…04.a，或改寫為『具念不放逸地禪修者得涅槃樂』並移除 praise 立場。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness praise 依據是 upaṭṭhitassatitāya，勉強可取。",
+     "suggestion_zh": "若保留則降為 recommend 或刪除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.05.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "注釋這段是對偈文 nudati 的訓詁（以譬喻說明如何排除放逸），並圓滿 paṭipadā 的描述，並非讚許或要求；『讚許智者…』『praise』是抽取者加的。且主張把『排除放逸』『增長不放逸』『圓滿與天眼相應的行道』混成一筆。",
+     "suggestion_zh": "改為描述性：『注釋解釋智者以不放逸之力排除放逸，其後以圓滿行道登上智慧宮殿（清淨天眼）』；刪去 praise 或標明為注釋者對智者的描述。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『以天眼觀察死與生』是偈文本身的比喻（asoko sokiniṃ pajaṃ），注釋解為天眼觀；用 supernatural_status 可，但屬於偈文意義而非行為後果。",
+     "suggestion_zh": "可保留，但註明為注釋對偈文的解釋。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.06.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是故事中的比丘對同伴說 mā evaṃ kari（別這樣）並指出放逸者有四惡趣。『不要以烤火閒談虛度修行時間』的具體內容是從敘事推出，原文只說 mā evaṃ kari；然而 speech_act 寫 commentary，說話者實為故事中的比丘。",
+     "suggestion_zh": "mode 改 narrative_character_speech，speaker 寫『精進的比丘』；principle 可保留限定於該故事。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『pamattassa hi cattāro apāyā sakagharasadisā』說放逸者四惡趣如自己家，是人物之言，並應標為人物對同伴的勸告而非注釋者主張。",
+     "suggestion_zh": "保留並在 speech_act 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.06.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "『Buddhā nāma sāṭheyyena ārādhetuṃ na sakkā』是敘事中比丘對同伴的話，描述佛不可以欺詐取悅；改寫成『不以欺詐取悅諸佛』的勸誡並用 speech.deception discourage，概念選擇過度（sāṭheyya 非言語欺騙，且文本不是在談說謊）。",
+     "suggestion_zh": "principle 改為『〔人物之言〕不能以欺詐取悅佛』並移除 speech.deception；可用 proposed 或不放概念，或併入 clm.02.06.a。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者應為故事中的比丘，非注釋者。",
+     "suggestion_zh": "改 narrative_character_speech。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.06.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此筆是對偈中術語的訓詁（appamatto = sativepullappatto），define 兩個概念；interpretation 紀錄的 community 與註釋性質一致，但 mind.mindfulness define 與 self.diligence define 重複性高。",
+     "suggestion_zh": "可保留，其中一個 stance 可省略。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dhp.02.06.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "注釋僅在說明偈文 abalassaṃva sīghasso，hitvā yāti 的兩種超越（āgama 與 adhigama），是描述智者的優勢，而非讚許；『讚許具上等智慧者』與 praise 立場是抽取者加的。",
+     "suggestion_zh": "principle 改為『注釋解釋智慧者在學習與證得兩方面超越遲鈍者』，stance 刪除 praise 或標 define。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『學一整品』與『離開輪迴』都是同一超越的兩種例子，拆為兩個 consequences 不當。",
+     "suggestion_zh": "併入 principle 作為說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.dhp.02.06",
+   "what_zh": "佛陀對放逸比丘的責備與對不放逸利益的說明（讚揚不放逸者與批評自誇者），含「appamattaṃ pana pamattaṃ karosī」的責備與 pamāde dose, appamāde ānisaṃse pakāsetuṃ 的教導目的。",
+   "quote": "Atha naṃ satthā ‘‘tvaṃ pamatto kālaṃ vītināmetvā ‘appamattomhī’ti vadasi, appamattaṃ pana pamattaṃ karosī’’ti āha."
+  },
+  {
+   "segment_id": "pli-att.dhp.02.04",
+   "what_zh": "佛陀評論愚者與智者的行為對比（愚者放逸，智者如守護財寶般守護不放逸），這是佛陀本人的教導，並可補一筆：愚者在節慶中的惡語是佛陀所評的愚者行為。",
+   "quote": "‘‘bālānaṃ dummedhānaṃ kiriyā nāma evarūpā hoti, medhāvino pana dhanasāraṃ viya appamādaṃ rakkhitvā amatamahānibbānasampattiṃ pāpuṇantī’’"
+  },
+  {
+   "segment_id": "pli-att.dhp.02.03.p04",
+   "what_zh": "佛陀的結論：在佛教中精進努力的比丘必得出世間法。",
+   "quote": "‘‘bhikkhave, mama sāsane āraddhavīriyo bhikkhu lokuttaradhammassa sāmiko hotiyevā’’"
+  },
+  {
+   "segment_id": "pli-att.dhp.02.03.p03",
+   "what_zh": "佛陀在說法場合觀察到比丘眾恭敬而不敢先開口，由佛陀自己主動發言的規矩（kathāsamuṭṭhāpanavatta）。",
+   "quote": "Kathāsamuṭṭhāpanavattaṃ nāma mayāva jānitabbaṃ, ahameva paṭhamaṃ kathessāmī"
+  },
+  {
+   "segment_id": "pli-att.dhp.02.03.p03",
+   "what_zh": "佛陀對小路說：兄長趕出你之後為何不來我這裡，教導出家後可歸於佛陀。",
+   "quote": "Cūḷapanthaka, tava pabbajjā nāma mama santakā, bhātarā nikkaḍḍito kasmā mama santikaṃ nāgañchi"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.dhp.02.03.p01",
+   "problem_zh": "標為 no 合理（純敘事），但其中有『sace sakkosi pabbajāhī』等准許出家的言語與讚詞，若要完整可標 partial，暫不嚴重。"
+  },
+  {
+   "segment_id": "pli-att.dhp.02.03.p04",
+   "problem_zh": "標 partial 合理，但漏掉了佛陀對『勤精進比丘必得出世間法』的結論。"
+  }
+ ]
+}

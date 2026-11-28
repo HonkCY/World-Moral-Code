@@ -1,0 +1,170 @@
+{
+ "batch_id": "pli-att-mn.b036",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "本批多為注釋詞義與敘事，抽取大致忠實，但有數處問題：p01.a 把「身修習＝觀」的定義與薩遮迦批評的複合內容混在一筆並混入後果；p03.a 引用的詮釋紀錄 id 並不存在；p01.a 與 p02.a 重複；p05.a、p05.b 的歸屬與推廣有疑慮；p04 篩選為 no，但其中有注釋者的說法目的與「不為娛眾說法」等教導性內容。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.mn36.p01.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "一筆混合兩件事：身修習的定義，以及苦行與肥養身體只顯示身體增損。第二件是對薩遮迦所述的評論，不是規範，且第二、三條引文對應的是另一段論述。",
+     "suggestion_zh": "只保留定義；增損一語放 known_issues_zh。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「觀修不會使人陷入心神錯亂」出自注釋對薩遮迦說法的反駁（tāya cittavikkhepaṃ pāpuṇanto nāma natthi），並非主張的後果；定義句不應附後果。",
+     "suggestion_zh": "刪除此後果，或移到 known_issues_zh 說明語境。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此為術語界定，不屬規範性要求；與 p02.a 重複。",
+     "suggestion_zh": "考慮與 p02.a 合併，或降低為說明性紀錄。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「大腿僵硬等」是薩遮迦所說情形的否定，屬駁論，作為 if_followed 後果略強，outcome_type 為 other 亦不貼切。",
+     "suggestion_zh": "改寫為駁論脈絡的說明並放 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 p01.a 的定義重複；後半「樂受不支配心」是經文內容，非注釋新說。引文第三條（觀與樂相違、與苦相近）未寫入主張內容。",
+     "suggestion_zh": "與 p01.a 合併或明確區分。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p02.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "主張重述了 principle 的同一點，且「入定之際苦遠離」是注釋對定的說明，重複性高。",
+     "suggestion_zh": "簡化。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p02.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "mind.sensual_pleasure 的 discourage 並非注釋所談；注釋說的是出離欲染（kilesakāma）與證道的關係，且「ideal_or_exhortation」亦偏強，只是描述證道條件。",
+     "suggestion_zh": "改用 proposed 概念（如出離欲染）或移除；claim_type 改較描述性類型。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "譬喻是注釋以火木比對，被當成理由尚可，但引文只對應未出離與出離兩端，缺乏第二譬喻（離水）。",
+     "suggestion_zh": "補全或標明概括。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p03.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "reading.interpretation_ids",
+     "severity": "major",
+     "problem_zh": "引用 int.pli-att.mn36.p03.atthakatha-anon.a，但詮釋紀錄為 p03 的 id，與作品本身為注釋時 interpretation_ids 應為空的規定不符。",
+     "suggestion_zh": "basis 為 commentary_work，interpretation_ids 設為空陣列並刪除多餘詮釋紀錄。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「迅速終結生老死」是注釋說明佛陀示範的預期效果，勉強可保留，但原文以假設語氣表示。",
+     "suggestion_zh": "以「若如此」標示條件。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者是故事中的和尚（upajjhāya），不是注釋者；mode 若為 commentary 則與 narrative_character_speech 混淆。",
+     "suggestion_zh": "speaker 寫「和尚（注釋故事中的人物）」，mode 用 narrative_character_speech 並說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.asceticism 不貼切，教導重點是學習之後需實修／禪修。",
+     "suggestion_zh": "改用 proposed 概念，如實修與學法並重。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p05.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "長老稱國王「做了難行之事」是敘事中人物的讚許，與 stance praise 勉強對應，但寫成對「聞法」的讚許略過度概括。",
+     "suggestion_zh": "保持僅針對此次之行，並標敘事示例性質。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.mn36.p05.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.fairness 只對應「samena」，而「依法」（dhammena）未反映；較貼切為 governance.ruler_virtue 或 governance.benevolent_rule 之外的 proposed。",
+     "suggestion_zh": "加入治理相關概念或 proposed:依法治國。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "說話者是故事中的長老。",
+     "suggestion_zh": "改標 narrative_character_speech。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.mn36.p04",
+   "what_zh": "注釋說明佛陀說法的目的是令各聽者了解，而非針對某一人，也不是為取悅聽眾。",
+   "quote": "paresaṃ viññāpanameva tathāgatassa dhammadesanāya payojanaṃ"
+  },
+  {
+   "segment_id": "pli-att.mn36.p03",
+   "what_zh": "注釋說明佛陀行苦行是為向世間展示自己的勇猛，以及憐憫後人。",
+   "quote": "Sadevakassa lokassa attano parakkamaṃ dassessāmi."
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.mn36.p04",
+   "problem_zh": "標為 no，但含有注釋者對說法目的的陳述，以及五比丘因佛陀進食而離去的後果描述，宜標 partial。"
+  }
+ ]
+}

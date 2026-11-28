@@ -1,0 +1,110 @@
+{
+  "batch_id": "mencius.b047",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b047.json",
+  "summary_zh": "七筆既有主張的主要轉述與說話者歸屬大致忠實，未見足以判為 major 的意思顛倒或捏造。仍有概念標籤、對話對象、四項德性界定的拆分及論證依據的小問題；另漏列兩項改變原文規範內容的注釋讀法。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.6A.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications",
+          "severity": "minor",
+          "problem_zh": "本筆抽出性善結論，但理由陣列全空；章末孟子引《詩》「民之秉夷，好是懿德」及孔子「故有物必有則」支持此結論，這項文本明示的論證沒有保存在任何主張的理由中。主張 c 的註記只說它不專屬 c，並未補回 a。",
+          "suggestion_zh": "在本筆補列孟子引《詩》及孔子的論證，按原文說明人秉常則而好美德；可用 appeal_to_authority，並保留其作為理由的地位，不另抽成行為命令。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.06.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / stances",
+          "severity": "minor",
+          "problem_zh": "「惻隱之心，仁也；羞惡之心，義也；恭敬之心，禮也；是非之心，智也」分別界定四項德目，本筆合成一項並只標總括概念，未依清單拆分規則保留各德目的獨立對應。轉述本身沒有說反。",
+          "suggestion_zh": "將四項德性界定拆開，各自保留人人固有的共同說明，並分別選用 relationships.compassion、self.shame、social.ritual_propriety、knowledge.wisdom 等直接概念；避免另增重複的總括主張。"
+        },
+        {
+          "field": "scope.addressees_zh",
+          "severity": "minor",
+          "problem_zh": "本筆仍是「公都子曰」之後孟子的答語，speech_act 也標 dialogue_answer，卻將問者留為 null。原文的「人皆有之」是內容適用於所有人，不能取代實際對話對象。",
+          "suggestion_zh": "補列公都子為問者，以原文對話作證；population 保留 all_people。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.06.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「求則得之，舍則失之」及「弗思耳矣」支持求取、發揮固有德性，沒有直接要求反省自己的過失；self.self_examination 的概念邊界是這類自省，不能僅以「思」字對應。",
+          "suggestion_zh": "刪除 self.self_examination，保留 self.cultivation 的勸勉標籤。"
+        },
+        {
+          "field": "scope.addressees_zh",
+          "severity": "minor",
+          "problem_zh": "本筆是孟子回答公都子的同一段話，但對話問者被留為 null。",
+          "suggestion_zh": "補列「公都子（問者）」並引對話證據；說明內容雖論一般人，實際答語對象是公都子。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.06.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.07.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.6A.07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「聖人與我同類者」「聖人先得我心之所同然耳」論證聖人與常人同具認可理義之心，沒有要求效法聖人。self.exemplar 明確排除僅描述理想人格而無效法要求的句子；define 也不是此處對效法義務的界定。",
+          "suggestion_zh": "刪除 self.exemplar 的 define，保留直接對應人性及道德認知的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.6A.07.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "程子「須實體察得理義之悅心……始得」提出體察的要求，並未界定道德知識或某項德目是什麼；meta.moral_knowledge 配 define 不符合本筆勸勉的方向。",
+          "suggestion_zh": "將 meta.moral_knowledge 的立場改為 recommend 或依「須……始得」評估 require，或只保留 self.cultivation。"
+        },
+        {
+          "field": "scope.support.layer",
+          "severity": "minor",
+          "problem_zh": "本筆是注釋讀法，scope 的空證據卻標 primary_text。雖沒有實際混入原文內容，來源層級仍與本筆 reading 不符。",
+          "suggestion_zh": "未指明對象與條件仍可保留 null、undetermined 及空證據，將 layer 改為 tradition_commentary。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.6A.06",
+      "what_zh": "朱熹把孟子的「可以為善」進一步解為人的情本來只能為善、不能為惡，並以物欲陷溺解釋作惡。這比主張 a 的原文讀法增加了限制與原因，也不同於 d 的不思不求及氣質論，應另列朱注讀法，與 a 連結。",
+      "quote": "人之情，本但可以為善而不可以為惡，則性之本善可知矣。"
+    },
+    {
+      "segment_id": "mencius.6A.07",
+      "what_zh": "朱注所引程子以「在物」和「處物」區分理與義，增加對理義的體用界定。既有 b 只說理義為人心共同認可，c 只要求體察悅心，均未保存這項義的界定；應另列注釋讀法。",
+      "quote": "在物為理，處物為義，體用之謂也。"
+    }
+  ],
+  "screening": []
+}

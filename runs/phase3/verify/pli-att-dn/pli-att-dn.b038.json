@@ -1,0 +1,158 @@
+{
+ "batch_id": "pli-att-dn.b038",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "五筆主張大致緊貼注釋原文，未見明顯捏造。主要問題：clm.p02.a 把「不催熟」的譬喻引申為「不自殺」，並把立場、人群、說話對象寫得過強；clm.p03.a/b 把果報描述標成 discourage／praise，並誤補現世果的條件；clm.p03.d 把兩個不同注釋點合併，並把他人往生結果寫成後果；clm.p03.c 是描述性故事。另有少量規範性內容漏抽。",
+ "claims": [
+  {
+   "claim_id": "clm.pli-att.dn23.p02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "注釋只說「不在壽命未熟時截斷未窮盡的壽命，而是等待壽命成熟」，是對經文「不催熟未熟者」的訓詁。把它寫成「持戒沙門、婆羅門不自行截斷生命」並加上「自行」，把注釋的語意推進到自殺議題；原文並未談自殺。",
+     "suggestion_zh": "改為較貼近原文的轉述：「不在壽命未盡時截斷壽命，而是等待壽命成熟」。「自行」若保留，須說明是依被注經文語境，並寫入 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "life.suicide discourage 在注釋文字中沒有字面依據，是引申。death.attitude recommend 的依據是偈頌（不欣求死亡、不欣求活命、等待時至），這點可成立，但偈頌是引用長老語，強度「recommend」偏強。",
+     "suggestion_zh": "刪去 life.suicide，或改為 proposed 概念並在 known_issues_zh 說明是引申；death.attitude 改 praise 或標明為引偈。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 為 null，population 卻填「沙門、婆羅門」，兩者不一致；這個對象是從所注經文補來的，不是注釋所說。",
+     "suggestion_zh": "population 清空或讓 addressees_zh 與其一致，並註明依所注經文。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此筆只是注釋對「不催熟」的訓詁與引偈，並非獨立的規範主張，勸勉成分被誇大。",
+     "suggestion_zh": "可考慮降為 known_issues_zh 的註記，或明確標示為注釋對譬喻的解讀。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dn23.p03.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "注釋只是說明此種祭祀／布施因施物來源、施者與受者三方面不清淨而果報不大，是對果報的描述。標為 generosity.giving discourage 是把描述改成勸阻；注釋沒有勸人不要布施。",
+     "suggestion_zh": "改為與「施物來自傷害他者」相關的立場，或在 known_issues_zh 說明這是果報描述，不放 discourage。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "注釋的字面是「因由傷害他者而得的施物、施者、受者，三方面皆不清淨」，抽取者寫成「施者與受者也不清淨」，未說明不清淨的內容（持戒、正見等的欠缺）；而這部分在 p03.b 才由對照得出。",
+     "suggestion_zh": "保留注釋的措辭，不要補足「不清淨」的內涵。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "outcome_type 為 other，但注釋明確說是異熟果（vipākaphala）不大，更貼近業報的果報類型。",
+     "suggestion_zh": "可改為 karmic_rebirth 或 supernatural_reward，並說明是「果報不大」的描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dn23.p03.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "注釋說的是「若得到德行特別超越、剛從滅盡定出定的受者，且思（cetanā）廣大，則在現世就給予果報」。抽取者寫成「若受者德行殊勝……且施心廣大」並將它與前一種條件混成一個適用於所有「清淨布施」的後果；但這是另立的、更窄的條件，不是清淨布施必有的結果。",
+     "suggestion_zh": "把「現世果報」分離成獨立的條件式後果，條件明寫為「若得到出滅盡定的殊勝受者且施心廣大」；direction 用 if_followed 無妨，但不要與前一則果報混為一談。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "注釋將「正見」寫為「sammādiṭṭhiādiguṇa（正見等德）」，抽取者轉為「具正見等德」，可以；但「施者不傷害他者且持戒」中「不傷害」其實是 aparūpaghātitāya（施物取得過程不傷害他者）的合併，施者的德行字面只有持戒（sīlavanta）。",
+     "suggestion_zh": "分清「施物不由傷害而來」與「施者持戒」兩項。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "praise 作為對這類布施的立場是對果報描述的推廣，注釋並沒有直接讚歎布施。",
+     "suggestion_zh": "改為描述性立場，或在 known_issues_zh 註明是由果報描述推出。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dn23.p03.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "這段是關於伽梵波提前生供養乞食長老而生銀宮的故事，屬敘事（consequence_story），不是規範主張。把它列成一筆 claim 並標 generosity.supporting_religious praise，是把敘事當成讚歎的規範。",
+     "suggestion_zh": "刪去此筆，把它放進 screening 的 consequence_story／narrative 說明；或改為 speech_act.mode 為 narrative_example 並在 known_issues_zh 說明推廣的程度。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 描述的是事件，不是原則；使用「前生清理樹下、鋪沙」等細節，與規範內容無關。",
+     "suggestion_zh": "若保留，改寫為注釋所歸屬的因果（供食乞食長老→生天界）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance praise 在文本中無字面依據。",
+     "suggestion_zh": "如仍保留此筆，改為 proposed 或刪除立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli-att.dn23.p03.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此筆合併了兩個不同的注釋點：(1) asakkacca、acittīkata 的訓詁（無信、無恭敬）；(2) 「他人的財物也可鄭重施予」。把前者的反面推為「布施宜有信心恭敬」是推論；注釋只解釋反面詞義，沒有說「應當」。後者「也可以」則是對 parassa santakampi 的稍強轉述，注釋只說他鄭重地施予他人所有之物，並未表示許可。",
+     "suggestion_zh": "拆為兩筆，或只保留注釋直接說的內容，並在 known_issues_zh 註明正面要求是由反面詞義推得。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "「弊宿侍從……因戀著而往生弊宿身旁」是侍從的往生事例，不是對「鄭重布施」這個原則的後果；而且 nikantivasena 的字面是由於貪著／留戀，不是鄭重布施的後果。把它放在此原則下容易讓讀者以為鄭重布施導致此結果。",
+     "suggestion_zh": "刪去這項後果，或移入 known_issues_zh 作為事例註記。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「眾人聽了長老的傳告，鄭重行施，往生天界」是對事件的陳述，direction 標為 if_followed 偏強。",
+     "suggestion_zh": "改為 unspecified，並說明是傳告後的事例。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "recommend 的強度是推論；注釋並無勸勉語氣。",
+     "suggestion_zh": "改用 praise 或描述性處理。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli-att.dn23.p03",
+   "what_zh": "注釋把 asakkaccaṃ 解為「無信的布施」、acittīkataṃ 解為「未生恭敬、未令心高尚」，另有 asahatthā（不親手）一項；對應的反面「親手施」只在 p03.d 以間接方式出現，未獨立處理。",
+   "quote": "Asahatthāti na sahatthena."
+  },
+  {
+   "segment_id": "pli-att.dn23.p02",
+   "what_zh": "注釋對 Kalyāṇadhmme 的解說：以持戒（sīla）使其法善良；及 seyyo bhavissati 解為於來世有善趣之樂——這些是關於持戒者與來世果報的注釋，可視為規範相關內容，但篩選未提。",
+   "quote": "Kalyāṇadhammeti teneva sīlena sundaradhamme."
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli-att.dn23.p03",
+   "problem_zh": "標 partial 可接受，但 note_zh 稱「抽取施物來源、施受雙方德行及布施心態與果報的解說」，同時又抽出純敘事的供養故事（p03.c）與他人往生事例，與「故事中的一般行動不改寫為命令」的自述不一致。"
+  }
+ ]
+}

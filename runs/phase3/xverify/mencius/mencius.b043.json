@@ -1,0 +1,108 @@
+{
+  "batch_id": "mencius.b043",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/mencius/mencius.b043.json",
+  "summary_zh": "兩段的主要辭受與出仕教導均有收錄，篩選為 yes 合宜。仍有受饋許可未結構化收錄明示限制、將含推論的行道敘述標為 explicit 等問題，另有立場標籤與主張拆分的小問題。朱注所引徐氏關於祭器及供物的規範性讀法尚未收錄，應連同朱熹的存疑態度處理。",
+  "claims": [
+    {
+      "claim_id": "clm.mencius.5B.04.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p01.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions",
+          "severity": "major",
+          "problem_zh": "本筆以「交也以道」「接也以禮」列為可受的條件，但 exceptions 為空。緊接著萬章正以「其交也以道，其饋也以禮」的禦人者測試這項判準，孟子答「不可」；這直接限制了本筆許可的範圍。known_issues 雖指向 clm.mencius.5B.04.p01.d，卻以另一問答為由排除例外，會使本筆的結構化條件仍把該反例包含在內。",
+          "suggestion_zh": "將禦人於國門之外者的饋贈，即使交以道、饋以禮仍不可受，收入本筆 exceptions 並引 5B4:7–8；或在 scope 明確排除該情形，同時保留對 clm.mencius.5B.04.p01.d 的連結。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "social.ritual_propriety 的 define 不準確。「其交也以道，其接也以禮」將道、禮作為受饋條件，沒有界定禮本身是什麼。",
+          "suggestion_zh": "刪除此 define 標籤，保留 proposed:辭受饋贈 的 permit；道、禮的條件保留在 scope。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p01.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p01.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "principle 將「是不待教而誅者也」轉述為「就該誅殺」，但 justice.capital_punishment 標為 permit，只表示允許，與本筆中文所表達的應然分量不一致。",
+          "suggestion_zh": "統一原則與立場：若維持「該誅殺」的讀法，使用相應的要求立場並交代其解讀；若只採最低限度的允許，將中文改為「可以不待教導而誅殺」。勿自行補出執行者。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "「其教之不改而後誅之乎」在本筆採取的讀法下，是先教、未改再誅的處置次序；justice.punishment 的 define 容易把它記為對刑罰是什麼的界定。這裡並未作該種定義。",
+          "suggestion_zh": "以 recommend 表達此處置次序，維持 interpretive／reasonable_interpretation；若採 require，須說明其約束性亦屬反問語氣的解讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p02.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "major",
+          "problem_zh": "整個 principle 標為 explicit，但「開端已足以證明可行」及「〔國君〕仍不實行」超出了「兆足以行矣，而不行」直接指明的內容。原文未給「不行」的主語，朱注也是「人不能遂行之」，沒有明定國君；本筆 known_issues 已承認主語省略，interpretation_status 亦為 reasonable_interpretation，不能再把這些補足都記為原文明示。",
+          "suggestion_zh": "將 principle.support.status 改為 interpretive，避免特指國君，例如寫為「行道已有足以施行的開端而仍未施行，然後離去」，並將「兆」的解釋與主語未明列為讀法限制。若要收入朱注「以示於人，使知吾道之果可行」的展示意義，另以注釋層支持。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mencius.5B.04.p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "本筆將諸侯不同於禦人之盜的理由、世俗所尚有時可從、接受諸侯賜與，以及尹氏「聖賢辭受進退，惟義所在」的總判準合在一筆。最後一項同時涉及辭受與進退，是獨立的規範判準，並非只在說受諸侯之賜的許可；現有兩個 permit 標籤也未表示這項判準。",
+          "suggestion_zh": "本筆以可受賜為原則，將盜的區分及獵較類比置於理由；把尹氏的辭受進退以義為準另立注釋讀法主張，說話者標為朱熹所引尹氏，mode 維持 commentary。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "mencius.5B.04.p02",
+      "what_zh": "朱注所引徐氏提出祭器有定數、供物有常品、不用四方難以持續取得的物品，並稱如此獵較將逐漸自廢的讀法。這增添了具體祭祀規範及其宣稱後果，現有主張僅在 known_issues 提到朱熹對此存疑，未收錄這項規範內容。應另建注釋層讀法，明示出自徐氏、朱熹說「未知是否」，不可記為孟子原文明示或朱熹確定採納的結論。",
+      "quote": "徐氏曰：「先以簿書正其祭器，使有定數，不以四方難繼之物實之。夫器有常數、實有常品，則其本正矣，彼獵較者，將久而自廢矣。」未知是否也。"
+    }
+  ],
+  "screening": []
+}

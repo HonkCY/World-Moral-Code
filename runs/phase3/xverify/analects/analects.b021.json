@@ -1,0 +1,358 @@
+{
+  "batch_id": "analects.b021",
+  "verifier_model": "gpt-6",
+  "date": "2026-11-28",
+  "target": "runs/phase3/revise/analects/analects.b021.json",
+  "summary_zh": "十段的規範性篩選均合理，原文主張大致忠實，主要問題是部分清單合併、概念標籤不準確，以及注釋主張的說話者欄位不一致；其中把朱熹對子貢的批評歸給子貢，構成實質歸屬錯誤。逐段檢查另發現朱注所引程子、謝氏、晁氏、楊氏及朱熹本人的若干新增實踐指引、限制、理由與後果未被記錄，應在注釋層補足。",
+  "claims": [
+    {
+      "claim_id": "clm.analects.12.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claim_type",
+          "severity": "minor",
+          "problem_zh": "「非禮勿視，非禮勿聽，非禮勿言，非禮勿動」分別禁止視、聽、言、動四類行為。原文稱其為「目」，並未說它們不可分；以同屬克己復禮為由合併，不符合清單拆分規則。",
+          "suggestion_zh": "拆成四筆，分別表達不合禮的視、聽、言、動之禁止；各筆保留顏淵的適用範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已標為注釋讀法，但說話者仍填經文人物。依抽取規範，commentary 模式的說話者應是提出這個讀法的注釋者；標題及原則已明列朱熹，故此處屬欄位不一致。",
+          "suggestion_zh": "將說話者改為「朱熹」；經文人物保留在原則的敘述背景中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「使民如承大祭」直接要求役使百姓時的敬慎，沒有具體說明養民、輕刑、薄斂等仁政措施；governance.benevolent_rule 並非最貼切的直接概念。",
+          "suggestion_zh": "保留仁的界定，將第二個概念改為有直接依據的恭敬或合宜行為概念；不要由「使民」逕推為養民措施。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已標為注釋讀法，但說話者仍填經文人物。依抽取規範，commentary 模式的說話者應是提出這個讀法的注釋者；標題及原則已明列朱熹，故此處屬欄位不一致。",
+          "suggestion_zh": "將說話者改為「朱熹」；經文人物保留在原則的敘述背景中。"
+        },
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "本筆是朱注「內外無怨，亦以其效言之，使以自考也」的讀法，scope 卻以 primary_text / explicit 記錄仲弓的答語；層級與本筆的注釋讀法不一致。原文可交代問答背景，但不是朱熹向誰提出此解釋的證據。",
+          "suggestion_zh": "區分經文問答背景與注釋主張的適用對象；若注釋未指明對象，可填 null 並用 undetermined，或以注釋的證據標 interpretive。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "self.exemplar 只用於把聖賢當作效法範本；「君子不憂不懼」是在描述君子的具體特徵，沒有提出效法。此句談的也是憂懼，而非明說一般的平等心。",
+          "suggestion_zh": "移除 self.exemplar，優先使用 mind.fear，並依不憂不懼的德性描述選擇立場；可保留有「內省」依據的自省概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「君子敬而無失，與人恭而有禮」談的是敬與禮；沒有把君子作為應效法的對象，self.exemplar / define 超出該概念的邊界。",
+          "suggestion_zh": "刪除 self.exemplar，保留尊重與禮的直接概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「君子何患乎無兄弟也？」是在寬慰司馬牛，並非界定效法理想人格的義務；self.exemplar / define 不合概念邊界。",
+          "suggestion_zh": "移除 self.exemplar，保留對憂慮的勸解。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.05.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已標為注釋讀法，但說話者仍填經文人物。依抽取規範，commentary 模式的說話者應是提出這個讀法的注釋者；標題及原則已明列朱熹，故此處屬欄位不一致。",
+          "suggestion_zh": "將說話者改為「朱熹」；經文人物保留在原則的敘述背景中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "「足食。足兵。民信之矣。」列出三項可區分的為政要求，下文還分別討論去掉其中哪一項。把三項全合成一筆，未遵循獨立條目拆分規則。",
+          "suggestion_zh": "將足食、足兵、民信分開；下一筆不得已時的排序仍可作一筆比較主張。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文直接談食、兵與民信，沒有明說為政者的個人德性；governance.ruler_virtue 因而不夠準確，governance.public_good 也過於籠統而未呈現兵備。",
+          "suggestion_zh": "按拆分後各項選直接概念；民信或兵備若無適合的既有概念，可提出新概念，避免以個人德性代替政治信任。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "排序的對象是兵、食、信，不是「統治者的個人德性」。governance.ruler_virtue / rank 把民信轉成了原文未指明的個人德性。",
+          "suggestion_zh": "保留食、兵、信的明確排序，使用相應的直接概念；必要時提出政治信任或兵備概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.07.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已標為注釋讀法，但說話者仍填經文人物。依抽取規範，commentary 模式的說話者應是提出這個讀法的注釋者；標題及原則已明列朱熹，故此處屬欄位不一致。",
+          "suggestion_zh": "將說話者改為「朱熹」；經文人物保留在原則的敘述背景中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.08.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆談「文猶質也，質猶文也」的文質關係，沒有提出效法君子，也沒有直接談修養的過程。self.exemplar 與 self.cultivation 均過於籠統，尤其前者違反只在要求效法時使用的邊界。",
+          "suggestion_zh": "改用可直接表達文質關係的概念；若既有清單無合適概念，依規範提出新概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population.tags",
+          "severity": "minor",
+          "problem_zh": "scope 限於棘子成，known_issues_zh 也承認推廣程度未明，population.tags 卻填 all_people。這使機器可讀的適用範圍大於本筆所採的文本範圍。",
+          "suggestion_zh": "避免用 all_people 宣告普遍適用；依棘子成的問答身分選合適標籤，並保留只針對此人失言的說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.08.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "major",
+          "problem_zh": "說話者填「子貢（依朱熹評論）」，但原則包含「子貢……與棘子成同樣有失」。這是朱熹在「而子貢矯子成之弊，又無本末輕重之差，胥失之矣」中的批評，並非子貢在經文中提出的自我評價，會使批評的歸屬錯置。",
+          "suggestion_zh": "說話者改為「朱熹」，保留 commentary 模式，明確由朱熹評議棘子成及子貢。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "朱注討論文質不可相無及本末輕重，沒有要求效法理想人格；self.exemplar 不合邊界。self.cultivation 也未直接表達文質關係。",
+          "suggestion_zh": "以文質關係的直接概念取代泛用的效法、修養標籤；必要時提出新概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.09.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "minor",
+          "problem_zh": "原則把哀公的「二」展開為「抽十分之二」，卻整筆標 explicit。分母「十」沒有出現在原文；本批明白提供這個解說的是朱注「二，即所謂什二也」。轉述的數值可理解，但來源層級未交代，且本筆引文未包含哀公的這句話。",
+          "suggestion_zh": "原文主張保留「二」並註明稅率的讀法，或將「十分之二」標成解讀並交代來源；把「曰：『二，吾猶不足，如之何其徹也？』」相應原文加入證據。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.09.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已標為注釋讀法，但說話者仍填經文人物。依抽取規範，commentary 模式的說話者應是提出這個讀法的注釋者；標題及原則已明列朱熹，故此處屬欄位不一致。",
+          "suggestion_zh": "將說話者改為「朱熹（引楊氏）」；經文人物保留在原則的敘述背景中。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "所引楊氏「然什一，天下之中正。多則桀，寡則貉，不可改也」不僅提供節用厚民的理由，也獨立規定稅率應維持什一。修訂後僅放在理由中，弱化了「不可改」這個不能由一般節用原則推出的規範。",
+          "suggestion_zh": "將楊氏維持什一稅率的規範另立注釋讀法主張，以「天下之中正」作其理由，清楚標明是朱熹所引楊氏。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.10.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.analects.12.10.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「既欲其生，又欲其死，是惑也」是對一種愛惡反覆的定性，並非直接界定「智慧」是什麼；knowledge.wisdom / define 把對惑的歸類反轉成了正面德目的定義。",
+          "suggestion_zh": "使用能直接表示愛惡偏惑的概念與相應立場；找不到合適概念時提出新概念，避免把負面定性一概標成智慧的 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.analects.12.10.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已標為注釋讀法，但說話者仍填經文人物。依抽取規範，commentary 模式的說話者應是提出這個讀法的注釋者；標題及原則已明列朱熹，故此處屬欄位不一致。",
+          "suggestion_zh": "將說話者改為「朱熹」；經文人物保留在原則的敘述背景中。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆將因愛惡欲人生死判為「惑」，沒有界定智慧；knowledge.wisdom / define 不準確。「生死有命」在此又是判為惑的理由，並非對天命本身所作的定義，wellbeing.fate / define 也不合原則的方向。",
+          "suggestion_zh": "以直接表達愛惡偏惑的概念標示這項評價；生死有命保留在理由或前提中，不以 define 取代其論證角色。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "analects.12.01",
+      "what_zh": "朱注所引謝氏對克己的具體次序：應從性情偏失中最難克服之處著手。這比既有「勝私慾而復於禮」多了一項實踐指引，宜另錄注釋讀法。",
+      "quote": "謝氏曰：「克己須從性偏難克處克將去。」"
+    },
+    {
+      "segment_id": "analects.12.01",
+      "what_zh": "朱注所引程子把約束外在視聽言動說成涵養內在之法，並將持守四勿推及後世學聖人者；現有朱注主張未呈現這個新增的理由及推廣。",
+      "quote": "四者身之用也。由乎中而應乎外，制於外所以養其中也。顏淵事斯語，所以進於聖人。後之學聖人者，宜服膺而勿失也"
+    },
+    {
+      "segment_id": "analects.12.01",
+      "what_zh": "朱注所引程子〈言箴〉要求發言戒躁妄，並說言語能召致戰爭、和好、吉凶榮辱；又指出輕易、繁多、放肆及悖逆言語的問題。這些新增的言語指引與後果不能只由原文「非禮勿言」取代，應依注釋層分別記錄。",
+      "quote": "發禁躁妄，內斯靜專。矧是樞機，興戎出好，吉兇榮辱，惟其所召。傷易則誕，傷煩則支，己肆物忤，出悖來違。"
+    },
+    {
+      "segment_id": "analects.12.01",
+      "what_zh": "朱注所引程子〈動箴〉勸人順理而不從欲、在急遽之際謹慎自持，並宣稱反覆習行可與性相成而同歸聖賢；其理由與後果未錄。",
+      "quote": "順理則裕，從欲惟危；造次克念，戰兢自持。習與性成，聖賢同歸。"
+    },
+    {
+      "segment_id": "analects.12.02",
+      "what_zh": "朱注所引程子提出以謹獨守持敬的實踐方法；原文的出門、使民之敬及現有朱注的敬恕效驗均未記錄這項新增方法。",
+      "quote": "惟謹獨，便是守之之法。"
+    },
+    {
+      "segment_id": "analects.12.02",
+      "what_zh": "朱注所引程子把敬的適用時間擴及尚未出門、尚未使民之時，強調敬先存於內而後見於外；既有主張只錄出門、使民的情境。",
+      "quote": "有諸中而後見於外。觀其出門使民之時，其敬如此，則前乎此者敬可知矣。非因出門使民，然後有此敬也。"
+    },
+    {
+      "segment_id": "analects.12.03",
+      "what_zh": "朱熹將仁者慎言解為心常存、行事不苟所自然導出的難於輕發，明確排除強行閉口不言；既有主張僅在註記交代司馬牛多言而躁，沒有記錄這個改變慎言方式的注釋讀法。",
+      "quote": "蓋心常存，故事不苟，事不苟，故其言自有不得而易者，非強閉之而不出也。"
+    },
+    {
+      "segment_id": "analects.12.04",
+      "what_zh": "朱熹解釋無憂懼以平日行為無愧於心為根據，並警告不可把這項工夫看得容易而忽視；既有原文主張未呈現這個新增的日常實踐根據及警告。",
+      "quote": "言由其平日所為無愧於心，故能內省不疚，而自無憂懼，未可遽以為易而忽之也。"
+    },
+    {
+      "segment_id": "analects.12.04",
+      "what_zh": "朱注所引晁氏把不憂不懼限定為德全無疵所生的自得，排除已經憂懼而強行排遣；這項對理想狀態的限制未錄。",
+      "quote": "不憂不懼，由乎德全而無疵。故無入而不自得，非實有憂懼而強排遣之也。"
+    },
+    {
+      "segment_id": "analects.12.06",
+      "what_zh": "朱熹對明辨譖愬補充兩種誤判機制：漸進毀人使人不覺而深信，急迫切身的訴冤使人來不及詳察而暴發；能察這兩類才顯出心明、不蔽於近。現有註記僅記詞義差異，沒有記錄新增的理由及判準。",
+      "quote": "毀人者漸漬而不驟，則聽者不覺其入，而信之深矣。愬冤者急迫而切身，則聽者不及致詳，而發之暴矣。二者難察而能察之，則可見其心之明，而不蔽於近矣。"
+    },
+    {
+      "segment_id": "analects.12.07",
+      "what_zh": "朱熹把足食、足兵、民信解為倉廩實、武備修之後教化得行而民信、不離叛的次序與後果；原文三項及現有守信至死的注釋主張均未呈現這個新增的因果讀法。",
+      "quote": "言倉廩實而武備修，然後教化行，而民信於我，不離叛也。"
+    },
+    {
+      "segment_id": "analects.12.07",
+      "what_zh": "朱熹解釋先去兵的理由：食足而信孚，即使無兵仍守備穩固；這是注釋新增的去兵條件及後果，未記入任何注釋讀法。",
+      "quote": "言食足而信孚，則無兵而守固矣。"
+    },
+    {
+      "segment_id": "analects.12.09",
+      "what_zh": "朱注所引楊氏要求仁政從正經界開始，井地、穀祿均平後軍國支出量入而出，並以徹法能舉百事、免上下不足為理由；既有節用厚民及什一稅率的紀錄沒有覆蓋正經界這項獨立要求。",
+      "quote": "仁政必自經界始。經界正，而後井地均、谷祿平，而軍國之需皆量是以為出焉。故一徹而百度舉矣，上下寧憂不足乎？"
+    }
+  ],
+  "screening": []
+}
