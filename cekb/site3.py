@@ -110,21 +110,26 @@ class SiteData:
             segs_by_work[s["work"]].append(s)
         for wid, segs in segs_by_work.items():
             segs.sort(key=lambda s: (s.get("order", 0), s["id"]))
-            pages, cur = [], []
+            # a page = consecutive segments of one group (a long sutta's parts, a Vinaya rule, a chapter) or,
+            # for ungrouped segments, of one context (a vagga, a book); at most 40 segments per page
+            pages, cur, cur_key = [], [], None
             for s in segs:
-                g = s.get("group")
-                if cur and (not g or g != cur[-1].get("group") or len(cur) >= 40):
-                    if not (g is None and cur[-1].get("group") is None and len(cur) < 20):
-                        pages.append(cur)
-                        cur = []
+                key = ("g", s["group"]) if s.get("group") else ("c", tuple(s.get("context") or ()))
+                if cur and (key != cur_key or len(cur) >= 40):
+                    pages.append((cur_key, cur))
+                    cur = []
                 cur.append(s)
+                cur_key = key
             if cur:
-                pages.append(cur)
+                pages.append((cur_key, cur))
             out = []
-            for i, ss in enumerate(pages, 1):
+            for i, (key, ss) in enumerate(pages, 1):
                 pid = f"{i:04d}"
                 url = f"text/{wid}/{pid}.html"
-                out.append({"id": pid, "url": url, "segments": ss, "title": self._page_title(ss)})
+                title = self._page_title(ss)
+                if key[0] == "c" and key[1] and len(ss) > 1:
+                    title = f"{key[1][-1]}：{title}"
+                out.append({"id": pid, "url": url, "segments": ss, "title": title})
                 for s in ss:
                     self.page_of_seg[s["id"]] = url
             self.pages_by_work[wid] = out
@@ -221,6 +226,51 @@ class SiteData:
             return v
         by = c.get("provenance", {}).get("curation", {}).get("by", "")
         return "phase1" if by.startswith("agent:") and not c.get("system") else "not_checked"
+
+
+# ------------------------------------------------------------------- parallel translations for quotes
+def _norm(t: str) -> str:
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", t or "")).strip()
+
+
+def parallel_for_quote(sd: "SiteData", ev: dict) -> list[tuple[str, str, str]]:
+    """For an original-language quote from a line-aligned segment, the human translations of the same
+    line(s): [(label, lang, text)]. Display only — translations withheld from AI are still shown to people."""
+    if ev.get("role", "original") != "original" or "segment_id" not in ev:
+        return []
+    seg = sd.kb.segments.get(ev["segment_id"])
+    if not seg or not seg.get("lines") or not seg.get("line_meta"):
+        return []
+    okey = next((k for k, m in seg["line_meta"].items() if m["role"] == "original"), None)
+    if not okey:
+        return []
+    q = _norm(ev["quote"])
+    lines = seg["lines"]
+    joiner = "" if seg["line_meta"][okey].get("lang") in CJK_LANGS else " "
+    hit = None
+    for i in range(len(lines)):
+        acc = ""
+        for j in range(i, min(i + 12, len(lines))):
+            part = _norm(lines[j].get(okey, ""))
+            acc = (acc + joiner + part) if acc else part
+            if q and q in acc:
+                hit = (i, j)
+                break
+        if hit:
+            break
+    if not hit:
+        return []
+    out = []
+    for k, m in seg["line_meta"].items():
+        if m["role"] != "translation":
+            continue
+        parts = [lines[x].get(k, "") for x in range(hit[0], hit[1] + 1) if lines[x].get(k)]
+        if parts:
+            src = sd.sources.get(m["source_id"], {})
+            label = src.get("translator") or src.get("title") or m["source_id"]
+            out.append((label, m["lang"], ("" if m["lang"] in CJK_LANGS else " ").join(parts)))
+    return out
 
 
 # ------------------------------------------------------------------- URLs
@@ -388,6 +438,14 @@ def client_data(sd: SiteData) -> dict[str, str]:
                          sd.segment_label(c["segment_ids"][0]),
                          " ".join(ev_text(e) for e in claim_quotes(c, 2))[:240]])
         files[f"claims-{s['id']}.js"] = (f"(window.WMC_CLAIMS=window.WMC_CLAIMS||{{}})[{json.dumps(s['id'])}]=" + _js(rows) + ";\n")
+    # full-text shards of the texts themselves (loaded on demand by the search page)
+    for wid in sd.pages_by_work:
+        rows = []
+        for pg in sd.pages_by_work[wid]:
+            for seg in pg["segments"]:
+                txt = " ／ ".join(t["text"] for t in seg.get("texts", []))
+                rows.append([seg["id"], pg["url"], seg.get("label_zh") or seg["label"], txt])
+        files[f"texts-{wid}.js"] = (f"(window.WMC_TEXTS=window.WMC_TEXTS||{{}})[{json.dumps(wid)}]=" + _js(rows) + ";\n")
     return files
 
 
@@ -410,6 +468,7 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None) -> int:
         claim_quotes=claim_quotes, derive_cn=cn.derive, commentary_blocks=commentary_blocks,
         svg_bars=svg_bars, svg_heat=svg_heat, tojson=_js,
         portfolio_payload=lambda c: portfolio_payload(sd, c),
+        parallel_for_quote=lambda ev: parallel_for_quote(sd, ev),
         pop_labels=lambda tags: "、".join(sd.vocab["populations"].get(t, {}).get("label_zh", t) for t in tags))
     env.filters.update(
         sysname_of=sd.sysname,

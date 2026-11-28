@@ -1,0 +1,405 @@
+{
+ "batch_id": "liji.b077",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，多數主張依中文原文，未見明顯捏造。主要問題：clm.liji.16.001.c 的「求行」與「經君省察」是補譯或過度解讀；16.004.a 把「民不與焉」寫成人民不列在五事中，語意略偏；16.004.b 與 16.004.c 的許可、要求語氣較強；16.012.a 補出「主祭」；16.011.a 把「合族之道」作為主張意義薄弱；多處概念標籤偏弱或硬套。另漏掉 16.002 的追王理由、16.011 的合族之道內容、16.003 的規範性內容，並誤把 16.002 與 16.009 篩為 no。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.16.001.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談禘祭，概念 death.ancestor_rites 可接受，但「王者禘其祖之所自出，以其祖配之」是對王者的規定，只標 prohibit 漏掉王者部分的立場。",
+     "suggestion_zh": "可加 define，或拆為禁止與王者禘祭的界定兩筆。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 為空，而原文對象是王者與非王者；王者可用 rulers。",
+     "suggestion_zh": "補 rulers 或維持空並說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.001.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「及其大祖」為省略句，〔祖祭〕為補字，可接受；但標 explicit 而補字，並把「大祖」未說明是否為始封祖，保持原詞較好。",
+     "suggestion_zh": "狀態改 interpretive，或在 known_issues 說明補字。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "constitutive_rule 與 define 立場對應粗略，且 population 標 rulers 對「諸侯」稍泛。",
+     "suggestion_zh": "可保留，但把 population 的 zh 與 tags 說明差異。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.001.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「省於其君，干祫及其高祖」；「干」讀為「求」並加上「經其君省察」「可以」的許可語氣，是解讀。原文也可讀為大夫士有大事，向君省察報告，再干祫。statement 把「省」解為「經君省察」並使之成許可條件，增加了英譯（examined and approved）的「approved」意思。",
+     "suggestion_zh": "保留 interpretive，明寫「省於其君」的讀法有歧義，勿寫成君主批准；並標 contested 或在 known_issues 說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "permit 方向依解讀而定。",
+     "suggestion_zh": "若讀法不確定，降低表述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.003.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是描述聖王（或前文行為者）如何治祖禰、子孫、昆弟，並非直接命令；statement 未說明主語，且「人道便盡於此」略有結論性。譯文主語為 he，原文無。",
+     "suggestion_zh": "在 known_issues 註明原文無主語、承上段武王事；claim_type 改 ideal_or_exhortation 或維持但加註。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.ritual_propriety 的 define 與 family.ancestors 的 define 偏硬套；原文談尊尊、親親，family.kin_priority 或 social.hierarchy 更貼切。",
+     "suggestion_zh": "改為 family.kin_priority 與 social.hierarchy 等。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.004.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「民不與焉」寫成「人民不列在這五事之中」，語意偏；Legge 譯為 the people were not reckoned among them，意思是此時先務不包括民（民不參與），不能讀成人民在五事外沒關係。同時把「必自人道始矣」與五事混成一個義務，並把描述性「所且先者五」當成 action_obligation。",
+     "suggestion_zh": "改為「所先者有五，民不與焉」之類較貼近原文的轉述，並標明該句有歧義；claim_type 可改 ideal_or_exhortation。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles require 硬套，原文談的是治親、報功、舉賢、使能等，governance.officials、governance.benevolent_rule 較貼切。",
+     "suggestion_zh": "改用 governance.officials、family.kin_priority 等。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.004.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是描述哪些可以與民變革，而不是明白許可；permit 偏強。",
+     "suggestion_zh": "改 other 或 constitutive_rule，stance 用 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.004.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不可得與民變革」寫成〔治天下者〕「須維持」，加了主語與要求語氣；原文是說這些不能和民變革。",
+     "suggestion_zh": "貼近原文：這些不可與民變革。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles require 不精確，原文談親親、尊尊、長長、男女有別，可用 family.kin_priority、social.hierarchy、relationships.elders。",
+     "suggestion_zh": "更換概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.ancestors define 不貼切，原文談同姓從宗合族屬的族群組織。",
+     "suggestion_zh": "可用 proposed:宗法與族屬。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.005.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「治際會」譯為「治理交會」尚可，但「名分」是譯文與解讀；原文只有「名」。",
+     "suggestion_zh": "用「名」，並於 known_issues 說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles define 勉強。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.006.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把描述稱謂的條文與反問、結語合成「須謹慎」義務，並說「不能因此稱嫂為母」，這是對反問「是嫂亦可謂之母乎」的肯定性轉成禁令，強度偏強。",
+     "suggestion_zh": "拆成：稱謂依夫之輩分（界定），以及「名為人治之大者，不可不慎」（勸勉）。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「名者，人治之大者也」被標 social_harmony，原文並未提社會和諧。",
+     "suggestion_zh": "改 other 或 conceptual_definition。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 action_obligation 偏強。",
+     "suggestion_zh": "改 ideal_or_exhortation。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.007.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「五世袒免，殺同姓也」寫成「減殺同姓之服」可接受；「六世親屬竭」寫成〔服制關係〕已盡是補字。",
+     "suggestion_zh": "保留原文「親屬竭」，不補。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.007.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「繫之以姓而弗別，綴之以食而弗殊」是理由的陳述，可接受；但原文並無「同姓百世不得通婚」的普遍義務之外的條件，且 statement 轉述「以姓相繫而不分別」是對的。主要問題：principle 說「同姓」，原文是「雖百世而昏姻不通者」，是描述周道，並非明示命令；「同姓」是承上文「庶姓別於上」的推論，因為原文談的是同姓族（以姓相繫者）。",
+     "suggestion_zh": "標明這是「周道」的規範，而且對象是承前文的同族；可在 scope 說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.marriage 欠精準，亂倫概念 sexuality.incest 較貼切，或 proposed:同姓不婚。",
+     "suggestion_zh": "改用 proposed:同姓不婚。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.008.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「服術有六」是說服制制定的六項途徑，轉述為「依據」略詮釋。",
+     "suggestion_zh": "保留「六術」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.010.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文沒有「服」字也沒有喪服語境；statement 自行補〔喪服〕，並把「輕、重」視為服制，這是依鄭注以來的解讀；而 Legge 的譯文是 affection 與 right 的起點。",
+     "suggestion_zh": "原文主張只寫「自仁率親…名曰輕」，不補〔喪服〕，並在 known_issues 說明此為服制語境的讀法，標 contested。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.mourning define 依補字而來。",
+     "suggestion_zh": "改用 proposed 或去掉。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.011.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「君主有合族之道」只是半句，且不含任何規範內容；在 Legge 譯文中是 It was the way for the ruler to assemble and feast the kindred。把半句與「族人不得…」切開，使主張空洞。",
+     "suggestion_zh": "可與 b 合為一筆，或說明合族之道指召集並共食（依譯文）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.011.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔而不顧其位〕為補字，加了原文沒有的意義；原文只說不得以其戚戚君，位也。",
+     "suggestion_zh": "去掉補字，只寫「不得以親戚關係親近君主，〔因為〕有位之別」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「君主有其位」把「位也」改寫得不通；原意是依位來定親疏。",
+     "suggestion_zh": "改為「依位而定，不依親戚關係」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.012.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「庶子不祭」，英譯為不祭其祖父；〔主〕為補字，而 known_issues 說「不解為禁止庶子參與一切祭祀」，但 principle 的「〔祖先〕」並無原文依據，且原文也未限定祭的對象（Legge 加了 grandfather）。",
+     "suggestion_zh": "principle 保持「庶子不祭」，在 known_issues 說明對象與主祭是依譯文及宗法語境的讀法，狀態維持 interpretive。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「明其宗也」被標 relationship_role，宜標 other。",
+     "suggestion_zh": "更正 kind。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.012.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「爲長子三年」：原文未說「自己的」，這是補字；且「得」可解為不被允許或不能。",
+     "suggestion_zh": "保留原文，補字加〔〕。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 同時標 sons、parents，「庶子」本身是兒子，parents 是多餘。",
+     "suggestion_zh": "只標 sons。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.012.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「繼別為宗」寫成「繼承別子的為宗」可以，但「別子爲祖」只是定義，不是規範；stance define 勉強。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.012.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "漏了原文「百世不遷者，別子之後也」；principle 中「宗奉繼承別子所自出者」較貼近原文，但以「奉」代「宗」解為動詞，屬解讀。",
+     "suggestion_zh": "在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.012.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「尊祖故敬宗」含理由（尊祖→敬宗），statement 合為一句，沒有拆理由。",
+     "suggestion_zh": "principle：敬宗；justification：尊祖。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "可加 require/praise 敬宗，目前只有 define。",
+     "suggestion_zh": "酌加。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.014.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「公子之公，爲其士大夫之庶者」意思不明；「任士大夫」是補字，原文為「其士大夫之庶者」。",
+     "suggestion_zh": "用原文詞，註明歧義，狀態標 contested。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.16.015.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「親者屬也」寫成「親近者相屬」，與 Legge 譯文「kinship was the bond」不同；說法不確定。",
+     "suggestion_zh": "保留，狀態 undeterminable 已合適。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.16.002",
+   "what_zh": "武王追王三祖，「不以卑臨尊也」：以尊號祭祀尊親，不可以卑稱對尊者。",
+   "quote": "追王大王亶父、王季歷、文王昌，不以卑臨尊也。"
+  },
+  {
+   "segment_id": "liji.16.011",
+   "what_zh": "君主合族之道的內容（合族共食；譯文）以及族人以位而非親戚關係相待。",
+   "quote": "君有合族之道，族人不得以其戚戚君，位也。"
+  },
+  {
+   "segment_id": "liji.16.013",
+   "what_zh": "公子（諸侯之子）宗的有無；譯文補述君主應為諸庶兄弟任命同母兄為宗，屬規範性內容。",
+   "quote": "有無宗亦莫之宗者，公子是也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.16.002",
+   "problem_zh": "標 no，但末句「不以卑臨尊也」給出追王的規範性理由，至少應為 partial。"
+  },
+  {
+   "segment_id": "liji.16.009",
+   "problem_zh": "從服六類是服制分類，與 16.008 配合規範服喪，標 no 偏低，宜 partial。"
+  },
+  {
+   "segment_id": "liji.16.013",
+   "problem_zh": "譯文明載君主應為公子立宗的規則，標 no 偏低，宜 partial。"
+  }
+ ]
+}

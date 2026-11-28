@@ -1,0 +1,326 @@
+{
+ "batch_id": "sefer-hamitzvot.b023",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但有數處明顯問題：neg061.b 的 claim_type 與立場方向錯誤；neg052 把處罰與例外塞入後果且將「不信者」「亞蘭人」混為一談；neg059 與 neg052 的概念與強度處理不佳；多處把經文引用當成「理由」。neg060 漏掉重要的推導原則，neg052、neg056、neg058 的拆分也有缺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg052.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "consequences",
+     "severity": "major",
+     "problem_zh": "第一筆後果說「男子公開與亞蘭女子交合時被殺，視為執行刑罰」，並未交代原文限於「亞蘭女子」與公開行為的條件，也把「熱心者可擊殺」寫成後果而非獨立的處罰安排；且原文在此處轉而談亞蘭女子（ארמית），與前半「不信者」的婚姻禁令並非同一對象，卻合為一筆。",
+     "suggestion_zh": "拆成：(a) 禁止通婚；(b) 與亞蘭女子交合的處罰層級（熱心者擊殺的條件、割除、鞭刑），並在範圍中寫明對象與條件。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "引用經文「不可與他們通婚」放進理由；這是禁令本身的經文依據，不是理由。",
+     "suggestion_zh": "移除，或把經文引文併入 principle 的 evidence。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文是 'heretics'，希伯來為 כופרים，中文譯「不信者」可，但原則的範圍（對象族群）未說明；且「婚姻形式」的說明只來自引用的巴比倫塔木德，被寫成原則本身。",
+     "suggestion_zh": "把塔木德說明移到 known_issues 或標示來源。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "native_label 寫「消極誡命」過於籠統，且 strong 並非文本給出。",
+     "suggestion_zh": "可改 unspecified 或說明依據。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg053.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "經文「亞捫人、摩押人不得進入主的會眾」是禁令的經文依據，不是理由。",
+     "suggestion_zh": "移出 justifications。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文「בזכרי…לבד」強調僅限男性，已寫入原則，但處罰例是「歸信者」，範圍與原則的對象略有混合。",
+     "suggestion_zh": "區分禁令對象與處罰對象。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg054.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是「不得排斥（להרחיק）以東後裔」，釋為不可避免與他們通婚；抽取寫成「不得排斥與入教後的以掃後裔通婚」，容易讀成禁止通婚，方向模糊。stance 標 prohibit 於 sexuality.marriage 方向可能被讀反（實為不得拒絕）。",
+     "suggestion_zh": "principle 寫「不得因憎惡而排斥入教後的以東後裔，即不得迴避與他們通婚」，stance 改為 require／permit 概念或使用 proposed，並避免 prohibit marriage。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "sexuality.marriage prohibit 與 community.outsiders prohibit 方向與原文相反。",
+     "suggestion_zh": "改為 community.outsiders require／relationships.respect 類概念，或 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg055.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同 neg054：原文禁止的是厭棄（לתעב）與排斥埃及人的婚姻，stance 標 sexuality.marriage prohibit 方向相反。",
+     "suggestion_zh": "改為不得厭棄的立場，不要用 prohibit marriage。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "經文引用不是理由。",
+     "suggestion_zh": "移出。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg056.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "經文引用是禁令本身，不是理由。",
+     "suggestion_zh": "移入 principle 證據。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "war.peacemaking 立場為 prohibit 可接受，但 meta 層次的特例性質未標。",
+     "suggestion_zh": "可於 known_issues 說明這是對一般求和原則的例外。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg056.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "此為指向 190 條積極誡命的回顧性敘述，並非本條所立的規範；本條的主題是禁令，抽取把先行誡命當作本條主張，且標 native_label 為積極誡命，是外加資訊。",
+     "suggestion_zh": "改為在 neg056.a 的 scope／exceptions 中說明，或標明引自他條。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「神已命令」只是敘述來源，非理由。",
+     "suggestion_zh": "移除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg056.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同樣是引用前述條文的內容，非本條新立的主張；並把 life.killing_humans prohibit 當作立場，過度擴張到一般殺人。",
+     "suggestion_zh": "刪除 life.killing_humans，或併入 b 一起作為背景。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "強度 strong 無文本依據。",
+     "suggestion_zh": "改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg057.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把圍城毀樹與一切無益毀損合為一筆，可接受；但 consumption.waste 概念指食物與物資浪費，用於毀損器皿略牽強。",
+     "suggestion_zh": "可改 proposed:不無益毀損。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "經文引用不是理由。",
+     "suggestion_zh": "移除。"
+    },
+    {
+     "field": "consequences",
+     "severity": "minor",
+     "problem_zh": "原文鞭刑僅就無益毀損一般情況，抽取寫「無益毀損財物者」可，但未說明圍城毀樹本身的處罰。",
+     "suggestion_zh": "說明處罰對象範圍。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg058.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文有兩層：不得畏懼、不得逃，另有積極要求「必須堅強抵抗」；抽取把積極要求併入禁令，且 stance 只有 prohibit，漏了 require。",
+     "suggestion_zh": "另立或加上 courage.bravery require。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "war.conduct 不貼切；courage.bravery 更合適。",
+     "suggestion_zh": "改用 courage.bravery。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「可藉此維繫真實信仰」原文是對重複命令的說明，可接受但 kind 應非 other。",
+     "suggestion_zh": "可保留，說明來源。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg059.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文要求的是不忘記亞瑪力所做之事，並釋為不可拋棄對他們的憎恨；抽取把兩者並列為一個禁令，stance 只標 relationships.enemies prohibit，方向失真（實為要求保持憎恨）。",
+     "suggestion_zh": "改為 require 記念／憎恨，或 proposed 概念，並在 known_issues 說明。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「亞瑪力曾先來加害」是原文給的背景，被當作理由，但文中並未說「因此應」；屬假理由。",
+     "suggestion_zh": "移入 principle 或 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg060.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是禁止「咒詛」（נקב／קלל）神的名，並指出經文禁令是「אלהים לא תקלל」，專名處死、其他稱號僅有禁令；抽取寫「不得咒詛神」，把專名與稱號合為一說，但死刑的對象只限專名，與 principle 籠統敘述不符。",
+     "suggestion_zh": "principle 與後果分開處理專名與稱號。"
+    },
+    {
+     "field": "consequences",
+     "severity": "minor",
+     "problem_zh": "後果同時寫專名石刑與其他稱號，混淆。",
+     "suggestion_zh": "分開。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「不可咒詛神」是禁令本身，不是理由。",
+     "suggestion_zh": "移除。"
+    },
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "「妥拉只在已有禁令時才施加刑罰」是邁蒙尼德的法理原則，寫成假設可接受，但後半大篇幅的推導原則（第 9、14 條）未處理。",
+     "suggestion_zh": "可另立一筆或在 known_issues 提及。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg061.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 寫「必須履行」，卻 claim_type 為 prohibition，並同時標 speech.promises prohibit；履行誓言是要求，stance 應為 require。",
+     "suggestion_zh": "stances 改為 speech.oaths require／prohibit 違背；claim_type 一致。"
+    },
+    {
+     "field": "consequences[1]",
+     "severity": "minor",
+     "problem_zh": "過失獻祭 outcome_type 標 legal_penalty；應為宗教義務，較接近 other。",
+     "suggestion_zh": "改 other。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "經文引用不是理由。",
+     "suggestion_zh": "移除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg061.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "標為 permission，內容是刑責成立的條件，不是允許。",
+     "suggestion_zh": "改 other 或 constitutive_rule。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "justice.punishment exempt 與 justice.responsibility exempt 不貼切，且第二個與第一個重複。",
+     "suggestion_zh": "保留 justice.responsibility 並用 define 或 exempt，刪 punishment。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無依據。",
+     "suggestion_zh": "unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg062.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "合併了四種虛誓類型（推翻必然事實、不可能之事、廢棄誡命、無人爭議之事），可接受；但「以神起誓證實無人爭議的常識」略偏離原文「發誓某已知事實為不同」。",
+     "suggestion_zh": "改為「發誓改變眾所周知之事」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "經文引用不是理由。",
+     "suggestion_zh": "移除。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "sefer-hamitzvot.neg060",
+   "what_zh": "推導原則：妥拉只在已禁止時才處罰；各項處罰明載者可推知其為消極誡命，無須為概括性禁令；有先前知識者不必苛求禁令明文。這是對誡命計數的法理主張。",
+   "quote": "ובעבור היות העיקר בתורה לא ענש אלא אם כן הזהיר, נחפש אחר האזהרה בהכרח"
+  },
+  {
+   "segment_id": "sefer-hamitzvot.neg058",
+   "what_zh": "積極要求：必須堅強、站穩、抵抗。",
+   "quote": "אבל חובה עלינו להתגבר ולעמוד ולחזק כנגד העם האחר"
+  },
+  {
+   "segment_id": "sefer-hamitzvot.neg052",
+   "what_zh": "熱心者可擊殺公開與亞蘭女子交合者的特別條件（非單純後果）。",
+   "quote": "הבועל ארמית קנאין פוגעין בו"
+  }
+ ],
+ "screening": []
+}

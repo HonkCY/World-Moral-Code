@@ -1,0 +1,112 @@
+{
+ "batch_id": "liji.b143",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，引文與譯意大致對得上，但有數處問題：a、b 把「定性」句與後果分配不當，後果欄混入描述性天象；c、d 的「justifications」是把原文「是故」前的因果當理由，尚可，但與 a、b 重複；b 的 population 與 stances 偏差；e 的 justification 類型不精確。未見重大捏造，但有重複與標籤次優。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.44.009.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "原文「男教不脩……日爲之食」是天人感應的因果陳述，連結的是「男教不修」而非「天子修男教是父道」這個定性句；掛在「父道」主張上，後果與原則的連結是整理者造成的，且與 c 的 justification 重複同一句。",
+     "suggestion_zh": "後果可保留但 outcome_type 宜用更貼切的類型，或只在 c 保留，並在 known_issues_zh 說明該句是對男教不修的陳述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles 與 social.gender_roles 皆為 define；原文只界定天子修男教之為父道，gender_roles 的對應尚可，但兩個 define 並列略冗。",
+     "suggestion_zh": "可保留 social.roles define 與 gender_roles define，或只取較貼切者。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為描述性界定（「父道也」），不是命令；claim_type 用 virtue_or_character 可接受，但中文「是父道」可再說明是類比天子之職分。",
+     "suggestion_zh": "可在 known_issues_zh 註明為職分的界定而非命令。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.009.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「女順」譯為「女子的順從」，原文「女順」為婦人之順德；用語可接受，但「順從」帶有對象的暗示，原文未說順從誰。",
+     "suggestion_zh": "改為「女順（婦女的順德）」並保留原詞。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rulers，但「后」是君主之配；若標統治者易使讀者以為后為統治者。且「婦順不脩」的對象泛指婦，非僅后。",
+     "suggestion_zh": "改用 wives 或 women，並在 zh 說明為后；或在 known_issues_zh 註明「婦順」泛指。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.009.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「日食則天子素服」是儀制規定，說明天子遇日食所為，用 constitutive_rule 可，但此處更像儀制規範（ritual），強度與是否為義務原文未說。",
+     "suggestion_zh": "可保留，並在 known_issues_zh 說明原文是描述性的儀制陳述。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此句是日食成因的說明，而非「為何天子應素服」的理由；原文以「是故」連接，屬推論關係可接受，但與 a 的後果重複同一引文。",
+     "suggestion_zh": "保留一處即可，另一處用 known_issues_zh 交代。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.009.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "同 b：后標 rulers 不精確。",
+     "suggestion_zh": "改為 wives 或註明。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "同 c：與 b 的後果重複同一引文。",
+     "suggestion_zh": "只保留一處。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.009.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文「天子之與后，猶父之與母也。故爲天王服斬衰」確為類比，但「故曰」是引述既有說法，kind 用 analogy 可，但引文「天子之與后，猶父之與母也。」中「故曰：」之後的部分已正確；無嚴重問題。",
+     "suggestion_zh": "可維持；必要時註明原文以「故曰」引述。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 為 null 合理，但 population.tags 為空；服喪者在傳統上為臣民，原文未說，已在 known_issues_zh 說明，可接受。",
+     "suggestion_zh": "維持。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.44.009",
+   "what_zh": "「天子之與后，猶日之與月，陰之與陽，相須而後成者也」的互依關係只被當作 a、b 的前提，未獨立成主張；可視為夫婦（君后）互補相成的規範性/價值陳述，屬小遺漏。",
+   "quote": "故天子之與后，猶日之與月，陰之與陽，相須而後成者也。"
+  }
+ ],
+ "screening": []
+}

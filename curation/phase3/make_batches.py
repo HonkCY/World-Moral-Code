@@ -32,9 +32,15 @@ MAX_SEGS = {True: 24, False: 40}
 AI_EXCLUDED_SOURCES = {"sc-en-sujato-sutta", "sc-en-kovilo-pv", "sc-en-brahmali"}
 
 
+# Texts left out of agent input for efficiency only (they stay on the site for readers): the Chinese
+# Union Version duplicates the WEB English for comprehension and its revision's licence is unclear.
+EFFICIENCY_EXCLUDED = {"ebible-cmn-cu89t"}
+
+
 def ai_excluded() -> set[str]:
     from cekb.corpus3 import load_sources
-    return AI_EXCLUDED_SOURCES | {sid for sid, s in load_sources().items() if s.get("ai_input") == "excluded"}
+    return AI_EXCLUDED_SOURCES | EFFICIENCY_EXCLUDED | \
+        {sid for sid, s in load_sources().items() if s.get("ai_input") == "excluded"}
 
 
 def for_ai(seg: dict, excluded: set[str]) -> dict:
@@ -98,6 +104,19 @@ def screened_no(work_id: str) -> tuple[set[str], set[str]]:
     return no, seen
 
 
+def screened_yes(work_id: str) -> set[str]:
+    out = set()
+    d = SCREEN_RUNS / work_id
+    if d.exists():
+        for p in sorted(d.glob("*.json")):
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            out |= {r["segment_id"] for r in doc.get("screening", []) if r.get("normative") == "yes"}
+    return out
+
+
 def build(work_id: str, works: dict, done: set[str], all_segments: dict, screen: bool = False,
           screen_first: bool = False) -> list[dict]:
     work = works[work_id]
@@ -114,6 +133,8 @@ def build(work_id: str, works: dict, done: set[str], all_segments: dict, screen:
     dense = work.get("genre") in DENSE_GENRES
     budget = BUDGET[("cjk" if is_cjk(work) else "alpha", dense)]
     max_segs = MAX_SEGS[dense]
+    if work.get("collection") == "bible":      # screened first: mostly narrative 'partial' segments
+        budget, max_segs = (40_000, 24) if dense else (75_000, 36)
     if screen:
         budget, max_segs = (30_000 if is_cjk(work) else 90_000), 120
     # group consecutive segments that share a `group`
@@ -143,14 +164,20 @@ def build(work_id: str, works: dict, done: set[str], all_segments: dict, screen:
             split_units.append(chunk)
     units = split_units
     size_of = (lambda s: len(screen_display(s))) if screen else seg_size
-    batches, cur, size = [], [], 0
+    # screen-first works: bound the number of clearly normative ('yes') segments per batch so that
+    # dense stretches (law codes inside narrative books) do not produce oversized outputs
+    yes_ids = screened_yes(work_id) if (screen_first and not screen) else set()
+    MAX_YES = 12
+    batches, cur, size, ycount = [], [], 0, 0
     for unit in units:
         usz = sum(size_of(s) for s in unit) + (0 if screen else context_size(unit, work, all_segments) // 2)
-        if cur and (size + usz > budget or len(cur) + len(unit) > max_segs):
+        uy = sum(1 for s in unit if s["id"] in yes_ids)
+        if cur and (size + usz > budget or len(cur) + len(unit) > max_segs or (yes_ids and ycount + uy > MAX_YES)):
             batches.append(cur)
-            cur, size = [], 0
+            cur, size, ycount = [], 0, 0
         cur = cur + unit
         size += usz
+        ycount += uy
     if cur:
         batches.append(cur)
     out = []
@@ -182,11 +209,29 @@ def context_for(batch: list[dict], work: dict, all_segments: dict) -> list[dict]
         for key in (on if isinstance(on, list) else [on]):
             if key and key not in want:
                 want.append(key)
+    idx = _ctx_index(all_segments)
+    excluded = ai_excluded()
     out = []
     for key in want:
-        hits = [x for x in all_segments.values() if x["id"] == key or x.get("group") == key]
-        out.extend(normalise(h) for h in sorted(hits, key=lambda x: x.get("order", 0)))
+        hits = idx.get(key, [])
+        out.extend(normalise(for_ai(h, excluded)) for h in sorted(hits, key=lambda x: x.get("order", 0)))
     return out
+
+
+_CTX_CACHE: dict = {}
+
+
+def _ctx_index(all_segments: dict) -> dict:
+    key = id(all_segments)
+    if key not in _CTX_CACHE:
+        idx: dict = {}
+        for x in all_segments.values():
+            idx.setdefault(x["id"], []).append(x)
+            if x.get("group"):
+                idx.setdefault(x["group"], []).append(x)
+        _CTX_CACHE.clear()
+        _CTX_CACHE[key] = idx
+    return _CTX_CACHE[key]
 
 
 def context_size(unit, work, all_segments) -> int:

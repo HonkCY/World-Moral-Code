@@ -1,0 +1,19 @@
+{"batch_id":"mencius.b036","verifier_model":"claude-sonnet-5-5","date":"2026-11-26",
+"summary_zh":"整體忠實，注釋讀法與經文分開處理得當。主要問題在 4B.31.b：把子思的敘事答語推成「為臣者寇至不離去」的義務，例外標為 explicit 但實為推論，並加了文本沒有的勇敢讚許立場。其餘為小的用詞與標籤問題。",
+"claims":[
+{"claim_id":"clm.mencius.4B.31.a","verdict":"minor","issues":[
+{"field":"justifications[1]","severity":"minor","problem_zh":"沈猶行的話是門人對話中的人物發言，不是孟子「同道」「易地則皆然」判斷的理由；標成 tradition_precedent 且 explicit，容易讓讀者以為是孟子或傳統所給的理由。","suggestion_zh":"移除，或改記於 known_issues_zh，註明是人物發言（narrative_character_speech）、與孟子評語的關係為朱注讀法。"},
+{"field":"stances","severity":"minor","problem_zh":"meta.exceptions define 與 self.exemplar praise 都是推廣；孟子在此並未明說讚許曾子子思，只說同道。","suggestion_zh":"保留 social.roles，其餘視需要改標或略去。"}]},
+{"claim_id":"clm.mencius.4B.31.b","verdict":"major","issues":[
+{"field":"exceptions[0]","severity":"major","problem_zh":"「處師、父兄之位者可以離去」標為 explicit，但原文只敘述曾子離去，並說易地則皆然；「可以離去」是推論，不是原文直接的例外條款。","suggestion_zh":"改為 interpretive，或刪除而由 clm.31.a 承載。"},
+{"field":"stances","severity":"major","problem_zh":"courage.bravery praise 文本沒有依據；子思的答語講的是國君無人共守，孟子也沒有讚許勇敢。","suggestion_zh":"刪除，保留 governance.loyalty_ruler，或改為較貼近的概念。"},
+{"field":"claim_type/principle","severity":"minor","problem_zh":"把子思一句反問與孟子對兩人的比較，寫成 action_obligation：「為臣子，寇至時不離去」。孟子只說易地則皆然，沒有立為對一切臣子的義務。","suggestion_zh":"改用 ideal_or_exhortation 或 virtue_or_character，並在 known_issues_zh 說明推廣程度；principle 勿寫成普遍命令。"},
+{"field":"justifications[1]","severity":"minor","problem_zh":"孟子稱子思「臣也，微也」是描述其地位，並未說這是他不離去的理由；與 justifications[0] 的反問不同層。","suggestion_zh":"降為 interpretive，或併入 scope。"}]},
+{"claim_id":"clm.mencius.4B.31.c","verdict":"minor","issues":[
+{"field":"stances","severity":"minor","problem_zh":"self.exemplar define 與注文內容（君子不繫利害、因所遇而應）關係不大。","suggestion_zh":"改為較貼近的概念，如 meta.exceptions 與君子德性相關概念。"}]},
+{"claim_id":"clm.mencius.4B.33.a","verdict":"minor","issues":[
+{"field":"justifications[0]","severity":"minor","problem_zh":"寫「妻妾得知後羞怨相泣」，但故事段的原文只有「訕其良人，而相泣」；「羞」是結語（4B33:3）所說，非敘事。","suggestion_zh":"改為「怨罵並相對哭泣」，羞留在 principle。"}]},
+{"claim_id":"clm.mencius.4B.33.b","verdict":"ok","issues":[]}
+],
+"missing":[],
+"screening":[]}

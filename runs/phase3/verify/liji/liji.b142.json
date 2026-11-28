@@ -1,0 +1,169 @@
+{
+ "batch_id": "liji.b142",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實，多數主張限於原文，沒有明顯捏造。主要問題：045.a 與 044.003 把「敬慎重正而後親」和「婚禮為禮之本」併成一筆；044.004、044.006、044.008 的類型、立場與概念對應偏弱；044.007 被標 no，卻有規範性內容而漏抽。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.44.001.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由引文與原則引文相同。「將合二姓之好，上以事宗廟，下以繼後世」是婚禮的功能，不盡是「為何君子應重視」的外加理由，且 kind 標 relationship_role 不貼切。",
+     "suggestion_zh": "kind 改 other 或 social_harmony；或把引文縮到只含功能句。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文還說敬慎重正婚禮的具體做法（迎接於廟、拜迎於門外），未納入。",
+     "suggestion_zh": "可在 known_issues_zh 說明未將儀節拆為義務。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.002.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「合體、同尊卑，以親之也」是儀節的象徵意義，主張寫成「用以使二人合為一體、尊卑相同」，語氣近乎儀節功能的界定而非規範。claim_type 標 constitutive_rule 可接受，但 stance 用 sexuality.marriage define 偏弱，且「同尊卑」與 044.008 的尊卑男女差別並存，沒有註記。",
+     "suggestion_zh": "可改以 family.spouses 為概念，並在 known_issues_zh 說明「同尊卑」的範圍僅限此儀節。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.003.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "一筆併了兩個獨立論點：「敬慎重正而後親之」為禮之大體，與「昏禮者，禮之本也」。後者應獨立成筆。原文「禮之大體」之前的主語是「敬慎重正，而後親之」，抽取者加〔婚〕字合理，但把「婚禮為禮之本」塞進同一原則。",
+     "suggestion_zh": "拆為兩筆：(a) 婚禮敬慎重正而後相親，用以成男女之別、夫婦之義；(b) 婚禮是禮之本（value_ranking 或 define）。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「男女有別而後夫婦有義……君臣有正」是關係的推導鏈，方向標 if_followed 勉強；它的前件是「男女有別」而非遵行主張。",
+     "suggestion_zh": "改 direction 為 unspecified，或移到 justifications。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只標 social.ritual_propriety define，漏了 sexuality.marriage 與 family.spouses。",
+     "suggestion_zh": "補 sexuality.marriage define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.004.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此句是對禮在各場合特色的描述，並非德性，claim_type 用 virtue_or_character 不貼切。stance 用 define 但實質是在說禮各有所重，近 rank 的相反。",
+     "suggestion_zh": "claim_type 改 other；或僅保留為描述性主張。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「和於（鄉）射、（鄉）」兩處括號缺字，抽取者寫「鄉射、鄉〔禮〕」，把缺字補成「禮」屬推測；批次譯文為 country festivals，補 禮 未必準確。",
+     "suggestion_zh": "保留原文括號不補，或寫「鄉射與鄉〔飲酒等〕」並註明為整理者補字。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "整段只是儀節程序敘述，抽成 constitutive_rule 並寫「成婦禮包括」是描述；規範內容僅在後半「明婦順」「以著代」，已被忽略。引文以引號括出的是引禮經的文字，主張把它當本書界定。",
+     "suggestion_zh": "可降為 partial 不抽，或另抽「饋豚明婦順、降階以著代」的象徵意義。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 wives，但 zh 寫「婦、舅姑、贊」，標籤與說明不一致。",
+     "suggestion_zh": "tags 保持 wives，zh 改為「新婦」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.etiquette define 勉強。",
+     "suggestion_zh": "可改用 social.ritual_propriety。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.006.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「重責婦順」是原文有力的要求語氣，「所以重責婦順焉也」表示以禮嚴格要求婦順，主張只寫界定，沒有寫出被要求的意思，強度被稀釋。",
+     "suggestion_zh": "claim_type 可用 virtue_or_character 但在原則加「禮重責婦」，或另標 require。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果鏈合理，但「聖王重之」是理由（因此古代聖王重視），未收進主張。",
+     "suggestion_zh": "把「故聖王重之」放進 justifications。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.44.008.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "描述天子與后職分的分工，並非德性；claim_type 用 virtue_or_character 偏離。",
+     "suggestion_zh": "改 other 或 constitutive_rule。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「故天下內和而家理」「故外和而國治」是原文明說的後果（立后妃、六官而致和治），被省略，只在原則末尾合併成「盛德」。",
+     "suggestion_zh": "補入 claimed_consequences（social_political）。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「天子、后」，但被指的是古代制度說明，不是對今人下令。",
+     "suggestion_zh": "conditions_zh 寫「古者」。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.44.007",
+   "what_zh": "婚前三月教以婦德、婦言、婦容、婦功，教成而祭，以成婦順；這是對女子婚前須受教的描述性規範，並標明目的，被標為 no 並漏抽。",
+   "quote": "教以婦德、婦言、婦容、婦功。教成祭之，牲用魚，芼之以蘋藻，所以成婦順也。"
+  },
+  {
+   "segment_id": "liji.44.002",
+   "what_zh": "親迎先於女行：「男先於女也」是男女先後的理由，亦是性別角色相關主張，未抽。",
+   "quote": "父親醮子而命之迎，男先於女也。"
+  },
+  {
+   "segment_id": "liji.44.005",
+   "what_zh": "饋豚「明婦順」與降階「以著代」的功能說明，未獨立抽出。",
+   "quote": "舅姑入室，婦以特豚饋，明婦順也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.44.007",
+   "problem_zh": "標 no 不當：段末「所以成婦順也」並有「教以婦德、婦言、婦容、婦功」，涉及婦德教育與德目內容，應為 yes 或 partial。"
+  }
+ ]
+}

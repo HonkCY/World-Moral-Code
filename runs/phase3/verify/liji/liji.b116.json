@@ -1,0 +1,118 @@
+{
+ "batch_id": "liji.b116",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "祭統023 的主張大致忠實，但有幾處概念、後果、人群標註的問題；024 篩選為 no 可接受。主要問題是 a 的後果和 b 的理由是同一句「壹稱而上下皆得」的重複使用，且 c 的立場與人群標註不當，d–f 的 stances 與人群有誤套。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.25.023.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「壹稱而上下皆得焉」是對銘的功能描述，與 b 重複使用同一句；不是違反或遵循某規範的後果，且 outcome_type 為 other。",
+     "suggestion_zh": "移除此後果，或僅放在一筆，並寫進 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching praise 以「明示後世，教也」為依據，只是界定銘的作用，概念偏離；原文核心是孝與稱美不稱惡，缺少 family.filial_piety。",
+     "suggestion_zh": "改為 family.filial_piety praise ＋ family.ancestors praise，必要時加 speech.truthfulness 之外不硬套。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「顯揚先祖是崇孝、明示後世是教」與「稱美不稱惡」合成一筆，並略去「身比焉，順也」。",
+     "suggestion_zh": "可拆開或保留並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.023.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「壹稱而上下皆得」位於「是故」之前，作為君子觀銘讚美的理由；以 utility 標註是推測，原文未說明該句為理由。",
+     "suggestion_zh": "移除，或改寫進 known_issues_zh。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔先祖〕為補字，標示合理；但「仁足以與之」被譯為「可稱為賢」的條件，沒有誤。stances 中 knowledge.wisdom 僅因「知足以利之」，過度。",
+     "suggestion_zh": "stances 改為 family.ancestors praise ＋ self.exemplar 之類，或少放一個。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.023.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "social.deference define 不合：原文「賢而勿伐，可謂恭矣」是以不自誇界定「恭」，可勉強視為 define，但概念應是 self.humility，而 social.deference 是恭敬謙讓的對人關係，屬套用。",
+     "suggestion_zh": "只保留 self.humility（praise 或 define），移除 social.deference。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 children（孝子孫），但本句對象是賢者／作銘者，原文並未限定為子孫。",
+     "suggestion_zh": "改為 all_people 或 junzi，或不標特定人群。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.023.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.lying condemn 稍強：原文「誣」是虛稱祖美，並以君子所恥表達，不是禁令；且是對先祖的不實稱頌。",
+     "suggestion_zh": "可保留 speech.lying，但 strength 與類型宜維持 condemn 而非 prohibit；family.ancestors 可改 define 以外。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions 與 principle 重複。",
+     "suggestion_zh": "簡化。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.023.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.wisdom condemn：原文說「不明」，但場合是對先祖之善不知，對應概念不準；family.ancestors condemn 把對象當成譴責祖先，方向易誤讀。",
+     "suggestion_zh": "改用 knowledge.inquiry 或 proposed:知先祖之善，不要用 condemn 指向 family.ancestors。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.023.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.ancestors condemn 與 knowledge.teaching condemn 都是勉強套用；原文是不傳先祖之善為不仁。",
+     "suggestion_zh": "以 family.ancestors（宗族傳承）為主，另可用 proposed:傳揚先祖之善。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.25.023",
+   "what_zh": "「古之君子，論譔其先祖之美，而明著之後世者也，以比其身，以重其國家如此」可視為對古君子作法的讚許，現有主張未涵蓋「重其國家」。",
+   "quote": "古之君子，論譔其先祖之美，而明著之後世者也，以比其身，以重其國家如此。"
+  }
+ ],
+ "screening": []
+}

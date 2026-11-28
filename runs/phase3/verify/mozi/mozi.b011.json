@@ -1,0 +1,118 @@
+{
+ "batch_id": "mozi.b011",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "四筆主張大致忠實，但有幾處層級、類型與歸屬問題：12.11 的原則把論述與否定句式混寫、後果方向略有問題；12.12、12.13 的主張實質是描述性稱頌，status 與 principle 標示不一致；12.14 強度與理由處理略過度。另漏掉 12.11 對賞罰何以失效的論證。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.12.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文批評的是任用便嬖、宗族、父兄故舊「為正長」，並以此使民知上置正長「非正以治民」；statement 寫成「並非以治理人民為正」，並把「非所以治民一衆之道」當作任用親近者的結論，結構混淆，且譯文「court flattery」並非原文。",
+     "suggestion_zh": "改為：王公大人任用便嬖、宗族、父兄故舊為左右與正長，被認為不是為了治民，也不是治民一眾之道。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "第二筆「上下不同義時賞罰失效」是原文獨立的論證環節（含賞者為眾所非、罰者為眾所譽的細節），摘要過簡；方向 if_violated 可接受。",
+     "suggestion_zh": "可補一句賞為眾所非、罰為眾所譽的理由，或在 known_issues 說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.officials 的邊界是選賢與官吏；本段批評以親近者為官，可接受，但同段核心是上下同義，未提 proposed:尚同。",
+     "suggestion_zh": "可加 proposed:尚同 的 require 或保留現狀並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.12.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle.statement_zh 僅寫「肯定古代聖王以尚同為政的做法」，等於標籤，沒有說出原文內容（聖王以尚同為正長、上下通情、遠方善惡皆得賞罰）；support 標 interpretive 與 interpretation_status 為 reasonable_interpretation，但原文並無歧義。",
+     "suggestion_zh": "以原文內容改寫 principle，並視為描述聖王施政成效的稱頌，status 與 interpretation_status 一致。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "先王的話「非神也，夫唯能使人之耳目助己視聽……」是對天子視聽如神的解釋（機制說明），不是肯定尚同的理由；標為 appeal_to_consequence 並寫成「這種能力」屬重構。",
+     "suggestion_zh": "改為機制說明，kind 用 other，或移入 principle／known_issues，並註明是先王之言。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "先王之言被引用，說話者應標明；mode narrative_example 對論證段落不貼切。",
+     "suggestion_zh": "speaker 註明先王引言，mode 用 argument。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "內容為描述聖王成效，ideal_or_exhortation 偏強。",
+     "suggestion_zh": "可改為 virtue_or_character 或 other，stance 維持 praise。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.13.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "《周頌》與《詩》的引述被標為 exemplar 的理由，但原文是以詩作為尚同的證據，可歸為 appeal_to_authority／tradition_precedent。",
+     "suggestion_zh": "kind 改為 tradition_precedent。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「肯定以尚同為政，將……歸功於尚同」混入兩件事；賞當賢、罰當暴、不殺不辜、不失有罪本身有規範性（賞罰當其人）。",
+     "suggestion_zh": "可拆出一筆賞罰得當的主張，或在 principle 清楚列出。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode narrative_example 不貼切，本段是論證。",
+     "suggestion_zh": "改 argument。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.14.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「不可不察」是墨子的強調語氣，標 strong 並以此作 native_label 可接受，但本句為條件式（欲……則不可不察），傳統分類標籤並非原文傳統分類名。",
+     "suggestion_zh": "可改 moderate 或 unspecified，native_label 設 null。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "條件式勸告，action_obligation 偏強；「察」是考察理解而非行為義務。",
+     "suggestion_zh": "改 ideal_or_exhortation，stance 用 recommend。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此之本也」是論據，可接受；kind other 可改 conceptual_definition 以外更貼切者。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.12.11",
+   "what_zh": "賞罰須與民意同義才有效的論證：上之所賞若為眾所非，賞不足勸；上之所罰若為眾所譽，罰不足沮。",
+   "quote": "若苟上下不同義，上之所賞，則衆之所非"
+  }
+ ],
+ "screening": []
+}

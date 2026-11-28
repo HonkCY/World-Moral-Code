@@ -1,0 +1,231 @@
+{
+ "batch_id": "mozi.b007",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實度尚可，但 09.07 與 09.08 的拆分造成重複，賞罰後果被複製到兩筆各自不完整的主張。09.06 的後果與主張混合，09.09、09.10 的類型、概念與理由較弱。09.11.a 的 stances 與 principle 也有偏差。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.09.06.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "舜、伊摯、傅說的例子，原文是問「此何故始賤卒而貴」並答「王公大人明乎以尚賢使能為政」，是聖王尚賢的實例。抽取者將它寫成「顯示王公明白尚賢使能之政」，語意偏弱，也沒有說明這是敘事例證。",
+     "suggestion_zh": "改寫為「舜、伊摯、傅說由貧賤被舉為天子、相、三公，是尚賢使能的實例」，並寫進 known_issues 說明這是典範敘事。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.impartiality 與原文「天不辯貧富貴賤、遠邇親疏」相符。但 governance.officials 與 impartiality 都標 require，而 principle 的主旨是舉賢，不辨親疏只是效法天的理由，兩者權重不同。",
+     "suggestion_zh": "保留 officials，impartiality 可保留但在 note 中說明是選才不論親疏，不是一般的平等對待。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.07.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 寫「聖王普遍愛護、利益人民……此為富貴而為賢的行為」，只是複述敘事，沒有說出規範內容。claim_type 用 virtue_or_character 且立場為 praise，但 stances 的 meta.universality 是「普遍之愛與差等之愛」的比較，原文沒有比較差等。",
+     "suggestion_zh": "principle 改為「讚許聖王兼愛、利民」，概念改用 relationships.benevolence 或 governance.benevolent_rule，移除 meta.universality。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "09.07.a 與 09.07.b 逐字重複同一組後果，兩筆各自把整組善行的賞報掛在一項行為上，並在 known_issues 承認「未說一項足以單獨得賞」。這種拆分把原文不可分的因果拆碎，並造成重複。",
+     "suggestion_zh": "合併為一筆（兼愛利民並率民尊天事鬼、愛利萬民），或兩筆都明確寫成整組行為的後果，避免重複。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rich 並無依據；原文「富貴」只是敘述這些人的地位，並非規範對象。",
+     "suggestion_zh": "移除 rich，只保留 rulers。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.07.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「尚尊天事鬼」被獨立成一筆，但原文是「兼而愛之，從而利之，又率天下之萬民以尚尊天事鬼、愛利萬民」，是一組並列的行為，賞報針對整組。分開抽取後，每一筆的後果歸屬不精確。",
+     "suggestion_zh": "與 09.07.a 合併，或將後果限定為整組共同的結果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 是虔信與皈依，原文是「尊天事鬼」，較貼切的是 worship.prayer 或 worship.sacrifice，或提出新概念；devotion 的邊界說明偏向對神、佛的皈依。",
+     "suggestion_zh": "改用較貼近「事鬼」的概念，或用 proposed:尊天事鬼。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rich 並無依據。",
+     "suggestion_zh": "移除 rich。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.08.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 寫「桀、紂、幽、厲治理天下時……這受到為暴的譴責」，文句不通順，把論證例證寫成事實。claim_type 用 virtue_or_character 而立場 condemn，且 stances 的 life.killing_humans 以「賊殺萬民」為字面，但原文是暴君政治的總體描述，不是一般殺人禁令。",
+     "suggestion_zh": "principle 改為「譴責為政而憎恨、殘害萬民者」，stance 改用 governance.tyranny 與 life.harm_injury 或 relationships.benevolence，並移除 killing_humans，或在 note 中說明限於統治者的暴行。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "同一組神罰後果同時掛在 09.08.a 與 09.08.b，含「詬天侮鬼」與「賊殺萬民」，兩筆的後果重複，歸屬不精確。",
+     "suggestion_zh": "合併，或在各筆只列整組暴行的後果並說明。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rich 無依據。",
+     "suggestion_zh": "移除 rich。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.08.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「率民詬天侮鬼」與賊殺萬民是同一句並列行為，賞罰針對整組。單獨拆出後，後果與 09.08.a 完全重複，且把整組後果歸於其中一項。",
+     "suggestion_zh": "與 09.08.a 合併，或明確寫成整組行為的後果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:詬天侮鬼 的理由是 worship.divine_name 不適用，但 divine_name 是「神名與神聖之物的敬畏」，與侮慢天鬼相當接近，提案理由不夠充分。",
+     "suggestion_zh": "考慮使用 worship.divine_name，或補充提案的差別。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.09.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 為「肯定不因親近而對不善者偏愛」，原文只是敘事：伯鯀為帝之元子，廢德而被刑，「帝亦不愛」。抽取者將它推成價值肯定，且 support 標 interpretive，卻用 direct_textual 以外的讀法，推廣過度。stance 標 justice.fairness praise，原文沒有讚揚語。",
+     "suggestion_zh": "改為敘述性主張：「親近者不善亦受罰」，作為尚賢不辨親疏的例證；stance 改用 relationships.impartiality 或降低為描述。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此段屬於尚賢論證的反面例證，與 09.06 的不辨親疏相呼應，可考慮合併進 09.06 的理由。",
+     "suggestion_zh": "考慮併入 09.06.a 的理由。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.10.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是引《呂刑》後說「則此言三聖人者，謹其言，慎其行，精其思慮」，是對三聖人的描述，抽取者也承認不是普遍命令。但 principle 寫成「是此段所讚許的德行」，且 stance 用 proposed 新概念，而 speech.restraint 已涵蓋「慎言」，提案理由不夠充分。",
+     "suggestion_zh": "principle 改為描述聖人的特徵，stance 使用 speech.restraint，或降低 claim_type 為描述性類型。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "段首人名與《呂刑》所列三人（伯夷、禹、稷）不同，抽取者只在 known_issues 提到，沒有說明三聖人是誰；原文開頭說「禹稷皋陶」。",
+     "suggestion_zh": "在 scope 或 known_issues 明確列出禹、稷、皋陶（與引文伯夷的出入）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.10.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「天歆向其德」只是「則天鄉其德」的重述，outcome_type 用 other；將「天鄉其德」譯成「歆向」是整理者詞彙，宜改為「天嚮往／眷顧其德」。",
+     "suggestion_zh": "改為「天向著他們的德」，outcome_type 用 supernatural_reward 或 other 並說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "worship.devotion 是對神的虔信，原文是「以上事天」，而 governance.public_good 對應「下施萬民」。兩者都沒有字面依據支持 praise 的對象是「發掘遺利」。",
+     "suggestion_zh": "stance 改用 governance.public_good 或 generosity.helping，移除 worship.devotion。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「此道也，大用之天下則不窕……」是先王之言引述，而「此道」所指不明；後果句是引文，不是聖人尋求遺利的後果。",
+     "suggestion_zh": "標示為先王引言，或移到 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.11.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 寫「須有德義」，原文是反問「夫無德義，將何以哉？」，並非直接命令；後半「依恃震懾威強無法達成」雖有文本，但與 justification 的內容幾乎重疊。",
+     "suggestion_zh": "principle 寫成「欲王天下者須有德義，原文以反問表達」，將威強無法成功移到 justification。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 用 recommend，與 claim_type ideal_or_exhortation 一致，但 principle 用「須」，語氣偏強，兩者不一致。",
+     "suggestion_zh": "principle 改用「應」，或把類型改為 action_obligation。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「民之死」一句原文意思難定，「傾者民之死也」被轉述為「使民屢遭所憎的死亡」，是整理者詮釋。",
+     "suggestion_zh": "標示 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.11.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為反問「故不察尚賢為政之本也？」，抽取者轉為肯定的「應認清」，並標 action_obligation，與 09.06.a 重複同一主張（尚賢為政之本）。",
+     "suggestion_zh": "與 09.06.a 以 repeats 互連，或考慮合併為重述。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此聖人之厚行也」是本段的總結評語，將它當成理由是定性標籤，不是為什麼應該。",
+     "suggestion_zh": "移到 known_issues，或不列為理由。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.09.06",
+   "what_zh": "天不辯貧富貴賤、舉賢抑不肖的主張，已被併入 09.06.a，但「古聖王審以尚賢使能為政、無異物雜焉」的排他性要求，沒有獨立說明。",
+   "quote": "古者聖王唯能審以尚賢使能爲政，無異物雜焉，天下皆得其列。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "mozi.09.09",
+   "problem_zh": "標為 partial，但本段是尚賢論證的完整一環，與 09.06 的不辨親疏相呼應，更適合標為 yes，或在 note 說明與 09.06 的關係。"
+  }
+ ]
+}

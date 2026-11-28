@@ -1,0 +1,379 @@
+{
+ "batch_id": "liji.b098",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "多數禮制條文轉述尚可，但有數筆有方向或層級問題：047 的例外以原文難以支持，048.b 把「君在阼」寫成接待要求並加錯對象，050.d/e/f 的 self.shame 立場方向錯（應為 condemn 而非 praise），050.a 的「患」被轉成 recommend，063.b 的立場與主張矛盾。另有數段（056、059、062 後半）篩選或規範內容有疑義。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.21.047.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "major",
+     "problem_zh": "原文只說「非三年之喪不踰封而弔」，「三年之喪不在此限」是反向推出，且標 explicit 層 primary_text 的 interpretive，但被當成例外條款；譯文才有父母喪的細節。",
+     "suggestion_zh": "刪除例外或改標 curator/interpretive 並說明是由「非…則」句式推得；原文未寫三年之喪即可越境。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.funeral 勉強可用，但弔喪越境的限制較貼近 social.etiquette 或 social.gender_roles。",
+     "suggestion_zh": "補 social.gender_roles 或改概念。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「婦人」於 Legge 譯為諸侯之妻，原文未限定；未在 known_issues 說明。",
+     "suggestion_zh": "在 known_issues_zh 註明原文僅言婦人，譯文限於諸侯夫人。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.048.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆混合「歸」「以諸侯弔禮」「入闈門」「升側階」「如奔喪禮」多項儀節，違反一原則一筆；「君夫人歸」與儀節並列為義務。",
+     "suggestion_zh": "可保留但在 known_issues 說明合併，或拆出入門升階一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.048.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「君在阼」是記君所立位置，轉為「君在阼階」可接受，但與 048.a 的「夫人至入自闈門」證據重疊，且與 a 重複拆分。",
+     "suggestion_zh": "與 a 合併或精簡證據。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rulers，說話對象只是接待者，原文未明說。",
+     "suggestion_zh": "tags 留空，zh 寫「接待者（原文未明）」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.049.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「撫」補為「屍」是譯文（Legge 譯 corpse）與語境的推讀，support 層級仍標 primary_text；已寫 known_issues，但原文引文不含「屍」。",
+     "suggestion_zh": "補一筆 translation 層證據並說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.050.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文是君子「患」（憂慮）未聞、未學、未能行，並非要求或建議學習；claim_type ideal_or_exhortation 與 recommend 將憂慮轉成建議，偏強。",
+     "suggestion_zh": "改為 virtue_or_character，立場用 praise 或不放 recommend；或在 known_issues 說明這是描述君子所憂，推及勸學屬解讀。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「既學之患弗能行」亦涉 self.integrity/knowledge 行之面向，只放 learning 不全。",
+     "suggestion_zh": "可加 knowledge.learning 以外的概念或維持一個並說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.050.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文把五恥說成「官員」，原文只說君子；「無其言」Legge 讀為未能述其職責，與本筆「無相應之言」不同，未標出譯文分歧。",
+     "suggestion_zh": "known_issues 補譯文讀法的出入。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.officials 的邊界說明為官吏職責與出仕，「居位」尚可，但「言」並非職責明文，略過度。",
+     "suggestion_zh": "可改 proposed 或保留並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.050.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.21.050.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "self.shame 立場標 praise，但原文是君子「恥」得而復失，被恥的對象是失去；praise 方向不對，本筆實質是把得而失視為可恥（condemn）。",
+     "suggestion_zh": "改為 condemn 並針對「得而復失」；或把 shame 概念改為 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.050.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "self.shame 標 praise 方向錯，原文是君子以地有餘民不足為恥；應是 condemn 該狀態，且與 governance.benevolent_rule 相關。",
+     "suggestion_zh": "改為 condemn，並考慮加 governance.benevolent_rule。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.050.f",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同樣把 shame 標 praise，方向錯。",
+     "suggestion_zh": "改 condemn。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 幾乎只是複述原文，意思未解；interpretation_status undeterminable 可接受。",
+     "suggestion_zh": "保留，並註明譯文讀為「他人同職而功績倍於己」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.051.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "譯文是過去式「they used」，原文為孔子描述凶年之禮；轉成 action_obligation／require 並以孔子為說話者偏強，且 speech_act 標 direct_teaching，易被讀成普遍命令。",
+     "suggestion_zh": "改為 recommendation 或 ideal_or_exhortation，stances 用 recommend，known_issues 說明這是對禮制的描述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_use 與 worship.sacrifice require 均偏強。",
+     "suggestion_zh": "worship.sacrifice 用 define 或 recommend。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.053.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「在蜡祭語境中指勞作與休息的調節」是補入的解讀；孔子原話以弓弦比喻，並以蜡祭一日之澤為例；結論 work.rest recommend 合理但屬推讀。",
+     "suggestion_zh": "保持 reasonable_interpretation，但補 note 說明比喻。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫子貢，population 標 students，雖然答語是對子貢，但結尾「文武之道」是一般論述。",
+     "suggestion_zh": "known_issues 補推廣程度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.055.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "孟獻子的話在原文前提是「正月日至可以有事於上帝」，被獨立抽成 permission，但作者／編者對此是否認可不明（鄭注／傳統多視為僭越），並不是傳統的規範；speech_act 已標 narrative_character_speech 但仍作為一筆 permission 主張。",
+     "suggestion_zh": "保留須標 contested 或在 known_issues 寫明；較好是不抽，視為 narrative。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.055.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同上；且 stances 用 death.ancestor_rites 無依據於「七月日至」的祭祖之禘為特定禮；末句「七月而禘，獻子爲之也」在本筆中只一筆帶過。",
+     "suggestion_zh": "與 a 合併為一筆並標 contested，或刪除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.057.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「爲」補作服喪是推讀；Legge 譯 mourning，可附 translation 證據。",
+     "suggestion_zh": "補 translation 層證據。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.058.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文「士壹，大夫再」，對象是受拜來者的身分，ident 寫「受弔而答拜者」可，但 speech_act 為 narrative_example 與「亦相弔之道也」作為編者評語不同；地位與 explicit 層略高。",
+     "suggestion_zh": "known_issues 說明推廣由編者評語支持。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.060.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文主詞是官員對君主，原文主詞省略；principle 未交代是在君前。",
+     "suggestion_zh": "known_issues 補譯文讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.060.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.21.061.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "major",
+     "problem_zh": "譯文明示主體為大夫，原文無；已列 known_issues，但完全留空會使讀者不知此句在此篇是對大夫的描述。",
+     "suggestion_zh": "known_issues 補譯文讀為大夫，並建議 population 標 officials（translation 層）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "可考慮 governance.obedience_state 之外的選擇；proposed 合理。",
+     "suggestion_zh": "可維持。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.061.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "courage.bravery require 把「不逃避外患」直接對應勇氣，原文未言勇；且 principle 說「遇外患不應逃避」含應當義，Legge 譯 did not try to avoid 為描述。",
+     "suggestion_zh": "stances 改 proposed 或降為 praise/recommend，並於 known_issues 註明；claim_type 改為較弱類型。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.062.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "《贊大行》是被引的另一書；claim 又把圭尺寸與「藻」合併；且原文後半「哀公問子羔」之引文不在此筆，但 segment 是一起的。尺寸規格嚴格說是描述性的禮器制度，claim_type constitutive_rule 可，但 stance social.hierarchy require 是推加。",
+     "suggestion_zh": "stances 改 define 或移除 require；speaker 寫「《贊大行》（被引）」並在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.063.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "多個儀節合為一筆，且 principle 說「祝、宗人、宰夫、雍人皆戴爵弁穿純衣」，但譯文把爵弁說為雀頭色皮帽、純衣說為深色鑲紫邊衣，原文只有爵弁純衣；另 justification「釁屋者交神明之道也」被放在釁廟筆中，但該句是對路寢不釁之後的總結，且同樣適用於屋釁而非特指。",
+     "suggestion_zh": "拆分或在 known_issues 說明；justification 保留但註明位置。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope.conditions_zh 塞入大量程序細節，應放 principle 或分筆。",
+     "suggestion_zh": "簡化條件為「宗廟建成時」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice require 勉強，釁為血祭儀式可，但不是祭祀。",
+     "suggestion_zh": "改為 proposed 或 worship.purity。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.063.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "stance 標 worship.sacrifice prohibit，但原文是路寢成不釁而「考之」，禁止的是用血釁，不是禁止祭祀；principle 與 stance 不一致。",
+     "suggestion_zh": "改為 exempt 或 define；譯文說「inaugurated by a feast」，注明考=落成宴為譯文讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.063.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「其名者」譯文為「more distinguished vessels」，原文歧義，已說明；最後一句也可歸入 a。",
+     "suggestion_zh": "可維持。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.21.059",
+   "what_zh": "孔子評論管仲選用盜者為公臣，並指大夫之臣為大夫服喪自管仲始；「有君命焉爾也」說明服喪需君命。可抽出「宦於大夫者為大夫服喪」的禮源與條件（君命）。",
+   "quote": "宦於大夫者之爲之服也，自管仲始也。」有君命焉爾也。"
+  },
+  {
+   "segment_id": "liji.21.056",
+   "what_zh": "「夫人之不命於天子，自魯昭公始也」暗含對君夫人應受天子命的禮制，被篩成 no，可至少標 partial 並說明。",
+   "quote": "夫人之不命於天子，自魯昭公始也。"
+  },
+  {
+   "segment_id": "liji.21.062",
+   "what_zh": "哀公問子羔「子之食奚當」，子羔答「文公之下執事也」，可能是謙遜言說家世的敘事，不是主張；篩選為 partial 合理。",
+   "quote": "文公之下執事也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.21.052",
+   "problem_zh": "標 no 可接受（敘事），但提到士喪禮書於此，無規範性，OK。"
+  },
+  {
+   "segment_id": "liji.21.056",
+   "problem_zh": "「始自魯昭公」帶有禮制失序的批評含意，建議標 partial。"
+  },
+  {
+   "segment_id": "liji.21.059",
+   "problem_zh": "標 no 偏保守：含「宦於大夫者為之服」及「有君命」的禮制條件，宜標 partial 並抽一筆。"
+  }
+ ]
+}

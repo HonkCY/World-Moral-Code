@@ -1,0 +1,241 @@
+{
+ "batch_id": "mozi.b002",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "多數主張引文確實、轉述大致忠實，但有幾筆有明顯問題：04.03.b／c 把天的欲求寫成對人的規範而層級與概念偏強偏弱，04.03.d 的原則與後果欄位處理不當，03.02 與 03.03 的後果／理由歸位有誤，04.04 兩筆把歷史事例當作原則並有輕微失真。04.03 有另外的重要主張（天賞罰、聖王法天的結論）及 04.01 的工匠法度可再檢視。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.03.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文以染絲為喻（「非獨染絲然也」見下段），專案概念為 proposed:染絲之慎，意義過窄且 population 標 all_people、strength 標 strong 缺乏文本依據。",
+     "suggestion_zh": "strength 改 unspecified；population 可留空或不標 all_people；註明本段僅為引出下兩段的比喻。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "墨子見染絲而歎，是敘事中的人物發言，mode 用 narrative_character_speech 可，但此勸誡實為全篇論點的引子。",
+     "suggestion_zh": "在 known_issues_zh 說明推廣程度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.03.02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「凡君之所以安者，何也？以其行理也」是自問自答，說明君主安定的原因，此為說明後果的條件，kind 標 self_interest 並寫成理由並不精確，且寫成「為君者應勤於論人」的理由有跳躍。",
+     "suggestion_zh": "改為 other 或併入原則的條件；或據原文寫明「安在行理，行理在染當」。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "兩個後果實際是歷史君王的例證，並非「善君勤於論人」這一原則的後果；且把『所染當／不當』的結果直接當作原則被遵守或違反的後果。",
+     "suggestion_zh": "後果限於原文所說：善為君者勞於論人而佚於治官，不能為君者傷形費神而國逾危身逾辱；君王例證寫入 known_issues_zh 或另立主張。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association 指交往對象的選擇，原文談君主任用／受何人影響，並非一般交友；praise 與 recommend 方向也不一致。",
+     "suggestion_zh": "只保留 governance.officials，或另用 proposed:。"
+    },
+    {
+     "field": "missing",
+     "severity": "minor",
+     "problem_zh": "「此六君者，非不重其國、愛其身也，以不知要故也」是對失敗原因的說明，未入主張。",
+     "suggestion_zh": "可併入此筆後果或 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.03.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文沒有直接說「必須」選朋友，只對比朋友品行與後果，並引《詩》「必擇所堪，必謹所堪」，抽取者承認為推得，標 interpretive 合理；但中文「必須」與 require 偏強。",
+     "suggestion_zh": "改為 recommend，並說明依《詩》引文與結語。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "對象標「士」並標 explicit，與原則的 interpretive 不一致。",
+     "suggestion_zh": "保持 explicit 可，但 stances 可加 social.* 或 friendship 概念（relationships.friendship）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文最後是說治天下者「無法所度，此不若百工辯也」，是批評，把它混為『也應有準則』與前面的普遍命題同一條可，但 stances 用 proposed 概念偏泛。",
+     "suggestion_zh": "可標 meta.moral_knowledge 或 proposed 並說明；population 不宜標 all_people，宜為從事者／治天下者。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「不巧者……猶逾已」是對遵循準則仍較好的說明，歸類為類比可，但原文另有「無法儀而其事能成者，無有」已作後果／前提，與之重疊。",
+     "suggestion_zh": "後果與理由去重。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是說以父母、學、君為治法不可（因不仁者多），是討論『何者可為治法』的論證，抽取者標 action_prohibition 並寫成普遍禁止，且自加〔僅憑其身分〕，原文並無此限定；同時 known_issues 又說不擴為不得效法其中仁者，兩者相互補話。",
+     "suggestion_zh": "改為 virtue_or_character／other 的論斷：父母、學、君都不宜作為治法，理由是仁者寡；〔〕補字要說明為整理者補入，或刪去。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:治理準則的選擇 prohibit 過強；原文無強度。",
+     "suggestion_zh": "改為 discourage 或 define；strength 用 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.supreme_principle require：原文是說治法莫若法天，作為最高原則可接受，但 population 標 all_people 而原文說的是聖王與治理，對象偏窄。",
+     "suggestion_zh": "addressees 填治理者／聖王，population 改 rulers。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "imitation_of_god 與原文的「天之行廣而無私……」較合；但「聖王法之」是事例，非為什麼要法天的理由全部。",
+     "suggestion_zh": "可保留，註明聖王為例。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.03.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「天必欲人之相愛相利」是對天欲求的陳述，抽取者將其轉為倫理主張時 stances 用 recommend，但 claim_type 標 ideal_or_exhortation，沒有同時說明這是『天的意欲』即人應遵行（由上一筆「天之所欲則為之」連結）；而 justification 的 kind 標 imitation_of_god，把「天兼愛兼利」當理由，其實『天欲』本身要靠此推出，這是其論證前提，宜明示。",
+     "suggestion_zh": "principle 寫明『人應依天意相愛相利』並標與 04.03.a 的連結；理由分開寫：天兼愛兼利、兼有兼食。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「愛人利人者，天必福之」在原文是以『故曰』引用的話，後果歸屬可以，但 04.03.d 又重複。",
+     "suggestion_zh": "保持。"
+    },
+    {
+     "field": "justifications",
+     "severity": "major",
+     "problem_zh": "漏掉「天兼有之、兼食之」（天下皆天之邑、皆天之臣、人皆祭祀天）這一關鍵理由，只放在 assumptions。",
+     "suggestion_zh": "把天兼有兼食列為 justification。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.03.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原則只轉述天不欲人相惡相賊，並沒有成為要求人不可如此的規範，且 claim_type 標 virtue_or_character 不貼切；與 b 重複，同一對句被拆成兩筆而共用同一理由。",
+     "suggestion_zh": "保留為禁止／譴責（相惡相賊），type 用 action_prohibition 或 virtue_or_character 並說明由天意推出。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.ill_will condemn 與 proposed:害人 condemn：『惡』與『賊』，概念可以，但 ill_will 對應『怨恨與惡意』稍偏。",
+     "suggestion_zh": "可保留，或改用 life.harm_injury 之外的 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.03.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「殺不辜者，得不祥焉。夫奚說人為其相殺而天與禍乎？」，文本中以「曰」引用，且「是以天欲人相愛相利……」才是結論；抽取者把它拆成獨立主張，claim_type 為 other，stance 用 discourage 偏弱——殺無辜得不祥是對殺人的譴責，後果寫進原則內而 claimed_consequences 空。",
+     "suggestion_zh": "principle 為殺無辜不可；consequences 寫『得不祥／天與禍』（divine_punishment）；stance 用 prohibit 或 condemn；或併入 c 以免重複。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "對象實為不辜者被殺的情境，卻填 null。",
+     "suggestion_zh": "條件寫『殺的是無辜者』。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把聖王事例寫成『兼愛利民受到肯定』，並將『尊天事鬼』略去；原文結語『愛人利人以得福者有矣』是對一般原則的陳述。",
+     "suggestion_zh": "原則可寫愛人利人得福，聖王作例；population 不限 rulers。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.universality 指普遍之愛與差等之愛，此處『兼愛』可接受；但三個立場偏多。",
+     "suggestion_zh": "保留 meta.universality 及 benevolence 即可。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.04.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同上，把暴王事例抽成譴責，將『詬天侮鬼』略去，原文把『惡人賊人得禍』當作一般陳述（結語『惡人賊人以得禍者亦有矣』）。",
+     "suggestion_zh": "可合併為一般原則，暴王為例；或在 known_issues 明示略去詬天侮鬼。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.04.03",
+   "what_zh": "『天兼有兼食』：天下人皆為天之臣，皆以牲酒敬事天，用來證明天兼愛兼利；為論證核心前提，未作為理由。",
+   "quote": "今天下無小大國，皆天之邑也。人無幼長貴賤，皆天之臣也。"
+  },
+  {
+   "segment_id": "mozi.04.04",
+   "what_zh": "聖王率民尊天事鬼、暴王率民詬天侮鬼，涉及對天鬼的態度，只在 known_issues 略過。",
+   "quote": "率以尊天事鬼"
+  },
+  {
+   "segment_id": "mozi.03.02",
+   "what_zh": "不知要者所染不當——君主因不知輕重而所染不當的失敗原因說明。",
+   "quote": "以不知要故也。不知要者，所染不當也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "mozi.03.01",
+   "problem_zh": "標 partial 可接受；但『染不可不愼』已為規範性勸誡，亦可標 yes。"
+  }
+ ]
+}

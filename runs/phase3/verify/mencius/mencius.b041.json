@@ -1,0 +1,124 @@
+{
+ "batch_id": "mencius.b041",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "整體忠實，引文與層級大致正確。兩處較嚴重：p02.b 的 scope 加了原文沒有的「離開他國則不必如此」；p02.e 把朱注讀法的說話者標為孟子。其餘多為概念選擇（loyalty_ruler）與 claim_type 偏強的小問題。",
+ "claims": [
+  {
+   "claim_id": "clm.mencius.5B.01.p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler 標 praise 方向不符：伯夷「非其君不事」的重點是對君主的選擇或出處進退，並非忠君。",
+     "suggestion_zh": "改用更貼近的概念（如出處進退），或 proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler 標 praise 方向不符：伊尹「何事非君」的重點是對君主的選擇或出處進退，並非忠君。",
+     "suggestion_zh": "改用更貼近的概念（如出處進退），或 proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p01.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "伊尹自述「予，天民之先覺者也；予將以此道覺此民也」是人物敘事中的自任，不是孟子對一般先覺者的義務命令；claim_type 為 action_obligation 偏強，且 principle 標 explicit 而 interpretation_status 為 reasonable_interpretation，兩者不一致。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation；principle 的 support 與 status 對齊。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler 標 praise 方向不符：柳下惠「不羞污君，不辭小官」的重點是對君主的選擇或出處進退，並非忠君。",
+     "suggestion_zh": "改用更貼近的概念（如出處進退），或 proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p02.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "major",
+     "problem_zh": "conditions_zh 寫「離開他國（如齊）則不必如此」，文本沒有這句；原文只說孔子去齊接淅而行、去魯遲遲，並稱後者為「去父母國之道」。把對比推成規則是文本沒有的條件。",
+     "suggestion_zh": "刪去「離開他國則不必如此」，只保留「離開父母之國（魯）」，並在 known_issues 註明去齊之速是孟子另舉的對比。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是敘述孔子行事並稱其為去父母國之道，action_obligation 偏強；social.ritual_propriety 也不貼切。",
+     "suggestion_zh": "改為 virtue_or_character／ideal_or_exhortation，概念選 proposed 或更貼切者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p02.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.mean 對應「時」是整理者歸類（已在 known_issues 註明），概念次優。",
+     "suggestion_zh": "可保留 self.exemplar 即可，或改 proposed:時中。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p02.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「智譬則巧，聖譬則力」是對智與聖的比喻性界定，不是支持「集大成」的理由。",
+     "suggestion_zh": "改列為 define 說明，或將 kind 改為類比。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本主張主要是評價與界定而非價值排序；孔子高於三子是推論，已在 known_issues 說明。",
+     "suggestion_zh": "可改 virtue_or_character 或保留並降低 rank 語氣。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mencius.5B.01.p02.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "本筆是朱熹《集注》的讀法，speech_act.speaker_zh 卻寫「孟子」、mode 為 argument，歸屬錯誤。",
+     "suggestion_zh": "speaker_zh 改為朱熹（集注），mode 改為 commentary。"
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "朱注讀法應是該社群的讀法，interpretation_status 標 reasonable_interpretation 可再說明；各要素 status 為 interpretive 無誤。",
+     "suggestion_zh": "維持 interpretive，並用 alternatives 連到 p02.d。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

@@ -1,0 +1,197 @@
+{
+ "batch_id": "jinsilu.b033",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實，典範敘述與注釋讀法分層大致正確。主要問題：clm.a 的主張是敘事事實而非規範，且把「責之」之語當理由；clm.c 的 require 偏強、強度與立場不符；注釋讀法 h 的 principle 把兩個不同內容併為一筆；另有若干概念與漏抽。",
+ "claims": [
+  {
+   "claim_id": "clm.jinsilu.14.025.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「儒者自有名教，何事於兵？」是范仲淹責備張載從兵的話，並非勸讀《中庸》的理由；原文未把它說成讀《中庸》的理由，此處把兩者連成因果屬於補述。",
+     "suggestion_zh": "刪除此 justification，把責備語寫進 principle 或 known_issues_zh；或另立一筆「儒者自有名教，不宜務兵」的主張（原文為范仲淹之語，標 narrative_character_speech）。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是敘述「范仲淹勸張載讀《中庸》」，是事件敘述而非規範原則；claim_type 用 recommendation 偏強。",
+     "suggestion_zh": "改寫為「范仲淹對志在功名的張載，勸其讀《中庸》」，並於 known_issues_zh 註明為個案勸告。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar 標 require，但原文「學必如聖人而後已」是勸勉性質，且 strength 為 unspecified，方向過強；self.cultivation 標 recommend 而 exemplar 標 require 兩者不一致。",
+     "suggestion_zh": "self.exemplar 改 recommend，並可加入 knowledge.learning；或將 require 改為 recommend。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「聞者莫不動心有進」是描述聽眾反應，不是遵行教導的後果。",
+     "suggestion_zh": "移到 known_issues_zh，或標明為敘述性反應而非主張的後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 指慎言少言；「脩其辭、命辭無差」指措辭精確，與慎言不盡相同，屬過度對應。",
+     "suggestion_zh": "移除 speech.restraint，改用 knowledge.learning 與 self.cultivation，或 proposed:命辭精審。"
+    },
+    {
+     "field": "alternatives",
+     "severity": "minor",
+     "problem_zh": "alternatives 只連到 h，但 h 只解了「命辭無差」，並未涵蓋全文，連結可保留但需說明。",
+     "suggestion_zh": "保留但在 known_issues_zh 註明葉注僅涉及前半。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆併入「正己感人」「反躬自治」「不以語人」「安行無悔」多事，且「不以語人」語意不明，與 stances 僅 praise 兩項不對稱。",
+     "suggestion_zh": "可拆為「正己以感人」與「人未信則反躬自治」兩筆，或在 known_issues_zh 說明合併理由。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「識與不識，聞風而畏」是對他人觀感的描述，direction 標 unspecified 可，但與「故」字連接的因果意涵宜在 known_issues_zh 說明。",
+     "suggestion_zh": "保留並註明原文以「故」連接。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "所引葉注含「大公至明」，原文為張載撤虎皮從二程之事；proposed 概念可接受，但 interpretation 引文限於評語，故事來自「本註尹彦明云」，非葉采自撰，主張只含評語，故事背景可在 known_issues_zh 註明出處為尹彦明。",
+     "suggestion_zh": "在 known_issues_zh 註明故事出自尹彦明所引。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.h",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 把「功夫須平素建立」與「義理雖了然仍可能口述筆錄出差」併為一句，後者是描述性觀察，不是規範；且「窮理致知須素立」是葉采從「命辭無差」推出的說明，非 ideal_or_exhortation 的直接勸勉。",
+     "suggestion_zh": "principle 只保留「窮理致知之功須平素建立，非臨事勉強擬議」；口述筆錄易差的觀察移到 justifications 或 known_issues_zh。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「命辭無差表示所見已審」是葉采對該句的詮釋，不是遵守該功夫的理由。",
+     "suggestion_zh": "改為說明性註記，或標明為對張載語的解釋。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.jinsilu.14.025.j",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「與人久而益親」在葉注中是對原文行狀的解釋，用 direction if_followed 暗示是遵行某規範的後果，其實是德性的自然表現。",
+     "suggestion_zh": "direction 改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.14.026.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "原文為「橫渠先生曰」，說話者是張載；但本條在作品中是編者選入的語錄，mode 為 narrative_example 可，不過 principle 僅敘事，claim_type virtue_or_character 稍弱。",
+     "suggestion_zh": "可保留，並在 known_issues_zh 註明為張載對二程的評述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.99.postface.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「雖未容驟語」「列之篇端，特使之知其名義」是呂祖謙解釋首卷為何編入，principle 轉成「初學者應知梗概」略帶加強。",
+     "suggestion_zh": "改為「首卷列義理本原，是使初學者知其名義、有所嚮望，而非驟語深談」，並降低為編纂說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning 概念偏寬，未能指出「知名義」的具體內容。",
+     "suggestion_zh": "可加 knowledge.wisdom 或 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.99.postface.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了「循級而進」與「不宜厭卑近騖高遠」兩個正反面，可接受，但「覽者宜詳之」只是請讀者詳察編纂用意，不是要求依次序進學。",
+     "suggestion_zh": "principle 中把「宜詳察」拆開，只留循級而進／不躐等。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "jinsilu.14.025",
+   "what_zh": "張載與二程相見後「盡棄異學」、返求六經，以「吾道自足，何事旁求」自信，含對異學的取捨態度，未抽取。",
+   "quote": "吾道自足，何事旁求？"
+  },
+  {
+   "segment_id": "jinsilu.14.025",
+   "what_zh": "葉采引尹彦明所述張載撤去虎皮、稱二程可師，是勇於從善的典範；已併入 g，但原故事中對學生「汝輩可師之」的指示未單獨抽取。",
+   "quote": "汝輩可師之"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "jinsilu.14.026",
+   "problem_zh": "kinds 只標 exemplar_narrative，亦可加 normative_teaching；非嚴重問題。"
+  }
+ ]
+}

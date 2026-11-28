@@ -178,7 +178,11 @@
       h("div.row.two-col", field("我認同的理由", h("div", reasons, ownReason)), field("我不接受的前提或後果", h("div", rej, rejNote))),
       h("div.row.two-col", field("適用情境", sit, sitHint || null), field("例外", exc, (src.exceptions || []).length ? "原文例外：" + src.exceptions.join("；") : null)),
       field("筆記", notes),
-      e.concepts && e.concepts.length ? h("p.tiny.muted", "涉及概念：" + e.concepts.map(function (s) { return (META.stances[s.stance] || [s.stance])[0] + "・" + concept(s.concept); }).join("、")) : null,
+      e.concepts && e.concepts.length ? h("p.tiny.muted", "涉及概念（點進去看其他傳統怎麼說）：",
+        e.concepts.map(function (s, i) {
+          var lab = (META.stances[s.stance] || [s.stance])[0] + "・" + concept(s.concept);
+          return [i ? "、" : "", /^proposed:/.test(s.concept) ? lab : h("a", { href: WMC.root + "concept/" + s.concept + ".html", text: lab })];
+        })) : null,
       h("details.pf-hist", h("summary", "修訂歷史（" + hist.length + "）"),
         h("ul", hist.slice().reverse().map(function (x) {
           return h("li", x.at.replace("T", " ").slice(0, 16) + "　" + ({ add: "加入", status: "狀態：" + (STATUS[x.from] || x.from) + " → " + (STATUS[x.to] || x.to), edit: "修改「" + x.field + "」",

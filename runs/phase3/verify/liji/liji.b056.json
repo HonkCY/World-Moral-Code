@@ -1,0 +1,275 @@
+{
+ "batch_id": "liji.b056",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，但有數處把描述或敘述讀成命令或建議，並有概念與強度、層級的偏差。035 之一（025.c）、028.a 把敘述句寫成「必」的義務，027 兩筆的 recommend 與「後果」處理亦偏強；另漏掉 025 的「君子之於禮非作而致其情」式的來源主張與 031 的「觀禮樂知治亂」。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.10.025.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆併入兩個不同命題（近人情非至禮；君子制禮非作而致情），後者是對禮之來源的說明，與前者並非同一原則。",
+     "suggestion_zh": "拆成兩筆，或把後者移入 known_issues；後者不宜用 rank。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「禮之近人情者非其至者」是否為價值排序不明；原文以祭品為例說明，比較對象並非兩種價值。",
+     "suggestion_zh": "保留 rank 時標 interpretive，或改用 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.025.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是描述「七介以相見」「三辭三讓而至」，並以「不然則已慤/蹙」評價；寫成「採用…並行…」接近命令，recommend 偏強。",
+     "suggestion_zh": "改為「相見之禮以七介、三辭三讓為宜」並明示為描述性評價，或改用 praise。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「不然則已慤/蹙」是此禮節為何適宜的理由，尚可，但 kind 用 other 可改 virtue_character 或維持；同時引文與原則重疊。",
+     "suggestion_zh": "可保留，註明對象為諸侯相見（譯文 two princes）。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 填 null，但譯文與語境為諸侯相見；conditions 又只寫「相見時」。",
+     "suggestion_zh": "補「依譯文語境為諸侯相見」並標 translation 層。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.025.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「魯人將有事於上帝，必先有事於頖宫」是對某地慣例的敘述，抽取寫成 require 的義務且 claim_type 為 action_obligation，把敘事慣例當成規範。",
+     "suggestion_zh": "改為記述性（narrative_example）、claim_type 用 other，stance 勿用 require，強度 unspecified；或在 known_issues 明說是慣例描述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice require 方向過強。",
+     "suggestion_zh": "降為較中性立場或不標 require。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.025.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「受到極其慎重的稱許」把「慎之至也」的描述寫成被稱許的行為，轉述略生硬；原文是說這些做法顯示慎之極致。",
+     "suggestion_zh": "改為「三月繫、七日戒、三日宿，是慎重之至」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 worship.sacrifice praise 為概念不貼切；原文談的是慎。",
+     "suggestion_zh": "可加 worship.purity 或 proposed:祭前齋戒之慎，或維持但說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.025.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「禮有擯詔，樂有相步」為禮樂安排的描述，「温之至」是對其體貼的評語；以 social.etiquette praise 可接受，但原則寫成「受到稱許」略過度擬人。",
+     "suggestion_zh": "改寫為「擯詔與相步的設置，是溫厚之至」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.026.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「禮也者，反本脩古，不忘其初」是對禮的界定，claim_type 用 virtue_or_character 依政策可，但漏掉同段「先王制禮必有主，故可述而多學」這一說明。",
+     "suggestion_zh": "可補一筆或在 known_issues 說明；其餘器物對照（玄酒、鸞刀等）不必抽。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.027.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "後果與原則幾乎重述同一句，屬 4.1 的假後果。",
+     "suggestion_zh": "刪除 claimed_consequences，把「不能明察」併入 principle 或當 justification。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主題是察物（明辨）依賴禮，stance 僅標 social.ritual_propriety recommend，漏掉 knowledge.wisdom；且 recommend 比原文「弗之得」的條件句強。",
+     "suggestion_zh": "加 knowledge.wisdom，或維持 define/ require 條件式。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.027.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「行事與出言以禮為準」為抽取者補入的要求；原文只說不以禮則「弗之敬、弗之信」。",
+     "suggestion_zh": "改為「不以禮行事便無敬；不以禮出言便無信」，主語歧義已在 known_issues。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談言之信，未標 speech.truthfulness 等；可加 relationships.respect 或 self.sincerity，現僅標禮 recommend 偏強。",
+     "suggestion_zh": "補概念或降低方向。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.028.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文主語是先王制禮的回顧（「昔先王之制禮也…故作大事必順天時」），是先王如何制禮，抽取卻改寫為對當代行禮者的 require，並補〔行禮〕。",
+     "suggestion_zh": "改為先王之制禮的描述（narrative/ commentary 式），speaker 與 addressees 寫先王，stance 勿用 require，或標 interpretive 並說明。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "action_obligation 與 explicit 偏強。",
+     "suggestion_zh": "降為 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.029.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "陳述是「祭祀被敘述為有感應」，這是對先王的敘事，不是倫理主張；claim_type 用 ideal_or_exhortation、stance 用 praise 無文本依據。",
+     "suggestion_zh": "若保留，claim_type 用 other，stance 去掉 praise，或僅保留「尚有德，尊有道，任有能，舉賢而置之」的選賢要點另立 governance.officials 主張（此為更直接的規範內容）。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "鳳皇降、龜龍假是祭祀的感應，標 supernatural_reward 尚可；風雨節、寒暑時標 worldly_benefit 也可，但 direction 寫 if_followed 把敘述當條件。",
+     "suggestion_zh": "說明為敘述中的宣稱。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.030.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「和之至也」評的是堂上堂下禮樂交應，抽取寫成「君與夫人交相酌尊」被稱和，把儀節描述放入主張；同段「此陰陽之分，夫婦之位也」本屬夫婦位置，與 assumptions 的 metaphysical 歸類尚可。",
+     "suggestion_zh": "原則聚焦「禮交動於上，樂交應於下，和之至」；夫婦位置另標 social.gender_roles 或 social.roles。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "漏掉夫婦位置的概念（family.spouses）。",
+     "suggestion_zh": "補 stance 或 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.031.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "兩個命題（禮反其所自生、先王制禮以節事）合為一筆，且「樂也者…修樂以道志」被略去，對禮樂對照不完整；define 立場可接受。",
+     "suggestion_zh": "拆分或在 known_issues 提及樂的部分。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.031.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「觀其器知其工之巧…」是蘧伯玉的引語，用作理由的是「故曰」前的類比；此處 analogy 的歸屬（蘧伯玉）未標，且引文層級把引語當作者主張。",
+     "suggestion_zh": "speaker 或 known_issues 註明引蘧伯玉；理由標明為引述。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念與既有 community.association、speech.restraint 的關係已說明，尚可；「所以與人者」可能指與人相處的行為整體。",
+     "suggestion_zh": "可接受。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.10.032.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「洞洞乎其敬也，屬屬乎其忠也，勿勿乎其欲其饗之也」是對祭祀情狀的描寫（讚歎式），抽取寫成「受到稱許」並把「大廟之内敬矣」當作一般稱許，歸入 death.ancestor_rites praise 概念與引文不符；且「祖先」是補入，原文只說「其饗之」。",
+     "suggestion_zh": "改為描述性、claim_type 用 other 或 virtue_or_character 並加 known_issues；概念可改 worship.sincerity，並改標 interpretive。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rulers、officials、wives，與敘事中人物對應尚可，但未說明是對祭禮人物的描述。",
+     "suggestion_zh": "known_issues 說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.10.029",
+   "what_zh": "先王選用賢能的主張：尚有德、尊有道、任有能、舉賢而置之。",
+   "quote": "先王尚有德，尊有道，任有能，舉賢而置之"
+  },
+  {
+   "segment_id": "liji.10.031",
+   "what_zh": "觀禮樂可知治亂；以及君子之人達的引語。",
+   "quote": "故觀其禮樂，而治亂可知也。"
+  },
+  {
+   "segment_id": "liji.10.026",
+   "what_zh": "先王制禮必有主，故可述而多學。",
+   "quote": "先王之制禮也，必有主也，故可述而多學也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.10.033",
+   "problem_zh": "標 no 大致可接受，但一獻質、三獻文、五獻察、七獻神含獻數與禮意對應的價值描述，可改 partial。"
+  },
+  {
+   "segment_id": "liji.10.029",
+   "problem_zh": "標 partial 尚可，但其中選賢用能一句有規範內容（governance.officials），note 只提祭祀而漏掉。"
+  }
+ ]
+}

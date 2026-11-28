@@ -1,0 +1,362 @@
+{
+ "batch_id": "sefer-hamitzvot.b031",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "本批主要問題：neg161 把離婚婦女、失格女子、zonah 三條拆開，卻共用同一段證據，且把四項鞭刑累計條件錯放；neg161.e 把方法論原則誤抽成主張，並且標成禁令；neg162.c 把大祭司的例外誤寫成普通祭司的主張；neg165.d/e 的歸屬與大祭司重複規定有誤；neg166 把「六位親人」誤放為例外。另有若干整理問題：principle 補入原文沒有的內容、多處使用不存在的 stance 概念。",
+ "claims": [
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg161.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "四項鞭刑只在同一女子依序成為寡婦、離婚婦女、失格女子、zonah，且一次性交時才成立，這是疊加禁令的條件；後果寫成泛稱的鞭刑，且把此條件放進後果，會被誤讀為娶寡婦本身的一般後果。",
+     "suggestion_zh": "把條件寫進 scope.conditions_zh，或另立一筆，後果只寫與寡婦有關的部分。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說禁令的對象是娶寡婦，主張本身沒問題，但 neg161 的主要內容是四項禁令的累計規則，抽取只寫了一條。",
+     "suggestion_zh": "補寫禁令累計規則。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg161.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "證據引用的是「禁令在大祭司身上重複」「與普通祭司相同」與「各自獨立的誡命」，這些是三項禁令共用的說明，並非只針對離婚婦女；三筆（b、c、d）內容、證據幾乎相同，是機械複製。",
+     "suggestion_zh": "合併或各用能單獨支持的引文，例如離婚婦女的 ואשה גרושה מאישה לא יקחו。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「普通祭司須既娶又性交才負鞭刑責任」被當成後果，其實是成立條件，應放 scope.conditions_zh。",
+     "suggestion_zh": "移到條件。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg161.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "與 b 同：證據與後果完全複製，沒有單獨針對失格女子 (חללה) 的引文。",
+     "suggestion_zh": "改用能單獨支持此項的引文或合併。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "成立條件被放入後果。",
+     "suggestion_zh": "移到 scope。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg161.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "與 b、c 完全重複，沒有單獨針對 zonah 的證據。",
+     "suggestion_zh": "改用單獨的引文或合併。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "成立條件被放入後果。",
+     "suggestion_zh": "移到 scope。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg161.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "「不因概括性禁令施鞭刑」是裁判程序上的方法論原則，不是對某人的行為禁令；principle 又寫成對施行者的「不得施以」，且 stance 用 justice.punishment prohibit，並賦予 strong 與 population judges，都是抽取者添加的。",
+     "suggestion_zh": "改為 constitutive_rule 或不抽，把原則放進 known_issues_zh；強度用 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg162.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "「失去與祭司結婚的資格」是一種身分地位的後果，被標成 communal_sanction，類型不貼切；且原文所說的是「對大祭司而言」該女子在此性交後被取消祭司婚配資格，並不是對所有人。",
+     "suggestion_zh": "改為 supernatural_status 類或 other，並註明條件。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.misconduct 為泛稱邪淫概念，這裡談的是祭司的特定禁配。",
+     "suggestion_zh": "改用 proposed:祭司婚配限制。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg162.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 neg162.a 與 neg161.a 內容大量重複；「婚姻禁令與性交禁令分列」是對其結構的說明，應放在 known_issues，而 principle 只需說兩項禁令。",
+     "suggestion_zh": "合併或明確區分。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg162.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是說：普通祭司與禁配女子性交未締婚，是被禁止且使其失格的，但不受鞭刑，因為沒有明示的禁令；抽取寫成「受禁止」的規範，又把 strength 標為 strong，而 claim_type 為 action_prohibition，與「不因此受鞭刑」的核心內容矛盾。",
+     "suggestion_zh": "以 constitutive_rule 表達不受鞭刑，或將禁止與懲罰分開寫明。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「本段另說離婚婦女、zonah、失格女子原已不具資格」混入對主張的說明，並非全文所述。",
+     "suggestion_zh": "精簡。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg162.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "證據引的是三類女子「與普通祭司同例」的句子，並沒有說明離婚婦女被禁；且 d、e、f 三筆證據與後果一模一樣，與 neg161.b–d 又重複。",
+     "suggestion_zh": "刪除或合併進 neg161.b–d。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同一條成立條件被當後果。",
+     "suggestion_zh": "移到 scope。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg162.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "與 neg162.d、f 完全重複，沒有單獨針對 zonah。",
+     "suggestion_zh": "刪除或合併。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg162.f",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "與 neg162.d、e 完全重複。",
+     "suggestion_zh": "刪除或合併。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg163.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不限於為死者服喪的情況」是邁蒙尼德用大祭司經文推出的結論，已寫入；但把「或在殿內供職」用〔〕補入，其實原文是「進殿」與「供職」兩種不同的程度，應寫清楚。",
+     "suggestion_zh": "拆說進殿（違反禁令）與供職（死罪）。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "outcome_type 用 legal_penalty；死亡責任可以用 divine_punishment 較貼近「so that you do not die」。",
+     "suggestion_zh": "考慮改類型。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg164.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔或在殿內供職〕為補字；原文只談進殿，供職是後果部分。",
+     "suggestion_zh": "刪除補字，供職移到後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg164.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "major",
+     "problem_zh": "「大祭司從下方撕、普通祭司從上方撕」是原文 Sifra 引文，描述兩者撕法的差別，並不是對大祭司禁令的例外，反而與「不得撕裂」矛盾地暗示可以撕。",
+     "suggestion_zh": "改寫為說明或放 known_issues_zh，註明這是 Sifra 引文且意義待決。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文禁令為「不得為死者撕裂衣服、不得蓄髮」；此筆只寫撕衣，而 c 另寫蓄髮，但 c 的引文同時涵蓋兩者。",
+     "suggestion_zh": "c 的引文範圍與 b 重複。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg164.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "引文同時包含 יפרע 與 יפרום（蓄髮與撕衣），但 principle 只寫蓄髮；且原文脈絡是為死者服喪，未明確說是任何情況下的蓄髮。",
+     "suggestion_zh": "條件補上「為死者」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg165.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「不得褻瀆」為禁令的理由，是邁蒙尼德對經文簡單意義的說明，但他緊接著又說另一種讀法（它是否定而非禁令）；只標一種為理由並用 purity 類型，是添加。",
+     "suggestion_zh": "改為 known_issues 並註明兩種讀法，kind 不要寫 purity。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「遭逢重大喪事不解除供職時的禁令」並非在此條主張，屬於 d、e 的內容。",
+     "suggestion_zh": "移到相關主張。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg165.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "邁蒙尼德明說此為大祭司在「出殿」禁令上的補充，且指的是他不能離開聖殿隨靈柩出行；抽取沒有說明這是在聖殿內，並用 death.funeral prohibit。",
+     "suggestion_zh": "在 principle 與 scope 說明這是不離開聖殿，並把 stances 補成適當概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg165.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "major",
+     "problem_zh": "「大祭司可在初喪時供職」是對比的另一個主張，被放在普通祭司禁令的例外，混淆了對象；而禁令本身是普通祭司，不是例外。",
+     "suggestion_zh": "另立大祭司的 permission 主張。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg165.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此段說的是摩西對 Elazar 與 Itamar 說的話，是敘事中的人物言行，並非一般命令；抽取寫成對所有祭司的一般禁令，也沒說明蓄髮禁令是在別條已有，此筆重複 neg163。",
+     "suggestion_zh": "刪除，或標 narrative_character_speech 並說明推廣範圍。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg165.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同 d：重複 neg164，並把摩西對兩子的話當成對祭司的一般禁令。",
+     "suggestion_zh": "刪除或標敘事。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg166.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "major",
+     "problem_zh": "「經文所列六位親人」不是例外而是禁令的範圍界定，並與 principle 重複；且原文並無「六位」的明確名單。",
+     "suggestion_zh": "放 scope.conditions_zh 並註明名單原文未列。"
+    },
+    {
+     "field": "exceptions[1]",
+     "severity": "minor",
+     "problem_zh": "女性不受約束是 addressee 的限制，應放 scope。",
+     "suggestion_zh": "改放 scope.addressees_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.purity 為宗教潔淨，勉強可用；但此處是祭司因死者受污穢。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.sefer-hamitzvot.neg167.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "原文「因任何死者受污穢，即使父母也受鞭刑」，抽取改寫為「進入屋頂下」的後果，多出對象指涉。",
+     "suggestion_zh": "以原句為準。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "sefer-hamitzvot.neg166",
+   "what_zh": "普通祭司可因經文所列親人而受污穢的許可（相對於禁令）未另抽。",
+   "quote": "כי אם לקרוביו המבוארים בכתוב"
+  },
+  {
+   "segment_id": "sefer-hamitzvot.neg165",
+   "what_zh": "大祭司在親人去世當日可以供職的許可未單獨抽取。",
+   "quote": "ונלמד מזה שמותר לו לעבוד ביום שמת לו מת"
+  },
+  {
+   "segment_id": "sefer-hamitzvot.neg161",
+   "what_zh": "祭司娶妻須繼續娶與性交才負鞭刑的原則，及多名女子時各負鞭刑的規定未獨立處理。",
+   "quote": "אבל כשיהיו נשים רבות כגון שבא על אלמנה ועל אשה אחרת חללה"
+  }
+ ],
+ "screening": []
+}

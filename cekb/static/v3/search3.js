@@ -5,7 +5,44 @@
   var out = doc.getElementById("results"), count = doc.getElementById("count");
   if (!WMC || !META || !out) return;
   var q = doc.getElementById("q"), form = doc.getElementById("search-form");
-  var f = { sys: doc.getElementById("f-sys"), dom: doc.getElementById("f-dom"), type: doc.getElementById("f-type"), stance: doc.getElementById("f-stance") };
+  var f = { sys: doc.getElementById("f-sys"), dom: doc.getElementById("f-dom"), type: doc.getElementById("f-type"), stance: doc.getElementById("f-stance"),
+            mode: doc.getElementById("f-mode"), work: doc.getElementById("f-work") };
+  var TEXTS = window.WMC_TEXTS = window.WMC_TEXTS || {}, loading = {};
+  function loadWork(w, cb) {
+    if (TEXTS[w]) return cb();
+    if (loading[w]) return;
+    loading[w] = 1;
+    count.textContent = "正在載入《" + ((META.works[w] || [w])[0]) + "》全文…";
+    var sc = doc.createElement("script");
+    sc.src = WMC.root + "data/texts-" + w + ".js";
+    sc.onload = function () { loading[w] = 0; cb(); };
+    sc.onerror = function () { loading[w] = 0; count.textContent = "無法載入這部典籍的全文。"; };
+    doc.body.appendChild(sc);
+  }
+  function snippet(text, terms) {
+    var ft = WMC.fold(text), best = -1;
+    for (var i = 0; i < terms.length; i++) { var k = ft.indexOf(terms[i]); if (k >= 0 && (best < 0 || k < best)) best = k; }
+    if (best < 0) return text.slice(0, 160);
+    var a = Math.max(0, best - 60);
+    return (a > 0 ? "…" : "") + text.slice(a, a + 200) + (a + 200 < text.length ? "…" : "");
+  }
+  function runTexts() {
+    var w = f.work.value, ts = WMC.terms(q.value);
+    WMC.clear(out);
+    if (!w) { count.textContent = "搜尋原典全文時，請先選一部典籍。"; return; }
+    if (!ts.length) { count.textContent = "輸入要在《" + ((META.works[w] || [w])[0]) + "》中尋找的字詞。"; return; }
+    loadWork(w, function () {
+      var rows = TEXTS[w] || [], res = [];
+      rows.forEach(function (r) { var ft = WMC.fold(r[3] + " " + r[2]); if (ts.every(function (t) { return ft.indexOf(t) >= 0; })) res.push(r); });
+      count.textContent = "在《" + ((META.works[w] || [w])[0]) + "》找到 " + res.length + " 段" + (res.length > shown ? "（顯示前 " + shown + " 段）" : "");
+      WMC.clear(out);
+      if (!res.length) { out.appendChild(h("div.empty", "這部典籍裡沒有同時包含這些字詞的段落。")); return; }
+      res.slice(0, shown).forEach(function (r) {
+        out.appendChild(h("article.card.result", h("h3", h("a", { href: WMC.root + r[1] + "#" + r[0], text: r[2] })), h("p.snip", snippet(r[3], ts))));
+      });
+      if (res.length > shown) out.appendChild(h("button.btn.ghost", { type: "button", text: "顯示更多", onclick: function () { shown += LIMIT; runTexts(); } }));
+    });
+  }
   var sysName = {}; META.systems.forEach(function (s) { sysName[s.id] = s.name; });
 
   var index = null;
@@ -31,6 +68,7 @@
   }
   var LIMIT = 100, shown = LIMIT;
   function run() {
+    if (f.mode && f.mode.value === "texts") return runTexts();
     if (!index) build();
     var ts = WMC.terms(q.value), res = [];
     index.forEach(function (d) {

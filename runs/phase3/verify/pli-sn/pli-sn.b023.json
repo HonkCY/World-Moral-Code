@@ -1,0 +1,606 @@
+{
+ "batch_id": "pli-sn.b023",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整批抽取大致忠實，但有幾類系統性問題：SN 24.71／24.96 的「應觀」原文是直接命令，卻被標成 recommend 與 ideal_or_exhortation；SN 24.71 的後果與 SN 25 系列部分主張的層級、邏輯有誤；SN 25 的主張多為對修行人的描述性定名，標 praise 並以 knowledge.right_view 套用略有過度；省略公式以 explicit 或 interpretive 混用不一致；SN 27 系列把原文未說的條件寫進後果。另有數處中文贅字及漏抽。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.sn24.71.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "後果「如此觀看者知道不再有此後續存在」引自 24.71 結尾 Evaq passaṁ …pe… nāparaṁ itthattāyāti pajānāti。省略號中間（厭離、離貪、解脫）全缺，且主詞「聖弟子」也被省略。把省略後的片段直接當作 if_followed 後果，是由殘缺公式拼出的因果連結；且標 interpretive 卻寫成確定陳述。",
+     "suggestion_zh": "後果寫成「依下文公式（省略），知『不再有此後續存在』」，或移入 known_issues，不當作完整後果；主詞不確定處註明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是直接命令（daṭṭhabbaṁ，應觀），強度與 24.96 同，卻標 recommend／ideal_or_exhortation。",
+     "suggestion_zh": "改為 require（或維持 recommend 但 claim_type 用 action_obligation 並說明）；與 24.96 保持一致。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 rational_principle，但文本是問答式的無常→苦→非我論證，較合 conceptual_definition 或 appeal_to_consequence 的歸類；標籤次優。",
+     "suggestion_zh": "可改 other，並在說明中註明是問答論證。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn24.96.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「應以正慧如實觀」為命令（daṭṭhabbaṁ），stance 只標 recommend，claim_type 標 ideal_or_exhortation，強度偏弱；且 knowledge.right_view 是否貼切（原文為 sammappaññā、yathābhūta）存疑，可考慮 knowledge.wisdom。",
+     "suggestion_zh": "stance 改 require 或補 knowledge.wisdom。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "rational_principle 標籤次優，同 24.71。",
+     "suggestion_zh": "改 other 或 conceptual_definition。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.1.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是對「信受者」的稱名（vuccati）與地位描述，不是勸人去信。標 praise 把定名讀成讚揚，略強；knowledge.right_view 亦屬勉強。",
+     "suggestion_zh": "用 define 或在說明中註明描述性；若保留 praise 需說明依據。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「六內處無常、會變異而成為別樣」合併六項，並以「的人」連接，可讀性欠佳。",
+     "suggestion_zh": "精簡中文。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.1.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「以智慧作有限度的審察而認可」中「有限度」是 mattaso 的翻譯，譯法偏詮釋；原文 mattaso nijjhānaṁ khamanti 通常解為「在一定程度上以慧審視而接受」。",
+     "suggestion_zh": "可標 known_issues 說明 mattaso 的讀法不唯一。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a，描述性定名標 praise。",
+     "suggestion_zh": "改 define 或說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.1.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不會墮落、已決定、以正覺為歸趣」是預流者的描述性稱號，與主張內容幾乎重複（定性標籤），指引 4.1 第 2 點說定性標籤不是後果。",
+     "suggestion_zh": "併入 principle，或不列為後果。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "描述性定名標 praise。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.2.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a：描述性定名標 praise；knowledge.right_view 勉強。",
+     "suggestion_zh": "改 define 或說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.2.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同上，且「有限度」譯法需註。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.2.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "預流者稱號是定性標籤，不是後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.3.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "SN 25.3 的「Yo bhikkhave …pe…」被省略；以 25.1 補讀，標為 reasonable_interpretation 可接受，但 support.status 與 layer 的組合（interpretive／primary_text）下，部分 evidence 來自另一段 SN 25.1，不是本段，引用歸屬需說清。",
+     "suggestion_zh": "known_issues 已有說明，可再註明補讀來源為另一經的公式。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.3.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.3.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.4.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.4.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.4.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.5.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.5.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.5.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.6.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對色、聲、香、味、所觸、法的想」中「想」為 saññā，原文是 rūpasaññā 等六想，轉述可。但整體同 25.1.a 的 stance 問題。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.6.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對對色」重複「對」字，中文錯字。",
+     "suggestion_zh": "改為「對色、聲、香、味、所觸、法的想」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.6.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.7.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.7.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對對色」重複字。",
+     "suggestion_zh": "修正。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.7.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.8.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主題是渴愛無常，仍只標 knowledge.right_view，未反映 taṇhā；但原文並未評價渴愛，不必加概念。同 25.1.a 的 praise 問題。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.8.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對對色」重複字。",
+     "suggestion_zh": "修正。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.8.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.9.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.9.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.9.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "改 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.10.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 25.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn25.10.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "定性標籤當後果。",
+     "suggestion_zh": "併入 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn26.8.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文 26.8 只說渴愛的生起、持續是苦之生起等，並未說「渴愛的止息」須追求或渴愛應避；此為教義描述，與 26.1–26.7 一致被篩為 no 的同類，卻只單獨抽 26.8 並標 yes，篩選不一致。",
+     "suggestion_zh": "將 26.8 篩選改為 no 並刪除主張，或其他 26 系列也比照處理。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "discourage 是原文沒有的勸阻語氣，由描述性因果推出，屬抽取者推論。",
+     "suggestion_zh": "若保留，改為描述性類型並註明由因果句推出。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.1.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "direction 標 if_followed，但原文講的是「心垢斷除後」的狀態，非遵從某命令；對象亦非行為。",
+     "suggestion_zh": "改 unspecified 或說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "chandarāga（欲貪）標 mind.attachment condemn；原文只說「是心垢」，condemn 略強，mind.greed 亦可。",
+     "suggestion_zh": "可加 mind.greed 或改 discourage。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.2.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 27.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.3.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 27.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.4.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "以 interpretive 補讀 27.1 的公式可接受，但 principle 標 explicit 而後果標 interpretive 混合，宜在 known_issues 繼續說明（已有）。",
+     "suggestion_zh": "保持。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 27.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.5.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 27.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.6.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對對色」重複字。",
+     "suggestion_zh": "修正。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.7.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對對色」重複字。",
+     "suggestion_zh": "修正。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.8.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「對對色」重複字；「對渴愛的欲貪」語意繞，rūpataṇhā 是對色的渴愛，chandarāga 在其上。",
+     "suggestion_zh": "精簡並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.9.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 27.1.a。",
+     "suggestion_zh": "同上。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn27.10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "五蘊中間三蘊由 …pe… 補全，support 標 interpretive 而 interpretation_status 標 reasonable_interpretation，合理；但 principle 寫得與其他 27 系列同樣肯定。",
+     "suggestion_zh": "保持並註明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.sn24.44",
+   "what_zh": "篩選為 no 可接受；但 24.44／24.45／24.70 與 24.71／24.96 的前半段皆說「見」依取著五蘊而生，若要涵蓋見的評價可補，不屬必要。",
+   "quote": "Rūpe kho, bhikkhave, sati, rūpaṁ upādāya, rūpaṁ abhinivissa evaṁ diṭṭhi uppajjati"
+  },
+  {
+   "segment_id": "pli.sn27.1",
+   "what_zh": "「斷除心垢後心傾向出離」也含對出離（nekkhamma）心的價值判斷，未單獨抽出。",
+   "quote": "nekkhammaninnañcassa cittaṁ hoti"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli.sn26.8",
+   "problem_zh": "同類 26.1–26.7 皆標 no，僅 26.8 標 yes，標準不一致。"
+  },
+  {
+   "segment_id": "pli.sn28.1",
+   "problem_zh": "標 no 可接受，但舍利弗「我無我所我慢」之說（ahaṅkāramamaṅkāramānānusayā susamūhatā）含理想人格的描述，可標 partial。"
+  }
+ ]
+}

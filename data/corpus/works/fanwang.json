@@ -1,0 +1,42 @@
+{
+  "id": "fanwang",
+  "tradition": "buddhism",
+  "system": "east-asian-mahayana",
+  "layer": "primary_text",
+  "languages": [
+    "lzh"
+  ],
+  "acquired_by": "agent:claude-opus-5-5",
+  "acquired_at": "2026-11-19",
+  "script": "curation/phase3/acquire/chinese-mahayana/build.py",
+  "title_zh": "梵網經（盧舍那佛說菩薩心地戒品第十）卷下",
+  "title_orig": "梵網經盧舍那佛說菩薩心地戒品第十 卷下",
+  "title_en": "Brahmā's Net Sūtra (Fanwang jing), fascicle 2: the bodhisattva precepts",
+  "collection": "taisho-tripitaka",
+  "genre": "scripture",
+  "authority_zh": "漢傳佛教菩薩戒最主要的戒經：卷下所說「十重四十八輕戒」是中國、韓國、日本出家與在家菩薩戒的通行戒本，單獨流通的《梵網經菩薩戒本》即取自本卷，至今漢傳寺院於半月布薩時誦出。歷代注疏甚多，如隋智顗說、灌頂記《菩薩戒義疏》，唐法藏《梵網經菩薩戒本疏》等。",
+  "date_zh": "大正藏本題「後秦龜茲國三藏鳩摩羅什譯」（5 世紀初）；現代學界多認為本經是 5 世紀中後期在中國編成的經典（約 450–480 年間），並非由梵本譯出。卷下卷首的〈菩薩戒序〉宋、元、明、宮本皆無（大正藏校注 1003003）。",
+  "sources": [
+    "cbeta-t1484",
+    "cbeta-t1811-names"
+  ],
+  "unitization_zh": "依經文結構切分：卷首〈菩薩戒序〉一段；卷下經首散文兩段與其間「我今盧舍那」偈各一段；十重戒前文一段、十重戒每戒一段（fanwang.major01–10）、十重戒結文一段；四十八輕戒前文一段、每一輕戒一段（fanwang.minor01–48，第 36 戒連同十三則誓願合為一段）；原文附在第 10、20、30、39、48 戒之後的「如是十戒／九戒，應當學……」結語，於「犯輕垢罪。」之後切開，各自成段；卷末散文兩段與卷末偈各一段。",
+  "coverage": {
+    "complete": true,
+    "scope_zh": "卷下全文：卷首〈梵網經菩薩戒序〉、十重戒 10 條、四十八輕戒 48 條，以及前後經文與兩首偈，共 9934 字（含 CBETA 新式標點）。",
+    "excluded_zh": "卷上（〈梵網經序〉兩篇與卷上正文：盧舍那佛說十發趣、十長養、十金剛、十地等四十法門，約 9486 字）不在本次指定範圍；大正藏與 CBETA 校勘記不收。"
+  },
+  "translation_note_zh": "只收漢文原典（CBETA 新式標點本），無外文譯本；中文轉述由整理者依原文撰寫。",
+  "notes": [
+    "Text: CBETA XML P5, T/T24/T24n1484.xml (source cbeta-t1484; github.com/cbeta-org/xml-p5 commit 8ebac86d0071), the Taishō text with CBETA's corrections and modern punctuation (新式標點 by 李明芳). Scope: juan 2 = the 菩薩戒序 (printed in the Taishō after the end of 卷上 and before the 卷下 title) and the whole of 卷下 (1003a15–1010a23).",
+    "Precept names in labels (殺戒 … 謗三寶戒; 不敬師友戒 … 破法戒) are quoted from 隋 智顗說、灌頂記《菩薩戒義疏》 T1811 (source cbeta-t1811-names; 智顗 538–597, 灌頂 561–632); the sūtra itself does not name its precepts, and later commentaries name some of them differently.",
+    "Each major precept ends 「是菩薩波羅夷罪。」 and each minor precept 「犯輕垢罪。」; build.py groups paragraphs on these endings and requires exactly 10 and 48.",
+    "Quotation marks are as punctuated by CBETA: each group of precepts is one speech of the Buddha (佛言：「佛子！…); following the convention for a quotation that runs over several paragraphs, every following paragraph opens with 「 and the closing 」 stands only at the end of the group's concluding formula (e.g. fanwang.major.concl, fanwang.minor01-10.concl).",
+    "Cleaning (cbetaxml.py): text of the CBETA <body> only. Dropped: <lb>/<pb> line and page markers (kept as locators), <anchor> apparatus anchors, <milestone>, <cb:docNumber>, <cb:mulu> table-of-contents entries, headings (<head>, <cb:jhead>) and translator/compiler lines (<byline>), which are used for labels and `context` only. Kept: every <p> paragraph (including CBETA's run-in paragraphs, cb:place='inline') as one line, lines joined with '\\n'; every verse group (<lg>) with one <l> per line; <caesura/> adds nothing (the CBETA punctuation already ends each half-line). Small-type interlinear notes printed in the Taishō line (<note place='inline'>, e.g. 「（如是三說）」, the respondents' answers in the opening ritual, the decade counters （一十）…（一百）) are kept in fullwidth parentheses （…）. Layout whitespace inside paragraphs was removed (Chinese has no inter-word spaces). CBETA's modern punctuation (新式標點) and its corrections of the Taishō are kept as published; nothing else was changed.",
+    "Gaiji: <g> elements are replaced by the character of the file's own <charDecl> unicode mapping; CB00595 [麩-夫+少], which has no Unicode code point, is rendered 麨 by CBETA's declared normal_unicode mapping (U+9EA8); every segment where this happens says so in its `notes`.",
+    "Locators: `taisho` = Taishō volume, number, page + column (a/b/c) + line, e.g. 'T24, no. 1484, p. 1004b16–20', computed from CBETA's <lb> ids of the first and last character of the segment; `cbeta` = CBETA line id of the first character (e.g. T24n1484_p1004b16); `conventional` = position inside the work; `number` = rule or precept number where there is one.",
+    "Completeness is checked by build.py: the segments, in order, cover every character of the in-scope paragraphs exactly once (no gap, overlap or reordering), and rule/precept counts equal the counts stated in the text; any mismatch aborts the build.",
+    "label_zh is navigation metadata written by the acquisition agent, not text. Quoted words in label_zh (「…」) are the first words of the segment (quotation marks and small-type notes removed, cut at a punctuation mark; for rules, after the opening 若比丘！/若比丘尼，and before the penalty clause)."
+  ],
+  "segment_count": 73
+}

@@ -1,0 +1,135 @@
+{
+ "batch_id": "xiaojing.b004",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "原文主張大致忠實，引文與理由／後果多有依據。主要問題：兩筆注釋讀法（g、h）的說話者與 mode 誤標為孔子／dialogue_answer；悖德、悖禮兩筆把譴責標成價值排序；部分概念對應過度或立場數量超限。無漏抽，篩選正確。",
+ "claims": [
+  {
+   "claim_id": "clm.xiaojing.09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把周公祭祀之例當作「孝為人行之最大」的理由，原文只是接續舉例再以反問收束，因果連結是抽取者讀入；已標 interpretive 但仍偏強。",
+     "suggestion_zh": "改為不列理由，或寫入 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 並無字面依據，文本談的是孝與聖人之德的比較。",
+     "suggestion_zh": "移除該概念，只留 family.filial_piety rank。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xiaojing.09.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.xiaojing.09.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.law_vs_virtue praise 對應過度；原文只說聖人不肅不嚴而成治，並未比較法與德。",
+     "suggestion_zh": "移除，或改用更貼切的概念／proposed。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是描述聖人過去如何施教，不是命令；ideal_or_exhortation 偏強，known_issues 已承認。",
+     "suggestion_zh": "維持但降低語氣，或標明為描述性。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xiaojing.09.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "「謂之悖德」是譴責，不是價值排序；value_ranking＋rank 與原文的譴責方向不符，kin_priority rank 亦有推論成分。",
+     "suggestion_zh": "claim_type 改 virtue_or_character，立場用 family.filial_piety condemn（反面）或 require。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「不在於善，而皆在於凶德」是對該行為的定性，不是後果（見 4.1 第 2 類）。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xiaojing.09.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 d：「悖禮」是譴責，不是排序。",
+     "suggestion_zh": "同 d。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "同 d：「不在於善，而皆在於凶德」為定性。",
+     "suggestion_zh": "同 d。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xiaojing.09.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "列了 4 個立場，超過 1–3 的上限；speech.restraint、social.etiquette 對應偏鬆。",
+     "suggestion_zh": "保留 governance.ruler_virtue 與 self.exemplar，其餘移除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xiaojing.09.g",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "此為注釋讀法（basis=interpretation），說話者應是唐玄宗，mode 必須是 commentary；現寫孔子／dialogue_answer，歸屬錯誤。",
+     "suggestion_zh": "speaker_zh 改「唐玄宗（御注）」，mode 改 commentary。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 children 並引御注，對象與注釋所述（以父為天不分貴賤、君主行配天禮）不完全吻合。",
+     "suggestion_zh": "依御注改寫對象。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.xiaojing.09.h",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "注釋讀法的說話者應為唐玄宗，mode 必須 commentary；現寫孔子／dialogue_answer。",
+     "suggestion_zh": "改 speaker 與 mode。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.ruler_virtue 與 kin_priority rank 在御注中無字面依據。",
+     "suggestion_zh": "移除或改用 proposed。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

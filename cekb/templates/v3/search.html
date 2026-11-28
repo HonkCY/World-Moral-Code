@@ -8,6 +8,8 @@
 <button type="submit">搜尋</button>
 </form>
 <div class="filters js-only">
+<div><label for="f-mode">搜尋</label><select id="f-mode" name="mode"><option value="claims">整理出的主張</option><option value="texts">原典全文（選一部典籍）</option></select></div>
+<div><label for="f-work">典籍（搜尋原典時）</label><select id="f-work" name="work"><option value="">—</option>{% for s in sd.systems %}{% set ws = sd.works.values() | selectattr('system', 'equalto', s.id) | sort(attribute='id') | list %}{% if ws %}<optgroup label="{{ s.name_zh }}">{% for w in ws %}<option value="{{ w.id }}">{{ w.title_zh }}</option>{% endfor %}</optgroup>{% endif %}{% endfor %}</select></div>
 <div><label for="f-sys">傳統</label><select id="f-sys" name="sys"><option value="">全部</option>{% for s in sd.systems if sd.claims_by_system.get(s.id) %}<option value="{{ s.id }}">{{ s.name_zh }}</option>{% endfor %}</select></div>
 <div><label for="f-dom">生活領域</label><select id="f-dom" name="dom"><option value="">全部</option>{% for did, d in sd.domains.items() %}<option value="{{ did }}">{{ d.label_zh }}</option>{% endfor %}</select></div>
 <div><label for="f-type">主張類型</label><select id="f-type" name="type"><option value="">全部</option>{% for k, v in TYPE_ZH.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>

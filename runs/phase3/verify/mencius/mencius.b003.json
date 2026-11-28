@@ -1,0 +1,27 @@
+{"batch_id": "mencius.b003", "verifier_model": "claude-sonnet-5-5", "date": "2026-11-26",
+ "summary_zh": "整體忠實，主要主張（不嗜殺人者能一天下）與朱注讀法分得清楚，沒有捏造。問題集中在：把朱注的「列國分爭」寫進經文主張的條件、經文貶評主張被加上只有朱注才有的禮儀／威儀立場、朱注主張的理由類型標得不準；另漏了孟子對當世君主「未有不嗜殺人」的批評。",
+ "claims": [
+  {"claim_id": "clm.mencius.1A.06.a", "verdict": "minor", "issues": [
+   {"field": "scope.conditions_zh", "severity": "minor",
+    "problem_zh": "「列國分爭、天下未定之時」中的「列國分爭」出自朱注（「王問列國分爭，天下當何所定」），經文只有「天下惡乎定？」；引文也沒有支持「列國分爭」。這是把注釋讀法混進以原文為本的主張。",
+    "suggestion_zh": "改為「襄王問『天下惡乎定』之時（天下未定）」，去掉「列國分爭」，或將其移到 known_issues_zh 並註明出自朱注。"}]},
+  {"claim_id": "clm.mencius.1A.06.b", "verdict": "ok", "issues": []},
+  {"claim_id": "clm.mencius.1A.06.c", "verdict": "minor", "issues": [
+   {"field": "stances", "severity": "minor",
+    "problem_zh": "social.etiquette condemn 沒有經文依據：經文只說「不似人君」「不見所畏」，把缺的東西解為威儀或禮儀是朱注的讀法（見 d 筆），不應放在 basis 為 primary_text 的主張上。",
+    "suggestion_zh": "移除 social.etiquette，只留 governance.ruler_virtue condemn；禮儀／威儀的立場留給朱注那筆。"},
+   {"field": "principle", "severity": "minor",
+    "problem_zh": "「他又突然發問」只是孟子對襄王發問方式的敘述，本身不是貶評；與「這是對襄王作為君主的負面評價」並列，讀者可能以為孟子是在責備提問突然。",
+    "suggestion_zh": "把「突然發問」從原則句移除，或說明它只是敘述。"}]},
+  {"claim_id": "clm.mencius.1A.06.d", "verdict": "minor", "issues": [
+   {"field": "justifications[0]", "severity": "minor",
+    "problem_zh": "「容貌辭氣，乃德之符」是外在表現反映內在德性的經驗／人性論命題，不是概念定義，kind=conceptual_definition 不準；同一內容又重複列在 assumptions[0]。",
+    "suggestion_zh": "kind 改為較貼近的類型（如 appeal_to_human_nature 或其他），並避免在 justifications 與 assumptions 重複。"},
+   {"field": "stances", "severity": "minor",
+    "problem_zh": "social.etiquette define 過強：朱注沒有界定禮儀是什麼，只說容貌辭氣是德的符驗、襄王無威儀。",
+    "suggestion_zh": "改為 social.etiquette 以外較貼切的概念，或用 proposed:威儀；或刪去該立場。"}]}
+ ],
+ "missing": [
+  {"segment_id": "mencius.1A.06", "what_zh": "孟子斷言當世君主（天下之人牧）沒有不嗜殺人的，是對當時諸侯的譴責（condemn 嗜殺），目前只寫在 a 筆的 known_issues_zh，沒有成為獨立主張；屬較小的遺漏。", "quote": "今夫天下之人牧，未有不嗜殺人者也"}
+ ],
+ "screening": []}

@@ -1,0 +1,493 @@
+{
+ "batch_id": "pli-sn.b009",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "整體忠實度尚可，多數主張以敘事讚許處理得宜。主要問題：有幾筆把原文沒有的內容寫進去（sn12.16.c 把「不取」與「現生涅槃」的標準寫成理想）、把故事交易或自述當成勸誡（sn11.23.a、sn11.22）、sn11.24 的智者／愚者主張重複且混合，以及 sn12.32 的兩筆主張把人物自述當成規範。另有幾處概念與強度偏差，並漏掉 sn11.21 的瞋怒比喻之外的部分，以及 sn12.19 的結果歸屬問題。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.sn11.18.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 並非原文所談；偈只讚許有戒、出家、專志梵行者。",
+     "suggestion_zh": "移除 self.core_virtue，保留 proposed:梵行；或改放 monastic.ordination。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.18.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 套用過寬。",
+     "suggestion_zh": "只保留 family.spouses。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.19.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆併了三類對象（佛、阿羅漢、有學），且 self.diligence 只對應有學。",
+     "suggestion_zh": "可拆成三筆，或至少把立場對象分清。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為出家者「依他人已備好的食物維生」，不蓄存於倉、甕、籃；轉述尚可，但 monastic.asceticism 較牽強。",
+     "suggestion_zh": "stances 以 monastic.alms 為主，移除 asceticism。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.20.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「Sumantamantino」譯作善於思量、有明智，samañcarā「行止平正」均為詮釋；monastic.deportment 概念不貼切（指行住坐臥威儀）。",
+     "suggestion_zh": "移除 monastic.deportment；以 speech.restraint（tuṇhībhūtā）為主。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.20.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies 與 mind.attachment 的方向不精確：原文讚許不敵對與無取，mind.attachment 立場標 discourage 與主張方向（praise）不一致。",
+     "suggestion_zh": "relationships.enemies praise；mind.attachment 用 praise 於無取者或移除。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.21.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是佛陀回答帝釋「斷什麼而安樂」，答語是斷瞋；statement 加入「根有毒而尖端甜美」的比喻為主要內容，卻漏掉「雖讚許其斷」的主詞為聖者（ariyā）所讚，且 claim_type 為 virtue_or_character 但 stance 用 discourage，未表達對斷瞋的讚許。",
+     "suggestion_zh": "principle 寫「斷除瞋怒者安樂而臥、不憂；聖者讚許斷除瞋怒」；stance 改 recommend 或 praise。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "安樂與不憂是原文所述結果，可保留；但 scope 無對象，population 標比丘無依據（說話對象是帝釋）。",
+     "suggestion_zh": "population 改 all_people 或說明答帝釋；scope.addressees_zh 填帝釋。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.22.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "帝釋自述「不長久發怒」，原偈寫「Na sūpahatacittomhi, nāvattena suvānayo」意思不明確；statement 加「心不易受擾」屬推測。",
+     "suggestion_zh": "只寫「我不長久對你們發怒，瞋怒不留在我身上」，其餘入 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.22.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「Sampassaṁ atthamattano」是「見自己的利益」，原文並未說是「這樣做」的理由；轉述把它寫成說自己看見這樣做對自身有利，連結偏強。",
+     "suggestion_zh": "改為較字面的「（約束自己時）看見自己的利益」，或移入 known_issues_zh。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "第二句 Na ca dhammāni kittaye 被略去，卻列了 speech.harsh 與 self.autonomy，後者缺依據。",
+     "suggestion_zh": "移除 self.autonomy 或改用 self.patience。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.23.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為論敵阿修羅王毘波質帝嘲諷帝釋的話（因帝釋要學幻術），並非勸阻施行幻術的規範；寫成「以警語勸阻」把敵方挖苦當成勸誡，且又標 discourage。",
+     "suggestion_zh": "此段應視為敘事，篩選為 no 或僅作 narrative 說明；若保留，需標 speaker 為敵方且說明是對帝釋的詛咒語氣，不當成規範。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「歷時百年」將 sataṁ saman 譯作百年，未說明為百年（含意為持續百年）；direction 標 unspecified 可。",
+     "suggestion_zh": "保留，但註明為敵方之語。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.24.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "與 .b 引文與 principle 重複拆分：同一段「兩種愚者、兩種智者」被拆為二筆，.a 只涉及「看見過失」，但證據全抄兩條句；且 stance repair.repentance 不精確（看見過失不等於悔改）。",
+     "suggestion_zh": "合併為一筆，或讓 .a 僅引看見過失的句子；stance 改 repair.correcting_faults 或 self.self_examination。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.24.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "證據與 .a 完全相同，應只引接受認過的句子。",
+     "suggestion_zh": "縮減 evidence；stance relationships.forgiveness 尚可。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "此教導由佛陀對比丘說，population 比丘合適，但 scope.conditions 寫為「依正法接受」須對應 yathādhammaṁ。",
+     "suggestion_zh": "保留，說明 yathādhammaṁ。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.24.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「Kodho vo vasamāyātu」字面為「願瞋怒受你們控制」，轉述「受自己節制」可，惟 claim_type 為 ideal_or_exhortation 而 stance 只 discourage，未表達要求。",
+     "suggestion_zh": "stance 改 recommend 或 require。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.24.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "Mā ca mittehi vo jarā 字面為「願你們與朋友不老（不衰）」，意思不確定；標 interpretive 正確，但 statement「不要使友誼衰敗」把祈願寫成命令。",
+     "suggestion_zh": "改為「願你們與朋友之間不致衰敗」，並於 known_issues_zh 註明語意不確定，可改標 contested。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.24.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.sn11.24.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.sn11.25.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「mā ca kujjhittha kujjhataṁ」是不要對發怒者發怒；relationships.enemies 並非字面。",
+     "suggestion_zh": "改用 relationships.retaliation prohibit 或移除。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "對眾天神的勸誡語氣，標 action_prohibition 加 prohibit 且 strength unspecified，可接受。",
+     "suggestion_zh": "可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn11.25.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "ariyesu ca paṭipadā 字面為「對聖者們（應有的）行道」，語意可為「對聖者行（敬）道」或「聖者之行道」，轉述為「聖者的行道」是一種讀法。",
+     "suggestion_zh": "known_issues_zh 註明此語法歧義。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.3.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "原文是界定何謂邪行道（以緣起順觀），非道德行為評價；statement 與 stance condemn 將緣起集說成譴責無明。",
+     "suggestion_zh": "stance 改 define，並說明為定義語。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.3.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "proposed:無明 標 discourage，方向與主張無關（此句談無明止息為正行道）。",
+     "suggestion_zh": "改 define；wellbeing.liberation praise 保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.13.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "將對方「被認可為沙門婆羅門」與「現生證得其目的」併為主張，且 evidence 的引文在 te ca panāyasmanto 處被截斷（引文末尾留空白）。",
+     "suggestion_zh": "引文完整引至句末；statement 明確區分認可與證得兩點。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.14.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同 sn12.13.a；與 12.13 為重複教導，宜以 repeats 互指。",
+     "suggestion_zh": "補 repeats。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.16.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.sn12.16.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.sn12.16.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是界定何謂現生涅槃者，與前二筆同屬定義，卻標成 ideal_or_exhortation 加 praise，與前兩筆不一致。",
+     "suggestion_zh": "改為與前兩筆一致的 define。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.17.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「心意滿意」（āraddhacittā）的轉述可；但 exceptions 把「Api ca mayā puggalavemattatā viditā」寫成例外，屬推論，原文未說免試住。",
+     "suggestion_zh": "移入 known_issues_zh，不放 exceptions。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.17.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "皈依宣告是當事人敘事，標 voluntary_commitment 可；stance 使用 praise 不貼切，應為 require 或 define。",
+     "suggestion_zh": "改 stance 或註明此為個人承諾。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.17.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「典範」是抽取者歸納；原文敘事描述迦葉修行與證果，並無明示要人效法。",
+     "suggestion_zh": "known_issues_zh 註明推廣程度未明；證果引文可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.19.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆把智者與愚者的行為及結果混合，且 claim_type 為 virtue_or_character，結果歸屬正確；但「智者」「愚者」二者的 stance 只有 praise。",
+     "suggestion_zh": "加入對愚者的 condemn 或說明描述性。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.23.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "漏盡所依次第（信、喜、輕安等）有規範內容（以信為苦的所依等），被篩選為只摘首段；至少 saddhā 等德目被略。",
+     "suggestion_zh": "known_issues_zh 註明；或另立次第主張。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.29.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同 12.13.a；引文末尾截斷處留空白。",
+     "suggestion_zh": "補全引文，加 repeats。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.30.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文為「不可能／有可能」的陳述（netaṁ ṭhānaṁ vijjati），標 ideal_or_exhortation 加 recommend 偏強。",
+     "suggestion_zh": "改 define 或描述性類型。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.32.p01.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文佛陀說「byākataṁ byākatato daṭṭhabbaṁ」意為已作的宣告應被視為宣告（不論措辭），statement 轉述正確，但 claim_type 標 action_obligation 與 stance require 過強，且 population 比丘無依據（是對舍利弗的答話）。",
+     "suggestion_zh": "降為 recommendation 或 constitutive_rule，population 限舍利弗答話。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.32.p01.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此為舍利弗回答「如何知、如何見使對受的欣喜不現起」；把人物自述包裝成對所有比丘的修行理想，且 title「見三受無常苦而不貪著」過強；佛陀只讚「善哉」並加一句「凡所受皆屬苦」，後者被漏掉。",
+     "suggestion_zh": "標示為對人物自述的肯定；補佛陀的結語「yaṁ kiñci vedayitaṁ taṁ dukkhasmin」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.32.p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness 與 sato 對應可；但「attānañca nāvajānāmi」（不輕賤自己）被併入，語意與漏盡無必然關係。",
+     "suggestion_zh": "known_issues_zh 註明；statement 可不改。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.36.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文：持兩種命身見則無梵行生活；如來避兩端說中道。statement 以「應」意味併入推薦，並把兩個不同結構（老死與行）混為一筆；stance self.mean 為「適度」概念，與形上學的中道不同。",
+     "suggestion_zh": "移除 self.mean，改用 knowledge.right_view discourage 針對邪見；claim_type 可改 virtue_or_character。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.37.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為描述「此身不是你們的，是舊業」並以 daṭṭhabbaṁ 指出應如此看，轉述尚可；但 stance knowledge.right_view recommend 屬過度對應，且 claimed_consequences 與 scope 缺失處理一致性有問題（addressees 有 比丘，justifications 為空）。",
+     "suggestion_zh": "stance 改 proposed 或移除；強度 unspecified 保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.sn12.37.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "聖弟子的如理作意被寫成 ideal 並加 praise，但原文只描述聖弟子的作意方式，沒有稱讚或要求；population 也只是描述。",
+     "suggestion_zh": "stance 改為 define 或 recommend 並註明描述性。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.sn12.23",
+   "what_zh": "漏盡所依的次第含有「信（saddhā）」「喜」「輕安」「樂」「定」等修行階段，可視為修行條件的描述；目前僅抽首段。",
+   "quote": "Kā ca, bhikkhave, pāmojjassa upanisā? ‘Saddhā’tissa vacanīyaṁ."
+  },
+  {
+   "segment_id": "pli.sn12.17",
+   "what_zh": "佛陀對提問者「Akālo kho tāva, kassapa, pañhassa; antaragharaṁ paviṭṭhamhā」之答，表示入村乞食時不宜問答，屬時機規範。",
+   "quote": "Akālo kho tāva, kassapa, pañhassa;"
+  },
+  {
+   "segment_id": "pli.sn12.32.p02",
+   "what_zh": "佛陀對舍利弗的第二句肯定「ye āsavā samaṇena vuttā tesvāhaṁ na kaṅkhāmi, te me pahīnāti na vicikicchāmī」，作為證悟自述的準則，未被抽取。",
+   "quote": "ye āsavā samaṇena vuttā tesvāhaṁ na kaṅkhāmi, te me pahīnāti na vicikicchāmī”ti."
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli.sn11.23",
+   "problem_zh": "此段為故事交易（請求學幻術、阿修羅回應），篩選標 partial 但抽出的「勸阻幻術」主張並無規範依據，應標 no。"
+  },
+  {
+   "segment_id": "pli.sn12.38",
+   "problem_zh": "「ceteti, pakappeti, anuseti」使識住立並導致再生的說明，與意圖業的道德地位（mind.intention）相關，標 no 略偏保守；至少可標 partial 並說明。"
+  }
+ ]
+}

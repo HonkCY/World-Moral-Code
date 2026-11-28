@@ -1,0 +1,64 @@
+{
+ "batch_id": "pli-vin-bu.b002",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-26",
+ "summary_zh": "本批四段皆為第一波羅夷制戒因緣敘事，抽取者保守，只抽三筆，引文與轉述大致忠實。主要問題是 p04.a 的分類與立場超出文本（無禁令、無讚貞潔的語句），以及 p01.b 的類型與立場偏弱。未發現捏造的理由或後果，也未見重大漏抽。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.vin.bu.pj01.origin-p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "佛陀的話只說「諸如來不度未得父母允許的兒子出家」（Na kho, sudinna, tathāgatā ananuññātaṁ mātāpitūhi puttaṁ pabbājenti），family.obedience_parents require 是整理者的歸類，文本沒有一般要求服從父母；抽取者已在 known_issues 自承。",
+     "suggestion_zh": "改用較貼近的概念（如出家須得父母許可相關概念，或 proposed:），或移除 obedience_parents。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.pj01.origin-p01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "內容是須提那自述「居家難修圓滿梵行，故願出家」，並非價值排序；claim_type 為 value_ranking、stance 為 rank 讀者易誤會成文本在比較兩種生活。",
+     "suggestion_zh": "改為 virtue_or_character 或 other，stance 改較中性的 ordination 相關立場，或標為人物自述、不推廣。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle.support 標 explicit，但這是人物想法的敘述，且 claim 自身 interpretation_status 為 reasonable_interpretation，兩者不一致。",
+     "suggestion_zh": "將 support 改為 interpretive，或把 interpretation_status 與 support 統一。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.vin.bu.pj01.origin-p04.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "major",
+     "problem_zh": "本段只敘述須提那在學處制定前行淫、諸天宣告「sudinnena kalandaputtena abbudaṁ uppāditaṁ, ādīnavo uppādito」，並無任何禁令或對貞潔的讚揚。claim_type 標 action_prohibition、stance 加 sexuality.chastity praise，是文本沒有的。",
+     "suggestion_zh": "claim_type 改為 other 或以評價為主的類型；移除 sexuality.chastity praise；若保留 condemn，註明僅針對須提那這一次行為。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "諸天宣告依次傳到梵天界是宣告的傳播，不是行為的後果；outcome_type moral_evaluation 掛在 claimed_consequences 下不貼切。",
+     "suggestion_zh": "併入 principle 的評價說明，或僅保留一句傳播事實於 known_issues_zh。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯為〔原本〕沒有瘡疣是補字，已用〔〕標出，可接受；但 explicit 同時涵蓋敘事（行淫三次）與諸天評價，兩者來源不同。",
+     "suggestion_zh": "可拆成事件與評價兩個 support，或維持並註明。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

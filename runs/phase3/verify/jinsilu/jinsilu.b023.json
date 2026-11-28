@@ -1,0 +1,100 @@
+{
+ "batch_id": "jinsilu.b023",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-27",
+ "summary_zh": "原文主張大致忠實，但有兩處需修：a 把論辯性修辭問句當成「道學政術不可分途」的理由，且立場與概念偏弱；b 的 alternatives 與 d 的方向／後果有過度之處。注釋讀法 c、d 需要修正歸屬與強度。",
+ "claims": [
+  {
+   "claim_id": "clm.jinsilu.08.025.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「孔孟可作，將推其所得而施諸天下耶？將以其所不為而強施之耶？」是范巽之的話（巽之謂孔孟可作……），被寫成張載的理由。文中並未直接說明它如何支持道學與政術不分，連結帶有整理者推論。",
+     "suggestion_zh": "說明這是引述范巽之的設問，或刪去此理由，將其寫入 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是「可憂」的譴責與「學與政不殊心」的主張，用 proposed 概念加 recommend 偏弱；也可考慮 governance.law_vs_virtue 或 knowledge.learning 等現有概念，但需確認貼切。",
+     "suggestion_zh": "可改用 condemn（對分途的譴責），或保留 proposed 並在 known_issues_zh 說明。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「范巽之」；原文是張載答書評論朝廷，對象未必是范巽之以外的普遍統治者。",
+     "suggestion_zh": "註明這是書信中對朝廷施政的評論。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.08.025.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「能使吾君愛天下之人如赤子」是對范巽之向朝廷進言所期待的結果，語境是勸君，不是君相自身的行動；後果的「進用的人必良士」與主張混在同一筆，結構尚可，但條件是「使君愛民」。",
+     "suggestion_zh": "在後果中保留「使君愛民」的條件，並在 scope.conditions_zh 說明。"
+    },
+    {
+     "field": "alternatives",
+     "severity": "minor",
+     "problem_zh": "alternatives 同時連到 c 和 d，但 d 的主旨（不必責難政事之失）與 b 並非對立讀法，互連過寬。",
+     "suggestion_zh": "只連 c，d 改為連到「人不足以適，政不足以間」的讀法或不連。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.08.025.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "葉采原句是描述：「視民猶子則所以……何所不盡」，把它寫成「就應盡力」帶出義務語氣；claim_type 為 action_obligation 偏強，且葉采並未說這是要求。",
+     "suggestion_zh": "改為 ideal_or_exhortation，中文改成「視民如子，則對人民的安撫、教養、扶助無所不盡」。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 證據只引「視民猶子」，沒有對象；可說明對象是為政者。",
+     "suggestion_zh": "addressees 填為政者，或維持 null 並說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.jinsilu.08.025.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "葉采注「用人之非不足過謫，行政之失不足非間」是訓詁，解釋原文「人不足以適，政不足以間」，意思是人與政的過失不足以責難。把它寫成「不必責難……」的建議並標 recommendation 是將描述改成規範。且「唯能愛民如赤子」是葉采描述的條件，不是對君的新要求，與 b 的主張重複。",
+     "suggestion_zh": "改為「葉采以為只要愛民如赤子、懇切真摯，政事與用人之失就不足憂」，類型改 ideal_or_exhortation，強度不給 recommend；或視為訓詁併入 b 的 known_issues_zh，不另立。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「因而不必憂慮」是葉采的反問「何憂」收束，不是後果。",
+     "suggestion_zh": "後果只保留「治德日新、所任皆良士」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "recommend 立場與 c 的 require 不一致，而兩者談的是同一件事。",
+     "suggestion_zh": "統一或改用 praise。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "jinsilu.08.025",
+   "what_zh": "張載批評秦漢「少恩」、五伯「假名」的治術，是對特定統治方式的貶評，目前只作為後果的反面出現，未另獨立呈現。",
+   "quote": "必不為秦漢之少恩，必不為五伯之假名"
+  }
+ ],
+ "screening": []
+}

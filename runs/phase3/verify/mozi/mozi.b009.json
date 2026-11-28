@@ -1,0 +1,209 @@
+{
+ "batch_id": "mozi.b009",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "抽取大體忠實，但有數處問題：b 筆把「上同」包裝成 governance.obedience_state 並把五刑類比與無政時混亂塞進理由；c、d 兩筆把原文並列的規諫與薦善拆開卻共用整組賞罰；e 筆「不可結黨」的規範讀法偏強；f 筆概念有過度對應；漏掉 11.01 的互相虧害、不分享、不教導的譴責意涵，以及 11.04 的五刑制定。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.11.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「里、鄉、國的百姓分別報告鄉長、國君、天子」；原文天子政令為「皆以告其上」，里長令報鄉長，鄉長令報國君，國君令報天子，並非「里、鄉、國百姓」各自對應，轉述略有含混。",
+     "suggestion_zh": "改寫為：里之百姓告鄉長，鄉之百姓告國君，國之百姓告天子。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "賞罰是針對整組要求（含不上報）的總結，每筆重複掛上，易讓讀者以為專屬於本條。已在 known_issues 說明，但 e、c、d 同樣複製。",
+     "suggestion_zh": "僅在最相關的主張列出，或在 note 註明為整組共有。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 係依賞罰推定；賞罰是對整組要求的，且 native_label 為 null。",
+     "suggestion_zh": "可保留，note 說明來源為整組賞罰。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "major",
+     "problem_zh": "11.01 的「人異義、交相非」是尚同論證的起因，尚可接受；但 11.04 的五刑與絲縷網罟之喻是刑罰用途的說明，不是「為什麼應該以上之是非為是非」的理由；以 analogy 標成理由是把譬喻當理由，且 11.04 引文亦不支持此點。",
+     "suggestion_zh": "移除五刑類比的理由項；五刑可寫入 known_issues 或另立一筆關於五刑的主張。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.obedience_state 是服從政權與法律；原文要求的是統一是非標準，並非單純服從法令，對應略偏。",
+     "suggestion_zh": "保留並加 known_issues 註明，或另立 proposed:尚同（上同於上）。"
+    },
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「上之所是必皆是之」只是原文天子政令之一，卻無任何限制條件；原文同段另有「上有過則規諫之」，與絕對服從並存，可能互相限制，抽取未提示這個內在張力。",
+     "suggestion_zh": "known_issues 註明與規諫並列，不應讀為無條件服從。"
+    },
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "「鄉長唯能壹同鄉之義，是以鄉治」是領導者統一義的結果，被當作百姓遵行以上之是非的後果，主體略有偏移。",
+     "suggestion_zh": "說明為政長統一標準使治，而非百姓個人遵行之果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「上有過則規諫之」原文為句式陳述而非明確命令，由天子政令引導；轉述為要求可行，但是否要求對象為百姓、規諫的是哪一級上位者原文未明。",
+     "suggestion_zh": "scope 可註明對象為各自的上位者。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "賞罰是整組總結，不是本條專屬。",
+     "suggestion_zh": "同 a。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.remonstrance 概念尚可，但本條與 11.02.b 的上同並存，沒有交代。",
+     "suggestion_zh": "在 known_issues 提及。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "governance.officials 要求選用賢能與官吏職責；原文「下有善則傍薦之」是薦舉下屬之善，並未談選官或出仕條件，概念對應過度。",
+     "suggestion_zh": "改用 proposed:薦舉善人，或不放 officials。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「傍薦」譯為薦舉；孫詒讓等有「廣為推薦」或「旁薦」之解，未必是向上級舉薦。",
+     "suggestion_zh": "改為「廣為稱薦／薦舉」並註明。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "賞罰是整組總結。",
+     "suggestion_zh": "同 a。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為「上同而不下比者，此上之所賞…」，與「下比不能上同者，此上之所罰」，是將「上同」與「下比」並置；說成禁止「與下級結黨」是將「比」讀為結黨，且 principle 的 support 標 interpretive 但引文只是賞罰句，沒有明確禁止命令。",
+     "suggestion_zh": "改為「應上同而不與下比；下比而不能上同者受罰」；下比的涵義寫入 known_issues，並標明這是對「比」的讀法。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "以 action_prohibition 太強；原文以賞罰方式表達，非明禁。",
+     "suggestion_zh": "可改 action_obligation 或 ideal_or_exhortation。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:下比結黨 概念以讀法為前提，且 concept_proposals 的 why 引用「prohibit 標在服從概念會顛倒」是抽取者的內部理由。",
+     "suggestion_zh": "簡化提案說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "repair.correcting_faults 是悔改補救過失；原文是「去不善言行、學善言行」，近似但 repair 指改過，尚可；self.exemplar 要求效法理想人格，這裡效法的是鄉長／國君／天子的善言善行，可接受。",
+     "suggestion_zh": "保留，可加 known_issues 說明效法對象為上級。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「要去除自己的不善言行」說明清楚；但合併三層是正確。",
+     "suggestion_zh": "無需修改。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "11.02 天子層級的政令中並無這句，三層引文一致，addressees 寫為里、鄉、國百姓正確，但 population zh 寫「天下之百姓」與 scope 不一致。",
+     "suggestion_zh": "population.zh 改為里、鄉、國之百姓。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.03.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為描述「皆上同於天子而不上同於天，則葘猶未去」及天罰，並非直接命令；抽取以「〔應〕」補入，且 claim_type 標 ideal_or_exhortation、stance recommend，但說話是論證結論，強度偏弱與偏強不一致（原文以災害與天罰為後果，語氣近於要求）。",
+     "suggestion_zh": "以 principle 寫「只上同於天子而不上同於天，災害未除」，規範向由 known_issues 說明；或標為 action_obligation 並標 interpretive。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「葘猶未去」與天罰風雨是同一論證的兩面，分成兩條後果略重複；且「天罰」是對「不上同於天者」，而第一條「災害仍未消除」被標 worldly_harm 並非原文獨立後果。",
+     "suggestion_zh": "合併或註明為同一論述。"
+    },
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "「天能以風雨災害懲罰百姓」本身即後果，列為前提重複；原文也未說明天的意志內容。",
+     "suggestion_zh": "移除或改為前提「天有賞罰意志」。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.11.01",
+   "what_zh": "原文以「腐㱙餘財不以相分，隱匿良道不以相教」「以水火毒藥相虧害，至有餘力不能以相勞」描述無政時的惡行，隱含對不互助、不分財、不教導的負面評價，未抽。",
+   "quote": "腐㱙餘財不以相分，隱匿良道不以相教"
+  },
+  {
+   "segment_id": "mozi.11.04",
+   "what_zh": "「聖王爲五刑」說明五刑為治理不尚同者的制度，雖已用作理由，但未獨立抽為關於刑罰目的的主張（justice.punishment）。",
+   "quote": "古者聖王爲五刑，請以治其民。"
+  },
+  {
+   "segment_id": "mozi.11.02",
+   "what_zh": "選賢立政長與分封的論述，隱含選賢能治理的主張，未抽。",
+   "quote": "是故選天下之賢可者，立以爲天子。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "mozi.11.01",
+   "problem_zh": "標 partial 可接受；原文含對互相虧害、不分享、不教導的負面描述，可備註為隱含譴責。"
+  },
+  {
+   "segment_id": "mozi.11.04",
+   "problem_zh": "標 partial 偏低，聖王設五刑以拘收不尚同者屬刑罰制度，宜標 yes 並抽一筆。"
+  }
+ ]
+}

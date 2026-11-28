@@ -1,0 +1,224 @@
+{
+ "batch_id": "mozi.b006",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-11-28",
+ "summary_zh": "整體忠實，原文引文大致對應，但有幾處把後果、前提或論證歸屬混放：09.01.a 與 .b 的後果重複並彼此錯置，09.02.a 的 explicit 層級與 interpretive 不一致，09.03.a 把「濯手」比喻的語境寫錯，09.04.b 把論斷混入原則。另外漏抽幾項重要主張（三代暴王教訓、賢者必須得祿等已部分涵蓋，但「賞罰當賢當暴」的正面要求、以及 09.03 的《詩》引文）。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.09.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「民皆勸其賞、畏其罰……賢者衆而不肖者寡」原文是「舉賢＋抑不肖」整體的結果，同一句被複製到 .a 與 .b，兩筆後果重複。",
+     "suggestion_zh": "只放在其中一筆（或合併），另一筆以 repeats／known_issues 說明。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「自貴且智者為政……」是原文的論證，kind 標 rational_principle 偏強；較像比較推論或後果論證。",
+     "suggestion_zh": "改為 appeal_to_consequence，或保留並說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.impartiality 的依據只有「不黨父兄，不偏貴富，不嬖顏色」，屬任官的不偏私，概念對應偏寬。",
+     "suggestion_zh": "改為 proposed:任官不偏私，或在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是敘述聖王的做法，並未直接說應貶退不肖者；principle 以描述句寫成，但 claim_type 為 ideal_or_exhortation、立場 praise，強度略強於描述；且與 .a 的原則高度重疊。",
+     "suggestion_zh": "考慮併入 .a，或 claim_type 改為描述性並降低立場。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "與 .a 的後果完全重複。",
+     "suggestion_zh": "去重。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.01.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "「上者天鬼富之」在原文是對「上有以祭祀天鬼」整段的總結，被拆成獨立後果，並與其他後果跨句拼合。",
+     "suggestion_zh": "保留，但在 statement 註明是祭祀天鬼等所致。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是描述賢者勤政，稱「稱許的治理典範」，本段並無明言稱許，屬解讀；claim_type virtue_or_character 可接受，但中文「稱許」宜改為中性。",
+     "suggestion_zh": "改為「本段描述賢者……作為尚賢所帶來的治理狀況」。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「收斂關市山林澤梁之利」是賢者長官所為，後果中的祭祀等「有以」是國家財用，並非賢者作息的直接後果，因果略被重組。",
+     "suggestion_zh": "如實按原文：國家治、官府實、萬民富之後，才有以祭祀等。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "《詩》引文與「執熱之有濯」的比喻，原文以之說明國君諸侯不可不親近善於承嗣輔佐者，與「三本」不盡同題；「使手得到舒緩」為譯文意思（將休其手）。把它列為三本的理由略混。",
+     "suggestion_zh": "另立一筆「國君不可不得輔佐者」或在 known_issues 說明。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫國君諸侯，但三本段開頭是對尚賢之法的泛論；引文第二筆是詩的解釋，非三本受眾。",
+     "suggestion_zh": "addressees 改為「為政者／王公」，並說明。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文「必為置三本」是論證性的必要條件，標 action_obligation + require 偏強，strength 卻 unspecified。",
+     "suggestion_zh": "可維持 require，但在 note_zh 說明為依目的的必要條件。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler 適用於事君之道，本句確實談事君，尚可；但「竭四肢之力」的稱許是敘述賢人「唯毋得明君而事之」，是以得明君為條件。",
+     "suggestion_zh": "在 conditions_zh 填「得明君而事之時」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「臣下將美善歸於君、承受怨謗」在原文是結果狀態「美善在上，怨謗在下」，主語不明確（是賢臣自願，還是制度），principle 寫成臣下的德行稍有加讀。",
+     "suggestion_zh": "改為較中性的描述，並在 known_issues 註明主語不明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "內容是批評王公空予高爵不予祿，實質是對任賢者待遇的要求（對應 09.03.a），標 virtue_or_character 偏弱，principle 也只寫「是本段批評的做法」。",
+     "suggestion_zh": "改為 ideal_or_exhortation，principle 明寫「不應只予高爵而不給祿與事」。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「假藉之民……」的設想是賢者的內心話，不是文本宣稱的後果事實；寫成後果並混入「民不信也」。",
+     "suggestion_zh": "明確寫成賢者會這樣想而不信，並區分民與賢者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.04.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "justice.punishment condemn：原文並未談刑罰的目的與尺度，只說賞罰不當賢暴；而且全段談的是用人與賞罰失當，不是譴責刑罰本身。",
+     "suggestion_zh": "去掉 justice.punishment，或改用 proposed:賞罰得當。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "把不孝、無節等「不肖者」的行為列為結果；原文是說不肖者本來的品行（「是以入則不慈孝父母……」），並非賞罰失當的後果。known_issues 已說明但後果欄仍混用。",
+     "suggestion_zh": "移出後果，或改寫為「不肖者的特徵」。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫「是本段譴責的治理方式」是定性標籤，未陳述要求。",
+     "suggestion_zh": "改為「賞罰應當賢而罰暴，使不肖者不在左右」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 混合「應尚賢使能」與「本段批評」，且「治理國家應尚賢使能」其實主要由末句「以尚賢使能為政而治者」支持，該句只是描述治亂的對照。",
+     "suggestion_zh": "拆清楚：要求任能、不以親貌富貴代替。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "反問句本身標為 rhetorical_question 後，statement 寫成肯定句「並不能保證有智慧」，可接受但未貼合原反問。",
+     "suggestion_zh": "保留。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.impartiality 對應過寬。",
+     "suggestion_zh": "同 09.01.a。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.05.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "原文為「則此治一而棄其九矣」，意為處理一件、放棄九件，不是「治理一分而廢棄九分」的比例說法；中文宜貼近。",
+     "suggestion_zh": "改為「只能顧及一而棄置其餘九」。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "內容是任官應與能力相稱的主張，卻標 virtue_or_character 與 condemn，principle 只描述批評對象。",
+     "suggestion_zh": "改為 ideal_or_exhortation，principle 明寫「不應授職超出能力」。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.09.04",
+   "what_zh": "尚賢之反面歷史教訓：三代暴王桀紂幽厲失國，原因在於任用不肖（且以「明小物而不明大物」評論）。此為墨子對君王用人的重要評價，只被當作 09.04.b 的後果而未獨立呈現其譴責。",
+   "quote": "何則？皆以明小物而不明大物也。"
+  },
+  {
+   "segment_id": "mozi.09.02",
+   "what_zh": "三代聖王堯舜禹湯文武以此尚賢之法王天下，是對尚賢之法的典範性肯定。",
+   "quote": "故唯昔三代聖王堯舜禹湯文武之所以王天下、正諸侯者，此亦其法已。"
+  }
+ ],
+ "screening": []
+}
