@@ -1,0 +1,127 @@
+{
+ "batch_id": "pli-mil.b020",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-03",
+ "summary_zh": "整體忠實，引文與歸屬大致正確，未見捏造理由或後果。主要問題：p04.a 把敘事中的父親囑咐讀成義務並套上 justice.slavery require；p02.c／p02.d 把彌蘭王的回答處理得略像那先的主張；若干後果重述主張、類型與 population 標籤偏強或不貼切。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.mil6.3.1.p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population.tags 標為 all_people，但文本只講菩薩毘輸安多羅這位特定對象（scope 已正確寫明）。",
+     "suggestion_zh": "改用較貼切的標籤，或在 population.zh 註明僅指菩薩。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果『布施有樂報，並導向天界』只是重述 principle（4.1 第 2 類：重述主張本身）。",
+     "suggestion_zh": "刪除，或改寫成原文實際描述的後果（如生生世世得相應乘具與安樂）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此處是那先論證『使他者受苦之施仍有善報』的描述性說法，並非勸人這樣施；generosity.giving praise 方向略強。",
+     "suggestion_zh": "可保留概念但在 known_issues 說明這是對果報的辯護，或改用較中性的立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p02.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文 'bhikkhu atisīlavantatāya nāgayakkhanaramarūhi namassanīyo' 只是在一串類比中稱此比丘『值得禮敬』，是讚揚，不是建議；recommendation／recommend 偏強。",
+     "suggestion_zh": "改為 virtue_or_character，立場用 praise。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 all_people 但寫的是龍、夜叉、人、天；被稱揚的對象是戒德卓越的比丘。",
+     "suggestion_zh": "population 改為比丘（bhikkhus），或說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p02.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "這份十項清單是彌蘭王回答時說的（『世間不被認可的施與』），那先隨即說『我問的不是這個』，並未採納；speaker 欄寫『那先接續區分此類施與』超出原文。",
+     "suggestion_zh": "speaker 只寫彌蘭王，known_issues 說明那先未採納或複述此清單。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "direction 標 unspecified；原文『yo tāni dānāni deti, so apāyagāmī hoti』是施與者的後果，可標 if_violated 或維持但說明。",
+     "suggestion_zh": "改為 if_violated，或說明為何不明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p02.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement 中的〔因物品本身而〕是抽取者自己加的限定，且這句是彌蘭王的回答（那先據此反問），並非那先直接主張；『所施甚至可及生命』原文只是『有些人連生命也施』的描述。",
+     "suggestion_zh": "去掉插入的限定，speaker 註明是王的回答而由那先援引；把『可施及生命』寫成描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p03.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil6.3.1.p04.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "本段是那先轉述毘輸安多羅對闍梨說的故事囑咐（敘事），抽取者標成 action_obligation，並用 justice.slavery require，等於讀成『要求奴隸制度／贖價』，方向與意思錯；原文只是『若祖父贖你們，就按此價；若無償強取，則不要聽他，隨婆羅門』。",
+     "suggestion_zh": "降為 narrative_example 性質的描述或不抽；若保留，移除 justice.slavery require（可用 proposed 概念，或只留 known_issues），claim_type 不用 action_obligation。"
+    },
+    {
+     "field": "title_zh",
+     "severity": "minor",
+     "problem_zh": "標題『子女應依定價贖回』語意顛倒：被贖回的是子女，贖回者是祖父。",
+     "suggestion_zh": "改為如『父囑：祖父須付價贖回，不可無償強取』。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.mil6.3.1.p01",
+   "what_zh": "那先答語：所有菩薩都施與妻兒，不只毘輸安多羅（對菩薩行持的描述，小遺漏）。",
+   "quote": "Sabbepi, mahārāja, bodhisattā puttadāraṃ denti, na vessantareneva raññā puttadāraṃ dinna"
+  }
+ ],
+ "screening": []
+}

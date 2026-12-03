@@ -1,0 +1,134 @@
+{
+ "batch_id": "pli-mil.b010",
+ "verifier_model": "claude-sonnet-5-5",
+ "summary_zh": "七段共八筆主張，沒有捏造要素或方向錯誤；主要問題是少數 stance／後果欄的過度補入（2.6.a 的重述型後果、2.7.a 的 discourage、5.2.5 的假設句當警告）與一處理由掛錯位置。篩選合理。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.mil5.2.1.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "段落談的是佛子是否會捨棄既定學處；以 community.religious_community（宗教共同體的義務）加 recommend 並不貼切，原文是修辭性反問（kiṃ pana ... muñceyyuṃ），描述佛子的態度而非勸告。",
+     "suggestion_zh": "改用較貼近的概念（如對戒條的遵守），或少放一個；立場改為 praise 或不強加 recommend。"
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "王子與國土的譬喻是彌蘭王自己的回答（‘Na hi bhante, rājato ... luddhatarā kumārā’），那先只是引導；且此譬喻是用來類比轉述佛陀試探的話，不是直接支持『護持學處』。",
+     "suggestion_zh": "在 note 說明譬喻出自彌蘭王之答，或降為 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.2.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.4.p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "枯樹譬喻（4.4）用來說明為何對壽盡者無效，是壽盡例外的理由，卻掛在主原則『並非無用』之下。",
+     "suggestion_zh": "移到 exceptions[0] 的支持，或在說明中標明其所支持的是例外。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張標 other，並混合了護誦與藥療兩件事、且 stance 為 proposed:護誦；本批輸出沒有對應的 concept_proposals 說明（檔案中為 None）。",
+     "suggestion_zh": "補上 concept_proposals，或在無貼切概念時精簡立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.4.p02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.5.p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是假設語氣（Sace koci issāya ... kareyya, phaleyya tassa muddhā），用意是強調無人能妨礙佛陀的供養（‘nāhaṃ taṃ ... passāmi’）；抽取寫成『文本宣稱此人會遭受』，容易讀成對真實行為的警告，而 stance discourage 把假設性的誇張後果當成勸止。",
+     "suggestion_zh": "在 known_issues 註明這是強調不可能妨礙的假設句；stance 可改為描述性或降低強度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.6.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文重點是比較語 balavataraṃ apuññaṃ（更強的不善），principle 只寫『也會造下不善』，把比較語放進後果欄，等於把原則重述一次。",
+     "suggestion_zh": "principle 直接寫『不知而殺生者所生的不善更強』，並把 claimed_consequences 的重述拿掉，比較對象不明寫進 known_issues。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『所生的不善更強』只是重述原則本身，屬第 4.1 節第 2 類假後果。",
+     "suggestion_zh": "刪除，或改為文本真正給的後果（本段沒有）。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本句是對行為的評價（不善），以 virtue_or_character 歸類不貼切。",
+     "suggestion_zh": "可改 ideal_or_exhortation 或 other 並維持 condemn。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.6.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫『戒律所涉之人』過於含糊；anāpatti ajānantassā 出自律的制戒（vinayapaññatti），對象為受戒的比丘等。",
+     "suggestion_zh": "改為『受律制約者（比丘等）』，並說明由制戒脈絡推得。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility 的 exempt 是可接受的近似，但律的罪名（āpatti）免除與一般罪責不同。",
+     "suggestion_zh": "可保留，但在 known_issues 提示這是戒罪（āpatti）而非一般罪責。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil5.2.7.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本段是對如來德性的描述（作依止、無我所），不是勸人少執著；mind.attachment 標 discourage 是替文本補了規範方向，抽取者在 known_issues 也承認未推廣。",
+     "suggestion_zh": "改用描述性的立場或只留 generosity.helping 之外的貼切概念，避免 discourage。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "pema、sineha 譯作『貪愛、眷戀』，『貪愛』帶有負面評價（接近 taṇhā），原詞是情愛、慈愛。",
+     "suggestion_zh": "改『情愛（pema）、親愛（sineha）已離去』，不用『貪愛』。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.mil5.2.1",
+   "what_zh": "定義何謂小小學處：突吉羅（dukkaṭa）為小學處，惡說（dubbhāsita）為更小學處，並說明長老們對此有疑；屬對戒條類別的界定，僅在 known_issues 提及。",
+   "quote": "Dukkaṭaṃ, mahārāja, khuddakaṃ sikkhāpadaṃ, dubbhāsitaṃ anukhuddakaṃ sikkhāpadaṃ"
+  }
+ ],
+ "screening": [],
+ "date": "2026-12-03"
+}
