@@ -53,7 +53,7 @@
     "dialogue",
     "narrative"
    ],
-   "note_zh": "以言志為主；抽為國以禮、與點兩處評價。「毋吾以也」等只針對當場，未抽。"
+   "note_zh": "以言志為主；抽為國以禮、與點、各言其志三處，及朱、程注的與點讀法與程子的學習之序。"
   }
  ],
  "interpretations": [
@@ -191,6 +191,21 @@
    "quote": "孔子之志，在於老者安之，朋友信之，少者懷之，使萬物莫不遂其性。曾點知之，故孔子喟然歎曰「吾與點也。」",
    "reading_label_zh": "程子：曾點知孔子之志（老安友信少懷）",
    "summary_zh": "朱熹所引程子：孔子的志向在於使老者安、朋友信、少者懷、萬物各遂其性；曾點知道這個志向，所以孔子讚許他。"
+  },
+  {
+   "id": "int.an1125.chengzi.xianhou",
+   "segment_ids": [
+    "analects.11.25"
+   ],
+   "interpreter": "chengzi",
+   "layer": "tradition_commentary",
+   "location": {
+    "kind": "segment_commentary",
+    "segment_id": "analects.11.25"
+   },
+   "quote": "古之學者，優柔厭飫，有先後之序。如子路、冉有、公西赤言志如此，夫子許之。亦以此自是實事。後之學者好高，如人游心千里之外，然自身卻只在此。",
+   "reading_label_zh": "程子：古之學者有先後之序，後之學者好高",
+   "summary_zh": "朱熹所引程子：古代學者從容涵泳、循序漸進，三子言志切於實事故夫子許之；後來學者好高騖遠，心在千里之外而身仍在此。"
   }
  ],
  "claims": [
@@ -424,8 +439,6 @@
    "segment_ids": [
     "analects.11.21"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "other",
    "title_zh": "依弟子性情一進一退",
    "reading": {
@@ -471,15 +484,17 @@
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
-   "alternatives": [],
+   "alternatives": [
+    "clm.analects.11.21.e"
+   ],
    "known_issues_zh": [
-    "原文只是孔子說明自己為何對兩人答法不同，沒有說教者都應如此；「因材施教」是後世的概括。",
-    "朱注引張敬夫以「無過不及」解此教法（見 clm.analects.11.21.d）；原文未用此語。"
+    "原文只是孔子說明自己為何對兩人答法不同，沒有說教者都應如此；「因材施教」是後世的概括。〔整理者推論〕praise 立場是依《論語》以孔子自述的教法解答弟子之惑而定，原文沒有評價語。",
+    "朱注引張敬夫以「約之於義理之中，而使之無過不及」解此教法（見 clm.analects.11.21.e）；原文未用此語。"
    ],
    "stances": [
     {
      "concept": "knowledge.teaching",
-     "stance": "define"
+     "stance": "praise"
     }
    ],
    "population": {
@@ -497,6 +512,8 @@
     "speaker_zh": "孔子",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -506,8 +523,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "記孔子自述的教法；推廣為教者通則屬解讀。修訂：移除來自注釋的 self.mean。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：原文是孔子說明自己的教法，不是界定教導是什麼，knowledge.teaching 由 define 改為 praise（整理者推論）；注釋讀法改連 .e。"
     }
    }
   },
@@ -516,20 +533,17 @@
    "segment_ids": [
     "analects.11.21"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "action_obligation",
    "title_zh": "張敬夫：聞義當勇為，父兄在則須稟命",
    "reading": {
     "basis": "interpretation",
     "interpretation_ids": [
-     "int.an1121.zhangshi.binming",
-     "int.an1121.zhangshi.yueyi"
+     "int.an1121.zhangshi.binming"
     ],
     "community": "ic-zhuxi-jizhu"
    },
    "principle": {
-    "statement_zh": "朱注引張敬夫：聽到義理本當勇於實行；但有父兄在，就有不能自專的事，不稟命而行反而傷義。孔子對子路、冉有一進一退，是要把他們約束在義理之中，使其無過與不及。",
+    "statement_zh": "朱注引張敬夫：聽到義理本當勇於實行；但有父兄在，就有不能自專的事，不稟命而行反而傷義。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
@@ -541,10 +555,6 @@
       {
        "interpretation_id": "int.an1121.zhangshi.binming",
        "quote": "若不稟命而行，則反傷於義矣。"
-      },
-      {
-       "interpretation_id": "int.an1121.zhangshi.yueyi",
-       "quote": "所以約之於義理之中，而使之無過不及之患也。"
       }
      ]
     }
@@ -588,7 +598,7 @@
    ],
    "known_issues_zh": [
     "張敬夫不在登錄的詮釋者名單中，詮釋紀錄的 interpreter 暫記為 zhu-xi（引述者）。",
-    "張敬夫對二子的診斷：子路「特患為之之意或過，而於所當稟命者有闕耳」；冉求「患其於所當為者逡巡畏縮，而為之不勇耳」。"
+    "張敬夫對二子的診斷：子路「特患為之之意或過，而於所當稟命者有闕耳」；冉求「患其於所當為者逡巡畏縮，而為之不勇耳」。張敬夫說孔子一進一退以使二子無過不及，另見 clm.analects.11.21.e。"
    ],
    "stances": [
     {
@@ -597,10 +607,6 @@
     },
     {
      "concept": "courage.bravery",
-     "stance": "recommend"
-    },
-    {
-     "concept": "self.mean",
      "stance": "recommend"
     }
    ],
@@ -620,6 +626,8 @@
     "speaker_zh": "張敬夫（張栻，朱熹《集注》所引）",
     "mode": "commentary"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -629,8 +637,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "張敬夫加入「稟命」與「傷義」，改變了規範內容，另立一筆。修訂：addressees 改為規範對象，二子的診斷移入 known_issues_zh。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：聞義者的稟命規範與教者一進一退的讀法對象不同，本筆只留前者；「約之於義理之中、無過不及」與 self.mean 移到新主張 clm.analects.11.21.e。"
     }
    }
   },
@@ -639,8 +647,6 @@
    "segment_ids": [
     "analects.11.22"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "顏淵：子在，回何敢死",
    "reading": {
@@ -693,11 +699,12 @@
    "assumptions": [],
    "interpretation_status": "contested",
    "alternatives": [
-    "clm.analects.11.22.b"
+    "clm.analects.11.22.b",
+    "clm.analects.11.22.c"
    ],
    "known_issues_zh": [
     "這是顏淵在敘事中的答話，孔子沒有評論；〔整理者推論〕stance relationships.teachers praise 是依《論語》收錄弟子言行為典範的慣例所作的解讀，不是原文的評價。",
-    "「何敢死」的意思原文未說明；朱注訓為「不赴斗而必死也」，胡氏進一步說夫子若遇難回必捐生赴之（見 clm.analects.11.22.b）。"
+    "「何敢死」的意思原文未說明；朱注訓為「不赴斗而必死也」，胡氏進一步說夫子若遇難回必捐生赴之（見 clm.analects.11.22.b），幸而不死則必請討復讎（見 clm.analects.11.22.c）。"
    ],
    "stances": [
     {
@@ -720,6 +727,8 @@
     "speaker_zh": "顏淵",
     "mode": "narrative_character_speech"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -729,8 +738,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "敘事中弟子的話，原文無評價，標 contested。修訂：明示 praise 立場為整理者推論。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：胡氏請討復讎的讀法另立 clm.analects.11.22.c，alternatives 與 known_issues_zh 隨之更新。"
     }
    }
   },
@@ -739,10 +748,8 @@
    "segment_ids": [
     "analects.11.22"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "action_obligation",
-   "title_zh": "胡氏：事師如父君，所在則致死",
+   "title_zh": "胡氏：事師如父君，師遇難則致死",
    "reading": {
     "basis": "interpretation",
     "interpretation_ids": [
@@ -752,7 +759,7 @@
     "community": "ic-zhuxi-jizhu"
    },
    "principle": {
-    "statement_zh": "朱注引胡氏：依先王之制，人對所賴以生的三者事之如一，在其所在之處就為之效死；顏淵與孔子恩義兼盡，夫子若不幸遇難，顏淵必捐生赴難，幸而不死，必上告天子、下告方伯，請求征討以復讎。夫子既在，顏淵就不該不愛惜生命去冒犯匡人的鋒刃。",
+    "statement_zh": "朱注引胡氏：依先王之制，人對所賴以生的三者事之如一，在其所在之處就為之效死；顏淵與孔子恩義兼盡，夫子若不幸遇難，顏淵必捐生赴難。夫子既在，顏淵就沒有理由不愛惜生命去冒犯匡人的鋒刃。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
@@ -764,10 +771,6 @@
       {
        "interpretation_id": "int.an1122.hushi.zhisi",
        "quote": "即夫子不幸而遇難，回必捐生以赴之矣。"
-      },
-      {
-       "interpretation_id": "int.an1122.hushi.zhisi",
-       "quote": "則必上告天子、下告方伯，請討以復讎，不但已也。"
       },
       {
        "interpretation_id": "int.an1122.hushi.buai",
@@ -810,7 +813,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "顏淵（胡氏特別指出顏淵對孔子恩義兼盡，不只是一般師弟子）",
-    "conditions_zh": "師在則不輕死；師遇難則捐生赴之",
+    "conditions_zh": "師遇難時捐生赴之；師在則愛惜生命、不輕死",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
@@ -818,6 +821,10 @@
       {
        "interpretation_id": "int.an1122.hushi.zhisi",
        "quote": "況顏淵之於孔子，恩義兼盡，又非他人之為師弟子者而已。"
+      },
+      {
+       "interpretation_id": "int.an1122.hushi.buai",
+       "quote": "夫子而在，則回何為而不愛其死"
       }
      ]
     }
@@ -829,7 +836,7 @@
     "clm.analects.11.22.a"
    ],
    "known_issues_zh": [
-    "復讎是經由「上告天子、下告方伯，請討」的方式，不是私自報復；relationships.retaliation 的 permit 依此理解。"
+    "胡氏接著說：捐生赴難而幸而不死，則必請討以復讎；這個不同條件下的義務另立 clm.analects.11.22.c。"
    ],
    "stances": [
     {
@@ -838,11 +845,7 @@
     },
     {
      "concept": "courage.martyrdom",
-     "stance": "praise"
-    },
-    {
-     "concept": "relationships.retaliation",
-     "stance": "permit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -860,17 +863,19 @@
     "speaker_zh": "胡氏（朱熹《集注》所引）",
     "mode": "commentary"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "analects.b020",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "胡氏加入「致死」「復讎」等內容，另立一筆。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：依驗證意見把赴難與幸存後請討復讎分開，本筆只留「事之如一、所在致死」及師在不輕死的條件；胡氏以「先王之制」「必」立言，martyrdom 由 praise 改為 require，與 action_obligation 一致。"
     }
    }
   },
@@ -975,8 +980,6 @@
    "segment_ids": [
     "analects.11.23"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "弒父與君，亦不從",
    "reading": {
@@ -1026,7 +1029,8 @@
    "alternatives": [],
    "known_issues_zh": [
     "原文是孔子對仲由、冉求會怎麼做的判斷，不是直接的命令；讀成「臣不可順從弒父弒君」是解讀。",
-    "朱注：二子「君臣之義則聞之熟矣，弒逆大故必不從之」，並說此語「陰折季氏不臣之心」。"
+    "朱注：二子「君臣之義則聞之熟矣，弒逆大故必不從之」，並說此語「陰折季氏不臣之心」。",
+    "「從」的對象原文沒寫，依語境是二子所仕的季氏；governance.obedience_state 的 exempt 表示服從上位者有其界限。self.integrity 的 praise 是孔子對二子操守的有限肯定，〔整理者推論〕原文沒有讚語。"
    ],
    "stances": [
     {
@@ -1034,8 +1038,8 @@
      "stance": "exempt"
     },
     {
-     "concept": "governance.loyalty_ruler",
-     "stance": "define"
+     "concept": "self.integrity",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1053,6 +1057,8 @@
     "speaker_zh": "孔子",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -1062,8 +1068,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "孔子對二子行為的判斷，隱含服從的界限。修訂：移除超出文本的 life.killing_humans；剩餘立場為 exempt/define，類型改為 virtue_or_character。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：依 ontology 的邊界說明，拒絕參與弒逆的操守不用 governance.loyalty_ruler，改為 self.integrity praise；保留 obedience_state exempt。"
     }
    }
   },
@@ -1072,9 +1078,7 @@
    "segment_ids": [
     "analects.11.24"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
-   "claim_type": "action_prohibition",
+   "claim_type": "virtue_or_character",
    "title_zh": "使子羔為費宰是害了他",
    "reading": {
     "basis": "primary_text",
@@ -1143,6 +1147,8 @@
     "speaker_zh": "孔子",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -1152,8 +1158,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "原文未說為何是害；未學而仕的理由來自子路的辯詞與朱注。修訂：principle 只留孔子的評價，子路辯解移入 known_issues_zh；移除推論出的 knowledge.learning。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：「賊夫人之子」是對這次任用的負面評價，不是禁令，類型改為 virtue_or_character，保留 condemn。"
     }
    }
   },
@@ -1162,8 +1168,6 @@
    "segment_ids": [
     "analects.11.24"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "action_obligation",
    "title_zh": "朱注、范氏：學成而後仕",
    "reading": {
@@ -1207,6 +1211,10 @@
        {
         "interpretation_id": "int.an1124.fanshi.xianhou",
         "quote": "蓋道之本在於修身，而後及於治人"
+       },
+       {
+        "interpretation_id": "int.an1124.fanshi.xianhou",
+        "quote": "其說具於方冊。讀而知之，然後能行。"
        }
       ]
      }
@@ -1286,11 +1294,11 @@
     },
     {
      "concept": "governance.officials",
-     "stance": "define"
+     "stance": "require"
     },
     {
      "concept": "self.cultivation",
-     "stance": "rank"
+     "stance": "require"
     }
    ],
    "population": {
@@ -1309,17 +1317,19 @@
     "speaker_zh": "朱熹；范氏（《集注》所引）",
     "mode": "commentary"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "analects.b020",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "朱、范把孔子的責備概括為學而後仕的通則，另立一筆。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：學成而後仕是出仕的條件（require），不是界定官吏；「修身而後及於治人」「先後本末之序」講次序，不是比較高下，self.cultivation 由 rank 改為 require；理由欄補上「其說具於方冊」的引文。"
     }
    }
   },
@@ -1414,8 +1424,6 @@
    "segment_ids": [
     "analects.11.25"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "為國以禮，言當謙讓",
    "reading": {
@@ -1477,7 +1485,7 @@
     },
     {
      "concept": "governance.law_vs_virtue",
-     "stance": "define"
+     "stance": "require"
     }
    ],
    "population": {
@@ -1496,17 +1504,19 @@
     "speaker_zh": "孔子",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "analects.b020",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "孔子明說為國以禮及哂子路的理由。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：「為國以禮」是治國應依禮的要求，不是界定，governance.law_vs_virtue 由 define 改為 require（概念本身第一輪已確認保留）。"
     }
    }
   },
@@ -1515,8 +1525,6 @@
    "segment_ids": [
     "analects.11.25"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "吾與點也",
    "reading": {
@@ -1563,11 +1571,12 @@
    "assumptions": [],
    "interpretation_status": "contested",
    "alternatives": [
-    "clm.analects.11.25.c"
+    "clm.analects.11.25.c",
+    "clm.analects.11.25.e"
    ],
    "known_issues_zh": [
     "孔子只說「吾與點也」，沒說贊同的是什麼；原文也記孔子說三子「亦各言其志也已矣」，並對冉有、公西華無貶辭。〔整理者推論〕stances（幸福、寧靜）是依曾點所述情景的推斷。",
-    "朱注以曾點見「天理流行」、「樂其日用之常」解之，程子以曾點知孔子「老者安之……」之志解之（見 clm.analects.11.25.c）。"
+    "朱注以曾點見「天理流行」、「樂其日用之常」解之（見 clm.analects.11.25.c），程子以曾點知孔子「老者安之……」之志解之（見 clm.analects.11.25.e）。"
    ],
    "stances": [
     {
@@ -1594,6 +1603,8 @@
     "speaker_zh": "孔子",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -1603,8 +1614,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "孔子贊同的內容原文未說明，標 contested。修訂：principle 精簡；stance 推斷在 known_issues_zh 標為整理者推論。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：朱、程讀法分為兩筆，alternatives 與 known_issues_zh 隨之更新；立場留待逐概念分析。"
     }
    }
   },
@@ -1613,35 +1624,33 @@
    "segment_ids": [
     "analects.11.25"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "ideal_or_exhortation",
-   "title_zh": "朱、程：曾點樂日用之常、知聖人之志",
+   "title_zh": "朱注：曾點見天理流行，樂日用之常",
    "reading": {
     "basis": "interpretation",
     "interpretation_ids": [
-     "int.an1125.zhuxi.zengdian",
-     "int.an1125.chengzi.laozhe"
+     "int.an1125.zhuxi.zengdian"
     ],
     "community": "ic-zhuxi-jizhu"
    },
    "principle": {
-    "statement_zh": "朱熹：曾點見到人欲淨盡處天理流行、隨處充滿，他的志向只是就所處之位、樂其日用之常，沒有捨己為人之意，所以孔子深許之。程子：孔子的志向在使老者安、朋友信、少者懷、萬物各遂其性，曾點知道這一點，所以孔子說「吾與點也」。",
+    "statement_zh": "朱熹：曾點見到人欲淨盡處天理流行、隨處充滿，所以動靜從容；他的志向只是就所處之位、樂其日用之常，沒有捨己為人之意，胸次悠然，所以孔子深許之。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
      "evidence": [
       {
        "interpretation_id": "int.an1125.zhuxi.zengdian",
-       "quote": "曾點之學，蓋有以見夫人欲盡處，天理流行，隨處充滿，無少欠闕。"
+       "quote": "曾點之學，蓋有以見夫人欲盡處，天理流行，隨處充滿，無少欠闕。故其動靜之際，從容如此。"
       },
       {
        "interpretation_id": "int.an1125.zhuxi.zengdian",
        "quote": "則又不過即其所居之位，樂其日用之常，初無捨己為人之意。"
       },
       {
-       "interpretation_id": "int.an1125.chengzi.laozhe",
-       "quote": "孔子之志，在於老者安之，朋友信之，少者懷之，使萬物莫不遂其性。曾點知之"
+       "segment_id": "analects.11.25",
+       "role": "commentary",
+       "quote": "而其胸次悠然，直與天地萬物上下同流，各得其所之妙，隱然自見於言外。"
       }
      ]
     }
@@ -1649,7 +1658,7 @@
    "justifications": [
     {
      "kind": "other",
-     "statement_zh": "朱熹：三子拘拘於事為之末，氣象不及曾點；程子：三子皆欲得國而治之，故夫子不取。",
+     "statement_zh": "朱熹：三子規規於事為之末，氣象不及曾點，所以夫子歎息而深許曾點。",
      "support": {
       "status": "interpretive",
       "layer": "tradition_commentary",
@@ -1658,11 +1667,6 @@
         "segment_id": "analects.11.25",
         "role": "commentary",
         "quote": "視三子之規規於事為之末者，其氣象不侔矣，故夫子歎息而深許之。"
-       },
-       {
-        "segment_id": "analects.11.25",
-        "role": "commentary",
-        "quote": "三子皆欲得國而治之，故夫子不取。"
        }
       ]
      }
@@ -1682,27 +1686,27 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [
-    "clm.analects.11.25.b"
+    "clm.analects.11.25.b",
+    "clm.analects.11.25.e"
    ],
    "known_issues_zh": [
-    "程子也說曾點是「狂者」，「未必能為聖人之事」；又說「誠異三子者之撰，特行有不掩焉耳」。所以朱、程讚許的是曾點的見識與志向，不是他的全部行為。"
+    "程子對「與點」另有讀法（曾點知孔子之志），見 clm.analects.11.25.e。"
    ],
    "stances": [
     {
-     "concept": "self.exemplar",
+     "concept": "wellbeing.tranquility",
      "stance": "praise"
     },
     {
-     "concept": "wellbeing.tranquility",
+     "concept": "wellbeing.happiness",
      "stance": "praise"
     }
    ],
    "population": {
     "tags": [
-     "junzi",
      "students"
     ],
-    "zh": "學者（曾點）"
+    "zh": "曾點"
    },
    "strength": {
     "level": "unspecified",
@@ -1710,9 +1714,11 @@
     "note_zh": null
    },
    "speech_act": {
-    "speaker_zh": "朱熹；程子（《集注》所引）",
+    "speaker_zh": "朱熹",
     "mode": "commentary"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -1722,8 +1728,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "朱、程對「與點」給出具體內容，另立一筆。修訂：移除牽強的 mind.temperance。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：朱熹與程子給「與點」不同的內容，依一筆一讀法分列；本筆只留朱注（日用之樂、胸次悠然），概念改為 wellbeing.tranquility、wellbeing.happiness，self.exemplar 移到程子那筆。"
     }
    }
   },
@@ -1825,6 +1831,446 @@
      "by": "agent:claude-opus-5-5",
      "date": "2026-11-26",
      "notes_zh": "修訂：依驗證意見補上孔子容許各言其志的答語。"
+    }
+   }
+  },
+  {
+   "id": "clm.analects.11.21.e",
+   "segment_ids": [
+    "analects.11.21"
+   ],
+   "claim_type": "other",
+   "title_zh": "張敬夫：一進一退，使無過不及",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.an1121.zhangshi.yueyi"
+    ],
+    "community": "ic-zhuxi-jizhu"
+   },
+   "principle": {
+    "statement_zh": "朱注引張敬夫：聖人對冉求促其向前、對子路抑其退後，一進一退，是要把兩人約束在義理之中，使他們沒有過與不及的毛病。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.an1121.zhangshi.yueyi",
+       "quote": "聖人一進之，一退之，所以約之於義理之中，而使之無過不及之患也。"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "教者（張敬夫就孔子對子路、冉求而言）",
+    "conditions_zh": "弟子資稟有所偏時：子路為之之意或過、於當稟命者有闕；冉求資稟失之弱、於當為者逡巡畏縮",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "analects.11.21",
+       "role": "commentary",
+       "quote": "特患為之之意或過，而於所當稟命者有闕耳。"
+      },
+      {
+       "segment_id": "analects.11.21",
+       "role": "commentary",
+       "quote": "若冉求之資稟失之弱，不患其不稟命也；患其於所當為者逡巡畏縮，而為之不勇耳。"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [
+    "clm.analects.11.21.c"
+   ],
+   "known_issues_zh": [
+    "張敬夫不在登錄的詮釋者名單中，詮釋紀錄的 interpreter 暫記為 zhu-xi（引述者）。",
+    "張敬夫說的是孔子這次教法的用意，沒有明說教者都應如此。"
+   ],
+   "stances": [
+    {
+     "concept": "knowledge.teaching",
+     "stance": "praise"
+    },
+    {
+     "concept": "self.mean",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "teachers",
+     "students"
+    ],
+    "zh": "聖人（孔子）；子路、冉求"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "張敬夫（張栻，朱熹《集注》所引）",
+    "mode": "commentary"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "analects.b020",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：依驗證意見，把張敬夫對教法的讀法從 .d 分出；它加了「無過不及」的用意，與原文主張 .c 互為 alternatives。"
+    }
+   }
+  },
+  {
+   "id": "clm.analects.11.22.c",
+   "segment_ids": [
+    "analects.11.22"
+   ],
+   "claim_type": "action_obligation",
+   "title_zh": "胡氏：赴師難而倖存，必請討復讎",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.an1122.hushi.zhisi"
+    ],
+    "community": "ic-zhuxi-jizhu"
+   },
+   "principle": {
+    "statement_zh": "朱注引胡氏：夫子若遇難，顏淵捐生赴之而幸而不死，必定上告天子、下告方伯，請求征討以復讎，不會就此作罷。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.an1122.hushi.zhisi",
+       "quote": "捐生以赴之，幸而不死，則必上告天子、下告方伯，請討以復讎，不但已也。"
+      }
+     ]
+    }
+   },
+   "justifications": [
+    {
+     "kind": "tradition_precedent",
+     "statement_zh": "胡氏：這是先王之制——人對所賴以生的三者事之如一。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.an1122.hushi.zhisi",
+        "quote": "先王之制，民生於三，事之如一。"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "relationship_role",
+     "statement_zh": "胡氏：顏淵與孔子恩義兼盡。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.an1122.hushi.zhisi",
+        "quote": "況顏淵之於孔子，恩義兼盡"
+       }
+      ]
+     }
+    }
+   ],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "顏淵（胡氏特別指出顏淵對孔子恩義兼盡，不只是一般師弟子）",
+    "conditions_zh": "師遇難、自己捐生赴之而幸而不死時；方式是上告天子、下告方伯請討",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.an1122.hushi.zhisi",
+       "quote": "即夫子不幸而遇難，回必捐生以赴之矣。"
+      },
+      {
+       "interpretation_id": "int.an1122.hushi.zhisi",
+       "quote": "捐生以赴之，幸而不死"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [
+    "clm.analects.11.22.a"
+   ],
+   "known_issues_zh": [
+    "復讎是經由「上告天子、下告方伯，請討」的方式，不是私自報復。",
+    "胡氏的「必」是就顏淵對孔子而言；是否推及一般師弟子，注文未明說。"
+   ],
+   "stances": [
+    {
+     "concept": "relationships.retaliation",
+     "stance": "require"
+    },
+    {
+     "concept": "relationships.teachers",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "students"
+    ],
+    "zh": "弟子（顏淵）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "胡氏（朱熹《集注》所引）",
+    "mode": "commentary"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "analects.b020",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：自 .b 分出；胡氏說幸而不死「則必」請討復讎、「不但已也」，立場是 require 而非 permit。"
+    }
+   }
+  },
+  {
+   "id": "clm.analects.11.25.e",
+   "segment_ids": [
+    "analects.11.25"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "程子：曾點知孔子老安友信少懷之志",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.an1125.chengzi.laozhe"
+    ],
+    "community": "ic-zhuxi-jizhu"
+   },
+   "principle": {
+    "statement_zh": "朱注引程子：孔子的志向在於使老者安、朋友信、少者懷，使萬物各遂其性；曾點雖是狂者、未必能為聖人之事，卻知道孔子這個志向，所以孔子說「吾與點也」。曾點之志與聖人之志相同，便是堯、舜的氣象。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.an1125.chengzi.laozhe",
+       "quote": "孔子之志，在於老者安之，朋友信之，少者懷之，使萬物莫不遂其性。曾點知之"
+      },
+      {
+       "segment_id": "analects.11.25",
+       "role": "commentary",
+       "quote": "曾點，狂者也，未必能為聖人之事，而能知夫子之志。"
+      },
+      {
+       "segment_id": "analects.11.25",
+       "role": "commentary",
+       "quote": "孔子與點，蓋與聖人之志同，便是堯、舜氣象也。"
+      }
+     ]
+    }
+   },
+   "justifications": [
+    {
+     "kind": "other",
+     "statement_zh": "程子：三子都想得國而治之，所以夫子不取。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "analects.11.25",
+        "role": "commentary",
+        "quote": "三子皆欲得國而治之，故夫子不取。"
+       }
+      ]
+     }
+    }
+   ],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [
+    "clm.analects.11.25.b",
+    "clm.analects.11.25.c"
+   ],
+   "known_issues_zh": [
+    "程子也說曾點「誠異三子者之撰，特行有不掩焉耳，此所謂狂也」：讚許的是曾點的見識與志向，不是他的全部行為。"
+   ],
+   "stances": [
+    {
+     "concept": "self.exemplar",
+     "stance": "praise"
+    },
+    {
+     "concept": "relationships.benevolence",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "students",
+     "junzi"
+    ],
+    "zh": "曾點；學者"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "程子（朱熹《集注》所引）",
+    "mode": "commentary"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "analects.b020",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：自 .c 分出程子讀法；聖人之志（堯舜氣象）用 self.exemplar，志的具體內容（老安友信少懷、萬物遂性）用 relationships.benevolence。"
+    }
+   }
+  },
+  {
+   "id": "clm.analects.11.25.f",
+   "segment_ids": [
+    "analects.11.25"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "程子：學有先後之序，不可好高",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.an1125.chengzi.xianhou"
+    ],
+    "community": "ic-zhuxi-jizhu"
+   },
+   "principle": {
+    "statement_zh": "朱注引程子：古代的學者從容涵泳、有先後次序；子路、冉有、公西赤這樣言志，夫子都許可，因為那是實在的事。後來的學者好高，就像人心思遊到千里之外，自身卻仍在原地。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.an1125.chengzi.xianhou",
+       "quote": "古之學者，優柔厭飫，有先後之序。"
+      },
+      {
+       "interpretation_id": "int.an1125.chengzi.xianhou",
+       "quote": "如子路、冉有、公西赤言志如此，夫子許之。亦以此自是實事。"
+      },
+      {
+       "interpretation_id": "int.an1125.chengzi.xianhou",
+       "quote": "後之學者好高，如人游心千里之外，然自身卻只在此。"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "學者",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.an1125.chengzi.xianhou",
+       "quote": "古之學者"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是程子借本章發揮的學習規範，原文沒有相應的話；程子以三子言志「自是實事」為例，與他對「與點」的讀法（clm.analects.11.25.e）並存。"
+   ],
+   "stances": [
+    {
+     "concept": "knowledge.learning",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "scholars",
+     "students"
+    ],
+    "zh": "學者"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "程子（朱熹《集注》所引）",
+    "mode": "commentary"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "analects.b020",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：依驗證意見補上程子讚古之學者循序、批評後之學者好高的學習規範。"
     }
    }
   }

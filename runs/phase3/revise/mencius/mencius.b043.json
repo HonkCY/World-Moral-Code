@@ -88,6 +88,21 @@
    "quote": "尹氏曰：「不聞孟子之義，則自好者為於陵仲子而已。聖賢辭受進退，惟義所在。」",
    "reading_label_zh": "朱注引尹氏：聖賢辭受進退惟義所在",
    "summary_zh": "朱熹所引尹氏：不明白孟子這番道理，潔身自好的人就只會成為於陵仲子；聖賢的辭受進退，只看義在哪裡。"
+  },
+  {
+   "id": "int.mencius.5B.04.p02.zhu-xi.4",
+   "segment_ids": [
+    "mencius.5B.04.p02"
+   ],
+   "interpreter": "zhu-xi",
+   "layer": "tradition_commentary",
+   "location": {
+    "kind": "segment_commentary",
+    "segment_id": "mencius.5B.04.p02"
+   },
+   "quote": "徐氏曰：「先以簿書正其祭器，使有定數，不以四方難繼之物實之。夫器有常數、實有常品，則其本正矣，彼獵較者，將久而自廢矣。」未知是否也。",
+   "reading_label_zh": "朱注引徐氏：先以簿書正祭器，獵較將自廢（朱熹存疑）",
+   "summary_zh": "朱熹所引徐氏：孔子先以簿書訂正祭器的數目、不以四方難繼之物充實，祭祀的根本端正後獵較自會廢止；朱熹說不知是否如此。"
   }
  ],
  "claims": [
@@ -357,23 +372,39 @@
      ]
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "即使交往合於道、饋贈合於禮，在國門外攔路劫人者的饋贈仍不可受（萬章緊接著以此相問，孟子答「不可」；另見 clm.mencius.5B.04.p01.d）。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mencius.5B.04.p01",
+        "role": "original",
+        "quote": "今有禦人於國門之外者，其交也以道，其饋也以禮，斯可受御與？"
+       },
+       {
+        "segment_id": "mencius.5B.04.p01",
+        "role": "original",
+        "quote": "曰：「不可。"
+       }
+      ]
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
     "孟子沒有正面回答萬章「以他辭無受，不可乎」的提議是否可以，只以孔子的做法作答；〔整理者推論〕語意上是不採萬章的做法。",
     "朱注：交以道「如饋贐、聞戒、周其饑餓之類」，接以禮「謂辭命恭敬之節」。",
-    "萬章接著問禦人之饋可否受，孟子答「不可」（5B4:7–8）；這是另一問答，見 clm.mencius.5B.04.p01.d，不作為本句的例外語。"
+    "萬章接著問禦人之饋可否受，孟子答「不可」（5B4:7–8）；這直接限制本筆「交以道、接以禮」的判準，列為本筆的例外，另立 clm.mencius.5B.04.p01.d 收錄其理由。"
    ],
    "stances": [
     {
      "concept": "proposed:辭受饋贈",
      "stance": "permit"
-    },
-    {
-     "concept": "social.ritual_propriety",
-     "stance": "define"
     }
    ],
    "population": {
@@ -410,8 +441,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：刪去重述原則的理由；把禦人之饋從例外移到 known_issues，連到 clm.d（驗證意見）。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：禦人之饋收入 exceptions；刪去無依據的 social.ritual_propriety define。"
     }
    }
   },
@@ -420,8 +451,6 @@
    "segment_ids": [
     "mencius.5B.04.p01"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "action_prohibition",
    "title_zh": "攔路劫殺者之饋不可受",
    "reading": {
@@ -476,7 +505,7 @@
     },
     {
      "kind": "other",
-     "statement_zh": "這種人是不必先教導就該誅殺的，怎麼能接受他的饋贈？",
+     "statement_zh": "這種人屬於不必先加教導就誅殺的一類，怎麼能接受他的饋贈？",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -544,19 +573,6 @@
     "speaker_zh": "孟子（答萬章）",
     "mode": "dialogue_answer"
    },
-   "provenance": {
-    "extraction": {
-     "run_id": "phase3-extract-v1",
-     "unit_id": "mencius.b043",
-     "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
-    },
-    "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "孟子明答「不可」。"
-    }
-   },
    "concept_proposals": [
     {
      "label_zh": "辭受饋贈",
@@ -564,15 +580,28 @@
      "definition_zh": "收受或推辭他人饋贈、賜與的分寸與判準（何時可受、何時當辭）。",
      "why_zh": "孟子多處討論辭受，清單中沒有專指收受饋贈的概念；property.bribery 與 generosity.* 都是從給予者或賄賂角度。"
     }
-   ]
+   ],
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "mencius.b043",
+     "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：理由中的「該誅殺」改為不補情態詞，與 clm.mencius.5B.04.p01.e 一致。"
+    }
+   }
   },
   {
    "id": "clm.mencius.5B.04.p01.e",
    "segment_ids": [
     "mencius.5B.04.p01"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "other",
    "title_zh": "殺人越貨者不待教而誅",
    "reading": {
@@ -581,7 +610,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "殺人而奪其財、強橫不怕死的人（〈康誥〉所說），是不必等先教導就該誅殺的。",
+    "statement_zh": "殺人而奪其財、強橫不怕死的人（〈康誥〉所說），屬於不必先加教導就誅殺的一類。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -596,7 +625,8 @@
        "role": "translation",
        "quote": "such characters are to be put to death, without waiting to give them warning."
       }
-     ]
+     ],
+     "note_zh": "原文只說「是不待教而誅者也」，沒有「當」「可」之類的字；朱注作「不待教戒而當即誅者」。立場取最低限度的 permit。"
     }
    },
    "justifications": [
@@ -658,17 +688,19 @@
     "speaker_zh": "孟子（答萬章）",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "mencius.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "此句是孟子論證不可受禦人之饋的前提，本身是規範判斷，另立一筆。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：principle 不再補「該」，與 justice.capital_punishment permit 一致。"
     }
    }
   },
@@ -722,12 +754,12 @@
    "alternatives": [],
    "known_issues_zh": [
     "與上段「不待教而誅」的禦人之盜對比；兩者分別的根據（為何諸侯不同於禦人），原文以「充類至義之盡」說明，見 clm.mencius.5B.04.p02.b。",
-    "孟子以反問表達，未明言勸告王者；故不標 governance.ruler_virtue。"
+    "孟子以反問表達，「先教、不改而後誅」的處置次序是依語意的解讀，立場 recommend 亦屬此讀法；本句談的是統治者的處置而非個人德性，不標 governance.ruler_virtue。"
    ],
    "stances": [
     {
      "concept": "justice.punishment",
-     "stance": "define"
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -756,8 +788,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：刪去無字面依據的 governance.ruler_virtue recommend（驗證意見）。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：原文未界定刑罰是什麼，justice.punishment 由 define 改為 recommend。"
     }
    }
   },
@@ -850,12 +882,14 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [
-    "clm.mencius.5B.04.p02.e"
+    "clm.mencius.5B.04.p02.e",
+    "clm.mencius.5B.04.p02.f",
+    "clm.mencius.5B.04.p02.g"
    ],
    "known_issues_zh": [
     "問題出自萬章：「今之諸侯取之於民也，猶禦也。苟善其禮際矣，斯君子受之，敢問何說也？」「君子受之」是萬章所述的做法，本主張只轉述孟子的答語。",
     "「獵較」的意思不詳：朱注引趙氏以為田獵相較、奪禽獸以祭，張氏以為獵而比較所獲多少，「二說未知孰是」。Legge 譯為 struggled together for the game。",
-    "萬章再問孔子既以行道為事何以獵較，孟子答「孔子先簿正祭器，不以四方之食供簿正」，朱注說「未詳」，引徐氏之說而「未知是否」；本主張不據此句。",
+    "萬章再問孔子既以行道為事何以獵較，孟子答「孔子先簿正祭器，不以四方之食供簿正」，朱注說「未詳」，引徐氏之說而「未知是否」（徐氏讀法見 clm.mencius.5B.04.p02.g）；本主張不據此句。",
     "朱熹在章末說「此章文義多不可曉，不必強為之說」。"
    ],
    "stances": [
@@ -902,8 +936,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：principle 只轉述孟子之答，萬章的問語移到 known_issues（驗證意見）。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：alternatives 加入新立的注釋讀法主張 f、g。"
     }
    }
   },
@@ -920,15 +954,20 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "孔子出仕是以行道為事。他不馬上離去，是要為行道作個開端（兆）；開端已足以證明可行而〔國君〕仍不實行，然後才離開，所以他從未在一國待滿三年。",
+    "statement_zh": "孔子出仕是以行道為事。萬章問他為何不離去，孟子答：是為〔行道〕作個開端（兆）；開端已足以施行，卻仍未施行，然後才離去，所以從未在一國停留滿三年。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "mencius.5B.04.p02",
        "role": "original",
        "quote": "曰：「然則孔子之仕也，非事道與？」曰：「事道也。」"
+      },
+      {
+       "segment_id": "mencius.5B.04.p02",
+       "role": "original",
+       "quote": "曰：「奚不去也？」"
       },
       {
        "segment_id": "mencius.5B.04.p02",
@@ -940,16 +979,17 @@
        "role": "translation",
        "quote": "When that trial was sufficient to show that they could be practised and they were still not practised, then he went away"
       }
-     ]
+     ],
+     "note_zh": "「兆」依朱注「兆，猶卜之兆，蓋事之端也」理解為開端；「不行」的主語原文省略（朱注作「人不能遂行之」），本主張不補主語。Legge 的 trial、sufficient to show 是譯者的補足。"
     }
    },
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "萬章（問者）",
-    "conditions_zh": "在一國出仕而其道已可行卻不被實行時",
+    "conditions_zh": "出仕後已有足以施行的開端（兆）而仍未施行時",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -963,7 +1003,9 @@
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
-   "alternatives": [],
+   "alternatives": [
+    "clm.mencius.5B.04.p02.f"
+   ],
    "known_issues_zh": [
     "這是對孔子行事的敘述，原文未明說一般士人都應如此；〔整理者推論〕作為典範理解。「不行」的主語原文省略，朱注作「人不能遂行之」。"
    ],
@@ -1004,8 +1046,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：governance.loyalty_ruler 改為 governance.officials（出仕與去留的條件；原文無「忠」）。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：principle 支持改為 interpretive，刪去補出的〔國君〕與「證明」，標出「兆」的解讀與主語省略。"
     }
    }
   },
@@ -1108,22 +1150,17 @@
     "basis": "interpretation",
     "interpretation_ids": [
      "int.mencius.5B.04.p02.zhu-xi.1",
-     "int.mencius.5B.04.p02.zhu-xi.2",
-     "int.mencius.5B.04.p02.zhu-xi.3"
+     "int.mencius.5B.04.p02.zhu-xi.2"
     ],
     "community": "ic-zhuxi-jizhu",
-    "label_zh": "朱熹（含所引尹氏）"
+    "label_zh": "朱熹"
    },
    "principle": {
-    "statement_zh": "朱熹讀法：禦人與取非其有雖都屬不義，但只有禦人才是真盜；今之諸侯雖取非其有，不可遽同於禦人之盜。孟子引孔子獵較，說明世俗所崇尚的尚且有時可以順從，何況受其賜。朱注又引尹氏：聖賢的辭受進退，只看義之所在。",
+    "statement_zh": "朱熹讀法：今之諸侯雖取非其有，不可遽同於禦人之盜；世俗所崇尚的尚且有時可以順從，何況接受諸侯的賜與，沒有什麼不可。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
      "evidence": [
-      {
-       "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.1",
-       "quote": "然必禦人，乃為真盜。"
-      },
       {
        "segment_id": "mencius.5B.04.p02",
        "role": "commentary",
@@ -1132,10 +1169,6 @@
       {
        "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.2",
        "quote": "以明世俗所尚，猶或可從，況受其賜，何為不可乎？"
-      },
-      {
-       "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.3",
-       "quote": "聖賢辭受進退，惟義所在。"
       }
      ]
     }
@@ -1143,14 +1176,32 @@
    "justifications": [
     {
      "kind": "conceptual_definition",
-     "statement_zh": "把取非其有稱為盜，是推其類到義的至精至密處而極言之，並非真以為盜。",
+     "statement_zh": "禦人與取非其有雖都屬不義，但只有禦人才是真盜；把取非其有稱為盜，是推其類到義的至精至密處而極言之，並非真以為盜。",
      "support": {
       "status": "interpretive",
       "layer": "tradition_commentary",
       "evidence": [
        {
         "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.1",
+        "quote": "然必禦人，乃為真盜。"
+       },
+       {
+        "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.1",
         "quote": "其謂非有而取為盜者，乃推其類，至於義之至精至密之處而極言之耳，非便以為真盜也。"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "exemplar",
+     "statement_zh": "孟子引孔子在魯隨魯人獵較之事，用來說明世俗所尚猶或可從。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.2",
+        "quote": "又引孔子之事，以明世俗所尚，猶或可從"
        }
       ]
      }
@@ -1173,7 +1224,7 @@
     "clm.mencius.5B.04.p02.b"
    ],
    "known_issues_zh": [
-    "尹氏「不聞孟子之義，則自好者為於陵仲子而已」指不明此義者只會像於陵仲子那樣自潔；於陵仲子的事見《孟子》他章，本批未載。"
+    "朱注所引尹氏「聖賢辭受進退，惟義所在」是涵蓋辭受與進退的總判準，另立 clm.mencius.5B.04.p02.f。"
    ],
    "stances": [
     {
@@ -1197,7 +1248,7 @@
     "note_zh": null
    },
    "speech_act": {
-    "speaker_zh": "朱熹（含所引尹氏）",
+    "speaker_zh": "朱熹",
     "mode": "commentary"
    },
    "concept_proposals": [
@@ -1219,8 +1270,218 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：v3.1 規則，注釋讀法主張的說話者改為朱熹、mode 改為 commentary。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：尹氏的辭受進退總判準移出另立一筆；盜的區分與獵較之例放入理由。"
+    }
+   }
+  },
+  {
+   "id": "clm.mencius.5B.04.p02.f",
+   "segment_ids": [
+    "mencius.5B.04.p02"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "尹氏：聖賢辭受進退惟義所在",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.mencius.5B.04.p02.zhu-xi.3"
+    ],
+    "community": "ic-zhuxi-jizhu",
+    "label_zh": "朱熹（引尹氏）"
+   },
+   "principle": {
+    "statement_zh": "朱注在章末引尹氏：聖賢推辭或接受、出仕或退去，只看義在哪裡。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.3",
+       "quote": "聖賢辭受進退，惟義所在。"
+      }
+     ],
+     "note_zh": "「辭受」指本章所論的辭受饋贈；「進退」依本章孔子仕與去的上下文讀為出仕與去位。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [
+    "clm.mencius.5B.04.p02.b",
+    "clm.mencius.5B.04.p02.c"
+   ],
+   "known_issues_zh": [
+    "尹氏前一句「不聞孟子之義，則自好者為於陵仲子而已」，指不明此義的人只會像於陵仲子那樣自潔；於陵仲子的事見《孟子》他章，本批未載。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:辭受饋贈",
+     "stance": "recommend"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "junzi"
+    ],
+    "zh": "聖賢（作為典範）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "朱熹（引尹氏）",
+    "mode": "commentary"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "辭受饋贈",
+     "domain": "social",
+     "definition_zh": "收受或推辭他人饋贈、賜與的分寸與判準（何時可受、何時當辭）。",
+     "why_zh": "孟子多處討論辭受，清單中沒有專指收受饋贈的概念；property.bribery 與 generosity.* 都是從給予者或賄賂角度。"
+    }
+   ],
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "mencius.b043",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：自 clm.mencius.5B.04.p02.e 分出；尹氏的判準同時涵蓋辭受與進退，不只是受賜的許可。"
+    }
+   }
+  },
+  {
+   "id": "clm.mencius.5B.04.p02.g",
+   "segment_ids": [
+    "mencius.5B.04.p02"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "徐氏：先正祭器，獵較自廢",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.mencius.5B.04.p02.zhu-xi.4"
+    ],
+    "community": "ic-zhuxi-jizhu",
+    "label_zh": "朱熹所引徐氏（朱熹存疑）"
+   },
+   "principle": {
+    "statement_zh": "朱注所引徐氏把「孔子先簿正祭器，不以四方之食供簿正」讀為：孔子先依簿書訂正祭器，使其有定數，不用四方難以持續供應的物品充實祭器。朱熹對此說「未知是否」。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "mencius.5B.04.p02",
+       "role": "original",
+       "quote": "孔子先簿正祭器，不以四方之食供簿正。"
+      },
+      {
+       "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.4",
+       "quote": "先以簿書正其祭器，使有定數，不以四方難繼之物實之。"
+      },
+      {
+       "segment_id": "mencius.5B.04.p02",
+       "role": "commentary",
+       "quote": "未知是否也。"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "social_political",
+     "direction": "if_followed",
+     "statement_zh": "祭器有固定數目、所盛有固定品類，根本就端正了；獵較的做法將久而自行廢止。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.mencius.5B.04.p02.zhu-xi.4",
+        "quote": "夫器有常數、實有常品，則其本正矣，彼獵較者，將久而自廢矣。"
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "contested",
+   "alternatives": [
+    "clm.mencius.5B.04.p02.b"
+   ],
+   "known_issues_zh": [
+    "朱熹先說「先簿正祭器，未詳」，引徐氏後說「未知是否也」，並未採為定論；本筆只記徐氏的讀法。原文此句意思不明，本批沒有依原文的主張。"
+   ],
+   "stances": [
+    {
+     "concept": "worship.sacrifice",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "officials"
+    ],
+    "zh": "（以孔子仕魯為例）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "朱熹（引徐氏）",
+    "mode": "commentary"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "mencius.b043",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂（第二輪）：補收朱注所引徐氏讀法（驗證者指出遺漏），註明朱熹存疑。"
     }
    }
   }

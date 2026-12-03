@@ -1,0 +1,115 @@
+{
+ "batch_id": "mencius.b009",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-03",
+ "base": "runs/phase3/revise/mencius/mencius.b009.r1.json",
+ "findings": "runs/phase3/xverify/mencius/mencius.b009.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.mencius.1B.10.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "第一輪依 example-claims.json 拒絕；但抽取規範 v3.1 明定注釋讀法主張的說話者是注釋者、mode 必須是 commentary，r1 在 check-batch 報 ERROR，屬新依據。改為「朱熹（引趙氏、張子）」／commentary。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.11.b",
+   "issue": 0,
+   "action": "rejected",
+   "note_zh": "四項行為由同一句「若……，如之何其可也」一併評斷，是對齊軍在燕同一段佔領行徑的單一譴責，不是一串各自制定的禁令；拆成四筆只會得到引文、背景與後果完全相同的碎片（規範 3.8）。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.11.b",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "「如之何其可也」只是反問收束、重述「不可」，依 4.1 第 2 類刪除；燕民期待拯救已寫在原則與 scope，理由欄留空。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.11.c",
+   "issue": 0,
+   "action": "rejected",
+   "note_zh": "「王速出令，反其旄倪，止其重器，謀於燕眾，置君而後去之，則猶可及止也」是一道命令中的整套補救措施，共用一個條件與一個後果；文本把它當作一個辦法提出，不拆。已在 known_issues_zh 註明後果指整套措施。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.11.c",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "移除 property.restitution：原文是送還俘虜（人，不是財物）與停止遷走重器，不是歸還已取走的東西；保留 war.conduct require、war.peacemaking recommend。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.12.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "「是上慢而殘下也」是評價句，依 4.1 第 4 類改為 virtue_or_character，保留 condemn，未增寫開倉禁令。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.12.c",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "改為 recommendation；原則改為回答「如之何則可也」而勸行仁政（interpretive），「民親其上、死其長」只留在後果欄，interpretation_status 改 reasonable_interpretation。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.13.a",
+   "issue": 0,
+   "action": "partly_fixed",
+   "note_zh": "依 ▸ 邊界：courage.martyrdom（為義或信仰捨命）換為 courage.bravery；governance.ruler_virtue 不含施政措施，移除。防衛國土的概念是否另提，立場留待逐概念分析。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.13.a",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "「無已，則有一焉」改譯為「若一定要說，有一個辦法」，不再寫成「只有一個辦法」。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.13.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "同 1B.10.b：依 v3.1 規則與 check-batch ERROR，說話者改為朱熹，mode 改 commentary。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mencius.1B.09",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.09.b",
+   "note_zh": "朱注以「愛之甚」重講玉喻，並把王的作法定性為殉私慾而不任賢、愛國家不如愛玉，理由與動機判斷都是經文沒有的，另立注釋讀法；1B.09.a 的 known_issues_zh 同步更正。"
+  },
+  {
+   "segment_id": "mencius.1B.11",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "「治民不法堯舜，則是為暴」在范氏話中以「蓋」引出，是其結論「豈可謂吾君不能，而舍所學以徇之哉」的前提；依規範 3.3、3.6 收為 clm.mencius.1B.11.d 的理由，不另立主張。"
+  },
+  {
+   "segment_id": "mencius.1B.11",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "「行師不法湯武，則是為亂」同上，是范氏論證的前提，已收為 clm.mencius.1B.11.d 的理由，並與 1B.11.a 以 alternatives 互連。"
+  },
+  {
+   "segment_id": "mencius.1B.11",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.11.d",
+   "note_zh": "范氏要求事君者不可因君主做不到就捨棄所學去遷就，對象與內容都不同於經文主張，另立注釋讀法（朱熹引范氏）。"
+  },
+  {
+   "segment_id": "mencius.1B.12",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.12.d",
+   "note_zh": "朱熹把有司重斂不恤民歸因於君不仁而求富，並補上有司愛民的因果環節，改變了歸因與後果，另立注釋讀法，與 1B.12.a、1B.12.c 互連。"
+  },
+  {
+   "segment_id": "mencius.1B.12",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.12.e",
+   "note_zh": "范氏加上倉廩為民而設、凶年散發救民的具體要求，經文未直說，另立注釋讀法，與 1B.12.a 互連並更新其 known_issues_zh。"
+  },
+  {
+   "segment_id": "mencius.1B.12",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.12.f",
+   "note_zh": "范氏以「不能反己」批評穆公，加入反省自己的要求，經文「君無尤焉」只以曾子之言為理由，另立注釋讀法，與 1B.12.b 互連。"
+  }
+ ],
+ "screening": [],
+ "removed_claims": []
+}

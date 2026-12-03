@@ -1,0 +1,90 @@
+{
+ "batch_id": "mencius.b006",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-03",
+ "findings": "runs/phase3/xverify/mencius/mencius.b006.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.mencius.1B.01.b",
+   "issue": 0,
+   "action": "partly_fixed",
+   "note_zh": "成立：范氏說與民同樂之意無古今之異，「救時之急務」不是同樂本身的條件。conditions_zh 改為 null，急務／正道之分移到 known_issues_zh。韶舞、放鄭聲另立 clm.mencius.1B.01.c（朱注引范氏讀法），但兩者同為「必」字下對用何種音樂的同一取捨、沒有各自的理由或後果，合為一筆，不拆成兩筆。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.01.b",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "范氏只說「深勸」，朱注是界定性的讀法，沒有必須履行的命令；governance.benevolent_rule 改 recommend。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.02.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "依 ontology-list 邊界，ruler_virtue 不含施政措施，苑囿與民共用屬 benevolent_rule；刪去 governance.ruler_virtue。第一輪只是把 property.ownership 換成它，沒有就邊界說明理由，這次依邊界修正。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.02.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：原文是「殺其麋鹿者如殺人之罪」，不是禁止入苑。principle 改為批評把殺苑中麋鹿定為與殺人同罪；標題也去掉出自朱注的「陷民」。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.03.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "「以大事小者，樂天者也」是定性，已在 principle，依 4.1 第 2 點刪去重複的 cosmic_order 理由；「樂天」未解釋一事移到 known_issues_zh。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.03.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "同上，刪去「畏天者」的重複理由；保留《詩》引證與「畏天者保其國」的後果。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.03.c",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：「阻止〔敵眾〕進犯」依的是朱注「莒，詩作旅」的異文解釋。改為字面轉述「遏止『徂莒』」，在 support.note_zh 與 known_issues_zh 交代異文與朱注解釋；另把《書》引文改為字面轉述，朱注對「有罪無罪，惟我在」的分解寫進 note_zh。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.03.d",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：「保天下之氣象」「保一國之規模」是描述氣度，不是遵行後發生的事；claimed_consequences 清空，內容移到 known_issues_zh。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.03.e",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：張說不是比較高下，而是一個禁止（血氣之怒不可有）、一個要求（理義之怒不可無），方向相反、對象不同，所附後果也不同（除暴救民只屬大勇）。e 改為血氣之怒不可有（mind.anger prohibit），新增 f 為理義之怒不可無（mind.anger require、courage.bravery define、governance.ruler_virtue recommend）；兩筆都保留朱熹所引張敬夫的歸屬，c 的 alternatives 加 f。第一輪「不拆分」處理的是朱熹與張敬夫的歸屬問題，不是方向問題，這次不算重開。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.01.a",
+   "issue": null,
+   "action": "fixed",
+   "note_zh": "驗證者未點名；check-batch 警告（v3.1 規則）：claimed_consequences[0] 幾乎重述 principle。principle 改為只寫勸同樂，「則王矣」留在後果。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mencius.1B.02",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "「古者四時之田……故度閒曠之地以為囿」是朱熹解釋「囿」這種設施的由來，描述古代習慣，沒有當作對誰的教導或規則提出；依 2 節，描述風俗不等於規範，不抽。"
+  },
+  {
+   "segment_id": "mencius.1B.02",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.02.c",
+   "note_zh": "成立：「禮：入國而問禁」是朱注明引的禮文規則，把經文中只是敘事的入境問禁說成一條規範。新增詮釋紀錄 int.mencius.1B.02.zhu-xi.1 與注釋讀法主張（social.ritual_propriety require），經文敘事仍不推廣；篩選說明同步更新。"
+  },
+  {
+   "segment_id": "mencius.1B.03",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "「有罪者我得而誅之，無罪者我得而安之」是朱熹對所引《書》「有罪無罪，惟我在」的訓詁，與字面讀法一致，沒有另提規範；依 6.1 不另立主張，已寫進 clm.mencius.1B.03.c 該理由的 note_zh（註明出自朱注），經文轉述也改為不帶朱注讀法的字面意思。"
+  }
+ ],
+ "screening": [],
+ "removed_claims": []
+}

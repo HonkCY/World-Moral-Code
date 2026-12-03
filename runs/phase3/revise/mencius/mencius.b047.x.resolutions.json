@@ -1,0 +1,72 @@
+{
+ "batch_id": "mencius.b047",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-03",
+ "findings": "runs/phase3/xverify/mencius/mencius.b047.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.mencius.6A.06.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "第一輪把《詩》與孔子的引用移出 c，理由是它支持整段性善論證；a 正是性善結論，故在 a 補列為 appeal_to_authority 理由（原文引文＋Legge 譯文），c 的 known_issues 改為指向 a。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.06.b",
+   "issue": 0,
+   "action": "rejected",
+   "note_zh": "原文以「仁義禮智，非由外鑠我也，我固有之也」把四德當成一組下結論，四句對應是這個人性論證的前提，不是彼此獨立的規範條目；拆成四筆只會重複同一原則與結論。逐項對應已保存在 principle，self.core_virtue 涵蓋德目整體。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.06.b",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "與 a 一致，addressees_zh 補「公都子（問者）」，以「公都子曰」為證；population 保留 all_people。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.06.c",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "「弗思」「求則得之」是求取固有德性，不是反省過失；依 ▸ 邊界刪除 self.self_examination，保留 self.cultivation recommend。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.06.c",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "addressees_zh 補「公都子（問者）」，support 註明答語對象是公都子、所論是一般人。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.07.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "原文只說聖人與我同類、先得我心所同然，沒有要人效法；依 self.exemplar 的 ▸ 邊界刪除。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.07.c",
+   "issue": 0,
+   "action": "deferred",
+   "note_zh": "立場留待逐概念分析（「須……始得」可讀為勸勉，也可讀為界定何謂真知理義，需斟酌）。"
+  },
+  {
+   "claim_id": "clm.mencius.6A.07.c",
+   "issue": 1,
+   "action": "rejected",
+   "note_zh": "抽取規範第 4 節規定未說明的 scope 用 {undetermined, primary_text, []}；改成 tradition_commentary 時檢查器報錯（該層級必須引詮釋紀錄），而 scope 本來就沒有可引的注釋內容，維持原樣。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mencius.6A.06",
+   "action": "added",
+   "claim_id": "clm.mencius.6A.06.e",
+   "note_zh": "朱注把「可以為善」讀成「本但可以為善而不可以為惡」，並以物欲陷溺解釋為不善，強化並改變了 a 的人性論內容，也不同於 d 的不思不求與氣質說；新增詮釋紀錄 zhu-xi.3、zhu-xi.4 與注釋讀法主張 e，與 a 互為 alternatives。"
+  },
+  {
+   "segment_id": "mencius.6A.07",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "程子「在物為理，處物為義，體用之謂也」是解說理、義的詞義，沒有加條件、換原則、改理由或對象；依抽取規範 6.1 不另立主張，改在 6A.07.b 的 known_issues_zh 註明出處。"
+  }
+ ],
+ "screening": [],
+ "removed_claims": []
+}

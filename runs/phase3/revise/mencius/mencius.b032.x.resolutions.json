@@ -1,0 +1,30 @@
+{
+ "batch_id": "mencius.b032",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-03",
+ "base": "runs/phase3/revise/mencius/mencius.b032.r1.json",
+ "findings": "runs/phase3/xverify/mencius/mencius.b032.json",
+ "resolutions": [
+  {"claim_id": "clm.mencius.4A.18.a", "issue": 0, "action": "fixed", "note_zh": "刪除 family.parental_duties／define；原句限制父子之間責善，沒有界定父母職責。保留 speech.admonish／prohibit。"},
+  {"claim_id": "clm.mencius.4A.18.b", "issue": 0, "action": "fixed", "note_zh": "刪除 knowledge.teaching／define；原文是不親教、易子而教的安排，不是界定教導。保留 family.parental_duties／recommend。"},
+  {"claim_id": "clm.mencius.4A.19.b", "issue": 0, "action": "fixed", "note_zh": "刪除 family.filial_piety／define；事親的關聯只在理由中。保留 self.cultivation／rank。"},
+  {"claim_id": "clm.mencius.4A.19.c", "issue": 0, "action": "fixed", "note_zh": "「以曾子為例」是結構說明（抽取規範 4.1 第 2 類），理由改為空陣列；曾子的做法已在原則與證據中。與第一輪 28.c 的處理一致。"},
+  {"claim_id": "clm.mencius.4A.20.a", "issue": 0, "action": "fixed", "note_zh": "刪除 governance.ruler_virtue／define；「君仁莫不仁……」是理由，說君德對他者的影響，不是界定君德。保留 governance.remonstrance／rank。"},
+  {"claim_id": "clm.mencius.4A.21.a", "issue": 0, "action": "fixed", "note_zh": "呂氏對修己者（不遽為憂喜）與觀人者（不輕為進退）是兩類對象、兩種處置，依抽取規範 3.1 拆為 21.a（修己者）與新增 21.b（觀人者），各自附「毀譽之言未必皆實」的理由。"},
+  {"claim_id": "clm.mencius.4A.21.a", "issue": 1, "action": "fixed", "note_zh": "拆分後 21.a 只留 social.reputation／discourage；relationships.judging 改為 prohibit，移到 21.b。"},
+  {"claim_id": "clm.mencius.4A.23.b", "issue": 0, "action": "fixed", "note_zh": "刪除 knowledge.learning／define；自足不進已在 claimed_consequences。"},
+  {"claim_id": "clm.mencius.4A.27.b", "issue": 0, "action": "fixed", "note_zh": "依 self.core_virtue 的邊界說明（不含個別德目），刪除該立場；保留 family.siblings、relationships.elders。不另提「義」的概念。"},
+  {"claim_id": "clm.mencius.4A.27.e", "issue": 0, "action": "partly_fixed", "note_zh": "中文已區分：原則與標題寫作「樂〔音樂之樂〕的實質，就是以事親、從兄為樂〔喜樂〕」，support 註明依 Legge（music）與朱注音讀。為樂教另提概念需要斟酌，立場留待逐概念分析。"},
+  {"claim_id": "clm.mencius.4A.28.a", "issue": 0, "action": "deferred", "note_zh": "立場留待逐概念分析（「不順乎親，不可以為子」用 define 或 require，句型近於規範所舉「孝而不敬，何以別乎」的 define 例，需要斟酌）。"},
+  {"claim_id": "clm.mencius.4A.28.e", "issue": 0, "action": "fixed", "note_zh": "刪除 family.remonstrance／define；注語只說不見父母之非，沒有談勸諫。保留 family.filial_piety／define。"}
+ ],
+ "missing": [
+  {"segment_id": "mencius.4A.19", "action": "added", "claim_id": "clm.mencius.4A.19.d", "note_zh": "朱注把守身補為不陷於不義，並說失身則虧體辱親、厚養也不足為孝，這改變了規範內容。新增注釋讀法主張 19.d（新詮釋紀錄 int.mencius.4A.19.zhu-xi.1），與 19.b 以 alternatives 互連。"},
+  {"segment_id": "mencius.4A.19", "action": "added", "claim_id": "clm.mencius.4A.19.e", "note_zh": "「事親孝，則忠可移於君，順可移於長」為事之本補了原文沒有的理由，新增 19.e 並與 19.a 互連；「身正，則家齊、國治、而天下平」屬朱注對守身的讀法，作為 19.d 的後果，不另立主張（詮釋紀錄 int.mencius.4A.19.zhu-xi.2）。"},
+  {"segment_id": "mencius.4A.20", "action": "added", "claim_id": "clm.mencius.4A.20.b", "note_zh": "程子把格君心之非定為輔相之職，並以改不勝改、去不勝去為理由，對象與理由都不同於原文。新增 20.b（int.mencius.4A.20.zhu-xi.1），與 20.a 互連，並更新 20.a 的 known_issues_zh。"},
+  {"segment_id": "mencius.4A.24", "action": "added", "claim_id": "clm.mencius.4A.24.c", "note_zh": "朱注譴責樂正子跟從王驩是失身之罪，這是原文沒有的另一個規範判斷（擇所從）。新增 24.c（int.mencius.4A.24.zhu-xi.2），用 community.association／condemn；24.a 的 alternatives 與 known_issues_zh 同步更新。"},
+  {"segment_id": "mencius.4A.27", "action": "added", "claim_id": "clm.mencius.4A.27.f", "note_zh": "朱注總結天下之道皆原於事親從兄，並加上先知明守固、後節密樂深的次第，範圍與條件都超出原文。新增 27.f（int.mencius.4A.27.zhu-xi.1），次第寫入 scope.conditions_zh；27.a–e 的 alternatives 連到 27.f。"}
+ ],
+ "screening": [],
+ "removed_claims": []
+}
