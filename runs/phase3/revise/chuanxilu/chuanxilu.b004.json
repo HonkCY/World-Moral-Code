@@ -65,9 +65,7 @@
    "segment_ids": [
     "chuanxilu.1.011.p02"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
-   "claim_type": "action_prohibition",
+   "claim_type": "virtue_or_character",
    "title_zh": "弒君本身就是罪",
    "reading": {
     "basis": "primary_text",
@@ -138,17 +136,19 @@
     "speaker_zh": "王守仁（先生）",
     "mode": "dialogue_answer"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "chuanxilu.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "依原文；論證中作為例子的規範判斷，單獨列出。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：類型由 action_prohibition 改為 virtue_or_character（論《春秋》書「弒君」即定其罪，是評斷而非對人的禁令；與 .b 一致）。"
     }
    }
   },
@@ -681,7 +681,7 @@
    "principle": {
     "statement_zh": "治理的設施政令隨時代而不同，道則是一個；文、武之法就是堯、舜之道，只是因時致治，設施政令已有不同。〔以三王為準：〕因時致治而一本於道。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -704,7 +704,8 @@
        "role": "original",
        "quote": "不能如三王之一本於道"
       }
-     ]
+     ],
+     "note_zh": "前兩句有原文直接依據；末句「因時致治而一本於道」是從下文兩句反面評斷（不能如三王……）讀出的正面範本，所以整體標 interpretive。"
     }
    },
    "justifications": [
@@ -818,8 +819,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：拆出對佛、老（.h）與伯者（.i）的評斷；以 proposed 概念取代 social.custom／meta.relativism define。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：principle 支援狀態由 explicit 改為 interpretive，反映末句的推導。"
     }
    }
   },
@@ -1046,8 +1047,6 @@
    "segment_ids": [
     "chuanxilu.1.014"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "史存善跡以示法，削惡事以杜奸",
    "reading": {
@@ -1142,12 +1141,8 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.scripture_study",
-     "stance": "define"
-    },
-    {
-     "concept": "knowledge.teaching",
-     "stance": "define"
+     "concept": "proposed:經史的刪述與傳述",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -1165,17 +1160,27 @@
     "speaker_zh": "王守仁（先生）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "經史的刪述與傳述",
+     "domain": "knowledge",
+     "definition_zh": "著述、編纂、傳述經史時應保存或刪略什麼內容（存善事以示法、削惡事以杜奸、刪去繁文、不詳示惡事）的規範。",
+     "why_zh": "清單的 knowledge.teaching、knowledge.scripture_study 談教導與研讀，不涵蓋作經者「該記載或刪去什麼」的規範；《傳習錄》此批多處以此立論。"
+    }
+   ],
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "chuanxilu.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "與第 11 條「不詳示縱欲滅理之事」是同一教導的另一處，以 repeats 互指。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：原文談作經、記史者存善跡、削惡事的刪述原則，不是讀者如何研讀經典；以 proposed:經史的刪述與傳述 recommend 取代 knowledge.scripture_study／knowledge.teaching define。"
     }
    }
   },
@@ -1434,11 +1439,7 @@
    "stances": [
     {
      "concept": "proposed:音樂與文藝",
-     "stance": "define"
-    },
-    {
-     "concept": "mind.sensual_pleasure",
-     "stance": "condemn"
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1475,8 +1476,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：雅樂的功能由後果移到理由；原則聚焦於「鄭衛之詩不應在經中」，「今本非孔門舊本」留在 assumptions。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：「放鄭聲」被稱為孔門家法、原則是排除鄭衛淫詩，立場由 define 改為 prohibit；刪去 mind.sensual_pleasure（原文評的是鄭聲與淫泆之詞，不是泛論感官享樂）。"
     }
    }
   },

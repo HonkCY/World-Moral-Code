@@ -1,0 +1,23 @@
+{
+ "batch_id": "mencius.b042",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-03",
+ "findings": "runs/phase3/xverify/mencius/mencius.b042.json",
+ "resolutions": [
+  {"claim_id": "clm.mencius.5B.03.a", "issue": 0, "action": "fixed", "note_zh": "成立：「無獻子之家者也」未寫主語，原轉述只取五人一面。改為不指定主語的轉述（交往中沒有獻子之家的分量；五人若也心中有之，獻子就不與為友），兩種讀法與張子兼取雙方寫入 known_issues_zh；張子讀法另立 f。"},
+  {"claim_id": "clm.mencius.5B.03.d", "issue": 0, "action": "fixed", "note_zh": "成立：「此堯舜所以為人倫之至」是對堯舜的定性，不是原則的理由（4.1 第 2 類），移入 known_issues_zh；「朋友人倫之一，所以輔仁」從 principle 移為理由（relationship_role、virtue_character）。"}
+ ],
+ "missing": [
+  {"segment_id": "mencius.5B.02.p01", "action": "rejected", "claim_id": null, "note_zh": "五等爵、六等位是名單式的制度敘述。孟子是答「周室班爵祿也，如之何」的史事問題，並說「其詳不可得聞也……嘗聞其略也」，沒有把此制當成教導或典範，也沒有要誰怎樣做；依抽取規範第 2 節，名單與純敘事不抽。立場清單裡也沒有能忠實表達「某古制如此」的立場，硬抽只能讀入 require 或 define。"},
+  {"segment_id": "mencius.5B.02.p01", "action": "rejected", "claim_id": null, "note_zh": "分地四等、附庸不達於天子、天子之卿大夫元士受地比照，同樣是孟子依所聞描述已失傳的周制，原文沒有讚許或要求，不是規範性內容；理由同上。"},
+  {"segment_id": "mencius.5B.02.p02", "action": "rejected", "claim_id": null, "note_zh": "俸祿倍數與「祿足以代其耕」是對周制的描述，句中沒有應當、讚許或譴責，孟子也沒有提出要人遵行；把它抽成俸祿分配規則，等於把史事描述讀成要求。篩選仍為 partial，因本段注釋另有規範內容（見新主張 clm.mencius.5B.02.p02.a）。"},
+  {"segment_id": "mencius.5B.02.p02", "action": "added", "claim_id": "clm.mencius.5B.02.p02.a", "note_zh": "成立：朱熹「闕之可也」是對不可考古制的處理態度。新建詮釋紀錄 int.mencius.5B.02.p02.zhu-xi.1，立注釋讀法主張（recommendation；knowledge.inquiry permit），範圍限於此章與禮書不合的古制，known_issues_zh 註明不推及一切。"},
+  {"segment_id": "mencius.5B.02.p02", "action": "added", "claim_id": "clm.mencius.5B.02.p02.a", "note_zh": "成立，但不另立一筆：程子語是朱熹為支持「闕之可也」所引，結論同為古制不可一一追復，屬同一處理態度。併入同一主張：不盡信禮書而逐句強解寫入 principle（knowledge.scripture_study discourage），禮書掇拾於煨燼、多出漢儒傅會寫為理由；新建詮釋紀錄 int.mencius.5B.02.p02.zhu-xi.2，說話者標「朱熹（引程子）」。"},
+  {"segment_id": "mencius.5B.03", "action": "added", "claim_id": "clm.mencius.5B.03.f", "note_zh": "成立：張子讀出位低的一方要不憑藉、不貪圖對方權勢才能忘人之勢，改變了對象與條件，超出 a 的不挾自己長、貴、兄弟。新建詮釋紀錄 int.mencius.5B.03.zhu-xi.4，另立注釋讀法主張 f（relationships.friendship define；後果：有獻子之家反為所賤），與 a 互為 alternatives。"}
+ ],
+ "screening": [
+  {"segment_id": "mencius.5B.02.p01", "action": "rejected", "note_zh": "維持 no：本段是孟子依所聞述已失傳周制的爵位名單與分地，沒有提出為教導或典範，沒有行為指引；本段朱注也只是訓詁與制度說明。理由見 missing 的處理。"},
+  {"segment_id": "mencius.5B.02.p02", "action": "fixed", "note_zh": "部分接受：partial 不變；note_zh 改寫，說明俸祿等差是周制描述、未作為教導提出，並指出朱注（並引程子）的規範內容已另立主張 clm.mencius.5B.02.p02.a。驗證者要求把俸祿規則抽成主張的部分不接受。"}
+ ],
+ "removed_claims": []
+}

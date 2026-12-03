@@ -137,3 +137,22 @@ works whose texts may not be redistributed — rehat-maryada (© SGPC), gita and
 unknown) — plus all run outputs of rehat-maryada, gita and vidura-niti. Still published, for the user to decide:
 sefer-hamitzvot (Nataf English, Sefaria lists no licence; already in history), non-commercial texts (CBETA, GRETIL
 CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the translators' request not to use them for AI).
+
+## 2026-12-03/04 Claude subscription burn (weekly quota 29 % → 94 %, reset 12/4 08:00)
+
+- Usage read by `curation/phase3/usage_guard.sh` (idle Haiku CLI session `screen -S wmc-usage` in ~/.claude/usage-probe, statusline
+  writes ~/.claude/state/rate_limits.json; log work/phase3/claude_usage.log). Burn ≈ 0.033 % per Sonnet verify, 0.034–0.064 % per
+  Opus revise, ≈ 0.25 % per Opus extraction; 30–40 parallel agents burned ~35 %/h.
+- Tier 1 (all done, 0 failures): Sonnet verification of the 490 Codex extractions, Opus revision of every verified-unrevised batch
+  (incl. the 100 left by the API run), Claude re-extraction of daodejing.b020, gongguoge.b002, aquinas-st.b029,
+  luther-small-catechism.b002/b003. **All 1,853 batches are now extracted, verified and revised (or verified clean).**
+  Lesson: the workflow scheduler finishes a stage before the next, so split verify and revise-only work into separate
+  workflows (each workflow is capped at 10 agents).
+- Tier 2 (second review round, `workflows/xrevise.js`): Opus resolved the Codex cross-verification findings on 217 of 241
+  Claude-extracted batches (2,426 fixed, 158 rejected, 210 deferred stance notes, 654 missing claims added). The first revision is
+  kept as `revise/<w>/<b>.r1.json`; the second-round patch and resolutions are `<b>.x.patch.json` / `<b>.x.resolutions.json`;
+  `<b>.json` is now the second revision. Left: 24 batches in work/phase3/xrevise_todo.json.
+- Not started: Sonnet second verification + revision of the 271 Claude-extracted batches without a Codex cross-verification
+  (work/phase3/verify2_todo.json; xrevise.js with findings "verify2").
+- TODO before merging: merge.py reads only verify/<b>.json + <b>.resolutions.json for verification verdicts; teach it the second
+  round (xverify|verify2 findings + <b>.x.resolutions.json).

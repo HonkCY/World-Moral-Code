@@ -24,7 +24,7 @@
     "rule",
     "procedural"
    ],
-   "note_zh": "祿制：依農田產量定庶人在官者之祿，並規定各級官祿的倍數。"
+   "note_zh": "田制：農田以百畝為準並依農夫分五等；祿制：庶人在官者之祿依此分等，並規定各級官祿的倍數。"
   },
   {
    "segment_id": "liji.05.017",
@@ -127,11 +127,16 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "依制度，庶人在官者的祿依上農夫至下農夫所養人數分等；諸侯的下士祿同上農夫，足以代替其耕作；中士倍下士，上士倍中士，下大夫倍上士，卿為大夫的四倍（次國三倍、小國二倍），君為卿的十倍。",
+    "statement_zh": "依制度，庶人在官者的祿，依上農夫食九人、其次八人、七人、六人、下農夫食五人的等差分等；諸侯的下士祿同上農夫，足以代替其耕作；中士倍下士，上士倍中士，下大夫倍上士，卿為大夫的四倍（次國三倍、小國二倍），君為卿的十倍。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "liji.05.003",
+       "role": "original",
+       "quote": "上農夫食九人，其次食八人，其次食七人，其次食六人，下農夫食五人。"
+      },
       {
        "segment_id": "liji.05.003",
        "role": "original",
@@ -187,7 +192,7 @@
    "stances": [
     {
      "concept": "property.wages",
-     "stance": "define"
+     "stance": "require"
     },
     {
      "concept": "social.hierarchy",
@@ -217,12 +222,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-03",
+     "notes_zh": "修訂：補出五級基準人數；property.wages 由 define 改為 require；田制另立 clm.liji.05.003.b。"
     }
    }
   },
@@ -458,7 +463,7 @@
    "stances": [
     {
      "concept": "justice.punishment",
-     "stance": "define"
+     "stance": "require"
     },
     {
      "concept": "governance.officials",
@@ -487,12 +492,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-03",
+     "notes_zh": "修訂：justice.punishment 由 define 改為 require。"
     }
    }
   },
@@ -783,7 +788,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "天子二月東巡守至岱宗，燔柴並望祀山川，朝見諸侯；五月南、八月西、十一月北巡守，各依前一處的禮；回來後到祖、禰〔廟〕告至，用特牲。",
+    "statement_zh": "天子二月東巡守至岱宗，燔柴並望祀山川，接見來覲的諸侯；五月南、八月西、十一月北巡守，各依前一處的禮；回來後到祖、禰〔廟〕告至，用特牲。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -862,12 +867,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-03",
+     "notes_zh": "修訂：「覲諸侯」改譯為接見來覲的諸侯，維持天子受覲的方向。"
     }
    }
   },
@@ -1425,6 +1430,10 @@
    "stances": [
     {
      "concept": "social.ritual_propriety",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:變易禮制",
      "stance": "prohibit"
     }
    ],
@@ -1443,6 +1452,14 @@
     "speaker_zh": null,
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "變易禮制",
+     "domain": "social",
+     "definition_zh": "變更既定的禮、樂、制度、衣服等規制。",
+     "why_zh": "現有概念只有遵行禮（social.ritual_propriety）與服從政權（governance.obedience_state），沒有以變更禮制本身為對象、可配 prohibit 的概念。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -1450,12 +1467,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-03",
+     "notes_zh": "修訂：social.ritual_propriety 改為 require（維持既定禮樂），原 prohibit 方向相反；另以 proposed:變易禮制 承載禁止。"
     }
    }
   },
@@ -1530,6 +1547,10 @@
    "stances": [
     {
      "concept": "governance.obedience_state",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:變易禮制",
      "stance": "prohibit"
     }
    ],
@@ -1548,6 +1569,14 @@
     "speaker_zh": null,
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "變易禮制",
+     "domain": "social",
+     "definition_zh": "變更既定的禮、樂、制度、衣服等規制。",
+     "why_zh": "現有概念只有遵行禮（social.ritual_propriety）與服從政權（governance.obedience_state），沒有以變更禮制本身為對象、可配 prohibit 的概念。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -1555,12 +1584,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-03",
+     "notes_zh": "修訂：governance.obedience_state 改為 require，原 prohibit 方向相反；另以 proposed:變易禮制 承載禁止。"
     }
    }
   },
@@ -1577,7 +1606,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "天子巡守時，對人民有功德的〔諸侯之君〕，增加其土地、提升其等級（進律）。",
+    "statement_zh": "天子巡守時，對人民有功德的〔諸侯之君〕，增加其土地，並「進律」。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1642,12 +1671,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪去重述原則的後果，原則寫成賞賜規定。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：「進律」保留原字，不再確定譯為提升等級；所指見 known_issues_zh。"
     }
    }
   },
@@ -2078,10 +2107,6 @@
    ],
    "stances": [
     {
-     "concept": "worship.sacrifice",
-     "stance": "define"
-    },
-    {
      "concept": "social.hierarchy",
      "stance": "require"
     }
@@ -2108,12 +2133,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-03",
+     "notes_zh": "修訂：刪去無字面依據且誤用 define 的 worship.sacrifice。"
     }
    }
   },
@@ -2156,18 +2181,24 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "諸侯",
-    "conditions_zh": "受天子命教之後",
+    "addressees_zh": "受天子命施教者（原文未明說，Legge 讀為諸侯）；學名部分兼及天子之學（辟廱）與諸侯之學（頖宮）",
+    "conditions_zh": "〔受命者〕立學在天子命教之後；此條件不涉及天子自己的學",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "liji.05.025",
        "role": "original",
        "quote": "天子命之教，然後爲學。"
+      },
+      {
+       "segment_id": "liji.05.025",
+       "role": "original",
+       "quote": "天子曰辟廱，諸侯曰頖宫。"
       }
-     ]
+     ],
+     "note_zh": "受命者為整理者依上下文補出。"
     }
    },
    "exceptions": [],
@@ -2210,12 +2241,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：在 known_issues_zh 說明位置與名稱併入的理由。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：scope 分開受命立學的條件與天子、諸侯學名的範圍，受命者改標 interpretive。"
     }
    }
   },
@@ -2225,7 +2256,7 @@
     "liji.05.026"
    ],
    "claim_type": "constitutive_rule",
-   "title_zh": "天子出征前的祭告與受命",
+   "title_zh": "天子出征的祭告與受命",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
@@ -2249,7 +2280,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "天子",
-    "conditions_zh": "將出征時",
+    "conditions_zh": "將出征時；禡祭在到達所征之地時",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -2258,6 +2289,11 @@
        "segment_id": "liji.05.026",
        "role": "original",
        "quote": "天子將出征"
+      },
+      {
+       "segment_id": "liji.05.026",
+       "role": "original",
+       "quote": "禡於所征之地"
       }
      ]
     }
@@ -2301,12 +2337,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：拆出歸來後的釋奠為 clm.liji.05.026.b；以 death.ancestor_rites 取代不貼切的 war.conduct。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：標題與條件涵蓋出發前與到達所征之地時的禡祭。"
     }
    }
   },
@@ -2316,14 +2352,14 @@
     "liji.05.020"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "放逐受刑者，不使與政",
+   "title_zh": "放逐受刑者於四方",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "把受刑者放逐到四方，任其所往，不讓他參與政事，也「弗故生」。",
+    "statement_zh": "把受刑者放逐到四方，任其所往，「不及以政」，也「弗故生」。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -2334,7 +2370,7 @@
        "quote": "屏之四方，唯其所之，不及以政，亦弗故生也。"
       }
      ],
-     "note_zh": "「弗故生」意義不明，保留原字。"
+     "note_zh": "「不及以政」「弗故生」的意義未定，保留原字。"
     }
    },
    "justifications": [],
@@ -2359,6 +2395,7 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
+    "「不及以政」可讀為不讓其參與政事（Legge 的讀法），也可讀為不以政事或政役施及其人；原文未決。",
     "「亦弗故生也」意義不明；Legge 譯為「表示沒有讓他活著的理由」，屬譯者解讀。",
     "放逐的施行者原文未明說。"
    ],
@@ -2391,12 +2428,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：自 clm.liji.05.020.b 拆出。"
+     "date": "2026-12-03",
+     "notes_zh": "修訂：「不及以政」保留原字，不再斷言禁止參政，兩種讀法寫入 known_issues_zh。"
     }
    }
   },
@@ -2572,6 +2609,105 @@
      "by": "agent:claude-opus-5-5",
      "date": "2026-11-27",
      "notes_zh": "修訂：補抽驗證者指出的賜樂儀節。"
+    }
+   }
+  },
+  {
+   "id": "clm.liji.05.003.b",
+   "segment_ids": [
+    "liji.05.003"
+   ],
+   "claim_type": "constitutive_rule",
+   "title_zh": "農田以百畝為制",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "依制度，農田以百畝為準；百畝之分，上農夫〔所出〕可養九人，其次八人，再次七人、六人，下農夫養五人。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.05.003",
+       "role": "original",
+       "quote": "制：農田百畝。"
+      },
+      {
+       "segment_id": "liji.05.003",
+       "role": "original",
+       "quote": "百畝之分，上農夫食九人，其次食八人，其次食七人，其次食六人，下農夫食五人。"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "農夫",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.05.003",
+       "role": "original",
+       "quote": "上農夫食九人"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "百畝是一夫或一戶的受田數，以及「百畝之分」依地力或依農夫勤惰分等，原文未說；Legge 讀為依田地品質分等。",
+    "「畝」是古代田制單位，Legge 譯為 acre，並非實際換算。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:田制",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "農夫"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "rule_formulation"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "田制",
+     "domain": "governance",
+     "definition_zh": "國家對農田分配的單位與等第的規定（如授田畝數）。",
+     "why_zh": "現有概念沒有土地分配制度；property.ownership 談財產權與共有，不專指國家規定的田畝分配。"
+    }
+   ],
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b028",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-03",
+     "notes_zh": "修訂：依第二輪驗證補抽田制規定。"
     }
    }
   }

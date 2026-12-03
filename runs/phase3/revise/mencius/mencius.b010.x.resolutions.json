@@ -1,0 +1,54 @@
+{
+ "batch_id": "mencius.b010",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-03",
+ "findings": "runs/phase3/xverify/mencius/mencius.b010.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.mencius.1B.14.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "刪去 wellbeing.fate define。「若夫成功，則天也」只是成功歸於天的前提，不是在界定某德或義務，已列在 assumptions。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.15.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "刪去 governance.benevolent_rule require。這句格言只禁止以養人之資害人；本筆的概念提案也已說明仁政不能表示這條禁止，所以保留 proposed prohibit 與 ruler_virtue praise。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.15.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "遷避一途改用 proposed:國君棄地遷國 permit，並附概念提案，取代 governance.benevolent_rule permit；known_issues 同步更新。原則仍完整保留兩條路。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.15.c",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "重新處理第一輪的決定。第一輪依「擇而處之」改成 praise，但朱注「不能則謹守常法」與「但當致死守之，不可舍去。此國君死社稷之常法」顯示，這個選擇以能否如大王為準，不能如大王就須守死。因此改為 courage.martyrdom require、類型改 action_obligation，「能如大王則避之」仍列為例外；詮釋紀錄 zhu-xi.2 的引文擴大到「但當致死守之，不可舍去」。"
+  },
+  {
+   "claim_id": "clm.mencius.1B.16.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "population.zh 改為「孟子個案（前後兩次治喪）」。known_issues 補註：「前以士，後以大夫」是樂正子的問句，魯平公答「否」，本段沒有斷言孟子實際如此。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mencius.1B.14",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "朱注「人君但當竭力於其所當為，不可徼幸於其所難必」是本章的總結，與原文讀法一致：竭力於所當為對應「強為善而已矣」，不可徼幸於所難必對應「若夫成功，則天也」。原文本身已有泛說君子的「君子創業垂統，為可繼也」，現有主張的對象也是國君。依 extract-guide 6.1，注釋與原文讀法一致時不另立主張；其推廣已寫在 known_issues_zh。另立一筆會與 clm.mencius.1B.14.a 近乎重複。"
+  },
+  {
+   "segment_id": "mencius.1B.15",
+   "action": "added",
+   "claim_id": "clm.mencius.1B.15.d",
+   "note_zh": "楊氏評孟子之謀，譴責「取必於智謀之末而不循天理之正」，並排除兩條路以外的權謀求存（儀秦之為）。這是原文沒有、也有別於常權條件（clm.mencius.1B.15.c）的規範，依 6.1 另立注釋讀法主張，新增詮釋紀錄 int.mencius.1B.15.zhu-xi.4，說話者為朱熹（引楊氏）。"
+  }
+ ],
+ "screening": [],
+ "removed_claims": []
+}
