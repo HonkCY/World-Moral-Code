@@ -1,0 +1,103 @@
+{
+ "batch_id": "pli-mil.b004",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-03",
+ "summary_zh": "13 筆主張大致忠實，引文與原文對得上，沒有發現捏造理由或後果，篩選也合理（無漏掉的規範段落）。問題集中在少數概念對應與立場方向（2.7 的 speech.lying、4.6 的 discourage）、一處漏掉原文明說的理由（6.1）、以及 4.5.b 後果與比喻分類。另外批次使用了 proposed: 概念（背法隨非法、造作惡業、遵行佛陀教令），但輸出沒有 concept_proposals，需補上。",
+ "claims": [
+  {
+   "claim_id": "clm.pli.mil3.2.4.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.2.6.p01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.2.6.p02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.2.7.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說受賞者向人宣稱「國王沒有回報我」不是 yuttakārī（行事得當），重點是不知恩／不當，並非說謊；標 speech.lying condemn 是概念硬套。清單中有 relationships.gratitude。",
+     "suggestion_zh": "改用 relationships.gratitude（condemn 或 discourage），或少放一個概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil3.4.4.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.4.5.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.4.5.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]|claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "車夫折軸的比喻是偈頌自己的形象；「到死亡面前憂悔」是偈頌說的後果（Mando maccu mukhaṃ patto, akkhacchinnova jhāyati），已寫進 principle，卻另把比喻放進 justifications，後果欄為空。",
+     "suggestion_zh": "把「臨死憂悔」放入 claimed_consequences（if_violated），比喻改放 known_issues_zh 或刪除；concept_proposals 也應補上 proposed:背法隨非法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil3.4.6.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是回應王對地獄之火與久受煎熬的懷疑，說明業力使地獄眾生不死，沒有勸阻造惡的字面依據；proposed:造作惡業 discourage 是抽取者加入的方向（known_issues 自己也承認原文未列行為、未頒禁令）。claim_type 為 other。",
+     "suggestion_zh": "此段屬教義說明；可移除立場或改為描述性概念，或刪除此主張並把段落篩選改為 no；若保留，補 concept_proposals。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil3.4.9.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.5.4.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.5.7.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.pli.mil3.6.1.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文明說理由之一：「vaṇūpamo kāyo vutto bhagavatā, tena pabbajitā vaṇamiva kāyaṃ pariharanti anajjhositā」（佛陀以傷口比喻身體，所以出家人如對待傷口般照料）。抽取只收了王自己回答的傷口敷藥例，漏掉佛陀此說與其後偈頌。",
+     "suggestion_zh": "補一條 justification：佛陀曾說身體如傷口（引該句）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.pli.mil3.6.2.a",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

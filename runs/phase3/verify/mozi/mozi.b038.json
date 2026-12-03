@@ -1,0 +1,112 @@
+{
+ "batch_id": "mozi.b038",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-03",
+ "summary_zh": "五筆主張大致忠實，沒有捏造理由或後果；問題集中在立場概念選得過寬或不貼（殺人、祈禱）、引文與主張的對應偏弱，以及 46.19 的原則抽得過薄。沒有發現漏掉的規範性內容，篩選正確。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.46.18.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 標 life.killing_humans condemn，但墨子在本段並未譴責殺人，而是指出宣揚「殺彼以利我」之說會招來殺身之禍（「是所謂經者口也，殺常之身者也」）；known_issues 自己也說這不是對殺人的規範。概念對應偏過度。",
+     "suggestion_zh": "改標較貼近的概念（如 proposed 自利說或 relationships.partiality 類），或只留不超過字面的立場，不用 killing_humans condemn。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 以 explicit 寫「受到墨子批評」，但墨子的論證是以後果（人人欲殺你）勸阻巫馬子，沒有直接說該說法為惡；「批評」略強。",
+     "suggestion_zh": "改為「墨子指出宣揚此說者會被贊同者與反對者都想殺」，並把後果論證寫清楚。"
+    },
+    {
+     "field": "claimed_consequences[0].direction",
+     "severity": "minor",
+     "problem_zh": "後果是宣揚此說（若照巫馬子所言告人）的結果，方向標 unspecified 不精確。",
+     "suggestion_zh": "改為 if_followed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.19.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文可讀的核心是「若無所利而不言，是蕩口也」；Mei 譯為「教導無益之事只是白費口舌」。principle 只寫「言論的價值應以其利益檢視」，是從反問句推出，比文本更弱也更抽象，且證據只引了前半反問句。",
+     "suggestion_zh": "principle 改述「無所利益的言論是白費口舌（蕩口）」，並依原文疑義標 contested；若依 Mei 譯文則層級用 translation，證據補上「是蕩口也」。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "本段承接前段，對象是巫馬子，卻填 null。",
+     "suggestion_zh": "addressees_zh 寫巫馬子（承上段對話），或註明為承接。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「宋、鄭之間的城邑」把「宋鄭之閒邑」譯成「宋鄭之間」；Mei 譯為宋、鄭的城邑（towns of Sung and Cheng）。「閒邑」的讀法有疑，轉述加了未必成立的地理含義。",
+     "suggestion_zh": "改為「宋、鄭的城邑（閒邑）」並在 known_issues 註明「閒」字讀法。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "war.just_cause condemn 偏強：本段只說竊取城邑與竊疾類同，未提發動戰爭。",
+     "suggestion_zh": "可保留但在 known_issues 說明是「奪取他國城邑」而非明說攻戰，或改用 proposed 概念（侵奪他國）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.21.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.prayer condemn 過寬：墨子批評的是不互信而指望祈禱得和睦的不合理，不是祈禱本身；known_issues 已自行排除對一切祈禱的否定，與立場矛盾。",
+     "suggestion_zh": "改用較窄概念，或 proposed:執政者須先互信（governance.* 類），不標對祈禱的 condemn。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "證據的「豈不繆哉」是反問，status explicit 尚可，但原則實際隱含的規範（執政者應互信、和睦不能靠祈求）沒有明說，只寫成「荒謬」的描述。",
+     "suggestion_zh": "在 principle 說明批評對象為「以祈禱代替互信」，不推出未說的要求。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.22.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans condemn 不貼：墨子的論點是「殺勇士不是好勇而是惡勇」，批評的是駱滑氂自稱好勇與行為不符，並非譴責殺人；known_issues 亦承認不擴成殺人禁令。真正談到的是勇。",
+     "suggestion_zh": "改用 courage.bravery（define 或 condemn 其對象視為惡勇），不用 killing_humans。"
+    },
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "結論「是非好勇也，是惡勇也」是原文直述，卻標 interpretive／reasonable_interpretation，偏保守。",
+     "suggestion_zh": "principle 可標 explicit、direct_textual_claim；僅對「與」「度」的字義留 known_issues。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "Mei 譯為「promotes what it likes and destroys what it hates」，「排拒」比「毀」弱；字義已標不確定，但轉述選了較軟的讀法。",
+     "suggestion_zh": "註明「度」的讀法分歧（排拒／毀棄）。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}
