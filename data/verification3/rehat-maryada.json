@@ -1,0 +1,950 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "rehat-maryada",
+ "claims": {
+  "clm.srm.00-intro.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 標 community.religious_community recommend，但本句是向秘書提出的程序請求，並未談宗教共同體的義務；概念為硬套，recommend 方向也不是文本的立場。",
+     "suggestion_zh": "整筆主張宜刪除（見 missing/備註）；若保留，改用 proposed: 概念或不放立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：原句只是請秘書印發草案，沒有談宗教共同體的義務。整筆主張已刪除，立場隨之移除。"
+     }
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population.tags 標為 adherents（信徒），但請求的對象只是 SGPC 秘書（ਸ੍ਰੀਮਾਨ ਸਕੱਤਰ ਸਾਹਿਬ），與 population.zh 也自相矛盾。",
+     "suggestion_zh": "改用貼切的對象標籤（如機構人員／office-bearers 類），或省略 tags。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：對象只是 SGPC 秘書，不是信徒。整筆主張已刪除，此欄不再存在。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此為報告結尾向 SGPC 秘書提出的行政請求（「請印製草案發給各會眾，供最後一次提出意見」），不屬規範性主張（不是人應當怎樣做、怎樣存心）；與 screening 的 partial 對應只能算程序，抽成 recommendation 有膨脹之嫌。",
+     "suggestion_zh": "建議移除這筆主張，僅在 screening note 保留；若堅持保留，claim_type 與強度需說明為程序請求。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਖਰੜੇ ਨੂੰ ਛਪਵਾ ਕੇ…ਭੇਜੋ」是 1932 年報告針對本草案向秘書提出的行政請求，不是人應當怎樣做的規範。已刪除。"
+     }
+    }
+   ]
+  },
+  "clm.srm.00-intro.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 標 community.religious_community recommend，但本句是向秘書提出的程序請求，並未談宗教共同體的義務；概念為硬套，recommend 方向也不是文本的立場。",
+     "suggestion_zh": "整筆主張宜刪除（見 missing/備註）；若保留，改用 proposed: 概念或不放立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：請求召開特別會議並未談宗教共同體的義務。整筆主張已刪除，立場隨之移除。"
+     }
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population.tags 標為 adherents（信徒），但請求的對象只是 SGPC 秘書（ਸ੍ਰੀਮਾਨ ਸਕੱਤਰ ਸਾਹਿਬ），與 population.zh 也自相矛盾。",
+     "suggestion_zh": "改用貼切的對象標籤（如機構人員／office-bearers 類），或省略 tags。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：對象只是 SGPC 秘書，不是信徒。整筆主張已刪除，此欄不再存在。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「請召開 SGPC 特別會議審議並最終批准草案」是針對單一草案的議事請求，不是倫理原則。",
+     "suggestion_zh": "建議移除，與 a 同處理。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「ਸ਼੍ਰੋਮਣੀ ਕਮੇਟੀ ਦਾ ਖਾਸ ਇਜਲਾਸ ਬੁਲਾਇਆ ਜਾਵੇ」是針對單一草案的議事請求，沒有制定一般性的議事規則。已刪除。"
+     }
+    }
+   ]
+  },
+  "clm.srm.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "概念對應過度：「起身沐浴」硬套 worship.purity，原文並未以潔淨為說明。",
+     "suggestion_zh": "若無貼切概念，可少放或改用 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（沐浴無潔淨字面依據，但改用何概念需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.srm.04.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文腳註說的是「此時或會眾結束時誦 Anand Sahib」的用意，只針對 Anand Sahib，卻被當作整個 Rehras 日課的理由。",
+     "suggestion_zh": "改寫成僅限 Anand Sahib 部分的說明，或移至 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：腳註只說明誦 Anand Sahib 的用意。已刪除 justification，改寫進 known_issues_zh 並註明只涉 Anand Sahib。"
+     }
+    }
+   ]
+  },
+  "clm.srm.04.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/principle",
+     "severity": "minor",
+     "problem_zh": "阿爾達斯禱詞是禱文內容（含「憶念」「說瓦希古魯」的呼語），principle 寫成「禱詞要求憶念……」並標 action_obligation，語氣偏強。",
+     "suggestion_zh": "改為描述禱詞內容（如 ideal_or_exhortation／other），principle 寫「禱詞中憶念……」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：禱詞是範本（ਨਮੂਨਾ），憶念與「說瓦希古魯」是禱文呼語。claim_type 改 ideal_or_exhortation，principle 改為「禱詞中憶念……」，立場改 recommend，known_issues_zh 註明範本性質與不可改動的首尾。"
+     }
+    }
+   ]
+  },
+  "clm.srm.04.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community 對應偏離：原文是祈求自由參訪並管理已分離的聖所，是對特定聖所的祈願。",
+     "suggestion_zh": "改用 proposed 概念（如聖所的參訪與管理），或少放此概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.srm.05.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "五種獨立的行為（按揉經床腳、磨鼻、床下放水、造像、向畫像叩首）合為一筆，違反「清單要拆」。向畫像叩首與造像另與偶像崇拜概念相關。",
+     "suggestion_zh": "拆為數筆，至少把造像與向畫像叩首分出並補 worship.idolatry 類概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "造像（clm.srm.05.ad）與向畫像叩首（clm.srm.05.ae）拆出另立，立場 worship.idolatry condemn。按揉經床腳、磨鼻按揉牆壁臺座、經座下放水三項同屬對經床／牆壁的身體性敬奉動作，原文以「ਇਹੋ ਜਿਹੇ ਕਰਮ」一併判斷，仍合為一筆並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.05.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「展置前先作阿爾達斯」與「展置時取一首經詩為訓示」是兩個獨立原則。",
+     "suggestion_zh": "拆為兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：拆為兩筆。本筆只留展置前作阿爾達斯（worship.prayer require），取經詩訓示另立 clm.srm.05.af（worship.scripture require）。"
+     }
+    }
+   ]
+  },
+  "clm.srm.05.q": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「起立是為表達尊敬」僅是 ਸਨਮਾਨ ਲਈ 的重述，近似重述主張本身。",
+     "suggestion_zh": "可刪除，併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「為表尊敬」是 ਸਨਮਾਨ ਲਈ 的重述。已刪除 justification，併入 principle。"
+     }
+    }
+   ]
+  },
+  "clm.srm.05.s": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 proposed「宗教儀式的合規性」配 require，與其他筆（condemn／prohibit）標籤語意不一致；繞行方向是儀式規定。",
+     "suggestion_zh": "改用更貼近的概念標籤，例如「儀式動作的規定」。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（proposed 標籤同時用於 05.g、05.j、05.m，需統一處理）。"
+     }
+    }
+   ]
+  },
+  "clm.srm.05.t": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "同一筆混合「不分國籍宗教種姓皆可進入」的允許與「不得攜帶菸草等禁物」的禁止，後者被壓成 scope 條件，也沒有任何煙草／迷幻物質概念。",
+     "suggestion_zh": "拆出一筆「不得攜帶菸草等錫克教所禁之物入堂」（含 consumption 類概念），原筆只留允許。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本筆只留「不分國籍、宗教、種姓皆可入堂」的允許。「不應攜帶菸草等禁物」另立 clm.srm.05.ag（action_prohibition，consumption.drugs_tobacco prohibit），並註明英譯多出 intoxicants。"
+     }
+    }
+   ]
+  },
+  "clm.srm.06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是「只可」唱誦指定作品，屬限制；stance 用 worship.scripture permit，方向未表達排他性。",
+     "suggestion_zh": "加註限制性質，或改用較貼近的概念並以 known_issues_zh 說明排他。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues_zh 註明原文「ਕੇਵਲ」（只）是排他的限制，permit 只表達允許的一面。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "srm.04",
+    "what_zh": "阿爾達斯禱詞中讚許典範者的德行（分享所得、開設共食、見過失而不計較、為信仰犧牲仍不棄教），claim g 只籠統寫「所列典範」，這些價值未獨立抽出。",
+    "quote": "ਜਿਹਨਾਂ ਨਾਮ ਜਪਿਆ, ਵੰਡ ਛਕਿਆ, ਦੇਗ ਚਲਾਈ, ਤੇਗ ਵਾਹੀ, ਦੇਖ ਕੇ ਅਣਡਿੱਠ ਕੀਤਾ",
+    "batch": "rehat-maryada.b002"
+   },
+   {
+    "segment_id": "srm.04",
+    "what_zh": "禱詞中祈求寬恕錯漏，及祈願成就眾人之事。",
+    "quote": "ਅੱਖਰ ਵਾਧਾ-ਘਾਟਾ, ਭੁੱਲ-ਚੁੱਕ ਮਾਫ਼ ਕਰਨੀ। ਸਰਬੱਤ ਦੇ ਕਾਰਜ ਰਾਸ ਕਰਨੇ।",
+    "batch": "rehat-maryada.b002"
+   },
+   {
+    "segment_id": "srm.24.p02",
+    "what_zh": "入教訓示要求受甘露者捨棄先前的家系、職業、種姓、出身、國別、宗教觀念而成為純一的卡爾薩，並互為宗教兄弟。篩選備註把整段身分宣告排除，但這些句子含有放下種姓等身分區分的規範含義（與第 21 條古魯廚房不分種姓相呼應），建議至少抽一筆（可標 interpretive）。",
+    "quote": "ਪਿਛਲੀ ਜ਼ਾਤ-ਪਾਤ, ਜਨਮ, ਦੇਸ਼, ਮਜ਼੍ਹਬ ਦਾ ਖ਼ਿਆਲ ਤਕ ਛੱਡ ਕੇ ਨਿਰੋਲ ਖਾਲਸਾ ਬਣ ਗਏ ਹੋ",
+    "batch": "rehat-maryada.b005"
+   }
+  ],
+  "clm.srm.08.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "旁遮普文為「ਚੰਗਾ ਤਾਂ ਇਹ ਹੈ」（好的是…／宜於），英譯 'It is desirable'，只是期望性的勸告；標 moderate 超出文本給的分量。",
+     "suggestion_zh": "改為 weak，或 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「ਚੰਗਾ ਤਾਂ ਇਹ ਹੈ」只是期望性勸告。強度改為 weak，並在 note_zh 註明原文用語。"
+     }
+    }
+   ]
+  },
+  "clm.srm.12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "旁遮普文只說依規定製備的聖供甜食「ਪ੍ਰਵਾਨ ਹੋਵੇਗਾ」（將被接受），沒有「只有」；英譯卻寫 'Only the sacred pudding … shall be acceptable'。主張依旁遮普文寫成許可，合理，但英譯的排他意思被略去而未註明。",
+     "suggestion_zh": "在 known_issues_zh 註明英譯有「only」而旁遮普文無，排他意味只見於譯文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：旁遮普文沒有「只有」。在 known_issues_zh 註明英譯的「only」帶有排他意思，這層意思只見於譯文。"
+     }
+    }
+   ]
+  },
+  "clm.srm.16.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "一筆把約三十項儀俗（種姓與不可接觸、咒術、擇時星相、祭祖、火祭、齋日、偶像崇拜等）併為一筆，立場只用 proposed:信受被否定的儀俗；清單中已有 worship.divination、worship.idolatry、social.caste 等概念，查詢『錫克教是否否定種姓／占卜／偶像』時查不到。「剃髮」原文為 bhadan（父母死時剃頭），概括成「剃髮」可能誤導；「sikha-sut」（頂髻與聖線）未明確。",
+     "suggestion_zh": "依概念拆成數筆（種姓／不可接觸、占卜咒術與擇時、祭祖喪祭、齋日、偶像與墓塔崇拜等），或至少把 stances 換成既有概念；『剃髮』改為『父母死時剃髮（bhadan）』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：依抽取規範 3.2（清單要拆），把整串儀俗依概念分成七筆：16.e 改為只談種姓與不可接觸（social.caste）；新增 16.af 咒術、徵兆、擇時與星相（worship.divination＋proposed:咒術與符咒）、16.ag 祭祖與喪祭儀俗（death.ancestor_rites／funeral／mourning）、16.ah 火供、獻祭與奠水（worship.sacrifice）、16.ai 頂髻、聖線、額記與念珠（proposed:宗教標記與聖物的佩戴）、16.aj 特定日子的齋戒（consumption.fasting、worship.holy_days）、16.ak 墳墓、紀念處與偶像（worship.idolatry＋proposed:墳墓與紀念處的崇敬）。「剃髮」改寫為「父母去世時剃頭（ਭੱਦਣ）」，並引用英譯的說明為證；sikha-sut 寫明為頂上留髻與佩戴聖線。"
+     }
+    }
+   ]
+  },
+  "clm.srm.16.v": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說把窮人的口當作古魯的奉獻箱（ਗੋਲਕ），〔〕內的「以餵養窮人作奉獻」是整理者的解讀；放進 principle 雖有標示，但讀者會以為是原文的行為指示。",
+     "suggestion_zh": "principle 只轉述比喻本身，解讀留在 known_issues_zh；或把解讀移出 statement。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：〔〕只用於補出原文省略的字，不應放解讀。principle 只轉述比喻；「餵養窮人即奉獻」的解讀移到 known_issues_zh，並標明是整理者的解讀。"
+     }
+    }
+   ]
+  },
+  "clm.srm.16.z": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是偈句：『視他人女為女、他人妻為母、只與己妻有性關係者，才是守準則的辛格』，是對『守準則者』的界定；抽取寫成純義務且 stance 為 sexuality.adultery require，語氣比文本強，也略去「唯其如此才是…」的界定性。",
+     "suggestion_zh": "claim_type 改為 virtue_or_character 或加註其界定性，principle 保留『惟如此者為守準則的辛格』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：偈句以「這樣的人才是守準則的辛格」界定理想的守準則者。claim_type 改為 virtue_or_character，principle 保留這個界定句；後半對女性的要求句照原文保留。原立場 sexuality.adultery require 方向顛倒，改為 sexuality.marital_relations define、sexuality.adultery condemn、family.spouses require，並在 known_issues_zh 說明對通姦的否定是從原文推出的。"
+     }
+    }
+   ]
+  },
+  "clm.srm.17.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.dietary_laws 的 prohibit 會被讀成『禁止飲食規定』；本款禁止的是對出生帶來飲食污染（sūtak）的迷信。strength 標 strong 缺文本依據（原文僅「ਨਹੀਂ ਕਰਨਾ」，無分級）。",
+     "suggestion_zh": "立場改用較貼切的概念（如 proposed:出生污染觀念）；strength 改 unspecified 或 moderate。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度：原文「ਨਹੀਂ ਕਰਨਾ」是未分級的一般指令句，strong 沒有依據，改為 moderate（與本批其他未分級指令句一致）。立場：概念要改成 worship.purity、proposed: 或保留 consumption.dietary_laws 需要斟酌，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.srm.18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文「不考慮種姓、宗族」是排除種姓考量；social.caste 標 require 方向易讀成要求種姓，sexuality.marriage 標 require 也不貼切（原文談的是婚配時不論種姓）。",
+     "suggestion_zh": "social.caste 改用 prohibit／discourage（不以種姓為擇偶考量），或僅保留與文本方向一致的立場；marriage 立場可省略或改為 define。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "social.caste 由 require 改為 prohibit：原文要求婚配不考慮種姓、宗族，方向是排除種姓考量。sexuality.marriage require 保留：本批所有婚配規範都以它標示，原文也是以 ਚਾਹੀਏ 要求婚配的方式；define 只用於界定德目，不適用。"
+     }
+    }
+   ]
+  },
+  "clm.srm.18.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「繫帶（ਗਾਨਾ）」不精確：英譯為手腕上的紅線帶；「ਸਿਹਰਾ」為面飾、「ਮੁਕਟ」為冠。",
+     "suggestion_zh": "將 ਗਾਨਾ 譯為「腕上繫線」或附英譯說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "ਗਾਨਾ 改譯為「腕線」，並附英譯引文 red thread band round the wrist；在 support 註明形制依英譯，旁遮普文未寫顏色與部位。標題同步改。"
+     }
+    }
+   ]
+  },
+  "clm.srm.18.an": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「迴避〔女兒家的〕食物被視為迷信」是對行為的定性（原文 ਅੰਨ ਨਾ ਖਾਣਾ ਸਭ ਭਰਮ ਹੈ），屬重述主張，不是理由；與「古魯結為一體」並列為理由不精確。",
+     "suggestion_zh": "把『不吃是迷信』併入 principle 或 known_issues_zh，justifications 只留『古魯使兩家結為一體』與『賜予卡爾薩吃與請人吃』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「ਅੰਨ ਨਾ ਖਾਣਾ ਸਭ ਭਰਮ ਹੈ」是對行為的定性，不是理由，已移入 principle；justifications 只留「古魯使兩家親屬結為一體」與「賜予卡爾薩吃與請人吃」。"
+     }
+    }
+   ]
+  },
+  "clm.srm.18.ap": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「ਪੁਨਰ ਵਿਆਹ ਦੀ ਵੀ ਇਹੋ ਰੀਤ ਹੈ」是說再婚的儀式同樣是阿南德禮（英譯 may be solemnized），語氣偏描述／允許；抽取寫成「應採用」並標 require、moderate，稍強。",
+     "suggestion_zh": "改寫為「再婚的儀式與阿南德婚禮相同」，claim_type 改為 permission 或 constitutive_rule，強度 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "旁遮普文「ਪੁਨਰ ਵਿਆਹ ਦੀ ਵੀ ਇਹੋ ਰੀਤ ਹੈ」是陳述句，改寫為「再婚的儀式也與阿南德婚禮相同」；類型改 constitutive_rule、立場改 sexuality.marriage define、強度改 unspecified；英譯 may 的允許語氣記入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.srm.18.aq": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文「ਨਹੀਂ ਕਰਨਾ ਚਾਹੀਏ」與同條 18.a 的「ਚਾਹੀਏ」處理不一致：18.a 標 action_obligation，此處標 recommendation／discourage。「一般情況」是原文條件，但語氣並非勸告而是『不應』。",
+     "suggestion_zh": "統一 ਚਾਹੀਏ 句的類型；可維持 prohibit 加條件「一般情況」，或兩處都用 recommendation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本批其他 ਚਾਹੀਏ 句（18.a、18.c、18.h、19.f、20.a 等）都作規範句處理，本筆比照統一：類型改 action_prohibition、立場改 sexuality.polygamy prohibit、措辭改「不應」，強度維持 moderate，「一般情況」保留為條件並在 known_issues_zh 註明原文未說明例外。"
+     }
+    }
+   ]
+  },
+  "clm.srm.19.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文僅說火化時間不必考慮晝夜；標 prohibit／strong 超出文本分量。",
+     "suggestion_zh": "strength 改 unspecified，立場可用 discourage。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度由 strong 改為 moderate：原文「ਭਰਮ ਨਹੀਂ ਕਰਨਾ」是未分級的指令句。不改為 discourage：原文是指令（不要抱持迷信），不是勸告。death.funeral 這個概念是否貼切，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.srm.19.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "一筆合併抬往火葬場、架柴、點火、會眾唱頌、誦 Kirtan Sohila、祈禱等多個獨立步驟，不易單獨閱讀。",
+     "suggestion_zh": "可依儀式階段拆為兩三筆（送殯、點火、結束誦禱）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依儀式階段拆為三筆（與本批婚禮、命名儀式的拆法一致）：19.j 送殯（送別祈禱、抬往火化場、沿途誦離欲聖歌）；新增 19.z 架柴、付火祈禱、點火、會眾唱頌；新增 19.aa 火旺後誦《吉爾坦索希拉》、祈禱而返。"
+     }
+    }
+   ]
+  },
+  "clm.srm.19.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文先寫在家或鄰近谷德瓦拉設經誦讀，並誦《阿南德薩希卜》六節、行阿爾達斯，『ਅਰਦਾਸਾ ਦਸਵੇਂ ਦਿਨ ਹੋਵੇ』；抽取把阿南德薩希卜也放到第十日，語序有歧義而未在 known_issues 說明。",
+     "suggestion_zh": "在 known_issues_zh 註明此處語序可有兩種讀法，或把阿南德薩希卜的時間寫得與原文一樣模糊。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改照原文語序（「誦《阿南德薩希卜》六節後的阿爾達斯祈禱，在第十日舉行」），不再明說《阿南德薩希卜》在第十日；known_issues_zh 註明旁遮普文與英譯的兩種讀法。"
+     }
+    }
+   ]
+  },
+  "clm.srm.20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文是描述各儀式的必要構成（essential components），並無強度分級，標 strong 缺依據；claim_type 也較像 constitutive_rule。",
+     "suggestion_zh": "strength 改 unspecified，claim_type 可改 constitutive_rule。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文「ਜ਼ਰੂਰੀ ਅੰਗ」說的是一切儀式的必要構成，類型改 constitutive_rule，強度改 unspecified（「必要」不是約束分級，已在 strength.note_zh 說明）。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文英譯與 XXIV.b 都說這六位是「baptised（受甘露）」的錫克教徒（tiār-bar-tiār，XXIII.a 界定為已受甘露者），中文只寫「準備周全」，漏掉已受甘露這項資格。",
+     "suggestion_zh": "改為「已受甘露、準備周全的錫克教徒至少六位」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「已受甘露、裝備齊全（tiār-bar-tiār）的錫克教徒」，補英譯 committed baptised 為證據，known_issues_zh 說明字面義與英譯。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "XXIV.e 只說「ਕੁਰਹਿਤ ਕਰਨ ਕਰਕੇ」（因犯過失／aberration）；「重大違規」是把 XXIV.p 四項 kurahit 的概念讀進來。",
+     "suggestion_zh": "改為「因犯 kurahit 而須重新受甘露者」，不加「重大」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 本已寫 kurahit；「重大」出現在原則，已刪去並改為「因犯 kurahit」，addressees 與 population 同步，known_issues_zh 註明本條未列舉 kurahit。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此句是講解者向申請者說明「錫克教倡導」什麼（advocates），屬教義說明；寫成 action_obligation 加 strong 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation，強度 unspecified，並在 known_issues_zh 說明這是入教前講解的內容。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本句是入教前講解「錫克教所教導的」（ਦੱਸੀ ਹੈ）；類型改為 ideal_or_exhortation、強度 unspecified、立場隨之改為 recommend，addressees 改為求受甘露者，known_issues_zh 說明並指向 p02.b 的明確禁止。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.q": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.s": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.t": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.u": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.v": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.x": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.y": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p01.z": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文「ਉਪਾਸ਼ਨਾ ਨਹੀਂ ਕਰਨੀ」是禁止敬拜其他神、化身、先知，類型寫 action_obligation、立場只標 worship.one_god require，方向與原文的禁止語氣不完全對應。",
+     "suggestion_zh": "改為 action_prohibition，並加 worship.idolatry 之外視清單的合適概念；或保留 one_god 並同時標 prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文為否定命令（ਨਹੀਂ ਕਰਨੀ）；類型改為 action_prohibition，保留 worship.one_god require 並加 worship.idolatry prohibit，known_issues_zh 註明對象是神祇、化身、先知而不限於偶像。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「ਮੁਕਤੀ ਦਾਤਾ ਨਹੀਂ ਮੰਨਣਾ」是不得認他者為救主的禁止，類型 action_obligation 與立場 worship.devotion require 方向偏離原文的否定形式。",
+     "suggestion_zh": "改為 action_prohibition（立場 prohibit）或在原則中保留否定語氣並說明立場取捨。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "採驗證者的第二個選項：原則已保留否定語氣，於 known_issues_zh 說明立場取捨；類型未改為 action_prohibition，因規範內容是只以十古魯及聖言為解脫施予者，清單沒有可標 prohibit 的貼切概念，改類型會造成類型與立場不一致。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「劍長不設限、短褲可用任何布料」出自腳註，是規格上的不設限，不是對「須具五標誌」的例外；放在 exceptions 會讓讀者以為是豁免條款。",
+     "suggestion_zh": "移到 principle 或 known_issues_zh 作規格說明，exceptions 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "腳註的劍長不設限、短褲可用任何布料是規格說明而非豁免；移入原則（補劍長腳註為證據），exceptions 清空。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.t": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "中文「背離守則者」對應原文 ਪਤਿਤ（patit，英譯 the fallen Sikhs），一般指剪髮等墮落的錫克教徒；「背離守則者」較籠統，且與 q.7 的「違犯守則」混淆。",
+     "suggestion_zh": "改為「未受甘露者或墮落者（patit）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「背離守則者」改為 ਪਤਿਤ 的直譯「墮落者（patit）」，known_issues_zh 註明英譯 the fallen Sikhs 且本批未界定範圍。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.z": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.aa": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.24.p02.ac": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只用「ਹੋਵੇ／should」之類的儀式程序語氣，沒有給出強度分級或罪名；標 strong 是抽取者的判斷，不是文本給的分量。",
+     "suggestion_zh": "改為 unspecified（或 moderate 並說明），native_label 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "儀式步驟只用祈使語氣，原文未給分級或違反後果；強度改為 unspecified，native_label 留空，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但原文只是「應」（should）式的程序規定，沒有罪名、分量或「無例外」之類的線索；準則指引要求分量須由文本或傳統給出。",
+     "suggestion_zh": "改為 unspecified（或與同段 c/d/e 的 moderate 一致，並說明依據）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文「ਆਪਣੀ ਭੁੱਲ ਮੰਨੇ」只是「應」的語氣，沒有分量線索；strength 改為 moderate，與同條以「ਚਾਹੀਦਾ」（應）規定的 c–e 一致，並在 note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.srm.25.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但原文只是「應」（should）式的程序規定，沒有罪名、分量或「無例外」之類的線索；準則指引要求分量須由文本或傳統給出。",
+     "suggestion_zh": "改為 unspecified（或與同段 c/d/e 的 moderate 一致，並說明依據）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文「ਪੰਜ ਪਿਆਰੇ ਚੁਣੇ ਜਾਣ」為「應」的語氣，無分量線索；strength 改為 moderate，與 c–e 一致。"
+     }
+    }
+   ]
+  },
+  "clm.srm.25.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但原文只是「應」（should）式的程序規定，沒有罪名、分量或「無例外」之類的線索；準則指引要求分量須由文本或傳統給出。",
+     "suggestion_zh": "改為 unspecified（或與同段 c/d/e 的 moderate 一致，並說明依據）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文「ਅੰਤ ਸੋਧ ਦੀ ਅਰਦਾਸ ਹੋਵੇ」為「應」的語氣，無分量線索；strength 改為 moderate，與 c–e 一致。"
+     }
+    }
+   ]
+  },
+  "clm.srm.26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但原文只是「應」（should）式的程序規定，沒有罪名、分量或「無例外」之類的線索；準則指引要求分量須由文本或傳統給出。",
+     "suggestion_zh": "改為 unspecified（或與同段 c/d/e 的 moderate 一致，並說明依據）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本條是限定古魯決議事項範圍的構成性規定，「ਕੇਵਲ…ਹੀ」只限定範圍，不表示分量；strength 改為 unspecified（與 27.a 一致）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community 標 require 是勉強的對應：本條界定古魯決議（Gurmatā）與普通決議（matā）的事項範圍，並未要求會眾履行某項義務。",
+     "suggestion_zh": "可保留為最接近的概念但改用 define，或使用 proposed: 概念（如教團決議的權限）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（define 的邊界說明只用於界定德目或義務，改用 define 或另提 proposed: 概念都需斟酌，本次不改。）"
+     }
+    }
+   ]
+  },
+  "clm.srm.26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但原文只是「應」（should）式的程序規定，沒有罪名、分量或「無例外」之類的線索；準則指引要求分量須由文本或傳統給出。",
+     "suggestion_zh": "改為 unspecified（或與同段 c/d/e 的 moderate 一致，並說明依據）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本條限定誰有權制定古魯決議，屬構成性規定，文本無分量線索；strength 改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 26.a：require 方向偏強，原文是限定誰有權制定決議。",
+     "suggestion_zh": "改為 define，或用 proposed: 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  }
+ }
+}

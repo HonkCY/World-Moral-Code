@@ -1854,19 +1854,25 @@
    },
    "justifications": [
     {
-     "statement_zh": "按本段對經文字面義的說明，不離殿是為了不褻瀆。",
+     "kind": "other",
+     "statement_zh": "按本段所說的經文字面義（פשט），「不褻瀆」（לא יחלל）是前述「不得離殿」禁令的理由：不離殿，因「不褻瀆」。此說是就論大祭司的經文「ומן המקדש לא יצא」而發；本段說該節是同一禁令在大祭司身上的重述。",
      "support": {
-      "status": "interpretive",
+      "status": "contested",
       "layer": "translation",
       "evidence": [
        {
         "segment_id": "sefer-hamitzvot.neg165",
         "role": "translation",
         "quote": "ופשט הכתוב כי אמרו לא יחלל טעם לאזהרה הקודמת שהוא לא יצא כי לא יחלל."
+       },
+       {
+        "segment_id": "sefer-hamitzvot.neg165",
+        "role": "translation",
+        "quote": "ונכפלה אזהרה זאת גם כן בכהן גדול ואמר ומן המקדש לא יצא."
        }
-      ]
-     },
-     "kind": "other"
+      ],
+      "note_zh": "「כי לא יחלל」可讀為「以免褻瀆」，也可承上讀為「因其供職不致被褻瀆」；本段未明言，見 known_issues_zh。"
+     }
     }
    ],
    "claimed_consequences": [
@@ -1912,7 +1918,7 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "本段另將「不褻瀆」讀為初喪的大祭司供職不致失效的否定陳述，而非另一禁令；隨後又保留字面義中它作為不離殿理由的讀法。"
+    "本段先將「不褻瀆」（ולא יחלל）讀為否定陳述而非另一禁令：大祭司即使初喪，其供職也不成為俗（חולין）；接著說按經文字面義，它是「不離殿」禁令的理由。「כי לא יחלל」可讀為「〔不離殿，〕以免褻瀆」，也可承上讀為「〔不離殿，〕因其供職不致被褻瀆」；本段未明言取哪一種，所附英譯取前者。"
    ],
    "stances": [
     {
@@ -1950,12 +1956,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b031",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：理由限定為本段所說字面義並改用 other；另記否定陳述的讀法，喪事不解除禁令的註記移至相關主張。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：理由改為貼近原句的轉述並標 contested，註明是就大祭司經文而發，兩種因果讀法並列於 known_issues_zh。"
     }
    }
   },
@@ -2093,7 +2099,29 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "普通祭司處於初喪而未離殿、仍供職，即褻瀆（חלל）〔其供職〕；本段以此與大祭司初喪供職「其供職不成為俗（חולין）」對照。",
+     "support": {
+      "status": "interpretive",
+      "layer": "translation",
+      "evidence": [
+       {
+        "segment_id": "sefer-hamitzvot.neg165",
+        "role": "translation",
+        "quote": "וכן פירשו ומן המקדש לא יצא הא אחר אם לא יצא ועבר חלל, רוצה לומר כהן הדיוט"
+       },
+       {
+        "segment_id": "sefer-hamitzvot.neg165",
+        "role": "translation",
+        "quote": "לומר שלא תהיה עבודתו חולין ואע\"פ שהוא אונן."
+       }
+      ]
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "普通祭司",
     "conditions_zh": "處於初喪狀態時。",
@@ -2150,12 +2178,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b031",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：將不同對象的大祭司初喪供職許可移為本段新主張 f。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列普通祭司初喪供職即褻瀆〔其供職〕的後果，附於本筆，不另拆主張。"
     }
    }
   },
@@ -2762,5 +2790,5 @@
   }
  ],
  "notes_zh": "依批次所收希伯來文譯本抽取；全部證據使用 translation 層。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

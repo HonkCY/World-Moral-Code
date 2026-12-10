@@ -1,0 +1,351 @@
+{
+ "batch_id": "luther-small-catechism.b003",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/luther-small-catechism/luther-small-catechism.b003.json",
+ "summary_zh": "整體忠實，引文與原文相符，理由、後果與例外大多有文本依據，沒有發現捏造要素或意思相反的主張；職分表各條拆分適當。共 10 筆有次要問題，集中在概念對應邊界（right_view、devotion、gratitude）、claim_type 與原句正負不一致、5.1.b 的後果漏了「信」的條件，以及 duties.03.b 把理由句另立為許可。沒有漏掉的主張，篩選正確。",
+ "claims": [
+  {
+   "claim_id": "clm.luther-sc.conf.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.conf.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.5.1.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.5.1.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果寫成基督徒領受即得赦免、生命和救恩，但 5.3、5.4 說得到這些的是「相信這些話」的人（wer denselbigen Worten glaubt, der hat…），不信者不配。此處沒有帶出信的條件；且「成就這些的不是吃喝本身，而是這些話」是機制說明，不是後果。",
+     "suggestion_zh": "在後果中加上「對相信這些話的人」的條件，並把機制說明移到 known_issues_zh 或 assumptions。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.5.4.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 的邊界說明排除「勸人生信解、去疑」；本筆講的是相信聖餐設立之話、不疑（Wer aber diesen Worten nicht glaubt, oder zweifelt），較貼近信解而非對神的虔信皈依。",
+     "suggestion_zh": "改用 knowledge.right_view 或 proposed:信靠聖言，或少放此概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.1.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.1.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.1.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.2.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.2.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.3.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.3.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.3.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances/speech_act",
+     "severity": "minor",
+     "problem_zh": "原文只描述「憂慮與貪婪妨礙飽足」，並未勸人避免；抽取者已在 known_issues_zh 說明，但仍標 mind.greed discourage 並略去 care（憂慮）。作為對詩句的註解，是否算本書的規範主張有疑。",
+     "suggestion_zh": "維持 virtue_or_character 但把立場改為較弱的描述性處理，或註明僅是注解性描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.prayers.4.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "飯後誦詞與短禱的主旨是感謝神的一切恩惠（for all Thy benefits），但立場只有 worship.prayer，漏了 relationships.gratitude。",
+     "suggestion_zh": "加上 relationships.gratitude require。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "「husband of one wife」本段沒有解釋，抽取者自己註明有多種讀法（undeterminable），卻把類型標成 action_prohibition 並固定立場為 sexuality.polygamy prohibit；原句是正面條件，禁止多妻只是其中一種讀法。",
+     "suggestion_zh": "claim_type 改為 virtue_or_character 或 action_obligation，立場以較保守方式處理，或標 contested 並在 alternatives 列出各讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 的定義是正見（sammā-diṭṭhi）、正確信念；本筆講監督堅守所受之道、以純正教義勸勉與駁倒反對者，對應不夠貼切。",
+     "suggestion_zh": "只留 knowledge.teaching，或改用 proposed:堅守純正教義。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.02.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.02.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「當得糧的給他納糧，當得稅的給他上稅」套用和合本用語；英文為 tribute 與 custom（關稅、通行稅），「納糧」可能讓讀者誤會是繳實物糧食。",
+     "suggestion_zh": "改為「當納貢稅的納貢稅，當納關稅的納關稅」之類較中性的說法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.04.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.04.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "principle 說為眾人和君王、在位者代禱，scope.addressees_zh 卻寫「百姓（對官長）」，與 population 欄所說「對象經文未明說」不一致；1 Tim 2:1 的勸勉並未限於百姓。",
+     "suggestion_zh": "scope.addressees_zh 改為對象未明說（本書列在百姓職分之下）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.05.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.05.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.06.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.07.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.08.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.08.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.09.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.10.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.11.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.11.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.12.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.12.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.13.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.13.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.13.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.i",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "principle 是「不可是初入教的人（not a novice）」，屬否定條件，claim_type 卻標 action_obligation，並以 work.professional_duty require 標立場。",
+     "suggestion_zh": "claim_type 改為 action_prohibition（或與其他資格條件一致處理）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.01.j",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luther-sc.duties.03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/claim_type",
+     "severity": "minor",
+     "problem_zh": "這句在 Rom 13:4 中是順服的理由（原文 For he beareth not the sword in vain），已作為 duties.03.a 的 justification；另立 permission 並標 justice.punishment permit，是把描述掌權者角色的句子讀成對刑罰的許可，帶有解讀，且與 03.a 的理由重複。",
+     "suggestion_zh": "改標 interpretive 並在 known_issues_zh 清楚說明這是整理者的讀法，或刪去並保留於 03.a 的理由中。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

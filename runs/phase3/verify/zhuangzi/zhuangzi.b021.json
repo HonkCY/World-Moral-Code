@@ -1,0 +1,141 @@
+{
+ "batch_id": "zhuangzi.b021",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "summary_zh": "整體忠實，未見捏造；原文主張多數標示得宜。主要問題：05.05.d 把疑似成玄英「疏」的文字當成郭象注並把兩個不相干的注句併成一筆；05.05.a 的概念對應過度；05.05 對「知爲孽、約爲膠、德爲接、工爲商」的價值判斷未在主張中呈現。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.05.05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 的邊界是「德目總體或一德為眾德之根本」；此處「德有所長，形有所忘」談德與形貌的相對輕重，不是談德目總體。",
+     "suggestion_zh": "改用 proposed: 標籤或 self.cultivation 以外更貼切者；或去掉概念對應。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「此謂誠忘」只是對「忘其所不忘」的定性，譯成「才是真正的遺忘」可，但整筆其實是描述性斷語；title「重德而忘形」把描述寫成勸勉意味。",
+     "suggestion_zh": "title 改為較中性者，如「德長則形可忘」；claim_type 需有比較時才用 value_ranking，可在 known_issues_zh 註明此為描述性語句。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.05.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「旣受食於天，又惡用人？」同時被用作主張的證據與理由，是重述主張本身（4.1 第 2 類），且「天鬻／天食」（四者，天鬻也）的界定未納入。",
+     "suggestion_zh": "justification 刪去或改引「四者，天鬻也。天鬻者，天食也。」作為受養於天的依據，並將其併入 principle。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「聖人有所遊，而知爲孽，約爲膠，德爲接，工爲商」（聖人視智、約束、德〔應接〕、技巧為禍孽、膠、接應、商賈）是本段關鍵的價值判斷，principle 只寫了四個「不」。",
+     "suggestion_zh": "principle 補寫聖人把知、約、德、工視為人為之物，或另立一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.05.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「使是非不得加於其身」的「使」帶有主動作為，原文「故是非不得於身」只是結果；known_issues 已承認有兩讀，principle 卻已選定一讀。",
+     "suggestion_zh": "改為較字面的「因無人之情，是非不得〔近／著〕於其身」，並保留兩讀於 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.05.d",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "reading/speech_act",
+     "severity": "major",
+     "problem_zh": "第一條詮釋紀錄所引「疏稟之自然，其理己足。則雖沉思以免難……」以「疏」字起首，形式上是成玄英疏而非郭象注（郭注僅「言自然而稟之」）。把它當作郭象的讀法、社群 ic-guoxiang，歸屬可能有誤。",
+     "suggestion_zh": "核對來源；若確為成玄英疏，則改 interpreter／community 與 speaker_zh，或只依郭象注句（「此四者自然相生，其理已具」「自然已具。故聖人無所用其己也」）重寫。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆併了兩個不同的注句：「任之而自至」（對應四者天食）與「無情，故浩然無不任」（對應無人之情）。後者其實是對 05.05.c 的注，兩者不是同一原則。",
+     "suggestion_zh": "拆為兩筆，或僅留與主題相符者；「無情者能浩然無所不任」是描述，不是規範。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope.support 的 status 為 undetermined，卻附有 evidence。",
+     "suggestion_zh": "evidence 清空，或把 status 改為與內容相符者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.06.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「道與之貌，天與之形，无以好惡內傷其身」只是連續陳述，原文並未以「故／因」連結前後；把前半寫成「無情」的理由並標 explicit，是補出的因果。",
+     "suggestion_zh": "status 改 interpretive，或把前半移入 known_issues_zh／假設，不當作明說的理由。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "定義句談的是「人」，addressees_zh 只填「惠子」，而 population 標 all_people，兩者不一致。",
+     "suggestion_zh": "addressees_zh 寫「惠子（對話對象）；定義對人而言」，並在 known_issues_zh 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.06.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文「天選子之形，子以堅白鳴」含有「天賦予形體而你卻以堅白爭鳴」的責備語氣，principle 只轉述為「以堅白之辯鳴說」，責備的依據（天選其形）沒有出現，雖可能是修辭而非理由。",
+     "suggestion_zh": "在 known_issues_zh 提及「天選子之形」的對比，或視為理由並標 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.06.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.05.06.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「宜」是補上的規範語氣；郭象原句是「不休於性分則外，不止於自生之極則勞」的描述，並未明說應當。",
+     "suggestion_zh": "statement_zh 以〔〕標明「宜」是補字，或改為描述句。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「是有情者自困也」是對情況的定性，與「精神外馳、精氣勞困」同義，並非另一個後果。",
+     "suggestion_zh": "consequence 只寫「精神外馳、精氣勞困」，並把「自困」放在 principle 或 known_issues_zh。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.05.05",
+   "what_zh": "聖人視智、約束、德〔應接〕、技巧為孽、膠、接、商的價值判斷（對人為造作的貶抑），在 05.05.b 的 principle 中未呈現。",
+   "quote": "故聖人有所遊，而知爲孽，約爲膠，德爲接，工爲商。"
+  }
+ ],
+ "screening": []
+}

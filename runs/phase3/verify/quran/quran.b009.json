@@ -1,0 +1,267 @@
+{
+ "batch_id": "quran.b009",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "summary_zh": "整體忠實，引文與理由大致可靠，未見捏造的後果或理由。主要問題：r14.a 把「降示期間詢問可得揭示」誤放為違犯的後果（major）；數筆有概念選擇、population 標籤與 strength 的小問題；r13.a 把「寬免過去」當成例外。未發現重要的漏抽規範內容。",
+ "claims": [
+  {
+   "claim_id": "clm.quran.005.r13.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「عَفَا ٱللَّهُ عَمَّا سَلَفَ」是真主寬免過去已發生之事，並非對禁令的例外條件。",
+     "suggestion_zh": "改記為 claimed_consequences（寬免過去）或 known_issues_zh，不放 exceptions。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張談的是受戒（ihram）期間的限制，但只標 life.killing_animals，漏了 worship.pilgrimage。",
+     "suggestion_zh": "加入 worship.pilgrimage。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 無 native_label，文本只給補償與報復警告，分量是抽取者推斷。",
+     "suggestion_zh": "改 unspecified 並在 note_zh 說明有補償條款，或補上傳統分類名。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r13.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「مَتَـٰعًا لَّكُمْ وَلِلسَّيَّارَةِ」是「供享用之物」，kind=self_interest 並非文本的理由類型。",
+     "suggestion_zh": "改為 other 或移入 principle。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "此許可在 5:96 與「受戒期間禁陸獵」對照而出現，conditions 為 null 會讓人誤以為與受戒無關。",
+     "suggestion_zh": "在 conditions_zh 寫明對照於受戒期間的陸上狩獵禁令。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r13.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「有理智的人也受到此勸誡」把呼告對象（يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ）寫成「也受到」，語意含糊；主張合併 5:96 與 5:100 兩處，未在 known_issues 說明。",
+     "suggestion_zh": "principle 改為「應敬畏真主」，將 O men of understanding 放入 addressees。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 無文本分量線索，「或可成功」（la'allakum）語氣偏勸勉。",
+     "suggestion_zh": "改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r13.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.quran.005.r13.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "以 clergy 標「使者」並不貼切；使者在此是啟示的傳達者，非聖職者。",
+     "suggestion_zh": "改用更貼切的標籤或僅用 zh 說明。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "經文是限定使者的職責範圍（只傳達），標 community.proselytizing require 略強。",
+     "suggestion_zh": "可改為 define 或不標概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r13.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「لَا يَسْتَوِى」是兩者不等同的判斷，並未比較高下；value_ranking／rank 依規範只用在原文真的比較高下時。",
+     "suggestion_zh": "改 ideal_or_exhortation 或 virtue_or_character，stance 用 define 或 proposed 概念配 praise/condemn。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r14.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「若在古蘭降示時詢問，它們會被揭示給你們」是對禁令的限定條件（降示期間詢問可得答覆），不是違犯的後果，direction=if_violated 錯誤，且在原文中屬另一條件。",
+     "suggestion_zh": "移出 claimed_consequences，改入 scope.conditions_zh 或 exceptions，或寫入 known_issues_zh。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "5:102「先前有一群人問過後不信」與 5:101 之間沒有明確的因果連結詞，寫成 justification 是推論。",
+     "suggestion_zh": "改入 known_issues_zh，或標明為語境並維持 interpretive。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「عفا الله عنها」顯示語氣不重，strong 無依據。",
+     "suggestion_zh": "改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r14.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 adherents，但對象是捏造規制的不信者。",
+     "suggestion_zh": "改為適合的標籤如 non_adherents，或不標。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r14.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "反問句的內容（祖先無知、未循正道）屬 4.1 所列的反問句收束，不宜當 justification。",
+     "suggestion_zh": "併入 principle 或 known_issues_zh。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "對象是回絕啟示者而非 adherents。",
+     "suggestion_zh": "改標對應的 non-believer 類別。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r14.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.quran.005.r14.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.quran.005.r14.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0].kind",
+     "severity": "minor",
+     "problem_zh": "5:108 的「更有助於如實作證」是此程序的目的，kind=protecting_community 不貼切。",
+     "suggestion_zh": "改用 other 並照文本寫。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r14.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0].kind",
+     "severity": "minor",
+     "problem_zh": "同 f，protecting_community 不貼切；且 5:108 的理由是針對整套程序，與 f 重複。",
+     "suggestion_zh": "kind 改 other，並說明與 f 共用。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r14.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.quran.005.r15.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "這是真主在末日場景對耶穌說的敘事，conditions_zh 為 null；情境只寫在 known_issues。",
+     "suggestion_zh": "在 conditions_zh 寫「真主聚集使者之日的敘事中」。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "以 adherents 標耶穌不貼切。",
+     "suggestion_zh": "改為先知／使者類標籤。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r15.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.quran.005.r15.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.quran.005.r15.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.apostasy 是後世法學意義較重的概念，本段只是對受賜神蹟後不信者的警告；known_issues 已承認，標籤仍偏重。",
+     "suggestion_zh": "改 proposed:神蹟後不信的警告，或保留但降低立場。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "該節是神的警告，類型為 virtue_or_character 加 condemn 略強於文本，文本只描述後果。",
+     "suggestion_zh": "改 ideal_or_exhortation，或 stance 用 discourage。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r16.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了耶穌否認神化自己與母親、以及傳達「敬拜真主」兩個原則。",
+     "suggestion_zh": "可拆為兩筆，或明確說明是同一敘事。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "敘事中耶穌對真主的回答，推廣為普遍規範的程度需寫入 scope；目前 known_issues 有說明但 principle 無此限定。",
+     "suggestion_zh": "在 principle 標明是耶穌在審判場景的回述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.quran.005.r16.b",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

@@ -1,0 +1,114 @@
+{
+ "batch_id": "liji.b062",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b062.json",
+ "summary_zh": "修訂後的八筆主張大致貼近原文，已把多數儀節說明降為 define，沒有捏造的理由或後果。剩下的是小問題：p01.a 的前提連結與「此」的指涉、p03.c 的概念選擇與 praise 方向、p03.d 的後果與範圍掛錯對象，以及兩處小遺漏。無 major。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.11.041.p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "「魂氣歸于天……故祭求諸陰陽之義也」的「故」連的是「祭求諸陰陽」，不是「凡祭，慎諸此」；把它列為「慎」的前提是整理者的連結，support 卻標 primary_text／interpretive。",
+     "suggestion_zh": "改標 curator 層，或刪除此前提、只在 known_issues_zh 提及。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement 把「此」固定為「各代用氣、聲、臭的做法」，但「此」也可能指緊接的周人灌鬯、焫蕭，或「氣」本身；〔〕雖標出補字，卻已選定一種讀法。",
+     "suggestion_zh": "statement 可寫「凡祭，對這些〔此〕要慎重」，並保留指涉不定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.041.p02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement 寫「取毛、血」，「取」字原文沒有（原文為名詞句「毛血，告幽全之物也」），也未用〔〕標示。",
+     "suggestion_zh": "改為「毛、血，是用來告知〔祭牲〕幽、全的物件」或把「取」放入〔〕。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.041.p02.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.041.p03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.041.p03.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.041.p03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sincerity 的定義是「不為人看、不以宗教行為求名」，本句談的是主人親自盡敬、不讓人代勞、不問神是否享用，與該概念邊界不合；且 praise 方向只來自描述語氣，並無讚許用語。",
+     "suggestion_zh": "改用 worship.devotion／social.ritual_propriety 之類較貼切者，或 proposed:；方向可改 define 或不選 praise。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆含兩個命題（主人自致其敬、無與讓；不知神所饗故只盡己敬），justification 只支持後者，結構上易讀成整筆都有此理由。",
+     "suggestion_zh": "可拆為兩筆，或在 justification 的 note 外再於 principle 區分。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.041.p03.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「君子三日齊，必見其所祭者」是三日齊戒的結果，而本筆原則是「齊之玄」的涵義；把它掛為該原則 if_followed 的後果，連結超出原文（原文用「故」承前，但承的是整段齊戒幽思）。",
+     "suggestion_zh": "改為說明性註記放 known_issues_zh，或另立「三日齊戒必見所祭者」一筆。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees「君子」只出現在「必見」句，「齊之玄也，以陰幽思也」本身無對象；把君子與三日放進整筆範圍，等於把原則限縮到後句。",
+     "suggestion_zh": "addressees 填 null／undetermined，君子只限於後果。"
+    },
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "「玄」指衣色完全依 Legge 譯文，layer 仍標 primary_text 而 evidence 混有 translation。",
+     "suggestion_zh": "該部分改標 translation 層，或在 note_zh 外維持 interpretive 並降低 statement 的衣服用語。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.041.p03.e",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.11.041.p03",
+   "what_zh": "祭時主祭者自稱「孝孫」「孝子」依其義而稱，稱「曾孫某」是國家（邦君）之稱——屬祭祀稱謂的規定，可作 define/ritual 一筆。",
+   "quote": "祭稱「孝孫」「孝子」，以其義稱也。稱「曾孫某」謂國家也。"
+  },
+  {
+   "segment_id": "liji.11.041.p02",
+   "what_zh": "祭黍稷加肺、祭齊加明水為報陰，取膟膋燔燎升首為報陽——儀節及其涵義，與已抽的「貴純」「貴氣主」同類，卻未抽。",
+   "quote": "祭黍稷加肺，祭齊加明水，報陰也。取膟膋燔燎升首，報陽也。"
+  }
+ ],
+ "screening": []
+}

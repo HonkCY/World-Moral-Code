@@ -1,0 +1,103 @@
+{
+ "concept": "family.filial_piety",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分群完整（677 筆皆已歸群、引用 id 與衝突引文皆查得到、12 個傳統都有立場），語氣大致中性，並已標出語料分布不均與多項 cannot_claim。主要問題有五點：基督宗教被列入「以敬神的方式敬父母」；「順從有界限」的協議句說三傳統都仍敬愛，卻與阿奎那的「離棄並憎惡」相矛盾；墨家節葬與三年之喪被標為 logical，但墨家主張並未說縮短喪期（clu.20 與 differences 也補入了語料沒有的立場）；宗教奉獻不取代奉養的協議把上座部的敘事當成規範、掩蓋了上座部以出家為最上奉養的另一說；以及部分協議 kind 偏強（same_norm）。另有數個群過於混雜（clu.07、clu.28）、部分衝突類型不貼切（father-or-mother 等），以及兩組可能遺漏的衝突。",
+ "issues": [
+  {
+   "where": "comparison.agreements[「以神明、天、梵天或聖火比擬父母，以敬神的方式敬父母」, overlapping, 含 christianity]",
+   "severity": "major",
+   "problem_zh": "把基督宗教列入「以敬神的方式敬父母」。實際引用的 clm.aquinas-st.2-2.q063.a03.b 只說父母「分享神的尊位」而受敬重，clm.trent-cat.3.04.p03.c 是「父」稱呼的擴大，clm.sirach.03.01-09.c 是「如服事主人般」；clm.trent-cat.3.04.p02.f 反而說最高的尊榮與敬拜只應歸於天主。沒有一筆說把父母當神敬奉。群 clu.36 把這些放為 variant，但協議句把差異抹平。",
+   "suggestion_zh": "從此條協議移除 christianity，或把基督宗教改寫成差異：「基督宗教說父母因分享神的尊位而受敬重，但敬拜只歸於神」；並在 cannot_claim 加「不能說基督宗教也把父母視為神明」。"
+  },
+  {
+   "where": "comparison.agreements[「順從父母有界限…但仍要敬愛或善待」, same_norm_different_reasons] 與 clusters[clu.family.filial_piety.27]",
+   "severity": "major",
+   "problem_zh": "協議句說三個傳統在父母命人作惡時都「仍要敬愛或善待」，但 clm.aquinas-st.2-2.q101.a04.a 說就那一點「應離棄並憎惡」父母（stance 為 exempt）。這與 conflicts[wrongdoing-parents] 自己的描述互相矛盾，也把阿奎那與《古蘭經》、荀子的差異藏起來。另外 clu.27 核心成員 clm.quran.029.r01.d 的 principle 只寫「善待父母」，「不要服從」只在引文裡，條文本身沒有寫出界限。",
+   "suggestion_zh": "把協議的共同點收窄為「父母命人犯罪或背離神時不從命」，另列「是否仍敬愛」的差異：荀子、伊斯蘭仍敬／善待，阿奎那允許就該點離棄並憎惡。clu.27 的 norm_zh 去掉「多數文本仍要求…」的概括，或把 quran.029.r01.d 改為 variant 並註明界限只見於引文。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.mohist-burial] type=logical",
+   "severity": "major",
+   "problem_zh": "類型過重。墨家這一邊的 clm.mozi.25.11.d 只說葬後返回衣食生計、從事祭祀，其 known_issues 明說不據此補入「禁止廢祭」或其他禁令；clm.mozi.25.01.a 是一般的「為親謀利」原則，沒有談喪期長短。知識庫中沒有任何墨家主張直接要求縮短或廢止三年之喪，所以「相同條件下一方要求另一方禁止的事」的邏輯衝突沒有被主張支持。conditions_zh 自己也承認若不涉及喪期長短，衝突會減弱。",
+   "suggestion_zh": "主類型改為 interpretive（alternative_types 放 logical），status 維持 contested；描述中說明只有在把 25.11.d 讀成「葬後即停止服喪」時才與三年之喪相衝。summary 的「較接近邏輯衝突」與 notes_zh 同步改寫。"
+  },
+  {
+   "where": "clusters[clu.family.filial_piety.20] 與 comparison.differences[norm]",
+   "severity": "major",
+   "problem_zh": "clu.20 的 norm_zh 寫「孝以為親興利為準，不以久喪厚葬為孝」，differences 寫「墨家要求葬後即回到生計」。兩筆成員（mozi.25.11.d、25.01.a）都沒有說「久喪厚葬不是孝」或「要求」縮短喪期；25.11.d 是在葬後復業語境中「從事祭祀以致孝」，且標為 reasonable_interpretation。這是用墨家節葬的一般知識補出知識庫沒有的立場。",
+   "suggestion_zh": "norm_zh 改為只描述主張內容：葬後返回生計並以祭祀致孝；差異句改成「所收墨家主張描述葬後復業與祭祀，未見明文規定喪期長短」，並在 cannot_claim 加「不能說所收語料顯示墨家要求縮短或廢止喪期」。"
+  },
+  {
+   "where": "comparison.agreements[「宗教奉獻或修行不能取代對需要供養之父母的奉養」, same_norm_different_reasons, 含 theravada]",
+   "severity": "major",
+   "problem_zh": "上座部唯一的支持是 clm.pli.mn81.p02.a：陶師伽提迦羅以奉養盲老父母為由不出家，是敘事，並沒有規範說修行或出家不得取代奉養。相反，群 clu.14 裡的上座部注釋（kp5、snp2.4）把「使父母生信、持戒或以出家奉侍」列為最上的奉養，即出家可以是奉養的一種。把 theravada 放進同一規範，並稱 same_norm_different_reasons，會掩蓋這個差異；理由欄也沒有逐傳統列出理由。",
+   "suggestion_zh": "移除 theravada，或把類型降為 overlapping，並另寫差異：上座部所收主張一邊以奉養為不出家的理由（敘事），一邊把使父母出家／生信列為最上奉養。補上各傳統的理由（耶穌：不可用傳統使神的話失效；先知：在父母身上奮鬥；優婆塞戒經：不知恩報）。"
+  },
+  {
+   "where": "comparison.agreements[「物質奉養不是孝的全部或最高層次」, overlapping, 含 daojia]",
+   "severity": "minor",
+   "problem_zh": "道家只憑 clm.zhuangzi.14.02.c 一筆（群 clu.14 中標 peripheral）列入。該段是敬孝、愛孝、忘親的難易排序，沒有說物質奉養不足；道家另有主張（zhuangzi.31.04.b、27.03.b）說事親重在使親安適、不拘供養之具，這與其他三個傳統「奉養不足以報恩」的方向不同。伊斯蘭那筆（riyad.040.p01.j）說的是無法報答父親，不是層次高低。",
+   "suggestion_zh": "移除 daojia，或把它寫成不同的論點；伊斯蘭那句改成「無法報答」而非「更高層次」，並把 kind 維持 overlapping 但在文字中標明各自所說的不是同一件事。"
+  },
+  {
+   "where": "comparison.agreements[「辱罵、詛咒、毆打父母被列為重罪或受嚴厲譴責」, same_norm]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm 過強。道教那筆（ganying.07.e）是「暗中輕侮」，大乘那筆（fanwang.minor13.a）是對父母「反加逆害」且列輕垢罪，與辱罵、詛咒、毆打不是同一種行為；嚴重程度也差很多（死刑、最大的罪、賤民、輕垢罪），differences[strength] 已承認這點。儒家有 24 筆禁止辱罵毆打的主張（clu.10），卻不在 systems 內。",
+   "suggestion_zh": "kind 改為 overlapping；systems 補上 confucianism、hinduism（若有對應主張）；對 daojiao、east-asian-mahayana 加註行為類型不同。"
+  },
+  {
+   "where": "comparison.agreements[「父母患病時，子女應親自探望照料」, same_norm]",
+   "severity": "minor",
+   "problem_zh": "基督宗教只有阿奎那「適宜（fitting）」的探望與治療，加上特倫特教理要求關照臨終聖事；儒家則是嘗藥、日夜不離、容色與飲食隨之改變等具體做法（clu.08 以儒家為主）。強度與內容不同，不宜標 same_norm。",
+   "suggestion_zh": "改為 overlapping，並註明基督宗教是「適宜」的義務、側重靈性扶助，儒家是具體的儀節。"
+  },
+  {
+   "where": "comparison.summary_zh / differences[assumptions]",
+   "severity": "minor",
+   "problem_zh": "（1）summary 稱「亞伯拉罕諸教…把孝排在對神的義務之後」，但猶太教所收主張中沒有此類排序（猶太教的 rank 只有父親與師長）。（2）summary 稱各傳統「普遍」要求不辱罵毆打，但印度教、斯多噶、法家、墨家（孝的主張）沒有對應主張。（3）differences[assumptions] 說《摩奴法論》把孝列為最高的法，但 clm.manu.02.237-240.a 是「事奉父母和老師」兩者合稱最高法，不是孝親單獨。",
+   "suggestion_zh": "改為「基督宗教與伊斯蘭」；「普遍」改為「多數所收傳統」；Manu 句子補上「父母與老師並列」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項容易被誤讀的說法：（1）儒家主張佔 58%（397/677），不能把主張數當成各傳統重視程度；（2）基督宗教不把父母視為神（見上）；（3）墨家語料中沒有直接的縮短喪期主張；（4）「所有傳統的孝都適用於成年子女對年老父母」——語料中部分主張（如《禮記》的容儀、父母在不遠遊）也涉及未奉養義務的年輕子女。",
+   "suggestion_zh": "補上前三項；notes_zh 已提到分布不均，可在 cannot_claim 明確列出。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.father-or-mother] type=contextual",
+   "severity": "minor",
+   "problem_zh": "contextual 在規範裡指對象、時間或前提不同。這一組的差別是比較的面向不同（生育根源、愛與敬的組合、尊重、善待陪伴），而不是對象或情境；description 自己也說只有被讀成同一問題才構成衝突。更貼近 interpretive 或 no_conflict。conf.father-or-teacher 也有相同問題（所指的義務和師長都不同）。",
+   "suggestion_zh": "主類型改為 interpretive（alternative_types 放 contextual、no_conflict）；可考慮合併 father-or-mother 與 father-or-teacher 為「孝敬的次序」一組，並說明各自的比較面向。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.filial-vs-public-justice]",
+   "severity": "minor",
+   "problem_zh": "兩邊情境不同：孟子的舜是父親犯殺人罪、舜放棄天位逃走；「惡謚不改」是祖先謚號與真實評價的問題，與親子之間的取捨無關。clm.analects.13.03.e 實為關於衛輒的朱注，而非孝與公義的直接主張。這組像是把三筆主題相近的主張組合出的衝突，證據不足。",
+   "suggestion_zh": "降為 interpretive，並標 provisional；或拆成「舜與皋陶（孝與法）」與「衛輒（孝與君位）」兩個較窄的問題，惡謚那筆移出。"
+  },
+  {
+   "where": "clusters[clu.family.filial_piety.07]",
+   "severity": "minor",
+   "problem_zh": "一群裡混了至少五種規範：不佔尊位（居不主奧、不為尸）、不遠遊、不私財、不稱老、不許友以死、父亡不改名不作謚、服飾、受賜不及車馬。它們對象、依據與強度都不同，且 32 筆多為《禮記》單句。這違背「規範內容相同或相近才同群」。",
+   "suggestion_zh": "拆成「不居尊位」「不遠遊與居處有常」「不私財、不擅專」「不稱老」「不為朋友而死」「亡父後不改名、不作謚」等群。"
+  },
+  {
+   "where": "clusters[clu.family.filial_piety.28]",
+   "severity": "minor",
+   "problem_zh": "群標題是「不怨而更加恭敬照料」，但成員混了：儒家對責打不怨（態度）、孟子與陽明的舜自責（內心歸因）、斯多噶的忍受辱罵毆打、印度教的服侍墮落的母親、伊斯蘭的接續信多神的母親（原文只說探訪時應接續，未提不怨）、以及阿奎那 063.a03.b（談的是品行邪惡的君主與長上，父母只是附帶）。條件（責打、不愛、失德、信仰不同）與要求（不怨、恭敬、照料）都不同。",
+   "suggestion_zh": "拆成「父母責打或不愛時不怨」「父母失德或信仰不同時仍照料」兩群；aquinas-st.2-2.q063.a03.b 移出或標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.family.filial_piety.30]",
+   "severity": "minor",
+   "problem_zh": "把 clm.hanfeizi.51.02.b（孝子不非議自己父母，讚他人父母勤勞生財就是誹謗自己父母）列為「隱父母之過」core，與《禮記》的「有隱而無犯」不同：韓非談的是不拿別人父母與自己父母比較，沒有說隱過或歸美於親。",
+   "suggestion_zh": "改為 peripheral 並寫 note_zh，或移到單獨的小群。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "可能遺漏兩組：（1）儒家內部「隱」與「諫」：clm.liji.03.002.a「事親有隱而無犯」與 clu.29「婉言勸諫」、《孝經．諫諍章》「當不義則爭之」；其中一方要求不稱揚父母過失，另一方要求當面勸諫，需分清是對外與對內。（2）上座部內部：伽提迦羅為奉養父母而不出家，與注釋把「使父母出家或生信」視為最上奉養；至少可記為 interpretive 或 no_conflict。",
+   "suggestion_zh": "新增上述兩組並用 interpretive 或 no_conflict 標明；沒有衝突也要記錄「檢查過」。"
+  }
+ ]
+}

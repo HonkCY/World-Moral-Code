@@ -507,7 +507,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "原文是描述性的因果序列（得意→驕→越法→地獄），沒有直接下令；勸阻立場是由所述後果推得。"
+   ],
    "stances": [
     {
      "concept": "mind.pride",
@@ -534,12 +536,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：因果敘述改用較弱的勸阻立場，地獄後果不標作輪迴。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：註明勸阻是由因果敘述推得；類型與立場依規範 4.1 第 4 點保留。"
     }
    }
   },
@@ -1010,18 +1012,23 @@
     "apastamba.1.13.01-12"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "無疑慮地研習吠陀",
+   "title_zh": "研習吠陀直到無疑",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "哈利多（Hārīta）主張：應在服從誓約下研習整部吠陀，直到學生心中無疑。",
+    "statement_zh": "哈利多（Hārīta）主張：吠陀（brahma）應當修習（nigantavyam），直到〔心中〕無疑為止。",
     "support": {
      "status": "interpretive",
-     "layer": "translation",
+     "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "apastamba.1.13.01-12",
+       "role": "original",
+       "quote": "avicikitsā yāvad brahma nigantavyam iti hārītaḥ /"
+      },
       {
        "segment_id": "apastamba.1.13.01-12",
        "role": "translation",
@@ -1046,7 +1053,7 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "avicikitsā 與 yāvad 的句法關係有省略；不將不疑改寫為學習後達到的成果，也不補入誓約內容。"
+    "英譯作 studied under a vow of obedience，並括註「整部」與「學生心中」；原文本句沒有 samaya（誓約），nigantavyam 與第12條 gati（服從）同出 √gam，是否含服從之意需解讀，故不寫入主張。"
    ],
    "stances": [
     {
@@ -1074,12 +1081,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依譯文改正「無疑」是研習終點，並補回服從誓約。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：主張去掉英譯的「在服從誓約下」，改依原文，譯法差異寫入 known_issues。"
     }
    }
   },
@@ -1348,11 +1355,6 @@
        "segment_id": "apastamba.1.13.13-22",
        "role": "original",
        "quote": "na gatir vidyate /"
-      },
-      {
-       "segment_id": "apastamba.1.13.13-22",
-       "role": "original",
-       "quote": "vṛddhānāṃ tu /"
       }
      ]
     }
@@ -1373,7 +1375,8 @@
    "interpretation_status": "undeterminable",
    "alternatives": [],
    "known_issues_zh": [
-    "兩條僅說「無 gati」「但對長者」，主詞與省略的規則未明；不將其擴為所有師長的普遍豁免。"
+    "第15條只說「無 gati」，主詞依上下文承第13條的代教者；不擴為所有師長的普遍豁免。",
+    "第16條 vṛddhānāṃ tu 另見 clm.apastamba.1.13.13-22.f（依英譯：年長的學生不必服從）；其中的 tu（但）也可讀為對本條的限定（對年長者仍有服從），本主張未採此讀法。"
    ],
    "stances": [
     {
@@ -1401,12 +1404,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改正「長者例外」的反向誤讀。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：移除第16條引文，該條另見 f；僅保留兩條關係的歧義說明。"
     }
    }
   },
@@ -1436,7 +1439,29 @@
      ]
     }
    },
-   "justifications": [],
+   "justifications": [
+    {
+     "kind": "appeal_to_authority",
+     "statement_zh": "〔智者〕教導說：吠陀（brahma）〔由此〕增長。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "apastamba.1.13.13-22",
+        "role": "original",
+        "quote": "brahma vardhata ity upadiśanti /"
+       },
+       {
+        "segment_id": "apastamba.1.13.13-22",
+        "role": "translation",
+        "quote": "(For) the (wise) say, 'The Veda-knowledge (of either of them) grows.'"
+       }
+      ],
+      "note_zh": "原文沒有「因為」；第18條作為第17條的理由，是依上下文的讀法（英譯補 For）。"
+     }
+    }
+   ],
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
@@ -1478,12 +1503,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：補入第18條作為免服從的理由。"
     }
    }
   },
@@ -2356,14 +2381,14 @@
     "apastamba.1.14.12-21"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "問禮依年齡與關係區分",
+   "title_zh": "友誼年數與有學者受問禮",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "相交十年的同城友人、相交五年的同窗，以及相識不足三年的有學婆羅門（śrotriya），皆應受問禮。",
+    "statement_zh": "同城者的友誼（paura.sakhya）為十年，cāraṇa〔之誼〕為五年；「三年在先」（tri.varṣa.pūrva）的有學婆羅門（śrotriya）應受問禮（abhivādana）。各年數衡量的是年齡差距還是相識年資，原文沒有說明。",
     "support": {
      "status": "contested",
      "layer": "primary_text",
@@ -2372,8 +2397,14 @@
        "segment_id": "apastamba.1.14.12-21",
        "role": "original",
        "quote": "daśa.varṣaṃ paura.sakhyaṃ pañca.varṣaṃ tu cāraṇam / tri.varṣa.pūrvaḥ śrotriyaḥ abhivādanam arhati //"
+      },
+      {
+       "segment_id": "apastamba.1.14.12-21",
+       "role": "translation",
+       "quote": "But a learned Brâhmana (known) for less than three years, must be saluted."
       }
-     ]
+     ],
+     "note_zh": "只有第三句明說 abhivādanam arhati（應受問禮）；前兩句與問禮的關係是省略的。"
     }
    },
    "justifications": [],
@@ -2392,7 +2423,9 @@
    "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "前半句省略所比較的項目，可能指年齡差距或交誼年資；此處不將其確定為相識期間。"
+    "英譯讀法：相交十年的同城友人、相交五年的同窗，以及相識不足三年的有學婆羅門，皆應受問禮。",
+    "pūrva 通常作「在先、年長」解，tri.varṣa.pūrva 也可讀為「年長三年」：有學婆羅門年長三年即應受問禮，與英譯「不足三年」方向相反；依此讀法，前兩句的年數也可能指年齡差距而非交誼年資。兩說並存，本主張不取其一。",
+    "cāraṇa 英譯作在學時結交的同窗，保留原詞。"
    ],
    "stances": [
     {
@@ -2420,12 +2453,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改正三年是相識年數，並補足三類對象。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：主張改為中性寫法，不採英譯「相識不足三年」，兩種讀法列入 known_issues。"
     }
    }
   },
@@ -3586,14 +3619,14 @@
     "apastamba.1.15.01-12"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "空手驅鳥後觸水",
+   "title_zh": "空手向鳥揚手後觸水",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "空手揚起以驅鳥者會成為不淨，應觸水。",
+    "statement_zh": "空手向鳥揚起〔手〕之後，應觸水。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -3621,7 +3654,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "英譯以括註補入「為了驅鳥」與「成為不淨」；原文只說空手向鳥（vayasaḥ）揚起後應觸水（apa upaspṛśet）。"
+   ],
    "stances": [
     {
      "concept": "worship.purity",
@@ -3648,12 +3683,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補明觸水前提是不淨。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：去掉英譯括註的「成為不淨」。"
     }
    }
   },
@@ -4978,18 +5013,23 @@
     "apastamba.1.16.01-13"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "觸拭唇緣後漱水",
+   "title_zh": "觸唇至深色邊緣後漱水",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "應擦拭牙齦與唇內側，再漱水。",
+    "statement_zh": "觸及雙唇直至其深色邊緣（śyāva.anta.paryanta）之後，應漱水。",
     "support": {
      "status": "interpretive",
-     "layer": "translation",
+     "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "apastamba.1.16.01-13",
+       "role": "original",
+       "quote": "śyāva.anta.paryantāv oṣṭhāv upaspṛśya-ācāmet /"
+      },
       {
        "segment_id": "apastamba.1.16.01-13",
        "role": "translation",
@@ -5014,7 +5054,7 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "śyāva.anta.paryantau 所指的唇緣範圍不夠明確，未補入牙齦或清潔工具。"
+    "英譯作擦拭牙齦與唇內側，並括註以手指或木片；原文動詞 upaspṛśya 是「觸」，沒有牙齦與工具，śyāva.anta.paryanta 所指的範圍需解讀。"
    ],
    "stances": [
     {
@@ -5042,12 +5082,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依譯文改正「暗色邊緣」的過度字面解讀。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：主張改依原文（觸唇至深色邊緣），牙齦與工具出自英譯，移入 known_issues。"
     }
    }
   },
@@ -5476,7 +5516,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "六親等內親屬家中有人死亡未滿十日、產婦尚未離開產房，或仍有屍體在內者，不得在該家進食。",
+    "statement_zh": "某人的家族（kula）中有人死亡，未滿十日不得在那裡進食；產婦（sūtikā）尚未起身時，以及屋內有屍體時，亦同。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -5515,7 +5555,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "sūtikā 尚未「起身」的具體界限未明，不補產房或額外日數。"
+    "英譯括註把 kula 限為六親等內的親屬；原文只說「某人的家族中」，不採。",
+    "sūtikā 尚未「起身」（anutthitā）的具體界限未明，不補產房或額外日數。"
    ],
    "stances": [
     {
@@ -5543,12 +5584,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依譯文補足親屬範圍與產婦條件。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：去掉英譯括註的「六親等」與「產房」。"
     }
    }
   },
@@ -5713,14 +5754,14 @@
     "apastamba.1.16.24-33"
    ],
    "claim_type": "action_prohibition",
-   "title_zh": "不食受污染或不當運送之食",
+   "title_zh": "不食混有毛髮或穢物之食",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "不得食用含毛髮、其他不淨物、嗜穢蟲或鼠穢與鼠體的食物，亦不得食用被不淨物、足或衣邊觸過，狗或失格者看過，衣邊盛來，或女奴夜間送來的食物。",
+    "statement_zh": "食物中有毛髮、其他不淨物（amedhya）、以不淨物為生的蟲，或鼠穢、鼠體（mūṣakalāṅga）的，不得食用。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -5738,42 +5779,12 @@
       {
        "segment_id": "apastamba.1.16.24-33",
        "role": "original",
-       "quote": "amedhyair avamṛṣṭam /"
-      },
-      {
-       "segment_id": "apastamba.1.16.24-33",
-       "role": "original",
        "quote": "kīṭo vā-amedhya.sevī /"
       },
       {
        "segment_id": "apastamba.1.16.24-33",
        "role": "original",
        "quote": "mūṣakalāṅgaṃ vā /"
-      },
-      {
-       "segment_id": "apastamba.1.16.24-33",
-       "role": "original",
-       "quote": "padā vā-upahatam /"
-      },
-      {
-       "segment_id": "apastamba.1.16.24-33",
-       "role": "original",
-       "quote": "sicā vā /"
-      },
-      {
-       "segment_id": "apastamba.1.16.24-33",
-       "role": "original",
-       "quote": "śunā vā-apapātreṇa vā dṛṣṭam /"
-      },
-      {
-       "segment_id": "apastamba.1.16.24-33",
-       "role": "original",
-       "quote": "sicā vā-upahṛtam /"
-      },
-      {
-       "segment_id": "apastamba.1.16.24-33",
-       "role": "original",
-       "quote": "dāsyā vā naktam āhṛtam /"
       }
      ]
     }
@@ -5794,7 +5805,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "apapātra 以「失格者」暫譯，未補入特定種姓；各項同為食物禁忌的污染與運送條件。"
+    "「不可食」承第22條 abhojyam 省略；第23至32條是並列的獨立條目，此處依污染方式分筆。",
+    "mūṣakalāṅga 的切分與所指（糞或肢體）依英譯，原詞保留。"
    ],
    "stances": [
     {
@@ -5822,12 +5834,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原合併約十項禁忌，依污染方式拆分；本筆只留混入食物的污物（第23、24、26、27條）。"
     }
    }
   },
@@ -6849,11 +6861,6 @@
       {
        "segment_id": "apastamba.1.17.14-27",
        "role": "original",
-       "quote": "śuktaṃ ca-apara.yogam /"
-      },
-      {
-       "segment_id": "apastamba.1.17.14-27",
-       "role": "original",
        "quote": "phāṇita.pṛthuka.taṇḍula.karambharuja.saktu.śāka.māṃsa.piṣṭa.kṣīra.vikāra.oṣadhi.vanaspati.mūla.phala.varjam /"
       }
      ]
@@ -6890,7 +6897,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "第19條部分食品複合詞的切分不明，保留 karambharuja 原詞；第20條對發酸物的限定與除外清單關係仍有歧義。"
+    "第19條部分食品複合詞的切分不明，保留 karambharuja 原詞。",
+    "第20條（未摻他物的發酸物）另見 clm.apastamba.1.17.14-27.i。"
    ],
    "stances": [
     {
@@ -6918,12 +6926,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：移出第20條另一項規則。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：移除第20條引文，避免與 i 重複。"
     }
    }
   },
@@ -7017,7 +7025,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "不得飲羊乳、駝乳、母鹿乳、懷孕泌乳者之乳、產雙胎者之乳、單蹄動物乳，以及母牛產後未滿十日之乳。",
+    "statement_zh": "不得飲綿羊乳、駱駝乳、母鹿乳、sandhinī 之乳、產雙胎者（yamasū）之乳，以及母牛（dhenu）產後未滿十日之乳。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -7056,7 +7064,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "sandhinī 的具體動物或泌乳狀態本句未釋，保留原詞；不加入原文未列的單蹄動物乳。"
+    "sandhinī 的具體所指本句未釋，保留原詞（英譯作懷胎時仍泌乳者）。",
+    "英譯在第23條以括註另加單蹄動物乳，原文未列，不採。"
    ],
    "stances": [
     {
@@ -7084,12 +7093,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依譯文補足母鹿與單蹄動物乳。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：去掉英譯括註的單蹄動物乳，sandhinī 改回原詞。"
     }
    }
   },
@@ -7431,14 +7440,14 @@
     "apastamba.1.17.28-39"
    ],
    "claim_type": "action_prohibition",
-   "title_zh": "不食所列獸肉",
+   "title_zh": "不食單蹄獸、駱駝與牛等肉",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "不得食用單蹄動物、駱駝、伽耶爾牛（gavaya）、村豬與 śarabha 之肉。",
+    "statement_zh": "不得食用單蹄動物、駱駝、伽耶爾牛（gavaya）、村豬、śarabha 與牛（gavām）的肉；其中乳牛（dhenu）與役牛（anaḍuh）的肉另列為可食（見例外）。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -7450,34 +7459,13 @@
       },
       {
        "segment_id": "apastamba.1.17.28-39",
-       "role": "original",
-       "quote": "dhenu.anaḍuhor bhakṣyam /"
-      },
-      {
-       "segment_id": "apastamba.1.17.28-39",
-       "role": "original",
-       "quote": "medhyam ānaḍuham iti vājasaneyakam /"
+       "role": "translation",
+       "quote": "(Nor the meat) of one-hoofed animals, of camels, of the Gayal, of village pigs, of Sarabhas, and of cattle."
       }
      ]
     }
    },
-   "justifications": [
-    {
-     "statement_zh": "婆闍娑內耶派經典（Vājasaneyaka）稱役牛肉可作潔淨祭物。",
-     "support": {
-      "status": "interpretive",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "apastamba.1.17.28-39",
-        "role": "original",
-        "quote": "medhyam ānaḍuham iti vājasaneyakam /"
-       }
-      ]
-     },
-     "kind": "appeal_to_authority"
-    }
-   ],
+   "justifications": [],
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
@@ -7507,7 +7495,10 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "第29條省略「不可食」，承第28條 abhojyam。",
+    "第31條 Vājasaneyaka 稱役牛（ānaḍuha）肉適於祭祀，另見 clm.apastamba.1.17.28-39.g；它與第30條例外的關係原文沒有說明，不列為本條理由。"
+   ],
    "stances": [
     {
      "concept": "consumption.dietary_laws",
@@ -7534,12 +7525,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪除與下條可食規定矛盾的牛類。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：補回第29條的牛（gavām），第30條乳牛與役牛是它的例外；第31條不作本條理由。"
     }
    }
   },
@@ -8039,27 +8030,13 @@
      "evidence": []
     }
    },
-   "exceptions": [
-    {
-     "statement_zh": "所列除外項為糖漿（phāṇita）、壓扁穀粒（pṛthuka）、米（taṇḍula）、karambharuja、炒穀粉（saktu）、菜、肉、粉、乳製品，以及草本與樹木的根果。",
-     "support": {
-      "status": "interpretive",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "apastamba.1.17.14-27",
-        "role": "original",
-        "quote": "phāṇita.pṛthuka.taṇḍula.karambharuja.saktu.śāka.māṃsa.piṣṭa.kṣīra.vikāra.oṣadhi.vanaspati.mūla.phala.varjam /"
-       }
-      ]
-     }
-    }
-   ],
+   "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "第19條部分食品複合詞的切分不明，保留 karambharuja 原詞；第20條對發酸物的限定與除外清單關係仍有歧義。"
+    "「不可食」承上文省略。",
+    "第20條緊接第19條的除外清單：可能是獨立規則，也可能是對除外項的再限制（除外之物若未摻他物而發酸，仍不可食）；第19條的清單是否為本條的例外不明，故不列入 exceptions。"
    ],
    "stances": [
     {
@@ -8087,12 +8064,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補列第20條獨立的發酸物規則。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：去掉與 c 重複的第19條除外清單，第19、20條的關係寫入 known_issues。"
     }
    }
   },
@@ -8311,8 +8288,262 @@
      "notes_zh": "修訂：分列第31條他派對公牛肉供獻適格的說法。"
     }
    }
+  },
+  {
+   "id": "clm.apastamba.1.16.24-33.b",
+   "segment_ids": [
+    "apastamba.1.16.24-33"
+   ],
+   "claim_type": "action_prohibition",
+   "title_zh": "不食被穢物、足或衣邊觸及之食",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "被不淨物觸及、被腳觸及，或被衣邊觸及的食物，不得食用。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "apastamba.1.16.24-33",
+       "role": "original",
+       "quote": "amedhyair avamṛṣṭam /"
+      },
+      {
+       "segment_id": "apastamba.1.16.24-33",
+       "role": "original",
+       "quote": "padā vā-upahatam /"
+      },
+      {
+       "segment_id": "apastamba.1.16.24-33",
+       "role": "original",
+       "quote": "sicā vā /"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「不可食」承第22條 abhojyam 省略；第23至32條是並列的獨立條目，此處依污染方式分筆。",
+    "第29條 sicā vā 只有「或以衣邊」，動詞承第28條 upahatam；英譯「即使是潔淨者的腳」是括註，不採。"
+   ],
+   "stances": [
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "prohibit"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "rule_formulation"
+   },
+   "tradition": "hinduism",
+   "system": "hinduism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "apastamba-ds.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：自 clm.apastamba.1.16.14-23.g 拆出（第25、28、29條）。"
+    }
+   }
+  },
+  {
+   "id": "clm.apastamba.1.16.24-33.c",
+   "segment_ids": [
+    "apastamba.1.16.24-33"
+   ],
+   "claim_type": "action_prohibition",
+   "title_zh": "不食狗或 apapātra 看過之食",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "被狗或 apapātra 看過的食物，不得食用。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "apastamba.1.16.24-33",
+       "role": "original",
+       "quote": "śunā vā-apapātreṇa vā dṛṣṭam /"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「不可食」承第22條 abhojyam 省略；第23至32條是並列的獨立條目，此處依污染方式分筆。",
+    "apapātra 保留原詞（暫解為失格者），不補入特定種姓。"
+   ],
+   "stances": [
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "prohibit"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "rule_formulation"
+   },
+   "tradition": "hinduism",
+   "system": "hinduism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "apastamba-ds.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：自 clm.apastamba.1.16.14-23.g 拆出（第30條）。"
+    }
+   }
+  },
+  {
+   "id": "clm.apastamba.1.16.24-33.d",
+   "segment_ids": [
+    "apastamba.1.16.24-33"
+   ],
+   "claim_type": "action_prohibition",
+   "title_zh": "不食衣邊盛來或女奴夜送之食",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "用衣邊盛來的食物，或女奴（dāsī）夜間送來的食物，不得食用。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "apastamba.1.16.24-33",
+       "role": "original",
+       "quote": "sicā vā-upahṛtam /"
+      },
+      {
+       "segment_id": "apastamba.1.16.24-33",
+       "role": "original",
+       "quote": "dāsyā vā naktam āhṛtam /"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「不可食」承第22條 abhojyam 省略；第23至32條是並列的獨立條目，此處依污染方式分筆。"
+   ],
+   "stances": [
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "prohibit"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "rule_formulation"
+   },
+   "tradition": "hinduism",
+   "system": "hinduism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "apastamba-ds.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：自 clm.apastamba.1.16.14-23.g 拆出（第31、32條）。"
+    }
+   }
   }
  ],
  "notes_zh": "僅依本批梵文抽取；省略句、難解詞與異說標示解讀限制。相同禁令的條件清單合為一筆，儀式步驟及開許保留在同一規則中。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

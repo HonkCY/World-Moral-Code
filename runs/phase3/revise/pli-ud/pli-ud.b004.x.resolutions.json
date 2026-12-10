@@ -1,0 +1,28 @@
+{
+ "batch_id": "pli-ud.b004",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "findings": "runs/phase3/xverify/pli-ud/pli-ud.b004.json",
+ "resolutions": [
+  {"claim_id": "clm.pli.ud6.10.a", "issue": 0, "action": "deferred", "note_zh": "立場留待逐概念分析。require 確實強於偈的負面評價，但在 knowledge.right_view 上標 condemn 會讀成譴責正見；清單沒有「錯誤見解」概念，換成 proposed:執取見解 或另立概念都需要斟酌（第一輪也已延後）。"},
+  {"claim_id": "clm.pli.ud7.1.a", "issue": 0, "action": "fixed", "note_zh": "偈只描述這位比丘的解脫，沒有要人效法；依 self.exemplar 的邊界說明刪除，保留 wellbeing.liberation praise。"},
+  {"claim_id": "clm.pli.ud7.6.a", "issue": 0, "action": "fixed", "note_zh": "偈讚歎從繫縛解脫（bandhanā muttaṁ）的智者，沒有效法要求；self.exemplar 改為 wellbeing.liberation praise。dhīra 未另加智慧概念。"},
+  {"claim_id": "clm.pli.ud7.7.a", "issue": 0, "action": "fixed", "note_zh": "偈讚述越過繩索與門閂、無渴愛的牟尼，沒有效法要求；self.exemplar 改為 wellbeing.liberation praise。"},
+  {"claim_id": "clm.pli.ud7.8.a", "issue": 0, "action": "fixed", "note_zh": "原則改用標明暫譯的中文讀法，主詞與〔並作……之想〕標為補足；principle 證據狀態與整筆 interpretation_status 改為 contested；known_issues_zh 寫出並列可能語氣與條件句兩種讀法，以及這句在偈中作用未明。check-batch 對無 alternatives 的 contested 只給 WARN：只有一句讀法有爭議，規範內容（常住身至念）不變，不另立主張。"},
+  {"claim_id": "clm.pli.ud8.4.a", "issue": 0, "action": "fixed", "note_zh": "「Esevanto dukkhassā」是說這就是苦的終結，不是界定德性或義務；wellbeing.liberation 由 define 改為 praise，原則文字不變。"},
+  {"claim_id": "clm.pli.ud8.5.p02.c", "issue": 0, "action": "deferred", "note_zh": "立場留待逐概念分析。saṁyama 的對象偈未說，mind.temperance 可能過窄（known_issues_zh 已註明）；但清單沒有現成的「自我約束」概念，改用 self.autonomy 或 proposed: 需要斟酌。"},
+  {"claim_id": "clm.pli.ud8.5.p02.d", "issue": 0, "action": "fixed", "note_zh": "「Kusalo ca jahāti pāpakaṁ」只說善巧者捨惡，沒有談修身成德；依 self.cultivation 邊界說明刪除，保留 wellbeing.liberation praise。"},
+  {"claim_id": "clm.pli.ud8.7.a", "issue": 0, "action": "fixed", "note_zh": "偈只說智者捨惡，沒有談修身成德；刪除 self.cultivation，保留 knowledge.wisdom praise。"},
+  {"claim_id": "clm.pli.ud8.8.a", "issue": 0, "action": "fixed", "note_zh": "「Piyaṁ paṭiccappabhavanti ete」說的是苦的生起條件，不是界定德性或義務；刪除 wellbeing.suffering define，苦的因緣仍在理由與後果中，保留 mind.attachment discourage。"},
+  {"claim_id": "clm.pli.ud8.8.a", "issue": 1, "action": "fixed", "note_zh": "第一輪以「敘事中的問答」為由不列為理由，但抽取規範把思想實驗列為理由類型；佛陀假設子孫與舍衛城人口一樣多、再問每日死者與她能否不濕衣髮，引她自己說不要那麼多子孫，是針對所愛增多即喪失之苦增多的設問，不只是背景。補為 thought_experiment 理由，論證作用標 interpretive；刪除一概排除問答的註記。"}
+ ],
+ "missing": [
+  {"segment_id": "pli.ud7.10", "action": "added", "claim_id": "clm.pli.ud7.10.a", "note_zh": "末偈稱被依著（upadhi）繫縛者為愚人（bāla）、為黑暗包圍，是對惡德的負面評價，與本批 7.3、7.4、6.9 同類偈的處理一致。抽為 virtue_or_character、mind.attachment condemn；bhabbarūpova 的意思與火災因緣的關係寫進 known_issues_zh，不解為業報，也不推為禁令。"},
+  {"segment_id": "pli.ud8.5.p01", "action": "rejected", "claim_id": null, "note_zh": "這是敘事中佛陀對純陀就這批剩食的一次性吩咐。依抽取規範第 2 節，人物言行不是普遍命令，除非文本把它當成典範或教導，經文沒有這樣做。同段「用 sūkaramaddava 供養我、其他食物供養僧團」以及命阿難取水的吩咐也都不抽。抽出來只會是敘事轉述，沒有對應的規範原則，反而容易被讀成食物禁令。第一輪篩選理由成立。"}
+ ],
+ "screening": [
+  {"segment_id": "pli.ud7.10", "action": "fixed", "note_zh": "改為 partial，加 virtue_description，抽 clm.pli.ud7.10.a。批次 notes_zh 仍列 7.10 為未抽段落，補丁格式無法修改該欄，以本紀錄為準。"},
+  {"segment_id": "pli.ud8.5.p01", "action": "rejected", "note_zh": "維持 no；理由同 missing 的處理：吩咐是針對當時情境的敘事，經文未把它當成教導或典範。"}
+ ],
+ "removed_claims": []
+}

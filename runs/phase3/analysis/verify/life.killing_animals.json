@@ -1,0 +1,115 @@
+{
+ "concept": "life.killing_animals",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整、引用與立場大致忠於主張，沒有發現捏造的主張 id，也沒有未歸群的主張。主要問題有三：一是部分衝突型別偏強（survival 標 logical，但自己說明情境不同；human-use、gecko-pests 的對象母體不同；cow 接近虛構的對立）；二是兩個群把規範內容不同的主張併在一起（clu.13 許可殺動物、clu.17 命令殺特定動物與當滅），且 analects.07.26.b 的 discourage 被放進 positive 群；三是數條 agreements 的 kind 偏強（same_norm_different_reasons、same_norm 實為 overlapping）。另有幾組可記的衝突未列（儒 vs 道田獵、伊斯蘭海中漁獵 vs 佛耆漁獵譴責、上座部經律輕重）。未發現不中性的措辭，也沒有無證據的 complementary。",
+ "issues": [
+  {
+   "where": "conflicts[conf.life.killing_animals.survival]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但自己的 conditions_zh 已承認雙方情境細節不同：伊斯蘭是塔布克戰役中對自己駝畜的個案許可（clm.riyad.051.p01.j，對象是士兵）；獅子將軍是在家弟子的自我承諾；《摩奴法論》「危急亦不可」限於吠陀未規定的傷害，並非同一種行為（宰殺駝畜供食是否屬「吠陀未規定的傷害」，主張沒有說）。四方沒有一組是相同條件下一方要求、一方禁止。把摩奴一筆放進同一衝突，使「飢荒中許可 vs 禁止」看起來比證據更廣。",
+   "suggestion_zh": "改為 contextual 或 interpretive（alternative_types 保留 logical），並把 clm.manu.05.039-051.b 移出此衝突，或另列為與伊斯蘭許可不構成直接對立的對照；結論句不要寫「正面對立」，只寫「若同一人處在塔布克式飢荒且受佛教在家承諾約束時才相對」。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.human-use]",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但說明裡自己指出許可不是命令，戒殺者行為上不違反對方；且佛教條文（《優婆塞戒經》clm.youposai.14.major01.a 對象為已受戒的優婆塞；小誦學處為受持者）只約束受戒者，阿奎那、王陽明的許可對一般人，母體並不相同。耆那教〈行持經〉則是對一切人的禁止。這比較接近「判斷相反」而非「相同條件下行為互斥」。",
+   "suggestion_zh": "在 conditions_zh 明列「佛教條文對象是受持學處者」，並把 alternative_types 加上 contextual 或 interpretive；或明說此處的 logical 僅指對『這樣殺是否正當』的評價相反。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.gecko-pests]",
+   "severity": "minor",
+   "problem_zh": "證據混了三種對象：伊斯蘭（一般信徒，且 riyad.370.p08.c 是對烏姆・舍里克個人的命令）、《優婆塞戒經》（已受戒優婆塞）、耆那教（acaranga.1.07.08.h、uttaradhyayana.02.p01.k 對象是出家修行者），文內已承認耆那教部分「對象不同」，卻仍整體標 logical。又，壁虎在伊斯蘭文本中是被命令殺的特定有害物種，而佛教／道教條文談的是一般動物，是否涵蓋壁虎屬讀法問題。道教功過格一筆（殺惡獸毒蟲記一過）並非『許可』，不是此衝突的一方，只是對照。",
+   "suggestion_zh": "拆成「伊斯蘭 vs 優婆塞戒（在家受戒者）」為 logical/interpretive，耆那教與道教改列為補充對照；或把類型改為 interpretive 並說明『蟻子』是否含壁虎。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.cow]",
+   "severity": "minor",
+   "problem_zh": "此衝突接近『虛構』：印度教的是一般性殺牛禁止，古蘭經 2:67-71 是對穆薩族人一次性宰牛的命令，主張與衝突說明都承認「所收文本中沒有這樣的處境」。把它單列為 contextual 衝突，會暗示印度教與伊斯蘭在宰牛上有對立，但知識庫沒有任何伊斯蘭一般宰牛規範。",
+   "suggestion_zh": "改為 no_conflict（檢查過但不構成），或併入 herem-vs-violence 同類的『特定事件命令 vs 一般禁止』說明，並在 description 明寫知識庫缺伊斯蘭一般宰牛條文。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.sacrifice]",
+   "severity": "minor",
+   "problem_zh": "agreements[0] 把耆那教斥責殺牲祭司（clm.uttaradhyayana.12.p01.b）列入反對祭祀殺牲的 same_norm，但本衝突的 claims/evidence 沒有耆那教；另外，該 Jain 主張只說「自恃出身、殺害動物、不制感官的祭司」是罪人，並未專指祭祀殺牲的規範。",
+   "suggestion_zh": "agreements[0] 的耆那教一項註明「斥責的是殺害動物的祭司，不確定就是祭祀殺牲」，並把 kind 降為 overlapping；或在衝突中補上耆那教一筆為第三方。"
+  },
+  {
+   "where": "comparison.agreements[kind=same_norm: 上座部、東亞大乘、耆那教為了自己性命也不殺]",
+   "severity": "minor",
+   "problem_zh": "claims 含 clm.uttaradhyayana.22.p01.a，但這筆是阿利瑟吒涅彌反對為自己的婚宴殺眾多生命，不是「為了保命也不殺」；而且上座部兩筆（獅子將軍）是在家弟子自我承諾，耆那教 02.p01.k 是出家者忍受蟲咬，《優婆塞戒經》08.b 只是把『為自身命殺他命』列為假名菩薩之行。四者對象與強度（承諾、貶斥、出家要求）不同，標 same_norm 偏強。",
+   "suggestion_zh": "移除 uttaradhyayana.22.p01.a；kind 改為 overlapping，並註明對象為在家承諾／在家菩薩／出家者。"
+  },
+  {
+   "where": "comparison.agreements[kind=same_norm_different_reasons: 不只自己殺，教人殺、贊同殺也要負責]",
+   "severity": "minor",
+   "problem_zh": "kind 與內容不合：陳述裡沒有給出各傳統『不同的理由』，只給了計罪方式的差異。《摩奴法論》clm.manu.05.039-051.h 說的是肉食供應鏈（贊同、買賣、烹製、食用）的人都算殺害者，與上座部／大乘的『教人殺、讚許殺』不是同一種規範；道教功過格是幫助／讚揚殺生記五過。把它們歸為同一規範過於樂觀。",
+   "suggestion_zh": "改為 overlapping，並分開寫：佛教／耆那教（教唆與贊同）、道教（記過）、《摩奴法論》（食肉鏈者皆為殺害者）；或在 differences 另列『參與範圍』。"
+  },
+  {
+   "where": "comparison.agreements[kind=overlapping: 儒家、印度教、道教無故不殺]",
+   "severity": "minor",
+   "problem_zh": "說道教「容許某些有目的的殺」，但所引道教主張（ganying.28.g、ganying.16.d）只譴責「無故」「非禮」殺，並未許可；《功過格》則對一切殺生記過（連殺惡獸也記一過），整體不屬於「有目的可殺」的許可框架。這是把措辭暗示當作許可。comparison.positions 對道教也只說『暗示』，與此處不一致。",
+   "suggestion_zh": "改寫為「儒家與印度教法論明言有故可殺；道教〈感應篇〉只譴責『無故』『非禮』，措辭暗示但未明說有故可殺」，並把道教從『容許』移到註記。"
+  },
+  {
+   "where": "comparison.agreements[kind=overlapping: 上座部、伊斯蘭、道教特定時段禁殺] 與 clusters[clu.life.killing_animals.16]",
+   "severity": "minor",
+   "problem_zh": "把布薩日（在家者的八支戒，守戒者之間的日期性強化）、朝覲受戒狀態（只禁陸上獵物，海中許可）、〈陰騭文〉持齋戒殺（只是『可選擇』的善行，recommend）併成一群、一條 overlapping，三者的強度（戒、禁令、可選建議）與範圍不同，論述的共同點僅是『有時段性』；群內還放入餓鬼事 pv32.c、pv33.c（獵人白天殺生、夜裡自制的讓步勸告）與 snp2.14.p02.c，後者不是宗教時段而是漸進勸告，與群標籤不符，且與 hunter-gradual 衝突說明也重疊。",
+   "suggestion_zh": "把 pv32.c、pv33.c 移出 cluster 16（歸入 07/14 或單獨成群『部分自制的漸進勸告』）；cluster 16 內以 fit 標註伊斯蘭為 variant（只禁陸上狩獵）、道教為 peripheral（可選）。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.13]",
+   "severity": "major",
+   "problem_zh": "此群把規範內容不同的主張併為「可以殺動物」一群：阿奎那一般許可、儒家依身分與禮的祭祀／賓客／庖廚、《摩奴法論》只限婆羅門在吠陀祭祀與供養受養者、伊斯蘭 quran.005.r13.b（海中漁獵合法，對象為信道者與旅行者）、riyad.051.p01.j（塔布克戰役飢荒的個案許可）。此外 analects.07.26.b 的 stance 是 discourage（洪氏說孔子為養與祭不得已而釣弋，且盡取不為），卻被放進 polarity=positive 的群，並以 variant 掛在其中；它其實更適合 clu.15。群標籤「為祭祀、養親、待客、食用或急需」又遺漏漁獵。把『一般許可』『限於儀式』『限於儀式職責者』『個案飢荒』『海中漁獵』混在一起，會讓讀者以為各傳統許可範圍相近。",
+   "suggestion_zh": "至少拆成：(a) 一般為人的用途（阿奎那）、(b) 依禮與身分的祭祀／賓客／養親（儒家）、(c) 限於吠陀儀式與供養（《摩奴法論》）、(d) 個案飢荒與海中漁獵（伊斯蘭）；analects.07.26.b 移出此群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.17]",
+   "severity": "major",
+   "problem_zh": "把『命令殺特定動物（古蘭經宰牛、壁虎、觸死人的牛、頭生驢）』與『當滅（ḥērem）的征討中連牲畜擊殺』併成一群。後者是戰爭／審判中對特定民族與城的毀滅命令，目的與規範內容不同；壁虎的命令與記善功是對『害物』的獎勵性殺害；觸死人的牛是對事件責任的處置。comparison.differences[form] 也把這些概括為『都針對特定動物或特定事件』，但 deuteronomy.13.12-18.b 與 1-samuel.15.01-03.a 針對的是特定人群的毀滅，不是動物本身。",
+   "suggestion_zh": "拆為『對特定動物的命令（宰牛、壁虎、頭生驢）』『對事件責任的處置（觸死人的牛）』『當滅命令連同牲畜』三群，或至少把當滅兩筆標為 variant 並註明對象是人群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.15]",
+   "severity": "minor",
+   "problem_zh": "把儒家時令與不盡取（鄭玄以生育哺乳解釋）、孔子釣而不綱，與猶太教『同一天不可宰殺母獸與幼獸』併成一群，兩者規範不同：前者是依季節的捕獵限制，後者是對已處於人手中的牲畜的宰殺日程限制，且不論是否為聖物。agreements 已說『以時令與不盡取為框架 vs 不論聖物的禁令』，但群的 norm_zh 把它們寫成同一條。",
+   "suggestion_zh": "在 cluster 15 將猶太教兩筆（leviticus.22.26-33.b、sefer-hamitzvot.neg101.a）標為 variant，或另立『不在同一天宰殺母獸與幼獸』小群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.01/02/03]",
+   "severity": "minor",
+   "problem_zh": "clu.01 的 norm_zh 寫『不奪取任何有情（包括動物）』並以『對象不限身分』描述，104 筆全為巴利注釋與經典；但 clu.02、03、04 與 01 大量重疊（同一句『離殺生』在 AN／注釋書中，既算一般倫理，又算在家學處），使得群的區分更像『文本脈絡』而非『規範內容』。清單裡的上座部筆數（280）因此在各群中重複放大，讀者易誤以為上座部在群數上的重量。",
+   "suggestion_zh": "在 note_zh 說明 01、02、03 的差別是對象（不限身分／在家／出家），並註記重複句式來自語料（cannot_claim 已有筆數提醒，可在群上同樣註明）。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "首句『上座部、東亞大乘與耆那教把不殺生當作普遍的戒』過強：東亞大乘所收主張的對象是受戒的優婆塞、比丘與比丘尼、國主（見 positions[east-asian-mahayana].scope_zh），不是對所有人；知識庫在大乘下只有 16 筆，來自《優婆塞戒經》與《四分律》。同樣地，上座部律文部分也以出家者為對象。",
+   "suggestion_zh": "改為『上座部與耆那教的主張把不殺生說成對一切人的規範；東亞大乘所收主張則針對受戒者與出家眾』。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position_zh 說『受戒狀態…海中的漁獵是合法的』，但 clm.quran.005.r13.b 的 conditions 欄明說『原文沒有把這項許可限定在受戒期間或以外』，internal_variation_zh 又寫『同一節經文中，受戒狀態禁陸上狩獵而許可海中漁獵』，易被讀成『受戒期間的例外』。另外 stances 沒有列 permit 以外的『一般狩獵許可』，但 positions 沒說明知識庫沒有收伊斯蘭一般屠宰與狩獵規定（cannot_claim 僅部分涵蓋）。",
+   "suggestion_zh": "在 position_zh 補『原文未說海中許可是否限於受戒期間』，並在 cannot_claim 加『不能說伊斯蘭一般禁止或許可狩獵；本概念只收受戒期間的禁令與海中漁獵』。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "position_zh 說殺生『應當戒除』並概括為 prohibit/condemn，但《太微仙君功過格》把殺惡獸毒蟲只記一過、依動物類別給 1-10 過，陰騭文的『持齋戒殺』只是 recommend；『應當戒除』較接近一般化，與 internal_variation 寫的『依等級給不同過數』有張力。又 scope_zh 寫『一般人與奉行功過格的信眾』，主張的 who 欄多為 all_people／adherents，沒有信眾限定。",
+   "suggestion_zh": "position_zh 改為『譴責無故、非禮的殺；功過格依動物種類與故誤給不同過數；持齋戒殺列為可選善行』，scope_zh 不要把『奉行功過格的信眾』當作限制。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "漏列幾組可記的衝突或 no_conflict：(1) 儒家《禮記》『無事而不田為不敬』（clm.liji.05.027.a）與道教〈感應篇〉『譴責射擊飛禽、追獵走獸』（clm.ganying.11.a）的對立，同為中國傳統卻未檢查；ruler-hunting 衝突只含佛教側。(2) 伊斯蘭 quran.005.r13.b 海中漁獵合法，與 clu.11（以捕魚為業受譴責，上座部 mn51.p03.b、sn19 系列）及耆那教〈蘇特拉克里坦迦〉捕魚的譴責之間沒有記錄。(3) 上座部內部經（殺生墮地獄）與律（殺畜生僅波逸提）的輕重差異，internal_variation 提到了，卻沒有對應的 intra_tradition 或 no_conflict 條目。",
+   "suggestion_zh": "補三筆：儒 vs 道的田獵（contextual 或 interpretive）；伊斯蘭海中漁獵 vs 佛教／耆那教的漁獵譴責（logical 或 contextual，注明 Islam 只許可不要求）；上座部經律輕重（no_conflict 或 intra_tradition）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺少幾條容易被誤讀的句子：(1) 不能說道教〈感應篇〉『無故』『非禮』表示道教許可有故的殺（文本沒說）；(2) 不能說耆那教主張沒有例外就代表其所有文獻都沒有例外，只是知識庫收錄的 17 筆沒有；(3) 不能把伊斯蘭只收到的受戒期禁令與壁虎等個別命令，當成伊斯蘭對動物的整體立場（現有一條只說不能說鼓勵殺）；(4) 不能把佛教對『有情』的立場等同於對動物，這已有一條，但缺『對人與動物的輕重不同不等於同一』已有；另缺『東亞大乘僅收《優婆塞戒經》與《四分律》兩部』的提示。",
+   "suggestion_zh": "補上述第 1、2、3 項，以及大乘只有兩部文本、不代表整個東亞大乘的提醒。"
+  }
+ ]
+}

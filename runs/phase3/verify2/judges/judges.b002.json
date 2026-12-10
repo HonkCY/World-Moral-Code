@@ -1,0 +1,215 @@
+{
+ "batch_id": "judges.b002",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/judges/judges.b002.json",
+ "summary_zh": "23 筆主張大致忠實：人物言論與敘述者判斷區分得當，沒有發現捏造的理由或後果，狀態層級與引文正確。問題多為次優：部分概念標籤（apostasy）、重述性理由、『重申』用詞、14:1–4 support 狀態與詮釋狀態不一致。篩選方面 16:15–22 漏掉拿細耳人剃髮後果；另有數處小遺漏。批次輸出使用了 proposed: 概念但沒有 concept_proposals 欄位，需於合併時確認。",
+ "claims": [
+  {
+   "claim_id": "clm.judges.09.06-15.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張引用樹木寓言（橄欖、無花果、葡萄樹推辭，只有荊棘接受並以火威脅）作證據，但 principle 完全沒轉述寓言的內容，讀者看不出寓言與責問如何連成同一主張。",
+     "suggestion_zh": "在 principle 或 known_issues_zh 簡述寓言：有用的樹拒絕作王，荊棘以『若你們誠心膏我』為條件並以火威脅，並註明這是合讀的詮釋。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.09.22-25.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.09.50-57.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.10.06-10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談的是事奉巴力、亞斯他錄等外神並離棄耶和華，概念 community.apostasy（背教與異端）不如 worship.idolatry／worship.one_god 貼近字面。",
+     "suggestion_zh": "改用或加上 worship.idolatry、worship.one_god。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.10.11-16.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "10:13 的字面是『離棄我、事奉別神』，community.apostasy 不如 worship.idolatry／worship.one_god 貼近。",
+     "suggestion_zh": "同上，改用 worship.idolatry 或 worship.one_god。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.11.04-11.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.11.12-28.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "11:24 的論證前提是『你的神基抹賜你的，你不是要承受嗎；耶和華我們神趕出的我們就承受』，即各族依其神所賜得地；justification 只寫『耶和華已趕走亞摩利人』，漏掉此對稱前提；11:27 訴諸耶和華為審判者也未提。",
+     "suggestion_zh": "補寫基抹／耶和華並列的論證，並可於 known_issues_zh 註明這是耶弗他的神學前提。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.11.29-33.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.11.34-40.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.01-07.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.01-07.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.01-07.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.01-07.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.08-18.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫『重申』，但 13:4 只禁酒與不潔物，『凡葡萄樹所出的都不可吃』是 13:14 新增的內容；screening 自己也說『重申及補充』。",
+     "suggestion_zh": "把『重申』改為『進一步指示』或『補充』。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.13.08-18.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.08-18.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.13.08-18.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.14.01-04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "原文是反問句『你親族和我民中豈沒有女子嗎』，『勸阻』是對反問的解讀，但 principle 的 support.status 標 explicit，與 interpretation_status=reasonable_interpretation 不一致。",
+     "suggestion_zh": "principle.support.status 改為 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.15.01-08.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.15.09-20.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.judges.18.07-18.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "第二項理由混入 18:7 敘述者對探子所見的描述（安居無備、無人掌權），與 18:9–10 探子對族人所說的『無防備之民』合併，說話層次不同。",
+     "suggestion_zh": "分開：探子對族人說的（18:10）與敘事描述（18:7），或註明後者是探子所見的報告。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.15.09-20.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification『非利士人先那樣對待他』只是把引文『他們怎樣待我』重述一遍，與 principle 重複（extract-guide 4.1：重述主張本身不是理由）。",
+     "suggestion_zh": "刪除此 justification，把『以對等回報為由』保留在 principle。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.judges.16.23-31.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]/stances",
+     "severity": "minor",
+     "problem_zh": "justification『報仇是為了兩隻眼睛』只是祈求內容本身；又，祈求報仇被標為 retaliation permit，是由祈求推出的立場，文本未表態允許與否；claim_type 為 other。",
+     "suggestion_zh": "刪去重述性的 justification；known_issues_zh 已說明推論，可考慮把立場降為更保守的標示，或 claim_type 說明這是祈禱中的求報。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "judges.10.11-16",
+   "what_zh": "10:16 以色列人除去外神、事奉耶和華，隨後耶和華因他們的苦難心中不忍；是悔改與棄絕外神的示範及其後果，可抽一筆（repair.repentance／worship.idolatry）。",
+   "quote": "וַיָּסִ֜ירוּ אֶת־אֱלֹהֵ֤י הַנֵּכָר֙ מִקִּרְבָּ֔ם וַיַּעַבְד֖וּ אֶת־יְהוָ֑ה וַתִּקְצַ֥ר נַפְשׁ֖וֹ בַּעֲמַ֥ל יִשְׂרָאֵֽל׃"
+  },
+  {
+   "segment_id": "judges.16.15-22",
+   "what_zh": "16:17、16:19–20 參孫說明若剃髮（破壞拿細耳人身分）力量就會離開，並記耶和華離開他：是違反拿細耳人禁令的後果，與 13:5 的剃刀禁令相連；本段被標 no。",
+   "quote": "מוֹרָה֙ לֹֽא־עָלָ֣ה עַל־רֹאשִׁ֔י כִּֽי־נְזִ֧יר אֱלֹהִ֛ים אֲנִ֖י מִבֶּ֣טֶן אִמִּ֑י אִם־גֻּלַּ֨חְתִּי֙ וְסָ֣ר מִמֶּ֣נִּי כֹחִ֔י"
+  },
+  {
+   "segment_id": "judges.15.01-08",
+   "what_zh": "15:7 參孫宣告若他們這樣行，他必報仇，『然後我才罷手』：對報復設限的陳述，與 15:3 的主張相鄰但未抽出。",
+   "quote": "אִֽם־תַּעֲשׂ֖וּן כָּזֹ֑את כִּ֛י אִם־נִקַּ֥מְתִּי בָכֶ֖ם וְאַחַ֥ר אֶחְדָּֽל׃"
+  },
+  {
+   "segment_id": "judges.17.01-06",
+   "what_zh": "17:2–3 米迦承認取了母親的銀子並歸還，母親說『願我兒蒙耶和華賜福』：涉及偷取、認罪與歸還（property.restitution、repair.confession）的人物反應。",
+   "quote": "וַיָּ֛שֶׁב אֶת־אֶֽלֶף־וּמֵאָ֥ה הַכֶּ֖סֶף לְאִמּ֑וֹ"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "judges.16.15-22",
+   "problem_zh": "標為 no，但 16:17、16:19–20 含違反拿細耳人剃髮禁令的後果（力量離去、耶和華離開），屬『宣稱行為會帶來什麼後果』，應為 partial。"
+  }
+ ]
+}

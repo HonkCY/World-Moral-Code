@@ -1,0 +1,147 @@
+{
+ "batch_id": "mozi.b006",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b006.json",
+ "summary_zh": "整體忠實，引文與歸屬大致正確，未見捏造。主要問題是三筆主張（09.04.a、09.04.b、09.05.b）的後果方向標反（if_followed 應為 if_violated）；另有少數概念與狀態略強的小問題。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.09.01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.01.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.01.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.02.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.03.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述美善歸上、怨謗在下；「歸之上」是賢人的作法，未提忠誠，governance.loyalty_ruler praise 稍有推論。",
+     "suggestion_zh": "可改標 governance.officials praise，或在 known_issues 註明概念為近似。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.03.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此句是墨子對所引《詩》的詮釋，speaker 與 mode 未反映引《詩》的層次；「執善承嗣輔佐」原意晦澀，譯文作『結交下屬與輔佐』，中文直抄未說明。",
+     "suggestion_zh": "在 known_issues_zh 註明引《詩》與字義不確定（譯文讀法與原文字面有出入）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.04.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0],[1]",
+     "severity": "major",
+     "problem_zh": "諸後果的 direction 標為 if_followed，但這些後果（民不信、不肖在側、賞罰失當、治一棄九等）是文本說「做了被批評的作法」才發生的結果；依本主張的規範方向（不該如此），應為 if_violated。現寫法等於說遵行原則會導致失敗。",
+     "suggestion_zh": "將 direction 改為 if_violated（可與 09.05.a 一致）。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "先王言「貪於政者…厚於貨者…」是對為何不分事、不分祿的診斷，不是「為什麼應該」分授的理由；kind 標 appeal_to_authority 略強。",
+     "suggestion_zh": "可保留但註明為先王之言的診斷，或移入 known_issues。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.04.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "諸後果的 direction 標為 if_followed，但這些後果（民不信、不肖在側、賞罰失當、治一棄九等）是文本說「做了被批評的作法」才發生的結果；依本主張的規範方向（不該如此），應為 if_violated。現寫法等於說遵行原則會導致失敗。",
+     "suggestion_zh": "將 direction 改為 if_violated（可與 09.05.a 一致）。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "遺漏同段直接後果「為賢者不勸，而為暴者不沮」。",
+     "suggestion_zh": "補入此後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.04.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「失措國家、傾覆社稷」與本筆原則（桀紂亡國因明小物不明大物）重述同一事，屬指引 4.1 第 2 類的重述；且該後果其實是敘述桀紂的史事。",
+     "suggestion_zh": "刪去該後果或改寫入 principle。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.ruler_virtue recommend 並無字面依據；原文只是歷史歸因，規範性僅為隱含，interpretation_status 標 direct_textual_claim 偏強。",
+     "suggestion_zh": "改 reasonable_interpretation，並調整立場或在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.09.05.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.09.05.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "諸後果的 direction 標為 if_followed，但這些後果（民不信、不肖在側、賞罰失當、治一棄九等）是文本說「做了被批評的作法」才發生的結果；依本主張的規範方向（不該如此），應為 if_violated。現寫法等於說遵行原則會導致失敗。",
+     "suggestion_zh": "將 direction 改為 if_violated（可與 09.05.a 一致）。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.09.03",
+   "what_zh": "聖王對賢人的待遇：分爵以貴之、裂地以封之，終身不厭（尚賢的具體作法，可併入 09.03.a 或另立）。",
+   "quote": "般爵以貴之，裂地以封之，終身不厭"
+  }
+ ],
+ "screening": []
+}

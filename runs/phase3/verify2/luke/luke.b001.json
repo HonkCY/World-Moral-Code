@@ -1,0 +1,463 @@
+{
+ "batch_id": "luke.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/luke/luke.b001.json",
+ "summary_zh": "整體忠實：所有主張的引文與意思大致與希臘原文相符，沒有發現捏造的理由或後果，也沒有注釋讀法混入。問題集中在：敘事人物自述（耶穌的「必須」、使命宣告）被標成義務或讚許立場、部分立場（praise／condemn）缺乏字面依據、strength 與 population 標注在同段內不一致、6:39 的比喻被升格為主張、借貸概念重複提出 proposed。批次檔缺少 concept_proposals 欄位，卻使用多個 proposed: 概念，需補上。無重大錯誤。",
+ "claims": [
+  {
+   "claim_id": "clm.luke.01.05-07.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.01.08-20.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.01.39-45.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.01.46-56.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.01.46-56.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "頌歌只是敘述神驅散驕傲者（διεσκόρπισεν ὑπερηφάνους），並非作者或說話者對人的責備句；標 mind.pride:condemn 與 virtue_or_character 偏強。",
+     "suggestion_zh": "改為較中性的 discourage，或在 known_issues 保留現有說明並降低立場強度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.01.67-80.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.02.21-24.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.02.21-24.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.02.25-32.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.02.41-52.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 寫「耶穌說明自己必須如此，向父母作答」是說話情境，不是「誰要遵守」；且 claim_type=action_obligation、worship.devotion:require 讓這句耶穌對自身處境的說明看似義務。",
+     "suggestion_zh": "addressees_zh 改為「耶穌本人（對父母作答）」；考慮用 ideal_or_exhortation 或降低立場，並維持 contested。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.02.41-52.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "同 a：addressees_zh 為說話情境而非遵守者；義務型分類過強。",
+     "suggestion_zh": "同 a。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.03.01-06.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.03.07-09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "statement_zh 「以不結好果子的樹被砍下投入火中，警告不結好果子的情形」語句不順；且 3:7 明說的「將來的忿怒（τῆς μελλούσης ὀργῆς）」未列入後果。",
+     "suggestion_zh": "改寫為「不結好果子的樹要被砍下丟進火裡」，並視需要加入 3:7 的將來忿怒作另一則後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.03.07-09.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.03.10-14.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.03.10-14.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.03.10-14.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "Μηδένα διασείσητε（威嚇、勒索）在上下文是士兵藉威嚇取財，與 3:14 後面「以軍餉為足」相接；標 life.harm_injury 不貼切（原文未談毆打傷害）。",
+     "suggestion_zh": "改用 property.theft／property.fraud 或 proposed:勒索，不標 life.harm_injury。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.03.10-14.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.03.10-14.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.03.15-20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "立場 praise 在文本中沒有字面依據：敘述者只說約翰責備希律，並未稱許（known_issues 也承認）。",
+     "suggestion_zh": "改為 proposed 或僅保留描述性分類；不要用 praise。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.03.15-20.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.04.01-04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.04.05-08.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.04.09-13.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.04.16-30.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張是耶穌對自身受差遣使命的宣告；以 community.proselytizing:praise 與 justice.oppressed:praise 標示，等於把使命描述升為對一般行為的讚許。population 的 zh 填寫的是主張描述而非對象。",
+     "suggestion_zh": "降低為對耶穌使命的描述性主張，立場少放一個；population.zh 改為「耶穌（自述使命）」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.04.42-44.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 由 δεῖ 推得，文本沒有給出義務分量；且 action_obligation／require 讓耶穌自身使命的「必須」看似一般傳教義務（known_issues 雖說不推廣）。",
+     "suggestion_zh": "strength 改 unspecified；claim_type 與立場改為對耶穌使命的敘述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.05.12-16.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.05.12-16.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.05.12-16.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.05.27-32.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.05.27-32.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.05.33-39.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.01-05.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.01-05.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.06-11.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.suffering:praise 讀成讚揚受苦；原文只是宣告哭泣者有福且將歡笑，是對處境的福宣告。",
+     "suggestion_zh": "改用 proposed 或把立場改為較中性的標記。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "a–c 標 students（對門徒），f、g 標 all_people；同一段同一講話（6:20 目光轉向門徒），受眾標注不一致。",
+     "suggestion_zh": "統一受眾為同一段的對象，或各筆說明理由。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.pleasure:condemn 將「現今歡笑者有禍」讀成譴責喜樂；原文是福禍翻轉的警告，known_issues 自己也說不是禁止笑。受眾 all_people 同 f 不一致。",
+     "suggestion_zh": "改用較弱立場（discourage）或 proposed；統一 population。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.20-26.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.27-31.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.32-36.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.32-36.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.32-36.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:借貸予人 與現有概念 property.usury（利息與放貸）／property.debt 重疊；generosity.motive 是否適用也偏推論。",
+     "suggestion_zh": "改用 property.usury 或 property.debt，不另提新概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.32-36.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.32-36.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「要借出，不失去希望」與 c 是同一句 δανίζετε μηδὲν ἀπελπίζοντες 的兩種讀法，e 的陳述幾乎空泛，且重複使用 proposed:借貸予人。",
+     "suggestion_zh": "把另一種讀法寫進 c 的 known_issues／alternatives，或保留 e 但敘述更具體，並改用 property.usury／debt。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.37-42.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.37-42.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.37-42.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.37-42.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.37-42.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "6:39 只是一個反問比喻（Μήτι δύναται τυφλὸς τυφλὸν ὁδηγεῖν;），原文沒說比喻所指；抽成「引導者須有辨識能力」的 recommend 主張已超出文本，〔言下之意〕是抽取者補的。",
+     "suggestion_zh": "刪除此筆，或只在 6:41–42 一筆的 known_issues 提及；若保留，狀態應標 contested 並降低立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.37-42.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「耶穌稱自己眼中有樑木卻要替弟兄除去眼中木屑的人為『假冒為善的人』」語意含混，「自己」像指耶穌；並把樑木、木屑直接寫成「過失」。",
+     "suggestion_zh": "改寫為「對想替弟兄除去眼中木屑的人，耶穌稱他『假冒為善的人』，要他先除去自己眼中的樑木」；樑木比喻為過失的對應放在 known_issues 並標 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.luke.06.43-45.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.luke.06.46-49.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩座房屋遇洪水一立一倒（6:48–49）是文中的結果對照，被放進 justification（analogy）而沒有任何 claimed_consequences。",
+     "suggestion_zh": "在後果中以 if_followed／if_violated 列出（屋立不搖、屋倒甚大），並保留 known_issues 不當作保證。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "luke.01.46-56",
+   "what_zh": "頌歌 1:52–53 對地位與財富的翻轉（神推下有權者、高舉卑微者、使飢餓者飽足、使富足者空手）；與同批 6:20–26 的福禍已抽取，此處卻只抽了驕傲者，標準不一致。可另立一至二筆，標 narrative／prayer_hymn 並說明這是對神作為的頌揚。",
+   "quote": "καθεῖλεν δυνάστας ἀπὸ θρόνων καὶ ὕψωσεν ταπεινούς, πεινῶντας ἐνέπλησεν ἀγαθῶν καὶ πλουτοῦντας ἐξαπέστειλεν κενούς."
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "luke.05.01-11",
+   "problem_zh": "標 no；但 5:10–11 有耶穌對彼得的呼召（ἀπὸ τοῦ νῦν ἀνθρώπους ἔσῃ ζωγρῶν）與門徒「撇下一切」的典範敘事，而同批 5:27–32 對利未的呼召已抽成主張。標準不一致，建議改 partial 並說明不抽的理由。"
+  },
+  {
+   "segment_id": "(batch)",
+   "problem_zh": "輸出檔沒有 concept_proposals 欄位，但多筆主張使用 proposed: 概念（如 proposed:信靠神的話、proposed:貧富處境的福禍），規範要求在 concept_proposals 寫 label_zh、domain、definition_zh、why_zh。"
+  }
+ ]
+}

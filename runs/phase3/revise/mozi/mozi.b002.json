@@ -413,7 +413,7 @@
     "zh": "士"
    },
    "strength": {
-    "level": "moderate",
+    "level": "unspecified",
     "native_label": null,
     "note_zh": null
    },
@@ -428,12 +428,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b002",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依驗證意見重校原文的規範語氣、範圍或論證位置。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：第二輪驗證指出文本未給分量，強度改為 unspecified。"
     }
    }
   },
@@ -541,9 +541,9 @@
     "zh": "天下從事者"
    },
    "strength": {
-    "level": "strong",
+    "level": "unspecified",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "「不可以」「無有」是論證中的全稱語氣，文本未另給分量等級。"
    },
    "speech_act": {
     "speaker_zh": "墨子（依篇章敘述）",
@@ -564,12 +564,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b002",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：第二輪驗證指出 strong 無文本分量依據，改為 unspecified。"
     }
    }
   },
@@ -661,7 +661,7 @@
     "zh": null
    },
    "strength": {
-    "level": "strong",
+    "level": "unspecified",
     "native_label": null,
     "note_zh": null
    },
@@ -684,12 +684,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b002",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依驗證意見重校原文的規範語氣、範圍或論證位置。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：第二輪驗證指出 strong 無文本分量依據，改為 unspecified。"
     }
    }
   },
@@ -1110,17 +1110,17 @@
    "segment_ids": [
     "mozi.04.03"
    ],
-   "claim_type": "action_prohibition",
-   "title_zh": "不得殺害無辜者",
+   "claim_type": "virtue_or_character",
+   "title_zh": "殺不辜者得不祥",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "不得殺害無辜者。",
+    "statement_zh": "殺害無辜的人，會得到不祥。",
     "support": {
-     "status": "interpretive",
+     "status": "explicit",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1129,13 +1129,15 @@
        "quote": "殺不辜者，得不祥焉。"
       }
      ],
-     "note_zh": "禁令語氣由殺無辜者得不祥的判斷整理而成。"
+     "note_zh": "原文只描述後果，沒有用禁止語；本筆不寫成禁令。"
     }
    },
    "justifications": [],
    "claimed_consequences": [
     {
-     "statement_zh": "殺害無辜者會得不祥；人互相殘殺，天會降禍。",
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated",
+     "statement_zh": "人互相殘殺，天會降禍。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -1143,17 +1145,11 @@
        {
         "segment_id": "mozi.04.03",
         "role": "original",
-        "quote": "殺不辜者，得不祥焉。"
-       },
-       {
-        "segment_id": "mozi.04.03",
-        "role": "original",
         "quote": "夫奚說人爲其相殺而天與禍乎？"
        }
-      ]
-     },
-     "outcome_type": "divine_punishment",
-     "direction": "if_violated"
+      ],
+      "note_zh": "天降禍於相殺者，是反問句所預設的前提。"
+     }
     }
    ],
    "scope": {
@@ -1173,15 +1169,15 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「殺不辜者，得不祥焉」以引語形式出現；本筆據其明示的天禍後果整理為禁止。"
+    "「殺不辜者，得不祥焉」以引語形式出現，用來證明天不欲人相惡相賊；原文只描述後果，本筆據此標為譴責，不寫成禁令。"
    ],
    "stances": [
     {
      "concept": "life.killing_humans",
-     "stance": "prohibit"
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1206,12 +1202,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b002",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依驗證意見重校原文的規範語氣、範圍或論證位置。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依第二輪驗證與 4.1 第 4 類，由禁令改為貼近原文的後果描述，立場改 condemn。"
     }
    }
   },
@@ -1643,8 +1639,175 @@
      "notes_zh": "修訂新增：補出暴王率民詬天侮鬼的反面敘事典範。"
     }
    }
+  },
+  {
+   "id": "clm.mozi.03.02.b",
+   "segment_ids": [
+    "mozi.03.02"
+   ],
+   "claim_type": "recommendation",
+   "title_zh": "君主宜使所染得當",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "不只染絲如此，國家也有所染；君主宜使自己所受的影響（所染）得當。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "mozi.03.02",
+       "role": "original",
+       "quote": "非獨染絲然也，國亦有染。"
+      },
+      {
+       "segment_id": "mozi.03.02",
+       "role": "original",
+       "quote": "不知要者，所染不當也。"
+      }
+     ],
+     "note_zh": "勸告語氣由「國亦有染」承上段「故染不可不愼也」，以及所染當／不當的成敗對舉推出。"
+    }
+   },
+   "justifications": [
+    {
+     "kind": "analogy",
+     "statement_zh": "如同絲隨所入的染料變色，國家也隨所染而變。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.03.02",
+        "role": "original",
+        "quote": "非獨染絲然也，國亦有染。"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "other",
+     "statement_zh": "君主安定在於行事合乎理；行理取決於所受影響得當。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.03.02",
+        "role": "original",
+        "quote": "凡君之所以安者，何也？以其行理也，行理性於染當。"
+       }
+      ]
+     }
+    }
+   ],
+   "claimed_consequences": [
+    {
+     "outcome_type": "social_political",
+     "direction": "if_followed",
+     "statement_zh": "舜、禹、湯、武王所染得當，因而王天下、立為天子，功名蔽天地；齊桓、晉文、楚莊、吳闔閭、越句踐所染得當，因而稱霸諸侯，功名傳於後世。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.03.02",
+        "role": "original",
+        "quote": "此四王者所染當，故王天下，立爲天子，功名蔽天地。"
+       },
+       {
+        "segment_id": "mozi.03.02",
+        "role": "original",
+        "quote": "此五君者所染當，故霸諸侯，功名傳於後世。"
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "social_political",
+     "direction": "if_violated",
+     "statement_zh": "夏桀、殷紂、厲王、幽王所染不當，因而國殘身死，為天下所辱；范吉射等六君所染不當，因而國家殘亡，身受刑戮，宗廟破滅，絕無後嗣，君臣離散，人民流亡。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.03.02",
+        "role": "original",
+        "quote": "此四王者所染不當，故國殘身死，爲天下僇。"
+       },
+       {
+        "segment_id": "mozi.03.02",
+        "role": "original",
+        "quote": "此六君者所染不當，故國家殘亡，身爲刑戮，宗廟破滅，絕無後類，君臣離散，民人流亡。"
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "君",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "mozi.03.02",
+       "role": "original",
+       "quote": "凡君之所以安者，何也？以其行理也，行理性於染當。"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "原文只說君主「染於」某些人，未說明這些人的身分；本筆不限定為任用官吏。03.02.a 記由此得出的「勞於論人」，本筆記所染當否與君主成敗的關係。"
+   ],
+   "stances": [
+    {
+     "concept": "community.association",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "rulers"
+    ],
+    "zh": "君"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "墨子（依篇章敘述）",
+    "mode": "argument"
+   },
+   "tradition": "mohism",
+   "system": "mohism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "mozi.b002",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依第二輪驗證補入所染當否與君主成敗的主張（與 03.03.a 論士之所染並列）。"
+    }
+   }
   }
  ],
  "notes_zh": "依中文原文抽取；歷史人物事例按所論原則合併，不逐名拆分。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

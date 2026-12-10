@@ -246,10 +246,9 @@
      ]
     }
    },
-   "justifications": [],
-   "claimed_consequences": [
+   "justifications": [
     {
-     "statement_zh": "這些誡命與律例是為受話者的益處而頒布。",
+     "statement_zh": "這些誡命與律例是為受話者的好處而吩咐的。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -259,12 +258,13 @@
         "role": "original",
         "quote": "לִשְׁמֹ֞ר אֶת־מִצְוֺ֤ת יְהוָה֙ וְאֶת־חֻקֹּתָ֔יו אֲשֶׁ֛ר אָנֹכִ֥י מְצַוְּךָ֖ הַיּ֑וֹם לְט֖וֹב לָֽךְ׃"
        }
-      ]
+      ],
+      "note_zh": "לְטוֹב לָךְ 說的是吩咐這些誡命的目的，不是遵行後會發生的事，所以列為理由。"
      },
-     "outcome_type": "worldly_benefit",
-     "direction": "if_followed"
+     "kind": "self_interest"
     }
    ],
+   "claimed_consequences": [],
    "scope": {
     "addressees_zh": "本段受話的以色列人",
     "conditions_zh": null,
@@ -326,12 +326,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "deuteronomy.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：10:13「為你的好處」是吩咐的目的，由後果移為理由（self_interest）。"
     }
    }
   },
@@ -2694,7 +2694,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "worship.idolatry",
+     "concept": "proposed:毀除異教崇拜處所與器物",
      "stance": "require"
     }
    ],
@@ -2713,6 +2713,14 @@
     "speaker_zh": "摩西（經文中的訓示）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "毀除異教崇拜處所與器物",
+     "domain": "worship",
+     "definition_zh": "毀壞其他民族事奉其神的處所、祭壇、柱像、木柱與神像。",
+     "why_zh": "worship.idolatry 指偶像崇拜本身，標 require 會被讀成要求拜偶像；清單沒有「毀除異教崇拜物」的概念。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -2720,12 +2728,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "deuteronomy.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：worship.idolatry require 方向會被誤讀，改用 proposed:毀除異教崇拜處所與器物 require。"
     }
    }
   },
@@ -3341,7 +3349,7 @@
    ],
    "stances": [
     {
-     "concept": "worship.idolatry",
+     "concept": "proposed:仿效列國的敬拜方式",
      "stance": "prohibit"
     }
    ],
@@ -3360,6 +3368,14 @@
     "speaker_zh": "摩西（經文中的訓示）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "仿效列國的敬拜方式",
+     "domain": "worship",
+     "definition_zh": "照其他民族事奉其神的方式（地點、儀式）來敬拜自己的神。",
+     "why_zh": "worship.idolatry 指崇拜偶像或別神；這裡談的是敬拜耶和華的方式，不是改拜別神。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -3367,12 +3383,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "deuteronomy.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：刪去與 .d 重複的「應尋求祂所選的居所」，補字改為取自 12:2 的地點。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依此讀法所禁的是以列國方式敬拜耶和華，不是拜偶像；worship.idolatry 改為 proposed:仿效列國的敬拜方式。"
     }
    }
   },
@@ -3777,6 +3793,10 @@
    "stances": [
     {
      "concept": "generosity.supporting_religious",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:撇棄利未人",
      "stance": "prohibit"
     }
    ],
@@ -3795,6 +3815,14 @@
     "speaker_zh": "摩西（經文中的訓示）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "撇棄利未人",
+     "domain": "generosity",
+     "definition_zh": "撇下利未人、不再顧念他們。",
+     "why_zh": "清單只有正面的 generosity.supporting_religious；原文以否定句（פֶּן־תַּעֲזֹב）禁止撇棄，另立被禁的行為以與主張類型一致。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -3802,12 +3830,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "deuteronomy.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：不可撇棄利未人即須持續顧念他們；generosity.supporting_religious 由 prohibit 改為 require，並以 proposed:撇棄利未人 prohibit 保留原文的否定形式。"
     }
    }
   },
@@ -4452,7 +4480,7 @@
    },
    "justifications": [
     {
-     "statement_zh": "那些民族向自己的神做了耶和華所憎惡的事，甚至用火焚燒自己的兒女獻給諸神。",
+     "statement_zh": "那些民族向自己的神行了耶和華所憎惡、所恨的一切可憎之事，甚至用火焚燒自己的兒女獻給它們的神。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -4462,9 +4490,10 @@
         "role": "original",
         "quote": "לֹא־תַעֲשֶׂ֣ה כֵ֔ן לַיהוָ֖ה אֱלֹהֶ֑יךָ כִּי֩ כָּל־תּוֹעֲבַ֨ת יְהוָ֜ה אֲשֶׁ֣ר שָׂנֵ֗א עָשׂוּ֙ לֵאלֹ֣הֵיהֶ֔ם כִּ֣י גַ֤ם אֶת־בְּנֵיהֶם֙ וְאֶת־בְּנֹ֣תֵיהֶ֔ם יִשְׂרְפ֥וּ בָאֵ֖שׁ לֵֽאלֹהֵיהֶֽם׃"
        }
-      ]
+      ],
+      "note_zh": "理由是耶和華所憎惡（תּוֹעֲבַת יְהוָה אֲשֶׁר שָׂנֵא），訴諸神的好惡，不是潔淨規定。"
      },
-     "kind": "purity"
+     "kind": "other"
     }
    ],
    "claimed_consequences": [],
@@ -4497,6 +4526,10 @@
    ],
    "stances": [
     {
+     "concept": "proposed:仿效列國的敬拜方式",
+     "stance": "prohibit"
+    },
+    {
      "concept": "worship.idolatry",
      "stance": "prohibit"
     }
@@ -4516,6 +4549,14 @@
     "speaker_zh": "摩西（經文中的訓示）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "仿效列國的敬拜方式",
+     "domain": "worship",
+     "definition_zh": "照其他民族事奉其神的方式（地點、儀式）來敬拜自己的神。",
+     "why_zh": "worship.idolatry 指崇拜偶像或別神；這裡談的是敬拜耶和華的方式，不是改拜別神。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -4523,12 +4564,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "deuteronomy.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：理由類型由 purity 改為 other；另加與 12:4 讀法（clm.deuteronomy.12.01-14.h）相同的 proposed:仿效列國的敬拜方式，保留 worship.idolatry（12:30 有「探問它們的神」）。"
     }
    }
   },

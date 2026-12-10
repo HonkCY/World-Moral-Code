@@ -227,7 +227,7 @@
    "segment_ids": [
     "mozi.26.02"
    ],
-   "claim_type": "other",
+   "claim_type": "ideal_or_exhortation",
    "title_zh": "率百姓行義",
    "reading": {
     "basis": "primary_text",
@@ -363,12 +363,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：保留第一人稱論證，不推定統治者受眾；福祿連結標解讀，禍祟不標神罰。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：類型改 ideal_or_exhortation，與勸勉方向及 recommend 立場一致。"
     }
    }
   },
@@ -575,7 +575,8 @@
    "alternatives": [],
    "known_issues_zh": [
     "「政」保留原字；上下相政是本段對義的界定所用結構，不另抽成要求等級服從的命令。",
-    "聖王祭祀上帝鬼神、向天祈福，是本段用來證明天政天子的事實佐證，不另作由上而下之規範的理由。"
+    "聖王祭祀上帝鬼神、向天祈福，是本段用來證明天政天子的事實佐證，不另作由上而下之規範的理由。",
+    "「未得次己而爲政」可讀為各階層不得恣意自行為政，帶規範意味；庶人、士、將軍大夫「竭力從事」，三公諸侯「竭力聽治」。本段以「是故」由「義者政也」推出這一層級，用來論證天政天子，故併入本筆，不另立服從命令。"
    ],
    "stances": [
     {
@@ -613,12 +614,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：保留義的界定與上下相政描述，移除強制等級立場與祭祀的假理由。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補記「未得次己而爲政」的規範意味，仍不另立等級服從主張。"
     }
    }
   },
@@ -1050,7 +1051,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "得罰是別相惡、交相賊而反天意的共同後果，未分別論證單項的制裁。"
+    "得罰是別相惡、交相賊而反天意的共同後果，未分別論證單項的制裁。",
+    "「別相惡」的「別」指有分別、偏私（與 b 的「兼」相對）；mind.ill_will 只對應「惡」，未涵蓋「別」。不加 meta.universality condemn，以免被讀成譴責普遍之愛。"
    ],
    "stances": [
     {
@@ -1080,12 +1082,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：移除錯向的普遍之愛立場；明示別相惡與交相賊的共同受罰後果。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：known_issues 說明 mind.ill_will 未涵蓋「別」。"
     }
    }
   },
@@ -1237,7 +1239,41 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "statement_zh": "〔天〕因此使他們貴為天子、富有天下，基業傳於萬世子孫。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.05",
+        "role": "original",
+        "quote": "故使貴爲天子，富有天下，業萬世子孫。"
+       }
+      ],
+      "note_zh": "「使」的主語原文省略，依上文「天意曰」與「得賞」補為天。"
+     },
+     "outcome_type": "supernatural_reward",
+     "direction": "if_followed"
+    },
+    {
+     "statement_zh": "後世傳頌他們的善，廣布天下，至今仍稱頌他們，稱為聖王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.05",
+        "role": "original",
+        "quote": "傳稱其善，方施天下，至今稱之，謂之聖王。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_followed"
+    }
+   ],
    "scope": {
     "addressees_zh": "禹、湯、文、武（例證）",
     "conditions_zh": null,
@@ -1258,7 +1294,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是作者所舉順天意的聖王典範，未另立祭祀或祈禱的普遍命令；下愛人是同一例證的共同背景，兼相愛的原則另見本段 b。"
+    "這是作者所舉順天意的聖王典範，未另立祭祀或祈禱的普遍命令；下愛人是同一例證的共同背景，兼相愛的原則另見本段 b。",
+    "所列後果屬禹湯文武整體「上尊天，中事鬼神，下愛人」的歷史例證，不分屬單項，也不轉成所有人同樣結果的保證。"
    ],
    "stances": [
     {
@@ -1292,12 +1329,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：以聖王尊天事鬼神而得賞的例證表述，保留愛人為共同背景。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列原文明說的得賞內容與後世稱頌兩項後果，並註明為例證。"
     }
    }
   },
@@ -1333,7 +1370,41 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "statement_zh": "〔天〕因此使他們不得終其壽、不能終其世。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.05",
+        "role": "original",
+        "quote": "故使不得終其壽，不歿其世，"
+       }
+      ],
+      "note_zh": "「使」的主語原文省略，依上文「天意曰」與「得罰」補為天。"
+     },
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated"
+    },
+    {
+     "statement_zh": "後人至今毀責他們，稱為暴王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.05",
+        "role": "original",
+        "quote": "至今毀之，謂之暴王。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated"
+    }
+   ],
    "scope": {
     "addressees_zh": "桀、紂、幽、厲（例證）",
     "conditions_zh": null,
@@ -1354,7 +1425,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "依作者明示的反天意例證抽取評價，未轉成另有制裁條件的禁令。"
+    "依作者明示的反天意例證抽取評價，未轉成另有制裁條件的禁令。",
+    "所列後果屬桀紂幽厲整體「上詬天，中誣鬼，下賊人」的歷史例證（下賊人另見本段 e），不分屬單項，也不轉成所有人同樣結果的保證。"
    ],
    "stances": [
     {
@@ -1392,12 +1464,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列原文明說的得罰內容與後世毀責兩項後果，並註明為例證。"
     }
    }
   },
@@ -1595,6 +1667,38 @@
      },
      "outcome_type": "other",
      "direction": "if_violated"
+    },
+    {
+     "statement_zh": "實行本段合述的整組義政，天下以美名加之，稱為聖王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下美名加之，謂之「聖王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_followed"
+    },
+    {
+     "statement_zh": "實行與義政相反的整組力政，天下以惡名加之，稱為暴王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下惡名加之，謂之「暴王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated"
     }
    ],
    "scope": {
@@ -1617,14 +1721,14 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "三利、三不利是五種行為合述的共同效益；不推定其中一項獨自充分造成整組結果。",
+    "三利、三不利與美名、惡名是五種行為合述的共同結果；不推定其中一項獨自充分造成整組結果。",
     "本段以義政與力政的對比表達理想及譴責，沒有另立制戒式禁令；強度保留 unspecified。",
     "戰爭正當性的對應僅限本段大國攻小國受到否定，不推成所有戰爭均受禁止或完整的正義戰爭學說。"
    ],
    "stances": [
     {
      "concept": "war.just_cause",
-     "stance": "discourage"
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1649,12 +1753,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪除義政定性的假理由，將整組義政與力政的共同效益分方向記錄；以理想而非制戒表述。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：立場改 condemn，與同段 b、c、e 及原文惡名、暴王的評價一致；補列名聲後果。"
     }
    }
   },
@@ -1727,6 +1831,38 @@
      },
      "outcome_type": "other",
      "direction": "if_violated"
+    },
+    {
+     "statement_zh": "實行本段合述的整組義政，天下以美名加之，稱為聖王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下美名加之，謂之「聖王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_followed"
+    },
+    {
+     "statement_zh": "實行與義政相反的整組力政，天下以惡名加之，稱為暴王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下惡名加之，謂之「暴王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated"
     }
    ],
    "scope": {
@@ -1749,7 +1885,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "三利、三不利是五種行為合述的共同效益；不推定其中一項獨自充分造成整組結果。",
+    "三利、三不利與美名、惡名是五種行為合述的共同結果；不推定其中一項獨自充分造成整組結果。",
     "本段以義政與力政的對比表達理想及譴責，沒有另立制戒式禁令；強度保留 unspecified。"
    ],
    "stances": [
@@ -1788,12 +1924,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪除義政定性的假理由，將整組義政與力政的共同效益分方向記錄；以理想而非制戒表述。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列美名／惡名的名聲後果（五筆共同）。"
     }
    }
   },
@@ -1866,6 +2002,38 @@
      },
      "outcome_type": "other",
      "direction": "if_violated"
+    },
+    {
+     "statement_zh": "實行本段合述的整組義政，天下以美名加之，稱為聖王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下美名加之，謂之「聖王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_followed"
+    },
+    {
+     "statement_zh": "實行與義政相反的整組力政，天下以惡名加之，稱為暴王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下惡名加之，謂之「暴王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated"
     }
    ],
    "scope": {
@@ -1888,7 +2056,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "三利、三不利是五種行為合述的共同效益；不推定其中一項獨自充分造成整組結果。",
+    "三利、三不利與美名、惡名是五種行為合述的共同結果；不推定其中一項獨自充分造成整組結果。",
     "本段以義政與力政的對比表達理想及譴責，沒有另立制戒式禁令；強度保留 unspecified。"
    ],
    "stances": [
@@ -1927,12 +2095,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪除義政定性的假理由，將整組義政與力政的共同效益分方向記錄；以理想而非制戒表述。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列美名／惡名的名聲後果（五筆共同）。"
     }
    }
   },
@@ -2005,6 +2173,38 @@
      },
      "outcome_type": "other",
      "direction": "if_violated"
+    },
+    {
+     "statement_zh": "實行本段合述的整組義政，天下以美名加之，稱為聖王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下美名加之，謂之「聖王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_followed"
+    },
+    {
+     "statement_zh": "實行與義政相反的整組力政，天下以惡名加之，稱為暴王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下惡名加之，謂之「暴王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated"
     }
    ],
    "scope": {
@@ -2027,7 +2227,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "三利、三不利是五種行為合述的共同效益；不推定其中一項獨自充分造成整組結果。",
+    "三利、三不利與美名、惡名是五種行為合述的共同結果；不推定其中一項獨自充分造成整組結果。",
     "本段以義政與力政的對比表達理想及譴責，沒有另立制戒式禁令；強度保留 unspecified。"
    ],
    "stances": [
@@ -2058,12 +2258,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪除義政定性的假理由，將整組義政與力政的共同效益分方向記錄；以理想而非制戒表述。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列美名／惡名的名聲後果（五筆共同）。"
     }
    }
   },
@@ -2136,6 +2336,38 @@
      },
      "outcome_type": "other",
      "direction": "if_violated"
+    },
+    {
+     "statement_zh": "實行本段合述的整組義政，天下以美名加之，稱為聖王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下美名加之，謂之「聖王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_followed"
+    },
+    {
+     "statement_zh": "實行與義政相反的整組力政，天下以惡名加之，稱為暴王。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.26.07",
+        "role": "original",
+        "quote": "故舉天下惡名加之，謂之「暴王」。"
+       }
+      ]
+     },
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated"
     }
    ],
    "scope": {
@@ -2158,7 +2390,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "三利、三不利是五種行為合述的共同效益；不推定其中一項獨自充分造成整組結果。",
+    "三利、三不利與美名、惡名是五種行為合述的共同結果；不推定其中一項獨自充分造成整組結果。",
     "本段以義政與力政的對比表達理想及譴責，沒有另立制戒式禁令；強度保留 unspecified。"
    ],
    "stances": [
@@ -2189,12 +2421,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪除義政定性的假理由，將整組義政與力政的共同效益分方向記錄；以理想而非制戒表述。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補列美名／惡名的名聲後果（五筆共同）。"
     }
    }
   },
@@ -2424,5 +2656,5 @@
   }
  ],
  "notes_zh": "依原文抽取；祭祀習俗與家國勸戒的敘述只作論證材料。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

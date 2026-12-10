@@ -1,0 +1,86 @@
+{
+ "batch_id": "bel-and-the-dragon.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/bel-and-the-dragon/bel-and-the-dragon.b001.json",
+ "summary_zh": "五筆主張大致忠實，多以敘事人物言語處理且未推廣為普遍命令。主要問題在 14.35-42.a：principle 不是一條規範而是元說明，且立場 worship.devotion praise 在文本中沒有依據；14.23-34.c 類型偏強。另漏掉 14.41 國王的獨一神頌詞。",
+ "claims": [
+  {
+   "claim_id": "clm.bel-and-the-dragon.14.01-09.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.bel-and-the-dragon.14.01-09.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本筆內容是「不要被誤導而以為貝耳是活神」（μὴ πλανῶ），並未直接談偶像崇拜行為；worship.idolatry discourage 稍強於原文，且勸告對象是君王的認知而非敬拜行為。",
+     "suggestion_zh": "保留但在 known_issues_zh 說明概念對應是間接的，或改為不放立場／用 proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.bel-and-the-dragon.14.23-34.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.bel-and-the-dragon.14.35-42.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle.statement_zh「愛上帝〔的人〕：達尼爾的禱詞以……指稱……；原文沒有以命令句要求人愛上帝」是元說明而非規範原則，且第一句殘缺，讀者難以理解；原文只有達尼爾稱上帝「不離棄愛祢的人」（οὐκ ἐγκατέλιπες τοὺς ἀγαπῶντάς σε）。",
+     "suggestion_zh": "改寫為單一清楚的陳述，例如「達尼爾稱上帝不離棄愛祂的人」，把『原文無命令句』移到 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion praise 沒有字面依據：原文是對上帝信實的宣稱，沒有讚揚或要求虔信；且 curation 註記寫「立場留待逐概念分析」，與已填立場不一致。",
+     "suggestion_zh": "移除立場，或改用 proposed 概念；claim_type other 亦與無立場一致。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "statement_zh 混入敘事（接到食物時說「祢記念了我」並稱頌），且 direction 標 if_followed 暗示愛上帝是被要求的行為；14.37 的引文是哈巴谷的話，只證明送飯，不直接支持一般性宣稱。",
+     "suggestion_zh": "後果只寫「上帝不離棄愛祂的人」，direction 可用 unspecified，並以 14.38 引文為主。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.bel-and-the-dragon.14.23-34.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 virtue_or_character，但內容是人物在事件後的一句嘲諷話，並非德性描述；principle 也寫成事件敘述（使大龍吞團塊脹裂）混著話語。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 other，principle 聚焦於「達尼爾以『看看你們所敬拜的』貶斥巴比倫人敬拜大龍」。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "貶斥之意為解讀，已標 interpretive，合理；但 condemn 的對象是敬拜行為，population.tags 為空，可標 all_people 以外的合適標籤或保持空白並說明。",
+     "suggestion_zh": "可維持，僅補 known_issues_zh 說明 tags 為何為空。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "bel-and-the-dragon.14.35-42",
+   "what_zh": "國王見達尼爾獲救後宣稱上帝偉大、「除祢以外再無別神」，是對獨一神的稱頌，與 14.01-09.a 的 worship.one_god 同類；screening 以「讚歎而無行為指引」略過，但本批已為達尼爾的相同立場抽取過，應至少抽一筆或在 note 說明。",
+   "quote": "μέγας εἰ, Κύριε ὁ Θεὸς τοῦ Δανιὴλ, καὶ οὐκ ἔστιν ἄλλος πλὴν σοῦ."
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "bel-and-the-dragon.14.10-22",
+   "problem_zh": "標 no 偏保守：本段以國王向祭司的欺騙被揭穿、祭司及其家人被處死、貝耳被毀作結，帶有對偶像欺騙的後果敘事；至少應標 partial 並於 note 說明不抽的理由。"
+  }
+ ]
+}

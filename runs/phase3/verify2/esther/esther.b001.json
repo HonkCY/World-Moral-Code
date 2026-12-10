@@ -1,0 +1,187 @@
+{
+ "batch_id": "esther.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/esther/esther.b001.json",
+ "summary_zh": "整體忠實，敘事人物的話與王令已多處加註不推廣；沒有發現捏造的理由、後果或方向錯誤。問題集中在無依據的 strength 標為 strong、一處把預期結果放進 justifications、一筆合併過多條目，以及少數概念對應偏強。",
+ "claims": [
+  {
+   "claim_id": "clm.esther.01.16-22.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "第二筆「所有婦人……都會尊敬自己的丈夫」引的是1:20「וְכָל־הַנָּשִׁים יִתְּנוּ יְקָר לְבַעְלֵיהֶן」，是米母干預期詔令頒行後的結果，不是「為什麼應該」的理由。",
+     "suggestion_zh": "改放 claimed_consequences（if_followed，預期結果，說話者為米母干），或併入第一筆理由。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本與傳統沒有給出分量或名稱，native_label 亦空；詔令不可更改一事（1:19）並未用來支持此判斷。",
+     "suggestion_zh": "改為 unspecified，或在 note_zh 說明依據。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.02.05-14.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.02.05-14.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.03.01-07.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 沒有文本依據；3:2 只說「כִּי־כֵן צִוָּה־לוֹ הַמֶּלֶךְ」。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.04.01-12.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.04.01-12.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.04.01-12.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以斯帖是轉述當時的王法（「דָּתוֹ אַחַת לְהָמִית」），文本並未讚許或要求處死；stance 標 justice.capital_punishment require 偏強，strength strong 也無文本依據。",
+     "suggestion_zh": "stance 改為 define 或不放，strength 改為 unspecified；known_issues 已有的「不表示本書肯定」可保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.04.13-17.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/justifications",
+     "severity": "minor",
+     "problem_zh": "4:14 末句「וּמִי יוֹדֵעַ אִם־לְעֵת כָּזֹאת הִגַּעַתְּ לַמַּלְכוּת」（誰知道你得到王后之位不是為了這樣的時刻）是末底改勸她行動的理由，已被引用於 evidence 卻沒有被反映在主張中；現有 consequence 只含前半。",
+     "suggestion_zh": "在 justifications 補一筆：末底改的反問暗示她的地位或許正為此時而有（標 interpretive），或在 known_issues 說明未取神學讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.04.13-17.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.07.05-10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans condemn：7:6 以斯帖只稱哈曼為「אִישׁ צַר וְאוֹיֵב……הָרָע」，字面未提殺人；殺人的指控來自另一段（7:4 的「לְהַשְׁמִיד לַהֲרוֹג וּלְאַבֵּד」），概念依據偏弱。",
+     "suggestion_zh": "stance 可保留但在 known_issues 說明依據在 7:4；或改用 proposed 概念「迫害與滅族圖謀」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.08.03-06.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.08.07-14.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.08.07-14.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "8:13 說明詔令的目的之一是猶太人要「לְהִנָּקֵם מֵאֹיְבֵיהֶם」（向仇敵報復），principle 與 scope 皆未提；而這會影響對授權性質（防衛或報復）的理解。",
+     "suggestion_zh": "在 principle 或 known_issues 補「文書另稱準備好向仇敵報復」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.09.12-19.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.09.20-28.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/split",
+     "severity": "minor",
+     "problem_zh": "一筆合併了守節日、宴樂歡慶、彼此送份、贈物給窮人（9:22 的 מִשְׁלוֹחַ מָנוֹת 與 מַתָּנוֹת לָאֶבְיוֹנִים）。依規範，獨立的條目應拆開；「濟貧」尤其可單獨成立，卻與守節混在一起並佔了三個 stances 中的兩個。",
+     "suggestion_zh": "拆出一筆「向窮人贈物」與可能的「互贈食物」，或在 known_issues 明說合併理由。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength strong 缺乏文本給出的標籤；9:27–28 只說「不可廢止」(לֹא יַעֲבוֹר)。",
+     "suggestion_zh": "改為 unspecified，並在 note_zh 引用「不可廢止」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.09.20-28.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.09.29-32.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength strong 同樣沒有文本依據。",
+     "suggestion_zh": "改為 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.esther.10.01-03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.esther.04.13-17.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "courage.bravery require：4:16 是以斯帖對自己行動的決定，原文沒有談勇氣，也沒有要求任何人，方向 require 與 voluntary_commitment 不一致，屬概念對應過度。",
+     "suggestion_zh": "考慮不放該概念或改用 praise 以外更貼切的概念；若保留，須在 known_issues 說明是整理者的歸類。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "esther.02.15-23",
+   "what_zh": "2:20 敘述者特別說以斯帖仍照末底改的吩咐行事，與撫養時一樣；是正面描寫的服從養育者，可考慮抽一筆敘事示例（非必要，屬邊緣）。",
+   "quote": "אֶת־מַאֲמַ֤ר מָרְדֳּכַי֙ אֶסְתֵּ֣ר עֹשָׂ֔ה כַּאֲשֶׁ֥ר הָיְתָ֖ה בְאָמְנָ֥ה אִתּֽוֹ"
+  }
+ ],
+ "screening": []
+}

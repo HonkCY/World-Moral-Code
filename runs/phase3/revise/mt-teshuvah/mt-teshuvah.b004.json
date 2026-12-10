@@ -1318,15 +1318,15 @@
    "segment_ids": [
     "mt-teshuvah.03.14"
    ],
-   "claim_type": "action_obligation",
-   "title_zh": "接受公開或私下悔改者",
+   "claim_type": "other",
+   "title_zh": "公開或私下悔改都被接納",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "惡人、背離信仰者及同類之人，無論公開或私下悔改，都予以接納；只在暗中悔改者也予接納。",
+    "statement_zh": "惡人、背離信仰者（מוּמָרִים）及同類之人悔改歸回，無論公開或私下，都被接納（מְקַבְּלִין）；即使他只在暗中、不是公開悔改，因而仍算背離者（שׁוֹבָב），他的悔改也被接納。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1386,11 +1386,13 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "原文 מְקַבְּלִין אוֹתָן 是無人稱的複數分詞（「接納他們」），未說明由誰接納；本筆只記錄「悔改者被接納」，不寫成向某人下的命令。"
+   ],
    "stances": [
     {
      "concept": "repair.repentance",
-     "stance": "require"
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1415,12 +1417,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：原文只說「מְקַבְּלִין אוֹתָן」（接納他們），未給分量，strength 改為 unspecified。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原文是無人稱的 מְקַבְּלִין（被接納），不是命令；類型由 action_obligation 改 other，立場由 repair.repentance require 改 praise（與 03.14.i、04.06.a 一致）。"
     }
    }
   },
@@ -2591,6 +2593,26 @@
       ]
      },
      "kind": "appeal_to_consequence"
+    },
+    {
+     "kind": "divine_command",
+     "statement_zh": "神也命令〔以賽亞〕責備罪人，如經上說「放聲呼喊，不要止息」（賽 58:1）。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mt-teshuvah.04.02",
+        "role": "original",
+        "quote": "וְכֵן צִוָּהוּ הָאֵל לְהוֹכִיחַ לַחַטָּאִים שֶׁנֶּאֱמַר"
+       },
+       {
+        "segment_id": "mt-teshuvah.04.02",
+        "role": "original",
+        "quote": "קְרָא בְגָרוֹן אַל תַּחְשֹׂךְ"
+       }
+      ]
+     }
     }
    ],
    "claimed_consequences": [],
@@ -2646,12 +2668,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：會眾改列為對象（addressees_zh）；strength 由 strong 改為 unspecified。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：補入神命先知責備罪人（賽 58:1）這一理由（divine_command）。"
     }
    }
   },
@@ -2687,26 +2709,10 @@
      ]
     }
    },
-   "justifications": [
-    {
-     "statement_zh": "所傷害的人不明，無從向他求恕。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "mt-teshuvah.04.03",
-        "role": "original",
-        "quote": "הַמְקַלֵּל אֶת הָרַבִּים וְלֹא קִלֵּל אָדָם יָדוּעַ כְּדֵי שֶׁיִּשְׁאַל מִמֶּנּוּ כַּפָּרָה."
-       }
-      ]
-     },
-     "kind": "other"
-    }
-   ],
+   "justifications": [],
    "claimed_consequences": [
     {
-     "statement_zh": "犯者不可能完全悔改（תְּשׁוּבָה גְּמוּרָה）。",
+     "statement_zh": "犯者不可能完全悔改（תְּשׁוּבָה גְּמוּרָה），因為他咒罵的是眾人，不是某個可向他求赦免的特定的人，無從向受害者求恕。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -2715,6 +2721,11 @@
         "segment_id": "mt-teshuvah.04.03",
         "role": "original",
         "quote": "וּמֵהֶם חֲמִשָּׁה דְּבָרִים הָעוֹשֶׂה אוֹתָן אִי אֶפְשָׁר לוֹ שֶׁיָּשׁוּב בִּתְשׁוּבָה גְּמוּרָה לְפִי שֶׁהֵם עֲוֹנוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ וְאֵינוֹ יוֹדֵעַ חֲבֵרוֹ שֶׁחָטָא לוֹ כְּדֵי שֶׁיַּחֲזִיר לוֹ אוֹ יִשְׁאַל מִמֶּנּוּ לִמְחל לוֹ. "
+       },
+       {
+        "segment_id": "mt-teshuvah.04.03",
+        "role": "original",
+        "quote": "הַמְקַלֵּל אֶת הָרַבִּים וְלֹא קִלֵּל אָדָם יָדוּעַ כְּדֵי שֶׁיִּשְׁאַל מִמֶּנּוּ כַּפָּרָה."
        }
       ]
      },
@@ -2781,12 +2792,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：原文 אִי אֶפְשָׁר 是「不可能」而非「難以」；原則改為罪的定性，「不可能完全悔改」只留在後果，不再重述原則，原因（不知受害者）留在理由。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：「不知受害者、無從求恕或歸還」說明的是為何不可能完全悔改，不是為何不該做；由理由移入後果的敘述，理由改為空。"
     }
    }
   },
@@ -2965,26 +2976,10 @@
      ]
     }
    },
-   "justifications": [
-    {
-     "statement_zh": "日後悔改時，不知應歸還給誰。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "mt-teshuvah.04.03",
-        "role": "original",
-        "quote": "וְהַמּוֹצֵא אֲבֵדָה וְאֵינוֹ מַכְרִיז עָלֶיהָ עַד שֶׁיַּחֲזִירָהּ לִבְעָלֶיהָ, לְאַחַר זְמַן כְּשֶׁיַּעֲשֶׂה תְּשׁוּבָה אֵינוֹ יוֹדֵעַ לְמִי יַחֲזִיר."
-       }
-      ]
-     },
-     "kind": "other"
-    }
-   ],
+   "justifications": [],
    "claimed_consequences": [
     {
-     "statement_zh": "犯者不可能完全悔改（תְּשׁוּבָה גְּמוּרָה）。",
+     "statement_zh": "犯者不可能完全悔改（תְּשׁוּבָה גְּמוּרָה），因為日後悔改時，他不知道應把失物歸還給誰。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -2993,6 +2988,11 @@
         "segment_id": "mt-teshuvah.04.03",
         "role": "original",
         "quote": "וּמֵהֶם חֲמִשָּׁה דְּבָרִים הָעוֹשֶׂה אוֹתָן אִי אֶפְשָׁר לוֹ שֶׁיָּשׁוּב בִּתְשׁוּבָה גְּמוּרָה לְפִי שֶׁהֵם עֲוֹנוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ וְאֵינוֹ יוֹדֵעַ חֲבֵרוֹ שֶׁחָטָא לוֹ כְּדֵי שֶׁיַּחֲזִיר לוֹ אוֹ יִשְׁאַל מִמֶּנּוּ לִמְחל לוֹ. "
+       },
+       {
+        "segment_id": "mt-teshuvah.04.03",
+        "role": "original",
+        "quote": "וְהַמּוֹצֵא אֲבֵדָה וְאֵינוֹ מַכְרִיז עָלֶיהָ עַד שֶׁיַּחֲזִירָהּ לִבְעָלֶיהָ, לְאַחַר זְמַן כְּשֶׁיַּעֲשֶׂה תְּשׁוּבָה אֵינוֹ יוֹדֵעַ לְמִי יַחֲזִיר."
        }
       ]
      },
@@ -3059,12 +3059,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：原文 אִי אֶפְשָׁר 是「不可能」而非「難以」；原則改為罪的定性，「不可能完全悔改」只留在後果，不再重述原則，原因（不知受害者）留在理由。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：「不知受害者、無從求恕或歸還」說明的是為何不可能完全悔改，不是為何不該做；由理由移入後果的敘述，理由改為空。"
     }
    }
   },
@@ -3100,26 +3100,10 @@
      ]
     }
    },
-   "justifications": [
-    {
-     "statement_zh": "這些人困苦、不為人知，流離各城又無人認識，無從查明牛屬誰並歸還。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "mt-teshuvah.04.03",
-        "role": "original",
-        "quote": "וְהָאוֹכֵל שׁוֹר עֲנִיִּים וִיתוֹמִים וְאַלְמָנוֹת. אֵלּוּ בְּנֵי אָדָם אֻמְלָלִין הֵם וְאֵינָן יְדוּעִים וּמְפֻרְסָמִים וְגוֹלִים מֵעִיר לְעִיר וְאֵין לָהֶם מַכִּיר כְּדֵי שֶׁיֵּדַע שׁוֹר זֶה שֶׁל מִי הוּא וְיַחֲזִירֶנּוּ לוֹ."
-       }
-      ]
-     },
-     "kind": "other"
-    }
-   ],
+   "justifications": [],
    "claimed_consequences": [
     {
-     "statement_zh": "犯者不可能完全悔改（תְּשׁוּבָה גְּמוּרָה）。",
+     "statement_zh": "犯者不可能完全悔改（תְּשׁוּבָה גְּמוּרָה），因為這些人困苦、不為人知，流離各城又無人認識，無從查明牛屬誰並歸還。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -3128,6 +3112,11 @@
         "segment_id": "mt-teshuvah.04.03",
         "role": "original",
         "quote": "וּמֵהֶם חֲמִשָּׁה דְּבָרִים הָעוֹשֶׂה אוֹתָן אִי אֶפְשָׁר לוֹ שֶׁיָּשׁוּב בִּתְשׁוּבָה גְּמוּרָה לְפִי שֶׁהֵם עֲוֹנוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ וְאֵינוֹ יוֹדֵעַ חֲבֵרוֹ שֶׁחָטָא לוֹ כְּדֵי שֶׁיַּחֲזִיר לוֹ אוֹ יִשְׁאַל מִמֶּנּוּ לִמְחל לוֹ. "
+       },
+       {
+        "segment_id": "mt-teshuvah.04.03",
+        "role": "original",
+        "quote": "וְהָאוֹכֵל שׁוֹר עֲנִיִּים וִיתוֹמִים וְאַלְמָנוֹת. אֵלּוּ בְּנֵי אָדָם אֻמְלָלִין הֵם וְאֵינָן יְדוּעִים וּמְפֻרְסָמִים וְגוֹלִים מֵעִיר לְעִיר וְאֵין לָהֶם מַכִּיר כְּדֵי שֶׁיֵּדַע שׁוֹר זֶה שֶׁל מִי הוּא וְיַחֲזִירֶנּוּ לוֹ."
        }
       ]
      },
@@ -3203,12 +3192,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：原文 אִי אֶפְשָׁר 是「不可能」而非「難以」；原則改為罪的定性，「不可能完全悔改」只留在後果，不再重述原則，原因（不知受害者）留在理由。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：「不知受害者、無從求恕或歸還」說明的是為何不可能完全悔改，不是為何不該做；由理由移入後果的敘述，理由改為空。"
     }
    }
   },
@@ -3747,11 +3736,16 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "藉同伴的羞辱抬高自己是罪，即使同伴不在場，也只是把自己的善行或智慧與他相比，使自己顯得尊貴、他顯得卑下。",
+    "statement_zh": "藉同伴的羞辱抬高自己是罪，列在多數人視為輕微、犯了卻以為不是罪的事之中。犯者心裡以為這不是罪：同伴不在場、沒有蒙羞，他也沒有羞辱同伴，只是把自己的善行和智慧與同伴的善行或智慧相比，好讓人由此看出自己尊貴、同伴卑賤。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "mt-teshuvah.04.04",
+       "role": "original",
+       "quote": "לְפִי שֶׁהֵם דְּבָרִים קַלִּים בְּעֵינֵי רֹב הָאָדָם וְנִמְצָא חוֹטֵא וְהוּא יְדַמֶּה שֶׁאֵין זֶה חֵטְא."
+      },
       {
        "segment_id": "mt-teshuvah.04.04",
        "role": "original",
@@ -3836,12 +3830,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原則原把犯者的自我辯解（同伴不在場、未蒙羞、只是比較）寫得像主張的條件；改寫為犯者自以為無罪的理由，並引本段開頭「犯了卻以為不是罪」。"
     }
    }
   },
@@ -4631,9 +4625,9 @@
     "zh": null
    },
    "strength": {
-    "level": "strong",
+    "level": "unspecified",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "原文用 צָרִיךְ（需要）與 קַל וָחֹמֶר（何況），未給罪名或其他分量。"
    },
    "speech_act": {
     "speaker_zh": "邁蒙尼德（Maimonides）",
@@ -4646,12 +4640,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mt-teshuvah.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：strength 由 strong 改為 unspecified（原文只用 צָרִיךְ 與 קַל וָחֹמֶר，無分量線索）。"
     }
    }
   },

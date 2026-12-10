@@ -636,7 +636,7 @@
    "segment_ids": [
     "pli-att.dn24.p04"
    ],
-   "claim_type": "other",
+   "claim_type": "virtue_or_character",
    "title_zh": "釋捨棄冒稱佛陀的言心見",
    "reading": {
     "basis": "commentary_work",
@@ -719,12 +719,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b039",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：改為訓釋，刪除不貼切的一般改過概念。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：界定句依規範用 virtue_or_character 加 define，claim_type 由 other 改為 virtue_or_character；仍限於本段訓釋。"
     }
    }
   },
@@ -938,7 +938,30 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "liberation_salvation",
+     "direction": "if_followed",
+     "statement_zh": "如來親自知見自身煩惱的寂滅（kilesanibbāna）；知此寂滅，不像未知涅槃的外道那樣陷入不幸、苦與災禍。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dn24.p06",
+        "role": "original",
+        "quote": "Paccattaññeva nibbuti viditāti attanāyeva attani kilesanibbānaṃ viditaṃ."
+       },
+       {
+        "segment_id": "pli-att.dn24.p06",
+        "role": "original",
+        "quote": "No anayaṃ āpajjatīti aviditanibbānā titthiyā viya anayaṃ dukkhaṃ byasanaṃ nāpajjati."
+       }
+      ],
+      "note_zh": "「不執取而親知寂滅」的連結出自被釋經文（aparāmasato ca me paccattaññeva nibbuti viditā），注釋訓釋其後的詞語；限於如來，不推為凡不執取者皆不遭災禍。"
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "如來（Tathāgata）",
     "conditions_zh": null,
@@ -962,7 +985,7 @@
    ],
    "stances": [
     {
-     "concept": "mind.attachment",
+     "concept": "proposed:無執取",
      "stance": "praise"
     }
    ],
@@ -979,6 +1002,14 @@
     "speaker_zh": "義疏注釋者（atthakatha-anon）",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "無執取",
+     "domain": "mind",
+     "definition_zh": "對自己所知所證不以渴愛、見解、我慢加以執取（na parāmasati）的心態。",
+     "why_zh": "mind.attachment 是以立場表方向的主題概念；本筆讚揚的是「沒有執取」，標 mind.attachment＋praise 會讀成讚揚執取。"
+    }
+   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -986,12 +1017,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b039",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：立場改為 proposed:無執取 praise，避免讀成讚揚執取；補入注釋對如來親知煩惱寂滅、不陷苦難的說明。"
     }
    }
   },
@@ -1301,10 +1332,12 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "被釋經文說作此誣稱的是「某些沙門、婆羅門」（eke samaṇabrāhmaṇā），本段注釋未指名，與波梨子無關。"
+   ],
    "population": {
     "tags": [],
-    "zh": "波梨子（Pāthikaputta）"
+    "zh": "作此誣稱的外道（ye te evaṃ vadanti）"
    },
    "strength": {
     "level": "unspecified",
@@ -1336,7 +1369,7 @@
     }
    },
    "scope": {
-    "addressees_zh": "作此誣稱的外道及其弟子",
+    "addressees_zh": "作此誣稱的外道",
     "conditions_zh": null,
     "support": {
      "status": "interpretive",
@@ -1345,9 +1378,10 @@
       {
        "segment_id": "pli-att.dn24.p06",
        "role": "original",
-       "quote": "Bhikkhavo cāti ye te evaṃ vadanti, tesaṃ bhikkhavo ca antevāsikasamaṇā viparītā."
+       "quote": "ye te evaṃ vadanti"
       }
-     ]
+     ],
+     "note_zh": "注釋另說作此言者的弟子沙門（antevāsikasamaṇā）也是顛倒的，但未說他們也作此誣稱。"
     }
    },
    "stances": [
@@ -1363,16 +1397,16 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b039",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂新增：抽取注釋對外道誣稱的明確負面評價。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：適用對象由誤列的波梨子改為作此誣稱的外道；scope 不再把其弟子列為誣稱者。"
     }
    }
   }
  ],
  "notes_zh": "僅抽注釋自身的規範性評價與讀法；不將敘事中的外道誓戒、勸告或習俗列為本書規範。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

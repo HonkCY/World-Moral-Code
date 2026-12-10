@@ -81,8 +81,6 @@
    "segment_ids": [
     "pli.vin.bu.pj03.origin-p01"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "佛陀讚歎修習不淨",
    "reading": {
@@ -131,12 +129,11 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "原文接著敘述：比丘們想著「世尊讚歎不淨」，便專心修習不淨，並厭惡自己的身體；在這種厭惡中，他們自殺、互相殺害、請人殺死自己。原文沒有記載佛陀收回這些讚歎，也只記讚歎這件事，沒有記讚歎的內容。",
-    "概念 mind.mindfulness（正念、專注與禪定）為近似：原文讚歎的是不淨（asubha）、不淨修習與不淨等至，沒有「正念」字樣；取其「修習、等至」屬禪修一面。"
+    "原文接著敘述：比丘們想著「世尊讚歎不淨」，便專心修習不淨，並厭惡自己的身體；在這種厭惡中，他們自殺、互相殺害、請人殺死自己。原文沒有記載佛陀收回這些讚歎，也只記讚歎這件事，沒有記讚歎的內容。"
    ],
    "stances": [
     {
-     "concept": "mind.mindfulness",
+     "concept": "proposed:不淨修習",
      "stance": "praise"
     }
    ],
@@ -155,6 +152,16 @@
     "speaker_zh": "佛陀（依律典敘述）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不淨修習",
+     "domain": "mind",
+     "definition_zh": "修習觀察身體不淨（asubha）的禪修，包括不淨修習（asubhabhāvanā）與不淨等至（asubhasamāpatti）。",
+     "why_zh": "清單的 mind.mindfulness 限於念（sati）的修習，邊界說明排除定與禪那整體；原文讚歎的是不淨、不淨修習與不淨等至，沒有談念。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -164,8 +171,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "敘事中轉述的讚歎，只記其事，不推論它與後續自殺事件的因果。 修訂：在 known_issues_zh 註明概念為近似。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依 mind.mindfulness 的邊界說明改用 proposed:不淨修習。"
     }
    }
   },
@@ -544,8 +551,6 @@
     "pli.vin.bu.pj03.analysis-p01",
     "pli.vin.bu.pj03.analysis-p02"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "比丘不得故意斷人命",
    "reading": {
@@ -578,31 +583,6 @@
     }
    },
    "justifications": [
-    {
-     "kind": "other",
-     "statement_zh": "佛陀呵責緣起中比丘們自殺、互相殺害、去請人殺死自己，說這些行為不相應、不隨順、不適當、非沙門所應（assāmaṇaka）、不被允許（akappiya）、不應作（akaraṇīya）。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "pli.vin.bu.pj03.origin-p02",
-        "role": "original",
-        "quote": "“ananucchavikaṁ, bhikkhave, tesaṁ bhikkhūnaṁ ananulomikaṁ appaṭirūpaṁ assāmaṇakaṁ akappiyaṁ akaraṇīyaṁ."
-       },
-       {
-        "segment_id": "pli.vin.bu.pj03.origin-p02",
-        "role": "original",
-        "quote": "Kathañhi nāma te, bhikkhave, bhikkhū attanāpi attānaṁ jīvitā voropessanti, aññamaññampi jīvitā voropessanti"
-       },
-       {
-        "segment_id": "pli.vin.bu.pj03.origin-p02",
-        "role": "original",
-        "quote": "migalaṇḍikampi samaṇakuttakaṁ upasaṅkamitvā evaṁ vakkhanti"
-       }
-      ]
-     }
-    },
     {
      "kind": "protecting_community",
      "statement_zh": "佛陀說：這不能令未生信者生信（其餘理由原文以 …pe… 省略）。",
@@ -793,7 +773,8 @@
     "初制（origin-p03）只有奪人命與尋求 satthahāraka 兩項；六群比丘向優婆塞讚死之後，最終戒文才加上讚死與勸死（見 clm.pli.vin.bu.pj03.rule.b）。",
     "satthahāraka 字面可解作「持刀者」，緣起中比丘去請 Migalaṇḍika 殺死自己；語釋則列舉劍、矛、bheṇḍi、棍棒、石頭、刀、毒、繩等器物。",
     "〔整理者推論〕依語釋，「人」始於母胎中最初心生起，故意殺死胎兒可能也在本戒範圍內；本批段落沒有直接舉墮胎的例子，因此不標 life.abortion。",
-    "本批段落沒有說明「人」是否包括比丘自己（佛陀對自殺的呵責見 clm.pli.vin.bu.pj03.origin-p02.b），因此不標 life.suicide。"
+    "本批段落沒有說明「人」是否包括比丘自己（佛陀對自殺的呵責見 clm.pli.vin.bu.pj03.origin-p02.b），因此不標 life.suicide。",
+    "緣起中佛陀呵責比丘們自殺、互相殺害、去請人殺死自己，說這不相應、不隨順、不適當、非沙門所應（assāmaṇaka）、不被允許（akappiya）、不應作（akaraṇīya）；這是對行為的定性，記在 clm.pli.vin.bu.pj03.origin-p02.b，不列為理由。"
    ],
    "stances": [
     {
@@ -816,6 +797,8 @@
     "speaker_zh": "佛陀（依律典敘述）",
     "mode": "rule_formulation"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -825,8 +808,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "依最終戒文立一筆，併入初制、呵責、語釋與犯相；預備、未遂、非人與畜生、說「但願某人被殺」另立。 修訂：依驗證意見把讚死、勸死拆出為 rule.b；移除 suicide、euthanasia、abortion 立場；條件只留語釋定義；人的定義由前提移入條件。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：呵責屬定性，從理由移到 known_issues_zh。"
     }
    }
   },
@@ -836,8 +819,6 @@
     "pli.vin.bu.pj03.analysis-p02",
     "pli.vin.bu.pj03.analysis-p03"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "殺人未遂：偷蘭遮",
    "reading": {
@@ -846,7 +827,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "比丘為使人死而讚歎死亡、挖陷阱、在倚靠物上設刀毒、放置刀毒等、給予酥油等藥（bhesajja），或呈現可怖、可愛的色與聲，對方因而生起苦受、驚恐，或因得不到〔所見所聞〕而憔悴，犯偷蘭遮（thullaccaya）；輾轉傳命殺人時，殺人者接受命令，最初下令者也犯偷蘭遮。",
+    "statement_zh": "比丘為使人死而做下列事，對方未死而出現相應情形時，犯偷蘭遮（thullaccaya）：以身、語、使者或書信讚歎死亡，或放置刀、毒、繩等器物，對方想著「我要〔因此〕死」而使自己生起苦受；挖陷阱、在倚靠物上設刀毒等、給予酥油等藥（bhesajja），對方因掉落、刀毒或服用而生起苦受；呈現可怖的色或聲，對方驚恐（uttasati）；呈現可愛的色或聲，對方因得不到而憔悴（alābhakena sussati）。另外，命令依指示輾轉傳到殺人者、殺人者接受時，最初下令者犯偷蘭遮。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -855,6 +836,16 @@
        "segment_id": "pli.vin.bu.pj03.analysis-p02",
        "role": "original",
        "quote": "Tāya saṁvaṇṇanāya marissāmīti dukkhaṁ vedanaṁ uppādeti, āpatti thullaccayassa."
+      },
+      {
+       "segment_id": "pli.vin.bu.pj03.analysis-p03",
+       "role": "original",
+       "quote": "Dūtassa sāsanaṁ sutvā marissāmīti dukkhaṁ vedanaṁ uppādeti, āpatti thullaccayassa."
+      },
+      {
+       "segment_id": "pli.vin.bu.pj03.analysis-p03",
+       "role": "original",
+       "quote": "Lekhaṁ passitvā marissāmīti dukkhaṁ vedanaṁ uppādeti, āpatti thullaccayassa."
       },
       {
        "segment_id": "pli.vin.bu.pj03.analysis-p03",
@@ -892,7 +883,7 @@
        "quote": "Vadhako paṭiggaṇhāti, mūlaṭṭhassa āpatti thullaccayassa."
       }
      ],
-     "note_zh": "讚死各句「marissāmīti dukkhaṁ vedanaṁ uppādeti」的「我要死」是第一人稱，依文法是被讚死的人自己想著要死而生起苦受；放置刀毒一句同。"
+     "note_zh": "讚死各句與放置器物一句的「marissāmi」（我要死）是第一人稱，依文法是受者自己想著要死而使自己生起苦受（uppādeti）；陷阱、倚靠物、藥各句則是受者掉落、受刀毒或服用後苦受生起（uppajjati），沒有這個條件。"
     }
    },
    "justifications": [],
@@ -932,7 +923,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "各種犯相（讚死、陷阱、倚靠物、放置刀毒、藥、色聲、輾轉傳命）在語釋中同為「對方未死而生苦受或驚恐」的偷蘭遮，故合為一筆；各犯相的具體情形以引文為準。"
+    "讚死、陷阱、倚靠物、放置器物、藥、色聲各犯相，偷蘭遮的成立條件依原則所列各不相同；輾轉傳命則以殺人者接受命令為條件，不要求受害者受苦（傳令者改叫別人時，接受命令只記突吉羅，見 clm.pli.vin.bu.pj03.analysis-p02.b）。因罪等相同合為一筆，具體情形以引文為準。"
    ],
    "stances": [
     {
@@ -955,6 +946,8 @@
     "speaker_zh": null,
     "mode": "rule_formulation"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -964,8 +957,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "依規範「未遂成偷蘭遮可另立」，把語釋中各種致苦或驚恐的情形合為一筆。 修訂：強度改為 unspecified，並註明合併理由。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原則分列各犯相的偷蘭遮條件；更正把輾轉傳命也歸為「生苦受」的註記。"
     }
    }
   },
@@ -975,8 +968,6 @@
     "pli.vin.bu.pj03.analysis-p02",
     "pli.vin.bu.pj03.analysis-p03"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "為致人死的預備行為：突吉羅",
    "reading": {
@@ -1052,7 +1043,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "比丘",
-    "conditions_zh": "做這些事時心想對方會因此而死（例如「他掉下去會死」「他嚐了這個會死」）；之後對方生起苦受犯偷蘭遮，死亡犯波羅夷。不針對特定對象挖陷阱，有人掉進去也犯突吉羅。",
+    "conditions_zh": "做這些事時心想對方會因此而死（例如「他掉下去會死」「他嚐了這個會死」）。之後的罪等依行為而定：對方未死而生苦受、驚恐或憔悴，或命令依指示輾轉傳到殺人者並被接受，犯偷蘭遮（各自的條件見 clm.pli.vin.bu.pj03.analysis-p02.a）；對方死亡犯波羅夷。不針對特定對象挖陷阱，有人掉進去也犯突吉羅。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1075,6 +1066,16 @@
       {
        "segment_id": "pli.vin.bu.pj03.analysis-p03",
        "role": "original",
+       "quote": "Taṁ passitvā uttasati, āpatti thullaccayassa."
+      },
+      {
+       "segment_id": "pli.vin.bu.pj03.analysis-p02",
+       "role": "original",
+       "quote": "Vadhako paṭiggaṇhāti, mūlaṭṭhassa āpatti thullaccayassa."
+      },
+      {
+       "segment_id": "pli.vin.bu.pj03.analysis-p03",
+       "role": "original",
        "quote": "Marati, āpatti pārājikassa."
       },
       {
@@ -1085,12 +1086,47 @@
      ]
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "原文在幾種情形記最初下令者（或兩人）「不犯」（anāpatti）：受命者殺了別人、傳令者改叫別人去殺、下令者後悔叫停而受命者仍殺，或叫停後對方答應停止。這是否也免除下令當時已記的突吉羅，原文沒有說明（這些情形的波羅夷部分見 clm.pli.vin.bu.pj03.rule.a）。",
+     "support": {
+      "status": "contested",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "pli.vin.bu.pj03.analysis-p02",
+        "role": "original",
+        "quote": "Bhikkhu bhikkhuṁ āṇāpeti— “itthannāmaṁ jīvitā voropehī”ti, āpatti dukkaṭassa."
+       },
+       {
+        "segment_id": "pli.vin.bu.pj03.analysis-p02",
+        "role": "original",
+        "quote": "So taṁ maññamāno aññaṁ jīvitā voropeti, mūlaṭṭhassa anāpatti."
+       },
+       {
+        "segment_id": "pli.vin.bu.pj03.analysis-p02",
+        "role": "original",
+        "quote": "So taṁ jīvitā voropeti, mūlaṭṭhassa anāpatti;"
+       },
+       {
+        "segment_id": "pli.vin.bu.pj03.analysis-p02",
+        "role": "original",
+        "quote": "So—“āṇatto ahaṁ tayā”ti taṁ jīvitā voropeti, mūlaṭṭhassa anāpatti."
+       },
+       {
+        "segment_id": "pli.vin.bu.pj03.analysis-p02",
+        "role": "original",
+        "quote": "So sādhūti oramati, ubhinnaṁ anāpatti."
+       }
+      ],
+      "note_zh": "可讀為「不犯」只指波羅夷、先前的突吉羅仍在，也可讀為連同突吉羅一併免除；本主張不斷定。"
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "原文在下令時記突吉羅，又在受命者殺錯人、或聽到「不要殺」而停止時記下令者「不犯」（anāpatti），兩者如何並存，原文沒有說明。",
     "輾轉傳命而傳令者改叫別人時，原文說殺人者接受命令也是突吉羅，但沒有寫明由誰犯。"
    ],
    "stances": [
@@ -1114,17 +1150,19 @@
     "speaker_zh": null,
     "mode": "rule_formulation"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-vin-bu.b009",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "語釋中為致人死而做、尚未致苦的行為一律記突吉羅，合為一筆。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：條件改為依行為分列偷蘭遮；不犯判例與突吉羅的關係改列為 contested 的例外。"
     }
    }
   },
@@ -1246,8 +1284,6 @@
    "segment_ids": [
     "pli.vin.bu.pj03.analysis-p03"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "陷阱致非人死亡：偷蘭遮",
    "reading": {
@@ -1307,7 +1343,7 @@
    "alternatives": [],
    "known_issues_zh": [
     "原文只在不針對特定對象挖陷阱一例中列出非人與畜生的罪等；其他犯法是否相同，本批段落沒有說。",
-    "概念 life.killing_animals 只貼合人形的畜生；夜叉、餓鬼不是動物，清單沒有「殺害非人有情」的專門概念，此處為近似。"
+    "清單的 life.killing_animals 定義為殺害動物或其他非人類有情，涵蓋夜叉、餓鬼與人形畜生。"
    ],
    "stances": [
     {
@@ -1330,6 +1366,8 @@
     "speaker_zh": null,
     "mode": "rule_formulation"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -1339,8 +1377,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "語釋對非人另定偷蘭遮，故另立一筆；不推廣到陷阱以外的情形。 修訂：註明概念近似；強度與 analysis-p02.a 一致改為 unspecified。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依清單定義更正概念適用的註記。"
     }
    }
   },
@@ -1454,8 +1492,6 @@
     "pli.vin.bu.pj03.analysis-p01",
     "pli.vin.bu.pj03.analysis-p02"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "比丘不得讚死勸死",
    "reading": {
@@ -1493,31 +1529,6 @@
     }
    },
    "justifications": [
-    {
-     "kind": "other",
-     "statement_zh": "佛陀呵責六群比丘（chabbaggiyā bhikkhū）向生病的優婆塞（upāsaka）讚歎死亡，說這不相應、不隨順、不適當、非沙門所應（assāmaṇaka）、不被允許（akappiya）、不應作（akaraṇīya）。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "pli.vin.bu.pj03.origin-p03",
-        "role": "original",
-        "quote": "Tena kho pana samayena aññataro upāsako gilāno hoti."
-       },
-       {
-        "segment_id": "pli.vin.bu.pj03.origin-p03",
-        "role": "original",
-        "quote": "“ananucchavikaṁ, moghapurisā, ananulomikaṁ appaṭirūpaṁ assāmaṇakaṁ akappiyaṁ akaraṇīyaṁ."
-       },
-       {
-        "segment_id": "pli.vin.bu.pj03.origin-p03",
-        "role": "original",
-        "quote": "Kathañhi nāma tumhe, moghapurisā, upāsakassa maraṇavaṇṇaṁ saṁvaṇṇissatha."
-       }
-      ]
-     }
-    },
     {
      "kind": "protecting_community",
      "statement_zh": "佛陀說：這不能令未生信者生信（其餘理由原文以 …pe… 省略）。",
@@ -1609,7 +1620,7 @@
    "alternatives": [],
    "known_issues_zh": [
     "戒文以 vā 把讚死、勸死與奪人命並列；初制（origin-p03）沒有這兩項，是六群比丘事件後才加入，故與 clm.pli.vin.bu.pj03.rule.a 分立。",
-    "讚死一項起因於六群比丘因貪戀生病優婆塞的妻子而向他讚死；戒文與語釋沒有限定對象是病人，也沒有提到動機。",
+    "讚死一項起因於六群比丘（chabbaggiyā bhikkhū）因貪戀生病優婆塞的妻子而向他讚死；佛陀呵責這不相應、不隨順、不適當、非沙門所應（assāmaṇaka）、不被允許（akappiya）、不應作（akaraṇīya）。戒文與語釋沒有限定對象是病人，也沒有提到動機。",
     "life.suicide 指勸人自殺：勸死的例句是叫對方自己拿刀、服毒、上吊或跳崖；本戒沒有規定比丘自己自殺的罪。life.euthanasia 只經由緣起（向病人讚死）相關，戒文本身不限於病人。"
    ],
    "stances": [
@@ -1641,17 +1652,19 @@
     "speaker_zh": "佛陀（依律典敘述）",
     "mode": "rule_formulation"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-vin-bu.b009",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：依驗證意見由 rule.a 拆出讚死、勸死一筆。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：呵責屬定性，從理由移到 known_issues_zh。"
     }
    }
   }

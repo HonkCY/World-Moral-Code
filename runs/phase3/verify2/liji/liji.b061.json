@@ -1,0 +1,185 @@
+{
+ "batch_id": "liji.b061",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b061.json",
+ "summary_zh": "19 筆主張大致忠實，引文與原意相符，未發現捏造的理由或後果，也沒有歸屬或方向的重大錯誤。問題多為次要：理由或後果放錯欄位、少數主張合併多個禮義、一處主語補得不穩（040.j）、一處 proposed 概念缺說明。另有兩處婚禮儀節遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.11.039.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.039.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併阼階、客位醮、三加、取字四個各自獨立的禮義說明；且「孔子」只說了「冠而敝之可也」，本筆 speaker 為 null 尚可，但範圍欄把受冠者與適子混寫。",
+     "suggestion_zh": "可依儀節拆開，或在 known_issues_zh 註明為合併的禮義解說；scope 分開寫對象與條件。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.039.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.039.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.039.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「知其義而敬守之，天子之所以治天下也」已寫在 principle 中，後果欄重複；且該句對象是天子，scope.addressees_zh 卻為 null。",
+     "suggestion_zh": "後果欄可刪除或不重複 principle；scope 寫明「天子」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同一概念 social.ritual_propriety 同時用 rank 與 recommend，recommend 的文字依據只是描述性的「天子之所以治天下」。",
+     "suggestion_zh": "保留 rank 即可，或說明 recommend 的依據。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.039.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「以附遠厚別」是取異姓的目的（理由），卻寫進 principle，justifications 為空。",
+     "suggestion_zh": "principle 只寫「取於異姓」，把「附遠厚別」移到 justifications。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.040.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 內含「原文以『故』承接上文『信，婦德也』」的結構說明，而且「故」其實直接承接緊鄰的「壹與之齊，終身不改」；結構說明不應放在 principle。",
+     "suggestion_zh": "刪去該說明，必要時移到 known_issues_zh，並改正「故」的承接對象。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:夫死不嫁，但批次中沒有對應的 concept_proposals 說明（label、domain、definition、why）。",
+     "suggestion_zh": "補上 concept_proposals，或改用 sexuality.chastity／sexuality.marriage 等現有概念並註明邊界。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.040.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「男先於女」依上下文可為男方主動（Legge：taking the initiative）而非走在前面；principle 的「並行於女子之前」把兩種意思混在一起，且把親迎與出大門兩個儀節合成一筆。",
+     "suggestion_zh": "principle 保持原文「男先於女」，在 known_issues_zh 註明主動／在前兩種讀法；或把親迎與出門帥從拆成兩筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.040.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文「無別無義，禽獸之道也」是貶斥，但立場只標 praise 且概念 social.gender_roles 是否貼切（男女有別）值得商榷。",
+     "suggestion_zh": "加上對「無別無義」的 condemn，或在 known_issues_zh 說明；概念可再斟酌。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.040.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「敬而親之，先王之所以得天下也」是文本給的效果，卻寫進 principle，claimed_consequences 為空。",
+     "suggestion_zh": "把「先王得天下」移入 claimed_consequences（direction if_followed，說明限於先王事例）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.040.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.j",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「將以為社稷主、為先祖後」的主語補成〔所娶者〕；Legge 與常見讀法是該婚禮所生者（繼嗣）將為社稷主與先祖後，補成新婦並不穩當。",
+     "suggestion_zh": "主語不補，或在 known_issues_zh 說明主語不定（所生者或所娶者）；justifications 維持無主語寫法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.040.k",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.l",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.040.m",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.11.040",
+   "what_zh": "執摯相見的禮節及其理由（敬以彰顯男女之別）：禮規加理由，可另立主張。",
+   "quote": "執摯以相見，敬章别也。"
+  },
+  {
+   "segment_id": "liji.11.040",
+   "what_zh": "婚後次日新婦盥手進食、舅姑食畢新婦食其餘，及舅姑與新婦異階而下的儀節（含理由「私之也」「授之室也」）。",
+   "quote": "厥明，婦盥饋。舅姑卒食，婦餕餘，私之也。舅姑降自西階，婦降自阼階，授之室也。"
+  }
+ ],
+ "screening": []
+}

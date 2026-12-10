@@ -1,0 +1,26 @@
+{
+ "batch_id": "daodejing.b013",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "base": "runs/phase3/revise/daodejing/daodejing.b013.r1.json",
+ "findings": "runs/phase3/verify2/daodejing/daodejing.b013.json",
+ "resolutions": [
+  {"claim_id": "clm.daodejing.42.a", "issue": 0, "action": "fixed", "note_zh": "原則改寫為「〔人不應〕強梁；老子將以強梁者的下場作為教父」，不再重述「不得其死」；「不得其死」只留作後果，方向改為 if_violated。known_issues 補「以」所承的兩種讀法，並與新增的王弼讀法 42.j 互連。"},
+  {"claim_id": "clm.daodejing.42.e", "issue": 0, "action": "fixed", "note_zh": "原則改為完整句「〔人不宜〕自我增高：河上公以「增高者志崩」解「或益之而損」」，方向寫明；known_issues 註明注文只描述後果，勸戒語氣是依所注經文讀出。後果保留，原則不重述後果。"},
+  {"claim_id": "clm.daodejing.42.g", "issue": 0, "action": "fixed", "note_zh": "新增詮釋紀錄 int.daodejing.42.heshanggong.7（眾人之教「去弱為強，去柔為剛」），引入原則證據並在原則與 known_issues 寫明眾人之教與老子之教的對照、後半「去柔為剛」疑有訛誤。試標 contested 時檢查器警告沒有可連結的另一讀法主張，所以維持 reasonable_interpretation，另一讀法寫在 known_issues。"},
+  {"claim_id": "clm.daodejing.43.a", "issue": 0, "action": "fixed", "note_zh": "理由改為「「無有」〔沒有形質的東西〕進入沒有間隙之處」，並在 known_issues 註明不是「沒有東西能進入」。"},
+  {"claim_id": "clm.daodejing.45.c", "issue": 0, "action": "fixed", "note_zh": "拆成兩筆：45.c 只留「大成若缺」的王弼注（隨物而成，不為一象），「大直若屈」的注另立 45.o；兩則詮釋紀錄的標籤隨之分開，45.a 與 45.o 互連。"},
+  {"claim_id": "clm.daodejing.45.h", "issue": 0, "action": "fixed", "note_zh": "拆成兩筆：45.h 只留道德大成之君「滅名藏譽」及其後果「無弊盡時」，對象與 population 改為大成之君，立場加 social.reputation discourage（原文明寫「滅名藏譽」）；多才術者「不敢見其能」另立 45.p，不附後果。"},
+  {"claim_id": "clm.daodejing.46.b", "issue": 0, "action": "partly_fixed", "note_zh": "引文拆成「禍莫大於不知足；」與「故知足之足，常足矣。」兩處，去掉屬於 46.c 的「咎莫大於欲得」。不拆成兩筆：兩句以「故」連成同一知足原則，第一輪已依此拒絕，沒有新證據。不另加對不知足的立場：否定不知足與讚揚知足是同一概念 mind.contentment 的正反面，加 condemn 會被讀成譴責知足，改用 mind.greed 則屬概念對應過度。"},
+  {"claim_id": "clm.daodejing.46.d", "issue": 0, "action": "fixed", "note_zh": "後果依注文拆成兩筆：if_followed（知足修內→卻走馬以治田糞）與 if_violated（貪欲無厭、外求→戎馬生於郊）；並與新增的原文主張 46.j 互連。"}
+ ],
+ "missing": [
+  {"segment_id": "daodejing.44", "action": "added", "claim_id": "clm.daodejing.44.n", "note_zh": "第一輪以「反問未明示答案」刪除 44.a；新證據：首三問以「是故」接下文的甚愛、多藏兩句，且王弼、河上公對三問的讀法（44.e、44.f、44.l、44.o、44.p）都已有主張，卻沒有原文主張。補立 value_ranking，原則標 interpretive、reasonable_interpretation，known_issues 註明答案未寫出、「得與亡孰病」不定。用新字母 n，不重用已刪除的 a。"},
+  {"segment_id": "daodejing.46", "action": "added", "claim_id": "clm.daodejing.46.j", "note_zh": "第一輪以「未直接形成治理義務或理想」刪除 46.a；本次不寫成治理義務，只記原文有道／無道兩種景象的對照（肯定有道、否定無道），後果分順違兩向，立場 proposed:天下有道 praise、war.peacemaking praise，known_issues 註明止戰評價由對照讀出。王弼（46.d）、河上公（46.e）讀法已有主張，補上原文主張並互連。用新字母 j。"},
+  {"segment_id": "daodejing.42", "action": "added", "claim_id": "clm.daodejing.42.i", "note_zh": "第一輪以「一般變化陳述」拒絕；新證據：「故」把損益之說接在王公以孤寡不穀自稱之後，王弼（42.b）、河上公（42.d–f）與 Legge 章後注都由此讀出處世教訓，但原文層沒有主張。補立，王公之例列為 exemplar 理由；因王弼與河上公讀法不同，標 contested 並與 42.b、42.d、42.e、42.f 互連。"},
+  {"segment_id": "daodejing.42", "action": "added", "claim_id": "clm.daodejing.42.j", "note_zh": "新增詮釋紀錄 int.daodejing.42.wang-bi.3，補立王弼讀法：教人不當為強梁；違教之徒正可為教父；後果分為強梁不得其死（if_violated）與順教必吉（if_followed）。與 42.a 互連。"},
+  {"segment_id": "daodejing.44", "action": "added", "claim_id": "clm.daodejing.44.o", "note_zh": "「名遂則身退」補立 44.o（讀法有二，標 contested）；「財多則害身」另立 clm.daodejing.44.p（不宜積聚過多財貨，後果害身）。兩則原有的詮釋紀錄改為各自的標籤，兩筆都與 44.n 互連。"}
+ ],
+ "screening": [],
+ "removed_claims": []
+}

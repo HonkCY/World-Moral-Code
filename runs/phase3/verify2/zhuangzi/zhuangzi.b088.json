@@ -1,0 +1,16 @@
+{"batch_id":"zhuangzi.b088","verifier_model":"claude-sonnet-5-5","date":"2026-12-11","target":"runs/phase3/revise/zhuangzi/zhuangzi.b088.json",
+"summary_zh":"修訂後三筆主張的 principle 都貼近原文，沒有捏造理由或後果，二難與注釋的限度也已說明。主要問題是 a、b 的 stances 把文本的修辭性二難寫成對單一概念的 discourage，機器可讀欄位比 known_issues 說得更強；另有兩處低權重的漏抽。",
+"claims":[
+{"claim_id":"clm.zhuangzi.24.01.a","verdict":"minor","issues":[
+{"field":"stances","severity":"minor","problem_zh":"「君將盈嗜欲，長好惡，則性命之情病矣」只描述後果，且與下句「黜嗜欲，掔好惡，則耳目病矣」並列成二難，用意是「我則勞於君」。對 mind.sensual_pleasure 標 discourage，等於把二難的一端當成文本的立場，比 known_issues 自己說的「原文沒有表態應取哪一端」更強。","suggestion_zh":"移除 stances，或改成最弱的描述性標示；若保留，在 known_issues 說明此立場只是後果描述。"},
+{"field":"claimed_consequences[0]","severity":"minor","problem_zh":"outcome_type 用 worldly_harm、direction 用 if_violated：原文並未把「盈嗜欲」寫成被違反的規範，「性命之情病」也不是世間的損失，而是身心狀態受損。","suggestion_zh":"direction 改成中性的條件式，或在 statement_zh 註明這只是描述性後果；若有更貼近的 outcome_type（如身心健康類）則改用。"}]},
+{"claim_id":"clm.zhuangzi.24.01.b","verdict":"minor","issues":[
+{"field":"stances","severity":"minor","problem_zh":"mind.temperance 標 discourage，會被讀成文本反對節制欲望。原文只說壓抑嗜欲好惡會使耳目受損，這是二難的另一端，並非主張。known_issues 雖有澄清，但機器可讀欄位仍指向相反的規範方向。","suggestion_zh":"移除此 stance，或改為不帶方向的描述；至少不要對 temperance 標 discourage。"},
+{"field":"claimed_consequences[0]","severity":"minor","problem_zh":"同 a：direction 為 if_violated 與 worldly_harm 的分類，把描述性後果當成違反規範的後果。「耳目病」的原文語意也是因被剝奪習慣的享樂而苦，這點並未寫出。","suggestion_zh":"改成中性條件後果，並可補注「耳目因失其所樂而病」的譯文層讀法（Legge 括注），標為 translation。"}]},
+{"claim_id":"clm.zhuangzi.24.01.c","verdict":"ok","issues":[]}
+],
+"missing":[
+{"segment_id":"zhuangzi.24.01","what_zh":"相狗相馬的品評含有人格理想的映射：下質「執飽而止」被稱為「狸德」，上質「若亡其一」、天下馬「若喪其一」即忘己。若按郭象與一般讀法，這是以忘己為上、貪足為下的品格排序。權重低且是比喻，可作 interpretive 的 virtue_or_character 候選，或在 screening 註明為何不抽。","quote":"上之質，若亡其一。"},
+{"segment_id":"zhuangzi.24.01","what_zh":"結尾的感嘆隱含對群臣的批評：久無人以「真人之言」在君側言說，說明進言的標準是真人之言而非詩書禮樂、金板六弢。屬弱規範、需標 interpretive；與 c 有關，但 c 只涵蓋郭象注。","quote":"久矣夫，莫以眞人之言謦欬吾君之側乎！"}
+],
+"screening":[]}

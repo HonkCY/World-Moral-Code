@@ -1,0 +1,117 @@
+{
+ "batch_id": "liji.b145",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b145.json",
+ "summary_zh": "整體忠實，無捏造或方向錯誤；多為儀節描述與象徵說明，抽取保守。小問題在 011.a／011.b 的立場概念、013.a 假設「應效法」措辭與 rulers 標籤、015.e 的「大參」轉述層級。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.45.009.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.010.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.011.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文說「脩爵無數」（飲酒不限杯數），並未要求飲食節制；「朝不廢朝，莫不廢夕」是不廢朝夕之事，標 consumption.moderation require 略超出原文。",
+     "suggestion_zh": "改用 consumption.alcohol（限定為不得因飲酒廢事），或維持現狀並在 known_issues 註明概念為近似。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.011.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原則講的是安燕而不亂，立場卻標 social.ritual_propriety；該概念邊界說明不含場合中的具體儀節（賓出拜送、節文終遂）。",
+     "suggestion_zh": "改用 social.etiquette 或 social.harmony，或少放一個立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.012.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.013.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "原文只說「立賓以象天，立主以象地…」（象徵對應），假設寫成「禮的設置應效法天地、日月、三光」，多了「應」的規範意味。",
+     "suggestion_zh": "改為「鄉飲酒的角色與天地日月三光相象」。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rulers，但原文未指明對象，zh 又為 null。",
+     "suggestion_zh": "tags 留空，zh 寫 null 或「制禮者」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.45.014.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.015.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.015.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.015.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.015.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.45.015.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「禮之大參也」譯為「重大參驗」是解讀，而 known_issues 自承其意不明；principle 卻標 explicit。",
+     "suggestion_zh": "principle 保留「禮之大參」原語，或標 interpretive。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 rulers，原文未指明，zh 為 null。",
+     "suggestion_zh": "tags 留空。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.45.012",
+   "what_zh": "「吾觀於鄉，而知王道之易易也」是對鄉飲酒禮的價值判斷（王道易行），目前只寫在 012.a 的 known_issues，未成主張；屬小遺漏。",
+   "quote": "吾觀於鄉，而知王道之易易也"
+  }
+ ],
+ "screening": []
+}

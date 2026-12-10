@@ -1,0 +1,310 @@
+{
+ "batch_id": "aquinas-st.b019",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/aquinas-st/aquinas-st.b019.json",
+ "summary_zh": "整體忠實，引文與英譯相符，未見捏造的理由或後果。主要問題是少數主張的立場方向（q069.a04.c 自衛被標成 require）與若干強度、類型偏強；覆蓋大致完整，無重要遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「控告人負有舉證義務」是適用條件（能提出充分證據才有義務），不是「為什麼應控告」的理由。",
+     "suggestion_zh": "移到 scope.conditions_zh 或刪去 justifications。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a01.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a01.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「共同體之善應優先於私人之善」支持的是例外（為公益揭露不違忠信），不是「洩密損人有違忠信」這一原則本身。",
+     "suggestion_zh": "改掛在 exceptions，或於 problem 註明只支持例外。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a01.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a02.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「不得接受缺席者寄送的控告」出自教會法令，阿奎那只是把該法令解釋為指缺席者寄送者；文本沒有給出 strong 的分量。",
+     "suggestion_zh": "strength 改 unspecified，並於 known_issues_zh 註明是阿奎那對教令的解讀。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a02.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是「ought not to proceed to accuse except of what he is quite certain」，屬禁止／限制語氣，卻標 action_obligation + require。",
+     "suggestion_zh": "改為 action_prohibition（不得就不確知之事控告），stance 用 prohibit。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a03.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a03.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a03.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "證據之一引的是節標題（Whether ... Is Bound to the Punishment of Retaliation?），是問句不是主張。",
+     "suggestion_zh": "刪去標題引文，只用 I answer that 的句子。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「只有統治者可寬免」在原文是針對控告人因勾結而撤訴、傷及共同體的情形；例外寫成泛指對共同體的侵害，範圍略寬。",
+     "suggestion_zh": "在例外中補上「控告人因與對方勾結而放棄控告」的條件。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a04.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "native_label 填 punishment of disgrace 是刑罰名稱，不是傳統給的分類名；strong 亦無文本分量依據。",
+     "suggestion_zh": "native_label 設 null，strength 改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文明說以謊言否認為大罪，但立場未列 speech.lying prohibit。",
+     "suggestion_zh": "補 speech.lying prohibit（或取代 speech.truthfulness）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張的例外明寫「不可說謊」，但立場沒有 speech.lying。",
+     "suggestion_zh": "視需要補 speech.lying prohibit，或把不可說謊另併入 a02.b。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a02.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "absolute 只適用於「作虛假陳述絕不合法」；隱去有義務陳述的真相、欺詐只說 unlawful。三者合在一筆而套 absolute 偏強。",
+     "suggestion_zh": "改 strong，並在 note_zh 說明虛假陳述一項是 never lawful；或拆成兩筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a02.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a02.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "courage.martyrdom 套用偏過：文本只說不為逃避死亡而犯罪是圓滿德性，沒有殉道（為信仰而死）的字面依據。",
+     "suggestion_zh": "改用 proposed 概念或少放；若保留，於 known_issues_zh 註明對應不精確。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a02.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文判定行賄是罪（sins），卻用 virtue_or_character。",
+     "suggestion_zh": "改 action_prohibition，stance prohibit 或維持 condemn。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a02.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同上：原文是「被告勾結亦犯罪」，不是品格描述。",
+     "suggestion_zh": "改 action_prohibition。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a03.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "例外只是重述原則的後半句，沒有新資訊。",
+     "suggestion_zh": "刪除該例外，或把原則限縮為「下級權力遵行上級秩序時應服從」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a03.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a03.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文是「法律合理地不准」，是對法律制度的說明，並未給出 strong 的道德分量。",
+     "suggestion_zh": "strength 改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a03.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同上：十日、不得第三次上訴是法律規定與其理由，未給 strong。",
+     "suggestion_zh": "strength 改 unspecified。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a04.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a04.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "principle 說的是「自衛只有適度才合法」（限制條件），但立場標 life.self_defense require、類型 action_obligation，讀者會以為阿奎那要求人必須自衛，方向錯。",
+     "suggestion_zh": "改為 permission 或 action_prohibition（不合節制的自衛不合法），stance 用 permit（附條件），或 prohibit 針對過度自衛；strength 不給 strong。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q069.a04.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a01.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.aquinas-st.2-2.q068.a04.d",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

@@ -1,0 +1,91 @@
+{
+ "batch_id": "riyad-salihin.b055",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-11",
+ "base": "runs/phase3/revise/riyad-salihin/riyad-salihin.b055.r1.json",
+ "findings": "runs/phase3/verify2/riyad-salihin/riyad-salihin.b055.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.riyad.244.p01.b",
+   "issue": 0,
+   "action": "rejected",
+   "note_zh": "第一輪已處理，這次沒有新的文本證據。三個後果都已分別標明出自 2:152、62:10、33:35，known_issues_zh 也說明 33:35 不是直接接在 33:41 命令後的後果。33:35 讚許的「多記念真主的男女」（الذاكرين الله كثيرا）和本筆要求的行為（اذكروا الله ذكرا كثيرا）相同，所以把它列為 if_followed 的後果符合文本。同段幾節經文說的是同一原則（多記念真主），依規範第 3 節第 5 條只抽一筆，不按節拆開。"
+  },
+  {
+   "claim_id": "clm.riyad.244.p01.c",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "scope.addressees_zh 改為經文中的單數「你」（واذكر ربك，未點名受話者），並補上引文；known_issues_zh 說明推廣到一般信徒的程度原文未說；population.zh 改為單數受話者；強度由 strong 改為 unspecified，與 p02.e/f 一致。"
+  },
+  {
+   "claim_id": "clm.riyad.244.p02.f",
+   "issue": 0,
+   "action": "partly_fixed",
+   "note_zh": "類型不改，理由和第一輪相同，這次沒有新證據：本筆命令在鞠躬時做一件事（عظموا），p02.g 命令叩頭時祈求的程度（اجتهدوا、أكثروا），本身就是程度上的勸勉。已照建議在 known_issues_zh 明說：這是整理者依句式所作的區分，文本沒有為兩者分等級，也沒有說明分量。"
+  },
+  {
+   "claim_id": "clm.riyad.244.p03.b",
+   "issue": 0,
+   "action": "partly_fixed",
+   "note_zh": "不加 generosity.giving：該概念的定義是「把自己的財物給予他人」，而本則列為施捨的全是讚詞、勸善止惡與兩拜，沒有財物，硬套會違反 4.1 第 3 條；概念提案的 why_zh 已說明。義務讀法已補註：principle.support.note_zh 說明「應作」是對 على 的轉述，known_issues_zh 說明原文是陳述句，歸為 action_obligation 是依 على 句式的讀法，文本沒有說明分量。"
+  },
+  {
+   "claim_id": "clm.riyad.244.p03.c",
+   "issue": 0,
+   "action": "partly_fixed",
+   "note_zh": "強度由 moderate 改為 unspecified。原則已只依提爾米濟這一種傳述（第一輪已改）；穆斯林傳述的分量比較留在 justifications，並註明出自哪一種傳述。它回答「為什麼要念這幾句」（比一早上念的更重），是說出來的理由，不是後果。若改放 known_issues_zh 或另立價值比較主張，就會把理由和原則拆開，違反規範第 3 節第 3 條。"
+  },
+  {
+   "claim_id": "clm.riyad.245.b",
+   "issue": 0,
+   "action": "deferred",
+   "note_zh": "立場留待逐概念分析。（本筆推薦的是同房時誦念的祈詞，不是夫妻性生活本身；sexuality.marital_relations 用哪個立場需要斟酌。）"
+  },
+  {
+   "claim_id": "clm.riyad.244.p03.n",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "interpretation_status 改為 contested，known_issues_zh 寫出兩種讀法：本筆依的勸勉讀法，以及單純陳述對應關係的讀法。類型由 recommendation 改為較弱的 ideal_or_exhortation。另一種讀法沒有規範內容，不能另立主張，所以沒有 alternatives 連結；check-batch 因此留一個 WARN，規範允許以寫出其他讀法的方式處理。"
+  },
+  {
+   "claim_id": "clm.riyad.245.c",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "移除原則句尾的「本筆把這則記述讀為記念真主的典範」；典範讀法只留在 known_issues_zh，並在 principle.support.note_zh 註明。"
+  },
+  {
+   "claim_id": "clm.riyad.246.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "類型改為 virtue_or_character、立場改為 proposed:記念真主 praise，與 245.c 及新增的 p01.n 一致；移除原則句尾的處理說明，讀法只留在 known_issues_zh。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "riyad.244.p01",
+   "action": "added",
+   "claim_id": "clm.riyad.244.p01.n",
+   "note_zh": "新增 1415（求恕三次並說「اللهم أنت السلام…」）與同段 1416（出賽倆目後念獨一詞並說「اللهم لا مانع لما أعطيت…」）的先知拜後慣行。本段沒有其他明文教導談拜後記念，兩則記的是同一場合的同一做法，依同段同一原則只抽一次合為一筆。處理方式與 245.c、246.a 相同：narrative_example、virtue_or_character／praise、reasonable_interpretation。奧扎伊的說明寫在 known_issues_zh。p01 的篩選 kinds 與 note_zh 同步更新。"
+  },
+  {
+   "segment_id": "riyad.244.p02",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "不另立主張。同段 1419 已明文教導拜後念同一句獨一詞（لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير），見 p02.b；拜後記念也已由 p02.a–d 涵蓋。依規範第 3 節第 5 條，同段的同一原則只抽一次，1417 只作例證，寫進 p02 的篩選說明。統一標準：先知慣行的記述只在同段沒有明文教導涵蓋同一場合時才另抽 narrative_example（p01.n、245.c、246.a）。"
+  },
+  {
+   "segment_id": "riyad.244.p02",
+   "action": "added",
+   "claim_id": "clm.riyad.244.p02.a",
+   "note_zh": "併入既有主張 p02.a，不是新主張。穆斯林的附加傳述是對同一教導的後續回答，不是獨立原則：assumptions 補一筆 theological（「這是真主的恩典，他賜予他所意欲的人」，explicit 引文），known_issues_zh 補上富人照做、先知如此回答的情節。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "riyad.244.p02",
+   "action": "fixed",
+   "note_zh": "normative 由 partial 改為 yes：本段有 7 筆明文教導主張（p02.a–g），不算零星規範內容；驗證者說「13 筆」與實際數目不符，但結論成立。kinds 的 narrative 改為 exemplar_narrative。note_zh 寫明統一標準和各則慣行記述對應哪一筆主張：1417、1421 對應 p02.a–d，1424 對應 p02.e，1425–1426、1429–1430 對應 p02.f–g。"
+  }
+ ],
+ "removed_claims": []
+}

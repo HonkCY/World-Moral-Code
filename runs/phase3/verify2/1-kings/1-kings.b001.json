@@ -1,0 +1,271 @@
+{
+ "batch_id": "1-kings.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/1-kings/1-kings.b001.json",
+ "summary_zh": "整體忠實，原文引述與條件式後果大多正確，也未見捏造理由。主要問題是三筆報復命令的 stance 方向（justice.retribution 加 condemn）被讀反；另有數筆概念對應與類型次優，並漏掉數處規範性內容（3:3 評價、1:52、2:26、2:44）。",
+ "claims": [
+  {
+   "claim_id": "clm.1-kings.02.01-10.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.02.01-10.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "2:3 的遵行之後，2:4 以「לְמַעַן יָקִים יְהוָה אֶת־דְּבָרוֹ」（使耶和華堅立祂的話）接續，原文把遵行與王位應許連成一個目的；本筆只列「順遂」，f 又明說不混為同一後果。",
+     "suggestion_zh": "在 b 的 known_issues_zh 註明 2:4 的目的連接，或把該目的列為 b 的後果並與 f 互指。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.02.01-10.c",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "立場標為 justice.retribution 的 condemn，方向讀成「譴責罪罰相當」，與主張內容相反：本筆是大衛／所羅門命令對特定人施以報應，並非譴責報應；被譴責的行為（殺人、咒罵）另屬其他概念。引文：「don’t let his gray head go down to Sheol in peace」。",
+     "suggestion_zh": "改為 justice.retribution 的 require（或對應處死的概念），claim_type 不宜用 other；若要表達約押殺人的惡，另用 life.killing_humans 並明確標示方向。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.02.01-10.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.02.01-10.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "立場標為 justice.retribution 的 condemn，方向讀成「譴責罪罰相當」，與主張內容相反：本筆是大衛／所羅門命令對特定人施以報應，並非譴責報應；被譴責的行為（殺人、咒罵）另屬其他概念。引文：「don’t hold him guiltless」。",
+     "suggestion_zh": "改為 justice.retribution 的 require（或對應處死的概念），claim_type 不宜用 other；若要表達約押殺人的惡，另用 life.killing_humans 並明確標示方向。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.02.28-38.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "立場標為 justice.retribution 的 condemn，方向讀成「譴責罪罰相當」，與主張內容相反：本筆是大衛／所羅門命令對特定人施以報應，並非譴責報應；被譴責的行為（殺人、咒罵）另屬其他概念。引文：「The LORD will return his blood on his own head」。",
+     "suggestion_zh": "改為 justice.retribution 的 require（或對應處死的概念），claim_type 不宜用 other；若要表達約押殺人的惡，另用 life.killing_humans 並明確標示方向。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「大衛……永遠平安」是與約押血責對比的祝願，並非處死約押這個行為的後果，掛在本主張下方向為 unspecified 仍偏強。",
+     "suggestion_zh": "移到 known_issues_zh 作對比說明，或標明為所羅門的宣告而非行為後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.02.28-38.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.02.39-46.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.oaths 加 condemn 讀成譴責起誓本身；實際是責問未遵守所發之誓與王命。",
+     "suggestion_zh": "改用 speech.promises／speech.oaths 的 require，或 proposed 概念。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "2:44 所羅門另以示每「對大衛所行的一切惡」為由宣告耶和華將報應歸其頭，本筆未涵蓋此理由（見 missing）。",
+     "suggestion_zh": "補一筆或在 justifications 加入 2:44。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.03.01-09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity 的界定是言行一致、表裡如一；原文「行在你面前，以誠實、公義、正直的心」（בֶּאֱמֶת וּבִצְדָקָה וּבִישְׁרַת לֵבָב）並非此意。",
+     "suggestion_zh": "改用 worship.devotion 或 proposed 概念，或略去。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.03.01-09.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "祈求句不是向人推薦智慧；stance recommend 偏強，與 KI 自述「未改成向所有人的命令」不一致。",
+     "suggestion_zh": "改 praise 或 define，或略去 stance 方向強度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.03.10-15.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.03.10-15.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.03.24-28.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「to do justice」（עֲשׂוֹת מִשְׁפָּט）指審判，justice.fairness（公正無私）略超出；本段無偏私與否的線索。",
+     "suggestion_zh": "改用 justice.courts，並搭配 knowledge.wisdom。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.06.11-13.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.12-21.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.22-32.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 8:23（神向全心行在祂面前的僕人守約）與 8:25（大衛子孫王位的條件式應許）兩個不同原則合成一筆，對象也不同（僕人／大衛子孫）。",
+     "suggestion_zh": "拆成兩筆，各自對應一個對象與條件。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.08.22-32.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.33-36.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.37-43.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.37-43.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.37-43.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.44-53.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.44-53.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.54-61.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.08.54-61.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.09.01-09.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.09.01-09.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本筆是對離棄神、事奉別神的警告與懲罰，claim_type 用 virtue_or_character 不貼切。",
+     "suggestion_zh": "改為 action_prohibition 或 ideal_or_exhortation，強度依文本註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.10.01-13.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.1-kings.10.01-13.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「耶和華永遠愛以色列並立所羅門作王」只是重述原則前半（立王之因），並非「應施行公義」的理由。",
+     "suggestion_zh": "移入 principle 的敘述，justifications 留空。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.1-kings.02.01-10.f",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "1-kings.03.01-09",
+   "what_zh": "敘述者評價：所羅門愛耶和華、遵行父大衛的律例，但在高處獻祭燒香（例外／瑕疵）；亦含 3:2 因殿未建而百姓在高處獻祭的說明。屬重要的規範性評價，建議另立一筆。",
+   "quote": "Solomon loved the LORD, walking in the statutes of David his father, except that he sacrificed and burned incense in the high places."
+  },
+  {
+   "segment_id": "1-kings.01.49-53",
+   "what_zh": "所羅門的條件式裁決：成為良善之人則不傷一髮，若發現有惡則必死。",
+   "quote": "If he shows himself a worthy man, not a hair of his shall fall to the earth; but if wickedness is found in him, he shall die."
+  },
+  {
+   "segment_id": "1-kings.02.23-27",
+   "what_zh": "所羅門因亞比亞他舊日抬約櫃、與大衛同受患難而免其死罪（寬赦的理由），篩選已標 partial 但未抽。",
+   "quote": "But I will not at this time put you to death, because you bore the Lord GOD’s ark before David my father, and because you were afflicted in all in which my father was afflicted."
+  },
+  {
+   "segment_id": "1-kings.02.39-46",
+   "what_zh": "所羅門以示每對大衛所行之惡為由，宣告耶和華將惡報歸其頭（報應的理由），未入任何主張。",
+   "quote": "You know in your heart all the wickedness that you did to David my father. Therefore the LORD will return your wickedness on your own head."
+  }
+ ],
+ "screening": []
+}

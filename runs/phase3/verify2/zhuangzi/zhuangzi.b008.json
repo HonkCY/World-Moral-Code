@@ -1,0 +1,76 @@
+{
+ "batch_id": "zhuangzi.b008",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-11",
+ "target": "runs/phase3/revise/zhuangzi/zhuangzi.b008.json",
+ "summary_zh": "整體忠實，捏造要素與歸屬錯誤不多；主要是 c 的類型與立場、d 的一條假理由、e 的概念選擇略強。僅漏一處郭象注的小遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.02.09.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.02.09.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "郭象注「所同之知」談的是一般認知（魚、鳥、蛄蛻之知），並非如何知道善惡；meta.moral_knowledge 只靠首條注「所同未必是」間接支持，已屬過度對應（known_issues 也承認）。",
+     "suggestion_zh": "可改用 proposed 概念（如認知相對／共識不足為據），或保留但在 known_issues 明說對應是整理者的推廣。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.02.09.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "注文「唯莫之辯而任其自是，然後蕩然俱得」是條件式說明，沒有命令或勸告語氣；claim_type=recommendation 與 recommend 立場偏強，known_issues 自己也承認。",
+     "suggestion_zh": "改為 other 或 ideal_or_exhortation，立場用較弱的描述性處理。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「蕩然俱得」譯為「各自無礙而皆有所得」，「無礙」是原注沒有的字。",
+     "suggestion_zh": "改為「蕩然而都有所得」或照引文轉述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.02.09.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「郭象以『無心而無不順』解釋『至人，神矣』」是注釋定性／訓詁說明，不是「為什麼」的理由，屬指南 4.1 第 2 類假理由。",
+     "suggestion_zh": "移出 justifications，併入 principle 或 known_issues_zh；若要保留，只說至人無心故無所不順並改述為郭象的理由。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.02.09.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同時標 meta.relativism define，但 known_issues 又說應讀為相對論或知識懷疑原文未定；王倪只說自己無法辨，並未斷言道德無普遍性。relativism 的 define 立場略超出字面。",
+     "suggestion_zh": "保留 meta.moral_knowledge，meta.relativism 移除或在 known_issues 註明僅為可能讀法。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.02.09",
+   "what_zh": "郭象注：自知其所不知即為有知，有知則不能任群才之自當；全不知才曠然無不任。這是不以己知干預、任眾人各當其才的主張，未被任何注釋讀法主張涵蓋（d 只取「無其知而任天下之自為」）。小遺漏。",
+   "quote": "若自知其所不知，即為有知。有知則不能任群才之自當。"
+  }
+ ],
+ "screening": []
+}

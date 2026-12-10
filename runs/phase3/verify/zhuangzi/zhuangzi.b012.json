@@ -1,0 +1,111 @@
+{
+ "batch_id": "zhuangzi.b012",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "summary_zh": "整體忠實，原文主張與郭象讀法分離清楚，引文與注釋歸屬正確，未見捏造。問題多為小處：c 的假後果、d 併合兩個情境、e／k 類型偏強、i 補入「禍患」。另漏「菑人者，人必反菑之」可獨立為一般性的報復性警語，屬小遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「德蕩乎名，知出乎爭」是對德與知如何流散、發出的描述，並非違反「不宜盡行」後會發生的後果；標成 if_violated 的後果等於重述前提。",
+     "suggestion_zh": "移到 principle 或 justifications（說明名、知為何是凶器），或刪除，不放進 claimed_consequences。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle / claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "把兩個情境併成一筆：「未達人氣／人心而強陳仁義」（致人惡、被反菑），與「王公悅賢惡不肖而乘人鬭捷、以火救火」「不信而厚言必死」。後者並不以「未達」為條件，第二筆後果也在本原則下掛成 if_violated，讀者易誤解為同一條件。",
+     "suggestion_zh": "拆為兩筆（強諫的條件式警告；對乘勢鬭捷者不宜多言），或在 known_issues_zh 明說兩個情境。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type / stances",
+     "severity": "minor",
+     "problem_zh": "郭象「與人群者，不得離人」主要在說處境（身在人群，無法離開人群），known_issues 自己也承認有描述意味；標 action_obligation 與 require 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或其他描述性類型，立場改較弱方向，或在 known_issues 更明確標示強度存疑。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.i",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「息慮而使自身遠離禍患」「遠禍語境」：郭象原文只有「息慮遠身」，沒有「禍患」；「遠身」所指未定，「遠離禍患」是補出的意思。另 social.reputation 標 discourage 略強，郭象只說功名歸物。",
+     "suggestion_zh": "principle 改作「息慮遠身」並用〔〕標補字或在 known_issues 說明；social.reputation 可去掉或改為較中性的立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.j",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.k",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type / stances",
+     "severity": "minor",
+     "problem_zh": "郭象「苟能悅賢惡愚，聞義而服，便為明君也」是論證中的條件句（接著說若是明君則不需顏回前往），並非讚揚君主德性的勸導；標 virtue_or_character 與 praise 偏強。",
+     "suggestion_zh": "改為定義／描述性（define），或併入 f 的 known_issues，不獨立成讚揚類主張。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.04.01.p01.l",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.04.01.p01",
+   "what_zh": "「菑人者，人必反菑之」是一般性的互相加害警語，目前只作為 d 的後果，未獨立成主張（小遺漏）。",
+   "quote": "菑人者，人必反菑之。"
+  }
+ ],
+ "screening": []
+}

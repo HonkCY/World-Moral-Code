@@ -24,7 +24,7 @@
     "rule",
     "virtue_description"
    ],
-   "note_zh": "敘事中明示共宿顧慮與奉齒木規則，並以不瞋及三業寂靜作德性說明。"
+   "note_zh": "敘事中明示奉齒木規則，並以不瞋及三業寂靜作德性說明；沙彌為免和尚犯共宿而坐著過夜屬故事情節，文本未另加評價，不另抽。"
   },
   {
    "segment_id": "pli-att.dhp.07.08",
@@ -43,7 +43,7 @@
     "narrative",
     "rule"
    ],
-   "note_zh": "保留舍利弗對弟弟出家的特定指示及離婆多自身的出家判斷，不將婚俗與旅途指示泛化。"
+   "note_zh": "保留舍利弗對弟弟出家的特定指示；離婆多自己的出家決意是人物想法，文本未加評價，不另抽；不將婚俗與旅途指示泛化。"
   },
   {
    "segment_id": "pli-att.dhp.07.09.p02",
@@ -70,7 +70,7 @@
     "narrative",
     "virtue_description"
    ],
-   "note_zh": "注釋以蜂喻呈現離貪者不追逐感官享樂的德性。"
+   "note_zh": "注釋以蜂喻呈現離貪者不追逐感官享樂的德性；敘事稱女子迷亂比丘之心的舉動為不當行為（anācāra）。"
   },
   {
    "segment_id": "pli-att.dhp.08.01.p01",
@@ -89,16 +89,17 @@
     "consequence_story",
     "normative_teaching"
    ],
-   "note_zh": "抽供養、聞法的肯定及有義益之言的排序；不把人物誤認無罪當成免責原則。"
+   "note_zh": "抽供養、聞法的肯定、比丘對劊子手殺人為重大不善業的評價，以及有義益之言的排序；不把人物誤認無罪當成免責原則。"
   },
   {
    "segment_id": "pli-att.dhp.08.02.p01",
-   "normative": "no",
+   "normative": "partial",
    "kinds": [
     "narrative",
-    "doctrine"
+    "doctrine",
+    "consequence_story"
    ],
-   "note_zh": "敘述海難、修行往事及錯認證果後受到糾正；個別邀食、拒食與登山言行未被立為通則。"
+   "note_zh": "主要敘述海難與修行往事；梵天指出婆醯迦持錯認證果之見將敗壞，婆醯迦自稱此念是重業，抽為一筆；個別邀食、拒食與登山言行不立為通則。"
   },
   {
    "segment_id": "pli-att.dhp.08.02.p02",
@@ -990,11 +991,7 @@
    ],
    "stances": [
     {
-     "concept": "mind.anger",
-     "stance": "praise"
-    },
-    {
-     "concept": "mind.ill_will",
+     "concept": "proposed:不瞋與無惡意",
      "stance": "praise"
     }
    ],
@@ -1013,6 +1010,14 @@
     "speaker_zh": "《法句經注》匿名注釋者（atthakatha-anon）",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不瞋與無惡意",
+     "domain": "mind",
+     "definition_zh": "不對任何人發怒、不懷惡意（如巴利 na kuppati, na dussati）的心態或品格，作為德性被讚揚。",
+     "why_zh": "mind.anger、mind.ill_will 以瞋怒、惡意本身為對象，配 praise 會讀成讚揚瞋怒；本句讚揚的是漏盡者不瞋、不懷惡意，沒有勸阻或譴責的語氣，配 discourage／condemn 也會多說。"
+    }
+   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -1020,12 +1025,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dhp.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪除混入原則的故事細節，並把立場改為對漏盡者德性的讚揚。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：立場改用正面概念「不瞋與無惡意」配 praise，避免結構化立場讀成讚揚瞋怒與惡意。"
     }
    }
   },
@@ -1510,11 +1515,44 @@
      ]
     }
    },
-   "justifications": [],
+   "justifications": [
+    {
+     "kind": "other",
+     "statement_zh": "少量蜂蜜足供眾人，是佛的威力（buddhānubhāva）所致。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dhp.07.09.p03",
+        "role": "original",
+        "quote": "Tañhi buddhānubhāvena pāpuṇi."
+       }
+      ],
+      "note_zh": "以 hi（因為）承接「不應思量」：此事出於佛的威力，屬佛的境界。"
+     }
+    },
+    {
+     "kind": "appeal_to_authority",
+     "statement_zh": "經中說有四種「不可思議」（acinteyya；出處標為 a. ni. 4.77）。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dhp.07.09.p03",
+        "role": "original",
+        "quote": "Cattāri hi ‘‘acinteyyānī’’ti (a. ni. 4.77) vuttāni."
+       }
+      ],
+      "note_zh": "本段只引出處，沒有列出四種的內容；不從外部補列。"
+     }
+    }
+   ],
    "claimed_consequences": [
     {
      "outcome_type": "psychological",
-     "direction": "unspecified",
+     "direction": "if_violated",
      "statement_zh": "思量這些不可思議之事者，將分有狂亂。",
      "support": {
       "status": "interpretive",
@@ -1571,12 +1609,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dhp.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：「不應思量」改作勸誡而非絕對禁止，並取消把引文當理由的處理。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：後果方向改為 if_violated；補入本段以 hi 帶出的兩項說明（佛的威力、四不可思議的經證）。"
     }
    }
   },
@@ -1624,6 +1662,22 @@
         "segment_id": "pli-att.dhp.07.09.p03",
         "role": "original",
         "quote": "Navamadhuno dinnattā lābhaggayasaggappatto jātoti."
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "karmic_rebirth",
+     "direction": "unspecified",
+     "statement_zh": "那名男子做了這些業，命終後生於天界。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dhp.07.09.p03",
+        "role": "original",
+        "quote": "So puriso ettakaṃ kammaṃ katvā āyupariyosāne devaloke nibbattitvā"
        }
       ]
      }
@@ -1684,12 +1738,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dhp.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改為故事所述的布施與果報，明記行為且不作一般德性判定。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補入故事所述供蜜者命終生天的來世後果，仍限於本故事。"
     }
    }
   },
@@ -1893,11 +1947,7 @@
    ],
    "stances": [
     {
-     "concept": "mind.sensual_pleasure",
-     "stance": "praise"
-    },
-    {
-     "concept": "mind.attachment",
+     "concept": "proposed:離貪",
      "stance": "praise"
     }
    ],
@@ -1916,6 +1966,14 @@
     "speaker_zh": "《法句經注》匿名注釋者（atthakatha-anon）",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "離貪",
+     "domain": "mind",
+     "definition_zh": "已離貪欲（vītarāga）、不再追求感官欲樂的心境或人格，作為理想被讚揚。",
+     "why_zh": "mind.sensual_pleasure、mind.attachment 以感官享樂、執著本身為對象，配 praise 會讀成讚揚享樂與執著；本句讚揚的是離貪者，沒有勸阻或禁止的語氣。"
+    }
+   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -1923,12 +1981,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dhp.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：立場改為呈現離貪者德性的讚揚，而非勸阻命令。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：立場改用正面概念「離貪」配 praise，避免讀成讚揚感官享樂與執著；仍是理想人格描述，不加義務。"
     }
    }
   },
@@ -2249,10 +2307,6 @@
     {
      "concept": "knowledge.teaching",
      "stance": "rank"
-    },
-    {
-     "concept": "knowledge.wisdom",
-     "stance": "rank"
     }
    ],
    "population": {
@@ -2278,12 +2332,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dhp.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補入智慧的價值排序概念，並與同一教導互指。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：刪除 knowledge.wisdom／rank；本段比較的是有義益的話與無益的多言，不是智慧這項德性。"
     }
    }
   },
@@ -2459,8 +2513,8 @@
    ],
    "stances": [
     {
-     "concept": "proposed:不分享出家資具",
-     "stance": "discourage"
+     "concept": "generosity.supporting_religious",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2478,14 +2532,6 @@
     "speaker_zh": "《法句經注》匿名注釋者（atthakatha-anon）",
     "mode": "commentary"
    },
-   "concept_proposals": [
-    {
-     "label_zh": "不分享出家資具",
-     "domain": "monastic",
-     "definition_zh": "出家人取得衣缽等資具後，只自行使用而不援助其他比丘的做法。",
-     "why_zh": "既有財物與供養概念不能精確表達本段所述比丘間不分享衣缽。"
-    }
-   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -2493,12 +2539,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dhp.b022",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改用貼合比丘間資具分享的概念，並把未得神變衣缽列為未指向一般規則的故事後果。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：改用既有概念 generosity.supporting_religious（供養僧侶，不限施者身分）；文本以不供助導致缺失來表達，立場取較弱的 recommend。"
     }
    }
   },
@@ -2775,8 +2821,340 @@
      "notes_zh": "修訂：補入佛陀對已斷福罪者狀態的直接說明。"
     }
    }
+  },
+  {
+   "id": "clm.pli-att.dhp.07.10.b",
+   "segment_ids": [
+    "pli-att.dhp.07.10"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "以姿態迷亂比丘之心為不當行為",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "故事中一名女子為了迷亂正在修行的比丘的心，在他面前一再解開又重繫下衣、解開又紮起頭髮、拍手而笑；注釋的敘述稱這些舉動為不當行為（anācārakiriya）。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dhp.07.10",
+       "role": "original",
+       "quote": "imassa cittaṃ pamohessāmī"
+      },
+      {
+       "segment_id": "pli-att.dhp.07.10",
+       "role": "original",
+       "quote": "punappunaṃ nivatthasāṭakaṃ mocetvā nivāseti, kese muñcitvā bandhati, pāṇiṃ paharitvā hasati."
+      },
+      {
+       "segment_id": "pli-att.dhp.07.10",
+       "role": "original",
+       "quote": "taṃ itthiṃ disvā tassā anācārakiriyaṃ, therassa ca saṃveguppattiṃ ñatvā"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "故事中的女子（nagarasobhinī）",
+    "conditions_zh": "在園中獨自修行的比丘面前，意在迷亂其心。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dhp.07.10",
+       "role": "original",
+       "quote": "Ekā nagarasobhinī itthī"
+      },
+      {
+       "segment_id": "pli-att.dhp.07.10",
+       "role": "original",
+       "quote": "imassa cittaṃ pamohessāmī"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「不當行為」是敘事中（佛陀所知）對這名女子舉動的評語，注釋沒有據此提出一般規則；不擴成對女性或對一切與比丘往來的規範。"
+   ],
+   "stances": [
+    {
+     "concept": "sexuality.modesty",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [
+     "women"
+    ],
+    "zh": "故事中的女子（nagarasobhinī）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "《法句經注》匿名注釋者（atthakatha-anon）",
+    "mode": "narrative_example"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-dhp.b022",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依驗證意見補入敘事對女子舉動的負面評價（anācāra）。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.dhp.08.01.p02.c",
+   "segment_ids": [
+    "pli-att.dhp.08.01.p02"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "劊子手長年殺人是重大不善業",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "故事中的比丘們認為，劊子手長年殺了許多人，所造的不善業（akusalakamma）很大，因而質疑短短的隨喜說法怎能使他得到殊勝的結果；佛陀的回答只說不要以說法的多少來衡量，沒有否定這個評價。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dhp.08.01.p02",
+       "role": "original",
+       "quote": "Kiṃ, bhante, vadetha, ettakaṃ kālaṃ ettake manusse ghātetvā tusitavimāne nibbatto"
+      },
+      {
+       "segment_id": "pli-att.dhp.08.01.p02",
+       "role": "original",
+       "quote": "Bhante, anumodanakathā nāma na balavā, tena kataṃ akusalakammaṃ mahantaṃ, kathaṃ ettakena visesaṃ nibbattesī"
+      },
+      {
+       "segment_id": "pli-att.dhp.08.01.p02",
+       "role": "original",
+       "quote": "mayā desitadhammassa appaṃ vā bahuṃ vā’ti mā pamāṇaṃ gaṇhatha."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "故事中的劊子手（coraghātaka），受官府之命處決盜賊五十五年",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dhp.08.01.p02",
+       "role": "original",
+       "quote": "Kiṃ, bhante, vadetha, ettakaṃ kālaṃ ettake manusse ghātetvā tusitavimāne nibbatto"
+      },
+      {
+       "segment_id": "pli-att.dhp.08.01.p02",
+       "role": "original",
+       "quote": "Bhante, anumodanakathā nāma na balavā, tena kataṃ akusalakammaṃ mahantaṃ, kathaṃ ettakena visesaṃ nibbattesī"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "評價出自故事中的比丘，佛陀未否定也未明白附和。劊子手自己也說「我長期做了殘酷的業，殺了許多人」；注釋說舍利弗心想「要瞞過他」（vañcessāmi naṃ）才問受王命而做是否仍是不善，並稱因此以為自己無不善的劊子手「根器遲鈍」（mandadhātuka）。本筆不評價處決盜賊的制度，也不推成一般的免責或歸責規則。"
+   ],
+   "stances": [
+    {
+     "concept": "life.killing_humans",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [
+     "laity"
+    ],
+    "zh": "故事中的劊子手"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": "比丘稱其不善業「很大」（mahantaṃ）。"
+   },
+   "speech_act": {
+    "speaker_zh": "故事中的比丘們",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-dhp.b022",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依驗證意見補入比丘對劊子手殺人為重大不善業的評價，標明說話者，不泛化為免責規則。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.dhp.08.02.p01.a",
+   "segment_ids": [
+    "pli-att.dhp.08.02.p01"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "錯認自己已證阿羅漢",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "婆醯迦（Bāhiya）被眾人稱為阿羅漢，便以為自己是阿羅漢或已入阿羅漢道之一。前世同修的梵天告訴他：他既不是阿羅漢，也未入阿羅漢道，連達到這些的修行道也沒有；婆醯迦隨即自責：「我做了重業，竟以為自己是阿羅漢。」",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dhp.08.02.p01",
+       "role": "original",
+       "quote": "ye kho keci loke arahanto vā arahattamaggaṃ vā samāpannā, ahaṃ tesaṃ aññataro"
+      },
+      {
+       "segment_id": "pli-att.dhp.08.02.p01",
+       "role": "original",
+       "quote": "neva kho tvaṃ, bāhiya, arahā, napi arahattamaggaṃ vā samāpanno, sāpi te paṭipadā natthi"
+      },
+      {
+       "segment_id": "pli-att.dhp.08.02.p01",
+       "role": "original",
+       "quote": "aho bhāriyaṃ kammaṃ kataṃ, ahaṃ ‘arahantomhī’ti cintesiṃ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "梵天認為，他持這種見解行事，將會敗壞（vinasseyya），因此決意使他警醒。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dhp.08.02.p01",
+        "role": "original",
+        "quote": "idāni imaṃ laddhiṃ gahetvā vicaranto vinasseyya, saṃvejessāmi na"
+       }
+      ],
+      "note_zh": "敗壞的性質文本沒有說明。"
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "婆醯迦（以樹皮為衣、被眾人奉為阿羅漢者）",
+    "conditions_zh": "未證而自認已證阿羅漢或阿羅漢道時。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dhp.08.02.p01",
+       "role": "original",
+       "quote": "manussā taṃ disvā yāgubhattādīni datvā ‘‘ayaṃ eko arahā’’ti sambhāvesuṃ."
+      },
+      {
+       "segment_id": "pli-att.dhp.08.02.p01",
+       "role": "original",
+       "quote": "ye kho keci loke arahanto vā arahattamaggaṃ vā samāpannā, ahaṃ tesaṃ aññataro"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "梵天的話與婆醯迦的自責都只針對婆醯迦本人；注釋沒有把它說成一般規則。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:錯認證果",
+     "stance": "condemn"
+    }
+   ],
+   "concept_proposals": [
+    {
+     "label_zh": "錯認證果",
+     "domain": "knowledge",
+     "definition_zh": "未證得聖果（如阿羅漢）而自以為已證得的錯誤自我認定。",
+     "why_zh": "knowledge.right_view 談正見的要求，mind.pride 談驕慢；本段譴責的是對自身證悟的錯誤認定，文本沒有說是慢，也不是一般的正見問題。"
+    }
+   ],
+   "population": {
+    "tags": [
+     "renunciants"
+    ],
+    "zh": "婆醯迦（以樹皮為衣者）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": "婆醯迦自稱這是「重業」（bhāriyaṃ kammaṃ）。"
+   },
+   "speech_act": {
+    "speaker_zh": "前世同修的梵天（purāṇasālohitā devatā）與婆醯迦本人（故事人物）",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-dhp.b022",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依驗證意見補入；篩選改為 partial。"
+    }
+   }
   }
  ],
  "notes_zh": "只依巴利原文抽取注釋書自身的規範讀法；所引根本偈不另行抽取。敘事中的個別指示保留其個別適用範圍。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

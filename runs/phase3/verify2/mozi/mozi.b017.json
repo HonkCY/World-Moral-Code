@@ -1,0 +1,100 @@
+{
+ "batch_id": "mozi.b017",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b017.json",
+ "summary_zh": "修訂版整體忠實，沒有捏造理由或後果，歸屬也正確（論敵之說未被當作墨子主張）。問題多為小處：18.01 首句條件關係與 scope 支持不一致、18.02 例外語意模糊、18.04 的原則偏描述且對「反問」的歸屬不精確、自提概念「鑒往察事」可再說明、18.05.b 未註明「功戰」讀為「攻戰」。無重大錯誤。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.18.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 填了「為政於國家的王公大人」，但 support 為 undetermined 且無引文；原文首句「情欲毀譽之審，賞罰之當，刑政之不過失，故當攻戰而不可爲也」中王公大人「情欲……」的條件關係（譯文 If the rulers ... sincerely wish to be careful ...）沒有進入 conditions_zh 或 justifications。",
+     "suggestion_zh": "addressees 附上首句引文並將 support 改為 interpretive；conditions_zh 可寫「就王公大人欲求毀譽、賞罰、刑政無過失而言」，或在 known_issues 註明此條件。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「冬行恐寒，夏行恐暑，此不可以冬夏爲者也」說的是冬夏不可出兵的時令理由，轉述「兩季都不適合興師」可接受，但 kind 標 appeal_to_consequence 稍勉強，寒暑之憂更接近時機/代價考量。",
+     "suggestion_zh": "kind 可改 utility 或維持，非必要。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.18.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「攻此不用銳，且無殺而徒得，此然也」被寫成「不會有上述殺傷之害」，實際上是一個同義反覆；譯文 Mei 作 'it would be all right'，原文則只說「此然也」。把它列為對「非國之務」的例外，語氣比原文弱而不明，且不是對該原則的真正豁免。",
+     "suggestion_zh": "建議保留於 known_issues_zh 說明為假設性讓步，或將例外改述為「文中另設想：若不用兵刃、不殺人而得城，則不在其所論的損害之內（譯文：it would be all right）」並標 translation 支持。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.18.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.18.03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自提概念「鑒往察事」；清單已有 knowledge.wisdom（智慧與明辨）、knowledge.inquiry（求真與探究）等，是否需要新概念需說明；且本句偏方法論的陳述（「可得而知矣」），類型 recommendation 略強。",
+     "suggestion_zh": "可用 knowledge.wisdom 或維持 proposed，並在 why_zh 說明為何現有概念不合；claim_type 可改 ideal_or_exhortation 或在 known_issues 註明屬認知方法而非道德義務。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.18.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是描述性的論辯結論（能收用民眾仍不保證天下賓服），claim_type 與 stance（ideal_or_exhortation／discourage）對它偏規範；另「以吳與智伯的敗亡反問」不精確：墨子的反問只針對吳闔閭，智伯事例是接續的敘述。",
+     "suggestion_zh": "改述為「墨子以吳王闔閭與智伯的事例回應『能收用民眾，誰敢不賓服』之說，意謂恃眾攻戰終致敗亡」；claim_type 可考慮 other／ideal_or_exhortation 並在 known_issues 寫明間接推出。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "吳、智伯的敗亡其實是支持該論辯的事例，與 principle 近乎重述，且原文並未明說吳亡的原因就是攻戰；原文歸於「自恃其力、怠於教」與上下不相得。",
+     "suggestion_zh": "說明為事例；避免讀成因果結論，可移到 known_issues 或標 interpretive。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.18.05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 18.03.b：自提「鑒往察事」；清單已有 knowledge.wisdom；且此句為古語的描述（君子不鏡於水而鏡於人），未直接要求，claim_type recommendation 與 recommend 立場略強（known_issues 已承認不加強為命令）。",
+     "suggestion_zh": "claim_type 改為 virtue_or_character／ideal_or_exhortation 較貼近描述君子的作法，或保留並明確說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.18.05.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文作「功戰」（非「攻戰」），principle 與標題改寫為「攻戰」未註明；譯文 Mei 作 offensive wars，是以 攻 解 功 的校讀。",
+     "suggestion_zh": "在 known_issues_zh 註明「功戰」依孫詒讓等讀為「攻戰」（或寫「功戰〔攻戰〕」）。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

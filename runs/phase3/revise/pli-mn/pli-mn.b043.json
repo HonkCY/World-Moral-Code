@@ -88,7 +88,7 @@
    "justifications": [],
    "claimed_consequences": [
     {
-     "outcome_type": "liberation_salvation",
+     "outcome_type": "other",
      "direction": "if_violated",
      "statement_zh": "行邪行者不能成就正理、善法（ñāyaṁ dhammaṁ kusalaṁ）。",
      "support": {
@@ -128,7 +128,7 @@
    ],
    "stances": [
     {
-     "concept": "self.cultivation",
+     "concept": "proposed:邪行",
      "stance": "discourage"
     }
    ],
@@ -147,6 +147,14 @@
     "speaker_zh": "佛陀",
     "mode": "dialogue_answer"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "邪行",
+     "domain": "self",
+     "definition_zh": "錯誤的修行或生活實踐（巴利 micchāpaṭipatti），作為整體被評價，而不指明具體行為。",
+     "why_zh": "self.cultivation 的邊界排除「好的行為的總稱」，且對它標 discourage 會讀成勸阻修身；清單中沒有表示錯誤實踐整體的概念。"
+    }
+   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -158,8 +166,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：na vaṇṇemi 只是不讚歎，立場由 condemn 改 discourage；概念留待逐概念分析。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：不讚歎的是邪行（micchāpaṭipatti），改用 proposed:邪行／discourage，避免讀成勸阻修身；「成就正理、善法」未直說解脫，後果類型改 other。"
     }
    }
   },
@@ -168,8 +176,6 @@
    "segment_ids": [
     "pli.mn99.p01"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "virtue_or_character",
    "title_zh": "讚歎在家或出家者的正行",
    "reading": {
@@ -194,7 +200,7 @@
    "justifications": [],
    "claimed_consequences": [
     {
-     "outcome_type": "liberation_salvation",
+     "outcome_type": "other",
      "direction": "if_followed",
      "statement_zh": "行正行者能成就正理、善法。",
      "support": {
@@ -234,7 +240,7 @@
    ],
    "stances": [
     {
-     "concept": "self.cultivation",
+     "concept": "proposed:正行",
      "stance": "praise"
     }
    ],
@@ -253,17 +259,27 @@
     "speaker_zh": "佛陀",
     "mode": "dialogue_answer"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "正行",
+     "domain": "self",
+     "definition_zh": "正確的修行或生活實踐（巴利 sammāpaṭipatti），作為整體被評價，而不指明具體內容。",
+     "why_zh": "self.cultivation 的邊界排除「好的行為的總稱」；需要與「邪行」對稱的概念。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "與上一筆相對的讚歎。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：正行（sammāpaṭipatti）未界定內容，依 self.cultivation 的邊界改用 proposed:正行；後果類型改 other。"
     }
    }
   },
@@ -380,21 +396,24 @@
    "segment_ids": [
     "pli.mn99.p03"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "value_ranking",
-   "title_zh": "言語以合宜、有思、經省察、有益為勝",
+   "title_zh": "言語合乎共識（sammuccā）為勝",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "佛陀引導須婆承認：言語合宜（sammuccā）勝於不合宜，經思量（mantā）勝於未思量，經省察（paṭisaṅkhāya）勝於未省察，與利益相應（atthasaṁhita）勝於無益；並以此評斷婆羅門沸伽羅娑羅（Pokkharasāti）的話不具這些性質。",
+    "statement_zh": "佛陀問須婆：憍薩羅諸大富婆羅門說合乎 sammuccā 的話與不合 sammuccā 的話，哪一種較好；須婆答前者。須婆隨後也承認婆羅門沸伽羅娑羅（Pokkharasāti）的話不合 sammuccā。sammuccā 的確切意思有不同理解。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "katamā nesaṁ seyyo, yaṁ vā te sammuccā vācaṁ bhāseyyuṁ yaṁ vā asammuccā”ti?"
+      },
       {
        "segment_id": "pli.mn99.p03",
        "role": "original",
@@ -403,20 +422,10 @@
       {
        "segment_id": "pli.mn99.p03",
        "role": "original",
-       "quote": "“Mantā, bho gotama”."
-      },
-      {
-       "segment_id": "pli.mn99.p03",
-       "role": "original",
-       "quote": "“Paṭisaṅkhāya, bho gotama”."
-      },
-      {
-       "segment_id": "pli.mn99.p03",
-       "role": "original",
-       "quote": "“Atthasaṁhitaṁ, bho gotama”."
+       "quote": "“Asammuccā, bho gotama”."
       }
      ],
-     "note_zh": "引文為須婆的答語。"
+     "note_zh": "前兩則引文是佛陀的問句與須婆的答語；第三則是須婆對沸伽羅娑羅之言的答語。"
     }
    },
    "justifications": [],
@@ -438,19 +447,16 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "四項優劣是須婆在佛陀問答下說出的，佛陀未另作評語而據以批評沸伽羅娑羅；sammuccā 的確切意思（合宜、合乎常理或合乎共識）有不同理解。四項在問答中並列使用，故合為一筆。"
+    "優劣是須婆在佛陀問答下說出的，佛陀未另作評語，而據以讓須婆承認沸伽羅娑羅的話不具此性質。",
+    "sammuccā 至少有兩種讀法：（一）合乎世俗共識、慣用說法（與 sammuti 相關）；（二）合宜、恰當。本主張不採其中一種，轉述保留原詞。"
    ],
    "stances": [
     {
      "concept": "speech.restraint",
      "stance": "rank"
-    },
-    {
-     "concept": "speech.idle",
-     "stance": "discourage"
     }
    ],
    "population": {
@@ -468,17 +474,19 @@
     "speaker_zh": "佛陀（問）與須婆（答）",
     "mode": "dialogue_answer"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "問答式價值排序，四項同用於一個評斷而合併。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原合為一筆的四項言語優劣各有獨立問答，依清單拆分規則拆為 p03.a、e、f、g。sammuccā 讀法未定，標 contested；speech.idle 移到有益之言那一筆。"
     }
    }
   },
@@ -533,12 +541,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀向他評論沸伽羅娑羅）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "Imehi kho, māṇava, pañcahi nīvaraṇehi brāhmaṇo pokkharasāti opamañño subhagavaniko āvuto nivuto ophuṭo pariyonaddho."
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -584,8 +598,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：principle 與後果改為對沸伽羅娑羅的評斷，一般化只留 known_issues；刪去無依據的 mind.mindfulness。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -635,12 +649,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀向他評論沸伽羅娑羅）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "Imehi kho, māṇava, pañcahi kāmaguṇehi brāhmaṇo pokkharasāti opamañño subhagavaniko gathito mucchito ajjhopanno anādīnavadassāvī anissaraṇapañño paribhuñjati."
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -686,8 +706,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：principle 與後果改為對沸伽羅娑羅的評斷，一般化只留 known_issues。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -741,12 +761,18 @@
    ],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "tathūpamāhaṁ, māṇava, imaṁ pītiṁ vadāmi yāyaṁ pīti aññatreva kāmehi aññatra akusalehi dhammehi."
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -788,8 +814,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：刪去無依據的 mind.mindfulness；rank 保留（火喻與須婆「更明亮」的答語構成比較）。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -798,8 +824,6 @@
    "segment_ids": [
     "pli.mn99.p04"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "virtue_or_character",
    "title_zh": "出於悲憫的布施為第六福業事",
    "reading": {
@@ -829,12 +853,18 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p04",
+       "role": "original",
+       "quote": "“Evaṁ sante kho, māṇava, brāhmaṇānaṁ idaṁ chaṭṭhaṁ puññakiriyavatthu hoti—"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -869,17 +899,19 @@
     "speaker_zh": "佛陀與須婆（同語）",
     "mode": "dialogue_answer"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "從問答推出的讚揚，標 interpretive。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -888,8 +920,6 @@
    "segment_ids": [
     "pli.mn99.p04"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "說真實語是修無怨無害心的資具",
    "reading": {
@@ -941,12 +971,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀舉比丘為例說明）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p04",
+       "role": "original",
+       "quote": "Ye te, māṇava, brāhmaṇā pañca dhamme paññapenti puññassa kiriyāya kusalassa ārādhanāya cittassāhaṁ ete parikkhāre vadāmi—"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -981,17 +1017,19 @@
     "speaker_zh": "佛陀",
     "mode": "dialogue_answer"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "五法逐項拆開，說法對象為須婆、示例主體為比丘。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -1052,12 +1090,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀舉比丘為例說明）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p04",
+       "role": "original",
+       "quote": "Ye te, māṇava, brāhmaṇā pañca dhamme paññapenti puññassa kiriyāya kusalassa ārādhanāya cittassāhaṁ ete parikkhāre vadāmi—"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1104,8 +1148,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：principle 支持狀態改 interpretive（…pe… 省略、依句式類推）。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -1166,12 +1210,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀舉比丘為例說明）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p04",
+       "role": "original",
+       "quote": "Ye te, māṇava, brāhmaṇā pañca dhamme paññapenti puññassa kiriyāya kusalassa ārādhanāya cittassāhaṁ ete parikkhāre vadāmi—"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1218,8 +1268,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：principle 支持狀態改 interpretive（…pe… 省略、依句式類推）。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -1280,12 +1330,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀舉比丘為例說明）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p04",
+       "role": "original",
+       "quote": "Ye te, māṇava, brāhmaṇā pañca dhamme paññapenti puññassa kiriyāya kusalassa ārādhanāya cittassāhaṁ ete parikkhāre vadāmi—"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1332,8 +1388,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "修訂：principle 支持狀態改 interpretive（…pe… 省略、依句式類推）。刪去 worship.scripture。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -1342,8 +1398,6 @@
    "segment_ids": [
     "pli.mn99.p04"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "多施捨是修無怨無害心的資具",
    "reading": {
@@ -1395,12 +1449,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "須婆學童（佛陀舉比丘為例說明）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p04",
+       "role": "original",
+       "quote": "Ye te, māṇava, brāhmaṇā pañca dhamme paññapenti puññassa kiriyāya kusalassa ārādhanāya cittassāhaṁ ete parikkhāre vadāmi—"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1435,17 +1495,19 @@
     "speaker_zh": "佛陀",
     "mode": "dialogue_answer"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "五法逐項拆開，說法對象為須婆、示例主體為比丘。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：呼格 māṇava 表明佛陀對須婆說話，補上對話對象。"
     }
    }
   },
@@ -1594,8 +1656,6 @@
    "segment_ids": [
     "pli.mn99.p05"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "以悲心遍滿一切方是梵天共住之道",
    "reading": {
@@ -1633,6 +1693,28 @@
         "quote": "Ayampi kho, māṇava, brahmānaṁ sahabyatāya maggo”ti."
        }
       ]
+     }
+    },
+    {
+     "outcome_type": "other",
+     "direction": "if_followed",
+     "statement_zh": "如此修習的悲心解脫，有限量的業不會留存於其中。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "pli.mn99.p05",
+        "role": "original",
+        "quote": "“Puna caparaṁ, māṇava, bhikkhu karuṇāsahagatena cetasā …pe…"
+       },
+       {
+        "segment_id": "pli.mn99.p05",
+        "role": "original",
+        "quote": "Evaṁ bhāvitāya kho, māṇava, upekkhāya cetovimuttiyā yaṁ pamāṇakataṁ kammaṁ na taṁ tatrāvasissati, na taṁ tatrāvatiṭṭhati."
+       }
+      ],
+      "note_zh": "原文以「…pe…」省略，依慈、捨兩項的完整句式類推。"
      }
     }
    ],
@@ -1681,8 +1763,8 @@
      "stance": "recommend"
     },
     {
-     "concept": "relationships.benevolence",
-     "stance": "recommend"
+     "concept": "mind.ill_will",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1700,17 +1782,19 @@
     "speaker_zh": "佛陀",
     "mode": "direct_teaching"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "四梵住逐項拆開。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：刪去屬於慈的 relationships.benevolence，改以公式中的無怨、無害標 mind.ill_will／discourage；依省略展開補上「有限量之業不留存」的後果（interpretive）。"
     }
    }
   },
@@ -1719,8 +1803,6 @@
    "segment_ids": [
     "pli.mn99.p05"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "以喜心遍滿一切方是梵天共住之道",
    "reading": {
@@ -1758,6 +1840,28 @@
         "quote": "Ayampi kho, māṇava, brahmānaṁ sahabyatāya maggo”ti."
        }
       ]
+     }
+    },
+    {
+     "outcome_type": "other",
+     "direction": "if_followed",
+     "statement_zh": "如此修習的喜心解脫，有限量的業不會留存於其中。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "pli.mn99.p05",
+        "role": "original",
+        "quote": "muditāsahagatena cetasā …pe…"
+       },
+       {
+        "segment_id": "pli.mn99.p05",
+        "role": "original",
+        "quote": "Evaṁ bhāvitāya kho, māṇava, upekkhāya cetovimuttiyā yaṁ pamāṇakataṁ kammaṁ na taṁ tatrāvasissati, na taṁ tatrāvatiṭṭhati."
+       }
+      ],
+      "note_zh": "原文以「…pe…」省略，依慈、捨兩項的完整句式類推。"
      }
     }
    ],
@@ -1806,8 +1910,8 @@
      "stance": "recommend"
     },
     {
-     "concept": "relationships.benevolence",
-     "stance": "recommend"
+     "concept": "mind.ill_will",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1825,17 +1929,19 @@
     "speaker_zh": "佛陀",
     "mode": "direct_teaching"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "四梵住逐項拆開。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：刪去屬於慈的 relationships.benevolence，改以公式中的無怨、無害標 mind.ill_will／discourage；依省略展開補上「有限量之業不留存」的後果（interpretive）。"
     }
    }
   },
@@ -1844,8 +1950,6 @@
    "segment_ids": [
     "pli.mn99.p05"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "以捨心遍滿一切方是梵天共住之道",
    "reading": {
@@ -1946,8 +2050,8 @@
      "stance": "recommend"
     },
     {
-     "concept": "relationships.benevolence",
-     "stance": "recommend"
+     "concept": "mind.ill_will",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1965,17 +2069,313 @@
     "speaker_zh": "佛陀",
     "mode": "direct_teaching"
    },
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-mn.b043",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "四梵住逐項拆開。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：刪去屬於慈的 relationships.benevolence，改以公式中的無怨、無害標 mind.ill_will／discourage。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli.mn99.p03.e",
+   "segment_ids": [
+    "pli.mn99.p03"
+   ],
+   "claim_type": "value_ranking",
+   "title_zh": "經思量的言語為勝",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "佛陀問須婆：憍薩羅諸大富婆羅門說經思量（mantā）的話與未經思量的話，哪一種較好；須婆答前者。須婆隨後也承認婆羅門沸伽羅娑羅的話未經思量。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Katamā nesaṁ seyyo, yaṁ vā te mantā vācaṁ bhāseyyuṁ yaṁ vā amantā”ti?"
+      },
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Mantā, bho gotama”."
+      },
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Amantā, bho gotama”."
+      }
+     ],
+     "note_zh": "前兩則引文是佛陀的問句與須婆的答語；第三則是須婆對沸伽羅娑羅之言的答語。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "須婆學童；問句以憍薩羅諸大富婆羅門為例",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "ye te kosalakā brāhmaṇamahāsālā, seyyathidaṁ—"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "優劣是須婆在佛陀問答下說出的，佛陀未另作評語，而據以讓須婆承認沸伽羅娑羅的話不具此性質。"
+   ],
+   "stances": [
+    {
+     "concept": "speech.restraint",
+     "stance": "rank"
+    }
+   ],
+   "population": {
+    "tags": [
+     "brahmins"
+    ],
+    "zh": "憍薩羅的大富婆羅門（例示）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "佛陀（問）與須婆（答）",
+    "mode": "dialogue_answer"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-mn.b043",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原合為一筆的四項言語優劣各有獨立問答，依清單拆分規則拆為 p03.a、e、f、g。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli.mn99.p03.f",
+   "segment_ids": [
+    "pli.mn99.p03"
+   ],
+   "claim_type": "value_ranking",
+   "title_zh": "經省察的言語為勝",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "佛陀問須婆：憍薩羅諸大富婆羅門說經省察（paṭisaṅkhāya）的話與未經省察的話，哪一種較好；須婆答前者。須婆隨後也承認婆羅門沸伽羅娑羅的話未經省察。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Katamā nesaṁ seyyo, yaṁ vā te paṭisaṅkhāya vācaṁ bhāseyyuṁ yaṁ vā appaṭisaṅkhāyā”ti?"
+      },
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Paṭisaṅkhāya, bho gotama”."
+      },
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Appaṭisaṅkhāya, bho gotama”."
+      }
+     ],
+     "note_zh": "前兩則引文是佛陀的問句與須婆的答語；第三則是須婆對沸伽羅娑羅之言的答語。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "須婆學童；問句以憍薩羅諸大富婆羅門為例",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "ye te kosalakā brāhmaṇamahāsālā, seyyathidaṁ—"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "優劣是須婆在佛陀問答下說出的，佛陀未另作評語，而據以讓須婆承認沸伽羅娑羅的話不具此性質。"
+   ],
+   "stances": [
+    {
+     "concept": "speech.restraint",
+     "stance": "rank"
+    }
+   ],
+   "population": {
+    "tags": [
+     "brahmins"
+    ],
+    "zh": "憍薩羅的大富婆羅門（例示）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "佛陀（問）與須婆（答）",
+    "mode": "dialogue_answer"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-mn.b043",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原合為一筆的四項言語優劣各有獨立問答，依清單拆分規則拆為 p03.a、e、f、g。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli.mn99.p03.g",
+   "segment_ids": [
+    "pli.mn99.p03"
+   ],
+   "claim_type": "value_ranking",
+   "title_zh": "有益的言語勝於無益的言語",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "佛陀問須婆：憍薩羅諸大富婆羅門說與利益相應（atthasaṁhita）的話與無益的話，哪一種較好；須婆答前者。須婆隨後也承認婆羅門沸伽羅娑羅的話無益。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Katamā nesaṁ seyyo, yaṁ vā te atthasaṁhitaṁ vācaṁ bhāseyyuṁ yaṁ vā anatthasaṁhitan”ti?"
+      },
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Atthasaṁhitaṁ, bho gotama”."
+      },
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "“Anatthasaṁhitā, bho gotama”."
+      }
+     ],
+     "note_zh": "前兩則引文是佛陀的問句與須婆的答語；第三則是須婆對沸伽羅娑羅之言的答語。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "須婆學童；問句以憍薩羅諸大富婆羅門為例",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "pli.mn99.p03",
+       "role": "original",
+       "quote": "ye te kosalakā brāhmaṇamahāsālā, seyyathidaṁ—"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "優劣是須婆在佛陀問答下說出的，佛陀未另作評語，而據以讓須婆承認沸伽羅娑羅的話不具此性質。"
+   ],
+   "stances": [
+    {
+     "concept": "speech.idle",
+     "stance": "rank"
+    }
+   ],
+   "population": {
+    "tags": [
+     "brahmins"
+    ],
+    "zh": "憍薩羅的大富婆羅門（例示）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "佛陀（問）與須婆（答）",
+    "mode": "dialogue_answer"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-mn.b043",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原合為一筆的四項言語優劣各有獨立問答，依清單拆分規則拆為 p03.a、e、f、g。"
     }
    }
   }

@@ -1,0 +1,107 @@
+{
+ "batch_id": "mozi.b011",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b011.json",
+ "summary_zh": "整體忠實度尚可，未見捏造要素；主要問題是把描述尚同成效的句子寫成帶有義務口吻的主張（clm.mozi.12.13.b），以及多筆主張的後果重述原則、與 12.13.a 重複。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.12.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "此後果的內容是「君上所賞者為眾人所非、所罰者為眾人所譽」，但引文只有「若苟上下不同義，賞譽不足以勸善，而刑罰不足以沮暴」，未涵蓋前半。",
+     "suggestion_zh": "補上「上之所賞，則衆之所非」「上之所罰，則衆之所譽」兩處引文，或拆成兩筆後果。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則把任用親近者、人民的判斷與「非所以治民一衆之道」併成一句；末句原文指的是賞罰失效、與無正長時相同的狀態，並非直接評論任用親近者。",
+     "suggestion_zh": "原則改寫為批評以親近者為正長（condemn），「非治民之道」改述為原文推論的結論，並與引文位置對應。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.12.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "第一筆後果（上下通情、隱事遺利、蓄怨積害）幾乎逐字重述原則，屬指南 4.1 所列的重述主張本身。",
+     "suggestion_zh": "刪去或讓原則只寫「聖王以尚同為正長」，把通情與除害留在後果。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "主張實際是對聖王施政的讚揚，原則卻以敘述古事為主（「天子也能賞罰」），讀者難分辨規範內容。",
+     "suggestion_zh": "改用 ideal_or_exhortation，原則寫成「以尚同為正長、使上下情通為可讚的施政」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.13.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則第二半（賞罰得當、不殺無辜、不失有罪）與 claimed_consequences[1] 及另一筆 clm.mozi.12.13.b 三處重複。",
+     "suggestion_zh": "原則只留「以尚同為政使聖人成事、垂名」，賞罰當其人只放在後果或由 .b 承擔。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "引文是墨子對《周頌》《詩》的解說，並非詩句本身；視為「例證」可，歸為 tradition_precedent 並說成理由略強。",
+     "suggestion_zh": "改為 exemplar，或在 known_issues_zh 說明這是作者的解說。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.13.b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「是以賞當賢，罰當暴，不殺不辜，不失有罪，則此尚同之功也」是描述尚同的成效，不是命令。主張卻寫成「賞應給賢者……不得殺害無辜，也不得漏失有罪者」，並標 action_obligation，語氣比原文強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 virtue_or_character，principle 寫成「尚同使賞罰得當、不殺無辜、不漏失有罪者（作者以此肯定尚同）」，去掉「應」「不得」。"
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "stances 標 require／prohibit（含 life.killing_humans prohibit），把成效句當成對殺人的禁令；原文並未禁止殺人，只說賞罰當其人時不殺無辜。",
+     "suggestion_zh": "改為 justice.punishment praise 或 justice.responsibility praise，拿掉 life.killing_humans。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 填「為政者」，support 卻是 undetermined 且無引文，前後不一致。",
+     "suggestion_zh": "若保留對象，引「唯能以尚同爲政者也」作證據；或把 addressees 改為 null。"
+    },
+    {
+     "field": "seg-duplicate",
+     "severity": "minor",
+     "problem_zh": "與 clm.mozi.12.13.a 抽取同一句。",
+     "suggestion_zh": "合併，或讓 .a 不再重述此句。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.12.14.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 moderate，但原文沒有給出分量的線索；note 自己也說不是傳統分類名，屬抽取者的判斷。",
+     "suggestion_zh": "改為 unspecified，語氣條件式的說明保留在 note_zh。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

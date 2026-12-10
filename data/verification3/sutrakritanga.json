@@ -1,0 +1,2314 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "sutrakritanga",
+ "claims": {
+  "clm.sutrakritanga.1.01.1.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "第 2 頌明寫「(Sudharman answered)」，說話者應是 Sudharman（答 Gambûsvâmin 之問），主張 speaker_zh 為 null。同段 c、d、e 同樣。",
+     "suggestion_zh": "speaker_zh 填「Sudharman（依英譯括注）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "說話者補為 Sudharman（依第 2 頌英譯括注）；同段 c、d、e 一併補上。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.1.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是殺生、使人殺、同意殺者「iniquity will go on increasing」，是貶抑/禁止方向，標 life.nonviolence recommend 方向偏弱且與句意不符。",
+     "suggestion_zh": "改為 condemn（或 prohibit），claim_type 亦可改為 action_prohibition 的描述性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本頌譴責殺生、使人殺、同意殺。life.nonviolence 是正面總原則，直接標 condemn 會變成譴責不殺生，所以改標 life.killing_humans／life.killing_animals condemn，並在 known_issues 註明 living beings 的涵蓋範圍。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.1.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「犯罪者自己將承受嚴重痛苦」只是重述原則；此頌是對唯物論的反問，規範內容薄弱，且 proposed:罪行 概念過泛。",
+     "suggestion_zh": "刪去重述性後果，把主張定位為論辯中的因果主張，或考慮改為 known_issues。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去重述原則的後果，原則改寫為作者以反問駁斥論敵的因果主張。proposed:罪行 是否過泛，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.2.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "貪、慢、欺詐、怒清單中 mind.greed、mind.pride、mind.anger 已在概念清單，卻用 proposed:四種煩惱；後果「能脫離業」又重述原則。",
+     "suggestion_zh": "改用 mind.greed、mind.pride、mind.anger 中最多三個；刪重述性後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 mind.greed／mind.pride／mind.anger discourage（上限 3 個，欺詐未標），移除 proposed:四種煩惱；刪去「能脫離業」這條重述後果，保留第 13 頌的後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.2.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把三個不同的想法合成一筆：第 24 頌的 Kriyâvâdin 教說增加世間之苦、第 30 頌貪樂者犯罪、第 31-32 頌盲人乘漏船的比喻；「苦增加」的後果原本只繫於 Kriyâvâdins，卻掛在「貪著享樂」之下。",
+     "suggestion_zh": "拆為兩筆，或把後果的對象寫清楚。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "三頌都在批評 Kriyâvâdin 派的學說，所以保留為一筆；原則改寫成以該學說為對象，後果寫明「苦增加」的對象是未善察行為性質的人，不是泛指貪樂者。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.3.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「既不算出家者，也不算在家者」是定性標籤，不是做了會發生的後果（extract-guide 4.1 第 2 類）。",
+     "suggestion_zh": "移入 principle 作為定性，或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「既不算出家者也不算在家者」是定性，從後果移入原則；保留第 2–4 頌的後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.3.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification 是反問句收束語（「不知起源怎能知預防」），屬 4.1 所說不應放入 justifications 的類型。",
+     "suggestion_zh": "改寫進 principle 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去反問句的理由（內容已在原則中），並在 known_issues 註明此反問針對第 5–9 頌的造世論。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.3.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說智者應看出論敵不守貞潔、各宣己說；標 sexuality.chastity recommend 是把「他們未過貞潔生活」推成對貞潔的要求，過度對應。principle 也合併了兩個觀察。",
+     "suggestion_zh": "移除 chastity 立場，或改為描述論敵缺乏貞潔的評價；必要時拆分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 sexuality.chastity recommend，在 known_issues 說明文本只以不過貞潔生活批評論敵。兩項觀察同屬一個「智者應看出」的句子，不拆分。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.4.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「不殺生」是禁止，主張標 action_obligation／require；規範範例中不殺生為 prohibit。",
+     "suggestion_zh": "claim_type 改 action_prohibition，立場同時以 prohibit 表示（或 life.nonviolence require 之外加說明）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "life.nonviolence 是正面總原則（不傷害一切生命），用 action_obligation＋require 表示；改成 action_prohibition 就須配 prohibit，而對 nonviolence 標 prohibit 會變成禁止不殺生（檢查器也對 action_prohibition＋require 發出警告）。第 10 頌「不殺任何東西」是總原則，依概念清單不宜改用 killing_*。本批 1.02.1.j、1.02.3.s 也採同樣表示。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.01.4.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "驕慢、憤怒、欺詐、貪皆有現成概念（mind.pride、mind.anger、mind.greed），卻用 proposed:四種煩惱。",
+     "suggestion_zh": "改用現有概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 mind.pride／mind.anger／mind.greed discourage（欺詐未標），移除 proposed:四種煩惱。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.1.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「將因缺少自制而陷入迷惑」與 principle 幾乎完全重複。",
+     "suggestion_zh": "刪除重述性後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去與原則重複的後果（陷入迷惑已寫在原則中）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.2.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 是「受到肯定」，立場卻標 mind.pride discourage；方向與 praise 的語氣不一致。",
+     "suggestion_zh": "改為 praise 或 require 類，並與 principle 一致。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "mind.pride 是負面概念，discourage 正好表示「賢者不自傲受到肯定」；照建議改 praise 會變成讚揚驕慢，方向反而錯。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.2.p01.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「文本勸人離開在家生活」比原文強：第 10 頌是反問「Who will lead a domestic life…」，並非直接命令；後果重述了財物帶來苦；justification 把第 9 頌「自私者悲傷也不能挽回」混入。",
+     "suggestion_zh": "principle 只寫財物帶來苦、知一切必滅者不會過在家生活（反問）；解釋性文字放 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「應認識財物之害」加上第 10 頌的反問，不再寫成直接勸人出家；後果改寫為財物在今生與來世帶來的苦；移除第 9 頌混入的理由，改在 known_issues 提一句。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.2.p01.u": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sincerity recommend 套得過度：原文是「不應渴望因勇敢受讚」，與敬拜的真誠無關。",
+     "suggestion_zh": "改為 courage.* 或 mind.fear／social.reputation 之類較貼切者，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.sincerity 改為 social.reputation discourage（不求因勇敢受讚）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.2.p02.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是描述「不被享樂制服者知道冥想是職責」，並非命令；標 action_obligation／require 偏強。",
+     "suggestion_zh": "改為 virtue_or_character，立場用 praise 或 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 virtue_or_character，proposed:冥想修習 改 praise，原則改寫為描述。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.2.p02.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "驕慢、貪、憤怒皆有現成概念，卻用 proposed:四種煩惱；欺詐可對應 speech.deception 或 proposed。",
+     "suggestion_zh": "改用 mind.pride、mind.greed、mind.anger。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 mind.greed／mind.pride／mind.anger prohibit（欺詐未標），移除 proposed:四種煩惱。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.2.p02.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是描述「正行未被學習或未被真正實踐」，主張標 recommend 並寫成「被指出是缺失」，把描述推成規範。",
+     "suggestion_zh": "降為描述性的 virtue_or_character 並調整立場，或說明為弱規範。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為描述（困苦者未學或未真正實踐正行），標題同步修改；在 known_issues 註明「應學習並實踐正行」只是整理者讀出的隱含弱規範。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.3.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是批評貪樂者「不知冥想被規定為職責」，proposed:冥想修習 require 是從描述推出的要求。",
+     "suggestion_zh": "改為只標 mind.sensual_pleasure condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 proposed:冥想修習 require，只保留 mind.sensual_pleasure condemn；在 known_issues 說明冥想職責只是批評的背景。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.02.3.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文譴責造作並殺生者且說其果報；life.nonviolence 標 recommend 與 condemn 的語氣不符。",
+     "suggestion_zh": "改為 condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "life.nonviolence recommend 改為 life.killing_humans／life.killing_animals condemn（理由同 1.01.1.c），保留 proposed:罪行 condemn。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "sutrakritanga.1.02.1",
+    "what_zh": "第 8 頌批評追求真理知識卻只空談最高善、不渡輪迴的異教者（輕微，可併入既有的論敵批評）。",
+    "quote": "See, those (heretics) who search for the knowledge of truth, but who do not cross the Samsâra, talk only about the highest good (without reaching it).",
+    "batch": "sutrakritanga.b001"
+   },
+   {
+    "segment_id": "sutrakritanga.1.04.1",
+    "what_zh": "獨自入人家說法而為激情之奴者，不算真正的尼乾子（出家者）：對僧人入家說法的限制。",
+    "quote": "He is no Nirgrantha who without companion (goes into) houses, being a slave (to passion) and preaches (his religion).",
+    "batch": "sutrakritanga.b002"
+   },
+   {
+    "segment_id": "sutrakritanga.1.03.4",
+    "what_zh": "殺生者將後悔：與不妄語、不取、邪淫、持財並列，但殺生一項未在 1.3.4 單獨成筆。",
+    "quote": "(And so will) those who kill living beings, who do not abstain from untrue speech, who take what is not freely given them, who enjoy sexual pleasures, and who own property.",
+    "batch": "sutrakritanga.b002"
+   },
+   {
+    "segment_id": "sutrakritanga.1.06.p02",
+    "what_zh": "對大雄行持的讚歎：不夜食、離女人；及不蓄積、不作惡也不使人作惡。",
+    "quote": "He abstained from women, and from eating at night, he practised austerities for the removal of pain",
+    "batch": "sutrakritanga.b002"
+   },
+   {
+    "segment_id": "sutrakritanga.1.04.1",
+    "what_zh": "執著於女人交接者被列為惡人：對沉溺者的譴責。",
+    "quote": "Those who are attached to this sinful (intercourse) must be reckoned among the wicked.",
+    "batch": "sutrakritanga.b002"
+   },
+   {
+    "segment_id": "sutrakritanga.1.08",
+    "what_zh": "1.8.4 描述有人學習教人毀滅生命的學問與殺害眾生的咒術（屬傷生之惡行），未抽取（輕微遺漏，可併入傷生類的譴責主張）。",
+    "quote": "Some learn sciences which teach the destruction of living beings, others study spells for killing all sorts of creatures.",
+    "batch": "sutrakritanga.b003"
+   },
+   {
+    "segment_id": "sutrakritanga.1.15",
+    "what_zh": "智者食用粗劣食物（「邊」處之物），因此被稱為「作邊者」；是出家者飲食的規範性描述。",
+    "quote": "Because the wise use the ends (of things, i.e. bad food, &c.), they are called 'makers of an end' here.",
+    "batch": "sutrakritanga.b004"
+   },
+   {
+    "segment_id": "sutrakritanga.2.01.p03",
+    "what_zh": "出家誓願的理想：決意成為無家、貧困、無子無畜、僅食他人施予、不造罪的沙門（作為批評的對照基準）。",
+    "quote": "to eat only what should be given them by others, and to commit no sins",
+    "batch": "sutrakritanga.b005"
+   },
+   {
+    "segment_id": "sutrakritanga.2.02.p04",
+    "what_zh": "第43節：在集會中起身許諾殺某動物並殺害鳥獸，列為另一種以殺傷動物維生的惡行；p04.c 未明確涵蓋「許諾」情節。",
+    "quote": "A man, rising in an assembly, may promise to kill some (animal)",
+    "batch": "sutrakritanga.b006"
+   },
+   {
+    "segment_id": "sutrakritanga.2.02.p08",
+    "what_zh": "受讚許的沙門追隨者『無意進入他人之家或其後宮』（不覬覦他人家室，與不貞／性行為相關），未抽成主張。",
+    "quote": "having no desire to enter a stranger's house or his seraglio",
+    "batch": "sutrakritanga.b007"
+   }
+  ],
+  "clm.sutrakritanga.1.03.2.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "譯文是「不應貪求生命」（should not desire life），對應的是對生命的渴求，用 mind.attachment 偏寬。",
+     "suggestion_zh": "改用 death.attitude，或維持現有概念但加 proposed 標籤說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（mind.attachment 的「渴愛」也可涵蓋對生命的貪戀，是否改 death.attitude 需斟酌。）"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.2.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「whirlpools」直接等同「享樂誘惑」是解讀：.13 剛談親屬依戀，.14 的漩渦指什麼譯文未明說；主張同時混入描述（愛享樂者便還家）與勸誡。",
+     "suggestion_zh": "principle 只寫「智者避開漩渦，愚者陷入其中」，並在 known_issues_zh 註明漩渦所指不明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「智者避開迦葉所指的漩渦」並分述享樂誘惑與還家，不再把兩者等同；漩渦所指不明寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.3.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「准病僧吃家主送來的食物卻不准吃僧人送來的食物，軟弱而不一致」是要拿去反駁的論點內容，不是為什麼要以真理教導對方的理由。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh，justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「說法像竹梢一樣軟弱」是反駁內容，移入原則並補 .15 引文；justifications 留空。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.3.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是遵循迦葉所宣說的法」只是重述主張中已有的依據（Following this Law...）。",
+     "suggestion_zh": "刪除該 justification，或改成明確的權威依據類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的 justification。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.4.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「這種錯誤的教說」未說明所指，原文（.6）是「樂由樂生」之說；讀者看不出要放下什麼。",
+     "suggestion_zh": "principle 補上「樂由樂生」之說。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則補明要放下的是「樂由樂生」之說，後果文字同步。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.4.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這被稱為涅槃」是定性標籤（4.1 第 2 類），不是為什麼應停止傷害的理由。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「這被稱為涅槃」是定性，移入原則，justifications 留空。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.4.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "intercourse with women 在本批他處（1.4.1.b）已註明可兼指交往或性交，此處卻直接譯成「性關係」，同批處理不一致；.8 另有 sexual pleasures。",
+     "suggestion_zh": "改為「與女人的交往／交接」並註明英譯詞義含混。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「性關係」改為「交接」，並在 known_issues_zh 註明 intercourse 兼指交往或性交。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.03.4.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": ".19 原句是「will live as a virtuous man guarded by the Samitis」（直陳未來式），主張寫成「應」，比譯文強；而同段 c、d 同句卻照描述處理，前後不一致。",
+     "suggestion_zh": "改為描述式「將過…的生活」，或承認譯文情態有歧義並寫入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依英譯直陳未來式改為描述式（將過…的生活），與同句的 c、d 一致，情態寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.04.1.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": ".1 原句還包含「to abstain from sexual pleasures」，principle 漏掉；與 1.4.1.b 的重疊不影響此處忠實度。",
+     "suggestion_zh": "補上不近性欲一項，或在 known_issues_zh 說明另見 b。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則補上同句的「不近性的欲樂」，加 sexuality.chastity praise，並註明另見 b。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.04.1.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "野米、有毒的刺、偽裝陷阱是比喻，不是為什麼應避開的理由（4.1 第 2 類）；且本筆合併了不看、不應允、不同行、不訪家四種不同行為。",
+     "suggestion_zh": "比喻改寫進 principle 或刪除；考慮把「不訪女人家」拆出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "陷阱、毒刺、野米的比喻移出 justifications（陷阱、毒刺寫入原則）；.30–.31 不貪求訪女人家拆成新主張 clm.sutrakritanga.1.04.1.i，連同其「反覆陷入迷惑」的後果。.5 的不看、不應允、不同行是同一頌「如此能善護自己」的一組，保留在 c。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.04.1.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果重述 principle；且本筆只是描述通姦者受刑，stance 標 condemn 偏強（4.1 第 4 類）。.22 還說受刑者仍不肯承諾不再犯，未收。",
+     "suggestion_zh": "刪除重複後果，stance 改為 discourage 或另用描述性類型。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刑罰只留在後果，原則改寫為「通姦是罪、受刑仍不肯承諾不再犯」並補 .22。立場保留 condemn：英譯明說受刑是 for their sins，屬對該行為的譴責，不只是描述後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.04.2.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": ".20 「a monk should abstain from women」的一般禁止未在主張中出現（只有 .19 的央求與友誼），且 .20 的「應遠離女人」是本章核心句。",
+     "suggestion_zh": "principle 補上 .20 的遠離女人，或另立一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則補上 .20「僧人應遠離女人」。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.04.2.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這些教導由戰勝罪過與迷惑的信仰英雄說出」是說話者歸屬，不是理由（4.1 第 2 類）。",
+     "suggestion_zh": "改放 speech_act.speaker_zh，justifications 留空。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "英譯明說「英雄已說這一切，因此（therefore）僧人應遊行至解脫」，是以教導者的權威引出本句勸誡的 appeal_to_authority，不只是說話背景；本頌說話者是敘述者，把英雄填入 speaker_zh 反而不準確。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.05.2.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述業報（同樣的殘酷將加於本人），未直接譴責，life.cruelty condemn 偏強。",
+     "suggestion_zh": "stance 改 discourage，或在 note 說明是描述性。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.05.2.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「前生殘酷會在輪迴中同等加於本人」取自 .23，.24 的理由只是「聽聞這些地獄」；把 .23 當作 .24 的理由是推論。",
+     "suggestion_zh": "justification 改為「聽聞地獄之苦」並註明 .23 的業報脈絡。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由改依 .24「聽聞這些地獄」與 .1 的「為前生所作受苦」；.23 的對等報應只作脈絡註記。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.06.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「達到最高圓滿」重述 principle（4.1 第 2 類）。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.06.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": ".19 是以雷、月、檀香作比喻的讚頌，把大雄比作僧中之首，不是對價值高下的比較；value_ranking／rank 偏強（4.1 第 4 類）。",
+     "suggestion_zh": "改為 virtue_or_character，stance 用 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 virtue_or_character，立場改 mind.attachment praise。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.06.p02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「苦行以去除痛苦為目的」已寫在 principle 內，重複。",
+     "suggestion_zh": "從 principle 或 justification 擇一。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重複的 justification，保留原則中的說明。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.06.p02.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩筆後果重述 principle；且 .29 是預測式陳述，沒有勸誡語氣，ideal_or_exhortation／recommend 偏強。",
+     "suggestion_zh": "刪除重複後果；類型改 virtue_or_character 或維持但在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則不再重述兩種果報（果報只留在 claimed_consequences）；改為 virtue_or_character／knowledge.right_view praise，預言式語氣寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.07.p01.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "英譯「Wake up, men! If we look at the dangers… a fool has not much chance to obtain human birth」並未說「不覺醒」才會如此；抽取把它標成 if_violated，條件連結是整理者補的。",
+     "suggestion_zh": "把這段改放 justifications（覺醒的理由：危險與難得人身），或在 known_issues_zh 註明連結是推讀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "1.7.11 沒有說「不覺醒」才會如此，條件連結是推讀；把危險、人身難得與苦難改列為覺醒的理由（kind other），刪除 if_violated 後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.07.p02.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type / strength",
+     "severity": "minor",
+     "problem_zh": "譯文「not eating seeds and bulbs, he abstains from bathing」是分詞式的描述，抽取標為 action_prohibition／prohibit，與同句的「遠離女人」「戒除洗浴」（ideal／recommend）處理不一致。",
+     "suggestion_zh": "與同句其他條目一致，改為 ideal_or_exhortation／recommend，或在 known_issues_zh 說明語法為分詞並列。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "與同句的戒除洗浴、遠離女人一致，改為 ideal_or_exhortation／monastic.food recommend，並在 known_issues_zh 說明英譯是分詞並列。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences / stances",
+     "severity": "minor",
+     "problem_zh": "「不謹慎是業的原因，謹慎是無業的原因」是原則本身的描述，兩筆後果只是重述 principle（4.1 第 2 類假後果）；且類型為 other 卻標 recommend 立場。",
+     "suggestion_zh": "刪除 consequences；類型維持描述性，立場若無字面依據可改用較弱標記或略去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除兩筆重述原則的後果；原則補上「依此被稱為愚者或智者」，以此為字面依據改為 virtue_or_character／praise，譯者補語以〔〕標出。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / stances",
+     "severity": "minor",
+     "problem_zh": "1.8.5 只描述欺騙者「為求享樂而行欺騙」，未明說譴責；principle 寫「受到貶斥」、立場 condemn 是從上下文讀入。且此處 deceit 是造業的心態，未必等於 speech.deception。",
+     "suggestion_zh": "改為描述性寫法，或降為 interpretive 並於 known_issues_zh 註明；概念可改 proposed 或略去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為描述：欺騙者為求享樂而行詭詐，並引 1.8.9 說明經文把它歸為罪人的精進（condemn 的依據）；deceit 改用 proposed:詭詐心，不用 speech.deception。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / stances",
+     "severity": "minor",
+     "problem_zh": "把 1.8.6（描述不謹慎者以身口意、自作與教他作而犯罪）與 1.8.8（愛憎驅使而造業）合在一筆；「受到譴責」非原文字面，justice.responsibility 對應偏寬。",
+     "suggestion_zh": "拆成兩筆（身口意自作教他作；愛憎造業），並把「譴責」改成描述或加註為推讀。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已拆分：本筆只留 1.8.6（以身口意、自作教他作犯罪），1.8.8 的愛憎造業另立 1.08.w；去掉「受到譴責」，改為描述並引 1.8.9。justice.responsibility 保留：「自作與教他作」正是罪責歸屬的問題，不算過寬。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1.8.10 是對「虔敬的僧」的描述（free from bonds … annihilates his bad Karman），譯文沒有「應」；principle 寫成「應擺脫束縛、斷除一切繫縛」比原文強。",
+     "suggestion_zh": "改為「擺脫束縛、斷盡繫縛的虔敬僧滅除惡業」並用 praise，不寫「應」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "去掉原文沒有的「應」，改為「虔敬的僧擺脫束縛、斷除一切繫縛」的描述，立場維持 praise。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「像龜把肢體收回身內」是比喻，不是應該這麼做的理由（4.1 第 2 類：比喻性界定不是理由）。",
+     "suggestion_zh": "刪除該 justification，把龜喻寫進 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除龜喻的 justification；比喻已寫在原則中。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1.8.21「A man who guards his self… abhors all sins」是描述，抽取併入並寫成「應…厭離一切罪行」，語氣比原文強；另與 1.8.20 的命令句混為一筆。",
+     "suggestion_zh": "1.8.21 改為描述／後果，或拆為另一筆 virtue_or_character。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "1.8.21 是描述，拆為 1.08.x（virtue_or_character／praise）；本筆只留 1.8.20 的命令句，失去依據的 proposed:離惡 換成 proposed:身心收攝。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.08.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「為名出家所行的苦行無益」「無人知曉的苦行才有功德」中，(for the sake of fame) 與 (is meritorious) 是譯者括號補語，抽取未用〔〕標出。",
+     "suggestion_zh": "以〔〕標出譯者補語，並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以〔求名而〕〔才有功德〕標出譯者補語，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.09.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「Deceit」在 1.9.11 與貪、怒、慢並列為罪因（情緒性的 māyā），對應 speech.deception（以言語或半真話使人誤信）過度；claim_type action_prohibition 亦偏強（原為 should abstain 的罪因）。",
+     "suggestion_zh": "概念改用 proposed:離欺詐之心（或略去），類型考慮 virtue_or_character。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "概念改為 proposed:詭詐心（Jacobi 注：paliuñkana = māyā，四種激情之一），並在 known_issues_zh 說明。類型不改：1.9.11 是「combat these… a wise man should abstain」的命令句，與同句 k、l、m 一致，action_prohibition 不算偏強。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.09.q": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "譯文 1.9.12 列「making urine, evacuation of the bowels, vomiting」為應戒除，字面為全面禁止；但 1.9.19 只禁在植物之間排泄，兩者互相牽動。只寫「不補限定」可能讓讀者以為全禁。",
+     "suggestion_zh": "在 known_issues_zh 明示與 1.9.19（ad 筆）的張力及 Jacobi 譯法的不確定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues_zh 註明與 1.9.19（1.09.ad 只禁在植物間便溺）的張力，以及英譯情境未明、譯法不確定。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.09.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / stances",
+     "severity": "minor",
+     "problem_zh": "一筆混了三個獨立規範：違反行則（1.9.12）、不說法所禁言語（1.9.17）、在覺悟者面前常行當行（1.9.32，是正向義務卻標 prohibit）。",
+     "suggestion_zh": "拆成兩到三筆，1.9.32 改為 require/recommend。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成三筆：r 只留 1.9.12 的違反行則；1.9.17 的「不說法所禁之語」另立 1.09.bb；1.9.32 的「常行當行之事」另立 1.09.bc，立場 recommend。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.09.ba": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "repeats",
+     "severity": "minor",
+     "problem_zh": "1.9.36 的「驕慢與欺騙」與同段 1.9.11（j、m 兩筆）重複，屬同段重複的同一原則。",
+     "suggestion_zh": "合併入 j、m（加引文），或以 repeats 互指並說明是出離語脈的總結。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "1.09.j、m 原本就引了 1.9.36，現在再把 1.9.36 的解脫後果併入兩筆；ba 限於「一切世俗虛妄」，在 known_issues_zh 註明分工。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.10.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.attitude 加 prohibit 不貼切：1.10.3/1.10.10 是「不因求生而陷於罪」，未談對死亡的態度作禁止。",
+     "suggestion_zh": "改用 proposed 或把立場降為 discourage；principle 本身可保留。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.10.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文「He too who leads a miserable life, commits sin. Therefore… enjoined thorough carefulness」有「因此」連結的理由，抽取只放在 known_issues_zh，justifications 為空。",
+     "suggestion_zh": "把「連過悲苦生活者也犯罪」列為 justification（interpretive）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把「連過悲苦生活者也犯罪，因此教人徹底謹慎」列為 justification（interpretive），known_issues_zh 改為註明譯者補語。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.10.x": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / stances",
+     "severity": "minor",
+     "problem_zh": "原文只說有謹慎者「必定能成為救護者」（後果），principle 寫「具備謹慎之人受到肯定」並標 praise，「肯定」是整理者所加。",
+     "suggestion_zh": "principle 直述後果，或改成「謹慎者必能在各種情況下成為救護者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為直述原文「具備謹慎的人無疑在一切情況下都會成為〔他人的〕救護者」，去掉「受到肯定」；原後果與原則相同，刪除以免重述。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.10.af": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "獅子與小獸的比喻不是理由（4.1 第 2 類）。",
+     "suggestion_zh": "刪除該 justification，比喻寫進 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除獅子喻的 justification，比喻移入原則；殺生之惡的理由保留。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.10.ak": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / stances",
+     "severity": "minor",
+     "problem_zh": "「forms no resolutions and is possessed of carefulness」是對僧的描述性限定，抽取寫成應不形成決意；monastic.asceticism 對應偏寬。",
+     "suggestion_zh": "改為描述性寫法，或與 1.10.a 合併並註明「決意」所指不明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「不作決意、具備謹慎」是對僧的描述性限定，併入 1.10.a 的原則與對象，並保留「決意所指不明」的說明；本筆刪除。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.11.p02.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時含譴責（自認覺悟者、毀道者入歧途）與肯定（知法的僧渡過輪迴），方向相反，違反「一筆一方向」；譴責亦非字面。",
+     "suggestion_zh": "拆成譴責邪道者與肯定行此法的僧兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "方向相反，已拆分：本筆只留負面評價（1.11.25、29、30–31，改為 virtue_or_character／condemn，註明「譴責」無字面用語，依 unworthy、heretical 等），1.11.32 的知法之僧另立 1.11.p02.p（praise，解脫後果）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.11.p02.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "水鳥盤算捕魚是比喻（類比），不是「為什麼應該」的理由。",
+     "suggestion_zh": "刪除或改寫入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除水鳥喻的 justification，比喻寫進原則。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.11.p02.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "把 1.11.34 的 deceit（輪迴之因之一）對應 speech.deception 過度，與 1.9.j 同樣問題。",
+     "suggestion_zh": "改用 proposed 或略去該概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "deceit 與過度驕慢並列為世間存在之因，改用 proposed:詭詐心。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.12.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act / scope",
+     "severity": "minor",
+     "problem_zh": "1.12.11 是 Kriyâvâdin 沙門與婆羅門「所說」的話（括號中的 (Kriyâvâdins) 是譯者補語），而 1.12.1 稱四種信條為 heretical；抽取以經文自己肯定的語氣寫，且 speech_act 未標轉述。",
+     "suggestion_zh": "speech_act 標明轉述的作用論者說法，並把「經文肯定」改為「作用論者主張，後文有所呼應」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標明是轉述沙門與婆羅門的說法（Kriyâvâdins 與 heretical 都是譯者補語），speaker_zh 寫明，mode 改 other；去掉「經文肯定」，改為 contested，並在 known_issues_zh 寫出兩種讀法（1.12.21 與 Jacobi 注認為耆那自視為作用論者；Sîlâṅka 讀法下末句可能是經文的反駁）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「calls everything by its true name」譯作「直斥事物」略偏，原文只說依真名稱呼；speech.harsh condemn 在原文沒有字面依據（known_issues 也承認不譴責真實語）。",
+     "suggestion_zh": "principle 改為「怒而依真名稱呼一切、重燃已平息的爭端」；stances 改為 mind.anger condemn ＋ 爭端相關概念（如 speech.divisive），拿掉 speech.harsh。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "principle 改為「依事物的真名稱呼一切」；刪去無字面依據的 speech.harsh，只留 mind.anger condemn。不加 speech.divisive：重燃已平息的爭端不等於以言語挑撥他人，清單中沒有貼切的「爭吵」概念。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint condemn 與「好爭吵、言語失當」對應不貼切；也未說這是被禁止或被譴責，只是說此人不公允、未脫欺騙。",
+     "suggestion_zh": "考慮 speech.harsh／speech.divisive，立場用 condemn 需要有文本依據，否則 discourage。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（「好爭吵、言語失當」在清單中沒有貼切概念；speech.restraint condemn 的方向也要一併校正）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.k": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文讚的是「不自傲」，但立場標成 mind.pride praise，依清單語意等於讚揚驕慢，方向相反。",
+     "suggestion_zh": "改標 self.humility praise，或 mind.pride discourage；principle 保持描述性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文讚的是「不以名門自傲」，立場由 mind.pride praise 改為 self.humility praise；principle 維持描述。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把「出家後如家主生活則不得解脫」這個後果混進原則；且 monastic.asceticism rank 與「正確知識與行止」不對應。",
+     "suggestion_zh": "後果移到 claimed_consequences；stances 改 knowledge.right_view rank 並去掉 asceticism。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只留「家世無益，唯正知正行有益」；「出家後如家主行事則不得解脫」移到 claimed_consequences（liberation_salvation, if_violated）。刪去 monastic.asceticism，改為 knowledge.right_view rank ＋ social.caste rank（被比下去的父母家世）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.o": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文要求「combat pride」，stance 卻標 mind.pride recommend，等於建議驕慢，方向相反。",
+     "suggestion_zh": "改為 mind.pride prohibit 或 discourage（原文為 should combat）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場方向改正為 mind.pride discourage（原文 should combat pride，類型為勸勉）。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「超越家族身分、升至解脫之境」是對大賢的描述，原文未明說是捨棄驕慢的後果，因果連結由抽取者補上。",
+     "suggestion_zh": "移到 known_issues_zh，或改寫為對大賢的描述而非 if_followed 後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去該後果；改在 known_issues_zh 說明第十六頌對大賢升至 Môksha 的描述，原文沒有明說是捨棄驕慢的後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.p": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "mind.greed praise 等於讚揚貪求；原文是說該僧「不貪食飲」，方向相反。",
+     "suggestion_zh": "改為 mind.greed discourage／condemn 的反面表述，或只留 monastic.alms，並改用 monastic.food。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mind.greed 改為 discourage（原文「不貪食飲」）。monastic.alms praise 保留：「分辨可受與不可受」正是受供的規範，故不換成 monastic.food。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「所傳的法能利益人」只是原則內「the Law which is a benefit to men」的重述，不是理由。",
+     "suggestion_zh": "刪除該 justification，保留於 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述原則的理由「所傳的法能利益人」，該意思已在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.s": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 過於籠統，原文是「虔行者不從事可責的罪惡行為」。",
+     "suggestion_zh": "考慮 monastic.deportment 或不放 stance 概念；或改用 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（self.core_virtue 確實過寬，但清單沒有「避免可責罪行」的概念，替換需要另擬概念）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.t": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文 1.13.20 的重點是未探知聽者性情就說法會招致傷害（警告），這裡被改成 permission，並把後果標成 if_violated；允許（may teach）是譯者括號補語。",
+     "suggestion_zh": "改為 recommendation／discourage（不探知性情而說法），後果方向與類型一致，並於 known_issues 註明 (may teach) 為括號補語。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 recommendation，標題與原則改為警示「未探知聽者性情不宜傳法」，立場 community.proselytizing discourage，conditions_zh 限定於未探知性情時；後果 if_violated 與此一致。known_issues_zh 註明 (may teach) 等為譯者括號補語。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.v": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「應精進」出自譯者括號補語 (a monk should exert himself)，原文只有「知道可動與不動生命的真相」。",
+     "suggestion_zh": "principle 以〔〕標出補語，或於 known_issues 說明；self.diligence 的依據偏弱。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 以〔〕標出整句譯者補語；known_issues_zh 註明 self.diligence 只依補語，並記 Jacobi 註 323:1 所載注釋者的不同讀法（宣說對一切生命有益的法），interpretation_status 改為 contested。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.13.x": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「傳法」是譯者括號補語 (preach the Law)，未標示；本句同時合併「避開一切惡」，與 1.13.22 的傳法句重複。",
+     "suggestion_zh": "用〔〕標出補語，並考慮與 1.13.22 的主張合併。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "以〔傳法〕標出譯者補語。不合併：本筆就是第二十二頌後半，與同頌前半的 1.13.w（不為討好或激怒而說話）是不同原則，並非同段重複。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.14.p02.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "mind.ill_will 標 recommend，等於建議懷惡意；原文是「不懷敵意」。",
+     "suggestion_zh": "改為 mind.ill_will prohibit（或 discourage）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是「不懷敵意」，mind.ill_will 改為 discourage（類型為勸勉，故不用 prohibit）；life.nonviolence recommend 保留。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.14.p02.f": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "speech.deception 標 praise，等於讚揚欺騙；原文是「不隱瞞、不歪曲」。",
+     "suggestion_zh": "改為 speech.truthfulness praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 speech.truthfulness praise；principle 以〔真實〕標出譯者補語。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.14.p02.l": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "community.apostasy praise 等於讚揚背教／異端；原文是善人「不宣說異端教義」，方向與概念都不貼切。",
+     "suggestion_zh": "改為 community.apostasy discourage／condemn（針對宣說異端），或 knowledge.right_view praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 community.apostasy discourage（善人不宣說異端教義；原文只是描述，不用 condemn）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.14.p02.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「傳法」為譯者括號補語，未標示；與 1.14.p02.g 引用的同一句 v21 重複。",
+     "suggestion_zh": "用〔〕標示，或合併。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "以〔傳法〕標出譯者補語。不合併：1.14.p02.g 談的是不驕慢、不自負誇耀，本筆談不窘迫、不激動地傳法，雖同出第二十一頌，是不同原則。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.14.p02.y": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「忠實而能解說全教義的人不會敗壞信仰」是對另一類人的描述，不是遵守「努力教導但不冗長」的後果。",
+     "suggestion_zh": "移除或改為獨立描述；principle 的 (to teach the creed) 以〔〕標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去「忠實而能解說全教者不會敗壞信仰」這一非後果描述，改記於 known_issues_zh；principle 以〔教導教義〕標出譯者補語。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.14.p02.z": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文含「不歪曲、不杜撰」的禁止，以及「他忠實地傳授所學」的描述（delivers，非 should）；轉成 require 比原文強。",
+     "suggestion_zh": "claim_type 改 ideal_or_exhortation 或 action_prohibition（不歪曲、不杜撰），stance 配合；末句寫為描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 action_prohibition（不歪曲、不杜撰經文義理）；末句 delivers 改寫為描述並記入 known_issues_zh；立場改為 speech.deception prohibit ＋ knowledge.teaching praise。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.15.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "life.nonviolence 標 prohibit，等於禁止不傷害；原文是「be not hostile」，應為要求不傷害／不敵視。",
+     "suggestion_zh": "改為 life.nonviolence require（或 recommend），mind.ill_will prohibit 保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "life.nonviolence 立場方向改為 require；mind.ill_will prohibit 保留。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.15.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「大雄」易與 Mahāvīra 混淆，英譯 Great Hero 是泛稱；與 1.15.m 在同一段內重複同一原則（不作新業）。",
+     "suggestion_zh": "改譯「大勇者」；與 1.15.m 合併或標 repeats。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "Great Hero 改譯「大勇者」並在 known_issues_zh 註明不指大雄本人；把 1.15.m（第 22–23 頌）的同一原則併入本筆，引文補上第 22、23 頌。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.15.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 1.15.d 同段重複（不作新業、除舊業），依規範同段重複只抽一次。",
+     "suggestion_zh": "與 1.15.d 合併，或明確區分「消除舊業」與「不作新業」兩點。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同段重複成立：第 22–23 頌與第 6–7 頌都是「不作新業、除去舊業」，已併入 1.15.d 並刪除本筆。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「才稱為」加上必要條件的意味；原文「is to be called」僅說明此人應稱為婆羅門等。",
+     "suggestion_zh": "改為「制伏感官…者，應稱為…」，避免唯一性的暗示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「才稱為」改為「應稱為」，標題同步改為「制伏感官者應稱四種修行者」，避免唯一性的暗示。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.16.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "定義中含愛恨、爭吵、毀謗、惡口、欺騙、虛言等具體止惡內容，但 stances 只有一個 proposed 概念，無法被這些概念檢索。",
+     "suggestion_zh": "增列 speech.slander、speech.lying 等 define／condemn 立場（至多 3 個），或另立止惡主張。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（定義列了十多種止惡內容，立場上限 3 個，要選哪幾個或另立止惡主張需要斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.1.16.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "沙門定義列出不持財、不殺生、不說謊、不性交（對應四大戒），stances 卻只有 proposed 概念，重要的規範內容無法被檢索。",
+     "suggestion_zh": "增列 life.nonviolence、speech.lying、sexuality.chastity 的 define 立場，或另立主張。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（不持財、不殺生、不說謊、不性交四項加上原有的稱號概念超過 3 個上限，取捨需要斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張核心是譴責「殺、焚、毀」的鼓吹，但立場只標 knowledge.right_view condemn，未反映殺害面向。",
+     "suggestion_zh": "加上 life.nonviolence 或 life.killing_humans 的 condemn，或維持現狀並於 known_issues 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。要加哪個殺害概念、用 condemn 是否會被誤讀為譴責不殺，需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「這些人陷於享樂與娛樂」是經文對該派生活的描述（stick in pleasures），不是行為造成的後果，屬 4.1 所列的假後果。",
+     "suggestion_zh": "移除該後果，或改寫進 principle／known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「陷於享樂與娛樂」是對該派生活的描述，不是後果；刪去該後果，改寫進原則。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility 標 require 在文字上無直接依據；經文只是批評「殺人也不算作惡」的說法。",
+     "suggestion_zh": "改為 condemn 或移除該概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除無字面依據的 justice.responsibility require，只留 knowledge.right_view condemn。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「知道萬物分為生命與非生命」只是分類陳述，對應 knowledge.right_view require 屬概念對應過度。",
+     "suggestion_zh": "改用 proposed 概念（如辨識生命類別）或刪除該立場。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文是「a monk should … know that all things are divided into living beings and things without life」，要求出家者持有這個分類的正確理解，正合 knowledge.right_view 的邊界（正確信念的要求），不只是分類陳述。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「應離開他們」僅來自譯者括號 \"(He should, however, part company with them.)\"（據注釋者），經文正文是「依靠他們過梵行生活」。以 primary_text 的 direct 讀法呈現過強；interpretation_status 應標 contested，並在 known_issues 說明這是譯者／注釋者的補充。",
+     "suggestion_zh": "改標 contested，並明確記下括號為譯者依注釋者所加。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改標 contested（原則 support 也標 contested），known_issues_zh 說明此句整句在英譯括號內、本批註釋沒有說明來源，並寫出只依正文「依靠他們過梵行生活」的另一讀法。驗證者說括號「據注釋者」，本批沒有依據，未採用。"
+     }
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode 標 dialogue_answer 不精確：本節為師生問答中教師的答語，括號並非答語本身。",
+     "suggestion_zh": "說明或調整。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則不是師生問答的答語，speech_act.mode 改為 direct_teaching；理由出自括號標為答語的一句，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p05.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只是描述理想出家者「不用牙刷」（does not clean his teeth），類型與立場 action_prohibition／prohibit 比文本強，且 evidence 混入無關的「五大罪」句。",
+     "suggestion_zh": "改為描述性的 virtue_or_character 或 recommendation 強度，立場降為 discourage，並刪掉無關引文。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去無關的「五大罪」引文。類型維持 action_prohibition：這句與第52–55節「He does not kill…」同為描述出家者行為的直述句，接在第49節「should not be slain」與「Thus a monk abstains」之後，作為行為規範讀；降為 discourage 反而說得比原文弱。直述句性質與強度未說明寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p05.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "眼藥、催吐劑、香料對應 monastic.possessions 不貼切，經文談的是接受這類物品，並非占有；claim_type 同樣是描述句轉成禁止。",
+     "suggestion_zh": "改用 proposed 概念或 monastic.asceticism，語氣依描述句處理。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原文談的是接受（accept）而非持有，依 monastic.alms 的邊界說明（受供的方式與規範）把 monastic.possessions 換掉。類型維持 action_prohibition，理由同 p05.h，直述句性質寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.attachment prohibit 對應偏離：經文禁止的是對死後成神或圓滿的願求（nidāna 類），不是一般執著。",
+     "suggestion_zh": "改用 proposed 概念（如不求苦行之報）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。對死後成神的願求是否歸入 mind.attachment 或另立概念，需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p06.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此處「deceit」列在瞋、慢、貪之間（煩惱項），speech.deception 標為言語欺騙略偏；「deceit and untruth」的言語面已由 p06.l 處理。",
+     "suggestion_zh": "改用 mind 類或 proposed 概念，或於 known_issues 說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "本筆只依與瞋、慢、貪並列的 deceit，刪去與 p06.l 重複的「deceit and untruth」引文，known_issues_zh 說明 speech.deception 只是近似對應；立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p06.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.autonomy 與「對自制（control）的厭惡」不相合，概念對應過度。",
+     "suggestion_zh": "改為 proposed:不厭惡自制 或 self.discipline 類概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "self.autonomy 換成 proposed:厭惡自制（附 concept_proposals），類型改為 action_prohibition。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原句 \"aversion to control and delight in sensual things\" 的後半「樂於感官之事」沒有獨立呈現，只由 p06.b 的引文兼帶。",
+     "suggestion_zh": "在 p06.b 或本筆明示該項。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「aversion to control and delight in sensual things」原文以 and 連成一項，本筆改為兩者合一，加 mind.sensual_pleasure prohibit；p06.b 刪去「delight in sensual things」引文，避免重複。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p06.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title_zh",
+     "severity": "minor",
+     "problem_zh": "標題「不自殺教殺或認可殺生」中的「自殺」在中文指 suicide，易誤讀（原意是自己殺）。",
+     "suggestion_zh": "改為「不親自殺生、不教人殺、不贊同殺」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「不親自殺生、不教人殺、不贊同殺」。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p06.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「及時食用」把 \"without delay\"（如蛇返洞，迅速進食）與後句「各依其時」混同。",
+     "suggestion_zh": "改為「不拖延地食用」，時間規則留給 p06.s。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「及時」改為如蛇返穴般〔不拖延地〕食用，known_issues_zh 註明 without delay 是英譯括號補充，依時起居留給 p06.s。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.01.p06.u": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sincerity 與「說法不為利養」的動機純正並非同一概念，概念偏離。",
+     "suggestion_zh": "改用 proposed:說法無利養心 或刪除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。說法不為利養是否歸入 worship.sincerity（不以宗教行為求名利）需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 把 repair.repentance、repair.correcting_faults 標為 recommend，但原文只描述欺詐者「不承認、不補贖」，並未直接勸人懺悔；方向由描述推得。",
+     "suggestion_zh": "改為只保留 speech.deception condemn，或把懺悔類概念方向註明為由反面描述推得（或移入 known_issues_zh）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文確實談到不懺悔、不補贖、不防再犯，概念有字面依據，只是方向由反面描述推得，需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p05.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「這種行為並非完善、解脫或止息一切苦的道路」是 2.2.57 對行為的定性（not the road to perfection…），不是做了會發生的後果，屬 4.1 所列的定性標籤。",
+     "suggestion_zh": "移到 principle 的定性說明，或刪除；「不易得覺悟」與地獄歸宿可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「並非完善、解脫之道」是第57節對行為的定性，已從後果移入 principle（附引文）；後果只留「日後不易得覺悟」與地獄歸宿。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p05.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.asceticism condemn 過強：原文批評的是該類「林居、茅舍」修行者的貪欲與不節制（not well controlled），並非譴責苦行本身。",
+     "suggestion_zh": "移除 monastic.asceticism，只留 mind.greed condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 monastic.asceticism condemn；原文批評的是該類修行者的貪欲與不自制，只留 mind.greed condemn。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p07.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "標題為「受讚許」，但三個立場用 discourage（離瞋慢貪），與讚述方向不一致；讚美離染應是對品格的 praise。",
+     "suggestion_zh": "若無對應的『無瞋』類概念，可改以 praise 對應或用 proposed 概念，並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "立場是對概念（瞋、慢、貪）本身的態度；讚美「離瞋慢貪」的人，就是對瞋慢貪持否定立場。改成 praise 會變成讚揚瞋怒，方向反了，所以維持 discourage。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p07.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.autonomy praise 缺乏字面依據；原文只說「pure and free … they purify themselves」，free 並非自主之意。",
+     "suggestion_zh": "移除 self.autonomy。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 self.autonomy；「pure and free」的 free 不是自主之意，只留 monastic.asceticism praise。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p08.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了教義知識、不為所動、獨尊本教（認定唯此真實、他教皆虛）等數項，且轉述偏長。",
+     "suggestion_zh": "可拆為知識與堅信兩筆，或縮短並明示『獨尊本教』是文本對信徒的描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "縮短轉述，並明示「唯此真實、其餘皆無益」是文本對信徒自身宣稱的描述（known_issues_zh 註明）。知識與堅信是同一信徒形象的連續描述，不拆成兩筆。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p08.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『藉這些修行淨化自己』只是重述原則本身（原文 They purify themselves by practising...），不是獨立後果。",
+     "suggestion_zh": "移除此後果，把『淨化』併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「藉這些修行淨化自己」就是原句本身，併入原則，移除該後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p08.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張同時含讚（止罪）與貶（不止罪而殺生為 unworthy/bad），stances 只有 praise；且省略 §78 的愚者／智者稱謂。",
+     "suggestion_zh": "補 condemn 方向，或於 principle 帶出『被稱為愚者／智者』。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則補入 §78「不止罪者稱愚者、止罪者稱智者」並加引文；是否另加 condemn 立場需要斟酌對應概念，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.02.p09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/title",
+     "severity": "minor",
+     "problem_zh": "文本只說：主張可傷害一切生命者將受苦報，主張不應傷害者免受；並沒有直接說『不得傷殺』。claim_type=action_prohibition、標題『一切生命皆不得傷殺』比 principle（『不應主張…』）更強，兩者不一致；principle 並把理由（皆厭惡痛苦）混入。",
+     "suggestion_zh": "標題改為近『主張可傷害眾生者受苦報』，類型改 ideal_or_exhortation 或 value 類，stance 改 condemn／praise 對應的教說，並把『皆厭痛』留在 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "文本只說兩種教說持有者的果報，沒有直接下禁令：類型改 virtue_or_character，標題改「主張可傷害眾生者將受苦報」，原則改述兩種教說者的果報，移除混入原則的「皆厭痛」（保留在理由），立場改 life.nonviolence praise。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.03.p03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『各種生命受業支配…』其實是『應知』的內容，已在 principle 中，不是『為何應慎食』的理由；原文 'you will be careful' 為預期語氣。",
+     "suggestion_zh": "移除此理由並說明原文語氣；knowledge.right_view 概念對應偏寬，可只留 proposed:飲食審慎。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "業的內容是「應知」的對象、已在原則中，移除該理由；原則與 known_issues_zh 註明「you will be careful」是預期語氣。knowledge.right_view 保留：原文「This you should know」確實要求知曉關於業的教說，屬正確信念的要求，不算過度對應。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『這些生命仍造成痛苦…』只是重述原則。",
+     "suggestion_zh": "移除或併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「仍造成痛苦等」已是原則中成立未止罪的條件，移除重述原則的理由。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文『不應傷害或殺死』是普遍之『法』（constant, eternal Law），scope 與 population 縮成出家者，窄於文本；而後接『Thus a monk abstains』才是出家者。",
+     "suggestion_zh": "addressees 改為未限定（null），另在 known_issues 說明答語情境。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "addressees 改為 null，conditions 註明是答「如何受約束、止息罪行」之問；population 改 all_people；known_issues_zh 說明其後「Thus a monk abstains」才專指出家者。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 'he is free from wrath, pride, deceit, and greed' 是對受約束之出家者的描述（'such a monk ... is calm and happy'），轉述寫成『應遠離憤怒』，把描述加強成勸勉。",
+     "suggestion_zh": "改為『被描述為已遠離憤怒的出家者』，類型改 virtue_or_character 並用 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「受約束的出家者被描述為沒有憤怒」，類型改 virtue_or_character。立場保留 mind.anger discourage，不改 praise：對惡德概念標 praise 會讀成讚揚憤怒；已在 known_issues_zh 註明。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 'he is free from wrath, pride, deceit, and greed' 是對受約束之出家者的描述（'such a monk ... is calm and happy'），轉述寫成『應遠離驕慢』，把描述加強成勸勉。",
+     "suggestion_zh": "改為『被描述為已遠離驕慢的出家者』，類型改 virtue_or_character 並用 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為描述語氣，類型改 virtue_or_character；立場保留 mind.pride discourage（理由同 f）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 'he is free from wrath, pride, deceit, and greed' 是對受約束之出家者的描述（'such a monk ... is calm and happy'），轉述寫成『應遠離欺詐』，把描述加強成勸勉。",
+     "suggestion_zh": "改為『被描述為已遠離欺詐的出家者』，類型改 virtue_or_character 並用 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為描述語氣，類型改 virtue_or_character；立場方向保留 discourage（理由同 f）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "deceit（māyā，內心欺詐）對應 speech.deception（言語／行為誤導）偏窄偏硬。",
+     "suggestion_zh": "改 proposed:欺詐或不放。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "deceit 與 wrath、pride、greed 並列，是內在心態，speech.deception 不合；改為 proposed:欺詐心（domain mind）並寫 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 'he is free from wrath, pride, deceit, and greed' 是對受約束之出家者的描述（'such a monk ... is calm and happy'），轉述寫成『應遠離貪欲』，把描述加強成勸勉。",
+     "suggestion_zh": "改為『被描述為已遠離貪欲的出家者』，類型改 virtue_or_character 並用 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為描述語氣，類型改 virtue_or_character；立場保留 mind.greed discourage（理由同 f）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.04.p02.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『應遠離錯誤信念之罪』同樣把『Thus a monk abstains from…』的描述寫成『應』。",
+     "suggestion_zh": "改為描述語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「文本描述出家者如此止息諸罪，直到錯誤信念之罪」，類型改 virtue_or_character，立場由 require 改 praise。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文為「不應行惡」（should not ... behave badly），是禁止，卻標為 action_obligation、stance 為 require。",
+     "suggestion_zh": "改為 action_prohibition，stance 方向改 prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 action_prohibition、立場改為 prohibit；原概念「戒除惡行」是正面標籤，配 prohibit 會語意顛倒，故改用 proposed:一般惡行。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「從這些選項無法達到真理、只會導向謬誤」是不採此說的理由（為何不應），並非做了之後會發生的後果。",
+     "suggestion_zh": "移到 justifications，或寫進 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第 3 節「由這些選項無法達到真理、只會導向謬誤」是不採此說的理由，移到 justifications（kind other），刪去後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併四個彼此獨立的斷言（教導真理者終絕、眾生不同、永遠受縛、先知永恆）。",
+     "suggestion_zh": "依「清單要拆」原則拆開，或在 known_issues 說明為何不拆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採建議的第二個做法：不拆。第 4 節是一組彼此相對、兩端都不應斷言的說法（「教導真理者終絕」與括號補足的「先知永恆」相對），經文以第 5 節一句評語涵蓋整組；已在 known_issues 說明。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「無法達到真理」是理由而非後果。",
+     "suggestion_zh": "移到 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第 5 節「無法達到真理」移到 justifications，刪去後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張直接談到殺害動物的罪責，但只放 knowledge.right_view。",
+     "suggestion_zh": "可加 life.killing_animals（不放強度，方向為 prohibit 斷言的限制，需在 known_issues 說明）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。本句只禁止斷言殺大小動物的罪責同或不同，沒有對殺生本身表態，加 life.killing_animals 該用哪個立場需要斟酌；known_issues 已說明。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 2.5.12–28 十七項彼此獨立的「應承認其存在」合成一筆，且 Gîva／Agîva 譯為「命與非命」、讀者難懂。",
+     "suggestion_zh": "建議依主題拆成數筆（世界與生命、業與解脫、情緒、輪迴與諸神、圓滿與善惡等），Gîva／Agîva 寫「靈魂與非靈魂（jīva／ajīva）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第 12–28 節依主題拆成五筆：i（世界、Gîva／Agîva、Dharma／Adharma）、q（束縛與解脫、Âsrava、業、活動）、r（德與惡、虔敬與邪惡的人、善與惡）、s（怒慢、欺貪、愛憎）、t（輪迴、諸神、圓滿與圓滿者之處）。Gîva／Agîva 改寫為「Gîva 與 Agîva（jīva／ajīva，〔通常譯為靈魂與非靈魂〕）」。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 填「受錯誤教導的沙門」，但他們是被批評者，不是被規勸者；且 principle 沒有轉述第二句「他們不了解業所致的束縛」。",
+     "suggestion_zh": "scope 寫為 null 或說明為批評對象；principle 補上第二句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 的 addressees 改為 null（受錯誤教導的沙門是批評對象），population 也不再以他們為對象；principle 補上第二句「受錯誤教導的沙門不了解〔靈魂因業所受的〕束縛」。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原句是「此說行不通」的描述，condemn 偏強。",
+     "suggestion_zh": "改 discourage 或保留 condemn 但在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採建議的第二個做法：保留 condemn，在 known_issues 說明它否定的是「人總是善或總是惡」之說，原文是「此說行不通」的判斷，不是對人的譴責。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談罪犯應否處死，ontology 有 justice.capital_punishment，卻只標 knowledge.right_view。",
+     "suggestion_zh": "加入 justice.capital_punishment（方向為不得斷言兩端）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文禁止斷言罪犯應否處死，對死刑本身不表態，justice.capital_punishment 該配哪個立場需要斟酌；known_issues 已說明不可改寫為支持或反對死刑。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「不應說我們得到或沒得到施食」是禁止，標為 action_obligation。",
+     "suggestion_zh": "改為 action_prohibition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 action_prohibition；依 v3.1 類型與立場一致的要求，另加 monastic.alms prohibit（所禁的是關於乞食得失的話），保留 speech.restraint require。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.05.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「遊行」（wander about）直接對應 monastic.asceticism require 偏過度；原文未說苦行。",
+     "suggestion_zh": "移除 monastic.asceticism，或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說「遊行」（wander about），未談苦行，刪去 monastic.asceticism。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是「保持先前的心境」（same mental condition），標 mind.equanimity praise 屬對應過度。",
+     "suggestion_zh": "移除 mind.equanimity，或改 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「保持先前的心境」不等於平等心（譯者注 410:2 說此詞指 lêsyâ），刪去 mind.equanimity。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併冷水、種子、專備食物、與女人交合四項彼此獨立的行為；3 項之後的後果（再生）只適用第 10 節之「吃種子、用冷水」，雖已在 known_issues 說明，但 consequence 仍掛在整筆上。",
+     "suggestion_zh": "建議拆成：不用冷水吃種子、不接受專備食物、不行淫三筆，後果只放第一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成三筆：d（用冷水、吃種子，附第 10 節的再生後果與第 9 節的反證）、g（接受專為自己準備之物，無後果）、h（與女人交合，附第 9 節的反證，不附再生後果）。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本節是阿爾德羅迦自述本宗只責難學說、不責難人，並非要求或禁止；relationships.judging discourage 比文本強。",
+     "suggestion_zh": "改為較弱的描述性處理，或在 known_issues 說明是自述做法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採建議的第二個做法：保留立場，在 known_issues 註明這是阿爾德羅迦自述本宗的批評方式、原文沒有命令句，discourage 是依此自述的推定。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "第 24 節譯文有爭議（譯註 414:1 指出 Jacobi 與注釋家對 gune／gunô 的讀法不同，後者的解釋被 Jacobi 認為錯誤），主張未提。",
+     "suggestion_zh": "在 known_issues 註明譯文讀法有歧見，並將 interpretation_status 考慮改為 contested。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues 補上譯者注 414:1 所說第 24 節的異讀。兩種讀法都以商人之利不及教導者之利，不影響本主張的高下比較，故不改為 contested。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一句同時寫「受到肯定」與「將他等同惡人者被斥為愚昧」兩件事，後半句無主詞。",
+     "suggestion_zh": "拆成兩筆，或把後半句主詞寫明為「論敵」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 後半句補上主詞：阿爾德羅迦斥責論敵（Gôsâla）把這樣的人與惡人等同，是愚昧的結果。不拆，因後半句是對同一讚許的論辯背景，不是另一條規範。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不會有罪」只是重述 principle（may speak and act ... will not be guilty）。",
+     "suggestion_zh": "移除 consequence，或將 claim_type 改為 permission 並把「無罪」放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「不會有任何罪」是主張本身的內容，移入 principle，刪去重述性的後果。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p02.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「Do not use such speech...」為禁止，標 action_obligation／require。",
+     "suggestion_zh": "改為 action_prohibition，並將「謹慎言語」改寫為「不說使人作惡的話」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 action_prohibition，principle 改寫為「不要說那種會藉以作惡的言語」；speech.restraint require 與禁止句不一致也不貼切，改用 proposed:藉以作惡的言語 prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文第 36 節本身沒有「宰羊」條件，條件是抽取者從第 37 節補入並以〔〕標示；principle 因而比原文窄。",
+     "suggestion_zh": "在 known_issues 說明第 36 節無條件、窄化是讀法，status 保持 reasonable_interpretation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues 註明第 36 節本身沒有宰羊或殺生的條件，限定在宰羊備食情境是依第 37 節的讀法；status 保持 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p03.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.giving condemn 過寬；被譴責的是三項合併行為，不是一般布施。",
+     "suggestion_zh": "移除 generosity.giving，或改用 generosity.supporting_religious 並說明對象為無原則者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "被譴責的是三項相連的行為，不是一般布施，刪去 generosity.giving。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.06.p03.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.judging 的概念是「論斷他人」，此處卻用 condemn 來批評「不分善惡」；方向容易被讀成譴責論斷。",
+     "suggestion_zh": "改用 proposed:分辨善惡行為，或 relationships.judging 改 require。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "relationships.judging condemn 會被讀成譴責論斷他人，方向與原文相反；改為本批駁斥錯誤見解時一貫用的 knowledge.right_view condemn，並在 known_issues 說明本節回應吠檀多派。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.07.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本只說 must renounce／good renunciation，沒有給罪名或分量等級。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。第13節的 must renounce 是說此誓願總有適用對象，並非罪名或輕重等級；強度改為 unspecified，並在 strength.note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.07.p03.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此為假設的受教者所說、尼乾陀修行者予以同意的教義讚詞，非行為指引；claim_type 與 praise 立場稍偏強。",
+     "suggestion_zh": "可降為描述／教義性處理，並在 known_issues 註明說話者是假設受教者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。這是喬答摩設想的受教者所說的教義讚詞，作為譬喻前提；claim_type 改為 other，說話者改為設想的受教者，原則改寫為描述性並不再重述後果，known_issues 註明。受教者稱教法為解脫之道有字面依據，wellbeing.liberation praise 保留。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.07.p03.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，文本只說 not lawful to eat together，沒有分量線索。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。not lawful 只表示不許可，沒有輕重等級，且出現在譬喻的前提中；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.07.p03.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.nonviolence 指不傷害一切生命的總原則，但本條只誓戒 gross ill-usage（粗重傷害）。",
+     "suggestion_zh": "改用 life.harm_injury 或 proposed，勿用總原則概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。gross ill-usage 包含殺生，而 life.harm_injury 限於不致死的傷害，換用哪個概念需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.sutrakritanga.2.07.p05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "這是敘事中喬答摩對優陀迦的一句催促，規範性很弱，right_view recommend 概念對應偏過度。",
+     "suggestion_zh": "可刪除此筆，或改用較貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立，刪除此筆。第39節只是喬答摩在改宗敘事中回應優陀迦已表示的信受，針對單一對話者，文本沒有把它當成教導或典範。"
+     }
+    }
+   ]
+  }
+ }
+}

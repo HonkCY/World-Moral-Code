@@ -1,0 +1,102 @@
+{
+ "batch_id": "zhuangzi.b038",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-11",
+ "target": "runs/phase3/revise/zhuangzi/zhuangzi.b038.json",
+ "summary_zh": "整體忠實，引文與層級大致正確，未見捏造；無 major 問題。小問題在 g 的假後果與錯誤交叉引用、c 的 require 立場為反推、e 把條件句改成建議，以及漏掉郭象對黃帝之迹的讀法。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.11.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.03.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.shame 標 require 是由「无愧而不知恥」的譴責反推，原文沒有要求知恥的句子（known_issues 已承認）；較貼近原文的是譴責無愧不知恥。",
+     "suggestion_zh": "若概念清單無對應的譴責立場，可改標 condemn 並在 known_issues 說明，或保留但降低推論強度的說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.03.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.03.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "郭象原句是條件句「若夫任自然而居當，則賢愚襲情而貴賤履位……」，主張寫成「宜任自然而居於適當之處」的建議，把條件句改成規範句，且「天下無息」未入後果。",
+     "suggestion_zh": "在 known_issues 註明原句為條件式，或把「任自然而居當」與其所致的秩序分開表述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.03.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.04.p01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時包含「欲官陰陽（物之殘）」的批評與「佞人之心翦翦」對黃帝人格的斥責，兩者是不同對象的規範性判斷。",
+     "suggestion_zh": "可拆成兩筆，或在 known_issues 註明斥佞為另一層批評。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「自而治天下……日月之光益以荒」是廣成子對黃帝治世的描述性斷言，direction 標 unspecified 可以，但沒有說明它是針對「欲官陰陽」還是整體治天下。",
+     "suggestion_zh": "known_issues 補一句說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.04.p01.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.11.03.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「仍不能勝任天下，於是流放讙兜……」：原文「堯於是放讙兜……此不勝天下也」是以流放為不勝的表現，而非不勝的後果；且「不能勝任」重述主張本身，屬 4.1 所說的假後果；direction 標 if_violated 也不貼切。",
+     "suggestion_zh": "刪除此後果或改寫進 principle／known_issues；流放事件不要寫成因果後果。"
+    },
+    {
+     "field": "known_issues_zh[0]",
+     "severity": "minor",
+     "problem_zh": "稱「郭象讀法見 clm.zhuangzi.11.03.f」，但 f 只涵蓋捐迹反一，並未包含郭象「黃帝非為仁義、是迹使物攖」的讀法。",
+     "suggestion_zh": "改指向實際包含該讀法的主張，或另立該注釋讀法主張。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.11.03",
+   "what_zh": "郭象注改變歸責對象：黃帝本身非為仁義，是其迹使物攖動人心（並說後世之心必殉其迹）；此與原文「黃帝始以仁義攖人之心」的歸屬不同，可另立注釋讀法主張（g 的 known_issues 已提到但未建立）。",
+   "quote": "夫黃帝非為仁義也，直與物冥，則仁義之透自見。迹自見，則後世之心必自殉之，是亦黃帝之迹使物攖也。"
+  }
+ ],
+ "screening": []
+}

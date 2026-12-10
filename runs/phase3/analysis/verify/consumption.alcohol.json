@@ -1,0 +1,157 @@
+{
+ "concept": "consumption.alcohol",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體引用的主張 id 都存在，十個傳統皆有位置與明確的 cannot_claim，也避免了頻率論證。主要問題：(1) 東亞大乘位置把梵網經『況自飲酒』讀反；(2) 兩個跨傳統衝突（節期飲酒 vs 禁酒、給酒予愁苦者）標為 logical，但對象與條件不同、本身又承認可讀成非衝突；(3) 年少者與『不使他人飲酒』兩個 agreements 把強度與範圍不同的主張（Aquinas 的節制德、道教共飲計過）併入；(4) 若干群（15、16、17、18、11、20、05）把不同規範合併，且 clu.17 與 clu.21 重複收入上座部藥油；(5) 數個衝突的 evidence 與 claims 不一致；(6) 缺少治病用酒的跨傳統張力與幾條 cannot_claim。其餘衝突（摩奴內部、居喪豁免、藥油、吉祥經、衛斯理、拿細耳、邁蒙尼德對箴言、劫波經、君王 vs 喜樂）分型大致合理。",
+ "issues": [
+  {
+   "where": "comparison.positions[east-asian-mahayana].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "寫「梵網經把勸人飲酒看得比自飲更重」。clm.fanwang.minor02.a 原文是「不得教一切人飲，及一切眾生飲酒，況自飲酒」，「況」字是說連教人都不可，何況自飲；該主張的 known_issues 也說「五百世無手」是以後果反襯自飲之重。位置敘述把輕重方向說反了。",
+   "suggestion_zh": "改為「梵網經說連教人飲酒都不可，何況自飲；故意自飲或教人飲都犯輕垢罪」，並刪去「勸人比自飲更重」。同時修正 clu.20、agreements 第8項若有相同的讀法。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.festival-wine-vs-abstinence].type",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但 conditions_zh 自己寫明各傳統只對自己的信眾說話、兩條規範不會落在同一人身上；這是對象（人群）不同的跨傳統並列，不是邏輯矛盾。此外，《誡命書》正誡命54只說以酒歡喜，沒有說要喝到致醉，而衝突問句與另一側設定的是「致醉的酒」，前提不對等。",
+   "suggestion_zh": "type 改為 contextual（population），alternative_types 可保留 logical 為「只對同時認同兩邊的人」；問句改為「節期以酒歡喜的義務與禁酒學處／戒條，對同時接受兩者的人是否相衝」，並註明猶太文本未說須致醉。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.giving-to-sufferers].type",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊的對象與情境不同：箴言31的對象是利慕伊勒王（母親對王的教導），佛教三條是受戒在家人、菩薩、守布薩者；本分析自己又承認可讀成修辭而非施予指示。把給酒建議與佛教戒條視為同條件相斥，並用 logical 定性，過度。",
+   "suggestion_zh": "改為 interpretive 或 contextual（對象與讀法不同），logical 只放在 alternative_types；conditions_zh 應寫明箴言的受話者是王、且文本語氣有爭議。"
+  },
+  {
+   "where": "comparison.agreements[年少者不宜飲酒]",
+   "severity": "major",
+   "problem_zh": "把 clm.aquinas-st.2-2.q149.a04.a 列為「年少者不宜飲酒」的支持。該主張說的是青年與婦女、老人、主教、君王「尤其需要清醒節制之德」，是要有度，不是不宜飲酒；與弟子規「年方少，勿飲酒」（禁止）和邁蒙尼德「對年幼者有害」（健康）不是同一規範。三者的強度與理由都不同，卻以 same_norm_different_reasons 並列。",
+   "suggestion_zh": "移除基督教或改標為「相近但不同：要求節制而非禁止」；kind 改為 overlapping，並分別寫出儒家（禁止）、猶太（有害）。clu.18 對 Aquinas 的 variant 歸類也應檢討。"
+  },
+  {
+   "where": "comparison.agreements[不使他人飲酒，或不明知而讓他人喝醉]",
+   "severity": "major",
+   "problem_zh": "claims 含 clm.gongguoge.guo4.04.b（無故與人共飲、按同飲者與升數計過），它說的是「自己無故與人共飲」計過，並未說不可使人飲酒；而且有明列的不論過例外（和合事理、與友人飲、祭酒、待賓、服藥）。再者佛教是一概不使人飲、不認可，阿奎那只及於「明知對方會醉」的勸飲，範圍差很多，卻合為一個『相近』項，容易讀成一致。",
+   "suggestion_zh": "從此項移除道教 guo4.04.b（或改述為「共飲情境的計過」，另列），並在陳述中分開：佛教是一概不勸、不施；阿奎那只涉明知致醉。clu.20 的道教 variant 同理。"
+  },
+  {
+   "where": "comparison.agreements[為了健康或治療，可以在限度內用酒]",
+   "severity": "minor",
+   "problem_zh": "納入上座部的 clm.pli.vin.kd06.14.b，但律文是比丘『煎藥油時加酒』，且 kd06.14.c 與注釋說成品必須已無酒色酒香酒味（無酒性）才可飲；這不是『為治療而飲酒』，與提摩太前書、邁蒙尼德（老人有益）、禮記（居喪有病飲酒食肉）性質不同。",
+   "suggestion_zh": "把上座部移出此項，或明寫「上座部只開許煎製時加酒、成品須無酒性」。clu.17 與 clu.21 都含 kd06.14.b，也有重複，建議 clu.17 只留飲用型的健康用酒。"
+  },
+  {
+   "where": "comparison.agreements[君王與掌權者不應飲酒或沉溺於酒]",
+   "severity": "minor",
+   "problem_zh": "把『不應飲酒』（箴言31、上座部 dn17/dn26/mn129 的一概不飲）與『戒避沉醉』（摩奴 7.47 的 mada、毘讀羅的『飲酒』列為七過）以及『孟子：禹厭惡旨酒』（原文只是讚揚禹的好惡，known_issues 說沒有直接說應否飲酒）、『優婆塞戒經：國主不樂飲酒』（強度為 discourage）一起算作 same_norm。強度（全禁／戒沉醉／典範讚揚）與理由不同，孟子那筆並非規範句。",
+   "suggestion_zh": "kind 改為 overlapping，並在陳述中分出『一概不飲』與『避免沉醉』，孟子標為典範讚揚；clu.11 的 mencius 由 core 降為 variant。"
+  },
+  {
+   "where": "comparison.agreements[在家信眾或一切信眾終身完全不飲致醉的酒]",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但錫克教所收主張沒有任何理由（positions 自己寫「未說明理由」），伊斯蘭的理由是撒旦與記念真主，佛教的理由是放逸；『理由不同』只能對有理由的傳統說。另外 clm.pli.kp2.e 是第一人稱受持學處，clm.srm.16.q 是行為準則，形式不同（differences.form 有提，但此處未註明）。",
+   "suggestion_zh": "在陳述末加「錫克教所收主張未給理由」；其餘維持。"
+  },
+  {
+   "where": "comparison.agreements[執行宗教職務者要保持清醒]",
+   "severity": "minor",
+   "problem_zh": "把猶太祭司『任職時』不飲、基督教領袖『不可嗜酒』（要求不沉溺）、比丘『任何時候』不飲三者併成一項。比丘戒不是以執行職務為條件；新約只禁嗜酒不禁飲。標為 overlapping 但陳述『保持清醒』掩蓋了這個差異。",
+   "suggestion_zh": "拆為兩條：任職時的暫時禁令（猶太）與身分性的常時禁令（佛教），基督教單列為『不可耽酒』。"
+  },
+  {
+   "where": "comparison.positions[judaism].scope_zh",
+   "severity": "minor",
+   "problem_zh": "把『正午不飲』放在『一般人（不可醉、正午不飲）』。clm.mt-deot.5.03.c 的 scope 註明原文用無人稱『禁止』，且上下文談智者；餐中飲酒不在此限。同樣 5.03.a『只喝足以潤濕食物』也是對智者說。",
+   "suggestion_zh": "改為「智者（邁蒙尼德上下文）：只飲潤濕食物之量、正午不飲（餐中除外）；一般人：不可醉」。"
+  },
+  {
+   "where": "comparison.positions[jainism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "『飲酒擾亂內在安寧，可能使人偏離全知者所說的法』在 clm.acaranga.2.15.vow4.g 是 claimed_consequence，不是 justification（justifications 為空）。位置把後果當成理由，違反『理由與後果分開』。",
+   "suggestion_zh": "移到 consequences_zh，reasons_zh 寫『所收主張未說明理由』。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.15]",
+   "severity": "minor",
+   "problem_zh": "『有節制地飲酒可被允許』納入摩奴法論5.56（clm.manu.05.052-056.e）。該主張只說飲酒無罪、戒絕有大果，沒有『有度』的限制，stance 為 recommend（戒絕）；也納入 Aquinas a01/a02（define，德性的定義）與 zhuzi-jiaxun（prohibit 過量）。規範內容不是同一種『允許但有度』。同一主張又同時在 clu.16。",
+   "suggestion_zh": "摩奴5.56移出 clu.15，單獨成群（『飲酒無過但戒絕果大』），或只留在 clu.16 並改群名；Aquinas a01/a02 標為 variant（德性定義）。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.16]",
+   "severity": "minor",
+   "problem_zh": "群名／規範寫『為完善或為他人而戒酒』，但摩奴5.56（core）的理由是飲酒為眾生自然趨向、戒絕有大果報，既沒有『為他人』也沒有『追求完善』；與羅馬書14（為弟兄不跌倒）、Aquinas（為追求完善）是三種不同的戒酒理由。polarity 標 negative 與『不把飲酒判為罪』也不協調。",
+   "suggestion_zh": "摩奴5.56改為 variant 並註明理由不同，或把群拆成『為完善／為他人』與『戒絕有大果（無過但勸戒）』兩群。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.17]",
+   "severity": "minor",
+   "problem_zh": "把『為胃病用酒』『老人用酒有益』『居喪者生病飲酒』『把酒給將亡與愁苦者』『比丘煎藥油加酒』併為『健康、治療或慰藉』。箴言31:c 的受話者是王、目的是令人忘憂而非治療；kd06.14.b 是煎製時加入且成品須無酒性，並非飲酒。至少 kd06.14.b 與 clu.21 重複。",
+   "suggestion_zh": "箴言31:c 另成『慰藉／忘憂』群或併入 clu.20 的對照；kd06.14.b 只留在 clu.21。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.18]",
+   "severity": "minor",
+   "problem_zh": "把『年少者勿飲』（弟子規，倫理禁止）、『酒對年幼者有害』與『肉身熱者不喝酒』（猶太，健康／體質）、Aquinas『青年尤其需要節制之德』（要求有度）併為『酒對某些人有害』，規範性質不同。",
+   "suggestion_zh": "Aquinas 移除或降為 peripheral；弟子規與猶太的醫學考量分開註記。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.11]",
+   "severity": "minor",
+   "problem_zh": "『君王應戒酒或不沉溺』同時收『一概不飲』（上座部、箴言）與『戒避沉醉』（摩奴 mada）及典範讚揚（孟子 禹惡旨酒，原主張 known_issues 說沒有直接說應否飲酒）、Isaiah 56 牧人受責（非君王規範）、Aquinas peripheral。群名雖有『或』字，但成員強度與形式差異大。",
+   "suggestion_zh": "孟子、Isaiah 56、Aquinas 降為 peripheral 並在 note_zh 說明；或拆『君王不飲』與『君王避沉醉』兩群。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.05]",
+   "severity": "minor",
+   "problem_zh": "納入耆那劫波經 clm.kalpa-samacari.05.a 與以斯拉續篇 2-esdras.09.14-25.b。前者是雨安居期間健康出家者不得『經常』攝取九類（乳、糖、油、蜜、酒、肉…），重點是限制滋養食物，並非布薩式的暫時戒酒；後者是等候啟示七日的食花飲食。標為 variant／core 不一致，agreements『暫時不飲酒』也列入基督教。",
+   "suggestion_zh": "劫波經與以斯拉都標為 variant，並在 agreement 陳述中註明各自是『限制九類食物』與『特定食物齋』。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.09]",
+   "severity": "minor",
+   "problem_zh": "『誓願或受命期間』合併拿細耳（自願、有期限、期滿可飲）、利甲族（祖命、世代不飲）、瑪挪亞之妻（懷孕受命）。三者期限與來源不同，利甲族並非『期間』。",
+   "suggestion_zh": "利甲族與瑪挪亞之妻標 variant 並寫明差異。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.20]",
+   "severity": "minor",
+   "problem_zh": "群名是『不使他人飲酒、不以酒施人、不營酒業』，但納入道教功過格 guo4.04.a/b/c（自己與人共飲的計過）與 Dhp 注『拒絕釀酒飲酒』；它們不是對他人的供酒規範。",
+   "suggestion_zh": "三筆功過格降為 peripheral 並註記，或移到『共飲情境』另群。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.gravity-classification].type",
+   "severity": "minor",
+   "problem_zh": "標為 justification_only，但分歧在『嚴重程度的排序』：上座部注釋說飲酒比殺生等更重，優婆塞戒經說酒戒是遮重、不屬性重（相對於殺生等性重較輕）。這是強度／分類的差異，不只是理由，且描述自己說『對行為沒有影響』與強度不同並存。另外 evidence 重複列了 clm.pli-att.kp2.p03.e 兩次，缺少 clm.pli-att.snp2.14.p05.a。",
+   "suggestion_zh": "type 改為 interpretive（分類），並註明『是否真的相斥取決於兩種分類的定義』；evidence 去重並補上 snp2.14.p05.a。"
+  },
+  {
+   "where": "conflicts[*].evidence",
+   "severity": "minor",
+   "problem_zh": "多個衝突的 claims 與 evidence 不一致：drinking-per-se 缺 clm.pli-att.dhp.11.01.e；mourning-exemptions 缺 clm.liji.01.037.d；mangala-samyama 缺 clm.pli.snp2.4.q；timothy-vs-abstention 缺 Aquinas a03.a；nazirite-vs-festival 缺 ecclesiastes 09.01-10.b；temporary-abstention-reasons 缺 clm.2-esdras.09.14-25.b。",
+   "suggestion_zh": "補齊證據引文，或把未用於論證的主張自 claims 移除。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.drinking-per-se]",
+   "severity": "minor",
+   "problem_zh": "claims 中 clm.analects.10.08.i 是記述孔子『只有酒不定限量，但不到亂』，不是對『飲酒本身無過』的評價；另外古蘭經 2:219（clm.quran.002.r27.e）說酒有些益處但罪大於益，未列入描述，使『飲酒本身有過』的一側比所收文本更絕對。",
+   "suggestion_zh": "把 analects 改為較弱的 supporting，或在描述中註明它是行為記述；補述古蘭2:219 承認有益處但判罪大於益。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "未列『治病用酒』的跨傳統張力：提摩太前書（為胃病少量用酒）、邁蒙尼德（酒對老人有益）、禮記（居喪有疾飲酒）與佛教律、伊斯蘭、錫克教所收主張（無治病例外，錫克教甚至明列不得使用致醉物）之間。目前只在 agreements 以『可以用酒』呈現，上座部的藥油還被誤入。cannot_claim 也沒有提醒不能說伊斯蘭／錫克教允許藥用。",
+   "suggestion_zh": "新增 contextual 衝突（治病用酒 vs 無例外的禁令），註明這些傳統所收語料沒有處理藥用；或在 cannot_claim 加一條。"
+  },
+  {
+   "where": "cannot_claim（缺漏）",
+   "severity": "minor",
+   "problem_zh": "缺少：(1) 不能說猶太教的節期飲酒義務是要求喝醉（誡命書只說以酒歡喜）；(2) 不能說東亞大乘代表全部佛教（只收四分律、優婆塞戒經、梵網經，未收藏傳等）；(3) 不能把孟子『禹惡旨酒』當成儒家的禁酒規範；(4) 不能把劫波經讀成耆那教允許偶爾飲酒（衝突項有寫但 cannot_claim 沒列）。",
+   "suggestion_zh": "補上這幾條。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『最常見的共同點是不可醉酒與君王不宜飲酒』以『最常見』描述，容易被讀成頻率代表重要性（指南規則：不把頻率當正當性）；且『君王不宜飲酒』如上所述強度不一致。",
+   "suggestion_zh": "改為『所收文本中有多個傳統都出現不可醉酒、君王戒避飲酒的主張，但強度不同』。"
+  }
+ ]
+}
