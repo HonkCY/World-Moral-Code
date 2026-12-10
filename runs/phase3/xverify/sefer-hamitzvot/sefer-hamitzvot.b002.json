@@ -1,0 +1,139 @@
+{
+  "batch_id": "sefer-hamitzvot.b002",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/sefer-hamitzvot/sefer-hamitzvot.b002.json",
+  "summary_zh": "已依本批希伯來譯文逐筆核對 16 筆主張，並檢查全部 13 段；譯文層級與主要義務的轉述大致忠實，篩選均可接受。發現一筆資格限制的禁止方向與對象不相配，另有五筆例外、範圍或理由與後果欄位的小問題；地方祭壇許可時期的具體允許尚未完整抽取。",
+  "claims": [
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos011.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos011.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos012.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "exceptions",
+          "severity": "minor",
+          "problem_zh": "婦女對頭部經匣的豁免只放在 known_issues_zh 的跨段提示，exceptions 卻為空。pos013 明確說「ואלה שתי המצות לא יתחייבו לנשים」，涵蓋頭部與手臂兩項；本筆若單獨讀取結構化例外，會漏掉已知的婦女豁免。",
+          "suggestion_zh": "將 pos013 加入 segment_ids，引用該句把婦女豁免寫入本筆 exceptions；兩種經匣可各自履行的規則亦可在 scope 中互相參照。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos013.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos014.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos015.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos016.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos017.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / known_issues_zh",
+          "severity": "minor",
+          "problem_zh": "本筆的「一卷」忠於 pos017，但本批 pos018 又明確界定「כל איש חייב לכתוב ספר תורה אחד והמלך שנים」（一般人一卷、君王兩卷）。兩卷義務只放在兩筆的 known_issues_zh，未說明本筆君王專屬經卷與一般人經卷義務合計為兩卷。現有核心欄位容易被讀成君王的全部義務僅一卷。",
+          "suggestion_zh": "保留 pos017 的專屬義務，增列 pos018 為證據，在 principle 或 scope 說明君王合計須有兩卷；不必為相同經卷義務重複立項。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos018.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「ואם כתבו בידו מעלה עליו הכתוב כאילו קבלה מהר סיני」是經文對親手抄寫者的比擬性評價，並非宣稱其後會發生某件事。譯述本身忠實，但將「視如在西奈山領受」列為後果，與抽取規範 4.1 排除定性標籤、比喻性界定的原則不合。",
+          "suggestion_zh": "把這項比擬性評價保留在 principle 或 known_issues_zh，claimed_consequences 留空；不要改寫成實際在西奈山領受或另加未載的賞報。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos019.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos020.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos021.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh / justifications",
+          "severity": "minor",
+          "problem_zh": "「מה שמירת שבת לעולם אף מורא מקדש לעולם」是用安息日作類比，論證敬畏聖所的義務永久有效。現有 scope 把適用時間與理由混在一起，而 justifications 為空；這不是捏造，但欄位沒有分清理由與條件。",
+          "suggestion_zh": "scope 只保留永久有效、聖殿毀後仍適用；將安息日類比移入 justifications，kind 用 analogy，沿用該希伯來文引文及 translation 層。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos022.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope / population",
+          "severity": "minor",
+          "problem_zh": "「הכהנים מבפנים והלוים מבחוץ」直接指定祭司守內、利未人守外。現有 scope 只寫「我們（經句對亞倫及其子孫）」、population.zh 只點出祭司，利未人及分工僅留在 known_issues_zh。集體受命與實際執行者尚未在適用範圍中分清。",
+          "suggestion_zh": "可保留「我們」表示集體受命，同時在 scope 明列祭司守內、利未人守外；population.zh 納入兩類執行者，避免把祭司當成唯一執行者。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos023.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos023.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances / population / scope.addressees_zh",
+          "severity": "major",
+          "problem_zh": "原句「שהשיר לא יאמרוהו זולתי הלוים」限制非利未人唱該歌，允許的資格者是利未人。principle 已正確表達，但 stances 卻用 prohibit，population.zh 又指定「利未人（唱歌的資格）」，scope.addressees_zh 則填職事而非人群。這把禁止方向與合資格人群配在一起，使結構化紀錄可能反向表示禁止利未人擔任歌唱職事。",
+          "suggestion_zh": "保持 constitutive_rule，將資格者為利未人的範圍與 permit 方向配合；或保留 prohibit，將其禁止對象明確改為非利未人。scope.addressees_zh 應填相關人群，職事情境留在 conditions_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.pos020.d",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "sefer-hamitzvot.pos020",
+      "what_zh": "在允許地方祭壇（במות）的時期，可以在任何地方築土壇並在其上獻祭。現有 pos020.d 的註記僅提到「允許各處設壇的時期」，未完整保留築土壇並獻祭的具體允許；可補為有歷史時限的 permission，或納入相關祭壇主張的例外，不應寫成現行的普遍允許。",
+      "quote": "הוא מדבר בשעת היתר הבמות שהיה מותר לנו בזמן ההוא שנעשה מזבח אדמה בכל מקום ונקריב בו"
+    }
+  ],
+  "screening": []
+}

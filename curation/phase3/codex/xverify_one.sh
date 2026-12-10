@@ -8,7 +8,7 @@ BMD=work/phase3/batches/$W/$B.md; BJSON=work/phase3/batches/$W/$B.json
 ROUT=$OUT/revise/$W/$B.json; XV=$OUT/xverify/$W/$B.json
 mkdir -p "$REPO/$OUT/xverify/$W" "$REPO/$OUT/codex-logs"
 PROMPT="You are an INDEPENDENT VERIFIER for World Moral Code (phase 3). Date: $DATE. Repository: $REPO (your working directory).
-You did not write this extraction (another model family extracted, verified and revised it); do not assume it is right.
+You did not write this extraction (other agents extracted, verified and revised it); do not assume it is right.
 1. Read prompts/v3/verify-guide.md (your contract), then prompts/v3/extract-guide.md (what \"correct\" means) and skim prompts/v3/ontology-list.md. Do not browse or search any other repository file (never open data/corpus or any English translation).
 2. Read the source batch $BMD and the revised extraction $ROUT (DO NOT modify it).
 3. Check every claim against the source texts and every segment for missed normative content. Write your findings JSON to $XV with \"verifier_model\" = your model id, \"date\": \"$DATE\", \"target\": \"$ROUT\". Every claim id must appear in \"claims\". Validate it with python3 -m json.tool $XV.

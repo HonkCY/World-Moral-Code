@@ -1,0 +1,115 @@
+{
+  "batch_id": "pli-vin-bi.b001",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bi/pli-vin-bi.b001.json",
+  "summary_zh": "已逐筆核對九項主張，並檢查十六段的規範內容與篩選。三條主要學處及制戒理由大致忠實；主要問題是另立的摩觸罪級主張未帶入不犯限制，以及覆藏罪的成立時點被一句責任敘述誤寫；另有德目合併、譯詞與罪級標示的較小問題。未發現整段規範被篩為無規範，或另有完全未呈現的獨立主張。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bi.pj05.rule.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj05.analysis-p01.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions",
+          "severity": "major",
+          "problem_zh": "本筆將偷蘭遮另立為可獨立閱讀的禁止主張，卻把 exceptions 留空，也未連結本學處的不犯條款。pli.vin.bi.pj05.nonoffence 在犯相表之後列出「Anāpatti— asañcicca, assatiyā, ajānantiyā, asādiyantiyā」，以及瘋狂、心亂、苦痛所逼、最初犯者等豁免；目前原則只列染心、部位及接觸方式，會把非故意或不接受的接觸也納入定罪。",
+          "suggestion_zh": "將本學處適用的不犯條款附入本筆 exceptions，補入 nonoffence 的 segment_id 與引文；尤其須保留非故意、不知與不接受等限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj05.analysis-p01.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions",
+          "severity": "major",
+          "problem_zh": "本筆另行判定各種接觸犯突吉羅，但 exceptions 為空，也未說明沿用本學處的不犯條款。原文在全部犯相之後說「Anāpatti— asañcicca, assatiyā, ajānantiyā, asādiyantiyā」，並列精神失常、苦痛及最初犯者等；只在另一筆波羅夷主張列出這些豁免，不能使本筆獨立的定罪敘述完整。",
+          "suggestion_zh": "在本筆附入適用的不犯條款及其證據，並將 pli.vin.bi.pj05.nonoffence 加入 segment_ids。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "第三類「雙方有染心、在鎖骨以下膝蓋以上以身觸身（偷蘭遮）以外的各種接觸」的否定範圍不清，容易被讀成只涵蓋雙方有染心的其他接觸。analysis-p03 另有「Ekatoavassute adhakkhakaṁ ubbhajāṇumaṇḍalaṁ kāyena kāyaṁ āmasati, āpatti dukkaṭassa.」；known_issues 已辨識這一方有染心的情形，但原則沒有清楚列出。",
+          "suggestion_zh": "第三類分別交代雙方有染心時的較輕接觸，以及只有一方有染心時各所列接觸均犯突吉羅，避免用一個「以外」概括兩種染心條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj05.origin-p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle; stances; known_issues_zh",
+          "severity": "minor",
+          "problem_zh": "同一筆合併多項各自成立的讚揚與譴責，並以三個立場的上限為由不記 condemn。原文分別說「mahicchatāya asantuṭṭhitāya saṅgaṇikāya kosajjassa avaṇṇaṁ bhāsitvā」與「appicchassa santuṭṭhassa ... vīriyārambhassa vaṇṇaṁ bhāsitvā」，不是把整組界定為不可分的一項德目。中文雖保留各項，結構化立場仍遺失譴責面。",
+          "suggestion_zh": "依獨立德目及讚／貶方向拆分；相同原則的同義敘述可合併，但不要用立場上限作為省略方向的理由。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "將 dupposatā／suposatā 轉述為「難滿足／易滿足」，會與另外列出的 asantuṭṭhi／santuṭṭha（不知足／知足）混淆；前一組是難以／容易養育或供養。",
+          "suggestion_zh": "將 dupposatā／suposatā 改為難以／容易養育或供養，與知足、不知足分開。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj06.rule.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].statement_zh",
+          "severity": "major",
+          "problem_zh": "「她一放下『我不舉發、不告知僧眾』的責任」把所放下的責任寫成不舉發、不告知，會使讀者誤認為停止隱瞞才失去比丘尼身分。原文是「nevattanā paṭicodessāmi na gaṇassa ārocessāmīti dhuraṁ nikkhittamatte assamaṇī hoti asakyadhītā」：決定不親自舉發、也不告知，因而放下應處理此事的責任時即失去身分。",
+          "suggestion_zh": "改為「她一決定『我不親自舉發，也不告知其他比丘尼』，而放下舉發或告知的責任，就成為非沙門尼、非釋迦女」。亦宜在原則或 scope 明確指出，事後承認不是首次成立罪的時點。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "speech.admonish 的 require 單獨看會把親自舉發列為必須。戒條用「nevattanā paṭicodeyya na gaṇassa āroceyya」，禁止的是既不親自舉發、也不告知其他比丘尼；並非要求每個知情者一定親自指責。",
+          "suggestion_zh": "以禁止覆藏／要求揭露的概念表達選擇性義務，避免把可由告知他人替代的親自舉發標成無條件 require。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj07.rule.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj07.analysis-p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj07.analysis-p01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "同筆包含 dukkaṭa 與 thullaccaya，卻一律給 weak。原文「Ñattiyā dukkaṭaṁ, dvīhi kammavācāhi thullaccayā」明確區分階段與罪級；本批另一筆偷蘭遮主張也用 moderate。以大多數情形是突吉羅來決定全筆強度，不能保留偷蘭遮的分量。",
+          "suggestion_zh": "按罪級拆分，或另用明確方式保留不同階段的強度，勿把偷蘭遮一併標 weak。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「兩次羯磨說完犯偷蘭遮」容易被讀成只有第二次說完才成立一個偷蘭遮。原文「dvīhi kammavācāhi thullaccayā」以複數表示前兩次羯磨說各有偷蘭遮，第三次完成則波羅夷。",
+          "suggestion_zh": "改為「前兩次羯磨說，每次完成各犯偷蘭遮」，並保持第三次完成的波羅夷與本筆較輕罪的界線。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pj07.analysis-p01.c",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

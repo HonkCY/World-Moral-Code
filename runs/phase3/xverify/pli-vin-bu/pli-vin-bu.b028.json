@@ -1,0 +1,93 @@
+{
+  "batch_id": "pli-vin-bu.b028",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b028.json",
+  "summary_zh": "已逐筆核對七筆主張，並檢查九個段落的覆蓋。僧殘戒的主旨、四項不犯與出罪程序大致忠實；一筆把勸告義務與突吉羅罰則的適用關係說得過於確定，另有犯相表述、清單合併、標籤與中文措辭的小問題。未見另需補抽的重要主張，篩選亦無需更正。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.ss13.rule.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "「兩次羯磨說完偷蘭遮」容易被理解為必須等第二次宣告完成才犯一個偷蘭遮。analysis-p02 的「Ñattiyā dukkaṭaṁ, dvīhi kammavācāhi thullaccayā」以複數 thullaccayā 表明前兩次羯磨宣告各有偷蘭遮；不是把兩次合成一個成立時點。",
+          "suggestion_zh": "改成「白完成時犯突吉羅；前兩次羯磨宣告完成時各犯偷蘭遮；最後一次宣告完成時犯僧殘，先前的突吉羅與偷蘭遮隨之止息」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss13.analysis-p01.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / principle.support.status",
+          "severity": "major",
+          "problem_zh": "主張把「Sutvā na vadanti, āpatti dukkaṭassa」直接接在初次要求污家比丘離開的勸告後，讀者會以為不作這一輪勸告即犯此處的突吉羅。但 analysis-p01 的 2.26–2.33 先規定對已受羯磨而指責僧眾偏私者說「māyasmā evaṁ avaca. Na ca bhikkhū chandagāmino」，再列二、三次勸說及聽而不說的罰則。此筆未保留這個後一輪勸說的情境；known_issues_zh 又承認罰則所指未完全確定，principle.support 卻標 explicit，讓未確定的罰則適用關係成了直接原文主張。",
+          "suggestion_zh": "把初次勸離與後來制止偏私指控的義務分清楚，交代此罰則在後一輪勸說之後出現。若仍不確定罰則能否涵蓋初次勸離，不要直接把兩者相接；相關連結標 interpretive 或 contested，並在主張本身保留限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss13.origin-p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / splitting",
+          "severity": "minor",
+          "problem_zh": "一筆合入送花、與婦女親密共用物品、非時食、飲酒、歌舞遊戲及拳鬥等可分別成立的譴責。原文的「vikālepi bhuñjissanti, majjampi pivissanti」與「muṭṭhīhipi yujjhissanti」等各有獨立行為對象；共同出現在一次呵責中，不足以使全部行為成為不可分的單一規範。中文大致忠實，但不符合抽取規範的清單拆分原則。",
+          "suggestion_zh": "至少將非時食、飲酒、與婦女的界限、娛樂及拳鬥等獨立內容分筆；同類細目可適度合組。各筆保留特定被呵責者的範圍、condemn 方向及共同的生信理由。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "此筆有四個 stance，超出規範限定的每筆一至三個；也顯示目前合併的行為範圍超過單筆能清楚分類的程度。",
+          "suggestion_zh": "配合拆分，讓每筆只保留與該行為直接對應的一至三個概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss13.origin-p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss.conclusion.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss.conclusion.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「te ca bhikkhū gārayhā」是將那些比丘評為應受呵責者，沒有另說實際會發生呵責這個事件。把它再列為 if_violated 的後果，混淆定性與後果，且與 principle 中的同一句重複。出罪不成立（anabbhito）則確實是程序後果，可保留。",
+          "suggestion_zh": "刪除這一項 claimed_consequences，將「應受呵責」留在 principle。"
+        },
+        {
+          "field": "stances[1].stance",
+          "severity": "minor",
+          "problem_zh": "此處規定出罪的人數門檻及不足時不成立，並非界定某項德性或義務是什麼；monastic.confession 的 define 不如 require 準確。「abbhetabbo」直接表達應當依此程序出罪。",
+          "suggestion_zh": "改為 monastic.confession require，或僅保留 monastic.sangha_procedures require。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss13.origin-p03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「na netthāraṁ vattanti」緊接「saṅghena pabbājanīyakammakatā」，談受驅出羯磨者的行持。「不求出離」容易被讀成不追求修道解脫；本筆 known_issues_zh 卻將它理解為求出罪，主文與註記的指向不夠一致。",
+          "suggestion_zh": "改為「不作有助解除處分的行持」等能顯示羯磨語境的措辭；若對 netthāra 的具體含義沒有把握，將該部分標為 interpretive，保留巴利詞與不確定性。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

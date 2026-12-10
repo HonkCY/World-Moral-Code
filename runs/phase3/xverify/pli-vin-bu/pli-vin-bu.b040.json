@@ -1,0 +1,86 @@
+{
+  "batch_id": "pli-vin-bu.b040",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b040.json",
+  "summary_zh": "六筆主張的核心禁制、罪名及說話者大致忠實，但宿處定義被縮窄，兩筆另立的突吉羅主張沒有承接本學處的適用條件與不犯條款。另有一筆開許與主戒例外重複；緣起中婦女的終身皈依承諾及對說法方式的規範性批評未被收錄。八段的 yes 篩選均可保留。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pc06.origin.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "major",
+          "problem_zh": "原文宿處定義並列「sabbacchannā, sabbaparicchannā, yebhuyyenacchannā, yebhuyyena paricchannā」，分別交代覆蓋與圍繞的全部／大部分程度。中文卻限定為「全覆蓋全圍繞、或大部分覆蓋大部分圍繞」兩種配對，漏掉全覆蓋而大部分圍繞，以及大部分覆蓋而全圍繞的情形，縮窄戒條範圍。",
+          "suggestion_zh": "改為「覆蓋與圍繞各為全部或大部分的處所」，避免把兩個維度綁成只有兩種配對。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc06.analysis.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "scope.conditions_zh; exceptions; segment_ids",
+          "severity": "major",
+          "problem_zh": "這筆獨立主張將突吉羅情形寫成無條件的同宿禁制，conditions_zh 為 null、exceptions 為空；然而同一學處先以「atthaṅgate sūriye」限定日落後的躺臥，並以「Anāpatti」統領「ummattakassa, ādikammikassāti」等不犯條款。這些條件與豁免只放在另一筆波逸提主張，不能使本筆單獨讀取時正確適用，尤其會把日間情形或瘋狂者也納入定罪。",
+          "suggestion_zh": "補入日落後躺臥的適用條件及本學處適用的不犯條款，並將用到的 nonoffence 段加入 segment_ids；也可將較輕罪整理回主戒的犯相說明，避免遺失共同限制。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「或在半覆蓋半圍繞的處所同宿」沒有交代同宿對象。known_issues_zh 已承認這是依上下文指與女人同宿，但原則句本身容易被讀成與任何對象同宿都犯。原文「Upaḍḍhacchanne upaḍḍhaparicchanne」本身省略了對象。",
+          "suggestion_zh": "在該分句補「與〔女人〕」，並以 interpretive 支持該省略成分的補足，或將此條件移到主戒的犯相說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc06.origin.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc07.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc07.origin.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim splitting",
+          "severity": "minor",
+          "problem_zh": "「anujānāmi, bhikkhave, mātugāmassa chappañcavācāhi dhammaṁ desetuṁ」的開許內容，已完整收在 clm.pli.vin.bu.pc07.origin.a 的 exceptions[1]。本筆又引用相同學處的不犯段另立 permission，與「例外歸入它所限制的主張」及每條學處一筆的整理原則重複；開許本身的意思沒有錯。",
+          "suggestion_zh": "將緣起中的開許引文併入主戒 exceptions[1]，將制戒沿革保留於 known_issues_zh，刪除重複主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc07.analysis.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions; segment_ids",
+          "severity": "major",
+          "problem_zh": "這筆將同一說法學處的突吉羅另立成可獨立閱讀的主張，卻將 exceptions 留空。同學處的不犯段明列「pañhaṁ puṭṭho katheti」及「ummattakassa, ādikammikassāti」等豁免，沒有把它們限定於波逸提罪；目前只有主戒帶有這些例外，本筆會被讀為被問而回答、瘋狂者等情形仍須定突吉羅。",
+          "suggestion_zh": "將本學處適用於較輕罪的不犯條款補入本筆，並加入 nonoffence 段及相應證據；或將這些較輕罪併回主戒犯相，讓共同例外有明確適用對象。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.vin.bu.pc06.origin",
+      "what_zh": "女人親自宣告皈依佛、法、比丘僧，並請阿那律認定她從今日起終身為皈依的優婆夷。這是有明確期限的自願宗教承諾，可用 voluntary_commitment 與 narrative_character_speech 收錄，說話者與適用者限於該女人，不能改寫為所有人的義務。",
+      "quote": "Esāhaṁ, bhante, taṁ bhagavantaṁ saraṇaṁ gacchāmi dhammañca bhikkhusaṅghañca. Upāsikaṁ maṁ ayyo dhāretu ajjatagge pāṇupetaṁ saraṇaṁ gatan”ti."
+    },
+    {
+      "segment_id": "pli.vin.bu.pc07.origin",
+      "what_zh": "兩名女人批評優陀夷附耳說法，提出法應清楚、公開地宣說的要求（desetabbo）。這個關於說法方式的主張不同於五六句的數量限制；應以敘事人物的規範性發言收錄並明記是兩名女人的話，不能歸為佛陀另制的戒條。",
+      "quote": "kathañhi nāma ayyo udāyī upakaṇṇake dhammaṁ desessati. Nanu nāma vissaṭṭhena vivaṭena dhammo desetabbo”ti?"
+    }
+  ],
+  "screening": []
+}

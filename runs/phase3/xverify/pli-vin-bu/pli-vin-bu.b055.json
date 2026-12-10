@@ -1,0 +1,92 @@
+{
+  "batch_id": "pli-vin-bu.b055",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b055.json",
+  "summary_zh": "六條學處與另列的到場告知義務，大致忠實涵蓋原文，未發現獨立規範原則的遺漏；二十四段的規範性篩選均適當。兩項主要問題是將尊重標為禁止，以及將原典語釋中的義務標成注釋發言；另有瞋恚概念過度延伸、竊聽犯相小遺漏與概念不貼切等次要問題。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pc75.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "mind.anger／prohibit 把犯戒條件擴成對瞋恚本身的禁止。原文「kupito anattamano talasattikaṁ uggireyya」禁止的是憤怒不悅時對比丘舉手擬打，並未在此另外禁止一切憤怒。",
+          "suggestion_zh": "刪除 mind.anger／prohibit，保留 life.harm_injury／prohibit；憤怒不悅留在原則與成立條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc76.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc77.origin.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "唯一立場是 relationships.respect／prohibit，字面上表示禁止尊重他人，與主張方向相反。「sañcicca kukkuccaṁ upadaheyya」及「itissa muhuttampi aphāsu bhavissatī」針對故意令他人疑悔、不安，並非禁止尊重。",
+          "suggestion_zh": "改用直接描述故意使人苦惱的概念與 prohibit，例如 life.cruelty（施加不必要的痛苦）；若認為現有概念仍不合，提出「故意令他人疑悔」的新概念。勿保留「禁止尊重」的配對。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc78.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "犯相略去行進中的兩個具體情境：「Pacchato gacchanto turito gacchati sossāmīti, āpatti dukkaṭassa.」與「Purato gacchanto ohiyyati sossāmīti, āpatti dukkaṭassa.」分別是為了聽而從後加快、在前落後；兩者各接聽到時犯波逸提的規定。現有文字只概括前往及站著聽，未涵蓋這兩種行進情境。",
+          "suggestion_zh": "在 scope 或 known_issues_zh 補上從後加快、在前放慢以求聽聞的突吉羅犯相及聽到時的波逸提，不必另拆主張。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "speech.secrets 是「守密與揭露」；本條的「upassutiṁ tiṭṭheyya」直接規範竊聽，沒有要求保守秘密或禁止揭露所得消息。此概念與實際行為不夠貼切。",
+          "suggestion_zh": "可刪除此配對而保留 monastic.disputes／prohibit；需要精確標記竊聽時，提出對應概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc79.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc80.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc78.analysis.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.mode",
+          "severity": "major",
+          "problem_zh": "reading.basis 與證據均為 primary_text，卻把發言模式標為 commentary。這句「ukkāsitabbaṁ, vijānāpetabbaṁ ... āpatti pācittiyassa」屬本批原典的語釋與犯相，不是另一注釋者的解讀；commentary 會錯置規範的來源層級，亦違反抽取規範對此模式的明文限制。",
+          "suggestion_zh": "改為 rule_formulation，保留 primary_text 層。原文未另指明語釋發言者時，speaker_zh 可維持 null。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "speech.secrets／require 表示要求守密或揭露，但「ukkāsitabbaṁ, vijānāpetabbaṁ」要求的是咳嗽或令對方知曉自己到場，並非守密或揭露交談內容。",
+          "suggestion_zh": "刪除 speech.secrets／require，保留直接對應到場舉止的 monastic.deportment／require。"
+        },
+        {
+          "field": "exceptions",
+          "severity": "minor",
+          "problem_zh": "此筆獨立呈現同一學處中的義務，exceptions 卻為空，也未連回不犯段；該學處末尾仍列有「ummattakassa,」「ādikammikassāti.」兩項不犯。這些條件只出現在另一筆竊聽主張，單讀本筆看不到。",
+          "suggestion_zh": "補入該學處的瘋狂者及最初犯者不犯條款，並把 nonoffence 段列入 segment_ids；不要將僅針對聽聞動機的開緣不加區分地移植過來。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

@@ -1,0 +1,128 @@
+{
+  "batch_id": "xunzi.b035",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b035.json",
+  "summary_zh": "已逐條核對十二筆主張，並檢查七段原文及所附楊倞注的規範內容。主要問題是兩筆結構化立場把對背叛或片面之知的批評標成對忠誠或智慧的譴責；另有細節補入、類型及詮釋狀態問題，並漏記第二段的心術之患及第一段楊注以禮義具體化常道的讀法。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.21.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.21.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].statement_zh",
+          "severity": "minor",
+          "problem_zh": "原文只說「紂縣於赤旆」，沒有「頭」字；「紂頭懸於赤旆」把楊倞注所引「武王斬紂頭」的敘事細節帶入了標為 explicit、primary_text 的後果。這不影響解蔽的主旨，但證據層級與轉述精度不合。",
+          "suggestion_zh": "改為「紂被懸於赤旆」，或在 known_issues_zh 註明懸首是楊注所引史說，不把「頭」寫入原文層的明示後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.21.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.21.04.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "major",
+          "problem_zh": "原文譴責的是「背叛」，但此處標成 relationships.loyalty（忠誠與忠信）condemn，方向變成譴責忠誠。known_issues_zh 說它對應「背叛」，仍不能使這個正面概念的 condemn 標記表達反義行為。",
+          "suggestion_zh": "刪除此立場，或提出「背叛」的精確概念並用 condemn；如改為對忠誠的正面要求，則須標示那是由反面譴責推出的解讀，不能直接冒充原文明示。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.21.04.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type",
+          "severity": "minor",
+          "problem_zh": "原則前半「知賢之為明，輔賢之謂能」是在界定明與能，且已使用 knowledge.wisdom define；依抽取規範第 4 節，界定德性或義務的主張應使用 virtue_or_character，而不是 recommendation。後半的「勉之彊之」才是勸勉。",
+          "suggestion_zh": "把本筆類型改為 virtue_or_character，以明、能的界定為核心；若把勉力知賢輔賢視為獨立勸勉，可另筆處理並把「其福必長」歸到該勸勉。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.21.05.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "major",
+          "problem_zh": "「曲知之人，觀於道之一隅，而未之能識也」批評片面認知，不是在譴責智慧與明辨。knowledge.wisdom condemn 會使讀者誤以為荀子反對智慧；同段反而以「孔子仁知且不蔽」為正面對照。known_issues_zh 的反向說明無法修正結構化立場。",
+          "suggestion_zh": "刪去 knowledge.wisdom condemn，保留已能表達片面認知之弊的 proposed:解蔽 condemn；必要時另提「片面之知」概念。"
+        },
+        {
+          "field": "population.zh",
+          "severity": "minor",
+          "problem_zh": "「賓孟（遊士）」把原文的「賓孟」直接釋為遊士，原文沒有此身分說明；本段楊倞注反而說「賔孟周景王之佞臣立王子朝者」，把它讀作特定人名。雖然後文諸子及「曲知之人」足以支持廣泛談論學者，不能因此替「賓孟」加上確定的遊士訓釋。",
+          "suggestion_zh": "population.zh 以「曲知之人；文中所評諸子」為主；如保留「賓孟」，不加「遊士」，並在 known_issues_zh 記錄楊注讀作人名及此處讀法的不確定性。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.21.05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.21.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原文的「無欲、無惡……」被轉述成「不偏於欲、惡……」，是依前段十種致蔽因素作的上下文解讀；known_issues_zh 也明確承認此點，interpretation_status 已標 reasonable_interpretation，但 principle.support 仍標 explicit，未反映這個有實質意義的解讀步驟。",
+          "suggestion_zh": "保留目前依上下文作出的轉述，將 principle.support.status 改為 interpretive，並把前段的相關原文補作證據；primary_text 層可保留，不必把這個上下文解讀當成楊注主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.21.07.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.21.07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.21.07.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.21.01.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "xunzi.21.02",
+      "what_zh": "本段把欲惡、始終、遠近、博淺、古今造成的相互遮蔽，整體評為「心術之公患」，具有對認知偏蔽的負面評價，不只是中性的項目表。應以一筆記錄這組致蔽因素及其共同禍患；第六段對聖人的正面描述不能取代本段的獨立紀錄，也不必把十項拆成十條禁令。",
+      "quote": "故為蔽：欲為蔽，惡為蔽，始為蔽，終為蔽，遠為蔽，近為蔽，博為蔽，淺為蔽，古為蔽，今為蔽。凡萬物異則莫不相為蔽，此心術之公患也。"
+    },
+    {
+      "segment_id": "xunzi.21.01",
+      "what_zh": "楊倞把「治則復經」具體讀為治世用禮義而復於正道，為原文未明示的「經」加入禮義這個規範內容。目前只在 clm.xunzi.21.01.b 的 known_issues_zh 提到，未按改變規範內容的注釋讀法另建詮釋紀錄與主張；應與原文讀法分層並互連。",
+      "quote": "言治世用禮義則自復經常之正道兩疑謂不知一於正道而疑蔽者為是一本作兩則疑惑矣"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "xunzi.21.02",
+      "problem_zh": "本段整體在列舉偏蔽並判為「心術之公患」，屬對心術缺失的評價；以「無獨立行為指引」為由標 partial 並完全不抽，採用了比規範要求更窄的篩選標準。宜改 yes，kinds 加入 normative_teaching 或 argument，並補抽其整體負面評價。"
+    }
+  ]
+}

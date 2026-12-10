@@ -1,0 +1,82 @@
+{
+  "batch_id": "xunzi.b017",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b017.json",
+  "summary_zh": "已逐筆核對六項主張及本批唯一段落。五等治國方式、相應後果與善擇之要求均有涵蓋，未發現獨立的重要規範遺漏；主要問題是三處自承不確定的字義或條件仍標為原文直接明示，另有標題、後果方向與概念分類的小問題。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.09.26.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "major",
+          "problem_zh": "原文是「務本事，積財物，而勿忘棲遲薛越也」。主張轉述為「而不〔使其〕遲滯散失」，但 known_issues_zh 自承「忘」的讀法未定，並明示依譯文大意轉述。這一具體讀法不能同時列為 primary_text／explicit；補入〔〕與整筆標 reasonable_interpretation 均未修正要素層級的過度確定。",
+          "suggestion_zh": "若保留此讀法，將相應支持標為 interpretive，說明「勿忘」與現代轉述之間尚需解讀；若只有譯文能支持這一措辭，則標 translation／interpretive。也可暫不斷定這個疑句，只保留本業、積財及依制度而行等可直接支持的內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.09.26.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / principle.support / scope.conditions_zh",
+          "severity": "major",
+          "problem_zh": "原文開頭是「殷之日」，並未直接寫「平時」。support.note_zh 也承認確切所指未定，但原則加入「在〔平時〕」這個適用時段，仍把整項支持標 explicit，scope.conditions_zh 又為 null。這把尚未確定的時間讀法寫成原文已給定的條件。",
+          "suggestion_zh": "刪去未能確定的「在〔平時〕」，在註記保留「殷之日」待定；或明確將此時間讀法標 interpretive／contested，並使 scope.conditions_zh 與所採讀法一致。其餘靜兵息民、選士蓄積與等待敵敝的內容可保留。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.09.26.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.09.26.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / principle.support",
+          "severity": "major",
+          "problem_zh": "「事行則蠲疑」被轉述為「行事〔使人〕猶疑」，其中受影響者與使人起疑的意思並非所引原文可以直接確定。known_issues_zh 已承認「蠲疑」字義不明，並援用譯文解釋，卻仍把包含這個讀法的原則標為 primary_text／explicit。這是把未定讀法提升為原文直接主張。",
+          "suggestion_zh": "將這一部分標 interpretive 或 contested，交代「使人猶疑」只是暫採讀法；若只依譯文得出，支持層級應改為 translation。也可保留「蠲疑」而註明字義待定，不在原則中確定其使人起疑的含義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.09.26.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "title_zh",
+          "severity": "minor",
+          "problem_zh": "標題用「重斂」，原文則是「好用其籍斂矣，而忘其本務」，批評的是喜好利用徵斂而忽略本務，未直接量定賦斂為重。正文較貼近原文，標題卻額外加入稅負程度。",
+          "suggestion_zh": "改為「好斂忘本」等能保留原文關係的措辭，避免單用「重斂」。"
+        },
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "minor",
+          "problem_zh": "「如是者滅亡」明確把前述行為方式與滅亡相連，後果方向卻為 unspecified；與同類型的 c、d 所用方向也不一致。",
+          "suggestion_zh": "依本筆原則列述的行為方式改為 if_followed，表示採行這些方式便有滅亡後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.09.26.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「此五等者，不可不善擇也，王、霸、安存、危殆、滅亡之具也」要求選擇治國方式，並非直接要求統治者的某項個人德性。唯一概念 governance.ruler_virtue 的邊界明列統治者個人德性，排除施政措施；用它概括五等治國方略的選擇並不貼切。require 的方向則有「不可不」支持。",
+          "suggestion_zh": "保留 require；若現有概念無合適對應，可提出 governance 領域的「治國方略的選擇」概念，並依規範補 concept_proposals，避免把政治方略統稱為個人德性。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

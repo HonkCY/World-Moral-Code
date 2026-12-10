@@ -1,0 +1,77 @@
+{
+  "batch_id": "pli-vin-bu.b025",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b025.json",
+  "summary_zh": "已逐筆對照七筆主張，並檢查九個段落；五筆無須修改，兩筆有概念標籤或拆分的小問題。origin-p02 遺漏了依住宿約定於指定時間進出的指示，且錯標為無規範內容；這是篩選上的重大問題。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.origin-p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.origin-p01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.origin-p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.rule.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.analysis-p04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "speech.admonish 的 require 表示要求規勸、指正他人，但本筆要求的是發言前取得許可。原文『anokāsaṁ kārāpetvā cāvanādhippāyo vadeti, āpatti dukkaṭassa』限制舉罪的程序，並未命令比丘必須舉罪；同筆還包括以辱罵為目的的發言，也不屬於勸人改過。",
+          "suggestion_zh": "刪除 speech.admonish 的 require，保留與本筆程序要求相符的 monastic.disputes；如需更精確的概念，可提議舉罪前取得許可的程序概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.analysis-p04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss08.origin-p03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "本筆原則記錄佛陀的具體處置：『mettiyaṁ bhikkhuniṁ nāsetha』及『Ime ca bhikkhū anuyuñjatha』，並非另一項禁止誣告的戒條。speech.false_witness／prohibit 將處置背景轉成了本筆未直接陳述的禁止方向；禁止無根誣告已由 rule.a 記錄。",
+          "suggestion_zh": "移除 speech.false_witness／prohibit，以僧團處置或爭議程序的 require 表達這項指示。"
+        },
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "『nāsetha』要求驅出 Mettiyā，『anuyuñjatha』要求查問那些比丘，是針對不同對象的兩項可各自成立的指示，目前合併為一筆。兩者的意思均已記錄，沒有內容上的漏失。",
+          "suggestion_zh": "將驅出 Mettiyā 與查問那些比丘分為兩筆，沿用本案範圍與 narrative_character_speech，並保留不得推成普遍處置通則的註記。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.vin.bu.ss08.origin-p02",
+      "what_zh": "陀驃安排住處時，告知來住比丘僧團的住宿約定，並指示應於所告知的時間進入、離開。pavisitabbaṁ、nikkhamitabbaṁ 是應當進入、應當離開的指示；可按敘事人物言語抽取，範圍限於當時所安排的住宿與約定，不補出未交代的具體時刻。",
+      "quote": "idaṁ saṅghassa katikasaṇṭhānaṁ, imaṁ kālaṁ pavisitabbaṁ, imaṁ kālaṁ nikkhamitabban”ti."
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "pli.vin.bu.ss08.origin-p02",
+      "problem_zh": "重大：normative 標為 no，且說全段無規範性內容，但 1.4.35 的『imaṁ kālaṁ pavisitabbaṁ, imaṁ kālaṁ nikkhamitabban』直接規定住宿進出時間。應改為 partial，保留主要敘事的判斷，另記錄其中的住宿指示。"
+    }
+  ]
+}

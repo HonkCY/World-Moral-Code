@@ -1,0 +1,74 @@
+{
+  "batch_id": "xunzi.b042",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b042.json",
+  "summary_zh": "七筆主張的中文內容大致忠實，兩段篩選正確，未發現另漏的重要規範內容。一筆禮義概念的立場方向有重大問題；另有兩筆後果欄重述原則，以及一筆理想人格概念不符合清單邊界的輕微問題。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.23.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「經聖王之治、禮義之化，人都能歸於治、合於善」有「然後皆出於治，合於善也」的根據，但已在原則末句完整表達。依抽取規範 4.1，不應把原則已說的同一內容再列為後果。",
+          "suggestion_zh": "原則保留「擁護聖王、看重禮義」的規範結論，將治與善的結果集中保留於後果欄；或保留現有原則並刪去重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.23.03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "後果「使天下都歸於治、合於善」雖有原文依據，卻逐義重複原則中「使天下都歸於治、合於善」。依抽取規範 4.1，這種重述不應另列後果。",
+          "suggestion_zh": "將治理的作為與所得結果分別放在原則及後果欄，避免兩欄重述；或保留原則並刪去重複後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.23.03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.23.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「凡貴堯、禹、君子者，能化性，能起僞」說明聖賢因何值得看重，直接讚揚的是化性起僞。self.exemplar 的清單邊界要求以理想人格為效法範本，並排除僅描述君子所具德行的句子；本筆沒有進一步的效法要求。",
+          "suggestion_zh": "刪除 self.exemplar praise，保留直接對應「化性、起僞」的 self.cultivation praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.23.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.23.04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.23.04.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "原文以「慢於禮義」說明秦人父子、夫婦之倫不及齊魯，負面評價指向怠慢禮義，禮義本身是正面標準。social.ritual_propriety condemn 在結構化欄位中卻把譴責指向禮與合宜行為，造成方向相反；known_issues_zh 的文字註解無法改變此標籤的含義。",
+          "suggestion_zh": "改以 social.ritual_propriety praise 表達本段對禮義的肯定；若要保留 condemn，需另用明確指向「怠慢禮義」的概念並按規範提出概念提案。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

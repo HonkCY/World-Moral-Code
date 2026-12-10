@@ -1,0 +1,138 @@
+{
+  "batch_id": "pli-vin-bu.b005",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b005.json",
+  "summary_zh": "已逐筆對照全部 16 筆主張與三段巴利原文；各案的罪名、主要條件、不犯判決及關門允許均有涵蓋，未發現重要漏抽或篩選錯誤。5 筆有輕微問題，涉及 define 標籤、跨段重複判例合併，以及一處後果概括省略主體與條件；其餘 11 筆無問題，未發現重大錯誤。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "segment_ids / splitting",
+          "severity": "minor",
+          "problem_zh": "將 p02 的親屬、故二判例與 p03 的非人、黃門判例合成一筆。兩段分別記載獨立事件與「āpattiṁ tvaṁ, bhikkhu, āpanno pārājikan」判決，並不是同一判例的條文、分析、不犯分段；依抽取規範第 3.5 節，不同段重複的教導應各段各抽一筆。意思沒有因此改變，但段落層級的抽取粒度不符規範。",
+          "suggestion_zh": "至少依 p02、p03 拆為兩筆，保留各自對象、引文與判決；不必逐一拆開同段中的每個對象。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「pavesanaṁ sādiyi … uddharaṇaṁ sādiyi」與「Anāpatti, bhikkhu, asādiyantassā」是在判定接受或不接受性行為時的罪責，不是在界定一項德性或義務是什麼。mind.intention 與案件有關，但 define 不符合概念清單對此立場的限制。",
+          "suggestion_zh": "刪除 mind.intention／define，保留 sexuality.chastity／prohibit；同意與不知的犯緣、不犯條件仍保留在原則及 exceptions。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p02.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p03.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p03.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「Arahaṁ so, bhikkhave, bhikkhu. Anāpatti, bhikkhave, tassa bhikkhuno」及其前面的 rāga 說明，是對這位比丘的不犯判斷與理由，沒有界定「意圖」這項德性或義務。mind.intention／define 將罪責判斷標成了定義。",
+          "suggestion_zh": "刪除 mind.intention／define，保留 sexuality.chastity／exempt；貪欲與身體反應的區別保留在理由中。"
+        },
+        {
+          "field": "segment_ids / splitting",
+          "severity": "minor",
+          "problem_zh": "p03 的 Bhaddiya 判例與 p04 的 Vesālī 判例各自完整重述「Arahaṁ so … Anāpatti … tassa bhikkhuno」，是兩個事件中的重複教導。將兩段合為一筆不符合抽取規範第 3.5 節的不同段各抽一筆要求；兩案的規範內容本身均已涵蓋。",
+          "suggestion_zh": "按 p03、p04 分為兩筆，分別保留該案的情境、判決與理由，並以 repeats 關聯。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "優波離的「anāpatti, āvuso, supinantenā」只判夢中所為不犯，沒有直接談 cetanā 等意圖概念，更沒有界定德性或義務。mind.intention／define 同時增加了未直接說出的概念與不合適的立場。",
+          "suggestion_zh": "刪除 mind.intention／define，保留 sexuality.chastity／exempt；維持夢中行淫與優波離判答的限定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p04.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].statement_zh / support",
+          "severity": "minor",
+          "problem_zh": "原則已正確分述各組判例，但後果概括成「同意的一方應被驅出」，省略了引文的主體與條件。出家雙方的原句是「Ubho sādiyiṁsu. Ubho nāsetabbā」，與妓女、黃門或在家女的那組則是「Bhikkhu sādiyi. Bhikkhu nāsetabbo」。這段沒有直接記載出家雙方僅一方同意的判決，也沒有說在家對方應被驅出；概括句不宜以 explicit 呈現成不分對象的規則。",
+          "suggestion_zh": "後果改為照錄兩種範圍：「出家雙方均同意的所述判例，雙方應被驅出；與妓女、黃門或在家女的判例，比丘同意則比丘應被驅出。」或刪除這個重複後果，保留已正確限定的原則。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「Ubho sādiyiṁsu／Ubho na sādiyiṁsu」與驅出、不犯的配對判決，說明同意對罪責的影響，並非界定某德性或義務是什麼；mind.intention／define 不符合 define 的用途。",
+          "suggestion_zh": "刪除 mind.intention／define，保留 sexuality.chastity／prohibit；同意與不同意的條件留在原則及例外。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

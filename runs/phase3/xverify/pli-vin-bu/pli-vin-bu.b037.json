@@ -1,0 +1,40 @@
+{
+  "batch_id": "pli-vin-bu.b037",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b037.json",
+  "summary_zh": "已逐一核對三筆主張與十四個來源段落；核心禁制、罪名、犯相與不犯條款均有巴利原文依據，未發現重大誤讀或漏抽的重要規範。第二筆的不犯條款來源標示不全，第三筆對承認需要解讀的術語仍使用 explicit 標示，宜局部修正。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.np30.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np30.analysis.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "segment_ids / exceptions[0].support",
+          "severity": "minor",
+          "problem_zh": "例外內容取自 pli.vin.bu.np30.nonoffence，但 segment_ids 只列 analysis，未列實際取用的不犯段落；例外中的「最初犯者」雖有原文 ādikammikassāti. 支持，所附 evidence 也未引到該句。內容本身正確，但來源標示不完整。",
+          "suggestion_zh": "在 segment_ids 加入 pli.vin.bu.np30.nonoffence，並在 exceptions[0].support.evidence 補入該段的 ādikammikassāti.。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pc01.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support.status",
+          "severity": "minor",
+          "problem_zh": "scope 把 vinidhāya diṭṭhiṁ、vinidhāya khantiṁ、vinidhāya ruciṁ、vinidhāya bhāvaṁ 轉述為「隱藏自己的看法、認可、喜好、意向」，附註又承認其確切含義需要解讀，卻將整段 scope.support 標為 explicit。這使確定的犯相與尚待解讀的術語在證據狀態上無法區分；主戒的禁止方向與罪名則不受影響。",
+          "suggestion_zh": "將這四項的具體讀法移至 known_issues_zh 並保留不確定性，scope 只概述原文另列四至七種情形；或將含這些解讀的 scope.support.status 改為 interpretive，說明採用的讀法。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

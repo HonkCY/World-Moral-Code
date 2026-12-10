@@ -1,0 +1,144 @@
+{
+  "batch_id": "sefer-hamitzvot.b019",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/sefer-hamitzvot/sefer-hamitzvot.b019.json",
+  "summary_zh": "已逐筆核對全部 13 項主張，並逐段檢查 9 段希伯來文譯本的規範內容；來源層級與篩選大致正確，未發現另漏的重要主張。主要問題是第一條的概念立場方向相反，以及第六條兩項獨立重述漏限處罰條件；另有多筆將 כרת 與法庭刑罰混列為同一後果類型。",
+  "claims": [
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg001.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "原文「מהאמין באל אחר זולתו」禁止信奉祂以外的神；目前卻把 prohibit 配給概念 worship.one_god（敬拜獨一神），使結構化立場成為禁止敬拜獨一神，方向與中文原則及引文相反。",
+          "suggestion_zh": "改用 worship.idolatry／prohibit，忠實表達禁止信奉其他神；不要把 prohibit 配給敬拜獨一神。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg002.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg003.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg003.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg004.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg005.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "同一後果把石刑、כרת 與誤犯獻祭全部歸為 legal_penalty。原文「והוא בכרת אם לא ידעו בית דין או לא יעשו בו העונש」特別把法庭不知情或未執刑時的 כרת 與法庭刑罰區別；合併標記不能保留這種制裁性質的差別。",
+          "suggestion_zh": "將 כרת 的後果獨立記錄，outcome_type 用 divine_punishment；石刑另保留 legal_penalty，獻祭另記，保留原有故意、誤犯及未執刑條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg005.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg006.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "引文「חייב במזיד סקילה וכרת ובשוגג קרבן」包含石刑與 כרת 等不同性質的後果，目前全標 legal_penalty。本批 neg005 已用「אם לא ידעו בית דין או לא יעשו בו העונש」區分 כרת 與法庭執行的刑罰。",
+          "suggestion_zh": "分列石刑與 כרת，分別標 legal_penalty 與 divine_punishment；誤犯獻祭另記，不改動本段明列的故意／誤犯區分。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg006.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh; scope.conditions_zh; claimed_consequences[0].statement_zh",
+          "severity": "major",
+          "problem_zh": "本筆把四種禮儀的 כרת 寫成無故意條件的結果。同段先說「חייב במזיד סקילה וכרת ובשוגג קרבן」，明確區分故意與誤犯；本筆又引用的 neg005 也說「כשיהיה מזיד ... ואם היה שוגג יקריב קרבן」。省去這個條件，會使誤犯也被讀成須受 כרת；「不合慣例仍成立」並未取消主觀條件。",
+          "suggestion_zh": "在原則、適用條件及後果中限定為故意以四種禮儀之一崇拜；可連同引用 neg005 的故意／誤犯說明，避免把 כרת 推及誤犯。"
+        },
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "本筆專述 כרת，卻標作 legal_penalty。本批 neg005「והוא בכרת אם לא ידעו בית דין או לא יעשו בו העונש」顯示它有別於法庭執行的石刑。",
+          "suggestion_zh": "將 כרת 的 outcome_type 改為 divine_punishment。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg006.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh; scope; claimed_consequences[0].statement_zh",
+          "severity": "major",
+          "problem_zh": "原則及後果無條件地說使子女為摩洛行儀式即須受 כרת。這是 neg006「שלש כריתות」的概括列舉，不能據省略語句抹去本批明列的犯意區分；本段預告的 neg007 明說「במזיד חייב סקילה וכרת אם לא יסקל ובשוגג חייב חטאת קבועה」，即故意、未受石刑時才列 כרת，誤犯則獻固定贖罪祭。目前 scope 全空且註記拒絕補入條件，會把概括列舉寫成包括誤犯的無條件處罰。",
+          "suggestion_zh": "保留此跨段重述，但連結 neg007 及其證據，在 כרת 後果標明故意且未受石刑的條件；或明確將本筆表述為概括的制裁類別，註明具體成立條件見 neg007，避免無條件斷言。"
+        },
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "本筆 כרת 標為 legal_penalty，未區別於法庭刑罰；本批 neg007「וכרת אם לא יסקל」及 neg005 的法庭未執刑條件均區分這兩類制裁。",
+          "suggestion_zh": "將 כרת 的 outcome_type 改為 divine_punishment。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg007.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "原文「סקילה וכרת אם לא יסקל」區分石刑與未受石刑時的 כרת；中文已保留條件，但把兩者和贖罪祭合在 legal_penalty，未保留制裁性質的區別。",
+          "suggestion_zh": "分列石刑（legal_penalty）與 כרת（divine_punishment），誤犯獻祭另記，保留現有條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg008.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "原文「נסקל ואם לא יסקל יהיה בכרת」區分石刑與未受石刑時的 כרת；中文已保留條件，但全部歸入 legal_penalty，使 כרת 與法庭刑罰混為同一後果類型。",
+          "suggestion_zh": "將 כרת 獨立為 divine_punishment；石刑保留 legal_penalty，誤犯獻祭另記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg009.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "引文「סקילה וכרת במזיד」同列石刑與 כרת，目前只用 legal_penalty。本批 neg005 與 neg008 已明確區分法庭執刑與 כרת；本段未重述條件，不等於兩者性質相同。",
+          "suggestion_zh": "分列石刑（legal_penalty）與 כרת（divine_punishment）；保留本段的故意條件及現有註記，不必臆補本段未重述的罰則措辭。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

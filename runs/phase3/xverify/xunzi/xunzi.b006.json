@@ -1,0 +1,79 @@
+{
+  "batch_id": "xunzi.b006",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b006.json",
+  "summary_zh": "七筆主張大致忠於原文，原文的主要規範內容已有覆蓋，段落篩選正確。三筆有原則與後果重複、概念立場或強度標示的小問題；另有一項楊倞注所增加的規範性讀法僅存於註記，未另立主張。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.04.07.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.04.07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.04.07.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh / claimed_consequences[1:5]",
+          "severity": "minor",
+          "problem_zh": "「以治情則利，以爲名則榮，以羣則和，以獨則足」四項益處已逐項寫入原則，又逐項列為後果。內容本身有原文依據，但同一內容在兩個欄位重複，不合抽取規範第 4.1 節對重述主張的處理。",
+          "suggestion_zh": "原則概括為對詩書禮樂之分及其運用的稱許，具體四項益處只保留於後果；或保留目前的益處型原則並移除重複的後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.04.07.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "楊注「既知一，則務知二」「不可中道而廢」「知禮樂廣博，則於事可通」談的是求知與持續學習。「知禮樂」並未直接要求依禮而行，將此筆標成 social.ritual_propriety recommend，混淆學習內容與行為規範。",
+          "suggestion_zh": "刪除此筆的 social.ritual_propriety 立場，保留 knowledge.learning 與 self.diligence。"
+        },
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "「楊注只是逐句訓解，勸勉語氣輕」是整理者對文體與語氣的評量；注中「務知二」「不可中道而廢」沒有給出輕微或可選的強度線索，不能據註解形式判為 weak。",
+          "suggestion_zh": "strength.level 改為 unspecified，刪除據註解文體推定分量輕的說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.04.07.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.04.07.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.04.07.g",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「斬而齊，枉而順，不同而一。夫是之謂人倫」把上文有差等而能歸一的秩序稱為「人倫」，並未分別界定「尊卑等級」與「和諧」兩個概念各是什麼。僅因有「是之謂」便將 social.hierarchy、social.harmony 都標 define，超出了這兩個立場的直接證據。",
+          "suggestion_zh": "依上下文對這種人倫秩序的肯定，將相應立場改為 praise；若要保留界定讀法，應使所界定的概念準確對應「人倫」，並交代詮釋依據。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "xunzi.04.07",
+      "what_zh": "楊倞引《禮記》，將禮說成聖人治理人的七情、修十義所不可捨棄的依據。「捨禮何以治之」增加了禮之必要性的讀法，不只重述原文「以治情則利」的益處。目前僅有 int.xunzi.04.07.yang-liang.6 及 d 的 known_issues_zh，應另立楊倞引《禮記》的注釋讀法主張，與原文層分開。",
+      "quote": "《禮記》曰︰「聖人之所以治人七情，修十義，捨禮何以治之？」"
+    }
+  ],
+  "screening": []
+}

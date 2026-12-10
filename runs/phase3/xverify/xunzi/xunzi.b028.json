@@ -1,0 +1,150 @@
+{
+  "batch_id": "xunzi.b028",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b028.json",
+  "summary_zh": "逐條核對十二筆主張及十七段原文，五筆無問題、五筆有次要問題、兩筆有重大問題。重大問題為楊注「利生者」的受益方向轉述錯誤，以及原文主張混入譯文、注釋讀法卻標為直接證據；另漏一項榮辱之分作為各身分共同規範且不可改易的內容。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.18.26.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].support.status; claimed_consequences[1].support.status",
+          "severity": "minor",
+          "problem_zh": "後果把「作者」「學者」「非者」確定指為創立、學習、非難此說的人，但原句只有「故作者不祥，學者受其殃，非者有慶」。本筆註記也承認這是依上下文確定指涉，並記錄楊倞不同的指涉讀法；兩項後果仍標 explicit，未反映此解讀步驟。",
+          "suggestion_zh": "保留依上下文解作此說之作者、學者及非者的讀法，將相關 support.status 改為 interpretive；保留不同指涉的註記。"
+        },
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "「是非堯舜之過，朱象之罪也」是對本事分配罪責，並非界定某德或義務是什麼；justice.responsibility 的 define 不符合規範對 define 的限制。",
+          "suggestion_zh": "保留罪責概念，依對錯誤歸責的批評使用 condemn，並使主張及標籤清楚指向不當歸責。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.18.28.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle; claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則末句「這樣盜賊不偷不劫，農人商人都能以財貨相讓」與後果重複；「故盜不竊，賊不刺……而農賈皆能以貨財讓」是養民之道所產生的後果，已有專欄容納。",
+          "suggestion_zh": "原則保留聖王使民富厚知足而不過度，將盜賊止息、財貨相讓等集中放在 claimed_consequences。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「故盜不竊，賊不刺」在此說明聖王養民的治理後果，沒有另向偷盜者提出勸阻。將 property.theft 標成 discourage，容易把後果轉成另一項行為勸告。",
+          "suggestion_zh": "刪除本筆 property.theft 的 discourage，保留直接對應養民理想的 governance.benevolent_rule；偷盜止息保留在後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.18.28.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.18.29.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.18.30.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.18.30.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "major",
+          "problem_zh": "「背棄死者而苟且從生者取利」把利益的來源與受益者倒置。楊注說「背弃死者而苟取其利於生者」，同段另一注明確說「危害死者以利生者與此義同」，所批評的是犧牲死者而使生者得利，並非向生者攫取利益。",
+          "suggestion_zh": "改為「背棄死者，苟且使生者得利」或同義表述，並以「危害死者以利生者」補足注釋證據。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.18.34.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.18.34.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "原文是「不知其無益，則不知」及「不仁不知，辱莫大焉」，直接譴責不智；knowledge.wisdom 的 praise 把對缺失的負面評斷改成對智慧的正面讚揚。",
+          "suggestion_zh": "將 knowledge.wisdom 的立場改為 condemn，使其對應此處對不智的批評。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.18.36.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "「凡議必先立隆正」及「以聖王為師」提出議論與判是非的方法要求，不是在界定某項德性或義務的內涵；meta.moral_knowledge 使用 define 不如 require 貼切。",
+          "suggestion_zh": "保留 meta.moral_knowledge，改用 require，以對應先立標準、取法聖王的要求。"
+        },
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "原文以「凡議」及「凡言議期命是非」明示適用活動，population 也已寫「凡議者」，scope 卻把對象與條件全部標為未定。",
+          "suggestion_zh": "在 scope 寫明凡議論者及議論、期命、判是非時的範圍，並引用相應原句。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.18.37.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support.evidence[3]",
+          "severity": "minor",
+          "problem_zh": "原則列出被罵被侮、被揪被打、刑戮與綑縛等埶辱內容，但本項證據只引「是辱之由外至者也，夫是之謂埶辱」，沒有涵蓋那些具體行為。完整原文確有這些內容，屬引文範圍不足。",
+          "suggestion_zh": "將本項引文向前擴充，納入「詈侮捽搏，捶笞臏腳，斬斷枯磔，藉靡后縛」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.18.38.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.18.39.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh; principle.support; reading",
+          "severity": "major",
+          "problem_zh": "reading.basis 為 primary_text，原則卻把「詘容為己」的譯文讀法和楊倞讀法直接並列納入，support 又一概標成 primary_text／explicit。〔〕只能標示轉述補字，不能使譯文或注釋的解讀成為原文直接主張；本筆註記也已承認此語不明。",
+          "suggestion_zh": "將兩種外部讀法移出原文 principle，留在有來源區分的 known_issues_zh；原則保留原語或採審慎轉述並標 interpretive／contested。若要抽取楊倞新增的規範讀法，另建注釋讀法主張。"
+        },
+        {
+          "field": "scope; principle.statement_zh; population",
+          "severity": "minor",
+          "problem_zh": "原文對象是「二三子之善於子宋子者」，即在場贊同或喜好宋子的人；不能僅據此確定他們都是宋子的弟子。原則增加「弟子」、population.tags 限定 students，scope.addressees_zh 又留空。",
+          "suggestion_zh": "原則及範圍寫成「二三位贊同宋子的人」或保留原稱，填明對象；若無其他證據，不把他們限定為學生身分。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "xunzi.18.38",
+      "what_zh": "此榮辱之分是聖王所立之法、士大夫所循之道、官人所守及百姓風俗的依據，萬世不能改易。現有主張只保留君子小人的榮辱關係，將此句置於註記視為地位描述，未抽入它對各身分及後世的規範效力；應補入現有原則或另立一筆相應主張。",
+      "quote": "聖王以為法，士大夫以為道，官人以為守，百姓以成俗，萬世不能易也。"
+    }
+  ],
+  "screening": []
+}

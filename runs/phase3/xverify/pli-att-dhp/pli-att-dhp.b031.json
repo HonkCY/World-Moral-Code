@@ -1,0 +1,165 @@
+{
+  "batch_id": "pli-att-dhp.b031",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-att-dhp/pli-att-dhp.b031.json",
+  "summary_zh": "逐筆核對17筆主張及全部9段巴利原文；現有中文原則整體忠實，未發現方向顛倒、層級混入或捏造要素的重大錯誤。6筆有適用對象、分類或附屬理由與敘事後果的小問題；另有4項遺漏，包含未發露戒罪的業報示例，以及不善業範圍、忍耐與涅槃排序的注釋說明。",
+  "claims": [
+    {
+      "claim_id": "clm.pli-att.dhp.14.02.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications",
+          "severity": "minor",
+          "problem_zh": "已記錄佛陀不受這項學處約束，卻漏記本段用來說明此適用範圍的王園類比。原文以「attano uyyāne ambādīni khādantassa daṇḍo natthi, aññesaṃ atthi」對比國王與他人，再以「evaṃ mamapi」轉到佛陀與弟子；justifications 目前為空。",
+          "suggestion_zh": "加入 analogy 理由：如國王吃自己園中的果實不受罰、他人則受罰，佛陀以此說明自己與弟子對這項學處的不同適用情形；保持為本段的類比，不推廣成所有制定規則者皆獲豁免。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.02.p04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences; known_issues_zh",
+          "severity": "minor",
+          "problem_zh": "原文在勸說悅耳話後緊接「Manuññaṃ bhāsamānassa, garuṃ bhāraṃ udaddhari; Dhanañca naṃ alābhesi, tena cattamano ahū」，以故事中的負重、得財與歡喜支持勸勉。註記只因這些不是一般後果，就將全部後果排除，遺失了教導所附的敘事結果。",
+          "suggestion_zh": "可在 claimed_consequences 記錄「所引本生故事中，說悅耳話者的重擔得以載運，並獲財而歡喜」，明確限制於故事情境；不可改寫成說悅耳話必然得財的通則。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.02.p06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh",
+          "severity": "minor",
+          "problem_zh": "正文直接呼喚「aṅkura, dānaṃ nāma viceyya dātuṃ vaṭṭati」，但 addressees_zh 卻是 null。known_issues_zh 已承認是對安庫拉說的，結構化適用對象仍漏填。",
+          "suggestion_zh": "將直接受話者填為安庫拉（Aṅkura），保留目前關於一般布施陳述及推廣程度的註記。"
+        },
+        {
+          "field": "justifications",
+          "severity": "minor",
+          "problem_zh": "本段反覆用良田與劣田比擬受施者，例如「evaṃ taṃ sukhettesu vuttabījaṃ viya mahapphalaṃ hoti」；目前保留果報，卻未記錄這項明示的類比理由。",
+          "suggestion_zh": "加入 analogy：審擇受施者如選良田播種，受施者的持戒與德行影響布施的果；引本段散文及田地譬喻即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.02.p08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.02.p08.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh; population",
+          "severity": "minor",
+          "problem_zh": "addressees_zh 填入「此偈中的『樂出離寂靜』」，這是被解釋的語句而不是受話者或遵守者；population.zh 則正確指向正覺者，但 tags 的 adherents 只表示信徒，不能準確表示「sambuddhānaṃ」。",
+          "suggestion_zh": "將詞語在本偈中的適用限制移至 conditions_zh 或註記；addressees_zh 未明時填 null。population.zh 保留正覺者，沒有貼切標籤時可將 tags 留空。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.02.p08.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances",
+          "severity": "minor",
+          "problem_zh": "「Ekova seyyo puriso sapañño」明確比較一位能解言義的智者與千餘名無智者的優劣。中文已保留「仍較優」，但 claim_type 與 stance 只記為 virtue_or_character／praise，未呈現這項明示的排序。",
+          "suggestion_zh": "改為 value_ranking，knowledge.wisdom 的立場用 rank；保持比較限定於此偈所描述的能解言義與無智聚眾。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.03.p01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "原文以「ayaṃ rājā nāma」讚許六門不受境支配者，並以「rajjamāno bāloti vuccatī」將染著者評為愚者；這不是在界定執著是什麼。mind.attachment／define 把德性評價和人物定性誤標為定義，也未表達前半句的根門自制；檔內已有根門防護提案卻未在立場中使用。",
+          "suggestion_zh": "將 mind.attachment 的立場改為 condemn，並可加入 proposed:根門防護／praise，以呈現原則實際包含的負面與正面評價；勿將「稱為愚者」當成 define 的依據。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.03.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.04.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.dhp.14.05.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli-att.dhp.14.03.p01",
+      "what_zh": "漏掉犯戒未發露的業報示例：故事中的比丘把過失視為微小而未向其他比丘發露，臨終因戒不清淨而後悔，死後生為龍。這是本段藉具體過失及後果呈現的戒律警示；應保留敘事限定與解讀程度，不把它擴大成任何未懺罪者都必然生龍的普遍命令或果報律。",
+      "quote": "So ‘‘appamattakaṃ eta’’nti āpattiṃ adesetvā vīsati vassasahassāni araññe samaṇadhammaṃ katvāpi maraṇakāle erakapattena gīvāya gahito viya āpattiṃ desetukāmopi aññaṃ bhikkhuṃ apassamāno ‘‘aparisuddhaṃ me sīla’’nti uppannavippaṭisāro tato cavitvā ekarukkhadoṇikanāvappamāṇo nāgarājā hutvā nibbatti"
+    },
+    {
+      "segment_id": "pli-att.dhp.14.04",
+      "what_zh": "漏記注釋對「一切惡」的範圍界定：不作惡所指的是一切不善業（akusalakamma）。應記錄這項注釋讀法，與現有修善、淨心兩筆相區別，而非另將所注經偈當作原典主張重抽。",
+      "quote": "Tattha sabbapāpassāti sabbassa akusalakammassa."
+    },
+    {
+      "segment_id": "pli-att.dhp.14.04",
+      "what_zh": "漏記注釋對忍耐的界定與排序：此處的忍（khantī）是堪忍（titikkhā），在本教法中被列為最高的苦行。依注釋散文記錄這項價值排序，勿只重引被注釋的經偈。",
+      "quote": "Khantīti yā esā titikkhāsaṅkhātā khantī nāma, idaṃ imasmiṃ sāsane paramaṃ uttamaṃ tapo."
+    },
+    {
+      "segment_id": "pli-att.dhp.14.04",
+      "what_zh": "漏記注釋對涅槃最高之評價的歸屬說明：注釋把宣說涅槃最上的「諸佛」解為佛、辟支佛及隨覺者三類。可作此注釋社群的涅槃價值排序及說話者範圍讀法，勿僅重抽經偈本身。",
+      "quote": "Nibbānaṃ paramaṃ vadanti buddhāti buddhā ca paccekabuddhā ca anubuddhā cāti ime tayo buddhā nibbānaṃ uttamantī vadanti."
+    }
+  ],
+  "screening": []
+}

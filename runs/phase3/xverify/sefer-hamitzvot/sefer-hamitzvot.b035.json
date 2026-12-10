@@ -1,0 +1,165 @@
+{
+  "batch_id": "sefer-hamitzvot.b035",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/sefer-hamitzvot/sefer-hamitzvot.b035.json",
+  "summary_zh": "逐筆核對 21 筆主張並檢查全部 18 段；主要禁令、適用條件與刑罰大致忠實，未見須另立的重要遺漏主張，篩選亦無問題。發現 3 筆立場方向錯誤，以及 4 筆概念範圍、理由保留或主類型與標籤不完整的輕微問題；其餘 14 筆可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg196.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "consumption.fasting 的概念是禁食，卻標為 prohibit，將方向編成禁止禁食。希伯來文「שהזהירנו מאכול בצום כפור」禁止的是贖罪日進食，中文原則也如此，兩者均與此立場方向相反。",
+          "suggestion_zh": "將 consumption.fasting 的立場改為 require；若要保留 prohibit，應另提「贖罪日進食」這個具體行為概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg197.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg198.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg199.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg199.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg199.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg200.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg201.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg202.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "只標 consumption.alcohol 未充分反映本條的禁限範圍。引文「כל משרת ענבים לא ישתה」及「משרת הוא לאסור טעם כעיקר」涉及葡萄浸液與葡萄的味道，不只酒精飲品；中文原則已保留這個較廣的範圍。",
+          "suggestion_zh": "保留酒類的 prohibit，另加 consumption.dietary_laws 的 prohibit，表達葡萄成分及其味道的飲用禁限。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg203.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg204.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg205.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg206.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "known_issues_zh / justifications",
+          "severity": "minor",
+          "problem_zh": "本筆保留酒與醋不分計兩次的結論，卻未保留同段給出的理由：「שהחומץ אמנם נאסר כי שרש איסורו לא יסתלק ממנו בהפסדו」，即酒即使變質為醋，原有禁制也不因此消失。這是文本對醋仍受禁的明確說明。",
+          "suggestion_zh": "在本筆備註保留此理由，或將它連同本段引文附到 neg202.a 的 justifications，並將 neg206 加入該筆 segment_ids；不必另立一條禁令。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg207.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "worship.purity 在概念清單中是宗教潔淨，標為 prohibit 會把立場方向編成禁止潔淨。希伯來文「הזהיר הנזיר מלהטמא למת」禁止的是因死者染上不潔，並非禁止潔淨。",
+          "suggestion_zh": "若使用 worship.purity，立場應表達 require，並由原則及範圍限定為避免屍體不潔；若保留 prohibit，應提出「因死者染上不潔」的具體行為概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg208.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "worship.purity 搭配 prohibit 把宗教潔淨標成被禁止的對象。希伯來文「הזהיר הנזיר מלהכנס באהל המת」所禁止的是拿細耳人進入有死者的帳幕，並非宗教潔淨；現有概念與立場組合沒有正確表達這個方向。",
+          "suggestion_zh": "提出「進入有死者的帳幕」的具體概念並標 prohibit；如另保留 worship.purity，應以 require 表達避免該種不潔的要求。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg209.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg210.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg211.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg212.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "本條以「הזהירנו מבצור עוללות הכרם בשעת בצירתו」制定採收禁令，並說「וזה גם כן ניתק לעשה」；現有 action_obligation 與唯一的 generosity.poor require 只凸顯留給窮人的積極一面，未在分類中呈現主要禁令。中文原則本身已保留禁止採收，故屬分類不完整。",
+          "suggestion_zh": "主類型改為 action_prohibition，保留 generosity.poor require，另加針對採收應留貧葡萄串的 prohibit 概念；可擴充本批「收取留貧作物」提案的定義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg212.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg213.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "「הזהיר שלא לקבץ הגרעינים שיפלו בכרם בשעת בצירה」直接禁止收集採收時掉落的葡萄粒；現有 action_obligation 與唯一的 generosity.poor require 未在分類中反映此禁令。中文已正確寫出不得收集，問題限於類型及標籤的側重。",
+          "suggestion_zh": "主類型改為 action_prohibition，保留留貧的 require，另加針對收取落地葡萄粒的 prohibit 概念，與 neg210、neg211 的處理一致。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

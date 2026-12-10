@@ -1,0 +1,146 @@
+{
+  "batch_id": "zhongyong.b005",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/zhongyong/zhongyong.b005.json",
+  "summary_zh": "原文的預備、明善誠身、誠與誠之及用功不輟大致均有覆蓋，段落篩選正確。主要問題是朱熹讀法的說話者誤署孔子、五項工夫未拆分，以及「有弗學」的分歧讀法被標為直接明示；另有三項改變規範內容的注釋讀法未另立主張。",
+  "claims": [
+    {
+      "claim_id": "clm.zhongyong.20.p03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "原則已完整陳述「凡事豫則立，不豫則廢」及言、事、行、道預定的後果，兩項 claimed_consequences 又逐項重述；抽取規約第 4.1 節明列已寫入原則的同一後果不應重複充作後果欄。",
+          "suggestion_zh": "將原則改為事先預備的建議並標明解讀性，後果保留於 claimed_consequences；或保留目前條件句原則，刪除重複的後果欄。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act.speaker_zh",
+          "severity": "major",
+          "problem_zh": "本筆依據朱熹注「此承上文，言凡事皆欲先立乎誠」而成立，reading.basis 也是 interpretation，但說話者卻寫成「孔子（《中庸》所引，答魯哀公問政）」，把注釋者新增的規範歸給孔子。",
+          "suggestion_zh": "改為「朱熹」，保留 mode = commentary。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「豫，素定也」是詞義訓解；以 proposed:事前預備 搭配 define，將訓詁當成德目或義務的界定，不符合 define 的限定用法。本筆新增的規範重點是「先立乎誠」。",
+          "suggestion_zh": "刪除此 define 立場，保留 self.sincerity 的適當立場；若需保存豫的訓義，留於原則或詮釋紀錄。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆列四個立場，超出本次規約所定每筆 1–3 個；known_issues_zh 所稱「四個立場已達上限」也與本次規約不符。",
+          "suggestion_zh": "依這一前提鏈的核心內容保留至多三個立場，並修正上限說明；不可為容納標籤而隨意拆散論證鏈。"
+        },
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「在下位不獲乎上，民不可得而治矣」已逐義寫入 principle，又原樣寫入 claimed_consequences，構成規約第 4.1 節所說的原則重述。",
+          "suggestion_zh": "調整原則與後果的分工，讓這一後果只表達一次。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "原文「誠者不勉而中，不思而得，從容中道，聖人也」描述誠者及聖人，沒有要求效法。self.exemplar 的概念說明明確排除僅描述理想人格而未勸人效法的句子；此處也不是在界定某項效法義務。",
+          "suggestion_zh": "移除 self.exemplar / define，保留 self.sincerity；如需第二概念，可依「從容中道」考慮 self.mean 的適當立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle / splitting",
+          "severity": "major",
+          "problem_zh": "「博學之，審問之，慎思之，明辨之，篤行之」分別提出學、問、思、辨、行五項可獨立辨認的工夫，目前合成一筆，無法逐項表達各自的規範對象與立場。原文未將它們界定為不可分的單一規則；朱注引程子的整體要求須另依注釋處理。",
+          "suggestion_zh": "依清單拆分規則分別建立五筆主張，可用共同註記說明它們緊接「擇善而固執之」。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "self.integrity 指言行一致、表裡如一或守操；「篤行」只要求篤實地實踐，並未比較言與行、表與裡或處境變化。known_issues_zh 所稱取近似概念不能提供文本依據；此外本筆四個立場超出 1–3 個的限制。",
+          "suggestion_zh": "拆分後為各項選擇有直接依據的概念；篤行若無貼切既有概念，使用附定義的 proposed 概念，不硬套 self.integrity。"
+        },
+        {
+          "field": "principle.support.status",
+          "severity": "minor",
+          "problem_zh": "原則補出「〔誠之的方法是〕」，但其證據只引五項工夫，known_issues_zh 也承認原文沒有明說這一關係。補出的關係雖合理，仍不宜連同整項標成 explicit。",
+          "suggestion_zh": "若保留這個關係，標為 interpretive 並補引前句；或只轉述五項工夫，把與誠之的關係留在解讀註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / principle.support.status / interpretation_status",
+          "severity": "major",
+          "problem_zh": "「有弗學，學之弗能弗措也」有不同讀法：可理解為可以不學，既學則未能不止；本批朱注正說「不為則已，為則必要其成」。目前改寫為「有沒學的〔就去學〕」，加入應補做未學之事的要求。known_issues_zh 已承認句讀與語意有分歧，卻仍把原則標成 explicit，整筆只標 reasonable_interpretation，未呈現 contested，也未說明另一讀法對適用條件的影響。",
+          "suggestion_zh": "對「有弗學」及相應的問、思、辨、行標明 contested 並列出另一合理讀法，保留無爭議的既行則求成、加倍用功及其後果；朱熹「不為則已」的條件性讀法如另立主張，須用注釋層與朱熹說話者。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhongyong.20.p03.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "minor",
+          "problem_zh": "同一項 direction = if_followed 同時包含「德勝氣質」而愚明柔強，以及「不能勝之」而愚不能明、柔不能立兩種相反條件；後半的後果並非遵循本規範所產生。",
+          "suggestion_zh": "拆為條件清楚的兩項後果，或以 unspecified 並完整保留各自條件，避免一律歸為 if_followed。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「君子所以學者，為能變化氣質而已」說明學習的目的，未直接界定修身這一德目或義務是什麼。以 self.cultivation / define 表達目的，超出 define 的限定用法。",
+          "suggestion_zh": "保留學以變化氣質的內容，依本筆勸修與譴責自棄的語氣調整立場，不以 define 代替目的陳述。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "zhongyong.20.p03",
+      "what_zh": "朱熹為未能自然知行者另加條件與工夫的前提關係：未能不思而得者必先擇善以明善，未能不勉而中者必固執以誠身。e 的 known_issues_zh 雖提及，卻稱與原文一致，未依規約把新增的條件、理由與結果建立為注釋讀法。",
+      "quote": "故未能不思而得，則必擇善，然後可以明善；未能不勉而中，則必固執，然後可以誠身，此則所謂人之道也。"
+    },
+    {
+      "segment_id": "zhongyong.20.p03",
+      "what_zh": "朱熹把學、問、思、辨配為擇善成知，把篤行配為固執成仁，新增了原文未明說的工夫與德性關係；目前沒有這項注釋讀法及其理由或後果。",
+      "quote": "學、問、思、辨，所以擇善而為知，學而知也。篤行，所以固執而為仁，利而行也。"
+    },
+    {
+      "segment_id": "zhongyong.20.p03",
+      "what_zh": "朱注引程子明定學、問、思、辨、行五者缺一便不算學，新增五者不可偏廢的整體要求。f 只將它放在 known_issues_zh，未建立以「朱熹（引程子）」為說話者的注釋主張。",
+      "quote": "程子曰：「五者廢其一，非學也。」"
+    }
+  ],
+  "screening": []
+}

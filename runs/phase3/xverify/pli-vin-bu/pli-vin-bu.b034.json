@@ -1,0 +1,112 @@
+{
+  "batch_id": "pli-vin-bu.b034",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b034.json",
+  "summary_zh": "已逐筆核對九筆主張，並檢查十九段的規範內容；主要禁令、捨出後處理及不犯條款均有涵蓋，未見重大誤讀或重要主張漏抽。問題主要是程序的立場標籤、適用範圍的證據標示，以及少量定義或引文支持不完整；段落篩選無須更改。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.np18.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np18.analysis.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2].stance",
+          "severity": "minor",
+          "problem_zh": "將 monastic.sangha_procedures 標成 define 不貼切。原文「rūpiyachaḍḍako sammannitabbo」是在要求選任棄金錢人，並規定任命程序，並非界定某德或某義務是什麼。",
+          "suggestion_zh": "將此項立場改為 require，與 action_obligation 及程序中的命令相符。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np18.analysis.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "適用對象已填為受選任的棄金錢比丘，卻以 undetermined 和空證據標示整個 scope。原文「Tena sammatena bhikkhunā animittaṁ katvā pātetabbaṁ.」直接指出受選任比丘是義務主體，對象並非無法判定。",
+          "suggestion_zh": "為 scope 補引該句，將 support 標成 primary_text／explicit；conditions_zh 可繼續保留 null。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np19.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "rūpiya 的範圍只轉述通用錢幣，漏了語釋「satthuvaṇṇo kahāpaṇo, lohamāsako, dārumāsako, jatumāsako ye vohāraṁ gacchanti.」開頭的 satthuvaṇṇo。本批捨墮十八已將其譯為「導師之色」的金；此處遺漏會使金錢交易的材料範圍不完整，也使前面的成飾、成塊分類缺少連結。",
+          "suggestion_zh": "補上 rūpiya 包含 satthuvaṇṇo 所指之金及所列通用錢幣，並補引該定義；對該術語的保留可沿用捨墮十八的註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np19.analysis-p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "scope 已明列受選任為棄金錢人的比丘，support 卻為 undetermined、無證據。原文「Tena sammatena bhikkhunā animittaṁ katvā pātetabbaṁ.」直接支持此對象。",
+          "suggestion_zh": "補引該句並將 scope.support 改為 primary_text／explicit，保留沒有另述條件的 null。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np20.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.support",
+          "severity": "minor",
+          "problem_zh": "原則末尾「然後懺悔」符合本批其他捨墮戒的程序，但捨墮二十本段以「…pe…」縮略程序，可見文字及所附引文只有捨出與返還的片段，沒有直接出現「Nissajjitvā āpatti desetabbā」。因此整段一律標 explicit，未區分可見文字與依縮略格式還原的部分。",
+          "suggestion_zh": "保留可直接核對的禁令與捨出規定；若保留懺悔次序，註明此處程序省略，並以 interpretive 標示其還原依據，或移至 known_issues_zh 說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np21.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "已說超過最大、低於最小者不算鉢，卻未保留決定大、中、小的容量條件。原文分別規定「aḍḍhāḷhakodanaṁ」、「nāḷikodanaṁ」、「patthodanaṁ」，並各加「catubhāgaṁ khādanaṁ tadupiyaṁ byañjanaṁ」；只有大小名稱，讀者仍無法知道本戒的鉢尺寸邊界。",
+          "suggestion_zh": "在 scope 或 known_issues_zh 簡要補列三等鉢的原文容量及附帶食物條件；不確定古代單位的現代換算時，保留原文單位即可。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np21.analysis.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "適用對象填了僧團、多位或一位受捨比丘，scope 卻標成 undetermined 且無證據。原文分別說「saṅgho imaṁ pattaṁ itthannāmassa bhikkhuno dadeyyā」、「āyasmantā imaṁ pattaṁ itthannāmassa bhikkhuno dadeyyun」及「imaṁ pattaṁ āyasmato dammī」，對象有直接依據。",
+          "suggestion_zh": "補引三種返還程序的相關語句並將 scope.support 改為 primary_text／explicit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.np19.analysis-p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2].stance",
+          "severity": "minor",
+          "problem_zh": "monastic.sangha_procedures 使用 define，但「rūpiyachaḍḍako sammannitabbo」是在要求僧團任命具資格者，後文再規定任命程序，並非德目或義務的定義。",
+          "suggestion_zh": "將此項立場改為 require，與這筆程序義務的內容一致。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}
