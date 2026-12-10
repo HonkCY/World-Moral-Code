@@ -1,0 +1,1164 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "genesis",
+ "claims": {
+  "clm.genesis.01.24-31.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「管轄、制伏」未談及對待動物或環境的方式，nature.animal_treatment／environment 的 require 是推論。",
+     "suggestion_zh": "改為 proposed 概念（如人對受造物的統治），或在 known_issues 註明概念對應是近似。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.02.04-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只給「吃的那天必定死」的後果，沒有傳統分類名。",
+     "suggestion_zh": "改 unspecified，把分量留給後果欄。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified；「必定死」已在後果欄。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.02.18-25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "2:24 是敘述者的說明（「因此」），不是命令；constitutive_rule 與 define 立場稍強。",
+     "suggestion_zh": "claim_type 改 virtue_or_character 並在 known_issues 說明這是描述性的。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 constitutive_rule 改 virtue_or_character；known_issues 已說明原文不是命令句。define 立場保留（2:24 說明夫妻「成為一體」是什麼）。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.03.01-15.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "claim_type 為 action_prohibition、strength strong，但本段是神對蛇的宣判敘事，沒有對人的禁令；principle 把女人的說法（蛇欺騙了我）當成既定事實。",
+     "suggestion_zh": "改為描述性類型，stance 用 condemn 之外更保守的設定或刪去 speech.deception，並註明「蛇欺騙」是女人的話。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_prohibition 改 other，strength 改 unspecified，標題改為「蛇因所做的事受咒詛」；principle 原本就寫「女人說蛇欺騙了她」，已歸屬於女人，未改。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.deception condemn 在神的宣判中沒有字面依據，神只說「因為你做了這事」。",
+     "suggestion_zh": "刪除或標明為推論。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.deception condemn，改為 proposed:誘使他人違背神命 condemn，並在 known_issues 註明這是對「這事」的推論。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.03.16-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type action_obligation、strength strong 偏強：本段是對違命後果的宣告，原禁令已在 2:17 抽出。",
+     "suggestion_zh": "改 ideal_or_exhortation 或描述性類型，strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_obligation 改 other，strength 改 unspecified；立場 proposed:遵從神的命令 保留（本段以違命受罰表明遵命；禁令本身見 clm.genesis.02.04-17.a）。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.04.01-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文沒有說神為何看重亞伯、不看重該隱，worship.sacrifice praise 讀入了對獻祭本身的讚許。",
+     "suggestion_zh": "stance 保守處理並在 known_issues 說明原文未給理由。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。known_issues 已說明原文未給看重的理由。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.04.01-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.autonomy require 與 mind.anger discourage 沒有字面依據：神只問「為什麼發怒」並說轄制罪。",
+     "suggestion_zh": "改用 proposed 概念（如制伏罪的傾向），刪去 mind.anger 或降為間接。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 mind.anger discourage（神只問「為什麼發怒」）；self.autonomy（自律）保留為「轄制它」的近似對應，並在 known_issues 註明。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.04.01-14.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "claim_type action_prohibition、strength strong 偏強：本段為殺人後的審問與咒詛，沒有明示的禁令。",
+     "suggestion_zh": "改為描述性類型，strength unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_prohibition 改 virtue_or_character（立場 condemn 不變），strength 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.04.15-26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這是神對該隱的保護性宣告，不是對一般人的命令；claim_type、strength strong 與 rule_formulation 偏強。",
+     "suggestion_zh": "改 mode 為 direct_teaching 之外的敘事類，strength unspecified，scope 註明只涉及該隱。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "mode 由 rule_formulation 改 narrative_character_speech，strength 改 unspecified，scope 與 population 限定為只涉及該隱，interpretation_status 改 reasonable_interpretation；claim_type 保留 action_prohibition，因原文確實以七倍報復禁止殺該隱，只是限於該隱。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.05.21-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar praise 在原文只說「與神同行」「神把他取去」，沒有明示的讚揚。",
+     "suggestion_zh": "保留 worship.devotion，exemplar 刪除或說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依 ▸ 邊界說明刪去 self.exemplar praise，保留 worship.devotion。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.06.05-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength strong 非文本所給。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.06.13-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "action_prohibition、strength strong：神只說地因暴力而遍滿並要毀滅，未有禁令。",
+     "suggestion_zh": "改 virtue_or_character，立場 condemn，strength unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_prohibition 改 virtue_or_character（立場已是 condemn），strength 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.08.15-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說耶和華聞到香氣，沒有明說獻祭被稱許為應有的行為，worship.sacrifice praise 偏強。",
+     "suggestion_zh": "降為敘述，或在 known_issues 註明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。known_issues 已註明原文沒有明說稱許。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.09.01-07.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength strong 非文本所給；population 與 scope 稍不一致（all_people 對挪亞父子）。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified；population all_people 與 scope「規定本身以凡使人流血的為對象」一致，未改。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.09.01-07.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此為陳述讀法（不是交給人執行的命令），claim_type action_prohibition 與 prohibit 立場和讀法本身矛盾。",
+     "suggestion_zh": "claim_type 改 other／描述性，stance 改 condemn 或 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_prohibition 改 virtue_or_character，立場 prohibit 改 condemn，mode 由 rule_formulation 改 direct_teaching，strength 改 unspecified，與陳述讀法一致。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.09.18-29.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文沒有說含的行為是錯的，也沒有命令子女遮蓋父親；principle 把含、閃、雅弗的行為立為義務，且 claim_type action_obligation、stance family.filial_piety／sexuality.modesty require 都不是原文說的。",
+     "suggestion_zh": "改為描述性主張，或只抽挪亞對迦南的咒詛，去掉義務化的 stance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_obligation 改 other，刪去 family.filial_piety require 與 sexuality.modesty require，改為 proposed:遮蓋父親的赤身 praise（known_issues 註明是由挪亞的話推出），標題、scope、population 改為敘事描述。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "咒詛的對象是含的兒子迦南，不是含；把它標為 if_violated 後果歸屬有誤。",
+     "suggestion_zh": "改寫為挪亞的咒詛與祝福，註明受咒詛者是迦南。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩條後果的 direction 改 unspecified，並改寫為挪亞的咒詛與祝福，明寫受咒詛者是含的兒子迦南。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.12.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "耶和華對亞伯蘭的直接命令，mode 標 narrative_example 不精確；許諾與命令的連結為 interpretive。",
+     "suggestion_zh": "mode 改 direct_teaching 或 dialogue_answer。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mode 由 narrative_example 改 direct_teaching；許諾與命令的連結本來就標 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.12.10-20.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "sexuality.adultery prohibit、claim_type action_prohibition：原文沒有說法老取撒萊為錯，法老是被欺騙，耶和華擊打的理由也沒有說明；這是把後世禁令讀入。",
+     "suggestion_zh": "改為描述性主張，刪去 adultery 立場或標 proposed，並在 known_issues 說明原文未給擊打的原因。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_prohibition 改 other，刪去 sexuality.adultery prohibit，改為 proposed:取他人之妻 condemn ，strength 改 unspecified，後果 direction 改 unspecified，known_issues 說明原文未給擊打的原因。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.12.10-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這是法老的質問（人物的話），claim_type action_prohibition 偏強；敘事沒有證實或評價這個立場。",
+     "suggestion_zh": "改為描述性類型，並在 known_issues 說明推廣程度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 action_prohibition 改 virtue_or_character；known_issues 已說明責備出自法老、敘事沒有評價。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.13.01-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把「不要爭執」與「讓羅得先選」合在一起。",
+     "suggestion_zh": "可拆成兩筆或註明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「讓羅得先選」是亞伯蘭在同一段話中為避免相爭提出的作法（「我們分開吧」），不是另一個獨立原則；拆開會把手段當原則。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.14.13-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_acquisition discourage 沒有字面依據：亞伯蘭只是自己起誓不取。",
+     "suggestion_zh": "改為 voluntary 誓約概念或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.15.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「別怕」是安慰，mind.fear discourage 偏強。",
+     "suggestion_zh": "改 proposed 或在 known_issues 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文 אַל־תִּירָא 字面就是「不要懼怕」，mind.fear 有字面依據；discourage 已是最溫和的否定立場，known_issues 已註明這是對亞伯蘭個人的安慰。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.16.07-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.hierarchy require 偏廣：使者只對夏甲說這句話，原文沒有談一般的主僕秩序。",
+     "suggestion_zh": "降為 proposed 或在 scope 限定夏甲。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「回到你的女主人那裡，在她手下降服」字面就是主僕間的服從，social.hierarchy 有依據；scope、population 與 known_issues 都已限定夏甲並說明沒有推廣。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.17.01-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "17:2「我要立我的約」是緊接在吩咐之後的應許，原文並未寫成「若行走完全，則立約」；標為 if_followed 的條件關係是讀入的。",
+     "suggestion_zh": "改為 unspecified，或移入 known_issues_zh 說明兩種讀法。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "希伯來文命令式後接 וְ＋願望式（וְאֶתְּנָה）是常見的目的／結果句式，條件讀法有文法依據；此後果已標 contested 並以「〔一種讀法：〕」開頭，note_zh 也寫明另一讀法（獨立應許）與 WEB 的處理，已符合「寫出兩種讀法」的要求。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.18.01-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "經文對亞伯拉罕的款待沒有任何評價，stance 標 praise 並以 narrative_example 呈現，是整理者讀入的評價。",
+     "suggestion_zh": "降低為只描述的立場，或在 known_issues_zh 明說經文未表態；principle 不必再以〔整理者讀法〕補評價。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（principle 已以〔整理者讀法〕標示、support 為 interpretive，note_zh 已寫明經文未表態。）"
+     }
+    }
+   ]
+  },
+  "clm.genesis.18.09-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "18:19 是耶和華說明祂『認識』亞伯拉罕的目的，並非對亞伯拉罕或其子孫下命令；標 action_obligation 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation，或在 principle 標明是目的子句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "18:19 是說明「認識」亞伯拉罕之目的的子句，類型改為 ideal_or_exhortation；principle 原已寫成目的句。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.18.22-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『審判全地的那一位，豈能不行公正？』是反問句收束語，依規範 4.1 第 2 點不應作為理由。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "反問句「審判全地的那一位豈能不行公正」已在 principle，從 justifications 刪去，並在 known_issues_zh 說明。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "『那樣會使義人和惡人的遭遇一樣』只是重述主張內容（18:25），不是獨立理由。",
+     "suggestion_zh": "刪除或併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「使義人和惡人遭遇一樣」是主張內容本身，從 justifications 刪去。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.19.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把 19:1-3 的敘事（迎接、設宴）與 19:8 的話合成一筆，stance 標 hospitality require；羅得實際的話只是『不可對這些人做什麼，因他們來到我屋簷下』。claim_type 應偏向保護客人的禁止。",
+     "suggestion_zh": "principle 以 19:8 的話為主，迎客敘事縮為背景；考慮改 action_prohibition。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "principle 改以 19:8 羅得的話為主（加入 19:6 出去關門），迎客設宴縮為背景。類型保留 action_obligation：規範內容是主人保護屋簷下客人的責任（以 hospitality require 表示），羅得對群眾的禁止語是這個責任的表現；改成 action_prohibition 會需要找「加害客人」的概念，原文只說「什麼都不可做」，沒有更貼切的對應。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.19.01-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "19:13 說毀城是因『呼聲甚大』，並未把毀城連結到這次圍屋事件；將其列為本行為的後果是原文沒有說出的因果連結。",
+     "suggestion_zh": "改在 known_issues_zh 說明，或標為城市整體的罪的後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "毀城後果刪去，改寫進 known_issues_zh（城的呼聲與罪整體，19:13、19:24–25、18:20）；segment_ids 只留 19:1–11。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "known_issues_zh 說不取任何讀法，stance 卻標 sexuality.misconduct condemn，互相矛盾。",
+     "suggestion_zh": "改用較中性的概念，或去掉性方面的立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（群眾要求「認識」客人在字面上是性的要求，是否保留 sexuality.misconduct 需斟酌。）"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本沒有給出強度線索，標 strong 是整理者的感覺。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "18:20 的「罪甚重」是說整座城，不是本行為的強度線索；改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.20.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "使婦人不能生育（20:18）在神說話之前已發生，且 20:6 說亞比米勒沒有碰她；標 if_violated 與『神攔阻他犯罪』不一致。",
+     "suggestion_zh": "改為 unspecified 並在 known_issues_zh 說明時序。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "不能生育一項方向改為 unspecified，note_zh 與 known_issues_zh 說明 20:18 的時序與「因撒拉的緣故」。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.20.01-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility 標 define，但經文沒有界定責任的概念；原文只是命令歸還並說明不歸還的後果。",
+     "suggestion_zh": "刪去 define 立場或改用較貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 justice.responsibility define，保留 repair.correcting_faults require。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.20.08-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "亞比米勒只說『你做了不該做的事』，把這件事指為『隱瞞妻子身分』並標 speech.deception 是由上下文推出；標 direct_textual_claim 與 explicit 偏強。",
+     "suggestion_zh": "改為 reasonable_interpretation／interpretive，並在 known_issues_zh 說明所指行為是根據 20:2、20:9 的上下文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "interpretation_status 改為 reasonable_interpretation，principle support 改為 interpretive；known_issues_zh 說明所指行為依 20:2、20:9–10 上下文推定。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.21.22-34.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本沒有給強度標籤，標 strong 是整理者的推測。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "起誓是約定方式，不是文本給的分量；強度改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 含『不欺騙』與起誓，stances 卻只有 gratitude、loyalty，沒有對應的欺騙或誓約概念。",
+     "suggestion_zh": "加入貼切的誓約或不欺概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（אִם־תִּשְׁקֹר 對應 speech.deception 或 speech.oaths 何者較貼切需斟酌。）"
+     }
+    }
+   ]
+  },
+  "clm.genesis.25.27-34.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "經文只說以掃『輕看』長子名分，並未比較兩者高下；依規範 4.1 第 4 點，value_ranking／rank 只用於原文真的比較高下時。",
+     "suggestion_zh": "改為 virtue_or_character，立場用 condemn（或 discourage），並保留 known_issues_zh 的說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character，立場改為 property.inheritance condemn，known_issues_zh 改寫說明經文沒有比較高下。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.26.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 與 praise 是從「亞伯拉罕聽從」推出的概念，原文只是賜福的理由，沒有讚揚敬拜。",
+     "suggestion_zh": "拿掉 worship.devotion，或只保留 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 worship.devotion，保留 proposed:遵行神的命令。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.26.01-11.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "major",
+     "problem_zh": "亞比米勒只問「為何說她是妹妹」並指出險些招來罪責（אָשָׁם）；原文沒有說謊的字眼，主張類型 action_prohibition 與 speech.lying condemn 是整理者加入的。",
+     "suggestion_zh": "改為描述性類型，stances 改為 sexuality.adultery（若保留）並降強度；移除 speech.lying condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 other；刪 speech.lying condemn；sexuality.adultery condemn 保留（亞比米勒明說險些有人與有夫之婦同寢而招罪責）；強度本已 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.26.01-11.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「觸碰」未必指通姦；sexuality.adultery prohibit 超出文字，且處死是亞比米勒個人命令的後果，claimed_consequences 與原則重複。",
+     "suggestion_zh": "移除 sexuality.adultery；後果欄不重述原則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 sexuality.adultery；原則改寫為「不可觸碰」本身，處死只留在後果欄。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.26.23-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "principle 混入設宴、送走等敘事；war.peacemaking require 沒有字面依據。",
+     "suggestion_zh": "原則只寫「不加害」之約與互相起誓；去掉 peacemaking。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留不加害之約與互相起誓，刪設宴與送行；刪 war.peacemaking。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.28.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "28:8 是敘事者說以掃看出迦南女子不合以撒的意，並非以撒下令的理由；放進 justifications 等於替命令補理由。",
+     "suggestion_zh": "移到 known_issues_zh，不列為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "28:8 移出 justifications，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.29.21-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "雅各的責問是事後抱怨，不是禁令；speech.promises require 沒有文字依據（known_issues 自己承認是推論）。",
+     "suggestion_zh": "類型改為較弱者，移除 speech.promises。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 other；刪 speech.promises。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.29.21-30.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同一筆同時 prohibit family.siblings 與 require social.custom，方向矛盾且概念是套用；這是拉班的說法，文本未採納。",
+     "suggestion_zh": "只留一個貼切的立場，或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "只留 social.custom require，刪 family.siblings；類型改 other，因為這是拉班陳述的當地做法。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.31.01-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "雅各對妻子的陳述（欺騙、改工價）不是禁令，action_prohibition 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或描述性類型，立場 condemn 可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 other，condemn 保留。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.31.14-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "姊妹的怨言並非禁令，且「賣了她們」是整理者推論，action_prohibition 偏強。",
+     "suggestion_zh": "降低類型強度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 other。「賣了我們」是原文字面（מְכָרָנוּ），不是推論，所以保留；推論的只有它指什麼，已寫在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.31.14-24.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion require 超出「凡神吩咐你的都去做」，這是對雅各個人處境的回應。",
+     "suggestion_zh": "去掉 worship.devotion。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 worship.devotion。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.31.25-35.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "拉班的責備不是禁令；欺騙是他的指控，雅各另有說明（31:31）。",
+     "suggestion_zh": "降低類型強度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 other；雅各的申辯（31:31）已寫在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.31.36-42.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/principle",
+     "severity": "minor",
+     "problem_zh": "principle 是申辯的敘述，沒有規範性陳述；work.diligence praise 是整理者讀入，work.professional_duty define 沒有依據。",
+     "suggestion_zh": "改為較保守的類型，移除 define。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪 work.professional_duty define。work.diligence praise 保留：雅各說神看見他「手中的勞碌」（יְגִיעַ כַּפַּי）而作了判斷；這點已在 known_issues_zh 說明。類型本來就是 virtue_or_character。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.34.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 沒有文本給的分量標記，應為 unspecified；principle 混入事件敘述。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "經文自己給了分量：稱這件事為「在以色列中的醜事」（נְבָלָה），又說「這樣的事不當做」（וְכֵן לֹא יֵעָשֶׂה），所以 strong 有文本依據，不是憑感覺給的。原則裡的事件描述是被譴責的行為本身，必須保留。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.34.13-17.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "proposed:族外通婚 prohibit 與原文矛盾：兄弟們同一段話提出割禮後彼此通婚（34:16），不能嫁的只是「未受割禮的人」。",
+     "suggestion_zh": "改為「不嫁予未受割禮者」之類的標籤，勿標為族外通婚禁止。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:與未受割禮者通婚 prohibit，並更新 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.34.18-31.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "雅各只就後果（可憎惡、被攻擊）責備；relationships.retaliation condemn 是讀入的，known_issues 也承認他沒有評論殺人本身。",
+     "suggestion_zh": "移除 retaliation condemn；若要標示可用較中性的立場，或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 relationships.retaliation condemn，改用 proposed:連累家族 condemn（雅各只就後果責備）；類型改 other。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.34.18-31.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "反問句為報復辯護，relationships.retaliation permit 是從反問推出；claim_type other。",
+     "suggestion_zh": "permit 改為較保守的標示並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 relationships.retaliation permit，只留 sexuality.misconduct condemn，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "genesis.26.01-11",
+    "what_zh": "耶和華吩咐以撒不要下埃及、要住在所指示的地。為個人的神聖命令，屬針對以撒的指示。",
+    "quote": "Don’t go down into Egypt. Live in the land I will tell you about.",
+    "batch": "genesis.b003"
+   },
+   {
+    "segment_id": "genesis.31.14-24",
+    "what_zh": "神在夢中警告拉班不可對雅各說好說歹（對特定人的禁令）。",
+    "quote": "Be careful that you don’t speak to Jacob either good or bad.",
+    "batch": "genesis.b003"
+   },
+   {
+    "segment_id": "genesis.31.01-13",
+    "what_zh": "神吩咐雅各離開這地、回到出生之地（個人命令；拉結利亞在31:16 回應）。",
+    "quote": "Now arise, get out from this land, and return to the land of your birth.",
+    "batch": "genesis.b003"
+   }
+  ],
+  "clm.genesis.35.09-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「一國和多國……君王要從他而出」是神的應許，並非遵守或違反「要繁衍增多」的後果。",
+     "suggestion_zh": "改放 known_issues_zh，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「一國和多國……君王要從你而出」是並列的應許，不是遵行的後果；移出 claimed_consequences，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.37.25-36.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則句併入「把他賣給以實瑪利人」的提議，但這不是規範，而本主張標題與立場是禁止殺人；賣人被混進原則。",
+     "suggestion_zh": "原則只寫不殺兄弟、不親手害他及其理由；賣人提議留在 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留「殺兄弟有何益、不要親手害他，因他是骨肉」；賣給以實瑪利人的提議改寫在 known_issues_zh（附原文）。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.38.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 並無文本給的分量，只有耶和華使俄南死的敘述。",
+     "suggestion_zh": "改 unspecified，後果已另列。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文沒有給義務分級，強度改為 unspecified；俄南之死已列為後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.ancestors require 對應偏強，原文談的是為亡兄立後（זרע）。",
+     "suggestion_zh": "可只留 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（「為兄長興起後裔」與 family.ancestors 的傳宗接代是否貼切需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.38.24-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只有猶大的自我評價「她比我更公義」，主張卻寫成 action_obligation 與 require；義務是解讀推出（known_issues 已承認）。",
+     "suggestion_zh": "改為較弱類型（如 ideal_or_exhortation 或 other）並用 evaluate／praise 類立場，或標 reasonable_interpretation 並降低方向。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "類型由 action_obligation 降為 other；interpretation_status 已是 reasonable_interpretation，known_issues_zh 已說明義務是從猶大自我評價讀出。立場 proposed 夫兄弟婚 require 保留，因猶大以「沒把她給示拉」作為自己較不公義的理由，隱含他未盡此責。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.39.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 無文本分量依據（只有「大惡」「得罪神」的措辭）。",
+     "suggestion_zh": "改 unspecified 並在 note 說明措辭。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "強度依文本自己的分量：約瑟稱此為 הָרָעָה הַגְּדֹלָה（這麼大的惡事）並「得罪神」，屬規範所說的「嚴重的罪」，strong 有文本依據，strength.note_zh 已註明措辭。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「這是大惡事」是對行為的定性，與原則重複，只有「得罪神」是理由。",
+     "suggestion_zh": "合併為一條「得罪神」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只留「得罪神」（引 וְחָטָאתִי לֵאלֹהִים）；「大惡事」是定性，已在原則中。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.42.14-25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則句主要轉述約瑟的條件交易（留一人、帶弟弟來），規範內容不清；「我敬畏神」是自述，標 meta.motivation praise 是從自述推出讚許。",
+     "suggestion_zh": "原則聚焦於「敬畏神」作為約瑟行事的理由，立場改為較中性或標 interpretive，並註明是自述。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則改為聚焦於約瑟以「我是敬畏神的」自述作為存活擔保，改標 interpretive；交易條件（留一人、帶弟弟來）移到 scope.conditions_zh。立場 meta.motivation praise 保留，known_issues_zh 註明是從人物自述讀出的隱含肯定。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.44.14-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type other 加 justice.responsibility define 是勉強的對應；文本是約瑟拒絕連坐、只留持杯者。",
+     "suggestion_zh": "可改 action_prohibition（不罰無涉者），立場 prohibit，並註明是約瑟的試探。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "約瑟以 חָלִילָה לִּי 明確拒絕讓眾人都作奴僕、只留持杯者；類型改 action_prohibition，立場改 justice.responsibility prohibit（define 不貼切），試探情境仍保留在 known_issues_zh，強度維持 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.47.20-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把雅各的請求與約瑟、法老後來的履行敘事併在一起，超出規範本身。",
+     "suggestion_zh": "原則只寫雅各要求以恩慈與信實葬於列祖墳地並起誓，履行情節放 known_issues 或略去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留雅各的請求（恩慈與信實、不葬埃及、葬列祖墳地）與約瑟的起誓；約瑟求准、法老准他依誓安葬的履行情節移到 scope.conditions_zh，保留 50:5–6 的引文。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.promises 與 family.filial_piety 的字面依據偏弱，文本只有「起誓」「恩慈與信實」。",
+     "suggestion_zh": "保留 death.funeral；promises 可保留（起誓），filial_piety 需斟酌或移除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（filial_piety 是否保留、promises 與 oaths 何者較貼切需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.49.01-04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "文本是譴責呂便並宣告失去優越，不是普遍禁令，action_prohibition 偏強。",
+     "suggestion_zh": "改用 virtue_or_character 或 other 類描述性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character；是對呂便的譴責與宣判，不是普遍禁令。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說「上了父親的床，污辱了榻」，沒有字面說亂倫；sexuality.incest 是由其他經文讀入。",
+     "suggestion_zh": "去掉 sexuality.incest 或在 known_issues 註明讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.incest（本段無字面依據），保留 sexuality.misconduct condemn；known_issues 註明 35:22 的連結讀法。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.49.05-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "是敘事人物對兒子的譴責，不是禁令，action_prohibition 偏強。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation 類。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character；是雅各對兒子過去行為的譴責。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「分開、分散」是針對西緬與利未整體行為與怒氣的宣告，同一後果重複掛在 a、b、c 三筆。",
+     "suggestion_zh": "保留一處並在其他筆以 known_issues 互指。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "抽取規範 3.2：拆開的條目，共同的後果寫進每一筆。49:7 的分散宣告沒有分別指向哪一件事，三筆都已在 note_zh 註明「原文沒有分別說明這是哪一件事的後果」；只留一處會讓其他兩筆看起來沒有後果。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.49.05-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "譴責砍牛腿筋，不是禁令，action_prohibition 偏強。",
+     "suggestion_zh": "改用譴責性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "與 .a 重複同一後果。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "同 clm.genesis.49.05-07.a 第 1 條：共同後果依規範寫進每一筆，並已註明不分屬特定行為。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.49.05-07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 沒有文本給的分量標記（咒詛辭不是傳統的罪級分類）。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified；note_zh 註明咒詛語 אָרוּר 不是傳統的罪級分類。"
+     }
+    }
+   ]
+  },
+  "clm.genesis.50.15-26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "文本沒有約瑟說「寬恕」，寬恕是兄長的請求；relationships.enemies recommend 沒有字面依據。",
+     "suggestion_zh": "去掉 enemies，forgiveness 改為較貼近的標記或以 known_issues 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（relationships.enemies 的定義含「傷害者」，forgiveness 是否成立需斟酌）。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「難道我在神的位置上嗎」是反問，推廣成理由要說明；且全筆為敘事人物言行，推廣程度需寫明。",
+     "suggestion_zh": "在 known_issues 註明不是普遍命令。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "反問前有 כִּי（因為），原文明白把它當成「不要害怕」的理由，不是收束語；justifications[0] 的 note_zh 已指向 known_issues_zh，known_issues_zh 第一條已寫明這是敘事人物的回應、不是一般規範，第三條說明反問的含意未定，所要求的說明已經存在。"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,848 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "1-chronicles",
+ "claims": {
+  "clm.1-chronicles.02.01-04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "原文「וַיְמִיתֵהוּ」主詞是耶和華，但譯文與原文並未說明因果連結，direction 標 unspecified 尚可；惟 principle 只寫被評為惡，後果合理。",
+     "suggestion_zh": "可維持，或在 known_issues 註明死亡與惡的關係是敘事相連。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原紀錄已以 unspecified 標示方向，且只陳述敘事中耶和華使珥死亡，無須修改。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.02.05-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「被稱為使以色列遭殃的人」是名號描述，原文「מָעַל בַּחֵרֶם」才是違犯，主張把定性與譴責混在一起。",
+     "suggestion_zh": "principle 直接寫亞干違犯當滅之物，並註明他被稱為使以色列遭殃者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已把違犯當滅之物與「使以色列遭殃者」的稱號區分。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.04.01-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "direction 標 if_followed 把雅比斯的祈求當成遵行某要求的後果；原文只是敘述他的祈求獲允，並無要求。",
+     "suggestion_zh": "改為 unspecified，或不列為後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將個案蒙應允的後果方向改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.05.18-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "direction 標 if_followed 暗示普遍規範；原文只是此次戰役的敘事。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將個案戰役的後果方向改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.05.23-26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.apostasy 偏重；原文是不忠上帝並追隨別神（行淫），較貼近 worship.idolatry／one_god。",
+     "suggestion_zh": "改為 worship.idolatry 或 worship.one_god condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改為 worship.idolatry condemn。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.06.44-49.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是敘述亞倫子孫「獻祭」（分詞，現在式陳述），並非命令；標 action_obligation／rule_formulation／strong 把敘述寫成義務。",
+     "suggestion_zh": "改為描述性類型，speech_act 用 narrative，強度 unspecified；保留「依摩西所命」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改為敘事性職務記述，類型、言語行為與強度均不再誤作規則。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「摩西是上帝僕人」只是說明，並非為何應該的理由。",
+     "suggestion_zh": "移除或移入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已刪除摩西身分的重複說明，不再列為理由。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.09.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 與後果幾乎重複，「背信」（מעל）是被擄的原因，宜寫成猶大因背信被擄，而非把被擄當作主張。",
+     "suggestion_zh": "principle 寫背信受譴責，後果寫被擄。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將背信寫為受譴責的原因，保留被擄為後果。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.10.08-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「沒有遵守耶和華的話」被標為不當忽視神指引的 proposed 概念，尚可，但 a、c 兩筆與 b 共用同一後果，拆分有重疊。",
+     "suggestion_zh": "可保留，後果註明為共同。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "三筆分別對應不守神言、求問交鬼者與不求問耶和華；後果已註明是共同後果，並非重複主張。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.11.01-03.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此為以色列人轉述的神言，是對大衛的任命，「你要牧養」並非原文談施政義務；標 action_obligation 加 governance.benevolent_rule require 把牧養讀成仁政，過強。",
+     "suggestion_zh": "改為描述委任的類型；stance 改用 governance.ruler_virtue 或 proposed，或不標 require。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改為大衛個人的受任記述，採 proposed 概念，不再標作仁政義務。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.11.10-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「冒生命危險取來」已含在 principle 內，是重述，非另外理由。",
+     "suggestion_zh": "移除或併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已刪除原則的重複理由，並將立場改為 condemn。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "大衛是拒飲，標 discourage 偏弱；他說「願神禁止我」。",
+     "suggestion_zh": "可改為 condemn 針對己，或維持並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依「願神禁止我」的語氣改為 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.12.16-18.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "speech.deception 不貼切：原文是大衛對可能出賣者的條件式祈願，談的是背叛（רמה，誘騙／出賣），而非言語欺騙；principle 亦未譴責欺騙。",
+     "suggestion_zh": "改用 relationships.loyalty 或 proposed:出賣，立場 condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改用 relationships.loyalty condemn。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.13.01-14.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "worship.divine_name 與原文不合；本段並未談神名，且原文只說耶和華發怒擊殺烏撒因他伸手於約櫃，並未明指其行為本身為罪（扶櫃目的）。",
+     "suggestion_zh": "改用 proposed:接觸約櫃；principle 寫成敘事性評價。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改為接觸約櫃的 proposed 概念，且不把扶櫃目的斷為罪。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.14.08-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "神諭的個案強度標 strong 無文本分量依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.14.13-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "被標為 divine_command 的是「上帝已走在你前面」這件事實，並非命令。",
+     "suggestion_zh": "改 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已把該事實的理由類型改為 other。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據。",
+     "suggestion_zh": "unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.15.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "揀選利未人並非「神的命令」，kind 應為 other 或 appeal_to_authority。",
+     "suggestion_zh": "改 kind。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將揀選利未人的理由類型改為 appeal_to_authority。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.15.11-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 為 tradition_precedent 不貼切，實為先前未依規定求問而遭擊打的後果／理由。",
+     "suggestion_zh": "改 appeal_to_consequence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將先前遭擊打的理由類型改為 appeal_to_consequence。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.15.11-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「利未子孫抬約櫃」是敘述已做之事，加上「依摩西吩咐」；譯成「要」略強。",
+     "suggestion_zh": "說明這是敘事中依摩西命令的做法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已明示此為敘事中依摩西命令所做的搬運。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.08-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 對感謝歌頌略泛，worship.prayer 或 proposed 較貼。",
+     "suggestion_zh": "可維持。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "worship.devotion 可涵蓋詩歌中歌唱、歸榮耀與感謝的敬拜勸勉，無需改動。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.14-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫成「因先祖之故受責備的君王」，把引語的對象與敘述者混了；原文是上帝對列國君王（及一般聽者）說的。",
+     "suggestion_zh": "寫「列國君王（詩中引述神言）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將受話者校正為列國君王。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「不可觸犯受膏者」不一定是身體傷害，life.harm_injury 偏窄。",
+     "suggestion_zh": "可加註或用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已用不限定身體傷害的 proposed 概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.23-36.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "第二筆理由「耶和華是善的」與引文重複；kind 全標 other。",
+     "suggestion_zh": "可合併，kind 用 divine_command 以外較貼者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已刪除與原則重複的第二筆理由。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.23-36.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「帶禮物（מנחה）」，標 worship.sacrifice 可，但譯「供物」較貼。",
+     "suggestion_zh": "維持，註明為 minchah。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文的 מִנְחָה 已中性譯作「供物」，概念與轉述均貼合，無須修改。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.23-36.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 .a 的敬拜重疊，且 .d 的同一引文拆出，過度拆分。",
+     "suggestion_zh": "併入 .d 或 .a。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已刪除與歌唱、歸榮耀及帶供物敬拜的主張重疊的獨立主張。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.23-36.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「要說：拯救我們」是教人如何祈求，內容是祈禱詞而非行為要求；principle 的 recommend 可，但中文「要向……祈求」略超出。",
+     "suggestion_zh": "改為「要這樣說：」的轉述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已按「要說」改寫為教人使用的祈禱詞。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.16.37-43.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是敘述大衛安排撒督等人「獻燔祭」，並提及律法所寫；不是向祭司下令。標 action_obligation／rule_formulation／strong 把敘事安排寫成規則。",
+     "suggestion_zh": "改為描述大衛的安排，保留「照律法所寫」，speaker 為敘述者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改為大衛安排祭司職務的敘事記述，不再誤作規則。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "1-chronicles.16.14-22",
+    "what_zh": "「他不容人欺壓他們」可抽為神保護寄居者／弱者的後果敘述。",
+    "quote": "לֹא־הִנִּ֤יחַ לְאִישׁ֙ לְעָשְׁקָ֔ם",
+    "batch": "1-chronicles.b001"
+   },
+   {
+    "segment_id": "1-chronicles.15.25-29",
+    "what_zh": "米甲因大衛跳舞而心裡輕視他，是敘事中的評價性描寫，被篩為 no，可考慮列為 partial。",
+    "quote": "וַתִּ֥בֶז ל֖וֹ בְּלִבָּֽהּ׃",
+    "batch": "1-chronicles.b001"
+   },
+   {
+    "segment_id": "1-chronicles.10.01-07",
+    "what_zh": "掃羅命持兵器者殺他，持兵器者因懼怕不從，隨後自殺；涉及自殺議題，篩為 no。",
+    "quote": "וַיִּקַּ֤ח שָׁאוּל֙ אֶת־הַחֶ֔רֶב וַיִּפֹּ֖ל עָלֶֽיהָ׃",
+    "batch": "1-chronicles.b001"
+   },
+   {
+    "segment_id": "1-chronicles.10.08-14",
+    "what_zh": "雅比人收殮掃羅屍骨並禁食七日，是對死者的敬意與喪葬行為。",
+    "quote": "וַיִּקְבְּר֨וּ אֶת־עַצְמוֹתֵיהֶ֜ם תַּ֤חַת הָאֵלָה֙ בְּיָבֵ֔שׁ וַיָּצ֖וּמוּ שִׁבְעַ֥ת יָמִֽים׃",
+    "batch": "1-chronicles.b001"
+   },
+   {
+    "segment_id": "1-chronicles.14.08-12",
+    "what_zh": "大衛下令燒毀敵人遺棄的神像，涉及對偶像的處置。",
+    "quote": "וַיִּשָּׂרְפ֖וּ בָּאֵֽשׁ׃",
+    "batch": "1-chronicles.b001"
+   },
+   {
+    "segment_id": "1-chronicles.13.01-14",
+    "what_zh": "大衛因烏撒之死敬畏神，改將約櫃寄於俄別以東家，並蒙賜福。",
+    "quote": "וַיְבָ֧רֶךְ יְהוָ֛ה אֶת־בֵּ֥ית עֹבֵֽד־אֱדֹ֖ם",
+    "batch": "1-chronicles.b001"
+   },
+   {
+    "segment_id": "1-chronicles.28.01-08",
+    "what_zh": "28:8 與 22:13 型的勸勉要求「謹守並尋求」已抽，但28:4-5 神揀選為王的主張未視為價值。",
+    "quote": "וַיִּבְחַ֡ר יְהוָ֣ה אֱלֹהֵי֩ יִשְׂרָאֵ֨ל בִּ֜י",
+    "batch": "1-chronicles.b002"
+   },
+   {
+    "segment_id": "1-chronicles.18.09-17",
+    "what_zh": "大衛秉公行義對待全民，是對統治者德性的正面敘述，被標 no。",
+    "quote": "וַיְהִ֗י עֹשֶׂ֛ה מִשְׁפָּ֥ט וּצְדָקָ֖ה לְכָל־עַמּֽוֹ",
+    "batch": "1-chronicles.b002"
+   },
+   {
+    "segment_id": "1-chronicles.19.01-07",
+    "what_zh": "大衛對哈嫩施恩因其父施恩於己，涉及感恩／回報。",
+    "quote": "אֶֽעֱשֶׂה־חֶ֣סֶד ׀ עִם־חָנ֣וּן בֶּן־נָחָ֗שׁ כִּֽי־עָשָׂ֨ה אָבִ֤יו עִמִּי֙ חֶ֔סֶד",
+    "batch": "1-chronicles.b002"
+   }
+  ],
+  "clm.1-chronicles.17.01-02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "拿單的勸告只是回應大衛想建殿的念頭，已標known_issues，但stance用proposed概念且recommend略強；justification 'kind: other' 實為拿單的保證語。",
+     "suggestion_zh": "保留，但標示為只對大衛此事的回答；理由可維持。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "明確限為拿單就大衛建殿意向所作的回答。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.17.03-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文並未把「神未住殿、未責問士師」明說為大衛不得建殿的理由；17:5-6 只以 כִּי 引出，連結是解讀。kind 標 tradition_precedent 也不貼切。",
+     "suggestion_zh": "理由標 interpretive，或移到known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將17:5–6與禁令的理由連結改標為 interpretive，理由類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.17.03-15.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "17:6 是神反問自己未曾對士師說「為何不為我建香柏殿」，只順帶提到士師受命牧養百姓；這是背景敘述，不是提出的規範，且 stance governance.benevolent_rule 是過度套用（原文無仁政養民之意）。",
+     "suggestion_zh": "刪除此筆，或改為敘事背景並移除概念對應。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：士師受命牧養在此為神諭反問中的背景，沒有作為本段獨立規範提出。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.19.08-15.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "約押對亞比篩的話是戰場上的臨時安排，被寫成 action_obligation 並標 generosity.helping，把軍事部署當成助人義務。",
+     "suggestion_zh": "降為敘事，不抽取，或改 permission／narrative_example 並移除 generosity.helping。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：這是本次戰役的戰術互援安排，不抽作一般助人義務。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.19.08-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "戰場勉勵作為「勇氣」概念可，但「recommend」與「為我們的百姓」屬情境。",
+     "suggestion_zh": "保留，標明僅限此戰。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原筆已明記僅限面對亞蘭與亞捫軍隊的戰場勉勵，勇氣概念及 recommend 立場與命令式勸勉相符。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.21.01-08.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只說大衛自認「我犯了大罪」「行得愚昧」、神不悅「這事」；並沒有說核點本身是罪的普遍判斷，principle 把敘事者與大衛混為一體。另 21:1 說是撒但激動大衛，被略去。",
+     "suggestion_zh": "說話者分清敘事者與大衛，註明撒但激動。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改寫為此次事件的敘事評價，區分敘事者與大衛自認，並補入撒但激動大衛的明文。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "七萬人倒斃在 21:14，其與核點的連結為敘事。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "保留七萬人倒斃為敘事所明載的後果，並在主張範圍與註記中限於此次事件，不作普遍因果。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.21.13-17.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "大衛的祈求被標為 ideal_or_exhortation 並 stance justice.responsibility recommend，等於把個人祈求推為罪責歸屬原則；原文只是此事中的懇求。",
+     "suggestion_zh": "改為 prayer 脈絡說明，移除 justice.responsibility 或標 narrative_example。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：大衛此次祈求不可推成一般罪責歸屬原則。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.21.18-26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice require 對應個別築壇指令偏強。",
+     "suggestion_zh": "保留並註明僅對大衛。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原筆清楚限於給大衛在阿珥楠禾場築壇的個別指令；worship.sacrifice 是對築壇的直接儀式對應。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.21.18-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "大衛的原則被標 require 獻祭，實為「不獻無代價燔祭」的個人堅持，stance 應為 worship.sacrifice/ property 之 praise 或 define，而非 require。",
+     "suggestion_zh": "改 stance 或加 property.fair_trade。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將立場由 require 改為 praise，表明這是大衛對有代價獻祭的個人堅持。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.22.07-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由與原則幾乎是同一句重述。",
+     "suggestion_zh": "只保留於原則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除與原則重述的理由。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.22.07-19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「所羅門將建殿」是神的預告而非勸大衛之子的理由；連結由抽取者加。",
+     "suggestion_zh": "移除或標interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除把所羅門將建殿當作勸勉理由的抽取者連結。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.22.07-19.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「若遵行就必順利」為條件；譯為 worldly_benefit 可，但22:12 的 לשמור 是祈願「願神使你……」，已混入。",
+     "suggestion_zh": "註明 22:12 為祝願。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "註明22:12是大衛祝願；要求與順利後果依22:13條件句。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.22.07-19.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.helping 套用過度，命令是協助建殿的職務。",
+     "suggestion_zh": "改 proposed:聖殿建造 或 governance.public_good。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將 generosity.helping 改為 proposed:聖殿建造，反映協助建殿的職務。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.22.07-19.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "神與他們同在、賜安息是 22:18 的理由，寫入可，但與 g 重複。",
+     "suggestion_zh": "可合併 f、g 或互指 repeats。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "f 是尋求上帝的勸勉，g 是建造聖所的命令；雖共用22:18背景，規範原則不同，無須合併。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.23.12-20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "族譜中的敘述句不是構成性規則；社會角色 define 勉強。",
+     "suggestion_zh": "可不抽，或標 interpretive。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "亞倫及子孫被分別並世代承擔焚香、事奉、奉名祝福，正是聖職身分與職責的構成性界定；已標 reasonable_interpretation 且未推為一般命令。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.23.21-32.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把多項職責與年齡合為一筆，混入「二十歲以上不再搬運」與「責任清單」，且「二十歲」在23:24、27 有與23:3 三十歲的出入，未註明；另 justification 為抽取者連結。",
+     "suggestion_zh": "拆為搬運停止、職責、年齡，並在known_issues 記23:3與23:24的差異。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "保留同一利未職分的整體界定，避免把職責清單拆成多條；補記23:3三十歲與23:24、27二十歲的差異，並澄清不作一般戒命。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.28.01-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 22:8 理由略異（28:3 作「戰爭之人」），可保留；但與 clm.22.07-19.a 重複的不同段，宜以 repeats 互指。",
+     "suggestion_zh": "加 repeats。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不同段落重現同一建殿限制應各自保留；本格式沒有必要的 repeats 欄位，且兩段理由措辭不同。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.28.01-08.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "28:7 是神對所羅門的條件應許，不是 ideal_or_exhortation；statement 寫成「上帝把……列為條件」較合，但 stance recommend 與類型不符。",
+     "suggestion_zh": "改為 action_obligation 附條件後果，或把此條件併入 c。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 action_obligation，並把守誡命的立場由 recommend 改為 require；保留條件性的王國後果。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.28.09-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sincerity 的定義是不為人看，與「全心」不全等。",
+     "suggestion_zh": "移除或改 devotion 單一。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 worship.sincerity；「全心、樂意」不等同該概念所指不為人看的宗教行為。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.28.09-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "courage.bravery recommend 可，但 require 與 recommend 並列混亂。",
+     "suggestion_zh": "統一為 require。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將 courage.bravery 的立場改為 require，與「剛強去做」的命令一致。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.29.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "合併邀請與敘事者讚許，speaker 混雜；justification 由抽取者連結「所羅門年輕」。",
+     "suggestion_zh": "理由改標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "分離大衛的奉獻邀請與敘事者對眾人全心奉獻的描述，並刪除未明說的理由連結。"
+     }
+    }
+   ]
+  },
+  "clm.1-chronicles.29.10-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions[0].kind",
+     "severity": "minor",
+     "problem_zh": "kind 值 'theological' 不在規範列表（應為 theological 的列舉正確為 theological? 規範列 theological）；另 principle 同時含自我描述與祈願。",
+     "suggestion_zh": "拆成自述與祈願兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留上帝喜悅正直及大衛自述為一筆，另新增一筆大衛為百姓心歸上帝的祈願。theological 為規範允許的 assumption kind。"
+     }
+    }
+   ]
+  }
+ }
+}

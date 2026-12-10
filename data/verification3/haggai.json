@@ -1,0 +1,64 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "haggai",
+ "claims": {
+  "clm.haggai.01.01-06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "1:6 的歉收描述（撒種多收進少）緊接在「留心你們的道路」之後，是要百姓省察的內容，文本並未用「因為」把它當作應省察的理由。",
+     "suggestion_zh": "改為在 principle 或 known_issues_zh 說明這是省察的對象，或把 justifications 清空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：1:5 命令省察後，1:6 只列出歉收景況，沒有「因為」之類的連接，不是理由。已清空 justifications，改在 known_issues_zh 說明這是省察時所看的處境。"
+     }
+    }
+   ]
+  },
+  "clm.haggai.01.07-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本只有命令句（「上山取木建殿」），沒有給出傳統自己的分量等級。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：1:8 只是命令句，文本沒有給分量等級。強度改為 unspecified。"
+     }
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "1:9–11 描述的歉收與乾旱是已發生的現況，並非以「若不建殿」為條件的預告；標為 if_violated 稍強。",
+     "suggestion_zh": "direction 改為 unspecified，或在 statement_zh 註明是對現況的說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第二個建議：statement_zh 標明是對已發生景況的說明，support.note_zh 註明不是條件式預告。方向保留 if_violated，因原文以 יַעַן／עַל־כֵּן 明白把歉收、乾旱連於殿的荒廢（即違反建殿要求）。"
+     }
+    }
+   ]
+  },
+  "clm.haggai.02.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但 2:4「要做工」只是命令句，文本沒有給分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：2:4「要做工」是命令句，文本沒有給分量等級。強度改為 unspecified。"
+     }
+    }
+   ]
+  }
+ }
+}

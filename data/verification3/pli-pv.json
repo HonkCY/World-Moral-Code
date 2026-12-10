@@ -1,0 +1,2104 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "pli-pv",
+ "claims": {
+  "clm.pli.pv1.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文將阿羅漢比作田、施主比作農夫、施物比作種子，並說果報由此而生；原則寫成「行善並供奉亡者是有果報的善行」，並把比喻同時放進 principle 與 justifications，重複。",
+     "suggestion_zh": "principle 只寫「應布施給阿羅漢、供奉亡者，其福德增長」，比喻留在 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "偈只說明果報，並無明確要求，virtue_or_character 與 recommend 類型不一致。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 recommendation，stance 用 praise／recommend。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv2.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "「鬼自述身行受約束而言語未受約束，因而呈現所見的身色與豬面」是對照而非違犯後果；且 direction 標為 if_violated，將身色歸因（金身）也混入後果，並不正確。",
+     "suggestion_zh": "後果只寫豬面歸因於言語不受約束；金身歸因另置。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:言語惡行 可接受，但 claim_type 為 action_prohibition，原文 mākāsi mukhasā pāpaṃ 是對那羅陀的勸誡，宜保留。",
+     "suggestion_zh": "保留，但在 scope 註明對象為那羅陀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv2.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 僅轉述鬼的自述（身行受約束、口不受約束），不是規範主張；statement 標為 interpretive 後仍把「身行節制的善果」當成立場 praise，原文沒有要求或讚揚身行節制。",
+     "suggestion_zh": "刪除此筆，或併入 .a 的 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "direction 標 if_followed 但文本只是說明身色與臉面的對照，未宣稱身行節制必然帶來金身果報。",
+     "suggestion_zh": "若保留，改為 unspecified 並降低主張強度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv3.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "勸誡是臭口鬼轉述「慈憫而善巧者」對那羅陀說的話，addressees 填「那羅陀」雖可，但說話者實為鬼轉述他人。",
+     "suggestion_zh": "speaker 已寫出，addressees 改為「那羅陀（轉述的勸誡）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv3.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為 musā 屬妄語，譯為「不要說謊」可，但與 .a 同句分拆，justifications 與後果全缺。",
+     "suggestion_zh": "保留，後果可共指 .a。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "同句已分列妄語禁令；離間語果報不應無明文地複製到妄語主張。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv3.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「苦行所得的美好身色」只是鬼的自述事實（laddhā ca me tapasā vaṇṇadhātu），文本並沒有讚揚苦行；stance praise、monastic.asceticism 為過度推論；後果 if_followed 把自述歸為規範後果。",
+     "suggestion_zh": "刪除此筆，或併入 .a 的 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv4.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「可以亡者、住地神或四大天王等為所緣」的說法加入「可以」，原文 dajjā dānaṁ amaccharī 是 optative，含應當意涵；另未區分兩層意義。",
+     "suggestion_zh": "改為「應不慳吝地布施，無論所緣為何」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "把受奉者得供奉、施主不空、安立於僧團的施物利益亡者三件事擠成一筆後果，其中僧團供養利亡者屬另一教導。",
+     "suggestion_zh": "拆分後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv4.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "na taṁ petassa atthāya 是描述性陳述，標為 recommendation 並用 discourage，強度偏強。",
+     "suggestion_zh": "claim_type 改 other 或 virtue_or_character，stance 改為 define 或不標。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv5.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "一筆塞入太多：慈憫者適時施予飲食、念恩施予亡者、願親族安樂。第 3–4 偈寫的是「這樣給予」的描述，而第 9 偈 dajjā 才是勸告。",
+     "suggestion_zh": "拆成：念恩而施亡者（recommend）與施給親族祝願。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "把「雨水入低處」類比、僧團供施立即長久利益、對施主福德增長混為一筆後果；「施主積聚不少福德」見 pv5:12.4，但前兩項亦各自成理由（類比）。",
+     "suggestion_zh": "水喻改入 justifications（analogy）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv5.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "與 pv4.b 同，描述性陳述被標為 recommendation／discourage。",
+     "suggestion_zh": "同 pv4.b。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv6.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是女鬼敘述自己「惡意使同妻墮胎」，並說這是 pāpa。文本並無對墮胎的一般譴責，life.abortion condemn 只能依說者自述的特定情境（惡意加害孕婦）；principle 雖加限定，stance 卻直接標為 life.abortion。",
+     "suggestion_zh": "考慮標 life.harm_injury 或 life.killing_humans（對孕婦與胎）並在 known_issues 保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 為「自述生前使同妻墮胎之事」，其實是敘事背景。",
+     "suggestion_zh": "改為「惡意（paduṭṭhamanasā）使孕婦墮胎」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv6.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "女鬼的 ghora sapatha 是以自咒起誓否認，標 speech.oaths condemn 可，但原文只是自述 musāvāda，起誓本身的譴責不確定。",
+     "suggestion_zh": "保留 speech.lying，speech.oaths 需有據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv7.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 pv6.a 重複（不同段，可接受），但 pv7 增加情境：因輕視丈夫、丈夫帶來同妻，墮胎動機為嫉妒，未保留。",
+     "suggestion_zh": "在 known_issues_zh 註明背景。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv7.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 pv6.b。",
+     "suggestion_zh": "同 pv6.b。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv8.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為偈末的概括語 evaṃ karonti sappaññā…，說慈憫的智者這樣使人離憂，並以善生為例；主張寫成 virtue_or_character 但 speech_act 標 narrative_example，敘述者說話者欄「敘述者」未必正確。",
+     "suggestion_zh": "speaker 可改 null。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv8.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是敘事中年輕人的反問（以餵死牛類比哭土塚），不是規範性主張；被轉為 discourage 哀哭是推論，且把對話中的嘲弄當作本書勸告。",
+     "suggestion_zh": "併入 pv8.a 的 known_issues，或改標 narrative_character_speech 並降低類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv9.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是丈夫（說話者）說妻子「Adāyikā maccharinī」，辱罵、詛咒布施者是 duccarita；principle 寫成「被敘述為惡行」，但 speaker_zh 填「女鬼生前的丈夫」，然而 pv9:3 的敘述者是丈夫，4.5–4.6 的 duccarita 判斷也是他說。",
+     "suggestion_zh": "可保留，但 stances 應加 proposed:慳吝（她是 maccharinī）而不只 speech.harsh。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已依原文修正可確定的欄位；其餘建議會改變文本明示的敘事結構或作不必要拆分，故不採。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "kitaka 的歸因：4.4 是詛咒的內容，並非果報本身；先前問句中的現象才是果報。",
+     "suggestion_zh": "說明這是詛咒的應驗。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已依原文修正可確定的欄位；其餘建議會改變文本明示的敘事結構或作不必要拆分，故不採。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv10.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是女鬼對特定商人的請求，不是普遍規範；claim_type recommendation 與 stance generosity.giving recommend 把個別求助推為建議。",
+     "suggestion_zh": "改 narrative_character_speech、僅在 known_issues 保留；或降為 permission／other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「稱這是有善果的業」依據 tassa kammassa kusalassa vipāka，可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文直接稱該施為 kusala 業及其異熟，保留自述事例而不改作普遍命令。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv10.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "proposed:行善與止惡 condemn 方向含糊，且本段並未交代是什麼惡業；原文 phalañca pāpakammassa 只是自述。",
+     "suggestion_zh": "刪除或改標 definition 並說明沒有具體行為。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "子女享樂的後果是故事中子女的境遇，不是對聽者的後果，且與 principle 主要來自 11.1–12.4 的勸誡不同位置。",
+     "suggestion_zh": "分開標明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "勸誡與財富無常、布施不放逸同在原文，故事中子女境遇未被寫成聽者後果。"
+     }
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "kind other 的「財穀與此生短暫」可，但 dīpaṁ 的「依靠」是補字，已用〔〕。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "勸誡與財富無常、布施不放逸同在原文，故事中子女境遇未被寫成聽者後果。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是描述性「被描述為死後哀歎而受苦」，並非要求；claim_type virtue_or_character 可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "保留為對不施者苦報的描述性品格主張，未改作命令。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv11.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "標題「辱罵沙門婆羅門的苦果」與 principle 不符（principle 只說對照），後果又把慳吝與辱罵混為一體；stance speech.harsh 的依據只是鬼自述 paribhāsakā。",
+     "suggestion_zh": "併入 11.b，或降為 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv12.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是說話者「說明自己不為死者哭泣」，把個人立場轉述成規範；標為 recommendation／discourage 並無指令，且混合比喻成理由與後果。",
+     "suggestion_zh": "改標 narrative_character_speech，type 用 other，並只保留理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「若哭則消瘦且使親友更不樂」是假設語氣的理由，非宣稱後果。",
+     "suggestion_zh": "移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv13.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是女鬼追悔「沒有親族勸我布施」，文本只是自述；被改成「慈憫者勸人淨信布施」的建議推廣過度。",
+     "suggestion_zh": "改為「女鬼自述因無人勸導布施而受苦」，stance 降為 praise 或不標。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同一筆合併女鬼請求與舍利弗的施予；屬個別事例。",
+     "suggestion_zh": "標示為敘事典範。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同 pv13.b，個別事例被寫成 recommendation。",
+     "suggestion_zh": "改 narrative_example。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只是自述 caṇḍī、pharusā、issukī、maccharī、saṭhā 且 duruttaṃ vatvā；一筆 stances 同時標 speech.harsh、mind.envy、mind.anger，並漏 proposed:慳吝（macchari）。",
+     "suggestion_zh": "保留 3 個以內並補充。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已依原文修正可確定的欄位；其餘建議會改變文本明示的敘事結構或作不必要拆分，故不採。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "第二筆「作惡業不易得善趣」是帝須轉述的警語，應放為理由或另立一筆。",
+     "suggestion_zh": "分離。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已依原文修正可確定的欄位；其餘建議會改變文本明示的敘事結構或作不必要拆分，故不採。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "撒塵土對應 life.harm_injury 勉強；實為羞辱。",
+     "suggestion_zh": "改 proposed:羞辱他人 或維持並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 pv15.b。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "kapikacchu 撒在臥處使人受刺癢，傷害立場有文本依據。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「趁同妻不知時移走衣物」的「趁不知」依 ajānamānāya 可；惟 stance 為提案概念 proposed:侵害他人財物，與 pv15.e、pv19.d 同概念但含意（毀壞公共設施）擴大。",
+     "suggestion_zh": "可合併概念定義。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "ajānāmānāya 直接支持趁不知移衣；既有提案概念在本段限於侵害他人財物。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "把糞坑丟香花歸為侵害財物，可，但同時是對人羞辱。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "丟棄他人香花為侵害其財物；不另加未明說的羞辱立場。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「同有財物」依 ubhinnaṃ samakaṃ 可；結果歸因於不為自己作福，標慳吝 condemn 稍強。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "有可施物而未作福及其困厄果報均為文本明說，保留慳吝的解讀標記。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv15.g": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "個別請求被寫成 recommendation；原文是女鬼對帝須的要求，並非普遍建議。",
+     "suggestion_zh": "改為 narrative_character_speech 敘述，或 type other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.spouses condemn 對應「不敬丈夫」，但原文只是自述，非要求妻子敬夫的普遍規範。",
+     "suggestion_zh": "保留並加 known_issues（已有）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "主張明確限於難陀自述，並未改寫為妻子的一般義務。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv16.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "同 pv15.g，個別請求被當建議。",
+     "suggestion_zh": "降為敘事。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv17.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是父親承認自己愚昧，並非勸誡；標 recommendation／discourage 把自我評價推為建議。",
+     "suggestion_zh": "改標為 narrative_character_speech，type other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "自述善業，非普遍命令；claim_type virtue_or_character 可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "核對原文後，現有表述已限於敘事／說話者，未作驗證意見所指的額外推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv17.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "Pāṇātipātā viramassu 以 killing_humans 與 killing_animals 兩者標示，可；強度 unspecified 可，但 scope 的條件「受持五學處」是整組背景。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文是迅速止息殺生的直接命令，五學處背景足以說明範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv17.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sakena dārena tuṭṭho 對應不邪淫，標 discourage adultery 太弱，與前四條 prohibit 不一致。",
+     "suggestion_zh": "改 sexuality.misconduct prohibit（或 require），類型改 action_prohibition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv18.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是「伽吒勸兄長不要繼續哀傷」，原文實為兄弟對話中的反問與理由；兩段理由（咒藥不能帶回、貴賤皆死）被併成 justifications，但把勸止當作建議並標 discourage。",
+     "suggestion_zh": "改為敘事；可保留理由，type 用 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「隨從也以善言勸導」來自 20.1–20.4，但文本是讚歎有此類臣僚；principle 中加「隨從也」稍有補字。",
+     "suggestion_zh": "精確轉述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「後悔」是心理後果，與餓鬼果報並列，合併一筆。",
+     "suggestion_zh": "拆分。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "追悔與餓鬼果報共同構成該自述的後果敘述，無須機械拆分。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把無信、慳吝、辱罵、阻止布施合併，stances 只有 proposed:阻礙他人布施，漏其他。",
+     "suggestion_zh": "補 stances。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv19.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "財護說「vipāko natthi dānassa」是他生前的錯見，被抽成主張並標 proposed:否認善行果報 condemn；本書對它的評價只由全段追悔推出，不是明說。",
+     "suggestion_zh": "改標 interpretive 並寫入 known_issues_zh，或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv19.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「毀壞池塘、水井…」原文 vināsesiṃ 是自述，並無本書直接譴責，stance condemn 略強。",
+     "suggestion_zh": "保留但標 interpretive（已標）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆已標 reasonable_interpretation，限於自述所稱惡行，未當作明文普遍禁令。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv19.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "matteyyā 是對母親的孝敬，petteyyā 是對父親；一筆合併「母親與父親」可，但 claimed_consequences 把結語（往生天界）同時複製到 f、g、h 三筆。",
+     "suggestion_zh": "可接受，但需說明共享。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "同一句的往生天界後果可由三項並列勸誡共用，未增添不同後果。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv20.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「Adātā gedhitamano āmisasmiṃ, dussīlyena yamavisayamhi patto」：說他因失戒而入閻魔境，principle 把「貪著不施」說成惡行並標 greed condemn；實際理由只有 dussīlya，「不施」與「貪著」並未說是原因。",
+     "suggestion_zh": "principle 保留「不施、貪著財物」自述，不推斷因果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv20.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 寫「應以飲食及衣物供養佛與僧團」，而原文是鬼對特定國王的請求；改成「應」且 stances recommend 把個別請求推成建議。同時漏抽：先前婆羅門受食而「不是應供者」(na ca dakkhiṇārahā)。",
+     "suggestion_zh": "改為對國王的請求並另抽「受供者應是應供者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p01.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 把「不折曾蔭庇自己之樹的枝葉」與「背叛朋友是惡」合併，並將 stances 標 nature.plants prohibit；文本是以樹喻報恩，nature.plants 不是主旨。",
+     "suggestion_zh": "刪除 nature.plants，主旨為 relationships.gratitude 與 mittadubbho。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「善人讚歎感恩」放在 principle 與 justifications 重複。",
+     "suggestion_zh": "去重。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「不背叛者灼燒背叛朋友者」翻譯不清；adubbhapāṇī dahate mittadubbhiṃ 意思為無害之手灼燒背叛朋友者。",
+     "suggestion_zh": "改寫為「不加害朋友之手，會灼傷背叛朋友者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p01.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是裁縫自述：指路給求施者並隨喜，得到手的福果；文本中那句 Parassa dānaṃ anumodamāno 是夜叉的回應，並非普遍讚揚；mind.joy praise 缺依據。",
+     "suggestion_zh": "改為敘事，stance 改為 generosity.helping 並註明隨喜為自述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "Alameva kātuṃ kalyāṇaṃ 是央崛羅對自己說的決意，被轉為普遍「應當」。",
+     "suggestion_zh": "降為敘事個人決意。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「斥其為卑劣」依 kāpurisa 可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "核對原文後，現有表述已限於敘事／說話者，未作驗證意見所指的額外推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p01.f": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "parapattiyaṃ 的讀法「不宜全靠他人」屬解讀，原文是反問；principle 寫成央崛羅「反問」，但 stance recommend 與 interpretive 並存，推論過度。",
+     "suggestion_zh": "併入 .e 或標 contested。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p02.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "漏抽 44–45 偈：「Tasmā hi dānā dhanameva seyyo」及「不施與過度施都不受智者稱讚」，應另立一筆（說話者為對方，可標論敵），與 known_issues 稱「不當成本經結論」需另列。",
+     "suggestion_zh": "另抽一筆標明說話者，並評價其被央崛羅否定（49 偈「aho vata re ahameva dajjaṃ」）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "核對原文後，現有表述已限於敘事／說話者，未作驗證意見所指的額外推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv21.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆包含荒瘠地之喻、審擇、善逝讚歎三層，且 speech_act 標示不清；對失戒者施予的 consequence 方向標 if_violated 不符（文本只是果小）。",
+     "suggestion_zh": "方向改 if_followed 的負面或 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已依原文修正可確定的欄位；其餘建議會改變文本明示的敘事結構或作不必要拆分，故不採。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 為「辱罵兒子供施並詛咒」，漏 maccherena upaddutā（因慳吝）；stance 只有 speech.harsh，漏 generosity 相關。",
+     "suggestion_zh": "補 proposed:慳吝 與 generosity.supporting_religious。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "個人自述施線的善果；praise 可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "自述明確將施線與豐盛果報相連，保留為敘事中的善行評價。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "speaker 為帶她返回人間的人（男子 ayyaputta），「沒有作善的餓鬼與人受折磨」依 akatena sādhunā 可；但 stances 用 proposed:行善與止惡 recommend，概念過泛。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文直接命令「Karotha puññāni」，泛稱作福提案概念足以忠實涵蓋。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv24.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 把「女子自稱失戒、通姦」與「丈夫說不合宜」混為一筆，其後果又與妄語合述；丈夫的話 Netaṃ channaṃ patirūpaṃ 是 pv24:14 的批評，應作為 scope／說話者而非主張本身。",
+     "suggestion_zh": "改為「通姦（背叛丈夫）是不相稱的惡行」，speaker 標丈夫引述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv24.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 pv6.b，speech.oaths condemn 依據不足。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv25.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 是仙人的反問，不是規範；title「不宜只為末後丈夫哀傷」把反問轉為禁令式勸止，並以 death.mourning discourage 標示。",
+     "suggestion_zh": "改為敘事；type other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：此筆只把特定人物自述、請求或對話反問推成一般規範，原文未作此推廣。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv25.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "stances 只有 relationships.benevolence；mettacitta 對應更接近 mind.mindfulness 或 proposed:慈心修習。",
+     "suggestion_zh": "改為 proposed:修習慈心。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修訂所指欄位，並以修訂註記保留適用範圍。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆混合「有物不施」與「慳吝者生於低賤家」兩項，後者是業報宣稱。",
+     "suggestion_zh": "可保留，後果已列。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "有物不施與慳吝者生於低下貧困之家是同一連續業報教導，後果已分列。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv26.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「辱罵給予食團者與接受者」依 paribhāsimhase 可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "paribhāsimhase 明說辱罵施者與受者，主張忠實保留。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "pli.pv21.p02",
+    "what_zh": "44–45 偈：「不應將一切財物給人，應施而又保財；財勝於施；過度布施使家族衰亡；智者不稱讚不施與過度布施；應適度。」（對央崛羅的勸告，漏抽並應標說話者與其被拒絕）",
+    "quote": "Na sabbavittāni pare pavecche, Dadeyya dānañca dhanañca rakkhe;",
+    "batch": "pli-pv.b001"
+   },
+   {
+    "segment_id": "pli.pv20",
+    "what_zh": "先前受供的婆羅門被說成非應供者（受供對象的資格）。",
+    "quote": "Bhuñjiṁsu bhattaṁ na ca dakkhiṇārahā;",
+    "batch": "pli-pv.b001"
+   },
+   {
+    "segment_id": "pli.pv19",
+    "what_zh": "財護說「Yo saṁyamo so vināso」——將節制視為破壞（錯見），亦是需標示的被譴責的顛倒見，未抽。",
+    "quote": "Yo saṁyamo so vināso, yo vināso so saṁyamo;",
+    "batch": "pli-pv.b001"
+   },
+   {
+    "segment_id": "pli.pv21.p01",
+    "what_zh": "夜叉與商人對話中，「為利益可砍樹根」的反方（對恩人背叛）主張，應標為論敵。",
+    "quote": "Khandhampi tassa chindeyya, attho ce tādiso siyā”ti.",
+    "batch": "pli-pv.b001"
+   },
+   {
+    "segment_id": "pli.pv37.p02",
+    "what_zh": "商人聽後也受持五戒，是敘事中的實行，可抽。",
+    "quote": "Pāṇātipātā paṭiviratā ahesuṁ,",
+    "batch": "pli-pv.b002"
+   },
+   {
+    "segment_id": "pli.pv36.p01",
+    "what_zh": "夜叉自述因不信者而不言：Nācikkhanā appasannassa hoti。",
+    "quote": "Nācikkhanā appasannassa hoti;",
+    "batch": "pli-pv.b002"
+   },
+   {
+    "segment_id": "pli.pv46",
+    "what_zh": "夜叉所說「親見地獄、畜生、餓鬼、阿修羅、人天及自身業報」是行善的動機，被略去。",
+    "quote": "Sayamaddasa kammavipākamattano",
+    "batch": "pli-pv.b003"
+   },
+   {
+    "segment_id": "pli.pv48",
+    "what_zh": "首句「所施出者不再屬於〔施者〕」可能是布施的理由或教導，未被處理。",
+    "quote": "Yaṁ dadāti na taṁ hoti",
+    "batch": "pli-pv.b003"
+   },
+   {
+    "segment_id": "pli.pv50",
+    "what_zh": "另一偈說地獄無終點，是惡業果報的長度宣稱，後果已列於 pv50.a，但歸屬不當；可另立「惡業之苦報無盡」的描述。",
+    "quote": "Natthi anto kuto anto, na anto paṭidissati",
+    "batch": "pli-pv.b003"
+   }
+  ],
+  "clm.pli.pv27.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "以亡者兄弟的請求寫成 recommend，並把長老反覆迴向的敘事併入，推廣程度偏強；population 標 monastics 與原文對象（長老與亡親）不全相符。",
+     "suggestion_zh": "population 改為亡者家屬；known_issues 說明僅為故事中的請求與實行。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "女鬼對青年的話只是故事中的條件對話，stance recommend 與 proposed 概念偏強。",
+     "suggestion_zh": "降為 narrative，或標 interpretive 並說明業內容未明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "命令語明確針對青年，已保留個別對話情境與業內容未明，無須降為非主張。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv29.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "第1偈四人依序受苦（吃穀殼者、稻米者、吃自己肉血者、食糞者），第2偈「這人傷母」對應的是其中某一位，抽取者把傷母者對應到食穀殼、奸商對應到稻米，順序與下一筆不一致且為推測。",
+     "suggestion_zh": "標 contested，並在 known_issues 說明對應是依序推測。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv29.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「食用稻米」不是苦報；原文第1偈列的是苦狀，奸商對應的苦報不明。",
+     "suggestion_zh": "不寫成後果，或標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv29.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "本偈 maṁsāni khāditvā 的主詞與「自食肉血」的對應同樣是依序推測。",
+     "suggestion_zh": "標明依序對應的推測。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv29.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "與 d、c 部分重複（說謊藏物）。",
+     "suggestion_zh": "可合併。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆專指以謊言掩藏財物；d 專指有物不施，雖相關但不是同一原則。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說有人「說了粗惡不雅的話」，主詞並非明指眾人供養者；歸屬為推測。",
+     "suggestion_zh": "保留主詞不明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv30.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果「與婆娑婆同住」之譯法略強（vāsava 為帝釋），且 stance praise 供養而原文主旨是敘事。",
+     "suggestion_zh": "說明為帝釋同伴。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "Vāsava 指帝釋；改明為帝釋同伴，原有果報歸屬並無誤。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "4偈前半「anāvaṭesu titthesu, viciniṁ aḍḍhamāsakaṁ」未處理，只取後半。",
+     "suggestion_zh": "known_issues 註明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原有 known_issues 已明說不解讀第4偈前半不明細節，無須重複修改。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv32.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "把「若白日仍殺，夜間應自制」併入同一主張，且 claim_type 全標 prohibition；第二勸告其實是退一步的建議，不能是同一條禁令。",
+     "suggestion_zh": "拆成兩筆：完整勸戒、夜間自制。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv32.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.diligence 與「持續修習」不貼切；原文是 maññāmi 的個人判斷。",
+     "suggestion_zh": "改 proposed 概念或少放。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv33.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "勸告者在 pv33 是「朋友的家庭比丘（kulupako bhikkhu, Gotama 弟子）」，已標；但本筆原文先說朋友為在家信徒，比丘才是再次勸說者，兩人合寫成單一說話者有誤。",
+     "suggestion_zh": "說話者寫朋友與比丘各自的勸告。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv33.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 pv32.b。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv34.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「那羅陀所聽聞的勸言」不是對象；對象是那羅陀。",
+     "suggestion_zh": "改為那羅陀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv34.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「為自身的不利益而行」是自述，未表示譴責，stance condemn 偏強。",
+     "suggestion_zh": "以 discourage 或描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv34.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.fairness 是概念對應過度；原文是集會中棄義法。",
+     "suggestion_zh": "改 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv35.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "阻止與貶斥合為一筆且第二句標 explicit，兩者分屬不同偈。",
+     "suggestion_zh": "可拆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv35.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「ādīnavaṁ pakāsenti, vivecayetha ne tato」是勸告把宣說供塔過患的人從那種行為分開，翻成「使他們離開」，方向與對象不明確，易讀成對護法者的勸告，歸屬不清。",
+     "suggestion_zh": "標 contested 並列兩讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv35.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把他人供花得果與自己的誓願合為一筆。",
+     "suggestion_zh": "可拆誓願為 voluntary_commitment。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p01.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "夜叉說的是自己不當面說的理由；寫成「避免言語促成死亡」的德性主張，推廣過度，且 life.saving_life praise 無字面依據。",
+     "suggestion_zh": "只寫為角色自述並移除 stance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "該內容只是本事人物的個別自述／協議，非可獨立抽取的規範主張，已刪除。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "請求不發怒是對話中的請求，標 recommendation 與 mind.anger 偏強。",
+     "suggestion_zh": "narrative。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "這是對離車人的明確請求，已以個別對話範圍保留，不推為普遍要求。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.public_service 對應偏強。",
+     "suggestion_zh": "改 proposed 或少放。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p01.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 e 重複同一偈。",
+     "suggestion_zh": "合併。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不瞋與柔言是兩項不同德性，並非重複主張。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p01.h": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「雖只是遊戲仍有果報」把 khiḍḍatthiko no ca paduṭṭhacitto 當作對「有果報」的強調，其實原文是說明動機非惡仍遭此果，且後面問句「akīḷamāno 又如何」在 22 偈。",
+     "suggestion_zh": "說明這是對話中的問題而非定論。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文自述戲藏衣物後「Tenamhi naggo」明連結其果；本筆未說一般規則，故不改。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p01.l": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「使這項承諾成為真實的承諾」是夜叉要求離車人信守前面「親見才信」的約定，被寫成普遍的 truthfulness recommend，歸屬與範圍錯。",
+     "suggestion_zh": "刪除或改為個別協議。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "該內容只是本事人物的個別自述／協議，非可獨立抽取的規範主張，已刪除。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「不要在不合時機」是對離車人此次拜訪的具體勸告，推廣為 recommend 偏強。",
+     "suggestion_zh": "known_issues 註明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "已限於離車人此次拜訪，known_issues 亦不推成普遍義務。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p02.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.theft 對應偏強：原文是拿走盲人的手杖。",
+     "suggestion_zh": "改 proposed 或 contested。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.mercy 對應不貼切。",
+     "suggestion_zh": "proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p03.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "amajjapo 是「不飲酒者」。",
+     "suggestion_zh": "保持。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p03.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 sexuality.adultery discourage 寫知足自妻，方向與概念邊界偏弱。",
+     "suggestion_zh": "可加 sexuality.misconduct。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p03.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "undeterminable 與 support 為 interpretive 不一致。",
+     "suggestion_zh": "一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv36.p03.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 e 近乎重複。",
+     "suggestion_zh": "以 repeats 互連。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "與 e 的適用對象不同（離車人與受刑者），故保留兩筆。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p01.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "自述「已止殺」是善行描述，標 discourage 殺生與 killing_humans 雙概念，原文只說止殺（不分人畜）。",
+     "suggestion_zh": "改為 life.nonviolence 或 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同上方向問題。",
+     "suggestion_zh": "改 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同上。",
+     "suggestion_zh": "改 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同上。",
+     "suggestion_zh": "改 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p01.f": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "把知足於妻標為 condemn 通姦，方向與原文（正面描述自己知足）不符。",
+     "suggestion_zh": "改 praise 或 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p02.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「Mā ceva serīsamahaṁ akattha」（別只作塞里薩伽盛會）；原文後接「sabbañca vo bhavissati yaṁ vadetha」，夜叉其實是說「不必」而不是禁止，標題與 stance discourage 敘述尚可，但 worship.devotion 對應錯誤。",
+     "suggestion_zh": "改 worship.sacrifice 或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p02.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "夜叉以 maññe 推測「為父母求財」，已標，但 explicit 與 maññe 並列有不一致。",
+     "suggestion_zh": "拆為兩層。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv37.p02.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "第35偈是商人的疑問，改寫為「久享福者不必悲愁」是推論。",
+     "suggestion_zh": "保留疑問語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv38.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把論敵之說與作者貶評混合。",
+     "suggestion_zh": "符合規範但需分開。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv39.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "結果句「不能與生天者同住」併入主張。",
+     "suggestion_zh": "可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv39.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "與 b 重複。",
+     "suggestion_zh": "可合併。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "b 專指說謊欺瞞，c 專指辱罵，並非重複。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv40.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只說背後給予，後續的果報是對應；原文並未譴責，generosity.motive discourage 為過度解讀。",
+     "suggestion_zh": "標 contested。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已依原文修正。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv46.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了夜叉的勸告（kusalaṁ karohi kammaṁ）與對方的承諾（kāhāmi puññāni anappakāni）。兩者說話者、語氣不同（勸告 vs. 自述決心）。另外「ācariyo」（你是我的老師）的尊敬關係未交代。",
+     "suggestion_zh": "拆為勸告與承諾兩筆，或在 principle 明確區分說話者；speaker_zh 不要寫成並列。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已將夜叉的勸告保留為 a，並另增 b 記錄對話者稱夜叉為師後的承諾。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:行善積福 概念接近 ontology 中沒有直接對應者，可接受；但 pv46 偈中另有「見到業報」的覺悟（Sayamaddasa kammavipākam）被略去，只作為動機未列入 justifications。",
+     "suggestion_zh": "考慮把「親見業報」列為承諾的理由（對話者自述所見地獄、畜生、餓鬼、阿修羅、人天及業報）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已把對話者親見自身業報列為夜叉勸告及其承諾的業報理由。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv47.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只是說話者自述熟芒果、水、粥與涼蔭是因為「女兒所施的布施」而獲得，是對其所得的歸因說明，沒有讚揚或推薦女兒的行為；principle 寫成「被呈現為使說話者受益的行為」，將敘述當成規範主張，且 stance 標 praise 過強。",
+     "suggestion_zh": "此筆可刪除，與 clm.pli.pv47.b 的「布施有可見果報」併成一筆；或改為描述性並把 stance 改為較弱或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "此筆僅將敘事歸因推成對女兒布施的規範性讚揚，已刪除；同段明示的「請看」及業果保留於 b。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "說話者所得是餓鬼界或天界式的享受（vimāna 等），標 supernatural_reward 可，但前一偈的 vimāna 與果園在文中屬提問，未被引用。",
+     "suggestion_zh": "如保留此筆，後果與主張重複，宜只留一處。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨刪除不成立的獨立主張，移除與其重複的後果。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv47.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「Sandiṭṭhikaṁ kammaṁ evaṁ passatha」是呼籲聽者「如此看吧」，帶勸誡語氣；principle 寫成「被呈現為有可見善果」略弱。同時 dama／saṁyama 與「婢女變媳婦與女主人」之間的連結，原文直接以 vipāka 相接，標 interpretive 偏保守但可接受。",
+     "suggestion_zh": "principle 可補上「說話者請人看這可見的業果」；後果狀態可改 explicit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已補出「請看」的勸告語氣，並將業果證據狀態改為 explicit。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:調御與戒慎 為自創概念，但 self.* 中已有 self.autonomy／mind.temperance 可考慮；且人口標 women 超出文本，只有說話者自述。",
+     "suggestion_zh": "population 改 tags 空；說明該說話者為女性（dāsī）即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文僅為自述者，已移除 women 人口標籤；調御與戒慎仍以 proposed 概念保留，避免誤套既有概念。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv48.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "證據僅引 Detheva dānaṁ，但原文首句「Yaṁ dadāti na taṁ hoti」（所施出者不再是〔自己的〕）可能是理由，被排除在外且未說明。",
+     "suggestion_zh": "把首句寫入 known_issues 或視為可能的理由（標 interpretive）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已在 known_issues 記錄首句的未定讀法，未把它過度補作理由。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「度越兩者」的 outcome_type 為 other，並自承所指不明，其內容近乎空洞；又 ubhayaṁ tena dānena gacchati 是「兩者隨此布施而去」，與「度越」不同，被混為一句。",
+     "suggestion_zh": "分成兩個陳述，或刪去此後果、改寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已刪除混合「度越」與「隨布施而去」而所指不明的後果。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv50.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "地獄受苦的偈（前兩偈）說的是「tathā hi pakataṁ pāpaṁ」（所造之惡業），並未說是不施的果報；將其作為此「有物不施」主張的後果，會讓讀者以為文本把不施連到地獄。",
+     "suggestion_zh": "刪除此後果，改在 known_issues_zh 說明前兩偈只說惡業。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已刪除地獄苦作為不施後果，並明記前偈只歸於未具體說明的惡業。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「dujjīvitamajīvamha」是「我們活得苦／活得不好」，「dīpaṁ nākamha attano」是「未為自己造洲渚」；譯成「可責」「自責」偏強，原文是悔恨的自述。stance condemn 偏強。",
+     "suggestion_zh": "stance 改 discourage，或 principle 保留悔恨語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改為悔恨自述的標題和措辭，立場由 condemn 改為 discourage。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv50.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 標 recommend，但這是說話者的個人決心（voluntary_commitment），並非推薦他人；vadaññū 指樂於施予者／善於言談者，譯「樂於施予」可商榷（vadaññū 通常為「慷慨者」，可接受）。",
+     "suggestion_zh": "stances 用 require 或保持，但在 known_issues 說明這是自我承諾，非推薦。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；此筆已標為 voluntary_commitment，known_issues 亦明記不是普遍命令。"
+     }
+    }
+   ]
+  },
+  "clm.pli.pv51.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「Dhammena te」是「依法／合理地」你受此報，對話者的評語是說報應合理，並非直接譴責行為；principle 把責斥與報應相稱合成一句，且「對話者責斥為卑劣者」尚可，但 stance condemn 取自 kāpurisa 與「合理」二語，屬推論。",
+     "suggestion_zh": "principle 區分：行為人自述所為與業報；對話者以 kāpurisa 稱之並說報應合理。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已區分行為人對行為和業報的自述，與對話者稱其 kāpurisa、說受報合理的評語。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果與原則內重複描述苦報；direction 標 if_violated 可，但敘事中是已發生而非一般條件句。",
+     "suggestion_zh": "標為敘事性後果並於 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留文本明示的因果業報，並在 known_issues 說明它是已發生的敘事性後果。"
+     }
+    }
+   ]
+  }
+ }
+}

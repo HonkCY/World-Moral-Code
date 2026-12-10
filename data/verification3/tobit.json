@@ -1,0 +1,710 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "tobit",
+ "claims": {
+  "clm.tobit.01.01-14.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是多俾特自述「獨自常去耶路撒冷守節，如同對全以色列所寫的永久命令」；「以色列眾人應……」雖大致可由「καθὼς γέγραπται παντὶ τῷ Ἰσραὴλ」得出，但標explicit且strength未標，語氣偏強。",
+     "suggestion_zh": "狀態改為interpretive，並註明是人物自述履行既有成文規定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為人物自述履行寫給全以色列的成文命令，principle.support 改 interpretive；強度保留 unspecified，原文未給違反等級。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.01.01-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把三種什一的敘述合寫成一筆，且「本段列出」等話屬描述而非原則；第三個什一的受益者原文僅說「οἷς καθήκει」。",
+     "suggestion_zh": "拆為祭司／利未人獻納、第二什一、第三什一，或明確標示為人物履行方式。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆改述獻納給祭司與利未人的典範行為；第二、第三什一分為 c、d，對象限多俾特，第三什一不補受益者名單。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.02.01-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「οὐ θεμιτόν」是「不合法」，直接為多俾特對偷來之物的判斷，並非對安納一人的專屬禁令；addressees寫成安納偏窄。",
+     "suggestion_zh": "對象改為未限定，注明是對安納說出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 與 population 不限定適用人群；註明直接聽者為安納，並保留不認定她偷竊的限制。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.02.01-14.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由是同段另一主張的原則，kind=other不精確。",
+     "suggestion_zh": "可標為tradition_precedent或conceptual_definition，或省略。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "οὐ γὰρ θεμιτόν 明用 γὰρ 說明要求歸還的理由；不同主張可以引用此理由。它不是歷史先例或概念定義，other 較忠實。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.03.01-06.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "祈禱是承認罪，並非主張「違背誡命為罪」的規範；claim_type=virtue_or_character與stance=require（遵守神誡）方向不符；後果寫成「神把他們交給掠奪」，屬原文的歷史判斷，可保留但不是行為規範。",
+     "suggestion_zh": "改為condemn（違背神誡）或標為承認罪的祈禱；stance用condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 require 改為 condemn，針對違誡的認罪評價；保留原有祈禱說話模式及歷史受罰的限定。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.01-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "母親經歷危險是理由，kind應為gratitude或emotion_sympathy而非relationship_role。",
+     "suggestion_zh": "改kind。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "理由訴諸母親懷胎時為兒子承受的危險，relationship_role 可表達親子關係所生的理由；原文未明說同情，gratitude 也不是允許的 kind。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.01-12.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「按真實而行的人，其工作將順利」寫成後果，原文為「若你行真理，你的事業會順利」，大致正確；但stance用了兩個proposed概念，其中一個可用現有的概念。",
+     "suggestion_zh": "考慮用現有的概念（如self.integrity或meta.*）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本句談一般行義、犯罪與神誡，未談言行一致；self.integrity 的邊界不適用，meta 也無直接等同的現有概念，保留兩個已說明的 proposed。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.01-12.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "將數個命題（施捨、不吝惜、不轉臉、量力）合併，且「神不轉臉」被當作後果卻同時是4:7的條件句，合理；justification用「好禮物」與後果混雜。",
+     "suggestion_zh": "可拆分，或把「好禮物」改標為appeal_to_consequence。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "各項是同一施捨原則的方式、量力條件與受助者範圍；「好禮物」由 γὰρ 作評價性理由，未說將發生的結果，改成 appeal_to_consequence 反而失準。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.01-12.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "stance用marriage require，更貼切的是族內婚概念；原文並說明「祖先從本族娶妻並蒙福」。",
+     "suggestion_zh": "可加proposed族內婚；justification kind宜為tradition_precedent，已正確。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "sexuality.marriage 涵蓋婚姻締結及其條件，本句正面命令從父系族人娶妻；原則及 scope 已保留族內限制，無須再造等義概念。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文的重點是不蔑視族人而拒絕與他們通婚；stance marriage require把禁止高傲轉成要求結婚，方向有偏。",
+     "suggestion_zh": "移除marriage require，用mind.pride condemn並可加proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.marriage require；μὴ ὑπερηφανεύου 是明確禁止心存高傲，保留 mind.pride prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "原文是描述性格言「怠惰是飢餓之母」，stance condemn與claim_type virtue_or_character過強；規範指令是「不要懶惰」並非明文。",
+     "suggestion_zh": "改為描述性後果（outcome），立場用discourage，或放在known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 other，立場改 discourage；保留怠惰與匱乏的描述，不補出直接禁令。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不可扣留過夜」中的「過夜」是譯文αὐλισθήτω的意譯；可接受。population多加sons，employers較正確。",
+     "suggestion_zh": "population只留employers。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population.tags 只留 employers，scope 仍保留父親對多俾亞的直接勸誡情境。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.e": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「若事奉神，便會得到報償」是後果陳述，被抽成ideal_or_exhortation且把報償放在principle而不是claimed_consequences；stance recommend不符。",
+     "suggestion_zh": "原則改為「應事奉神」，後果放claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將報償移入 claimed_consequences；事奉神的勸勉標為 interpretive，沒有把條件句冒充明文命令。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「留意自己、有教養」對應self.cultivation略偏，且原文並未談修身。",
+     "suggestion_zh": "可標recommend或換概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.motive（施予動機）不貼切；原文談的是吝惜眼，可算動機，勉強可接受。",
+     "suggestion_zh": "可去掉motive。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "generosity.motive 的清單含施予方式；「施捨時不可吝惜眼目」直接談給予時的態度，並無概念越界。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.j": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "「在義人的墳墓上倒出你的餅」性質不明（祭奠或施食），stance death.funeral require及claim_type是推測；strength及意義未定。",
+     "suggestion_zh": "標contested，stance改用generosity或death.ancestor_rites需謹慎，並於known_issues說明讀法分歧。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 death.funeral 的確定分類，改 proposed:墓上施餅 並標 contested；命令語氣仍有字面依據，爭議在具體儀式意義。 已在 known_issues 寫出祭奠／施食兩種可能；未另造同義主張互連，故保留檢查器的無連結替代讀法警告。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "理由「主賜下一切好事」kind=other；可標divine_command或其他較貼切者。",
+     "suggestion_zh": "改為appeal_to_authority或保留other。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文以神賜好事及自主使人卑下說明何以向祂祈求，是神學理由；不是神的命令，也不只是援引某人的權威，other 可保留。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.obedience_parents指順從父母及其界限，此處是記住遺命，勉強適用。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "此處直接記父親吩咐兒子記住自己的教誡；family.obedience_parents 可涵蓋這種受教與遵命的要求，無須更動。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.04.13-21.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則混了「不要害怕」與「若敬神你就擁有很多」；後者是條件後果卻寫進principle。",
+     "suggestion_zh": "後果移至claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留勿因貧困而害怕；後半條件句列為安慰的理由，因其條件是敬神行善，不是「不害怕」，不能標成不害怕的結果。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.05.12-22.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "安納的話「ἀργύριον τῷ ἀργυρίῳ μὴ φθάσαι」是「別加錢於錢」，她並未明言「兒子安好重於金錢」為普遍價值，且是人物情緒話，被抽為value_ranking過強。",
+     "suggestion_zh": "降為narrative_character_speech並限於此情境，stance改用discourage（貪求）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 recommendation、立場改求財 discourage，限縮為安納反對此次取款遠行；原有 narrative_character_speech 已正確。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.06.01-12.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "辣法耳說明魚心肝的用途（「ταῦτα δεῖ καπνίσαι」），是敘事中的技術指導，抽成action_obligation並加proposed驅邪儀式require過強，且被當成可推廣的宗教規範。",
+     "suggestion_zh": "改為recommendation並限於敘事情境，注明是人物宣稱的療法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型、立場改為 recommendation／recommend；指明是辣法耳向多俾亞提出的用途指導與療效宣稱。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.06.01-12.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文只說辣法耳知道辣古耳「若把她嫁給別人，就欠死罪」，因按摩西法律多俾亞有繼承權；這是人物對特定婚配的陳述，justification的kind=appeal_to_authority不當，條件卻寫入scope。",
+     "suggestion_zh": "justification改為tradition_precedent／cosmic_order並限定特例。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "明標辣法耳對特定婚配的法律斷言；理由實際是親屬及繼承資格，改 relationship_role，比 tradition_precedent 或 cosmic_order 更貼切。條件保留 scope。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.06.13-17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文16節還包括放魚心肝，此處只寫香灰；已在known_issues說明，但引文缺少「τὴν καρδίαν… ἧπαρ」，轉述不完整。",
+     "suggestion_zh": "補第16節全句。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本批 6:16 只有 λήψῃ τέφραν θυμιαμάτων，6:17 接 καὶ καπνίσεις；魚心肝在 6:7 與 8:2，不在此句。依實際批次保留原文，不補別段字句。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.06.13-17.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「不要怕」是對個人的安慰，不是規範。",
+     "suggestion_zh": "可降為ideal_or_exhortation並保留限定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改 ideal_or_exhortation，保留個人婚配與神預備的安慰理由，不推為一般規範。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.07.09-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "辣古耳說「σὺ ἀδελφὸς εἶ αὐτῆς」，被譯成同族親人；justification重複原則本身。",
+     "suggestion_zh": "justification可刪或保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "σοὶ γὰρ καθήκει 與「你是她的親人」提供許可的資格理由，並非單純重述許可；ἀδελφός 在婚配及親族語境譯「同族親人」已保留界限。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.08.01-08.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「人獨自不好」是祈禱中引述創造敘事，被抽成virtue_or_character並對婚姻、夫妻做praise，但原文是祈禱者對神的陳述，不是對讀者的規範；且標explicit。",
+     "suggestion_zh": "降為interpretive，說明是祈禱引用創造敘事，不另立強立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle.support 降為 interpretive，明標婚禱引述與價值解讀；只留婚姻 praise，對象限新婚祈禱者。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.08.01-08.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "人物自述心志用praise及condemn較重。",
+     "suggestion_zh": "改用define或僅marriage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "僅保留 sexuality.marriage praise；人物自述中的排除淫亂仍在原則，不再另標 sexuality.misconduct condemn。define 不適合自述心志。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.08.09-21.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「願聖者、受造物、天使讚頌祢」是辣古耳對神的祈願，主詞是天使等，並非對人的勸令；claim_type ideal_or_exhortation及stance worship.prayer recommend推過頭，population adherents亦不準。",
+     "suggestion_zh": "可刪除，或標為prayer_hymn而不抽成人的義務。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除把向神的祈願轉成人的勸令的主張，並同步調整篩選。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.10.01-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「μὴ λυπήσῃς αὐτήν」為「別使她憂傷」；principle寫成「囑咐他」，轉述方式曖昧。",
+     "suggestion_zh": "直接寫「不可使她悲傷」並註明說話者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "直接寫「多俾亞不可使撒辣悲傷」；說話者仍為厄德納，託付背景移入 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.01-15.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "多俾特說「給他報酬並須再加」；多俾亞答「給他一半」，多俾特說「他應得」。principle寫成「另加酬謝」「提出一半」混在一起；justification kind=reciprocity，但原文只列旅伴的功勞，未形成一般規則。",
+     "suggestion_zh": "原則限縮為對本次旅伴應付酬並加，一半為此次提案。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留父親對此次旅伴的付酬加酬要求；半數提議及父親認可列入註記，功勞理由標 other 並歸屬兒子的此次提案。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.01-15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「保守君王的秘密是好」是格言，對象為君王的秘密，population all_people擴大；speech.secrets praise可。",
+     "suggestion_zh": "population縮窄或不寫。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "人口標籤刪 all_people，限於直接聽者多俾特與多俾亞；保守君王秘密為善的格言保留。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.01-15.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「ἀγαθὸν ποιήσατε, καὶ κακὸν οὐχ εὑρήσει ὑμᾶς」是命令加後果；principle只寫「應行善」，標題卻寫「行善可免遭惡事」，且後果寫成「惡事不會臨到他們」過強，原文是「惡不會找到你們」。",
+     "suggestion_zh": "修正轉述，不寫成保證。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改「應當行善」，後果改為人物所宣稱「惡不會找到你們」；不把未定的 κακόν 擴成一切災禍，也不削弱原文否定語氣。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.01-15.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果屬12:9的獨立句，與「施捨勝於積金」的比較分屬兩層，合併為一筆易混。",
+     "suggestion_zh": "將12:9另立一筆「施捨救人脫死、除罪」。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "12:9 以 γὰρ 直接承接施捨勝於積金，說明施捨的後果。依抽取規範第3.3條「原則＋理由＋後果是一筆」，不為換節另拆。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.01-15.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「犯罪者是自己生命的敵人」屬描述後果，stance condemn稍強。",
+     "suggestion_zh": "可用discourage。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「是自己生命的敵人」是對犯罪者的負面定性，並未具體敘述接著會發生何事；virtue_or_character／condemn 可保留，不必改成後果。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.01-15.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此為對多俾特個人善行的評價，已標限制；但principle寫成「被稱為行善」，stance praise可接受。",
+     "suggestion_zh": "保持。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "意見自身建議保持；本筆已限於辣法耳對多俾特收殮行為的稱許，未發現需改的錯誤。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.16-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "天使安慰二人，非一般規範；claim_type recommendation與stance discourage fear過度。",
+     "suggestion_zh": "可省略或降為narrative。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除即時驚恐情境中的安撫語，不將見天使時的情緒反應另立規範。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.12.16-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「辣法耳上升」並非應頌神的理由，是其行動；justification[1]是敘述。",
+     "suggestion_zh": "刪除[1]。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "12:20 直接以 διότι 連接「現在感謝神」與「我要上升到差遣我的那位那裡」，原文明示此為勸令理由，並非整理者把無連結的敘事充作理由。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.13.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "13:10的ἵνα句是目的，不等於後果，已在known_issues說明；但把目的放入claimed_consequences並標if_followed易誤導。",
+     "suggestion_zh": "改為justification或另立一筆對耶路撒冷的呼籲。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "13:10 的 ἵνα 目的句改列 justifications，保留「所求目的」措辭，移除 if_followed 後果分類。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.13.01-10.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「神會鞭責我們／耶路撒冷」是對神行動的陳述，抽成virtue_or_character並以proposed善惡行為condemn，方向不對，應屬後果描述。",
+     "suggestion_zh": "改為後果放在相關規範主張中，或標描述性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除獨立 c，把不義受鞭責移入 b 的 divine_punishment 後果，保留原引文及條件。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.14.01-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「帶家人」及「前往瑪待」來自14:3–4；「不再留宿尼尼微」在14:10，混合兩處。",
+     "suggestion_zh": "可保留，但註明來源。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "14:3–4、8、10 屬同一 segment 的同一遷居囑咐，可共用一筆；現有三處逐字證據已標同段，合併未添加意思。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.14.01-15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與b重疊（慈善、公義），且「留意施捨與行義的救助作用」是轉述不清；14:7的歡樂句是對萬民的預言，不是多俾亞行善的後果。",
+     "suggestion_zh": "移除14:7後果，改寫原則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為成為慈善公義的人，移除14:7證據、人口與歡樂後果。b 是守法而未重複慈善行義，無須刪除本筆。"
+     }
+    }
+   ]
+  },
+  "clm.tobit.14.01-15.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與4:3–4重複，同書不同段各抽一筆是允許的，但應用repeats互指。",
+     "suggestion_zh": "加repeats。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "與 clm.tobit.04.01-12.a 加入雙向 repeats，保留不同段各抽一筆。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "tobit.02.01-14",
+    "what_zh": "多俾特為安葬被棄族人，不顧危險，寫入敘事中被辣法耳稱許的善行（見12:13）；2:4、2:7的安葬行為沒有對應主張。",
+    "quote": "ἀναπηδήσας ἀνειλόμην αὐτὸν εἴς τι οἴκημα ἕως οὗ ἔδυ ὁ ἥλιος.",
+    "batch": "tobit.b001"
+   },
+   {
+    "segment_id": "tobit.01.15-22",
+    "what_zh": "施捨食物衣物與安葬死者的自述行為，屬典範敘事（與4:16、12:13呼應），篩選標no。",
+    "quote": "τοὺς ἄρτους μου ἐδίδουν τοῖς πεινῶσι, καὶ ἱμάτια τοῖς γυμνοῖς· καὶ εἴ τινα ἐκ τοῦ γένους μου ἐθεώρουν τεθνηκότα καὶ ἐῤῥιμμένον ὀπίσω τοῦ τείχους Νινευή, ἔθαπτον αὐτόν.",
+    "batch": "tobit.b001"
+   },
+   {
+    "segment_id": "tobit.01.01-14",
+    "what_zh": "多俾特不吃外邦人的餅，因為全心記念神，是自述的典範。",
+    "quote": "ἐγὼ δὲ συνετήρησα τὴν ψυχήν μου μὴ φαγεῖν,",
+    "batch": "tobit.b001"
+   },
+   {
+    "segment_id": "tobit.12.01-15",
+    "what_zh": "施捨救人脫離死亡、除盡罪，是獨立的重要主張（現與一筆價值排序混合）。",
+    "quote": "Ἐλεημοσύνη γὰρ ἐκ θανάτου ῥύεται, καὶ αὕτη ἀποκαθαριεῖ πᾶσαν ἁμαρτίαν·",
+    "batch": "tobit.b001"
+   },
+   {
+    "segment_id": "tobit.14.01-15",
+    "what_zh": "臨終預言萬民將埋掉偶像、真實敬畏主；含對偶像的立場。",
+    "quote": "καὶ κατορύξουσι τὰ εἴδωλα αὐτῶν,",
+    "batch": "tobit.b001"
+   }
+  ]
+ }
+}

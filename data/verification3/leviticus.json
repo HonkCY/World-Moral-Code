@@ -1,0 +1,984 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "leviticus",
+ "claims": {
+  "clm.leviticus.03.12-17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「所有脂肪都屬耶和華」（3:16）出現在焚燒脂肪的敘述末，3:17 的禁食句並未以它為理由；兩者的因果連結是抽取者補的。",
+     "suggestion_zh": "移除此理由，或改放在 known_issues_zh 說明相鄰經文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。3:16「כָּל־חֵלֶב לַיהוָה」與 3:17 的禁令之間沒有 כִּי 之類的因果連接；刪去此理由，改在 known_issues_zh 記下相鄰經文。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.05.01-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "5:2 列了三類：不潔野獸、不潔牲畜（livestock）、不潔爬行物；中文只寫「不潔獸類或爬行物」，漏了牲畜一類。另外 5:2 並未直接說「即使未察覺就負罪」，原文是未察覺且不潔，「知悉時」才明言負罪（5:3）。",
+     "suggestion_zh": "補入不潔牲畜；5:2 與 5:3 的負罪時點依原文分寫，不要統一說成當時即負罪。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補入不潔牲畜（בְּהֵמָה טְמֵאָה）。負罪時點依原文分寫：5:2 是「隱而未察，他就不潔，並且有罪」（原文確有 וְאָשֵׁם，但沒有「他知道了」），5:3 是「等他知道了，就有罪」；刪去「即使」的讓步語氣，並在 known_issues_zh 註明 5:2 沒說負罪在察覺之前或之後。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.06.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "6:2 列有「bargain」（交易／抵押類）一項，principle 只列寄存、搶奪、欺壓、拾得失物，漏了這一項。",
+     "suggestion_zh": "補上交易（或原文所指的抵押／約定之事）一項。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文「寄存或託付」沒有清楚對應 תְּשׂוּמֶת יָד；principle 改為明列寄存物（פִּקָּדוֹן）與交付在手之事（תְּשׂוּמֶת יָד，英譯 bargain），補英譯引文，並在 known_issues_zh 註明此詞的確指不明。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.06.14-18.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「Whoever touches them shall be holy」只說接觸者「shall be holy」（יִקְדָּשׁ，可讀為命令或結果）。標 worship.purity 的 require 是把它讀成對接觸者的要求，已超出原文可確定的範圍；known_issues 已提歧義，但立場方向仍偏強。",
+     "suggestion_zh": "立場改用較中性的處理（如 define 或不標方向），principle 保留歧義。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（define 依清單邊界說明不適用，改用哪個中性立場需要斟酌；歧義已在 support、interpretation_status 與 known_issues_zh 標明）。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.06.19-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此句規定素祭不可吃（全燒），立場卻標 worship.sacrifice prohibit，讀起來像是禁止獻祭；真正被禁止的是食用。",
+     "suggestion_zh": "改標 consumption.dietary_laws prohibit，或兩者並列。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。被禁止的是食用：立場改為 consumption.dietary_laws prohibit；原文 כָּלִיל תִּהְיֶה 要求全燒，另標 worship.sacrifice require。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.06.24-30.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 06.14-18.c：「Whatever shall touch its flesh shall be holy」的歧義未反映在 require 立場上。",
+     "suggestion_zh": "同上，改為中性立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（同 06.14-18.c）。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.07.11-21.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "7:18 的「abomination」（פִּגּוּל，和合本「可憎」）被轉述為「不合宜的祭物」，語氣比原文弱。",
+     "suggestion_zh": "改為「成為可憎之物（פִּגּוּל）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。פִּגּוּל 改譯為「可憎之物」，附原文詞。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.08.31-36.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「耶和華命照當日所行的去做」只是重述主張本身（4.1 第 2 類），不是理由。另外 8:34 的語法（「如今日所行的，是耶和華所命的，為要贖罪」）也可讀作對已行之事的說明，不一定是重行的命令，known_issues 宜點出這個讀法。",
+     "suggestion_zh": "刪除該理由，只保留「為你們贖罪」；known_issues_zh 補充另一讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。刪去重述主張的 divine_command 理由，只保留「為你們贖罪」；principle 改為貼近原文的「耶和華吩咐要照今日所行的去做」；known_issues_zh 補記 8:34 可讀作對已行之事的說明。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.09.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是耶和華所吩咐的」（9:7）是命令的來源說明，不是為什麼應當這樣做的理由。",
+     "suggestion_zh": "移除，或改寫入 speech_act／known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。「כַּאֲשֶׁר צִוָּה יְהוָה」是命令來源，從理由欄刪去，改寫入 speech_act.speaker_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.09.01-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「耶和華當日要向他們顯現」同時被列為理由和後果（榮耀要顯現），重複；「這是耶和華命他們所做的」也只是來源說明。",
+     "suggestion_zh": "保留一處（9:4 的「因為今日耶和華要向你們顯現」較像理由），後果欄與理由欄不要重複；刪去來源說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去「這是耶和華命他們所做的」這個來源說明（成立），並寫入 speech_act。不接受合併理由與後果：9:4 用 כִּי 給出理由（今日耶和華要向你們顯現），9:6 以 וְיֵרָא 說出照命令去做的結果（耶和華的榮耀要顯現），是兩節經文的兩種關係；兩處都保留，並改寫措辭、標明節數以示區別。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.10.01-07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「不得離開會幕門口」不是宗教潔淨問題，worship.purity 對應過度；原文理由是耶和華的膏油在他們身上。",
+     "suggestion_zh": "改用 proposed 概念（如祭司職守／膏立身分），或少放此概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：10:7 的理由是膏油在身，與潔淨無關。立場改為 proposed:祭司職守（prohibit），附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.10.08-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "10:10–11 的 וּלֲהַבְדִּיל、וּלְהוֹרֹת 為不定詞，譯文（WEB 與和合本）讀為獨立命令；抽取者只把它們讀成禁酒的目的，且 kind 標 other，把『分別聖俗』『教導律例』的祭司職責降為理由。",
+     "suggestion_zh": "保留目的讀法但註明語法上可讀為獨立職責，或另立一筆祭司職責主張。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：ל＋不定詞可讀為目的，也可讀為獨立職責（WEB 譯作 You are to…）。本筆保留目的讀法，兩條理由改標 interpretive 並註明另一讀法；祭司職責另立 clm.leviticus.10.08-11.b。批次只附 WEB 英譯，和合本未附，不據以判斷。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.10.12-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "תֹּאכְלוּ 與 10:12–13 同為『你們要吃』，譯文亦為 you shall eat；本筆改成 permission 並減弱為『可以』，重點（須在潔淨之處吃）反而弱化。",
+     "suggestion_zh": "改為 action_obligation 或在 known_issues 說明為何降為許可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：תֹּאכְלוּ 與 10:12–13 同為命令讀法，重點是在潔淨之處吃。改為 action_obligation、立場 worship.sacrifice require；祭份歸屬改列為理由，許可讀法記入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.10.12-20.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "亞倫的反問『若我今天吃贖罪祭，耶和華豈喜悅嗎？』與摩西『看為美』是敘事中的接受，不是文本明訂的豁免；寫成 exceptions 並標 interpretive 略強。",
+     "suggestion_zh": "改寫進 known_issues_zh，或在例外中明說這是一次性的敘事個案。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：亞倫的申辯與摩西「看為美」是一次性的敘事個案，不是明訂的例外。exceptions 清空，改寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.11.13-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "11:20 只說『是可憎的』，stance 標 consumption.dietary_laws require 方向不當；若表示不可食，應為 prohibit 或 condemn。",
+     "suggestion_zh": "改為 prohibit（或 condemn），並與 11:13–19 的處理一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：在飲食清單裡「可憎」的作用是不可吃（11:21「只是……這些你們可以吃」為對照）。立場改為 consumption.dietary_laws prohibit，類型改為 action_prohibition，與 11:13–19 一致；「不可吃」標 interpretive／reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.11.29-38.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "泉源與水池『仍為潔淨』是地位描述，並非要求，worship.purity require 不貼切。",
+     "suggestion_zh": "少放或改用較中性的立場／概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：11:36 以 אַךְ 引出泉源與蓄水池仍為潔淨，是沾污規則的例外，不是要求。立場改為 worship.purity exempt。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.11.39-47.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『人會因它們而受到沾污』只是 וְנִטְמֵתֶם בָּם 的目的子句，重述禁令本身（違反即不潔），屬 4.1 所說的假後果。",
+     "suggestion_zh": "刪除此後果，或併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：וְנִטְמֵתֶם בָּם 只重述禁令（使自己不潔），屬 4.1 的假後果。刪除，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.11.39-47.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "『成為聖潔』（קדושים）不等於宗教潔淨（worship.purity）；原文是分別為聖的要求。",
+     "suggestion_zh": "改用 proposed:聖潔／分別為聖，或不放此概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：קְדֹשִׁים 是分別為聖，不是潔淨。立場改為 proposed:聖潔（require），附 concept_proposals；標題由「要自潔成為聖潔」改為「要使自己成聖」。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "leviticus.10.08-11",
+    "what_zh": "祭司要分別聖與俗、潔淨與不潔淨，並教導以色列人耶和華藉摩西所說的一切律例（譯文讀為獨立命令）。",
+    "quote": "וּלְהוֹרֹ֖ת אֶת־בְּנֵ֣י יִשְׂרָאֵ֑ל אֵ֚ת כָּל־הַ֣חֻקִּ֔ים אֲשֶׁ֨ר דִּבֶּ֧ר יְהוָ֛ה אֲלֵיהֶ֖ם בְּיַד־מֹשֶֽׁה׃",
+    "batch": "leviticus.b002"
+   },
+   {
+    "segment_id": "leviticus.10.01-07",
+    "what_zh": "獻上耶和華『沒有吩咐』的外來火（אֵשׁ זָרָה），隨即遭火焚死；10:3 說耶和華要在親近他的人中顯為聖。敘事把未獲命令的獻祭當作過失，可抽一筆（標 narrative_example，說明推廣程度）。",
+    "quote": "וַיַּקְרִ֜בוּ לִפְנֵ֤י יְהוָה֙ אֵ֣שׁ זָרָ֔ה אֲשֶׁ֧ר לֹ֦א צִוָּ֖ה אֹתָֽם׃",
+    "batch": "leviticus.b002"
+   }
+  ],
+  "clm.leviticus.13.09-17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「因為他是不潔的」（13:11 for he is already unclean）是定性標籤，不是為什麼不隔離的獨立理由。",
+     "suggestion_zh": "改寫進 principle（已是不潔，故不必隔離），justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「因為他是不潔的」併入 principle（已是不潔，故不隔離），justifications 清空；英譯 already 的出入移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.13.24-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「宣告潔淨，是因為那是燒傷的疤」（13:28 for it is the scar）是對病斑的定性標籤，不是理由。",
+     "suggestion_zh": "移到 principle 或 conditions_zh，justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「那是燒傷的疤」作為定性併入 principle，引文一併移過去，justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.13.47-59.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「因為那是惡性的痲瘋」（13:51–52 destructive mildew）是定性標籤，13:55 的情形文本也不是這樣說。",
+     "suggestion_zh": "移到 principle／known_issues_zh，justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「惡性的痲瘋」移入 principle 並限定於 13:51–52 的情形，13:55、57 的不同說法寫進 known_issues_zh，justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.14.43-47.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope.conditions_zh 為 None，但 principle 補入〔上述〕房屋，14:47 只說「the house」，是否限於封閉期間的病屋由上下文（14:46）推得，屬轉述者的補讀。",
+     "suggestion_zh": "在 known_issues_zh 註明 14:47 指代依上下文，或在 conditions 寫明「承上節，指封閉的病屋」並標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：14:47 只說「在房屋裡」。已在 conditions_zh 寫明依上下文（14:43–46）指發現災病的房屋，scope 改標 interpretive 並加引 14:46；known_issues_zh 註明是否只限封閉期間原文未說。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.15.16-24.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了經期女子的不潔七日、觸摸者不潔至晚、所躺所坐物品不潔、同寢男子不潔七日及其床不潔，是多個彼此獨立的規則；亦與 e 部分重疊（觸摸床具不潔至晚）。",
+     "suggestion_zh": "依規範拆為：經期不潔、同寢者不潔七日、物品不潔，並避免與 e 重複。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "15:24 同寢者不潔七日及其床不潔是另一條規則，已拆為新主張 clm.leviticus.15.16-24.f；15:23 移入 e，d 不再提觸摸床具，消除與 e 的重疊。經期不潔七日、觸摸者不潔、所躺所坐之物不潔（15:19–20）同屬經期不潔的身分與傳染，比照 clm.leviticus.15.01-15.a 的處理保留為一筆，不再細拆。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.16.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances[0]",
+     "severity": "minor",
+     "problem_zh": "「不可隨時進入幔內聖所」被標為 worship.divine_name（神名與神聖之物的敬畏）prohibit，原文談的是進入至聖所的時機限制，不是神名；概念對應過度。",
+     "suggestion_zh": "改用 worship.purity 或 proposed:聖所進入限制，並在清單無合適概念時寫 concept_proposals。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。worship.divine_name 的定義含「神聖之物的敬畏」，與聖所進入限制有部分對應；改用哪個概念或新提概念需要斟酌，宜與 clm.leviticus.16.11-22.c 一併決定。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.16.01-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這些衣服是聖衣」是對衣服的定性標籤（16:4 'They are the holy garments'），不是穿著的理由。",
+     "suggestion_zh": "移除該理由，必要時改寫進 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「בִּגְדֵי־קֹדֶשׁ הֵם」是對衣服的定性，原文沒有標明因果。已刪除該理由，把「經文稱這些是聖衣」寫進 principle，並在 known_issues_zh 說明可能的讀法。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.16.11-22.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances[0]",
+     "severity": "minor",
+     "problem_zh": "「其他人不可在會幕裡」標為 worship.purity prohibit，原文未以潔淨為由，只是禁止他人在場。",
+     "suggestion_zh": "改為 proposed:聖所進入限制，或少放此概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文未以潔淨為由，但上文 16:16 談會幕在不潔之中；本主張只有一個立場，不能直接刪除，替換成哪個概念（或 proposed:聖所進入限制）需要斟酌，宜與 clm.leviticus.16.01-10.a 一併決定。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.17.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "17:5 明說此規定的目的是讓以色列人把在田野獻的祭帶到耶和華面前、獻給祭司，抽取沒有收入。",
+     "suggestion_zh": "在 justifications 補上 17:5 的目的。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：17:5 以 לְמַעַן 標明目的。補一筆理由（把在田野宰獻的祭帶到會幕門口交給祭司、作平安祭獻給耶和華），引 17:5 原文與英譯；原則改為只依 17:3–4 轉述，避免與理由重複。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.17.13-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "倒血覆土的理由是生命與血相連，原文沒有說這是潔淨規範，worship.purity 對應偏強。",
+     "suggestion_zh": "改用與血或祭儀相關的概念，或 proposed:處理獵物之血。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：17:13–14 沒有潔淨用語。刪去 worship.purity，改為 consumption.dietary_laws require，字面依據是「可吃的」走獸飛鳥與 17:14 的不可吃血。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.19.13-19.i": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文 לא תעמד על דם רעך 字面為「不可站在同伴的血上」，所附英譯為「不可危害同伴的性命」，和合本亦作不可流血之意，皆是禁止性的表述。抽取把它寫成「須救助／不可袖手旁觀」的義務並標 life.saving_life require，方向與譯文相反，且把後世的拉比讀法當成原文直接內容。",
+     "suggestion_zh": "狀態改為 contested（或 interpretive），principle 寫字面意思與兩種讀法；或拆成禁止危害同伴性命與救助義務（注明後者為傳統讀法）兩筆，stance 加上 life.harm_injury prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：לֹא תַעֲמֹד עַל־דַּם רֵעֶךָ 字面是「不可站在同伴的血上」，所附英譯作 endanger the life。依驗證者的第二個建議拆成兩筆：i 保留「不可袖手旁觀」讀法（life.saving_life require），改為 contested，原則與範圍的 support 改為 contested，並在 known_issues_zh 註明這是拉比傳統採用的讀法；另立 s 寫「不可危害同伴性命」讀法（life.killing_humans prohibit，引原文與英譯），兩筆互為 alternatives。驗證者建議的 life.harm_injury 限於不致死的傷害，「血」指性命，所以改用 life.killing_humans。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.19.20-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.capital_punishment prohibit 讀成對死刑的一般禁止；原文只在本案中說「不可處死，因她尚未獲自由」，是限於此案的限制。",
+     "suggestion_zh": "拿掉該 stance 或改為較窄的標示，並在 known_issues_zh 說明僅限此案。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「לֹא יוּמְתוּ כִּי־לֹא חֻפָּשָׁה」只是本案的死刑豁免。justice.capital_punishment 由 prohibit 改為 exempt，並在 known_issues_zh 註明只限本案，不是對死刑的一般否定。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.19.23-32.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "這是許可（permission），strength 卻標 strong，備註稱「以律法的命令或禁令表述」，與內容不符。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：本條是許可，「以律法的命令或禁令表述」的套語不適用。strength 改為 unspecified，並改寫 note_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.19.23-32.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「敬畏聖所」（מִקְדָּשִׁ֖י תִּירָ֑אוּ）對應 worship.divine_name 是硬套；聖所不是神名。",
+     "suggestion_zh": "改用較貼切的敬拜或聖地概念，沒有就用 proposed:敬畏聖所。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：ontology 中 worship.divine_name 的標籤是「神名與神聖之物的敬畏」，範圍包括對神聖之物的敬畏；「敬畏我的聖所」（מִקְדָּשִׁי תִּירָאוּ）正是敬畏神聖之物，對應有據，不是硬套。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.20.10-21.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是揭露自己近親的下體」只是重述主張本身（20:19 的 כִּי אֶת־שְׁאֵרוֹ הֶעֱרָה 是行為的定性），不是為何禁止的理由。",
+     "suggestion_zh": "移除該理由，定性已在 principle 中。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。כִּי אֶת־שְׁאֵרוֹ הֶעֱרָה 是對行為的定性，已在 principle；刪除該理由，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.20.22-27.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0].kind",
+     "severity": "minor",
+     "problem_zh": "理由「那民做了這一切事，神因而厭惡他們」類型標為 appeal_to_authority 不貼切；文本是以被逐之民的行為及神的厭惡為理由。",
+     "suggestion_zh": "改用較中性的類型（如 other 或依清單選更貼近者）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。理由是被逐之民的作為與神的厭惡（反面先例），不是訴諸權威；類型改為 other，並加 note_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.20.22-27.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張直接談到交鬼與靈媒，但立場只有 justice.capital_punishment，缺 worship.divination。",
+     "suggestion_zh": "補 worship.divination prohibit（20.01-09.c 已用）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。אוֹב／יִדְּעֹנִי 即交鬼、行巫術者，與 20:6 主張同；補 worship.divination prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.21.10-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "立場 death.mourning 並非 21:10 字面所說；known_issues 也承認本節未明寫哀悼，屬由上下文推論。同段「披散頭髮」卻未用同一概念，處理不一致。",
+     "suggestion_zh": "去掉 death.mourning 或改標為 interpretive 並說明，或與 21:10 披髮一致處理。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。21:10 未明寫哀悼；去掉 death.mourning，改用 proposed:祭司衣著限制（附 concept_proposals），known_issues_zh 說明哀悼語境只是推論。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.21.16-24.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "許可類主張標 strong 無文本依據；原文僅說「他可以吃」，沒有給出強度。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文只說「他可以吃」，沒有強度線索；改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.dietary_laws 是區分可食與不可食的食物規定，此處是祭司家屬吃聖物的資格，對應偏鬆。",
+     "suggestion_zh": "可考慮改用較貼近的概念或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.22.01-13.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "22:7 的「因為這是他的食物」是說潔淨之後為何可以吃，不是為何潔淨前不可吃的理由，歸屬略偏。",
+     "suggestion_zh": "移除，或在原則中說明是針對「潔淨後可吃」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。כִּי לַחְמוֹ הוּא 是潔淨後可吃的理由；保留理由但改寫為只針對「潔淨後可吃」，並加 note_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.22.01-13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「若褻瀆，便擔罪而死」與 principle 內的目的子句「免因褻瀆而擔罪死亡」重複。",
+     "suggestion_zh": "principle 只寫要守所囑咐，後果留在 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。principle 只寫守神所囑咐的；「擔罪而死」只留在 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.23.04-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把宣告節期與逾越節日期（23:5，純日期陳述）併在一筆；23:5 本身並未下命令。",
+     "suggestion_zh": "把日期移到 scope.conditions_zh，或註明 23:5 為日期界定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：23:5 只是日期陳述。principle 只留第4節的宣告聖會（並刪去原文沒有的「守」），逾越節日期移入 scope.conditions_zh，註明是日期界定。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.23.26-32.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自創 proposed:儀式性刻苦己身，但清單的 worship.holy_days 涵蓋齋日，且 23:27、32 只說「刻苦己身」，未說禁食。",
+     "suggestion_zh": "改用 worship.holy_days（require），或保留 proposed 並維持不補禁食。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清單的 worship.holy_days 涵蓋齋日，一眼可改：立場改為 worship.holy_days require，刪去 concept_proposals；仍不補寫禁食。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.24.05-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「受命陳設餅者」，原文 24:5 用單數「你」、24:8 用「他」，未指明對象；應標 null／undetermined，而非描述性填字。",
+     "suggestion_zh": "addressees_zh 改 null 並標 undetermined。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：24:5 單數「你」、24:8「他」都未指名。addressees_zh 改為 null，原文的稱呼寫進 support.note_zh；scope.support 仍為 explicit，因為 conditions_zh 有原文依據。population.zh 同步改寫。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.24.05-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.purity 無字面依據；本節說的是陳設餅歸亞倫父子、在聖處吃（至聖之物），不是潔淨規範。",
+     "suggestion_zh": "改為 worship.sacrifice 或 proposed:祭司食用聖物。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：原文說的是至聖（qodesh），不是潔淨。立場改為 worship.sacrifice require（餅出自耶和華的火祭）；同理把理由類型 purity 改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.24.10-23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.courts 無字面依據；24:14 是對本案的處置命令，未談審判制度。",
+     "suggestion_zh": "移除 justice.courts，保留 capital_punishment。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：24:14 是對本案的處置命令，沒有談審判制度。刪去 justice.courts，保留 justice.capital_punishment。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.24.10-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自創 proposed:咒罵神明，但清單已有 worship.divine_name；claim_type 用 constitutive_rule 亦偏弱，24:15 的「擔當自己的罪」可視為後果性宣告。",
+     "suggestion_zh": "改用 worship.divine_name condemn；type 可考慮 virtue_or_character／其他描述性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 的定義含對神聖之物的敬畏，咒罵自己的上帝屬於此類，自創概念重複，因此改為 worship.divine_name condemn 並刪去 concept_proposals。類型 constitutive_rule 不合適（本句是罪責宣告，沒有「不可」的命令句），改為 other；在 known_issues_zh 註明沒有寫出刑罰或執行者。principle 保持原句，「擔當自己的罪」不另列為後果，以免重述主張。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.24.10-23.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只標 justice.capital_punishment，漏了本主張直接談的對象：褻瀆神名（worship.divine_name）。",
+     "suggestion_zh": "加入 worship.divine_name prohibit／condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：本主張直接談褻瀆耶和華之名。加入 worship.divine_name；原文以處死懲罰，所以標 prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.24.10-23.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫入「施行裁斷的共同體」，24:19–20 為被動句（「要照他所做的施於他」），未指明執行者。",
+     "suggestion_zh": "addressees 僅留使人殘損者；執行者寫進 known_issues_zh 或標未定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：24:19–20 是被動句，沒有指明執行者。addressees_zh 與 population.zh 只留「使同伴身體殘損者」，執行者未指明寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.25.08-17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "25:10 的「宣告自由」（דְּרוֹר）在本節語境是土地與家族歸回，並未字面談到奴隸；justice.slavery 立場是由 25:39–41 讀入的概念對應過度。",
+     "suggestion_zh": "移除 justice.slavery，改用 property.ownership 加 proposed 概念，或僅保留 property.ownership。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "25:10 的 דְּרוֹר 沒有寫明對象，本節只說歸回產業與家族，未字面談到奴隸；刪去 justice.slavery，保留 property.ownership require，並在 known_issues_zh 註明 25:39–41 才把禧年歸回用於賣身者。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.25.08-17.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由「因為這是禧年，應當視為聖」引 25:12，實際上是重述禧年的定性（יוֹבֵל הִוא קֹדֶשׁ），屬 4.1 所列的定性標籤，而非另有理由。",
+     "suggestion_zh": "刪除此理由，或把「為聖」寫進 principle／known_issues_zh。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不刪理由：25:12 以 כִּי（因為）明確引出「禧年對你們是聖的」，是文本自己給的根據，不是對行為的定性標籤。但原引文夾帶後半句「要吃田間出產」，且 כִּי 子句承上禁令或啟下許可需要解讀；已縮短引文、改寫轉述為「因為這是禧年，〔這一年〕對你們是聖的」，改標 interpretive 並附說明。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.25.18-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "25:20–22 的賜福是針對安息年食物疑問的保證，文本並未把它說成「遵行律例」的後果；抽取者自己的 known_issues 也承認，但仍標為 if_followed 掛在本原則下。",
+     "suggestion_zh": "改標 direction 為 unspecified，或移到第 25:1–7 安息年主張的後果，並在說明中註明條件為守安息年。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者第二個建議：25:20–22 的第六年賜福是回答第七年食物疑問的保證，前提是守安息年；從本筆刪去，移到 clm.leviticus.25.01-07.a 作為 if_followed 後果（該主張加入 leviticus.25.18-24 段，support 標 interpretive 並說明讀法），本筆 known_issues_zh 同步更新。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.25.25-34.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/interpretation_status",
+     "severity": "minor",
+     "problem_zh": "25:30 原文字形為「אֲשֶׁר־לא חֹמָה」（無城牆），與 25:29 有城牆的語境相衝突；principle 的 support 仍標 explicit，卻同時標 reasonable_interpretation，內部不一致。claim_type 用 permission 也偏弱——本筆主要是一年後永久歸買主的構成性規定。",
+     "suggestion_zh": "將相關要素 support 改為 interpretive（或 contested），claim_type 改 constitutive_rule。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則 support 改為 interpretive，note_zh 說明 25:30 書面字形 לא 與 25:29 有城牆條件的衝突，並加英譯 walled city 為譯文證據；claim_type 改為 constitutive_rule（一年內可贖、逾期永久歸買主的產權規定）。interpretation_status 維持 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.25.47-55.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本筆講的是賣身者的贖身權與計價，stance 標 justice.slavery permit 容易讓人誤讀為允許奴役同胞；文本是限制與救濟。另外原則把贖身人選與計價合為一筆，略顯過載。",
+     "suggestion_zh": "改為 require／其他贖回相關概念（或 proposed），或把計價另列；permit 不宜用於此。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（justice.slavery 的方向或改用贖身相關概念需斟酌）。拆分計價的建議不採：贖價按到禧年的年數計算是贖身權的執行方式，與 clm.leviticus.25.25-34.b 自贖按年結算的處理一致，另列會把同一規則拆碎。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.26.01-02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 屬抽取者判斷，文本無分量線索。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified：本段命令句未標示分量，依規範強度依文本，不依命令語氣推測。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「我是耶和華你們的上帝」是自我介紹式套語，是否構成「為何應當」的理由有爭議。",
+     "suggestion_zh": "可改標 interpretive 或移入 known_issues_zh。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文以 כִּי（因為）引出「我是耶和華你們的上帝」，文法上就是禁令的理由，保留 explicit；只在 support.note_zh 加註：作為理由的具體意涵（權威或關係）原文未展開。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.26.01-02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 並註「以律法中的明確規定為據」，但文本未給分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified，刪去「以律法中的明確規定為據」的推測說明。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.26.01-02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 屬抽取者判斷。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.26.40-46.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是條件句「若他們認自己的罪……心謙卑……」，principle 寫成「應承認……」，比原文更像命令。",
+     "suggestion_zh": "改為條件式描述，或保持 reasonable_interpretation 並淡化「應」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改寫為條件式描述（若認罪、心謙卑、承受罪罰，耶和華就記念聖約），去掉「應」；claim_type 由 ideal_or_exhortation 改為 other（與 26:3–13 的條件式賜福主張一致）；known_issues_zh 註明原文是條件句、也可讀作預言，都不是命令。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.26.40-46.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只說「是此處受責罰的行為」，與主張 .a 及前面各段重複，且後果段混有 26:43 的土地安息。",
+     "suggestion_zh": "合併入前段或改寫為 26:43 的明確原則。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不合併：它和 .a 內容不同（.a 是認罪蒙記念，.b 是棄絕律例受罰）；與 26:14–39 相近，但規範要求不同段落各抽一筆。依建議把 principle 改寫為 26:43 以 יַעַן וּבְיַעַן 明說的因果；後果只留「離開那地、承受罪孽的刑罰」，去掉重述原則的部分，土地安息移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.27.01-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張內容是估價表，stance 標 worship.vows require，易讀成「必須許願」。",
+     "suggestion_zh": "改為 define，或標 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 worship.vows require 改為 define：本條界定以人許願時應付的估價，不是要求人許願。"
+     }
+    }
+   ]
+  },
+  "clm.leviticus.27.16-25.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "與 .g 內容大致重複（以兩種讀法各立一筆，已互為 alternatives），但 c 的相連讀法 principle 與 g 差異極小，易混淆。",
+     "suggestion_zh": "在 known_issues 更清楚標明兩者差異。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "c 與 g 的標題分別改為「未贖且出售」「未贖或出售」；兩筆的 known_issues_zh 都寫明差別只在 27:20 兩個 וְאִם 子句是相連條件（兩者都成立）還是並列情形（任一成立），其餘內容相同。"
+     }
+    }
+   ]
+  }
+ }
+}

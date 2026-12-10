@@ -1,0 +1,214 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "obadiah",
+ "claims": {
+  "clm.obadiah.01.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此句是異象中使者對列國的特定出戰號召（קומו ונקומה עליה למלחמה），概念選 war.just_cause 並標 recommend，等於把它當成關於戰爭正當性的一般立場，與 known_issues 自己說的「不推廣」有張力。",
+     "suggestion_zh": "保留為特定號召，stances 改為較弱的對應或 proposed，或在 known_issues 說明此標記僅指本次戰事。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第三個選項：保留 war.just_cause recommend，在 known_issues 註明此標記只指本次針對以東的出戰號召。"
+     }
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "同句說明該號召源於「我們從耶和華那裡聽到消息」（שמועה שמענו מאת יהוה），主張未記此神的授權背景。",
+     "suggestion_zh": "在 justifications（divine_command 或 appeal_to_authority）或 known_issues 中註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「我們從耶和華那裡聽見消息」屬號召的來源背景（4.1 第 2 類），不列為 justifications；改在 known_issues 註明號召被呈現為出自耶和華的消息。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.01-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「心中的驕傲欺騙了你」（זדון לבך השיאך）是對驕傲的定性或描述，並非「做了會發生什麼」的後果，屬 4.1 所列的假後果。",
+     "suggestion_zh": "移入 principle 或 known_issues，後果只留「我必使你降下」一項。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「驕傲欺騙了你」這項後果，併入 principle 作為對驕傲的定性；後果只留「我必使你降下」。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "對兄弟雅各的 חמס（暴力）被標為 war.conduct condemn；該概念指戰爭中對俘虜、平民、財物的限制，文本此處只是譴責對兄弟的暴力。",
+     "suggestion_zh": "改用 life.harm_injury 或 family 類概念，不要用 war.conduct。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "חָמָס 字面是暴力；立場由 war.conduct condemn 改為 life.harm_injury condemn。未加 family.siblings，因「兄弟」是兩族之間的稱呼，文本沒有談兄弟之道。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以東站在一旁、與外人同夥（גם אתה כאחד מהם）被標為 war.conduct condemn；文本譴責的是袖手並同流，不是戰爭行為規範，概念對應過度。",
+     "suggestion_zh": "改為較貼切的概念（如 relationships.compassion 的反面不宜硬套，可用 proposed:兄弟遭難時袖手旁觀）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（第 11 節的場景是戰時掠奪，war.conduct 不算全錯，但「站在一旁、如同他們之一」該對哪個概念，要斟酌才能定）。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把第 12 節的 אל תרא（不可觀看／俯視）、אל תשמח（不可喜樂）與第 13 節的 אל תרא ברעתו 合成「幸災樂禍」一筆，「觀看」被讀成幸災樂禍；雖在 known_issues 說明，但屬三個動詞的合併讀法。",
+     "suggestion_zh": "principle 保留「不可觀看／不可為之歡喜」的字面，並標明此為讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 與 title 改回「觀看／歡喜」的字面；幸災樂禍的讀法移入 known_issues，並註明這是讀法。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但備註只是依希伯來文 אַל＋動詞的語法；文本或傳統本身沒有給出分量等級。",
+     "suggestion_zh": "改為 unspecified，語法備註可留在 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified；note_zh 保留 אַל 的語法說明，並註明第 15 節的後果。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "此類禁令是對以東就那一日所說，也可能是對已發生之事的責備；主張未提示不宜推廣為普遍義務。",
+     "suggestion_zh": "於 known_issues 加一句說明為對以東的特定訓誡。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues 加一句：第 12–14 節是對以東就那一日所說的特定訓誡，也可讀為事後責備，推廣程度原文未說。同一句也加到 d–h（同屬第 12–14 節的禁令，順帶一併修）。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但備註只是依希伯來文 אַל＋動詞的語法；文本或傳統本身沒有給出分量等級。",
+     "suggestion_zh": "改為 unspecified，語法備註可留在 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，note_zh 保留語法說明。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "אל תגדל פיך（口出大言）指言語上的誇口，被標 mind.pride prohibit 尚可，但以「驕慢」概念承接言語行為略有偏差。",
+     "suggestion_zh": "可保留，或加註這是以言語表現的驕傲。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 mind.pride prohibit；known_issues 註明 תַּגְדֵּל פִּיךָ 指言語上的誇口，是以言語表現的驕傲。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但備註只是依希伯來文 אַל＋動詞的語法；文本或傳統本身沒有給出分量等級。",
+     "suggestion_zh": "改為 unspecified，語法備註可留在 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，note_zh 保留語法說明。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但備註只是依希伯來文 אַל＋動詞的語法；文本或傳統本身沒有給出分量等級。",
+     "suggestion_zh": "改為 unspecified，語法備註可留在 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，note_zh 保留語法說明。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但備註只是依希伯來文 אַל＋動詞的語法；文本或傳統本身沒有給出分量等級。",
+     "suggestion_zh": "改為 unspecified，語法備註可留在 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，note_zh 保留語法說明。"
+     }
+    }
+   ]
+  },
+  "clm.obadiah.01.08-21.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但備註只是依希伯來文 אַל＋動詞的語法；文本或傳統本身沒有給出分量等級。",
+     "suggestion_zh": "改為 unspecified，語法備註可留在 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，note_zh 保留語法說明。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "obadiah.01.08-21",
+    "what_zh": "第 15 節的一般性報應／相報原則（你怎樣行，就怎樣被對待；行為的報應歸到自己頭上），目前只被當成第 12–14 節禁令的後果，沒有單獨成為 justice.retribution 的主張，且範圍是「列國」而非僅以東。",
+    "quote": "כַּאֲשֶׁ֤ר עָשִׂ֨יתָ֙ יֵעָ֣שֶׂה לָּ֔ךְ גְּמֻלְךָ֖ יָשׁ֥וּב בְּרֹאשֶֽׁךָ׃",
+    "batch": "obadiah.b001"
+   }
+  ]
+ }
+}

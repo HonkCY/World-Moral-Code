@@ -1,0 +1,336 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "judges",
+ "claims": {
+  "clm.judges.01.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength/stances",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong、概念 war.just_cause require：原文只是神對「誰先上去」的答語（1:2），沒有給義務分量，也不是在談戰爭正當性。",
+     "suggestion_zh": "strength 改 unspecified；或把立場改成較貼近的說法並維持 known_issues 的限定。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度：1:2 只是神對「誰先上去」的答語，原文沒有標示義務分量，由 strong 改為 unspecified。立場 war.just_cause require 需要斟酌（神諭本身預設對迦南人作戰），立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.judges.05.10-18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "引文 5:17 同時提到基列與亞設（「亞設坐在海口」），principle 只寫流便與但，漏掉被點名的其他支派。",
+     "suggestion_zh": "在 principle 或 known_issues 註明基列、亞設也被點名。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "5:17 同時點名基列住在約旦河外、亞設坐在海邊；已補入 principle、scope.addressees_zh 與 population.zh，並在 known_issues 註明這兩句沒有「為何」的責問語，負面評價依上下文讀出。"
+     }
+    }
+   ]
+  },
+  "clm.judges.05.19-31.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans praise 概念偏重；5:24 的祝福與擊殺描寫相鄰，但詩歌並未把「殺人」本身列為被稱讚的行為類型。",
+     "suggestion_zh": "可改 proposed 概念（如對特定敵人的行動受讚許），或維持現有 known_issues 限定。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。現有 known_issues 已限定為對此特定行動的褒揚、不推廣為殺人的普遍許可。"
+     }
+    }
+   ]
+  },
+  "clm.judges.06.07-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "6:10 末句「你們沒有聽從我的話」是對不遵守這誡命的責備，主張未呈現這個評價。",
+     "suggestion_zh": "在 known_issues 或另一欄註明此責備，並在 scope 中說明命令是先知轉述過去所說的話。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為先知傳述耶和華先前說過的話；scope.conditions_zh 寫明以色列人因米甸哀求時、先知重述「我曾對你們說」的命令並隨即責備，補 6:7 引文。「你們沒有聽從我的話」是責備（評價），依 extract-guide 4.1 不放進 claimed_consequences，改寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.judges.07.01-03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "7:2 的理由（人太多、免得以色列自誇）針對減兵，不是直接針對『懼怕者可返回』的宣告（7:3），把它掛在許可上略有連結過度。",
+     "suggestion_zh": "註明這是 7:2 減兵的理由，與 7:3 的宣告相鄰而非明說連接。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "已在理由的 statement_zh 與 note_zh 註明 7:2 是減兵的理由、宣告是減兵的做法。但「兩節只是相鄰而非明說連接」不成立：7:3 以 וְעַתָּה（現在／所以）直接接上 7:2，故保留此理由及 explicit 狀態，並補 7:3 句首引文。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "judges.03.01-06",
+    "what_zh": "以色列人與迦南各族通婚並事奉他們的神（3:6），與 3:4 以遺留各族試驗是否聽從誡命相連。",
+    "quote": "וַיִּקְח֨וּ אֶת־בְּנוֹתֵיהֶ֤ם לָהֶם֙ לְנָשִׁ֔ים וְאֶת־בְּנוֹתֵיהֶ֖ם נָתְנ֣וּ לִבְנֵיהֶ֑ם וַיַּעַבְד֖וּ אֶת־אֱלֹהֵיהֶֽם׃",
+    "batch": "judges.b001"
+   },
+   {
+    "segment_id": "judges.05.01-09",
+    "what_zh": "5:8 「選擇新神，那時戰爭在城門」：對偏向別神的負面評價與後果。",
+    "quote": "יִבְחַר֙ אֱלֹהִ֣ים חֲדָשִׁ֔ים אָ֖ז לָחֶ֣ם שְׁעָרִ֑ים",
+    "batch": "judges.b001"
+   },
+   {
+    "segment_id": "judges.02.11-23",
+    "what_zh": "2:22 神藉留下的各族試驗以色列是否守耶和華的道，像他們的祖先那樣。",
+    "quote": "הֲשֹׁמְרִ֣ים הֵם֩ אֶת־דֶּ֨רֶךְ יְהוָ֜ה לָלֶ֣כֶת בָּ֗ם כַּאֲשֶׁ֛ר שָׁמְר֥וּ אֲבוֹתָ֖ם אִם־לֹֽא׃",
+    "batch": "judges.b001"
+   },
+   {
+    "segment_id": "judges.15.09-20",
+    "what_zh": "參孫以對等報復為自己行為的辯護（「他們怎樣待我，我也怎樣待他們」），與 15:3、15:7 的報復主張同類，可補為報復立場或併入 15.01-08 的說明。",
+    "quote": "לִ֔י כֵּ֖ן עָשִׂ֥יתִי לָהֶֽם׃",
+    "batch": "judges.b002"
+   },
+   {
+    "segment_id": "judges.16.23-31",
+    "what_zh": "參孫禱求「因我兩隻眼睛向非利士人報仇」，與已抽的 15:3 同屬人物對報復的自我辯護；一致起見應處理。",
+    "quote": "נְקַם־אַחַ֛ת מִשְּׁתֵ֥י עֵינַ֖י מִפְּלִשְׁתִּֽים׃",
+    "batch": "judges.b002"
+   },
+   {
+    "segment_id": "judges.19.16-30",
+    "what_zh": "見到肢解屍體的以色列人評價此事前所未有，並呼籲眾人思量、商議、發言，是對該行為的道德評價。",
+    "quote": "לֹֽא־נִהְיְתָה֩ וְלֹֽא־נִרְאֲתָה֙ כָּזֹ֜את לְמִן־הַיּ֗וֹם עֲל֨וֹת בְּנֵֽי־יִשְׂרָאֵל֙ מֵאֶ֣רֶץ מִצְרַ֔יִם עַ֖ד הַיּ֣וֹם הַזֶּ֑ה",
+    "batch": "judges.b003"
+   }
+  ],
+  "clm.judges.09.06-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "約坦的「願火從亞比米勒出來吞滅示劍人」(9:20) 是條件式的咒詛，不是文本宣稱的後果；且原文是「若你們行得誠實純全…若不然」的條件句，principle 寫成「質疑」尚可，但後果欄把咒詛當後果。",
+     "suggestion_zh": "把咒詛語氣明寫在 statement_zh（「約坦咒詛：若不然，願火…」）或移到 known_issues_zh，不列為 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "9:20「若不然，願火……」是願望語氣的咒詛，不是文本斷言會發生的後果。已從 claimed_consequences 移除，改在 principle 以咒詛語氣寫出並附原引文；known_issues_zh 註明咒詛性質及 9:57 記其應驗。"
+     }
+    }
+   ]
+  },
+  "clm.judges.11.29-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice require 過強：原文只是耶弗他誓願的內容（「我就把他獻為燔祭」），並非要求獻祭的規範。",
+     "suggestion_zh": "拿掉 worship.sacrifice，只留 worship.vows（原則為本人許願）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "燔祭只是耶弗他誓願的內容，原文沒有要求獻祭的規範；移除 worship.sacrifice require，只留 worship.vows。"
+     }
+    }
+   ]
+  },
+  "clm.judges.13.08-18.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "13:16「若你預備燔祭，就當獻給耶和華」是條件式指示，並無傳統分量標示；標 strong 偏強。",
+     "suggestion_zh": "改為 unspecified 或 weak。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "13:16 是條件式指示，文本沒有標示分量；強度由 strong 改為 unspecified，並在 note_zh 註明。"
+     }
+    }
+   ]
+  },
+  "clm.judges.15.09-20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans prohibit 偏強：猶大人只承諾這次不親手殺參孫（15:13「我們必不殺你」），不是禁止殺人的規範。",
+     "suggestion_zh": "移除 life.killing_humans，只留 speech.promises require，或改用 proposed 概念；人口範圍已在 scope 寫明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「必不殺你」只是這次交人承諾的內容，不是禁止殺人的規範；移除 life.killing_humans prohibit，只留 speech.promises require。"
+     }
+    }
+   ]
+  },
+  "clm.judges.18.07-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "漏掉探子勸進的另一理由：18:10「你們要到一個無防備的百姓那裡」（以及 18:7 當地人安居、無人掌權）。",
+     "suggestion_zh": "在 justifications 補一條，引 18:10 原文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補一條理由（kind other）：18:10 探子說去時會遇到「安居無備的百姓」，並引 18:7 他們所見（安居無慮、境內無人掌權）。"
+     }
+    }
+   ]
+  },
+  "clm.judges.19.16-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "老人的勸止是敘事人物的懇求（「不要這樣作惡……不要行這醜事」），文本沒有給出律法式分量，標 strong 是抽取者的感覺。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "老人的話是敘事人物的懇求（אַל־נָא），文本沒有分量標記；strength 改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justification 已指出「這人既然進了我的家」，但立場只放 sexuality.misconduct，漏掉文本直接談到的款待客人。",
+     "suggestion_zh": "加入 generosity.hospitality（或視為與款待相關的保護客人）作第二立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（「客人已進我家」是理由；受約束的是圍屋者而非主人，用 generosity.hospitality 或其他概念、取何立場需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.judges.20.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "利未人所斥的是 20:6 的「淫惡與醜事」；life.killing_humans condemn 是從 20:5「要殺我」與妾之死推出，字面上沒有對殺人作獨立譴責。",
+     "suggestion_zh": "可只留 sexuality.misconduct，或將殺人一項說明為由敘述推得。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第二個建議：保留兩個立場，在 known_issues_zh 註明 זִמָּה וּנְבָלָה 指整件事，殺人一項由 20:4–5 的陳述（含敘事稱她為「被殺的婦人」）並列推得，不是獨立譴責。"
+     }
+    }
+   ]
+  },
+  "clm.judges.20.12-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "各支派的交涉要求沒有律法分量標記，strong 無文本依據。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "各支派的交涉要求沒有分量標記；strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.judges.21.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張是以色列人所立的誓約，但立場只標 sexuality.marriage prohibit，沒有涉及誓約本身的概念。",
+     "suggestion_zh": "加入 speech.oaths 或 worship.vows；strength 的 strong 亦無文本標記，可改 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "加 speech.oaths require（原文 נִשְׁבַּע、נִשְׁבַּעְנוּ בַיהוָה，指著神起誓，貼切）。strength 不改：21:7 明說是指著耶和華起誓，起誓者因此自認不能嫁女，是文本給的約束分量；已寫入 strength.note_zh。"
+     }
+    }
+   ]
+  },
+  "clm.judges.21.01-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "21:10 的命令包含「和婦女孩子」（והנשים והטף），21:11 才特別規定滅盡男子與曾同寢的婦女；中文只寫後者，沒有交代 21:10 提到婦孺。",
+     "suggestion_zh": "在 known_issues_zh 註明 21:10 與 21:11 的出入。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "轉述改為擊殺「居民和婦女孩子」並引出 21:11 的滅盡對象（所有男性及曾與男子同寢的婦女）；known_issues_zh 註明 21:10 與 21:11 範圍不一致、21:12 帶回四百名少女。順帶把「十二千」改為「一萬二千」、標題改為「命令擊殺雅比基列居民」。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.capital_punishment 把整城居民的殺滅當作死刑，是否合適有疑；文本只說他們未赴集會（21:8–9），未稱之為刑罰。",
+     "suggestion_zh": "改標 war.conduct 為主，或在 known_issues_zh 說明此處的懲罰性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 justice.capital_punishment，只留 war.conduct；known_issues_zh 註明雅比基列缺席（21:8–9）與 21:5 的死刑誓約前後相連，但 21:10–11 未明說是執行該誓約的刑罰。"
+     }
+    }
+   ]
+  },
+  "clm.judges.21.13-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "立場只有 sexuality.marriage，漏掉以誓約為據的概念。",
+     "suggestion_zh": "加入 speech.oaths。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "長老明說因以色列人起了誓所以不能嫁女（21:18），加 speech.oaths require。"
+     }
+    }
+   ]
+  },
+  "clm.judges.21.13-22.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "21:22 長老預擬的答語（「因我們在爭戰時沒有為他們各人留下妻子，也不是你們給他們的，若是你們給，就有罪了」）正是說明此舉為何不違誓的理由，卻只寫進 known_issues_zh 且說成措辭簡略。",
+     "suggestion_zh": "把它作為 justification（講者為長老，support 為原文），並如實寫出「若是你們給就有罪」的條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把 21:22 長老預擬的答語列為 justification（kind other，primary_text、interpretive），如實寫出「不是你們給的；〔若是你們給的，〕你們如今就有罪了」，並在 support.note_zh 註明末句省略；known_issues_zh 改為只說此理由限於本次誓約。"
+     }
+    }
+   ]
+  }
+ }
+}

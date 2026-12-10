@@ -1,0 +1,4187 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "chuanxilu",
+ "claims": {
+  "clm.chuanxilu.1.xu-ai-preface.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "兩條 justification 是徐愛的自述（親近先生、初聞驚駭後釋疑），原文並未把它們當作「不應臆斷」的理由；屬第4.1節所說的假理由。",
+     "suggestion_zh": "刪除這兩條，必要時寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除兩條由徐愛自述讀出的理由，改寫進 known_issues_zh 作為對照說明。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.inquiry recommend 沒有字面依據：原文批評的是未經省察就臆斷，沒有勸人探究。",
+     "suggestion_zh": "刪去或改為更貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 knowledge.inquiry，只留 relationships.judging condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.xu-ai-preface.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「從遊之士往往得一而遺二」是對門人的描述，「備錄所聞、示同志、相與考正」是作者自述記錄動機，皆非對他人的規範；把它們寫成 ideal_or_exhortation 並標 explicit，是把敘事當成規範。",
+     "suggestion_zh": "改標為無規範內容（screening 已為 partial），或刪除此主張。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：從遊之士得一遺二是描述，備錄所聞是自述記錄動機，都不是對他人的規範；刪除此主張，screening 說明同步更新。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning recommend 無字面依據。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主張已刪除，立場隨之移除。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.001.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張主要是《大學》版本與字義的考辨（從舊本作「親民」），規範性只在「親民兼教養」；claim_type 與 define 立場把文獻考證與倫理界定混在一起。",
+     "suggestion_zh": "principle 聚焦於「親民＝親愛百姓、兼教與養」，版本之爭寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為「親民＝親愛百姓（親之即仁之）、兼教與養」，證據改引陽明自己的話；版本之爭與「作新民」辨析移入 known_issues_zh 並刪除該條理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.002.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.conscience define 是過度對應：原文只說至善是「心之本體」，未談良知／良心。",
+     "suggestion_zh": "刪去 self.conscience，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.conscience。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.003.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.conscience define 同樣是過度對應；「心即理」是形上／認識論主張，原文未言良知。",
+     "suggestion_zh": "刪去 self.conscience。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.conscience。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.003.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "列了4個立場，超過1–3個的規範；relationships.friendship 與 governance.loyalty_ruler 的 define 只是順帶提及信與忠，governance.benevolent_rule 對應「治民之仁」亦偏寬。",
+     "suggestion_zh": "保留孝、忠、信、仁中最直接的1–3個，或另用 proposed 概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場減為 3 個：刪去偏寬的 governance.benevolent_rule；孝、忠（事君）、信（交友）原文都有字面依據，保留 family.filial_piety、governance.loyalty_ruler、relationships.friendship。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.003.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把前一主張（孝忠信仁出於天理之心）寫成「理由」，原文沒有因果連結，support 自己也承認是依文脈讀入。",
+     "suggestion_zh": "移除，或改寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除由前文讀入的理由，關係說明移入 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance recommend：「去人欲」不等於節制，概念對應過度。",
+     "suggestion_zh": "改為 proposed 概念，或只留 self.cultivation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.temperance，只留 self.cultivation。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.005.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述一種人「不解思惟省察」而冥行妄作，stances 放 self.self_examination require 是從描述推出的指令，字面依據不足。",
+     "suggestion_zh": "移除 self_examination require，只留 proposed 概念的 condemn，或改用較弱立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 self.self_examination require；原文只描述該種人「不解思惟省察」，不是要求自省。保留 proposed:知行關係 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.005.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning define 與本句（批評空想不躬行）無字面對應，屬概念硬套。",
+     "suggestion_zh": "移除該概念，或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 knowledge.learning define，只留 proposed:知行關係 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.005.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning define 不貼切；本句是批評先知後行的做法。",
+     "suggestion_zh": "移除該概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 knowledge.learning define，只留 proposed:知行關係 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.005.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本句是對論辯方式的評論（說一個或兩個要明宗旨），不是勸人學習；knowledge.learning recommend 與 ideal_or_exhortation 偏強。",
+     "suggestion_zh": "移除 knowledge.learning，或改為描述性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 knowledge.learning recommend，類型由 ideal_or_exhortation 改為 other，立場改用 proposed:知行關係（附提案說明）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.006.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge rank 無字面依據；原文比較的是篤信與反求。",
+     "suggestion_zh": "保留 self.self_examination rank，移除另一概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 meta.moral_knowledge rank，保留 self.self_examination rank。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.006.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "本筆主要是對盡心、存心、夭壽三組工夫的分類教義，規範內容薄；self.exemplar define 概念對應過度。",
+     "suggestion_zh": "可在 screening 標為教義，或移除 self.exemplar，stances 改用 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪除 self.exemplar define，只留 self.cultivation define。不改篩選：本筆界定修養層次，並為 1.006.d 提供依據，在 known_issues_zh 註明規範內容較薄。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.006.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "反問句收束語（「如何做得」）不是理由；第二筆 analogy 只是描述事天與俟命的差別。",
+     "suggestion_zh": "把反問句移進 principle，justifications 只留文本真正給的理由。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "把反問句「如何做得」從 justifications 移入 principle。事天／俟命之比保留，因為它說明了俟命為何屬初學困勉，是文本給的說明。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.006.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.fate recommend 並無字面勸人接受命運；原文是「不必以此動心」。",
+     "suggestion_zh": "移除 wellbeing.fate 或改用 mind.equanimity 單獨表達。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 wellbeing.fate recommend，保留 mind.equanimity 與 self.cultivation。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.006.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 混合了格物是止至善之功、誠意格物、意之所在便是物等多個形上與工夫論定義；證據引了「先生曰：「然。」」這種無實質內容的引文；《中庸》「不誠無物」並非為該主張提供的理由。",
+     "suggestion_zh": "拆出工夫論與形上說明，刪除無內容引文，justification 改入 assumptions。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪除只有「然」的引文，改引「先生曰：「然。身之主宰便是心」；《中庸》「不誠無物」由理由移入前提。不拆主張：心物的形上說明已在前提，所剩的工夫論界定是同一個原則。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.007.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "以《孟子》「大人格君心」的「格」作比，是訓詁類比，不是「為什麼應當」的理由，放入 justifications 屬假理由。",
+     "suggestion_zh": "移除，或改寫進 known_issues_zh 作訓詁說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除以《孟子》「格君心」作比的訓詁類比理由，改寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.008.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "「良知之發更無私意障礙，即所謂充其惻隱之心而仁不可勝用」是對良知無障礙狀態的描述，並非「用致知格物之功」的後果，與第一條部分重複。",
+     "suggestion_zh": "刪除或改寫為對無障礙狀態的描述，不列為後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除第三條後果：那是描述良知無障礙的狀態，與第一條重複。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.009.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「禮即是理」「理之發見可見者謂之文」是概念定義，不是應當用功的理由（4.1 第 2 類），且與 stances 的 define 重複。",
+     "suggestion_zh": "移出 justifications，寫進 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把禮即理、文與理的界定從理由移進 principle，並附上引文。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.010.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`mind.temperance`（節制欲望）是依「人欲聽命」的整理者分類，原文只在界定道心人心是一心、天理人欲不並立，沒有談節制；屬概念對應過度。",
+     "suggestion_zh": "改用 proposed: 概念（如道心人心之辨）或不放該立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文沒有談節制；移除 mind.temperance，改用 proposed:天理人欲之辨 define。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本段實質是心性論定義，不是規範原則；歸 virtue_or_character 容易讓讀者誤以為在要求某種德性。",
+     "suggestion_zh": "改用 other，並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 other，known_issues_zh 註明本段是心性論的界定。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合了兩個原則：「取法孔子、錄其近是者而表章之」（建議）與「擬經未可盡非、深取文中子擬經」（對一種行為的評價）。",
+     "suggestion_zh": "拆成兩筆，後者用 permission 或評價類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：c 只保留「錄其近是者而表章之」的建議；擬經未可盡非、深取文中子另立 f（permission）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p01.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "`community.apostasy` condemn 與「反經叛理之說」無對應，是硬套；原文實際譴責的是秦始皇出於私意、連《六經》也焚。",
+     "suggestion_zh": "移除 apostasy，改以 proposed: 概念表示譴責出於私意的焚書。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 community.apostasy；只保留 proposed:審查與禁毀書籍，立場改為 condemn。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "陽明對秦代的反事實評語（若志在明道，焚反經叛理之說亦合刪述之意）被歸為 permission，並把論題標為允許焚書，容易讀成普遍許可，但同段他的實際建議是不能盡去、只宜錄其近是者（見 .c）。",
+     "suggestion_zh": "改為評價類型，principle 突出「私意焚書有罪」，並把反事實條件寫入 scope，推廣程度寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character；principle 突出私意焚書有罪，假設條件寫進 scope，known_issues_zh 註明不是普遍許可。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「征伐當自天子出」與「伐國便是罪」併成一筆，且 claim_type 用 action_prohibition 偏強；原文是論《春秋》書法，不是對人的禁令。",
+     "suggestion_zh": "拆成兩筆或改以 virtue_or_character／condemn 表述，並於 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型降為 virtue_or_character（論《春秋》書法、定罪，不是對人的禁令）；「征伐當自天子出」改列為理由，原則只留「伐國即是罪」，known_issues 說明。未另拆一筆：前句是後句定罪的根據。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint require 與 knowledge.teaching define 沒有字面依據；原文談的是聖人不詳述縱欲滅理之事與孔門不道桓文，概念對應過度。",
+     "suggestion_zh": "改用貼切概念或 proposed:，並把「不道桓、文」與「不詳示」分開處理。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 speech.restraint、knowledge.teaching define，改用 proposed:經史的刪述與傳述 discourage，類型改 ideal_or_exhortation。不拆「不道桓、文」：原文引孟子作為「不詳示縱欲滅理之事」的例證並稱為孔門家法，是同一原則。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "描述聖人做法，不是教學規範；speech.restraint praise 對應過度（「予欲無言」不等於慎言）。",
+     "suggestion_zh": "移除 speech.restraint，保留教學類概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.restraint，保留 knowledge.teaching praise。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「以這樣的心，無法想通」是反問句的收束語，不是後果；knowledge.learning define 也無依據，且一筆放了三個立場。",
+     "suggestion_zh": "刪除該後果，移除 define 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去反問收束語構成的後果；刪去 knowledge.learning define；王霸概念立場改為 condemn，剩兩個立場。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p02.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了三個獨立判斷（因時致治而一本於道、專事無為乃佛老之學、功利行之乃伯者事業），且 social.custom／meta.relativism define 為過度對應。",
+     "suggestion_zh": "拆成三筆（後兩筆為對他派的評斷），精簡立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成三筆：.f 因時致治而一本於道（praise）、.h 斥專事無為行太古之俗（佛老）、.i 斥以功利之心因時致治（伯者）；social.custom、meta.relativism define 改為 proposed:治道的取法與因時。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.011.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只是對比聖人與後儒的做法，未說「不應添加」；claim_type 與 knowledge.scripture_study define 皆偏強或不貼切。",
+     "suggestion_zh": "降為描述性或評價性類型，立場用 condemn 後儒添繁文之類有字面依據的。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型降為 virtue_or_character；立場改為對後儒添繁文的 condemn（字面依據「後儒卻只要添上」），以 proposed 概念取代 knowledge.scripture_study define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.012.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "一筆混了三件事：略去唐虞以上、削去三代以下、惟三代可行，以及須明其本；value_ranking／rank 並非原文比較高下，「略之」「削之」對象亦不明。",
+     "suggestion_zh": "拆成「三代之治可行」與「須明其本才能復」，類型改用 recommendation／permission。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆出「須明其本才能復」為 .b；.a 類型改 recommendation（含「略之可也」「削之可也」），立場改用 proposed:治道的取法與因時 recommend；「略之」「削之」對象不明已在 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.014.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 weak 沒有文本依據（儒家語錄應為 unspecified）；define 立場對一筆建議不合，且推廣為一般讀經原則是整理者推論。",
+     "suggestion_zh": "strength 改 unspecified，立場改為較貼切的概念或刪去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改 unspecified；立場由 define 改 knowledge.scripture_study recommend；推廣為一般讀經原則屬整理者讀法，已在 known_issues 並標 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.014.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "把「雅樂可奏於郊廟鄉黨、宣暢和平、涵泳德性」當後果，其實是在論證三百篇皆雅樂的理由；principle 也混合了「放鄭聲」與「現行《詩》非孔門舊本」兩個論點。",
+     "suggestion_zh": "把雅樂功能移到 justifications，並釐清主張是「鄭衛之詩不應在經中」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "雅樂可奏郊廟鄉黨、宣暢和平、涵泳德性、移風易俗兩筆後果移入 justifications；原則改為「三百篇皆雅樂，不應有鄭衛淫詩；放鄭聲是孔門家法」，「今本非孔門舊本」留在 assumptions。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.xu-ai-postface.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不覺手舞足蹈」是徐愛的心情反應，不是後果；六組說法是工夫論教義的並列，合為一筆且 virtue_or_character 類型勉強。",
+     "suggestion_zh": "刪除該後果；考慮拆成六筆或改為教義說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去「手舞足蹈」假後果。不拆成六筆：原文以「諸如此類」把六組當作同一種說法的例子，且未分別說明；類型依抽取規範第 4 節（界定用 virtue_or_character 加 define）保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.xu-ai-postface.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "徐愛的個人經歷（敘事）被抽成 ideal_or_exhortation，並加上 self_examination recommend；原文未把它當普遍教導，「此後才相信」亦非後果。",
+     "suggestion_zh": "改為 narrative_example 的描述性類型，或不抽；刪去假後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 other（mode 已是 narrative_example）；刪去「始信」假後果；立場改為 self.cultivation praise，刪去 self_examination recommend 與 learning define；推廣程度已在 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.015.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把陸澄的提問與陽明的反問收束當作理由（rhetorical_question），這是反問句收束與背景敘述，不是「為什麼應該」。",
+     "suggestion_zh": "刪去此理由，必要時寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去以反問為理由的條目；反問內容已在原則中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「主一」對應 mind.mindfulness 偏硬套；文本談的是專主天理，不是正念。",
+     "suggestion_zh": "改為只留 self.cultivation，或用 proposed:主一。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.mindfulness，只留 self.cultivation define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.017.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「靜坐」對應 mind.mindfulness 是概念過度對應；原文只說覺得紛擾就靜坐。",
+     "suggestion_zh": "改用較貼切概念或 proposed:靜坐。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 proposed:靜坐，附 concept_proposals。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「是亦因病而藥」是對這兩條的定性標籤，不是支持理由。",
+     "suggestion_zh": "移到 known_issues_zh 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「因病而藥」是定性語，移出理由，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.017.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「因病而藥」只是定性標籤，不是理由。",
+     "suggestion_zh": "移到 known_issues_zh 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同上，移出理由，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.023.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.autonomy 在原文沒有字面依據；原文談的是事上磨練、克己工夫。",
+     "suggestion_zh": "刪去 self.autonomy，必要時改用 proposed:事上磨練。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.autonomy。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.025.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆主張合併了惟精／惟一的關係與博文約禮、格物誠意、道問學尊德性、明善誠身四組等同說法，彼此可獨立。",
+     "suggestion_zh": "可把四組等同說法另立一筆，或在 known_issues_zh 說明合併理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第二個選項：四組等同說法是以「他如」引出的類例，說明同一論點，在 known_issues_zh 說明合併理由，不另立主張。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.027.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "major",
+     "problem_zh": "原文只說「聖人之意可見矣」，並未說出所指的規範內容；value_ranking 與 self.cultivation rank 完全來自整理者推論（known_issues 自承），沒有文本依據，違反「只選文本有字面依據的概念」與「不補話」。",
+     "suggestion_zh": "刪去此主張，或把類型改為描述性並移除 rank 立場；本段較適合 screening 標 partial 或 no，只在 known_issues 說明三事。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文未說出「聖人之意」的內容，rank 立場全出自推論；刪除此主張，篩選改為 partial。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.028.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 套用於「去人欲」偏硬；原文未談節制。",
+     "suggestion_zh": "改用 proposed:去人欲，或刪去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.temperance；保留 self.cultivation 與 wellbeing.tranquility rank。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.029.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只評曾點「無意必」「不器」，並無「典範」層面的 self.exemplar 字面依據；mind.contentment 與 mind.equanimity 兩者對「無入而不自得」重複且偏硬套。",
+     "suggestion_zh": "去掉 self.exemplar，保留一個貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.exemplar 與 mind.equanimity，保留 mind.contentment praise。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.029.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity 無字面依據（原文講才能「卓然成章」、非空言無實）；known_issues 自承「受貶」為推論，概念對應偏強。",
+     "suggestion_zh": "改用較貼切概念或 proposed:，或少放。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.030.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "反問「豈有此理？」只是重述對後儒的批評，屬 4.1 所列反問收束語，不是理由。",
+     "suggestion_zh": "刪除或移入 principle／known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去反問「豈有此理」的假理由。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同一筆混了「為學須有本原、漸進」與「批評後儒初下手即求窮盡」兩個原則。",
+     "suggestion_zh": "拆為兩筆，或把後者降為理由。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "批評後儒初下手即求窮盡，是「漸進、從本原用力」同一原則的反面說明，並非獨立原則；依規範 3.8 不拆。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.030.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「懸想何益？」是反問，重述「勿作枝想」之意，不是獨立理由。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去反問「懸想何益」的假理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.031.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.scripture_study 與 meta.moral_knowledge 用 define 屬概念對應過度：原文是指點用功方向，並非界定這兩個概念。",
+     "suggestion_zh": "保留 knowledge.learning require，另兩者視需要刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 knowledge.scripture_study、meta.moral_knowledge，只留 knowledge.learning require。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.036.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 填 junzi 無文本依據（原文未說對象），與 zh 欄「原文未說」矛盾。",
+     "suggestion_zh": "改為較中性的標籤或留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population.tags 改為空，zh 註明原文未說。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.039.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "靜坐、息思慮對應 mind.mindfulness 屬硬套（靜坐非正念）。",
+     "suggestion_zh": "刪除或改 proposed:靜坐。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.mindfulness。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.040.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.cultivation 對「集義」偏泛；且原文只說「若素行合於神明，何怕之有」，principle 補的「在於集義」屬解讀（已標 interpretive，可接受）。",
+     "suggestion_zh": "可保留，但概念可更具體。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.040.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "反問「豈有邪鬼能迷正人乎？」是對子莘的反駁，重述結論，不是理由。",
+     "suggestion_zh": "刪除，必要時寫入 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去反問的假理由；其意已在 principle。另依 v3.1 規則把立場減為 3 個。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.043.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「governance.loyalty_ruler define」原文未談忠君；本段談的是名分與父子君臣各盡其道。",
+     "suggestion_zh": "刪去 loyalty_ruler，保留 social.roles 或改用 family.filial_piety。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 governance.loyalty_ruler，保留 social.roles define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.043.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但原文是陽明對衛輒情境的推想，「無父之不可以為人」是推想中孔子使輒明白的話，沒有給出規範分量。",
+     "suggestion_zh": "改為 unspecified；claim_type 考慮改為 ideal_or_exhortation，並在 known_issues 註明是推想。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，claim_type 改 ideal_or_exhortation，known_issues 註明是推想情節、無規範分量。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "repair.repentance praise 只是推想情節，非原文直接評價。",
+     "suggestion_zh": "可保留 family.filial_piety 一個立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 repair.repentance praise，只留 family.filial_piety，並由 require 降為 recommend 以配合推想性質。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.044.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.suffering 標 recommend 方向不通：原文是勸人在憂患時用功，不是推薦受苦。",
+     "suggestion_zh": "改用 self.cultivation 單一立場，或 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 wellbeing.suffering，只留 self.cultivation recommend。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.044.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.fear discourage：原文講的是憂（有所憂患），不是恐懼。",
+     "suggestion_zh": "移除 mind.fear 或改用較貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.fear（原文是憂，不是懼），只留 self.mean require。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.047.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "principle.support 標 explicit，但 note_zh 與 interpretation_status 均說勸勉用功是整理者讀法，前後不一致；原文是條件句描述。",
+     "suggestion_zh": "principle support 改 interpretive，或把類型改為描述性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle.support 改 interpretive，與 note_zh 及 interpretation_status 一致。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.049.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "community.outsiders discourage 方向與內容不符：主張是「不必先排斥仙佛」，不是勸人遠離外人；self.exemplar recommend 也無字面依據。",
+     "suggestion_zh": "改為更貼切的概念（如對異端的態度），或用 proposed:，方向不可標 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "community.outsiders discourage 改為 proposed:排斥異教 discourage（勸阻的是「先排斥」）；self.exemplar 改為字面有據的 knowledge.learning recommend（「篤志為聖人之學」）；附 concept_proposals。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "陽明只答「所論大略亦是」，主張主體是王嘉秀的看法，而陽明的認可程度不明；principle 的語氣與 explicit 狀態偏強。",
+     "suggestion_zh": "support 改 interpretive 並說明認可是「大略」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle.support 改 interpretive，statement 與 note 註明陽明只是「大略」認可，並隨即批評上下截之分。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.049.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 是佛教語境的概念，用於「見道偏頗」過度；meta.supreme_principle define 亦偏寬。",
+     "suggestion_zh": "改為少放一個概念或用 proposed:。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 knowledge.right_view；保留 meta.supreme_principle define，因原文「徹上徹下，只是一貫」與概念說明的「一以貫之」字面相應，不需改為 proposed。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.051.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "war.just_cause define、governance.tyranny define 原文沒有界定；陽明只說武王處境「自合如此」與文王善處紂。",
+     "suggestion_zh": "只保留 governance.ruler_virtue，另一些刪去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 war.just_cause、governance.tyranny，只留 governance.ruler_virtue praise。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「那一分也必然來歸」是對反事實的推測，標 if_followed 略強。",
+     "suggestion_zh": "direction 改 unspecified 並註明為反事實推想。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "該後果 direction 改 unspecified，support.note_zh 註明為反事實推想。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.053.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「從心所欲不踰矩只是志到熟處」是定性或界定，不是做了會發生的後果（4.1 第 2 類）。",
+     "suggestion_zh": "移進 principle 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「從心所欲不踰矩，只是志到熟處」從 claimed_consequences 移入 principle（並補引文）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.054.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 只對應「言」一項，原文是精神、道德、言、動整體收斂。",
+     "suggestion_zh": "移除 speech.restraint，保留 self.cultivation 或用 proposed:。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.restraint，只留 self.cultivation recommend。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.056.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type value_ranking／stance rank：原文是否定「以治生為先」的說法，沒有比較出高下。",
+     "suggestion_zh": "改為 condemn／discourage 該說法，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 value_ranking 改 other；立場改為 proposed:以治生為先之說 condemn（用 work.livelihood 加 condemn 會被讀成反對治生本身），附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.065.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge define 並非本段直接界定概念；本段談的是不必待知盡而先克己。",
+     "suggestion_zh": "移除 meta.moral_knowledge，保留 self.cultivation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 meta.moral_knowledge define，保留 self.cultivation 與 mind.temperance。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.066.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.conscience require 在原文無字面依據；原文說的是求道從心上體認。",
+     "suggestion_zh": "改用 proposed 或僅留 meta.moral_knowledge。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文「從自己心上體認」「見得自己心體」即本心，與 self.conscience（良知、本心）字面相符，保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.067.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar praise 套用到夔、稷的例子偏過；原文是舉例說明隨才成就。",
+     "suggestion_zh": "移除 self.exemplar，或改以 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 self.exemplar；夔、稷只是舉例。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.070.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness（正念）是佛教概念，與「心統五官、不逐物」不貼切。",
+     "suggestion_zh": "移除或改為 proposed:心主宰感官。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mind.mindfulness 改為 proposed:心主宰感官，附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.071.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「知與充與遏者，志也，天聰明也」是定性標籤，不是理由（4.1 第 2 類）。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「志也，天聰明也」是定性，由 justifications 移入 principle。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.072.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/evidence",
+     "severity": "minor",
+     "problem_zh": "證據引的是陸澄的提問而非陽明的答語；類型 virtue_or_character 加 mind.intention define 偏弱。",
+     "suggestion_zh": "證據改引答語；概念改用 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "證據改以陽明答語為主、提問為輔並加註；mind.intention（心念是否算善惡）正是本條所論，概念不改。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.072.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「確知沒有劫盜的念頭是因為本來無此心」是類比，不是為何應消滅貨色名利之心的理由。",
+     "suggestion_zh": "移入 principle 的比喻說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "劫盜之喻由理由移入 principle 作比喻說明。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.desire、social.reputation condemn 偏強；原文是要消滅這些「心」。",
+     "suggestion_zh": "降為 discourage 或只保留 mind.greed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原文要求「都消滅了」，condemn 不降為 discourage；依 v3.1 規則立場減為 3 個，刪 mind.equanimity。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.073.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本條主要是對孟子語的訓解（志與氣互相涵攝），規範內容為間接。",
+     "suggestion_zh": "可在 known_issues_zh 註明為解經性質。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 註明本條為對孟子語的訓解，規範內容間接。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.074.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity require 的對應偏過：原文論「偽」是批評先儒說法，並未直接要求誠實。",
+     "suggestion_zh": "改用 proposed:不矯飾自高。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.076.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「中」的界定、一時一事中節不等於大本達道、至誠立大本三件事併成一筆，稍嫌混雜",
+     "suggestion_zh": "可拆為「中即天理」與「大本須無所不中」",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆為兩筆：076.a 只留「中即天理、無所偏倚」；「大本須無所不中、至誠立大本」另立 076.d。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.076.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「才可稱為未發之中、天下之大本」是定性標籤，不是後果",
+     "suggestion_zh": "移入 principle 或 known_issues",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去「才可稱為未發之中、天下之大本」這項定性式後果，移入 known_issues。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "列了4個立場，超過1–3個上限，mind.attachment、sexuality.desire 為相近硬套",
+     "suggestion_zh": "精簡為2–3個",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 mind.attachment，保留 temperance／greed／sexuality.desire 三個（好色、好利原文有字面依據）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.077.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning define 對應過度；原文談的是道之全體須自悟",
+     "suggestion_zh": "刪去或改 proposed",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 knowledge.learning define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.077.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar praise、knowledge.wisdom define 對應偏弱；本條主要是詮釋「望道未見」",
+     "suggestion_zh": "少放一個概念；claim_type 偏描述",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪 knowledge.wisdom define，保留 self.exemplar praise；claim_type 本來就是 virtue_or_character，不改。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.079.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "與 justification 重複，且是同一句的重述",
+     "suggestion_zh": "刪除重複一項",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "「思之何益」（無益）與「徒放心」（放失此心）意思不同，兩項都保留；改為把 principle 中重述「放失此心」的部分刪掉，消除重複。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.080.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint define 不貼切（原文是以言語無序為心不存的徵候，非慎言之義）",
+     "suggestion_zh": "移除或改 proposed",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 speech.restraint define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.081.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「集義而至於心自然不動」重述主張本身",
+     "suggestion_zh": "刪除或併入 principle",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述主張的後果。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.084.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「後世之學至多只做義襲而取」併入同筆，且 self.integrity require 為過度對應",
+     "suggestion_zh": "拆出或移入 known_issues；調整 stances",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "「後世之學只做義襲而取」移出 principle、寫進 known_issues；self.integrity 立場是否合適需要斟酌（講而不循近於言行不一），立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.088.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "工夫難處在格物致知與修身／正心的已發未發兩層合為一筆",
+     "suggestion_zh": "可拆為兩筆",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆為兩筆：088.a 工夫難處在格物致知即誠意（後果：意誠則心正身修）；088.b 正心未發、修身已發各有用力處（後果：心正則中、身修則和）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.090.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.benevolence require 把「親民」當作仁，原文未明言；self.cultivation define 亦弱",
+     "suggestion_zh": "改為 reasonable_interpretation 下只留必要概念",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪 relationships.benevolence require，只留 self.cultivation define；interpretation_status 本來就是 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.093.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.universality rank 沒有字面依據；known_issues_zh 自己也承認原文講的是發端與生長的先後（抽芽→發幹→枝葉），沒有比較高下，違反 rank 只用於原文真的比較高下的規定。",
+     "suggestion_zh": "刪去 meta.universality rank，保留 relationships.benevolence define、family.kin_priority 與 family.filial_piety。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 meta.universality rank，保留 relationships.benevolence define、family.kin_priority rank、family.filial_piety praise；known_issues 相應改寫。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.093.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「須是諸君自體認出來始得」只是對本條所問的答語指點；knowledge.learning recommend 把它推成一般的為學立場，原文沒有這樣說。",
+     "suggestion_zh": "只保留 meta.moral_knowledge，或刪除 knowledge.learning。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 knowledge.learning，只保留 meta.moral_knowledge。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.094.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.intention define 對應過度：原文界定的是「無私心」與「當理」的同一，以及心即理，並沒有談意圖本身。",
+     "suggestion_zh": "改為只用 proposed:私心與無私 define，或另找貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.intention，只保留 proposed:私心與無私 define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.094.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.asceticism condemn 不貼切：原文評的是「外棄人倫」與「成就私己的心」，不是苦行或出離本身；known_issues_zh 也說這是整理者的歸類。",
+     "suggestion_zh": "去掉 monastic.asceticism，或改選與人倫、親屬義務相關的概念；保留 proposed:私心與無私。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 monastic.asceticism 及相關 known_issues 句；保留 proposed:私心與無私。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.095.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "第一條是薛侃「持志如心痛」的比喻內容（「一心在痛上，安有工夫說閑語」），不是先生說的後果，屬重述比喻。",
+     "suggestion_zh": "刪除，改放 known_issues_zh 或 principle 脈絡。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：該句是薛侃的比喻說明，先生只說「如此用亦好」；已刪除此後果，改寫入 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness 套用過度；原文談持志，非正念。",
+     "suggestion_zh": "移除 mindfulness，僅留 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文談持志，不是正念；移除 mind.mindfulness，只留 proposed:立志與持志。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.096.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把薛侃轉述的話與先生的話混為一句，讀者難分誰說的。",
+     "suggestion_zh": "分清「先生：人須知學」與「薛侃轉述」，只以先生的話為主張。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：principle 改寫為先生「人須是知學」與「如此，則只須克去私意便是」，薛侃轉述的先生舊教明確標為薛侃所述。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.096.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是「擔心認不真……總是志未切」的敘述句，規範內容（使志真切）靠〔〕補入，偏離原文。",
+     "suggestion_zh": "改寫為先生的答語：認不真私意，是志未切；志切則認得真。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：principle 改為先生答語「總是志未切」本身，刪除〔〕補入的規範句；志切則認得真保留在後果。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「是非之心，人皆有之」在原文是接在講求一句，用來支持 b 而非 c。",
+     "suggestion_zh": "從 c 移除。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不成立：「是非之心，人皆有之，不假外求」緊接在「志切……安有認不真的道理？」之後，正是說明志切即能認清私意的根據（人人本有是非之心）；它同時銜接下文講求一句，兩筆都可引用。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.097.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「助長外馳病痛」是對這種做法的定性，與 principle 重複，不是後果。",
+     "suggestion_zh": "移除或放入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「助長外馳病痛」是對這種做法的定性；已移入 principle，後果清空。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.098.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「是有心求異，即不是」是評價，不是禁令；action_prohibition 偏強。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation，立場 discourage／condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「是有心求異，即不是」是評價；類型改為 virtue_or_character，立場原本已是 define／condemn，不變。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「吾之心與晦庵之心未嘗異」是先生自述，並非為何不可求異的理由。",
+     "suggestion_zh": "改放 known_issues_zh 或 scope。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：該句是先生自述，原抽取亦標為整理者讀法；已刪除此理由，改寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.099.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 與「去人欲」只算勉強對應，概念偏。",
+     "suggestion_zh": "改用較貼切概念或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「人欲」不限於飲食享樂的欲望，mind.temperance 不貼切；移除，保留 self.cultivation define。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同一筆含兩句（學聖人之道、日減不日增），略有合併。",
+     "suggestion_zh": "可保留但注意拆分。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：「學聖人不過是去人欲而存天理」與「只求日減……減得一分人欲，便是復得一分天理」是同段對同一原則的兩次表述，依規範同段重複只抽一次；驗證者也說可保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.099.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "金成色的比喻是類比，不是理由。",
+     "suggestion_zh": "移到 known_issues_zh 或標明為比喻。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不成立：analogy 是規範允許的理由類型；此處金的成色與鍛鍊難易之比是論證氣質較下者為何須加倍用功，不只是比喻性界定（同段 a、b 的精金類比驗證者也判為沒問題）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.100.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「士德舉文公晚年自悔」是對話背景，不是先生主張的理由。",
+     "suggestion_zh": "移除，改寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：士德舉文公晚年之悔是對話後續，不是先生主張的理由；已刪除，改寫入 known_issues_zh 並指向 100.b。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching rank 缺乏字面依據。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（principle 提到德盛後「開示來學」，是否算 knowledge.teaching rank 需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.100.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act.mode",
+     "severity": "minor",
+     "problem_zh": "先生是在對話中回答，標 narrative_example 不當。",
+     "suggestion_zh": "改為 dialogue_answer。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：先生答士德「然。此是文公不可及處」，是對話中的回答；mode 改為 dialogue_answer。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.101.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "刪去或改用較貼近的概念",
+     "problem_zh": "governance.public_good praise 缺乏字面依據；原文只說「遵王之道」「裁成輔相」，未談公共利益",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 governance.public_good praise；原文只說治天下、裁成輔相，未談公益。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.101.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "移入 principle 或刪除",
+     "problem_zh": "「好惡一循於理而不另著意思，就和不曾有好惡一樣」只是重述原則（原文「如此，即是不曾好惡一般」是定性）",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「如此，即是不曾好惡一般」是定性，併入原則，刪除該理由。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "例子可移至 known_issues 或另立",
+     "problem_zh": "把去草例子與對佛、老的評價塞進同一原則，過長",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "對佛、老的評價移入 known_issues_zh；去草例子是同一答語中對原則的直接說明，簡短保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.101.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "加上對舍心逐物的 condemn／discourage 立場",
+     "problem_zh": "主張是批評世儒（condemn），立場卻只有 define；claim_type other 不貼切",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 virtue_or_character，knowledge.learning 改 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.102.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "可標 other 或在 known_issues 註明規範性弱",
+     "problem_zh": "「見得時橫說豎說皆是」是對「見得」的判準，並非行為規範；以 virtue_or_character＋wisdom define 稍勉強",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "保留類型與 define，在 known_issues_zh 註明是判準、規範性弱。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.103.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "改用更貼近的概念或 proposed",
+     "problem_zh": "work.livelihood permit 不貼切：舉業是科舉準備，不是謀生；原文也只說「以親之故」",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原文以「治田以養其親」類比，舉業可讀為養親的生計，需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.104.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "principle 改寫為描述性說法，並以 known_issues 說明規範義為推論",
+     "problem_zh": "「〔應使〕主宰常定」是整理者補入的規範；原文是說明忙亂的原因（無主宰則氣奔放），規範義是推出的",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為描述性說法（無主宰則忙、主宰定則從容），刪去「應使」及重述原則的 if_violated 後果；規範義記為整理者推論；類型改 virtue_or_character，立場改 praise。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.105.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "改用 social.reputation 為主，去掉 equanimity",
+     "problem_zh": "mind.equanimity recommend 無字面依據；原文談的是聞譽而喜、聞毀而悶屬好名之病",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.equanimity，只留 social.reputation condemn。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "principle 只寫「為學大病在好名」，薛侃之例放 scope 或 known_issues",
+     "problem_zh": "把薛侃的反問與王守仁的「最是」混入原則句，歸屬不清",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原則句已明寫是薛侃的話、王守仁以「最是」認可；經認可後屬王守仁的教導，依規範 3.3 與原則同屬一筆，歸屬清楚。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.105.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "改為 define 或 discourage",
+     "problem_zh": "social.reputation rank：原文「名與實對」是說兩者此消彼長，不算明確的價值排序",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "social.reputation 由 rank 改 discourage。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.105.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "考慮改為 other／define，並註明是訓解",
+     "problem_zh": "本筆主要是對《論語》「無聞」的訓解，規範義薄弱；value_ranking／rank 偏強",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 virtue_or_character，立場改 social.reputation discourage，known_issues_zh 註明主要是訓解。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.107.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "刪除，改入 known_issues",
+     "problem_zh": "「王守仁先前以精金比喻聖……」是背景說明，不是理由",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除精金比喻的理由，移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.107.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "補上 discourage 並選合適概念",
+     "problem_zh": "對後儒「希高慕大」「求知其所不知」的批評沒有對應的 condemn／discourage 立場",
+     "suggestion_zh": "",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "加上 proposed:希高慕大 discourage，並附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.110.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`community.association` 在原文沒有字面依據，只有交友（交）。",
+     "suggestion_zh": "刪去 community.association。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 community.association。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.111.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`mind.temperance require` 是從「去人欲」推出，原文是界定「學」，且此處已有 self.cultivation define。",
+     "suggestion_zh": "刪去 mind.temperance，或改用貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.temperance。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.111.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`social.etiquette define`：本條講的是時習此心，坐如尸、立如齋只是例子，禮儀不是主張直接談的對象。",
+     "suggestion_zh": "刪去 social.etiquette。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 social.etiquette。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.112.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`relationships.golden_rule recommend`：原文只有「忠、恕」二字，未界定恕，也未提己所不欲；known_issues 已承認是整理者歸類，屬概念對應過度。",
+     "suggestion_zh": "刪去 golden_rule 或改為 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 relationships.golden_rule，known_issues 改寫。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.113.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此「理由」只是重述原文對子貢、顏子的描述，並非另有理由；且『高於』的比較是整理者讀出（已標 reasonable_interpretation）。",
+     "suggestion_zh": "刪去該理由，改寫入 principle 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述性的理由，內容併入 principle，高下之分標為整理者讀出。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.114.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 列了 4 個，超過上限 3；且 self.exemplar praise 與 repair.correcting_faults define 的字面依據偏弱，原文只是說明顏子能做到的原因。",
+     "suggestion_zh": "縮為 1–3 個，例如 mind.anger 與 self.mean。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 self.exemplar，縮為 3 個；保留 repair.correcting_faults，因「不貳過」有字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.116.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩筆「後果」只是重述原文的對比句，並非行為的結果；self.humility praise 是推論。『勝過』亦為整理者讀出。",
+     "suggestion_zh": "後果改為空，內容併入 principle；去除 humility 或標註為推論。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩筆後果併入 principle 後清空；刪去 self.humility；勝過之意仍標為整理者讀出。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.117.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "第一條理由是把問答過程當作理由，並非陽明提出的理由；claimed_consequences 的「支離決裂」是對拘泥文句的警告，與主張間的連結較鬆。",
+     "suggestion_zh": "理由只保留《易》與孔孟的說明；後果可保留但註明對象是拘泥文句者。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不刪第一條理由：「如此，亦只是窮理矣」與忠孝之理在心上的反問是陽明自己的論證；改寫為陽明的論證。後果保留並註明對象是拘泥文句者。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.118.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications/claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「孩提知愛親敬兄」是為「知是心之本體」立論，不是「須格物」的理由；「便與天地合德」是本體完全時的描述，並非格物的後果。self.conscience require 也是推論。",
+     "suggestion_zh": "將這些移入 assumptions 或 known_issues，後果留空。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "孩提知愛敬與與天地合德移入 assumptions，理由、後果留空；self.conscience require 立場留待逐概念分析（知為心之本體，致其知與良知相關，需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.120.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.cultivation 加 define 只勉強貼合；主張實為對「戒懼／慎獨分兩段」的否定，概念選擇次優。",
+     "suggestion_zh": "可改用較貼切概念或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.121.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]/claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "陽虎「為富不仁」之例是舉例而非理由；「先有意見便有過當」才是不可吹毛求疵的理由，卻被放在後果。",
+     "suggestion_zh": "把「先有意見便有過當」移入 justifications，孟子之例亦屬例證。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「先有意見便有過當」移入 justifications（kind other），claimed_consequences 清空；孟子取陽虎之言標為例證。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.122.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「這才是有為己之心，才有力量克己」是對為己之心的定性，並非行為的後果（見 4.1 第 2 點）。",
+     "suggestion_zh": "移入 principle 或刪除；stances 的 self.conscience 亦無字面依據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「這才是有為己之心，力能克己」移入 principle 並附引文；self.conscience 改為 self.cultivation（為己、克己）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.122.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說名利是「軀殼外面的物事」，並未譴責名與利；condemn 兩個概念比文本強。",
+     "suggestion_zh": "改為 discourage 或減少概念，並把此主張定位為對蕭惠的批評。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩個立場由 condemn 改為 discourage；principle 標明是對蕭惠的批評。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.123.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.body_care rank 在原文無字面依據（沒有談養護身體）；value_ranking 亦略強於一句責備。",
+     "suggestion_zh": "改用 proposed 概念或減少立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 health.body_care；claim_type 改為 virtue_or_character，只留 mind.fear discourage。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.124.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把場景敘述與批評混在一起，冗長；『價值排序』是由「悔」推得，屬解讀。",
+     "suggestion_zh": "principle 簡化為二氏之學與聖人之學的比較與勸誡。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 精簡為比較與警誡，價值排序標為解讀，support 改 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.124.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「一句道盡」依編者讀法才指「為聖人之心」，principle 寫成「說盡了」偏強。",
+     "suggestion_zh": "改為較保守的轉述，並維持 known_issues 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為保守轉述，「一句」所指標明為編者讀法；known_issues 保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.127.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「率性是誠者事、修道是誠之者事」是對《中庸》語句的界定，不是『為什麼應修道』的理由。",
+     "suggestion_zh": "移到 known_issues_zh 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 justifications[1]（《中庸》界定語），移入 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.mean 取自「中和便是復其性之本體」，是陽明對中和的界定，不是本主張要求的行為。",
+     "suggestion_zh": "移除 self.mean 或改用 proposed。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "self.mean 的依據是原文「於道未免有過、不及」「賢知者不得而過，愚不肯者不得而不及」，修道正是要人不過、不及，有字面依據，並非取自「中和」句。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.128.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「須要是如此方盡善」是主張本身的重述，且 justification 為說話背景（孔子為何對顏淵這樣說）。",
+     "suggestion_zh": "後果留空；背景寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「須要是如此方盡善」併入原則，後果清空；孔子為何對顏淵這樣說的背景由 justifications 移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.128.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association 對「遠佞人」過度對應；原文未談結社。",
+     "suggestion_zh": "改用 proposed:疏遠佞人 或 speech.flattery 之類貼切概念，或刪除。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "community.association 的定義是「交往對象的選擇：親近善人、遠離惡人」，不是結社；「遠佞人」正是遠離某類人。speech.flattery 談的是自己諂媚的行為，不貼切。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.128.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文並未比較高下，只說對他人須以這些工夫告之才是常行之道；value_ranking／rank 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 recommendation，立場用 require。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改為 ideal_or_exhortation，governance.ruler_virtue 立場由 rank 改為 require。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「才做得成」是原文的條件句，大致可接受，但反問句屬理由的收束語。",
+     "suggestion_zh": "justification 的反問可保留但勿當後果。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不需修改：後果只有原文條件句「方始做得」，反問句已放在 justifications 而非後果，且它是實質論證（只行禮制不能治天下），不是收束語。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.1.129.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「誠意之極便是至善」「毫釐之差千里之繆」是定性與修辭，不是後果。",
+     "suggestion_zh": "移除或寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去「毫釐之差，千里之繆」與「誠意之極便是至善」兩項後果，移入 known_issues_zh；保留有實際因果的「工夫始有下落」「無著落處、終是沒根源」。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.cultivation／knowledge.learning 的 define 對應偏泛，主張本身是比較誠意與敬。",
+     "suggestion_zh": "少放一個概念，必要時用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 knowledge.learning，保留 self.sincerity rank 與 self.cultivation define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.qian-dehong-preface.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "support 為 explicit 卻標 reasonable_interpretation，前後不一致；且「油油然」「慶幸」為描寫情態。",
+     "suggestion_zh": "狀態與支持層級對齊；mind.equanimity 可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則是錢德洪的直接稱述，interpretation_status 改為 direct_textual_claim；mind.equanimity 保留，讚揚語氣的依據已在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.130.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由只是重述主張（誠意本是第一義、非陽明自創），並非「為什麼」。",
+     "suggestion_zh": "刪除該理由，或併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只重述主張，已刪除；內容保留在 principle。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.134.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "只說這是錯誤的教法，立場為 discourage，類型卻用 action_prohibition，偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 virtue_or_character。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文以反問批評教法，類型改為 ideal_or_exhortation，known_issues 同步更新。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.137.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「這樣的人不可以治理家國天下」重述 principle 的結論，不是另外發生的後果。",
+     "suggestion_zh": "刪除，結論留在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果重述 principle 的結論，已刪除。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.139.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.exceptions define 概念對應過度；本段談舜、武王處變不依前例而求諸良知，並非界定例外概念。",
+     "suggestion_zh": "改為 self.conscience 為主，去掉 meta.exceptions。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原文明言「權輕重之宜」「變常之事」，meta.exceptions 的邊界說明涵蓋權變，是否去掉需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.141.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「蕩君心而耗費國家財用」是陽明對封禪之說的指控（理由），不是行為後果。",
+     "suggestion_zh": "移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「蕩君心而靡國費」移入 justifications（appeal_to_consequence）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.142.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles require 與 mind.greed discourage 皆由整段理想描述推得，文字依據不直接；五倫為三代之教的敘述，推廣為普遍要求偏強。",
+     "suggestion_zh": "降低立場強度或加 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除近似的 mind.greed；social.roles 降為 recommend，類型改 ideal_or_exhortation，known_issues 註明三代理想敘述的推廣程度。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.149.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「以身謗」為比喻，speech.slander rank 概念套用偏硬。",
+     "suggestion_zh": "少放一個概念或改 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 speech.slander，只留 self.integrity rank。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.149.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.anger discourage 的依據來自周道通來書的「動氣」，陽明只稱其議論極是；歸屬需註明。",
+     "suggestion_zh": "在 known_issues_zh 註明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原抽取的 known_issues_zh 已註明「動氣」之病出自周道通來書、陽明以「此節議論得極是極是」整體贊同，建議的說明已經存在。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.151.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.tranquility discourage 容易被讀成反對寧靜本身；原文只批評「有意於求寧靜」這種用功方式。",
+     "suggestion_zh": "改用 proposed 概念（刻意求靜）或移除該立場，並維持 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:有意求靜 discourage，避免讀成反對寧靜本身。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.152.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「所要做的只是存它、察它」是說明句，規範語氣已在 known_issues 承認；claim_type 與 recommend 偏強。",
+     "suggestion_zh": "principle 改以描述為主，或將立場標為較弱。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「存之而已耳」「察之而已耳」以「而已」指出唯一的工夫，帶有指點語氣；類型與 recommend 已是溫和的讀法，known_issues 也已說明，維持原狀。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.161.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 同時包含判斷與「滅於東而生於西」的後果，與 claimed_consequences 重複。",
+     "suggestion_zh": "principle 只留「養生二字是自私自利之根」的定性，後果留在 consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只留「養生二字是自私自利之根」的定性，後果留在 consequences。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.166.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「一念開明、反身而誠，真樂即在」只是重述 principle（4.1 第 2 類）。",
+     "suggestion_zh": "刪除該後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述 principle 的後果。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.167.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "陽明之語與錢德洪的評語（「此學貴反求」）混在一筆，說話者不單一。",
+     "suggestion_zh": "把錢德洪的評語拆出或只在 known_issues 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 移除錢德洪按語，在 known_issues 註明；說話者只寫陽明。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.170.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.patience praise 是整理者對「動心忍性」的對應，原文未談耐心。",
+     "suggestion_zh": "移除該概念或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.patience。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.171.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「只此一念，已不可與入堯舜之道」是定性標籤，不是做了會發生的後果。",
+     "suggestion_zh": "移入 principle 的定性，刪除後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除後果；定性已在 principle。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.171.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:猜忌逆詐 rank 套用不當；原文比較的是「不逆不億而被欺」與「致良知而先覺」。",
+     "suggestion_zh": "只保留 self.conscience rank，或改用 proposed:不逆億而先覺。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 proposed:猜忌逆詐 rank，只保留 self.conscience rank。"
+     }
+    },
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "「尚亦不先為善」依「先」為「失」的推測改讀，卻標 explicit。",
+     "suggestion_zh": "support 改為 interpretive，並在 known_issues 寫明改字。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle.support 改為 interpretive，known_issues 寫明改字。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.172.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "括號內「以身心講者為孔門之學」原文只說「知此，則知孔門之學矣」，是整理者的推論，卻放在 explicit 的 principle 內。",
+     "suggestion_zh": "support 標 interpretive，或把括號內容移到 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去括號內的整理者推論，改照原文「知此，則知孔門之學矣」轉述。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity 對應「實有諸己」偏勉強。",
+     "suggestion_zh": "移除或改用較貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.integrity。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.174.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自私自利 condemn 是對「謂反觀內省為求內」者的批評，原文以「有我、自私者也」定性其見解，概念放大。",
+     "suggestion_zh": "保留但在 known_issues 說明，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文有「自私者也」字面依據，保留立場，在 known_issues 說明其對象只是「以內省為求內」的見解。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.175.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.apostasy condemn 取自一個陽明否認適用於己的假設句，容易讓讀者以為陽明主張誅討異端。",
+     "suggestion_zh": "移除 community.apostasy，只保留假設條件的描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 community.apostasy。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.176.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.mean recommend 是整理者對「而過」的對應（known_issues 已承認），原文沒有中道主張。",
+     "suggestion_zh": "移除或降為 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.mean，改用 proposed:學術偏失之弊 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.176.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.truthfulness recommend 套用「不直則道不見」偏勉強；引文出處「引孟子」文本中沒有。",
+     "suggestion_zh": "移除該立場，並刪去未見於文本的出處。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 speech.truthfulness（改用 proposed:為明道而直言異議），並刪去文本未見的「引孟子」。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.176.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.humility、knowledge.inquiry 是整理者的對應，原文為陳述句。",
+     "suggestion_zh": "只保留一個，或改用 proposed:道為天下公。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "只保留 knowledge.inquiry，移除 self.humility。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.176.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆內混了引孔門語與陽明自述「不敢以小人之心事朱子」。",
+     "suggestion_zh": "拆成兩筆或只留引語的評價。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只留引語的評價；陽明自述移入 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.179.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.compassion require 比原文強；known_issues 已說明原文是反問與定性，沒有命令句。",
+     "suggestion_zh": "改為 praise／define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "relationships.compassion require 改為 define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.180.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance recommend 由譴責反推，方向與原文的 condemn 不一致。",
+     "suggestion_zh": "改用 condemn 的概念，或移除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.181.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.saving_life require 取自譬喻，原文只以「無惻隱之心非人」定性。",
+     "suggestion_zh": "改為 define／praise，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 life.saving_life require，保留 relationships.compassion define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.182.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「與孔子之道並行」原文只有「道並行而不相悖」，「孔子之」是補的字，且未用〔〕標出。",
+     "suggestion_zh": "補字用〔〕標出，或刪去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補字改為「〔與孔子之〕道並行而不相悖」。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "chuanxilu.2.162",
+    "what_zh": "陽明批評想使前念易滅、後念不生，說這是佛氏所說的斷滅種性、入於槁木死灰；162.a 只涵蓋求寧靜與欲念無生的部分。",
+    "quote": "今卻欲前念易滅，而後念不生，是佛氏所謂斷滅種性，入於槁木死灰之謂矣。",
+    "batch": "chuanxilu.b017"
+   },
+   {
+    "segment_id": "chuanxilu.2.190",
+    "what_zh": "人與人意見不同，是良知尚有纖翳潛伏，除去纖翳便洞然（修養指引，小遺漏）",
+    "quote": "人或意見不同者，還是良知尚有纖翳潛伏，若除去此纖翳，即自無不洞然矣",
+    "batch": "chuanxilu.b018"
+   },
+   {
+    "segment_id": "chuanxilu.3.201",
+    "what_zh": "陽明答九川的提點：只要實地用功，久了自會釋然（對個人的修養勸告）。抽取者在 known_issues 中選擇不抽，屬小遺漏。",
+    "quote": "但能實地用功，久當自釋。",
+    "batch": "chuanxilu.b019"
+   },
+   {
+    "segment_id": "chuanxilu.3.206",
+    "what_zh": "王守仁指出在心上尋天理是「理障」，含不宜如此的勸阻（小遺漏）。",
+    "quote": "爾卻去心上尋個天理，此正所謂理障。",
+    "batch": "chuanxilu.b020"
+   },
+   {
+    "segment_id": "chuanxilu.3.313",
+    "what_zh": "對王汝止的回答：你看滿街人是聖人，滿街人倒看你是聖人，可能是關於人我互視的教導。",
+    "quote": "你看滿街人是聖人，滿街人到看你是聖人在。",
+    "batch": "chuanxilu.b025"
+   },
+   {
+    "segment_id": "chuanxilu.3.308",
+    "what_zh": "論性不可執定一邊，帶有對論學態度的規範意味。",
+    "quote": "若執定一邊，便不是了。",
+    "batch": "chuanxilu.b025"
+   }
+  ],
+  "clm.chuanxilu.2.187.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此其工夫何等明白簡易？何等灑脫自在？」是反問式的收束語，不是『為什麼應該』的理由。",
+     "suggestion_zh": "移除，或改寫進 principle／known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "反問收束語不是理由，刪除 justifications，改記入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.190.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文「孝弟而已」並未比較孝弟與其他德目的高下，rank 立場過強；且 justifications[0] 只是引孟子原句，不是理由。",
+     "suggestion_zh": "family.filial_piety 改 define 或 require；刪去引文式的理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文沒有比較高下，family.filial_piety 由 rank 改 define；刪除只是引孟子原句的理由，保留「只有此一個良知」的理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.190.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「最能耽誤人」只是批評語的重述，不是另一個後果。",
+     "suggestion_zh": "移入 principle，後果留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「最能耽誤人」已在原則中，後果欄清空。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.191.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時包含栽培方法的建議與對「今人以歌詩習禮為不切時務」的斥責；後果欄「歌詩發其志意…」只重述原則。",
+     "suggestion_zh": "斥責另立 condemn 主張或寫進 known_issues_zh；後果欄清空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "斥責「不切時務」之見移入 known_issues_zh（是為此法辯護的評語，不另立主張）；刪去重述原則的後果。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.194.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.harm_injury:condemn 套用偏重；原文是批評鞭撻繩縛的訓蒙方式，重點在教育方法。",
+     "suggestion_zh": "可刪該概念，保留 knowledge.teaching:condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 life.harm_injury，保留 knowledge.teaching condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.196.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是教讀每日詢問的問句，主張以『考德時查問』表述是對的，但 require 立場與 claim_type 把問句讀成對童子的義務，屬推論；與 196.a 部分重複。",
+     "suggestion_zh": "併入 196.a 或註明為問項內容的間接推出。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "在 known_issues_zh 註明規範由問句間接推出。不併入 196.a：各問項談不同德目（孝、儀態、忠信篤敬），依清單要拆的規則分立，且合併會超過 3 個立場的上限。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.196.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同 196.b，問句讀成義務屬推論，且過度拆分。",
+     "suggestion_zh": "併入 196.a。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "同 196.b：補註問句間接推出；不合併。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.2.196.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同 196.b，過度拆分；問句讀成義務屬推論。",
+     "suggestion_zh": "併入 196.a。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "同 196.b：補註問句間接推出；不合併。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.202.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「非本體之念則是私念」對應 mind.intention condemn 是硬套；mind.intention 談念的道德地位，與此處「出於本體與否」的區分不貼合。",
+     "suggestion_zh": "移除該立場或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 mind.intention condemn；私念一句是定性，寫進 known_issues。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆包含「戒懼之念活潑不息」與「非本體之念是私念」兩個不同原則。",
+     "suggestion_zh": "考慮拆成兩筆。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文在同一答語中以「戒懼之念＝天機不息」對照「非本體之念＝私念」，是一組對比說明，拆開反而各自讀不懂；保留一筆。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.202.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文「無欲故靜」是界定「靜」的含義，並未讚揚節欲；mind.temperance praise 屬過度對應（known_issues 已承認是解讀）。",
+     "suggestion_zh": "刪去 mind.temperance，只保留 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 mind.temperance praise，只保留 define。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本筆主要是對周敦頤「主靜」的詮釋性界定，規範內容薄弱；「靜未嘗不動」也與 202.b 的引文重疊。",
+     "suggestion_zh": "可保留，但避免與 202.b 重複。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "驗證者也建議保留；202.c 引「靜未嘗不動，動未嘗不靜」，202.b 引「戒謹恐懼即是念，何分動靜」，引文不重複，兩筆分別處理主靜的界定與戒懼之念。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.204.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「在事上磨鍊，做功夫才有益」只是重述原則本身，不是獨立後果（規範 4.1 第 2 類）。",
+     "suggestion_zh": "刪除第一項後果，保留 if_violated 的「遇事便亂，終無長進」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的 if_followed 後果，保留 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.204.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「功夫不離本體，本體原無內外」同時出現在 justifications 與 assumptions，重複。",
+     "suggestion_zh": "擇一保留，建議留在 assumptions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 justifications 中的重複項，保留在 assumptions。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 混入于中、國裳；他們只是被九川轉述的討論者，陽明的答語是對九川說的。",
+     "suggestion_zh": "addressees 寫陳九川，于中、國裳寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "addressees 改為陳九川，證據改引「以質先生」；于中、國裳寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.207.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「self.conscience recommend」沒有字面依據：原文談的是自信胸中有聖人、不必謙讓，未談良知該如何對待。",
+     "suggestion_zh": "移除 self.conscience，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.conscience recommend；原文談自信胸中有聖人、不必謙讓，未談如何對待良知。保留 self.humility discourage。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.215.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「功夫雖難」是九川的答語，王守仁只說「常快活便是功夫」；〔格病這件事〕為補字但把問答混入原則。",
+     "suggestion_zh": "原則只寫「常快活便是功夫」，其餘放 scope.conditions_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為只寫「常保快活就是功夫」；「病物亦難格」「功夫甚難」的問答移到 scope.conditions_zh 並附引文。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.218.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "禁止類主張卻標 justice.courts require，方向與主張不一致，且原文只說「不可……」；proposed 概念亦與 218.h 的 relationships.impartiality 重複。",
+     "suggestion_zh": "stances 改為 justice.courts 以外的字面概念，或與 218.b 一致地說明；考慮改用既有的公正概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去方向不一致的 justice.courts require。proposed:審判時以私意斷案 指具體的徇私斷案行為（prohibit），與 218.h 的正面德目 relationships.impartiality 不重複，予以保留；218.b 補上此 proposed 概念與 mind.anger 並列。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.218.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "禁止類主張卻標 justice.courts require，方向與主張不一致，且原文只說「不可……」；proposed 概念亦與 218.h 的 relationships.impartiality 重複。",
+     "suggestion_zh": "stances 改為 justice.courts 以外的字面概念，或與 218.b 一致地說明；考慮改用既有的公正概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去方向不一致的 justice.courts require。proposed:審判時以私意斷案 指具體的徇私斷案行為（prohibit），與 218.h 的正面德目 relationships.impartiality 不重複，予以保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.218.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "禁止類主張卻標 justice.courts require，方向與主張不一致，且原文只說「不可……」；proposed 概念亦與 218.h 的 relationships.impartiality 重複。",
+     "suggestion_zh": "stances 改為 justice.courts 以外的字面概念，或與 218.b 一致地說明；考慮改用既有的公正概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去方向不一致的 justice.courts require。proposed:審判時以私意斷案 指具體的徇私斷案行為（prohibit），與 218.h 的正面德目 relationships.impartiality 不重複，予以保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.218.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "禁止類主張卻標 justice.courts require，方向與主張不一致，且原文只說「不可……」；proposed 概念亦與 218.h 的 relationships.impartiality 重複。",
+     "suggestion_zh": "stances 改為 justice.courts 以外的字面概念，或與 218.b 一致地說明；考慮改用既有的公正概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去方向不一致的 justice.courts require。proposed:審判時以私意斷案 指具體的徇私斷案行為（prohibit），與 218.h 的正面德目 relationships.impartiality 不重複，予以保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.218.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "禁止類主張卻標 justice.courts require，方向與主張不一致，且原文只說「不可……」；proposed 概念亦與 218.h 的 relationships.impartiality 重複。",
+     "suggestion_zh": "stances 改為 justice.courts 以外的字面概念，或與 218.b 一致地說明；考慮改用既有的公正概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去方向不一致的 justice.courts require。proposed:審判時以私意斷案 指具體的徇私斷案行為（prohibit），與 218.h 的正面德目 relationships.impartiality 不重複，予以保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.218.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "禁止類主張卻標 justice.courts require，方向與主張不一致，且原文只說「不可……」；proposed 概念亦與 218.h 的 relationships.impartiality 重複。",
+     "suggestion_zh": "stances 改為 justice.courts 以外的字面概念，或與 218.b 一致地說明；考慮改用既有的公正概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去方向不一致的 justice.courts require。proposed:審判時以私意斷案 指具體的徇私斷案行為（prohibit），與 218.h 的正面德目 relationships.impartiality 不重複，予以保留。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.221.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是界定聖人與眾人的學知／生知，並無勸人憑良知的指令；self.conscience recommend 過強，類型 virtue_or_character 亦偏描述性。",
+     "suggestion_zh": "stances 改為 define，或拿掉 recommend。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.conscience recommend；本條解釋生知／學知，沒有勸人憑良知的指令。保留 knowledge.learning define，類型 virtue_or_character 符合規範對界定句的政策。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.227.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support/interpretation_status",
+     "severity": "minor",
+     "problem_zh": "principle 的 support 標 explicit，但 interpretation_status 與 known_issues 都承認這是描述聖人、推廣為一般學者要求屬解讀；原則同時混入「不知能問即天理節文所在」的說明。",
+     "suggestion_zh": "support 改 interpretive，或拆出「不知則問」一筆；stances 的 self.exemplar define 可省。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle support 改 interpretive（原文描述聖人，推廣屬解讀）；刪去 self.exemplar define。「不知能問即天理節文所在」是同一原則的收束，不另拆。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.229.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此段結語「故聖人之學，只是一誠而已」可能是黃直自述，也可能是陽明語，extract 只依上下文判為黃直並標 direct_textual_claim；歸屬不確定卻未降低狀態。",
+     "suggestion_zh": "interpretation_status 改 contested 或 undeterminable，並在 known_issues 保留現有說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "interpretation_status 改 contested，known_issues 保留並強化說話者歸屬不確定的說明。另一讀法只涉及說話者、規範內容相同，故不另立 alternatives 主張（check-batch 僅出 WARN）。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.230.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文是對《中庸》的解說（誰屬能修道、不能修道），並無直接的讚揚或要求；claim_type ideal_or_exhortation 與 self.cultivation praise 是推讀，卻以 explicit 標示。",
+     "suggestion_zh": "support 改 interpretive，或改用描述性類型；principle 也漏了「率性在聖人分上較多、修道在賢人分上多」這個核心區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 補入率性在聖人分上較多、修道在賢人分上多的區分並加引文；類型改 virtue_or_character，support 改 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.231.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support",
+     "severity": "minor",
+     "problem_zh": "principle 為描述（靜時之心與應事之心是同一個），規範意涵屬解讀（known_issues 已承認），但 support 標 explicit；self.cultivation define 偏寬。",
+     "suggestion_zh": "support 改 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle support 改 interpretive。self.cultivation define 屬立場小問題，留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.232.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「專在容貌上用功，則於中心照管不及者多」是陽明對『為何有弊』的解釋，較接近理由而非後果。",
+     "suggestion_zh": "移到 justifications，或視為弊病本身的說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "該句是陽明回答「如何有弊」的解釋，移到 justifications（appeal_to_human_nature），claimed_consequences 清空。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.232.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「又分心與事為二」是批評語本身的定性，並非獨立理由（4.1 第 2 類）；principle 是批評而非命令，recommend 立場是反推。",
+     "suggestion_zh": "移除該 justification，將定性留在 principle；claim 可標 interpretive。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去重述定性的 justification。principle 是原文批評語的直接轉述，explicit 保留；recommend 為反推已寫在 known_issues，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.234.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只說「無輕重」「少頭腦」，並未比較兩者高下；value_ranking／rank 與 self.self_examination 是近似對應，且 support 標 explicit。",
+     "suggestion_zh": "改用較弱類型或 support interpretive；概念可考慮 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "principle support 改 interpretive。原文「無輕重」字面即談分量高下，保留 value_ranking／rank；self.self_examination 的對應屬立場小問題，留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.236.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「逃避父子君臣夫婦」是批評佛氏逃避人倫，monastic.asceticism 並非原文所談（原文沒說苦行）；社會角色 condemn 亦偏強。",
+     "suggestion_zh": "移除 monastic.asceticism，保留 social.roles 或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 monastic.asceticism（原文談逃避人倫，不談苦行），保留 social.roles condemn。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.238.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「初下手用功，如何腔子裏便得光明？」是反問句，非獨立理由，與濁水喻重複。",
+     "suggestion_zh": "併入第一項或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去反問句理由，只留濁水喻。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.240.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justifications 兩項是對「據德、依仁、游藝」的比喻性界定與詞義解釋（藝者，義也），不是「為何應先志道」的理由。",
+     "suggestion_zh": "改寫進 principle 或 known_issues_zh；理由只留建屋喻中『不先造屋而買畫』的推論。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "建屋喻與「藝者，義也」屬比喻性界定，移入 known_issues_zh；理由改為「不先造屋而買畫」的推論，原則精簡。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.241.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「陽明嘆：不知耽擱了多少英雄漢」是說話者的感嘆，不是行為的後果。",
+     "suggestion_zh": "移除，或寫入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "感嘆句移出後果，寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.242.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint（慎言少言）無字面依據；原文談的是依良知而說、而行，並非少言。",
+     "suggestion_zh": "刪去 speech.restraint；或改 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.restraint。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩項後果僅重述 principle，且整段主旨是性氣關係，規範性很薄。",
+     "suggestion_zh": "後果併入原則，說明規範內容有限。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩項後果只重述原則，刪去；known_issues_zh 註明規範含意有限。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.244.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本條主旨是良知為天植靈根的形上／人性論陳述，規範含意很弱；claim_type virtue_or_character＋define 稍強，後果只是重述。",
+     "suggestion_zh": "後果移至 assumptions（anthropological／metaphysical）；知識標明描述性。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "後果併入人性論前提，known_issues_zh 標明以描述性為主；claim_type 依 extract-guide 界定類政策保留 virtue_or_character＋define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.247.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divination 標 praise 過強；原文是重新界定卜筮（師友問答亦是卜筮），並未讚揚占卜行為。",
+     "suggestion_zh": "改為 define，或另用概念；claim_type other 可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divination 立場由 praise 改為 define，known_issues_zh 相應修改。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.248.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.exceptions require 對應不佳：原文是「不執著、無適無莫」，不是要求設例外。",
+     "suggestion_zh": "改用 proposed:不執著，或僅留 meta.moral_knowledge define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 meta.exceptions require，只留 meta.moral_knowledge define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.249.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「問者（黃省曾錄）」混入記錄者資訊，且原文問者身分未說。",
+     "suggestion_zh": "改為「問者」或 null。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "addressees 改為「問者」。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.250.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 self.conscience praise 對應「道心」，原文未提良知；〈率性之為道〉對應也偏推論。",
+     "suggestion_zh": "改用 proposed 或少放一個概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.conscience praise（原文未提良知），保留 proposed:私意。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.253.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此是學問極至處，聖人也只如此」是定性／典範說明，不是為什麼應該的理由。",
+     "suggestion_zh": "移到 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除該理由；「此是學問極至處」作為定性移入 principle 的證據。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.254.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "比干、龍逢是舉例的典範，原文並未說這是「應該」的理由。",
+     "suggestion_zh": "改列 known_issues_zh 或標明為敘事例證。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "自理由刪除；原文「看得分明，所以能成就得他的仁」改列為 if_followed 的品格後果。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.255.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "孟子引語「有求全之毀，有不虞之譽」只支持「毀譽在外」，不是自修為貴的理由；放在理由欄略過強。",
+     "suggestion_zh": "改列為附帶引述，或僅支持「毀譽在外」一句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "孟子引語自理由刪除，改作 principle 中「毀譽在外」的證據。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.257.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "孔子稱許曾點是例證，不是教人依才的理由；且該句是整理者重述（原文「聖人乃復稱許他」）。",
+     "suggestion_zh": "移到 known_issues_zh。",
+     "resolution": null
+    }
+   ]
+  },
+  "clm.chuanxilu.3.258.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「聖人教人只怕人不簡易」重述主張本身，屬假理由。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述主張的假理由。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning recommend 方向不貼切：原文是聖人以簡易教人，並暗示好博之偏，並非勸人學習。",
+     "suggestion_zh": "改為 discourage 好博，或用 proposed:簡易。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "knowledge.learning recommend 改為 proposed:簡易 recommend，並附概念提案。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.259.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「孔子、顏子的典範」是標籤，不是理由。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除標籤式理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.271.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.apostasy 是背教概念，此處「異端」指與愚夫愚婦相異，概念對應過度。",
+     "suggestion_zh": "改用 proposed:異端。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "community.apostasy 的清單標籤即「背教與異端」，本段正是界定「異端」，字面對應成立；陽明的特殊界定已在 principle 與 known_issues_zh 呈現。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.272.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.equanimity define 偏離：原文講集義與不動心之辨；且一筆合併了集義與批評告子把捉心，可拆。",
+     "suggestion_zh": "考慮拆為集義與不可把捉其心兩筆，或改概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "mind.equanimity 的標籤是「平等心與不動心」，本段論孟子與告子的不動心，字面對應成立；批評告子把捉心是同一原則（如何得不動心）的反面，依規範 3.3 不另拆。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.276.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張說的是自身與至親之間不分厚薄，用 family.kin_priority rank 會讀成排序，方向不貼切。",
+     "suggestion_zh": "改用 meta.universality 或只放一個概念，立場改 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 meta.universality define（差等之愛在自身與至親處的界限），類型改為 virtue_or_character。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.280.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "禪師麈尾的故事是比喻，不是「為什麼應該」的理由。",
+     "suggestion_zh": "移到 known_issues_zh，或刪除該理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "麈尾比喻自理由欄刪除，移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.281.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「有求前知的心就是私心」是定性標籤，近乎重述主張。",
+     "suggestion_zh": "改寫入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除理由；「前知的心就是私心」已寫在原則中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divination 為近似對應（抽取者已自承原文未談占卜）。",
+     "suggestion_zh": "去掉該概念，或改用 proposed:。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 worship.divination，known_issues_zh 改為說明不對應的原因。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.284.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "周公終夜以思是舉例，不是理由。",
+     "suggestion_zh": "移入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "周公之例自理由欄移入原則，作為陽明對問題的說明。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.285.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是解經，並非對怨恨下指示；mind.ill_will discourage 略強。",
+     "suggestion_zh": "改標 define 或不放立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.290.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.intention（心念的道德地位）不貼切；原文談七情是否可分善惡與執著。",
+     "suggestion_zh": "改 mind.attachment 為主，或用 proposed:七情。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "mind.intention 的定義是「心念本身是否算作善惡」，原文「七情……不可分別善惡」正是在談這一點；mind.attachment discourage 已並列，不需更動。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.291.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了知行即功夫、三等人與困勉者百倍用功，過於龐雜。",
+     "suggestion_zh": "可拆成三等人之分與困勉者須加倍用功兩筆。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "三等人是用來說明同一論點（知行即功夫，只有深淺難易之別；困勉者須百倍用功）的分說，條件已寫在 scope；拆成兩筆會多出一筆沒有規範內容的描述，不拆。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.292.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "death.mourning recommend 過度對應；原文「大故」未說是喪事，答的是樂是否仍在。",
+     "suggestion_zh": "改用 define，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文未說大故是喪事，刪去 death.mourning，保留 wellbeing.tranquility define。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.294.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "鄉人父子慟哭而去是敘事結果，抽取者自己在 known_issues 說不是宣稱的後果，卻放進後果欄。",
+     "suggestion_zh": "刪除該後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除鄉人父子慟哭而去這條後果。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.294.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.parental_duties condemn 偏強；譴責的是自以為慈而不自察。",
+     "suggestion_zh": "改為 self.self_examination 為主，或 proposed:。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.296.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把「不去責人」與「要象好的心太急是舜之過處」兩件事併成一筆，且後者是對舜的評述，不是對讀者的指引。",
+     "suggestion_zh": "把「舜之過處」移到 known_issues_zh 或另立一筆，principle 只留「功夫在自己、不去責人」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 刪去「舜之過處」，移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.297.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 appeal_to_authority，但「志便是樂的本」「歌便是作樂的本」「和聲便是制律的本」是王守仁自己的解說，只有『詩言志』『歌永言』等語出自《書》。",
+     "suggestion_zh": "改寫成「王守仁引《書》並加以解說」，或把引《書》與自己的解說分開。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "分成引《書》（appeal_to_authority）與王守仁的解說（conceptual_definition）兩個理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.298.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「自一了百當，不然，亦點化許多不得」已經寫在 principle 裡，justification 只是重述主張，屬 4.1 所說的假理由。",
+     "suggestion_zh": "justifications 留空，或只保留文本另外給的理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只是重述 principle，已刪除。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.300.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是批評「於過上用功」，立場標 define 不貼切。",
+     "suggestion_zh": "改為 discourage 或 condemn 並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 discourage。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「其流必歸於文過」已寫在 principle 中，是重述。",
+     "suggestion_zh": "principle 只寫「於過上用功就是補甑」，後果留在 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只寫「於過上用功就是補甑」，後果留在 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.303.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把王守仁的話與崇一的話併在一起，title 也寫成因果；「好高不能忘己」只是崇一說的，王守仁沒有表態。",
+     "suggestion_zh": "principle 只寫王守仁的話；崇一的診斷另放 known_issues_zh 或另立一筆並標明說話者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只寫王守仁的話，崇一的診斷移到 known_issues_zh，標題改寫。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.pride condemn 的依據是崇一的話，不是王守仁的話。",
+     "suggestion_zh": "刪掉或標示為弟子之說；可加 relationships 方面對「善與人同」的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.pride，改用 proposed:善與人同 praise。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.305.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「厭惡上位者」的轉述有歧義；「所惡於上」是「在上位者的作法裡我所厭惡的」，補入的〔〕也只補了一半。",
+     "suggestion_zh": "改為「〔在上位者的作為中〕自己所厭惡的，這是良知；不拿它來對待下位的人，就是致知」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依建議改為「〔在上位者的作為中〕自己所厭惡的」。"
+     }
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "標「〔整理者〕」的寫法不合規範，也沒有說明這是引用《大學》絜矩之語。",
+     "suggestion_zh": "改成「引語，原文未標出處」，並刪去〔整理者〕。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去〔整理者〕，改寫為引語、原文未標出處。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.306.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「才智用於不善」的 condemn 方向是整理者自己判斷的（known_issues 已承認），而本段同時讚許儀秦之智是「聖人之資」。",
+     "suggestion_zh": "把 strength 與 stance 保守處理，並在 principle 之外說明讚貶並陳；或改用 discourage。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.309.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張是提醒不宜著意於精微，立場標 define 不貼切。",
+     "suggestion_zh": "改為 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 discourage。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "前半「越說不出、越難說理」是描述，與後半建議併在同一個 principle。",
+     "suggestion_zh": "把前半移到 known_issues_zh，principle 只寫「用功不宜著意在精微上」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "前半描述移到 known_issues_zh，principle 只寫不宜著意精微。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.311.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「便能常做個羲皇以上的人」與 principle 完全相同，是重述。",
+     "suggestion_zh": "principle 寫成「學者應信良知、不為氣所亂」，後果才寫「便常做羲皇已上人」，或刪去後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為「學者〔應〕確信良知、不為氣所亂」，後果保留。"
+     }
+    },
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "「一日歷古今世界」是比喻，標成 metaphysical 前提過強。",
+     "suggestion_zh": "改寫進 known_issues_zh，或標明為比喻。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 metaphysical 前提，在 known_issues_zh 說明這是比喻。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.312.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 併了王守仁的自述與薛尚謙的評語兩個說話者；本段是自述，不是勸勉，claim_type 與 population all_people 偏強。",
+     "suggestion_zh": "只留王守仁的自述；薛尚謙的話放 known_issues_zh；population 改為標明是自述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去薛尚謙的評語（移到 known_issues_zh）；類型改 virtue_or_character；population 不標 all_people。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.313.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是敘事（門人比喻、王守仁答語、記錄者評語），沒有說出規範性原則；condemn/praise 立場來自記錄者的評語。",
+     "suggestion_zh": "principle 只寫王守仁的答語，把『好高之病』標為記錄者的判斷，並把立場降為 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只寫王守仁答語；「好高之病」標為記錄者判斷；mind.pride 降為 discourage。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.313.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "這是記錄者對教法的描述，principle 沒有寫出規範；claim_type 用 ideal_or_exhortation 偏強。",
+     "suggestion_zh": "改為描述性類型，或併入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character，principle 寫明是記錄者的描述與讚揚。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.314.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.retaliation discourage 是由「犯而不校」推出，與原文字面距離較遠。",
+     "suggestion_zh": "若清單有寬恕或不報復的概念就用該概念；否則少放這一個立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.315.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 knowledge.teaching 加 prohibit，字面會讀成「禁止教導」；原文只是「不可各執一邊」（教法上不偏執），方向容易誤導。",
+     "suggestion_zh": "改用 discourage 或另以 proposed 概念（如不偏執一端），或在 known_issues_zh 註明所禁的是偏執而非教導。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 knowledge.teaching require（接人須兼用二見），類型改 action_obligation，known_issues_zh 註明所禁的是偏執而非教導。"
+     }
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "principle 以 explicit 引原文「不可各執一邊」，interpretation_status 卻是 reasonable_interpretation，兩者不一致。",
+     "suggestion_zh": "若依原文直述，改為 direct_textual_claim；scope 的情境推論留在 scope.support。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 直依原文，interpretation_status 改為 direct_textual_claim；情境推論留在 scope.support。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.315.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此原是徹上徹下功夫」較像對該話頭的定性，而非「為什麼應該」的理由。",
+     "suggestion_zh": "移入 principle 的描述或 known_issues_zh，或保留但標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「此原是徹上徹下功夫」為定性語，移入 principle 並加引文，刪除該理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.317.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "先儒格物說的反問（「天下之物如何格得」）是對論敵的批評，不是本主張「為什麼應如此」的理由；且 stances 的 self.exemplar recommend 只由「人皆可以為堯、舜」推出，字面依據偏弱。",
+     "suggestion_zh": "把反問改寫進 principle 或 known_issues_zh；self.exemplar 可刪或改為較貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "反問移入 principle，justifications 清空；刪去 self.exemplar，「人皆可以為堯、舜」保留為 assumption。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.318.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "本條主體是陽明自述格竹經歷（敘事），principle 大半在複述敘事，規範性結論只有「格物之功，只在身心上做」；mode 標 direct_teaching 偏強。",
+     "suggestion_zh": "mode 改 narrative_example，principle 聚焦在結論，並在 known_issues_zh 說明由自身經驗推廣的程度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mode 改 narrative_example；principle 只寫「格物之功只在身心上做」的結論；known_issues_zh 說明由自身經驗推廣。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.319.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.teachers 標 praise：原文是說童子知畏敬先生、長者是其良知處，並未讚揚師長關係；且一筆合了「教童子灑掃應對」與「童子敬師長」兩事。",
+     "suggestion_zh": "去掉或改用貼切的概念（如敬長），必要時拆成兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 relationships.teachers praise；不拆分，因兩事同為「童子自有童子的格物致知」的例子。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.321.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「不能常常行而被私欲間斷，便是『仁不能守』」是定性標籤，不是後果（見規範 4.1 第 2 類）。另一筆合併三組問答（博學／篤行、學以聚之／仁以行之、知及之／仁不能守）。",
+     "suggestion_zh": "刪除該後果，改寫進 principle；可考慮拆分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去定性標籤式的後果（內容已在 principle）；不拆分，三組問答同陳一原則。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.321.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "support 標 explicit，interpretation_status 卻是 reasonable_interpretation，兩者不一致；self.integrity 對應「心、理是一」屬較寬的套用（規範 4.1 第 3 類）。",
+     "suggestion_zh": "統一狀態；self.integrity 改用 proposed 概念或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "interpretation_status 改 direct_textual_claim；self.integrity 改為 self.cultivation require。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.326.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 並非原文字面所談（原文為掃除蕩滌、勿使留積）",
+     "suggestion_zh": "移除 mind.temperance，保留 mind.attachment 或改用 proposed",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.temperance；原文要求的是掃除、勿使留積，保留 mind.attachment discourage。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.327.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity require 無字面依據；原文談的是實去用功",
+     "suggestion_zh": "改為 knowledge.learning／self.cultivation",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "self.integrity 改為 self.cultivation require；保留 knowledge.learning recommend。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.331.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar 對「立必為聖人之心」不貼切",
+     "suggestion_zh": "改用 self.cultivation 或 proposed 概念",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "self.exemplar 的邊界說明正是「以理想人格為範本、要人效法（學聖人）」；「立個必為聖人之心」字面就是以聖人為目標，貼切，不改。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.335.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "眼中容不得塵沙屬比喻，不是「為什麼應該」的理由（規範 4.1 第 2 類）",
+     "suggestion_zh": "改放 known_issues_zh，或在 principle 註明為比喻說明",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "眼中塵沙、金玉屑是陽明用來說明為何心體不可留一念的類比論證（kind analogy），不是「智譬則巧」那種比喻性界定，也不是重述原則；保留為理由。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.339.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "重述 principle 中「為子而傲必不孝……」，非獨立後果",
+     "suggestion_zh": "刪除此後果，或僅保留原則中的敘述",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果；原則中已有「為子而傲必不孝……」。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.339.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue define 過度；原文是比較「基」與「魁」，不是界定核心德性",
+     "suggestion_zh": "改為 rank 或移除 define",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "self.core_virtue 由 define 改為 praise：原文以謙為眾善之基，符合「某一德作為眾德根本」，但不是界定。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.342.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是敘事複述而非規範原則；陽明反問的規範意涵（知而須警、不可只知不行）未明說；self.cultivation recommend 的對應也偏弱（原文是「身之所以當養」）",
+     "suggestion_zh": "改寫成原文可直接支持的意思並註明推廣程度，或降低立場強度",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "principle 改寫為反問所含的規範意思並標 interpretive，敘事背景移到 note；在 known_issues_zh 註明只針對舒國裳、推廣是整理者讀法。立場保留 self.cultivation recommend，因《孟子》「養身」兼指修身，原註已說明。"
+     }
+    }
+   ]
+  },
+  "clm.chuanxilu.3.qian-dehong-postface.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity recommend 沒有字面依據",
+     "suggestion_zh": "移除 self.integrity",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.integrity，只留 self.cultivation require。"
+     }
+    }
+   ]
+  }
+ }
+}

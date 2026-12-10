@@ -1,0 +1,1812 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "gautama-ds",
+ "claims": {
+  "clm.gautama.01.50-61.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "坐於草尖朝東的草席是坐具儀節，概念 worship.scripture（對經典的崇敬）沒有字面依據。",
+     "suggestion_zh": "改用 proposed 概念（如受學儀節）或與其他受學儀節共用。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "坐於草尖朝東的草上是受學儀程，與經典本身無關；worship.scripture 改為 proposed:受學儀節（附 concept_proposals）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.01-13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「兒童」「尚未入門者」是譯者補的主語，梵文 brahmacārī 前無明示主語，標 explicit 略強。",
+     "suggestion_zh": "support 改 interpretive，或在 known_issues_zh 說明主語由語境補出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 的 support 原已是 interpretive；在 known_issues_zh 補註 brahmacārī 前無明示主語，「入門前的兒童」依同條 prāg upanayanāt 的語境補出。原則仍標 explicit：brahmacārī 與 prāg upanayanāt 都在同一條原文中，2.7 uktaṃ brahmacaryam 也回指此處。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.01-13.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「蜂蜜與肉」只需 consumption.meat；consumption.dietary_laws 對蜂蜜的涵蓋過寬。",
+     "suggestion_zh": "保留 consumption.meat，另以 proposed 標蜂蜜禁忌，或去掉 dietary_laws。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "consumption.dietary_laws 指依宗教或禮制區分可食與不可食，學生期禁食蜂蜜正屬此類身分性飲食禁忌；consumption.meat 只涵蓋肉，去掉 dietary_laws 會讓蜂蜜沒有概念可歸。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.01-13.w": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文為 varjayet（避免）清單的一項，其他同類各筆都是 action_prohibition，本筆卻用 action_obligation 加 require，方向與同清單不一致。",
+     "suggestion_zh": "改為 action_prohibition，立場 prohibit 或 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "vāda 屬 varjayet（應避免）清單，claim_type 改為 action_prohibition、標題改「學生不多言」；加 speech.idle prohibit 表示所避免的言語，保留 speech.restraint require。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.14-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "句子承接 varjayet（避免），卻用 action_obligation 加 require；與同段各禁止項不一致。",
+     "suggestion_zh": "改為 action_prohibition，立場 prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "承 2.13 varjayet 清單，claim_type 改為 action_prohibition；加 sexuality.modesty prohibit（注視、觸碰女子屬男女之防），保留 sexuality.chastity require（條件 maithunaśaṅkā 直接談到守貞）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.14-26.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "hiṃsā 屬被避免項，立場卻是 life.nonviolence require，claim_type 為 obligation，方向與原文語氣不一致；且 life.nonviolence 是「一切生命不傷害」的總原則，對 hiṃsā 一詞偏強。",
+     "suggestion_zh": "改為 action_prohibition，概念可用 life.harm_injury prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改為 action_prohibition、標題改「學生不行傷害」；hiṃsā 只是避免清單中的一項，概念由 life.nonviolence require 改為 life.harm_injury prohibit，並在 known_issues_zh 註明原文未限定對象與是否致死。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.14-26.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 沒有字面依據（原文只說約束言語、雙臂、腹）。",
+     "suggestion_zh": "移除 mind.temperance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去沒有字面依據的 mind.temperance，保留 speech.restraint 與 consumption.moderation（對應言語與腹）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.02.27-39.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "標題「師在低處等情形須起身」與主張句「學生應居較低的站、坐位置」方向不一致；Bühler 譯為學生見到老師站坐在較低處或上下風時須起身，梵文 adhaḥsthānāsanaḥ 的主語有歧義。",
+     "suggestion_zh": "把標題改為中性（如「見尊長須起身」），並在 known_issues_zh 註明 Bühler 的另一讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為中性的「見尊長須起身」；known_issues_zh 補記英譯把 adhaḥsthānāsana 讀作老師的位置（見師在低處或上下風處時起身並換位）的另一讀法。原則仍依 adhaḥsthānāsanaḥ 為主格、指學生自居低位，狀態維持 undetermined。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.03.25-36.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "known_issues",
+     "severity": "minor",
+     "problem_zh": "Bühler 譯 vaiṣka 為「被食肉獸殺死的動物之肉」，抽取者標 undetermined 並未提到譯文這個讀法，讀者看不到有此翻譯，且 consumption.meat 概念未列。",
+     "suggestion_zh": "在 known_issues_zh 寫明譯文讀法與其出入，必要時用 translation 層另列。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues_zh 補記英譯把 vaiṣka 譯為「被食肉獸殺死的動物之肉」，並在原則 support 加入譯文引文。consumption.meat 未加入：肉的意思只見於譯文，梵文本句未說明，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.03.25-36.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「不可踏上犁耕的土地」是禁止，卻用 action_obligation require；monastic.asceticism 的概念也沒有字面依據。",
+     "suggestion_zh": "改為 action_prohibition，概念改用 proposed 或不加。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "na … adhitiṣṭhet 是禁止句，claim_type 改為 action_prohibition；刪去沒有字面依據的 monastic.asceticism，改用 proposed:林居者踏足耕地與村落 prohibit（附 concept_proposals）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.03.25-36.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「不可進入村落」是禁止，卻用 action_obligation require。",
+     "suggestion_zh": "改為 action_prohibition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "na praviśet 是禁止句，claim_type 改為 action_prohibition；加 proposed:林居者踏足耕地與村落 prohibit，與 3.32 同類，保留 monastic.asceticism require。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.03.25-36.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "3.36 是教師們的立場陳述，用 action_obligation／require 偏強，較貼近 ideal_or_exhortation 或標明為異說。",
+     "suggestion_zh": "claim_type 改為 other 或 ideal_or_exhortation，立場用 define 或 rank 類。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文界定住期只有一種，沒有直接下令；claim_type 改為 constitutive_rule、立場改為 define，原則改寫為「教師們主張住期只有一種」，並在 known_issues_zh 註明英譯以單數尊稱理解 ācāryāḥ。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "gautama.01.01-13",
+    "what_zh": "1.3 說大人物的越法與暴力行為雖可見，但因後世人弱而不可作為先例（兩者皆無效力）。這是規範性內容（不可援引大人物越法為先例），篩選註記卻說「不另轉成禁令」而漏抽。",
+    "quote": "dṛṣṭo dharmavyatikramaḥ sāhasaṃ ca mahatāṃ | avaradaurbalyāt |",
+    "batch": "gautama-ds.b001"
+   },
+   {
+    "segment_id": "gautama.08.01-13",
+    "what_zh": "國王與博學婆羅門被說成維繫世間秩序（dhṛtavratau）、眾生生存與家法依賴二者；8.4–11 並界定何謂博學婆羅門的理想人格。目前只作為 8.a 的資格條件，未另抽。",
+    "quote": "dvau loke dhṛtavratau rājā brāhmaṇaś ca bahuśrutaḥ |",
+    "batch": "gautama-ds.b002"
+   },
+   {
+    "segment_id": "gautama.05.31-45",
+    "what_zh": "5.40 對「客人」的界定（別村、只住一夜、日照樹梢時抵達），是客禮規則的成立條件，只在篩選註記提及，沒有進入任何主張的 scope。",
+    "quote": "asamānagrāmo 'tithiraikarātriko 'dhivṛkṣasūryopasthāyī |",
+    "batch": "gautama-ds.b002"
+   },
+   {
+    "segment_id": "gautama.12.27-39",
+    "what_zh": "12.34–35 列舉的特殊利息形式（複利、定期利、約定利、身體利、日利、使用抵押物取利），屬法定／被承認的利息種類，批次說明已選擇不抽，但這是規範內容。",
+    "quote": "cakrakālavṛddhiḥ |",
+    "batch": "gautama-ds.b004"
+   },
+   {
+    "segment_id": "gautama.17.14-26",
+    "what_zh": "17.17 所列不得食其供食者（被父母棄絕者、行為不端的婦女、被控重罪者、警官、木匠、吝嗇者、獄吏、外科醫生、獵人、食殘食者、群眾、敵人）；被 d 的錯誤中文取代而未被轉述。",
+    "quote": "utsṛṣṭapuṃścalyabhiśastānapadeśyadaṇḍikatakṣakadaryabandhanikacikitsakamṛgayvaniṣucāryucchiṣṭabhojigaṇavidviṣāṇānām |",
+    "batch": "gautama-ds.b005"
+   }
+  ],
+  "clm.gautama.04.01-11.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "4.6 brāhmo ... dadyāt 是在界定何謂梵式婚（「……嫁給……者，是梵式」），英譯亦作定義句；抽成 action_obligation 並標 strong 略強。",
+     "suggestion_zh": "改為 constitutive_rule，強度 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "4.6 以 brāhmaḥ 為主語界定梵式婚，英譯也是定義句；改為 constitutive_rule、sexuality.marriage define、強度 unspecified，principle 改寫為界定句。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.04.01-11.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "4.7 是說明生主式婚的婚辭內容（saṃyogamantraḥ ...），屬界定，不是要求；stance 標 sexuality.marriage require 亦偏強。",
+     "suggestion_zh": "改為 constitutive_rule，強度 unspecified；或把「共同行法」另當婚姻目的處理。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "4.7 只說生主式婚的婚辭內容；改為 constitutive_rule、define、強度 unspecified，known_issues 註明不另推為夫妻的一般義務。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.04.23-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "dharmahīnāḥ 是身分／資格的判定，不是德性主張；social.caste condemn 把「判為缺法資格」讀成譴責，方向偏強。",
+     "suggestion_zh": "改用 constitutive_rule 或 other，stance 改較中性者（如 define），並維持 known_issues 的說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "dharmahīnāḥ 是身分判定；類型改 constitutive_rule，立場由 condemn 改為 define，known_issues 註明原文未說是否含譴責。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.04.23-33.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "4.29–33 是描述善子依婚式淨化祖先的宣稱，並非讚許「潔淨」這個德目；worship.purity praise 與 virtue_or_character 的對應偏離。",
+     "suggestion_zh": "claim_type 改 other／ideal_or_exhortation，概念改 proposed:善子淨化先祖，或少放一個 stance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "4.29–33 說善子淨化先人與後代，不是讚揚潔淨這項德目；類型改 other，概念改為現有的 family.ancestors praise（淨化對象是 pūrvān／parān 等世代），不必另提 proposed 概念。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.05.16-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "概念 generosity.motive 是布施的動機，本條談的是施食前先獻水並使受施者說祝福語的儀式次序。",
+     "suggestion_zh": "改為 generosity.giving（require）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "概念清單把 generosity.motive 定為「施予的動機與方式」；本條規定的是施予的方式（先獻水、讓受者說祝福語），合於此概念。generosity.giving 是一般性的布施，不比現有概念貼切。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.05.31-45.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "5.41 承接 5.40 對「客人」的界定，是問候客人的規定；scope 寫成「問候他人時」過寬。",
+     "suggestion_zh": "addressees／conditions 寫明為接待客人（atithi）時。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 改為接待客人（atithi）時、對象為接待客人的家主，support 改 interpretive 並引 5.40 的界定；principle 補〔對客人〕。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.05.31-45.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "5.43 說的是「非婆羅門不算（婆羅門的）客人」，是資格界定，不是禁止；action_prohibition 加 prohibit 超出原文。",
+     "suggestion_zh": "改 constitutive_rule。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "5.43 是客人資格的界定；改為 constitutive_rule、generosity.hospitality define、強度 unspecified，principle 去掉補字並改 explicit。"
+     }
+    },
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "例外寫「因祭祀而被邀請者」，yajñe saṃvṛtaś cet 與英譯（approached on the occasion of a sacrifice）都沒有「被邀請」。",
+     "suggestion_zh": "改為「在祭祀場合到來者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外改為「在祭祀場合〔到來〕的非婆羅門」，support 改 interpretive，附英譯 approached，並註明原文與英譯都沒有「被邀請」。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.06.01-13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "梵文 abhivādyāḥ（應致敬）與所附英譯（不必致敬）相反，抽取者選定一種讀法並寫入 principle，卻標 reasonable_interpretation。",
+     "suggestion_zh": "標 contested，principle 只寫確定的「起迎」，兩種讀法列入 alternatives／known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只寫梵文與英譯一致的起迎，狀態改 contested；致敬與否的兩種讀法寫在 known_issues_zh（依規範第 4 節「寫出其他讀法」）。check-batch 因此對「contested 未連結 alternatives」給 WARN，不為湊連結另立主張。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.07.01-13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/support",
+     "severity": "minor",
+     "problem_zh": "7.5 pūrvaḥ pūrvo guruḥ 本身沒說指向 7.4 的哪一組；英譯作泛指前列生計優於後列。把它限定為祭祀＞教學＞受贈並標 explicit，是補了指涉。",
+     "suggestion_zh": "狀態改 interpretive，並在 known_issues 說明指涉有歧義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "7.5 沒有寫出所指；principle 與 scope 改 interpretive，interpretation_status 改 reasonable_interpretation，known_issues 註明是依 7.4 推定，英譯則泛稱 mode of living。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.07.01-13.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 限於「從事吠舍生計的婆羅門」，7.8 只說 tasya apaṇyam（他的不可賣物），限定來自上下文推斷而非該條字面。",
+     "suggestion_zh": "conditions 的support 改 interpretive，或在 known_issues 註明是由前後文推得。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope support 改 interpretive，並在 known_issues 註明 tasya 的所指是依 7.6–7.7 推定。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.07.14-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "7.15 只是「有些人」（eke）的異說，卻標 strong，並以 direct_textual_claim 呈現。",
+     "suggestion_zh": "strength 改 unspecified／weak，並註明是異說。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "異說（eke）的強度由 strong 改 unspecified，strength.note_zh 與 known_issues 註明是法經所引異說、作者未表示採納；仍是原文直接轉述的異說，interpretation_status 不變。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.09.16-30.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "概念 worship.purity 只勉強對應「與不當者交談後的補救」，原文（9.17-18）未提潔淨。",
+     "suggestion_zh": "改用 proposed 概念，或少放此立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文 9.17–18 只規定交談後心念善人或與婆羅門交談，未提潔淨；worship.purity 改為 proposed:與不當者交談後的補救（附 concept_proposals）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.09.31-45.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/status",
+     "severity": "minor",
+     "problem_zh": "9.31 省略動詞，可承 9.28 的行房或 9.30 的擁抱；抽取只取擁抱一讀並標 reasonable_interpretation，另一讀（與未婚女子行房）未列；modesty 立場也不貼切。",
+     "suggestion_zh": "status 改 contested，known_issues 列出另一讀法，立場改為較貼近的性倫理概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "9.31 省略動詞，可承 9.30 擁抱或 9.28 行房；principle 並列兩讀、改標 contested，known_issues 寫明兩讀，立場改為 sexuality.misconduct prohibit；scope 證據改回 9.1。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.09.31-45.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同一筆含日間不遮頭、夜間及便溺時遮頭兩個方向，類型標 constitutive_rule 不貼切。",
+     "suggestion_zh": "拆為兩筆（日間不蒙頭／夜間與便溺時蒙頭），類型用 prohibition／obligation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原筆含兩個方向。本筆改為白天走動不蒙頭（action_prohibition），另立 clm.gautama.09.31-45.v 夜間及便溺時蒙頭（action_obligation，動詞省略故標 interpretive）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.09.31-45.u": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "中文轉述把梵文 sopānatkara 原樣留在句中（「處於sopānatkara狀態時」），讀者無法理解。",
+     "suggestion_zh": "改寫為「〔著鞋，或手持鞋〕時」並說明兩種分析。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "中文改寫為「〔腳穿鞋，或手持鞋〕時」並在 known_issues 說明兩種分析；另發現此本梵文只見坐、致敬、禮拜，進食只見於英譯，principle 與 known_issues 已標明。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.09.61-74.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "9.63 的允許與 9.64「除神、師長、法者外不求他人」的限制合在一筆，類型標 permission，但後半是禁止。",
+     "suggestion_zh": "類型與立場兼顧限制（prohibit 或另列一筆），principle 保持原樣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆為兩筆：本筆只留 9.63 的允許（permission）；9.64 的限制另立 clm.gautama.09.61-74.q（action_prohibition，property.wealth_acquisition prohibit），神祇、師長、依法行事者列為該筆的例外。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.10.01-14.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「保護一切眾生」為國王職分，對應 life.saving_life（救人與保護生命）略偏，原文未談救助危難。",
+     "suggestion_zh": "考慮改用 governance 類概念或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是國王保護一切眾生的職分，未談救助危難；立場改為 governance.benevolent_rule require，與同段國王扶養人群（j）一致。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.10.15-28.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只標 war.conduct permit，原文直接談的「傷害或殺死敵人無罪」未列 life.killing_humans。",
+     "suggestion_zh": "補 life.killing_humans（permit／exempt）立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補 life.killing_humans exempt：hiṃsā 在戰鬥語境包含殺死敵人（英譯 injuring or slaying），已寫入 known_issues 並附譯文證據；順便刪除 scope 中重複的引文。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.10.29-41.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support",
+     "severity": "minor",
+     "problem_zh": "labdha 本義只是「所得」，「接受贈與」是譯文／注釋的補語，卻標 explicit。",
+     "suggestion_zh": "status 改 interpretive 或 translation 層，並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "labdha 字面只是「所得」，「受贈」來自英譯 Acceptance；principle 改標 interpretive、以〔〕標出，附譯文證據，interpretation_status 改 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.10.42-54.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support",
+     "severity": "minor",
+     "problem_zh": "nirviṣṭa「勞動所得」同樣是譯文／注釋補語，卻標 explicit。",
+     "suggestion_zh": "status 改 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "nirviṣṭa 可指工資或服務所得，「勞動」是英譯括號補語；principle 改標 interpretive、以〔〕標出，附譯文證據。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.10.42-54.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「寶藏歸國王」是財產歸屬規則，標 property.ownership require 方向不貼切（應為 define 或 permit）。",
+     "suggestion_zh": "改為 define 或適當立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（寶藏歸屬規則用 require、define、permit 或 property.lost_property 都需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.10.55-67.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文只說「相等」，並無高下比較，用 value_ranking／rank 偏強；principle 補上「〔的評價〕」。",
+     "suggestion_zh": "改用 constitutive_rule／define，並在 principle 保留歧義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說相等、沒有比較高下：類型改 constitutive_rule、立場改 define；principle 刪去補上的「〔的評價〕」，改為「〔兩者〕相等（sāmya）」，歧義寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.11.12-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "11.14 的 Veda 引語「受婆羅門輔助的剎帝利興盛而不陷困厄」是行為的後果，不是「為何應該」的理由。",
+     "suggestion_zh": "移到 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "11.14 引語的內容是這樣做的結果（興盛、不陷困厄），由 justifications 移到 claimed_consequences（worldly_benefit, if_followed），保留「據所傳」。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.11.23-32.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/scope",
+     "severity": "minor",
+     "problem_zh": "「不應詆毀」對應 speech.harsh（惡口）略窄，且 scope.addressees 空白，原文為普遍規定、無特定對象。",
+     "suggestion_zh": "改用 speech.slander 或 relationships.respect，addressees 寫「一般人（未限定）」。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（nindā 介於責難、辱罵與毀謗之間，speech.harsh／speech.slander／relationships.respect 需斟酌）。scope 的建議不採：原文沒說對象，依規範 addressees 填 null，population 已標 all_people 與〔未明說對象〕。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.12.27-39.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「有些人（eke）主張」是另一派意見，但 speech_act.speaker 寫成立法者、類型為 action_prohibition 且標 direct_textual_claim，讀者容易誤以為是本書正面禁令。",
+     "suggestion_zh": "speaker_zh 改為「某些人（eke，依法經轉述）」，並將 interpretation_status 標為 contested 或在 known_issues 說明這是被轉述的異說。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "說話者改為「某些人（eke，依法經轉述）」，known_issues 註明這是被轉述的異說，法經本身的規定見第12.29、12.31條。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.12.40-52.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "śulka 譯為「婚資」是照 Bühler 的括注（新娘父母的費用）；śulka 本身也可指關稅、規費，原文在此並未限定，未註明歧義。",
+     "suggestion_zh": "known_issues 註明 śulka 另有「稅費」讀法，或在例外中只寫「śulka（費用）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外改寫為「śulka（規費或婚資，詞義未定）」，known_issues 註明英譯括注的婚資讀法與稅費讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.12.40-52.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 把「無過失之人」寫成「無過失的持有人」。原文 aninditān…puruṣāparādhena 只說「無可指責者不受牽連」，是否指持有人（或承接上條的繼承人）並不確定，轉述選了單一讀法。",
+     "suggestion_zh": "addressees_zh 改為「無可指責者」，並在 known_issues 說明可能指持有人或繼承人。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "對象改為原文的「無可指責者（aninditān）」，scope 改 interpretive，known_issues 說明可能指持有人或承接上條的繼承人。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.12.40-52.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "karmaviyoga 字面為「與其職事／行為分離」，「使其停止〔該行為〕」是 Bühler 的意譯，轉述未標出歧義。",
+     "suggestion_zh": "known_issues 註明 karmaviyoga 的字面意思，或改為「剝奪其職事」並標〔〕。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "karmaviyoga 改為字面轉述（與行為或職事分離），known_issues 並陳「防止再犯」與「剝奪職事」兩讀。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.12.40-52.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "pratigrahītāpy adharmasaṃyukte 較自然讀作「（向）與不法相連者收受（贈與）者」，主張寫成「收受與不法行為相連的〔財物〕」，把關係從人轉為物。",
+     "suggestion_zh": "改為「明知而向行不法者收受〔物〕者」，並於 known_issues 說明兩種讀法。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則改為中性的「在與不法相連的情形下收受」並改 interpretive，known_issues 並陳「向行不法者收受」與「收受與不法相連之物」兩讀。locative 兩讀都通，所以不採驗證者建議的單一人稱讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.13.01-11.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "13.8「未被列名者也須作證」與 13.4「未被列名的婆羅門不得被非婆羅門強迫作證」互有張力（同批 13.01-11.d），本筆未提及，也未說明 13.8 是否涵蓋婆羅門。",
+     "suggestion_zh": "known_issues 加一句與 13.4 的關係；alternatives 與 d 互連。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues 補上與第13.4條（未列名婆羅門不得被非婆羅門強迫）的關係。未用 alternatives 互連：兩筆是不同條文，不是同一段的不同讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.13.01-11.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本主張說的是「不設限制」，卻標 justice.courts prohibit 並用 action_prohibition；方向容易被誤讀為禁止證人。又因 nibandha 意義未定，類型與立場都過於確定。",
+     "suggestion_zh": "claim_type 改 other，立場改 permit 或僅 define；保留 undeterminable。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是「不設 nibandha」的豁免句：claim_type 改 permission，立場改 justice.courts exempt（比 permit 更貼近「不設限制」），保留 undeterminable。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.13.12-21.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "outcome_type 用 moral_evaluation，但 hanti「殺（十人等）」是偽證的宗教性後果／罪重比較，與 13.7 的天界地獄屬同類；principle 的「殺害之責」也比原文「殺十」多一層詮釋。",
+     "suggestion_zh": "outcome_type 改為 supernatural_punishment 類，principle 貼近原文寫「偽證者殺（受詞未明）若干」。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則改貼原文「被說成殺（hanti）若干，受詞未明」；後果類型由 moral_evaluation 改為 other。未採 supernatural 類型：原文沒說是來世或超自然後果，標神罰或業報會多說。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.13.22-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "yāpya 譯作「受斥責」是照 Bühler（reprimanded）；yāpya 字面是「被驅使／被強迫」，其意義不確定，轉述把一種讀法當成確定。",
+     "suggestion_zh": "known_issues 註明 yāpya 意義不明（斥責、強制賠付或其他），principle 寫「應受 yāpya 與罰（daṇḍa）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「應受 yāpya〔詞義未定，英譯作斥責〕並應受罰」，known_issues 註明 yāpya 的其他讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.13.22-31.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 13.26 只列「國王、審判官、通曉法論的婆羅門」，沒有動詞。轉述補成「審問證人」是承接英譯括注；同樣可讀為「斷案者」，與 13.27「前往審判官」更貼近。",
+     "suggestion_zh": "改為「〔斷案者為〕國王、審判官或通曉法論的婆羅門」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「〔審理案件者為〕國王、審判官或通曉法論的婆羅門」，不再承接英譯的「審問證人」；support 與 interpretation_status 改為詮釋性。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.14.13-24.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 14.23–14.28 合成一句，「也適用前兩種姓」、「與一年季數相同的夜數」主體不清（ārtavīr vā 在 Bühler 指吠舍、首陀羅兩者），讀者無法還原對象與天數；且需要補足省略的句子，不應標 explicit。",
+     "suggestion_zh": "拆成兩筆（有意接觸遺體十夜；吠舍首陀羅的替代期限與對老師等的準用），省略處用〔〕並將 support 標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成三筆：本筆只留第14.23–24條（接觸遺體十夜，吠舍、首陀羅依前述期限）；第14.25–27條替代期限另立 clm.gautama.14.25-35.d；第14.28條老師等人準用另立 clm.gautama.14.25-35.e（evam 所指未定，標 undeterminable）。省略處用〔〕，support 改 interpretive。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "abhisaṃdhāya 在 14.23 於傳統與英譯中常解為「出於利益／有所圖」，轉述斷言為「有意」並否定營利讀法，過強。",
+     "suggestion_zh": "known_issues 說明歧義，不要斷言。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "abhisaṃdhāya 改為並陳「有意」與「有所圖、為利」兩讀，不再否定營利讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.14.25-35.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合了 14.34、14.35、14.36（eke）與另一段 14.43（父母為亡子獻水），對象有三組，各自條件不同；「其女性」「已出嫁者」關係未定，卻放在同一原則裡。",
+     "suggestion_zh": "拆為「同供團親為已行剃髮禮者獻水」與「父母為亡子獻水」兩筆，異說放 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：本筆只留同供團親為已行剃髮禮的亡者及其女性獻水（第14.34–35條），第14.36條 eke 異說放進 scope 與 known_issues；父母為長牙後亡故的孩子獻水（第14.43條）另立 clm.gautama.14.36-46.j。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.14.36-46.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "na mārjayīran 是服喪期的不修飾／不洗拭，標 worship.purity prohibit 會被讀成「禁止潔淨」，語意倒反。",
+     "suggestion_zh": "改為 death.mourning prohibit，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 worship.purity prohibit 改為 death.mourning prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.15.01-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "15.15 的各種供物與祖先滿足年限，是在說「供什麼」的效果，卻掛在「供獻日期」這筆之下，讀者會以為後果與日期有關。",
+     "suggestion_zh": "把 15.15 另立一筆（供物種類與祖先滿足之期），後果移過去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：15.15 講供物種類與祖先滿足之期，與供獻日期無關。後果與相關 known_issues 移到新主張 clm.gautama.15.01-15.j（recommendation，death.ancestor_rites recommend），a 只留日期規定。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.15.16-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把數十類彼此獨立的失格賓客併成一筆，不符合清單要拆的規範；中文也含辨識不確定的譯名。",
+     "suggestion_zh": "可依類別拆成數筆，或至少在 known_issues 註明合併的理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採意見的第二個選項：15.16–15.19 是同一個 na bhojayet 的受詞名單，文本沒有分類，拆組會加入原文沒有的類別，所以保留一筆，並在 known_issues_zh 寫明合併理由與依英譯辨識、未必確定的譯名。順帶補上漏列的 utsṛṣṭāgni（放棄祭火者），ajāpāla 改作「牧山羊者」。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.15.16-30.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由與後果重述同一句（15.22），justification 實際是把後果當作理由；15.23 的 tasmāt 是由 15.22 導出，文本並未說出另一獨立理由。",
+     "suggestion_zh": "保留 claimed_consequences，刪去 justifications，或改寫成「15.22 為 tasmāt 所承接的前提」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：理由只是把 15.22 的後果重說一次。刪去 justifications，15.22 只列為 if_violated 後果，並在其 support 註明 15.23 以 tasmāt 承接。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.16.01-13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "15 條以上互相獨立的停誦情形併成一筆，且包含自然現象、聲音、身體需要與時段等不同類別。",
+     "suggestion_zh": "依類別拆分，或說明合併理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採意見的第二個選項：16.5–16.13 共用 16.5 的 nādhīyīta，後各條只是省略謂語的情形，也都沒有另訂期限，是同一停誦規定的情形清單；保留一筆，在 known_issues_zh 寫明合併理由，並說明 16.14 的異說只限縮「下雨」一項。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.16.14-25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "16.14 是限縮 16.13「下雨」的異說（只在雨水連續自簷滴落時才停），類型與 stance 標 prohibit 方向略強。",
+     "suggestion_zh": "可標為 other／限縮條件，並在 known_issues 說明是對 16.13 的限縮。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：16.14 限縮 16.13 的下雨停誦，不是另一條禁止。claim_type 改 other、立場改 worship.scripture exempt，principle 寫明依此說雨未自簷滴落時不必停誦（括號補足），known_issues_zh 註明「只在」依英譯 only 補足。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.16.26-37.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔依前條於日光尚存期間停誦〕的期限是整理者依上下文補入，梵文只說國王去世也停誦；known_issues 又說期限沒寫出，兩者不一致。",
+     "suggestion_zh": "principle 刪去補入的期限，只留「國王去世時亦停誦」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：principle 刪去補入的「依前條於日光尚存期間」，只留國王去世時亦停誦；known_issues_zh 改為說明期限未寫出、英譯 Likewise 可解為同 16.31，此處不補。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.16.38-49.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「各家均認為」與「三夜」來自英譯括號；梵文 sarve 可解為「全部」，且未寫期限。",
+     "suggestion_zh": "principle 去掉期限，並在 known_issues 註明此為英譯補入、sarve 讀法有疑。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「各家均認為」與三夜期限都來自英譯補足。principle 只留三者同時發生時停誦；sarve 所指不明（所有論師或停誦的全部期間）寫進 known_issues_zh；說話者改為法經立法者。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.17.14-26.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "引文是 17.17 的名單（utsṛṣṭa、puṃścalī、abhiśasta、anapadeśya、daṇḍika、takṣaka、darya、bandhanika、cikitsaka、mṛgayu、ucchiṣṭabhojin、gaṇa、vidviṣ），但中文列的是 15.16 的失格賓客（盜賊、閹人、偽證者等），與 17.18 的主張 e 重複，17.17 的人等完全沒有轉述。",
+     "suggestion_zh": "principle 改寫為 17.17 所列者（被父母棄絕者、行為不端的婦女、被控重罪者、不明身分者〔依英譯為陽具不全者〕、警官、木匠、吝嗇者、獄吏、外科醫生、不用弓的獵人、食他人殘食者、群眾、敵人）所供食物不得食。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：中文誤抄 15.16 的名單。改為 17.17 的人等（被父母棄絕者、放蕩婦女、abhiśasta、anapadeśya、daṇḍika、木匠、吝嗇者、獄吏、醫者、不用箭的獵人、食殘食者、群體、敵人），標題同步改；依英譯的辨識寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.17.14-26.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此筆對應 17.18（apaṅktyānām prāgdurvālāt），但中文是以「等」縮略的不完整名單，與 15.16-30.a 重複。",
+     "suggestion_zh": "改為簡述「15.16–18 中禿者以前所列失格賓客，其供食不得食」，不要再重列縮略名單。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：刪去不完整的縮略名單，principle 改為指向 15.16–15.18 中禿者（durbāla）以前的各項，並以 15.18 名單到 durbāla 為止的逐字引文標出界線。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.18.01-11.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "整句 principle 都在括號內，是整理者補寫，原文只有「在活人的田中亦然」；歸屬與「安排」均為補入。",
+     "suggestion_zh": "簡化為「〔子女歸屬規則〕對丈夫尚在世者之妻亦同」，並標明承接 18.10 的讀法有疑。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：刪去整句補寫的「依安排、歸丈夫」，principle 只留依 ca 承接 18.9–18.10 的讀法並標明承接有疑；英譯讀法與引出 18.12–18.14 的讀法寫進 known_issues_zh，標題改為「在世丈夫之妻所生子的歸屬」，狀態維持 undeterminable。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.18.12-22.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "svayaṃyujyeta 為願望式，英譯「shall」；是否為義務未定，且梵文未寫「不嫁出的」條件而英譯括號有；寫成 require 偏強。",
+     "suggestion_zh": "改為 permission 或標 interpretive／強度 weak，並補條件「未被嫁出者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：依上下文（18.21–18.22 父應於初經前嫁女）讀為對未被嫁出者的許可。claim_type 改 permission、立場改 sexuality.marriage permit，principle 與 scope.conditions_zh 補上〔仍未被嫁出〕，願望式可讀為「應」的另一讀法寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.20.01-09.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "立場標為 family.obedience_parents:require（要求順從父母），但 20.1 'tyajet pitaram' 是要棄絕犯重過的父親，方向與概念都不符；另外 bhrūṇahanaṃ 在此譯為殺婆羅門、在 21.9 卻解作殺胎，同一詞兩處讀法不一致。",
+     "suggestion_zh": "移除 family.obedience_parents:require；改用 proposed:棄絕犯罪的父親 或 family.kin_priority 並以適當立場標示；bhrūṇahan 的歧義在 known_issues 與 21.9 對照說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "tyajet pitaraṃ 是棄絕父親，立場改為 proposed:棄絕犯重罪的親屬 require（附 concept_proposals）；known_issues 補 bhrūṇahan 在本條（英譯：殺有學問的婆羅門）與 21.9（殺胎）的兩種讀法，原則中保留原詞並附英譯證據。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.20.01-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association:require 不貼切：本條是對被棄絕者行斷水儀式，不是一般的交往規範；20.5「taṃ」依 Bühler 指奴僕（被觸者），中文「觸其身」易讀成觸被棄絕者。",
+     "suggestion_zh": "改用 proposed:對被棄絕者行斷水儀式；把「眾親屬觸其身」改為「觸該奴僕」或標示歧義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 community.association 改為 proposed:棄絕犯重罪的親屬 require；原則與 scope 的「觸其身」改為觸摸奴僕或傭工，並在 support 與 known_issues 註明 taṃ 只是代名詞、依英譯指奴僕。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.20.10-17.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 moderate，依據只是 upapātaka 的類別名；本句並未給出強弱分量。",
+     "suggestion_zh": "改為 unspecified，native_label 保留 upapātaka。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified；native_label 保留 upapātaka 並在 note_zh 說明它只是所適用的過失類別。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.21.01-11.q": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 21.11 的多個類別（殺牛者、學生破貞戒、過時未入門等）併成一句籠統的「列明較小罪」，stance 用 proposed 而沒有 life.killing_animals（殺牛）、sexuality.chastity（破貞戒）。",
+     "suggestion_zh": "拆成殺牛、破貞戒學生等數筆，或至少補上對應概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依清單規則拆分：殺牛者（t，life.killing_animals condemn）、破梵行戒的學生（u，sexuality.chastity require）、錯過入門時限者（v，proposed:按時受入門禮）各立一筆；q 只保留回指名單（apaṅktya）與讀法不確定的 brahmaghna、tanmātrakṛt，補英譯證據與讀法說明。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.21.01-11.r": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "21.7 'trīṇi prathamāny anirdeśyāni' 依 Bühler 是說前三種罪不可補贖（無法以補贖消除）。主張卻標 action_prohibition＋repair.atonement:prohibit，讀起來像『禁止行補贖』，方向反了；「不可指定補贖」亦含糊。",
+     "suggestion_zh": "改為描述性類型（如 constitutive_rule 或 other），原則寫成『前三類過失無補贖可救（anirdeśya）』；stance 不要用 prohibit；歸屬『anu／摩奴』的疑問留在 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "anirdeśya 依英譯是「不可補贖」，不是禁止補贖。類型改為 constitutive_rule，立場改為 repair.atonement exempt，原則改寫為「無法以補贖消除」並附英譯證據；anu／摩奴的歸屬疑問留在 known_issues，speaker 註明英譯歸於摩奴。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.21.12-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，原文沒有分量線索；原則同時包含『應離棄』與『他處離棄則失格』兩個方向，且原文直陳句卻標 interpretive。",
+     "suggestion_zh": "strength 改 unspecified；考慮拆為離棄義務與不當離棄失格兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified；把兩個方向拆開：a 只保留所列情形應離棄，新增 h「在其他情形離棄者失格」（直陳、explicit，強度 strong／patita，因為失格是原文給的分量）。a 的主祭者與老師配對依對應順序理解，仍標 interpretive，並在 support.note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.21.12-22.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "avṛtti 譯為『供養』是整理者的讀法；Bühler 譯為『不得不當對待』。主張標 explicit，但 known_issues 未提譯文差異。",
+     "suggestion_zh": "在 known_issues 註明譯文差異（improperly treated），狀態改為 reasonable_interpretation 或補 translation 層證據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則狀態改為 interpretive，interpretation_status 改為 reasonable_interpretation；補英譯證據（treated improperly），known_issues 說明 avṛtti 兩種讀法及取供養義的理由（標整理者推論）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.21.12-22.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "dāyaṃ na bhajeran 譯成『遺產』預設父母已死；原文只說不得分取其財產（dāya）。",
+     "suggestion_zh": "改為『不得分取其財產』並在 known_issues 說明時點不明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「遺產」改為「財產（dāya）」，標題同改；known_issues 說明本句未說父母生前或死後；補英譯證據。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.21.12-22.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是把『能救而不救』與傷害者同罪，標 ideal_or_exhortation＋generosity.helping:recommend 低估了強度；life.saving_life 才是貼切概念。『相當罪責』的比較語來自譯文括號，非原文。",
+     "suggestion_zh": "改用 life.saving_life 搭配 condemn／require；比較語標為 translation 層。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 life.saving_life require，類型改為 action_obligation。比較語不只來自英譯括號：原文以 ca 承接 21.17 的 doṣas tāvān，所以仍屬 primary_text 層 interpretive；已補 21.17 原文與英譯證據，並在 support.note_zh 說明省略成分的來源。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.22.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "『救得婆羅門性命』『財物受挫三度』『馬祭／讚火祭終了時沐浴』是並列的替代淨化途徑，不是對主張的例外。",
+     "suggestion_zh": "改放入 principle 的替代途徑或另列為 alternatives，不放 exceptions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "22.7–10 是以 vā 並列的替代淨化途徑，已由 exceptions 移入 principle，exceptions 清空。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "直接談到殺婆羅門卻只標 repair.atonement，漏了 life.killing_humans。",
+     "suggestion_zh": "補 life.killing_humans prohibit／condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補 life.killing_humans condemn（原文只規定補贖，不用 prohibit）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.22.13-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只標 repair.atonement，漏 life.killing_humans。",
+     "suggestion_zh": "補 life.killing_humans。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補 life.killing_humans condemn。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.22.13-24.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "22.18 只說殺牛同吠舍，22.19–21 的小動物未必適用相同的『三年梵行＋百牛一牛』；原文 'ca' 連接是否承接吠舍補贖有疑，卻寫成確定的同一補贖。",
+     "suggestion_zh": "主張標 contested／在 known_issues 寫明可能另有補贖；補 life.killing_animals 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues 寫明 22.18 明說同吠舍，22.19–21 只以 ca 相連、承接吠舍補贖是依英譯的讀法，也可能另有所指；principle 標〔依英譯〕。補 life.killing_humans、life.killing_animals condemn。未標 contested：沒有可另立的對立讀法主張，檢查器要求 contested 須連結 alternatives，故用 reasonable_interpretation 並把疑點寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.22.13-24.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "22.17 anātreyyāṃ caivam 的『同樣』所指不明（可能指首陀羅，也可能承接殺女子的規則），原文未明說附屬於首陀羅。",
+     "suggestion_zh": "在 known_issues 註明連接歧義，或另列一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "22.17 的 evam 承接對象不明，另立 clm.gautama.22.13-24.f（說明可能承接首陀羅或殺女子的一般規定）；c 只保留殺首陀羅，並比照 a 補 life.killing_humans condemn。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.22.25-36.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type 標 constitutive_rule 且原則是在描述原文字面（『記作 kiṃcit』），不是規範內容；Bühler 譯『nothing at all』與梵文 kiṃcit（少許）有出入，known_issues 未提。",
+     "suggestion_zh": "改為 action_obligation（給予少許）並標 contested；known_issues 註明 Bühler 的不同譯法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 action_obligation，原則改寫為「〔補贖是給予〕少許（kiṃcit）」；known_issues 註明英譯 nothing at all 的相反讀法並附英譯證據。未標 contested（理由同 22.13-24.b：無連結的對立主張），歧義寫在 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.22.25-36.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "只標 repair.atonement，漏掉直接談到的 sexuality.adultery。",
+     "suggestion_zh": "補 sexuality.adultery。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補 sexuality.adultery condemn（paradāra 是他人之妻）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "直接談到飲酒，卻只標 repair.atonement，漏 consumption.alcohol。",
+     "suggestion_zh": "補 consumption.alcohol。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補 consumption.alcohol condemn。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.01-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "直接談到的禁食（尿糞、駱駝、驢、家雞、家豬）未標 consumption.dietary_laws。",
+     "suggestion_zh": "補 consumption.dietary_laws。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補 consumption.dietary_laws condemn。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.13-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.caste:require 不貼切（原文是對通姦女子與男子的刑罰）；漏 sexuality.adultery。",
+     "suggestion_zh": "改標 sexuality.adultery 與 justice.capital_punishment。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文是 nihīnavarṇagamana（與較低種姓男子性交），「通姦」只是英譯的補充，所以不照建議改成 sexuality.adultery；social.caste 的立場方向需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.13-23.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "23.26『prākpañcanakhebhyaḥ』的譯法不通順，且吐出食酥油是另一條處置，放為例外不夠確切。",
+     "suggestion_zh": "重寫該句並說明回指不明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "23.26 是另一條處置，不是例外：已從 exceptions 移出，另立 clm.gautama.23.24-34.f，重寫為「若所吃的是先前禁食名單中列在五爪動物之前的禁物，應吐出並食酥油」，known_issues 說明回指不明、是否取代禁食也不明。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.24-34.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "直接談到辱罵、妄語、傷害，卻只標 repair.atonement。",
+     "suggestion_zh": "補 speech.harsh、speech.lying、life.harm_injury。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場最多 3 個，無法在一筆中同時補三個概念；依清單規則拆分：a 辱罵（speech.harsh，保留 23.28 例外）、g 妄語（speech.lying）、h 傷害（life.harm_injury），三筆都保留 repair.atonement require。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.24-34.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "manasāpi 的 api 是『連…也』，譯成『僅在心中』語氣偏弱／偏窄；Bühler 為 in his heart only。",
+     "suggestion_zh": "改為『即使只在心中』並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「即使只在心中、即使只關小事」，known_issues 說明 api 的語意與英譯 in his heart only；補英譯證據。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.23.24-34.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "漏 sexuality.misconduct／social.caste 等直接談到的概念；strength.native_label 標 kṛcchra 是補贖名，不是罪的分類。",
+     "suggestion_zh": "補立場；native_label 改 null 或寫補贖名於 note。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "補 sexuality.misconduct condemn；native_label 改為 null，kṛcchra 是補贖名，移到 note_zh。social.caste 的立場方向需要斟酌，未加（立場留待逐概念分析）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.24.01-12.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "24.6 是為 bhrūṇahatyā 規定的贖罪法（prāyaścittam），主張卻標 permission／permit、strength weak，並以「可」表述，弱化了原文的規定語氣；其「或」只在於與 24.10 等替代法並列。",
+     "suggestion_zh": "改為規定性表述（如 require），或在 known_issues 說明這是數種替代贖罪法之一。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "24.6 以 prāyaścittaṃ bhrūṇahatyāyāḥ 規定贖罪法，改為 action_obligation、三個立場改 require、強度改 unspecified，principle 去掉「可」；known_issues 註明本法是 24.7–12 數種替代法中的第一種。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.24.01-12.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「與馬祭終了的沐浴相等」（samam aśvamedhāvabhṛthena）是等值／比擬，不是做了會發生的後果。",
+     "suggestion_zh": "移到 principle 或 known_issues，作為對效力的比擬。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "samam aśvamedhāvabhṛthena 是效力的比擬，從 claimed_consequences 刪除，改寫進 principle。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.25.01-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/strength",
+     "severity": "minor",
+     "problem_zh": "25.6 的 aviśeṣāt（不加區分地通用）與「有人主張（eke）」的限定並存，principle 把「如不潔者」寫成「都應」，強度偏強。",
+     "suggestion_zh": "principle 保留 eke 的限定，interpretation_status 考慮 contested 或加註。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為「有些人（eke）認為……不分種類（aviśeṣāt）都是贖罪法」，去掉「凡…都應」；說話者標為 eke，known_issues 註明喬達摩只轉述。讀法本身無爭議，interpretation_status 維持 reasonable_interpretation；強度原已是 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.25.01-10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張列出的過失（欺詐、毀謗、違禁食、與首陀羅女子行淫、非女陰處行淫等）被當成儀式條件，stances 只有 atonement／purity，沒有任何一項過失本身的概念。",
+     "suggestion_zh": "可在 known_issues 註明只抽贖罪規則；或另標最直接的概念（如 speech.slander）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者第一個建議：known_issues 註明只抽贖罪規則，所列過失未另立禁止或譴責立場（清單項目多，只挑 speech.slander 會失衡）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.25.01-10.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support.status",
+     "severity": "minor",
+     "problem_zh": "25.8 無動詞（vyāhṛtayaḥ pañcasatyāntāḥ），「應誦」是補語，卻標 explicit／direct_textual_claim。",
+     "suggestion_zh": "改為 interpretive／reasonable_interpretation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "25.8 無動詞，principle 以〔應誦〕標出補語，support 改 interpretive，interpretation_status 改 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.25.01-10.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "known_issues 稱「本條未另使用 vā」，但原文 apo vācāmed 即 vā＋ācāmet，英譯亦作 Or。",
+     "suggestion_zh": "更正這句註記。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "apo vācāmed 確為 vā＋ācāmet，更正 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.26.01-13.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 的「行本章苦行期間」標 explicit，但 26.7 本身沒有此限定，是承接章節語境的解讀。",
+     "suggestion_zh": "scope 狀態改為 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 的「行本章苦行期間」承接 26.1 語境，狀態改 interpretive 並加說明。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.26.01-13.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope/stances",
+     "severity": "minor",
+     "problem_zh": "同 26.7：期間限定標 explicit 但原文未寫。另外 community.association 的定義是「親近善人、遠離惡人」，與「不與 anārya 交談」不完全對應。",
+     "suggestion_zh": "scope 改為 interpretive；概念改用 proposed 或保留並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 改 interpretive；community.association 的邊界是親近善人、遠離惡人，不對應 anārya，改為 community.outsiders（prohibit）。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.26.01-13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/scope",
+     "severity": "minor",
+     "problem_zh": "Yaudhā 為截短；原詞為 yaudhājaya 一類的歌名（英譯 Yaudhâgaya），且 26.9 的 japa 是低聲誦。scope 的期間限定標 explicit 但原文未寫。",
+     "suggestion_zh": "寫出完整歌名或註明；scope 改 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "歌名補全為 Yaudhājaya（英譯 Yaudhâgaya），known_issues 註明 -jape 可讀為 japa（低聲持誦）而英譯作 sing；scope 改 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.26.01-13.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support.status",
+     "severity": "minor",
+     "problem_zh": "26.13 etad evādityopasthānam 無動詞（「這就是對日神的禮敬」），「應」是補語，卻標 explicit。",
+     "suggestion_zh": "改為 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "26.13 無動詞，principle 以〔應〕標出補語並改 interpretive、讀法改 reasonable_interpretation；scope 期間限定一併改 interpretive。同型的 26.14-25.a（etā evājyāhutayaḥ）也照此修正。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.26.14-25.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/principle",
+     "severity": "minor",
+     "problem_zh": "此句描述完成三苦行的成就，沒有規範原則，屬於後果，按規範應併入苦行主張的 claimed_consequences。另外 snāto bhavati sarveṣu vedeṣu 譯為「已於一切吠陀完成沐浴禮」容易誤導，英譯作 perfect in all the Vedas（圓滿通曉）。",
+     "suggestion_zh": "改寫為「於一切吠陀成為 snāta（學成者）」，或併入 a/d/e 的後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "26.24 是行完三種苦行的成就，依規範併為後果：寫進三種苦行主張（26.01-13.a、26.14-25.d、26.14-25.e）的 claimed_consequences，snāta 改譯為「學成者」並註明字義與英譯；26.25 的「如此知曉者亦然」寫在該後果的 note_zh。原主張刪除。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.27.01-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "英譯與 known_issues 都指出「作為贖罪時剃髮」的限定，但 scope.conditions_zh 為 null，與 known_issues 不一致。",
+     "suggestion_zh": "在 conditions_zh 註明限定，或標 undetermined 並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope.conditions_zh 寫入「或限於作為誓戒／贖罪而行時」的可能限定，標 contested 並附英譯引文；known_issues 同步改寫。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.27.10-18.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「有人主張將次序反過來」（viparītam ekeṣām）是另一派的讀法，卻放在 explicit／direct_textual_claim 的 principle 內，與主張主體混在一起。",
+     "suggestion_zh": "principle 只寫主要次序，eke 的反向次序放 known_issues 或 alternatives。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 與 scope 只保留主要次序，viparītam ekeṣām 從證據中移除，eke 的反向次序寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.01-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "28.1–3 以 vā（或）並列數種選項（諸子分產、長子全取並扶養），原文用願望式 bhajeran，未必是無例外的義務；標為 action_obligation 且 stance 為 require 偏強。另外 dharmavṛddhi 其實是分產相對於不分的好處，單獨寫成 supernatural_reward 後果略失脈絡。",
+     "suggestion_zh": "改為 permission 或 constitutive_rule，stance 用 permit；後果註明是「分產（相對於不分）」使法增長。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第1條為願望式，第3條以 vā 另列長子全承，故改為 constitutive_rule＋property.inheritance permit；後果註明 dharmavṛddhi 是分產相對於不分產的好處，並補第3條引文。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.01-14.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「老」依英譯 old 而來；khora 一般解作跛足，與英譯不同，原文與譯文有出入未記。此方案亦只是 28.1–11 以「或」並列的方案之一，scope 未說明。",
+     "suggestion_zh": "known_issues_zh 註明 khora 的歧義；conditions_zh 寫明為並列方案之一。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "khora 依原文一般詞義改作「跛」，known_issues_zh 記英譯作 old；conditions_zh 寫明此分法與第3、9–10、11–12條以 vā 並列。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.01-14.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "28.13 英譯為「任何兄弟不得取十頭單蹄獸或奴隸」，譯成「單蹄獸及兩足者不適用十個一組」，意思變成「不適用規則」而非「不得取」，兩者不同。",
+     "suggestion_zh": "改寫為「不得取十頭單蹄獸或兩足者」，並在 known_issues 保留兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外改為「單蹄獸與兩足者不得〔以十頭為一組〕選取」；known_issues_zh 保留英譯讀法與「不適用十頭一組」讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.15-27.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.ancestors（祖先、宗族與傳宗接代）在引文中沒有字面依據；原文只說指定女兒並約定「後代為我」，未提祖先或宗族。概念對應偏過度。",
+     "suggestion_zh": "改用 family.parental_duties 或 proposed:承嗣女，或只保留較貼近的概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "family.ancestors 的界定包含「傳宗接代」；原文是無後的父親（anapatya）指定女兒並約定「後代是為我（asmadartham apatyam）」，正是為自己延續後嗣，有字面依據。family.parental_duties 談父母對子女的責任，反而不合。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.15-27.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同上，family.ancestors 缺乏字面依據。",
+     "suggestion_zh": "與 15-27.c 一致處理。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "同 15-27.c：承嗣女（putrikā）制度是為無子者取得後嗣，family.ancestors（含傳宗接代）貼切，保留。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.28-40.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "vaidya/avaidya 英譯為 learned/unlearned，指通曉（吠陀）學問與否。「有學者」在中文有學識之意，尚可。",
+     "suggestion_zh": "可寫作「有學問者（vaidya）」並附原詞。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「有學者／無學者」改為「通曉學問者（vaidya）／未通學問者（avaidya）」，標題、對象一併修改。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.28-40.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「無學者」在中文佛學語境指「阿羅漢（aśaikṣa）」，容易誤讀；此處 avaidya 是未受學問者。又「〔其所得財物〕」係依英譯 their acquisitions 補入，原文未言。stance property.ownership require 亦只是間接。",
+     "suggestion_zh": "改「未通學問者（avaidya）」；補入的受詞保留〔〕並在 known_issues 說明出於譯文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改「未通學問者（avaidya）」；〔其所得財物〕保留〔〕並在 known_issues_zh 註明出自英譯 their acquisitions；補英譯引文。property.ownership 保留：條文談共有人所得的分配。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.28-40.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "28.37 的意思是剎帝利女子之子與吠舍女子之子之間，準用「剎帝利女子之子與婆羅門女子之子」的分產關係；摘要寫成「準用與婆羅門女子之子共同分產的規則」，對象與比較關係不夠清楚。",
+     "suggestion_zh": "改為「剎帝利女子之子與吠舍女子之子之間，準用第35–36條（剎帝利女子之子與婆羅門女子之子）的關係」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為：剎帝利女子之子與吠舍女子之子之間，準用第35–36條（剎帝利女子之子與婆羅門女子之子）的關係；剎帝利父親所生者亦同。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.28-40.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.caste require 與主張內容（行為不義的同種姓之子不得繼承）不貼切，該條重點是行為，不是種姓制度本身。",
+     "suggestion_zh": "移除 social.caste，或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 social.caste，只保留 property.inheritance。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.41-53.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:生活扶養，但輸出沒有 concept_proposals 說明；清單中 family.kin_priority、generosity.helping 等較接近，未說明為何不用。",
+     "suggestion_zh": "補 concept_proposals，或改用現有概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "concept_proposals 原本就有（驗證者所說有誤）；補寫不用 generosity.helping（以非財物協助為主）與 family.kin_priority（談親疏優先）的理由，立場不變。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.41-53.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "avibhāga 是「不分割」的性質規定，Bühler 譯 shall not be divided；標 action_prohibition 加 property.ownership prohibit，把構成性規則寫成對人的禁止，且 stance 的方向難懂。",
+     "suggestion_zh": "改為 constitutive_rule；stance 改用 property.ownership/property.inheritance 的 define 或移除 prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "avibhāga 是財物性質的規定，改為 constitutive_rule；立場改為 property.inheritance exempt（分產的除外項目）。不用 define：依概念清單，define 只用於界定某德或某義務是什麼。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.41-53.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:家族女性不列分配 同樣沒有 concept_proposals；且與 justice.slavery 等概念的關係未說明。",
+     "suggestion_zh": "補 concept_proposals，或把 claim_type 改為 constitutive_rule。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "concept_proposals 原本就有，why_zh 已說明不等同奴隸或一般所有權（驗證者所說有誤）；依建議並與 41-53.d 一致，類型改為 constitutive_rule。proposed 概念與立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.41-53.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge 的字面依據是「通曉法」，而本條主旨是無明文時的裁決程序，justice.courts 更貼切。",
+     "suggestion_zh": "增加或改用 justice.courts。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第48–50條談的是無明文（anājñāte）時，什麼做法算合乎法：依至少十位有教養、善推理、無貪者的認可，或一位 śrotriya 的說法。這是判定法的來源，符合 meta.moral_knowledge；原文沒有訴訟、當事人或審判，justice.courts 不合。"
+     }
+    }
+   ]
+  },
+  "clm.gautama.28.41-53.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 「知法且專注持守法受到推重」其實是把後果（到達天界、勝過其他守法者）改寫成讚許，原文沒有出現讚許字樣，principle 與 consequence 重複；stance praise 是推論。",
+     "suggestion_zh": "principle 改為描述性轉述：「知法者因知識與專注持守，較一般守法者更能到達天界」，stance 以 praise 外加 known_issues 說明，或僅保留 consequence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為描述性轉述，不再寫「受到推重」，並說明本條只以天界果報表達肯定；後果改寫以免與 principle 重複；praise 保留並在 known_issues_zh 註明是推論。"
+     }
+    }
+   ]
+  }
+ }
+}

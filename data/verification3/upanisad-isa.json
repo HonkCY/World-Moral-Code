@@ -1,0 +1,304 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "upanisad-isa",
+ "claims": {
+  "clm.isa.01-03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "tyaktena bhuñjīthā 是祈使／祈願式，標 ideal_or_exhortation 可接受；但 stance mind.attachment discourage 在字面上沒有依據，原文未談執著。",
+     "suggestion_zh": "改用 proposed:捨離而受用，或不放概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 proposed:捨離而受用／recommend，附概念提案；不再把捨離直接對應執著。"
+     }
+    },
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "「皆由主所覆」是第 1 頌前半，與主張共用，可接受，但 vāsyam 的意思（覆蓋或居住）有爭議，卻標為 interpretive 而未註明。",
+     "suggestion_zh": "在 known_issues_zh 註明 vāsya 的讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues_zh 補記 vāsyam 的覆蓋／居住歧義，原有 interpretive 標記保留。"
+     }
+    }
+   ]
+  },
+  "clm.isa.01-03.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "原文「如此，行為不沾染人，別無他途」是對「如此」的說明；把它放入後果並標為 liberation_salvation，是將「業不沾染」加上解脫的類型。「別無他途」也被併入後果。",
+     "suggestion_zh": "後果類型改為 other，或將業不沾染寫在 principle 或 known_issues_zh；注明「別無他途」是排他條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果類型改為 other，僅保留「行為不沾染於人」；「別無他途」移到 scope.conditions_zh。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "population 標 all_people，但原文對象只是 nara（人），tvayi 又是單數對稱格，不能確定為普遍。",
+     "suggestion_zh": "population 留空，在 known_issues_zh 說明對象。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population 清空，scope.addressees_zh 改 null，註明 tvayi／nare 不能確定普遍對象。"
+     }
+    }
+   ]
+  },
+  "clm.isa.01-03.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此頌是描述性的後果陳述，但主張把它當 principle，stance 又設為 condemn，把描述寫成譴責。claim_type 為 other，卻同時有 condemn。",
+     "suggestion_zh": "principle 保留描述，後果放入 claimed_consequences（outcome_type karmic_rebirth），stance 若無字面依據可不放。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "抽取規範第 2 節明列行為後果為規範性內容，第 4.1 節容許描述後果用 other 與 condemn／discourage。ātmahan 的負面稱謂及死後盲暗支持此處的解讀性譴責；既已把後果完整寫在 principle，無須重複列入 claimed_consequences。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 只填被描述的對象，並非被命令者。",
+     "suggestion_zh": "改為 null，或說明是被描述者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope.addressees_zh 改 null，並註明 ātmahan 是被描述者而非明確受命者。"
+     }
+    }
+   ]
+  },
+  "clm.isa.04-08.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "第 6 頌是「見一切者，因此不再厭拒」，第 7 頌是「已見一體者無迷惑悲傷」，都是對知者的描述，沒有命令或勸勉。主張寫「是此處呈現的理想觀照」並標 recommend，把描述升格為規範。",
+     "suggestion_zh": "改為 reasonable_interpretation，stance 用 praise，或不抽取而在 screening 說明；principle 只寫「觀見者不厭拒、無迷惑悲傷」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「理想觀照」的勸勉式轉述，claim_type 改 other、stance 改 praise；保留 reasonable_interpretation，說明正面價值並非命令。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "此處 tato na vijugupsate 是第 6 頌觀照的結果，是否為「後果」與主張本身難以分開，兩者近乎重述。",
+     "suggestion_zh": "可併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將不厭拒及無迷惑悲傷一併納入 principle，清空 claimed_consequences，避免重複。"
+     }
+    }
+   ]
+  },
+  "clm.isa.09-14.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文只說「奉事 avidyā 者入盲暗」，是對後果的描述，沒有禁止或勸阻。stance discourage 是抽取者的解讀。",
+     "suggestion_zh": "改為 condemn 以外的描述性處理，或將 stance 降為 undetermined；principle 保持描述。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第 9 頌以盲暗或更深暗境描述奉事 avidyā的負面後果，符合抽取規範第 2 節的行為後果及第 4.1 節的 discourage 用法；不須有命令式才可抽取。現有 principle 保持描述，未寫成禁止；空立場或 undetermined 也不在本規範允許值內。"
+     }
+    }
+   ]
+  },
+  "clm.isa.09-14.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同上：只描述「樂於知者入更深暗境」，沒有勸阻。",
+     "suggestion_zh": "同上，且與 a 合併為同一頌的對句會更清楚。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第 9 頌以盲暗或更深暗境描述耽樂 vidyā的負面後果，符合抽取規範第 2 節的行為後果及第 4.1 節的 discourage 用法；不須有命令式才可抽取。現有 principle 保持描述，未寫成禁止；空立場或 undetermined 也不在本規範允許值內。兩半頌的行為與對象不同，依最小原則分列，不合併。"
+     }
+    }
+   ]
+  },
+  "clm.isa.09-14.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「知此二者並存的人，藉無知越死，藉知得不死」是描述。主張寫成「應將……合而知之」，加入了命令。",
+     "suggestion_zh": "principle 改為「知二者並存者越過死亡而得不死」，claim_type 與 stance 改為 praise，或標 contested。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為合知者及其成就的描述，刪除「應」；claim_type 改 other、stance 改 praise，保留解讀性標記。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "第 10 頌「藉知與藉無知所得各不相同」是智者之說，原文也沒有說是為什麼要合知的理由，將它當理由並標 appeal_to_authority 是捏造的因果連結。",
+     "suggestion_zh": "移除，或放入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空 justifications；智者所傳兩種所得各異只記在 known_issues_zh，不另補合知的因果理由。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「越過死亡、得不死」是知者的描述，與 principle 重複。",
+     "suggestion_zh": "併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將越過死亡、獲得不死併入 principle，補上整頌引文並清空 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.isa.09-14.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同 a：只描述奉事 asambhūti 者入暗境，並無勸阻。",
+     "suggestion_zh": "同 a。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第 12 頌以盲暗或更深暗境描述奉事 asambhūti的負面後果，符合抽取規範第 2 節的行為後果及第 4.1 節的 discourage 用法；不須有命令式才可抽取。現有 principle 保持描述，未寫成禁止；空立場或 undetermined 也不在本規範允許值內。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "Müller 譯「不是真正的因」與「不生」有出入，主張保留字面讀法，已標 interpretive，但 claim_type 為 other 同時又有 stance。",
+     "suggestion_zh": "stance 與 type 保持一致。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "只依梵文 asambhūti 保留「不生」的解讀，已有 interpretive 及術語未定義說明；other 與 discourage 並無規範上的互斥，無須因存在立場而改成義務類型。"
+     }
+    }
+   ]
+  },
+  "clm.isa.09-14.e": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同 b：描述句被轉為 discourage。",
+     "suggestion_zh": "同 b。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第 12 頌以盲暗或更深暗境描述耽樂 sambhūti的負面後果，符合抽取規範第 2 節的行為後果及第 4.1 節的 discourage 用法；不須有命令式才可抽取。現有 principle 保持描述，未寫成禁止；空立場或 undetermined 也不在本規範允許值內。"
+     }
+    }
+   ]
+  },
+  "clm.isa.09-14.f": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "第 14 頌是描述知者，不是命令；加入「應」是擴張。",
+     "suggestion_zh": "同 c。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為合知者及其成就的描述，刪除「應」；claim_type 改 other、stance 改 praise，保留解讀性標記。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "第 13 頌是「藉 sambhava 與 asambhava 所得各異」，並非 vināśa 的理由，且將其作為合知的理由是原文沒有的因果連結。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空 justifications；智者所傳兩種所得各異只記在 known_issues_zh，不另補合知的因果理由。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "與 principle 重複。",
+     "suggestion_zh": "併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將越過死亡、獲得不死併入 principle，補上整頌引文並清空 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.isa.15-18.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "第 17 頌是臨終祈願者對 kratu 的呼告，不是規範；抽成「記住已做之事」並標 recommend，是把祈禱中的自我呼喚當成勸勉。",
+     "suggestion_zh": "改為 screening partial 且不抽取，或降為 prayer_hymn 的描述性主張，並移除 recommend 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除本筆；本頌對 kratu 的憶念呼告，未明定人的行為規範或價值判斷；不將對象不明的祈禱語轉為自我勸告。"
+     }
+    }
+   ]
+  },
+  "clm.isa.15-18.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "祈願神引導通向財富並使罪惡遠離，是祈求，沒有行為指引。標 recommend 的立場「循善道遠離罪惡」是抽取者的轉述，原文是祈神。",
+     "suggestion_zh": "不抽取，或降低 stance 並明確說明只是祈禱。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留向神祈求的原意，claim_type 改 other、stance 改 praise。抽取規範第 7 節容許祈禱中的價值判斷；僅依善道與偏邪罪惡的褒貶，不推薦人的行為。"
+     }
+    }
+   ]
+  },
+  "clm.isa.15-18.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "vidhema 是祈願式，原句也只是祈禱者的獻禮意願。stance worship.devotion recommend 太強，且 voluntary_commitment 已涵蓋此意。",
+     "suggestion_zh": "若保留，立場應改為較弱的描述或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除本筆；vidhema 表達祈禱者獻敬禮之辭的祈願，沒有獨立行為指引或對此行為的價值判斷；不把儀式語意願擴成推薦或承諾。"
+     }
+    }
+   ]
+  }
+ }
+}

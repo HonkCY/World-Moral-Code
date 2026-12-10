@@ -11,7 +11,10 @@
      "severity": "minor",
      "problem_zh": "原文只用「אין ראוי」（不宜）與祈使語氣，沒有誡命標記也沒有後果；strength 標 moderate 是抽取者的判斷，並非文本給的分量。",
      "suggestion_zh": "改為 unspecified，note_zh 保留說明。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。本段只用「不宜」與祈使語氣，沒有稱為誡命、沒有後果，沒有給出分量的線索；strength 改為 unspecified，note 保留用語說明，並指向 known_issues_zh 中與 1:4–1:5 命令的關係。"
+     }
     }
    ]
   },
@@ -24,14 +27,20 @@
      "severity": "minor",
      "problem_zh": "「為了使類似的事不再發生」（כדי שלא יעשה כיוצא בו）原文是針對「為大事發怒」這個例外的目的，不是「不易怒」原則的理由；放在一般理由欄，會讀成不發怒的理由。",
      "suggestion_zh": "移入 exceptions[0] 的說明，或在 problem 欄註明它只支持例外。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。目的子句 כְּדֵי שֶׁלֹּא יֵעָשֶׂה כַּיּוֹצֵא בּוֹ פַּעַם אַחֶרֶת 接在「除非為值得發怒的大事」之後，說的是這種發怒的作用。已從 justifications 移除，併入 exceptions[0] 的陳述與證據，note 註明它不是不易怒的理由。"
+     }
     },
     {
      "field": "justifications[1]",
      "severity": "minor",
      "problem_zh": "「本句是賢者之命的說明」是結構說明，不是理由；kind 標 appeal_to_authority 並不精確。",
      "suggestion_zh": "刪除該理由，改寫入 known_issues_zh（賢者之命見 1.04.b）。",
-     "resolution": null
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "部分成立。原句寫成結構說明，已改寫為理由本身：「古代賢者命令人把品性調到中間的道路；本句是這項命令的一例」，結構依據留在 support.note_zh。不刪除：1:4 的五個舉例都以 כֵּיצַד 接在賢者之命之後，這項命令是它們共同的理由，抽取規範 §3.2 要求共同的理由寫進每一筆；同段 1.04.b 也以 appeal_to_authority 列出同一命令，kind 並無不精確。1.04.d–g 的同一筆理由一併改寫。"
+     }
     }
    ]
   },
@@ -44,7 +53,10 @@
      "severity": "minor",
      "problem_zh": "「לחיי שעה」直譯為「暫時（此世）生活」，譯作「眼前生活」容易讀成只顧眼前，語感偏離。",
      "suggestion_zh": "改為「維持當下生活」或保留希伯來詞並附直譯「為了暫時的生命」。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。לְחַיֵּי שָׁעָה 指暫時的此世生活，「眼前」容易讀成只顧眼前。principle 改為「此世生活」，note 保留字面「片刻的生命」並說明不是只顧眼前；立場備註同步修改。"
+     }
     }
    ]
   },
@@ -57,7 +69,10 @@
      "severity": "minor",
      "problem_zh": "property.usury 概念是「利息與放貸」，標 require 會讓讀者以為此段要求放利息；本句只說適當地借貸，並沒有談利息（抽取者自己的備註也這樣說）。",
      "suggestion_zh": "移除此立場，改用 generosity.helping，或提出新概念「借貸給需要者」。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。本句只說「適當地借貸給有需要的人」（וּמַלְוֶה כָּרָאוּי לְמִי שֶׁצָּרִיךְ），沒有談利息；在 property.usury 下標 require 會被讀成要求放利息，也會在利息議題上造成假衝突。已移除，改用 proposed:借貸給有需要的人（附 concept_proposals）。沒有採用 generosity.helping：它的定義是以非財物為主的協助，借貸是財物上的協助。"
+     }
     }
    ]
   },
@@ -70,14 +85,20 @@
      "severity": "minor",
      "problem_zh": "一筆合併了虔敬者的定義、謙卑的例子、古代虔敬者的做法與「超出律法要求」，內容較多，讀者難以單獨比對各部分。",
      "suggestion_zh": "可把古代虔敬者的做法（וחסידים הראשונים היו מטין……לפנים משורת הדין）另立一筆 exemplar／超義務主張。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。古代虔敬者的做法與「這是在法度界線之內」（לִפְנִים מִשּׁוּרַת הַדִּין）另立 clm.mt-deot.1.05.c（mode narrative_example，概念 proposed:超義務，native_label 用這個慣用語）；1.05.a 只保留虔敬者與智者的界定及謙卑的例子，known_issues_zh 依內容分到兩筆。"
+     }
     },
     {
      "field": "population",
      "severity": "minor",
      "problem_zh": "population.zh 寫「對自己要求格外嚴格的人」，tags 卻是 all_people，兩者不一致。",
      "suggestion_zh": "tags 改為較窄的對象（如自願加嚴者），或 zh 與 tags 一致。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。清單沒有「自願加嚴者」這類較窄的標籤（junzi 是儒家用語，不宜套用）。本段以「凡是……的人」界定虔敬者與智者，對任何人都適用，所以保留 all_people，把 population.zh 改為「任何人」並附原文說法，與標籤一致。"
+     }
     }
    ]
   },
@@ -90,9 +111,1046 @@
      "severity": "minor",
      "problem_zh": "原文「מביא טובה וברכה לעצמו」未說明是此世或來世的賞報，標 supernatural_reward 超出文本；所引創世記經文是神使應許臨到亞伯拉罕。",
      "suggestion_zh": "改用 unspecified 或 worldly_benefit/other 並在 note 說明未指明性質。",
-     "resolution": null
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "部分成立。原文確實沒說是此世或來世，已在 note 補明。outcome_type 保留 supernatural_reward：所引創世記 18:19「好讓主使……臨到亞伯拉罕」明說由主賜予，「超自然賞報」指賞報的來源，不等於來世；清單沒有 unspecified 這個後果類型，改成 worldly_benefit 會加上原文沒有的「此世」，other 則丟掉原文明示的神的作用。"
+     }
     }
    ]
-  }
+  },
+  "clm.mt-deot.2.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "第一條「智者用所教的品性醫治他們」是對策本身的重述，第二條「愚妄人藐視智慧」是對不就醫者的定性引文，都不是做了或不做會發生的後果。",
+     "suggestion_zh": "移入原則或 known_issues_zh；引箴言的話可放進原則作定性。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "箴 1:7 的定性語移入 known_issues_zh；「智者以所教品性醫治，直到使他們回到善道」是去找智者會發生的結果，不是對策的重述，保留為後果。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "所列例外是 2:3 的內容，不是本段原文對這條主張所設的例外；屬整理者的跨段連結。",
+     "suggestion_zh": "改寫進 known_issues_zh 並標明是整理者交叉參照。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去例外，改寫進 known_issues_zh 並標明是整理者交叉參照 2:3。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.mean 標 exempt 不貼切（文本是說驕傲不可守中道）；strength 標 strong 但無傳統分類名，文本只說 אסור。",
+     "suggestion_zh": "stances 可改只留 mind.pride 與 self.humility；strength 說明依據或標 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 self.mean exempt。強度不改：原文明用 אסור（禁止）這個律法用語，並引絕罰，strong 有文本依據。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「否認根本」與「在絕罰之下」多屬定性或判罰宣告，與後果混在一起。",
+     "suggestion_zh": "把定性語移入 known_issues_zh；絕罰可保留為後果並註明是賢者所說。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「否認根本」移入 known_issues_zh；絕罰保留為後果，敘述註明是賢者所說。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「如同拜偶像」是定性標籤，「他們的生活不算是生活」也是評價語，不是發生的後果；智慧、預言離開才是後果。",
+     "suggestion_zh": "將定性語移出 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「如同拜偶像」與「生活不是生活」移入 known_issues_zh；保留智慧、預言離開兩條後果。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "士師記 5:31 的引文是對義人的讚美譬喻，不是行為的後果。",
+     "suggestion_zh": "移入 known_issues_zh 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "士 5:31 讚語移出後果，寫進 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies 並無字面依據（原文只說受辱不還辱）。",
+     "suggestion_zh": "刪除該概念，或改用更貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 relationships.enemies。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同一節引文是讚美的比喻，不是後果。",
+     "suggestion_zh": "同上，移出 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "士 5:31 讚語移出後果，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.03.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同一節引文是讚美的比喻，不是後果。",
+     "suggestion_zh": "同上，移出 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "士 5:31 讚語移出後果，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "拉夫一生未說閒話是典範事例，文本並未把它當成「為什麼應該」的理由。",
+     "suggestion_zh": "改列為 known_issues_zh 或標明是典範敘述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拉夫的典範事例從理由移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「話多義少就是愚昧」是定性，不是後果。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「話多義少就是愚昧」連同傳 5:2 引文移入原則作定性，後果清空。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "標 strong 但文本只說 אסור，沒有傳統分類名或加重語。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文用 אסור（禁止）並說即使一句也禁止；אסור 是律法典籍的明確禁止用語，strong 有依據，不改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.outsiders 標 require 不貼切：原文是禁止欺瞞，連外邦人也不可，並非要求對外人如何。",
+     "suggestion_zh": "刪除，或改選與欺瞞對象相關的較貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 community.outsiders require；外邦人範圍保留在原則。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.2.07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "work.diligence require 與原文「減少營生」並列有張力；原文只禁「憂愁而荒廢工作」。",
+     "suggestion_zh": "把 work.diligence 的描述限於不荒廢工作，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 work.diligence（同時符合 v3.1 立場最多 3 個），於 known_issues_zh 說明「不荒廢工作」的原文。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.mean require 是整理者的歸類（known_issues 自己承認本段沒有「中道」一詞），屬概念對應過度。",
+     "suggestion_zh": "移除 self.mean，只留 monastic.asceticism prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.mean；本段無「中道」字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justifications[0]「經常禁食被歸入前述總則」只是重述「ובכלל הזה」的歸類，不是獨立理由；屬 4.1 第 2 類（重述或定性）。",
+     "suggestion_zh": "刪除，已寫入 principle；理由只留所羅門引文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述歸類的理由，只留所羅門引文。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.reputation condemn 用於 הַכָּבוֹד：概念邊界不明，對應偏寬。",
+     "suggestion_zh": "考慮 proposed:求榮／好名，或在 known_issues 註明對應偏寬。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 moderate，但文本沒有給分量線索（note 自己也寫「未說罪名或罰則」）；依規範應為 unspecified。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_acquisition require 方向不對：原文要求的是不「只」為聚財、而為身體所需，並未要求取得財富。",
+     "suggestion_zh": "改為 discourage 或移除，保留 mind.greed discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "property.wealth_acquisition 改 discourage（勸阻只為聚財而求財）。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "以「keitsad?（怎樣做到？）」帶出的結構說明被當成理由；它只是承上文的舉例，並非「為什麼應該」。",
+     "suggestion_zh": "刪除該 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 keitsad 結構說明的理由，改寫入 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "以「keitsad?（怎樣做到？）」帶出的結構說明被當成理由；它只是承上文的舉例，並非「為什麼應該」。",
+     "suggestion_zh": "刪除該 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 keitsad 結構說明的理由。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 moderate，但文本沒有給分量線索（note 自己也寫「未說罪名或罰則」）；依規範應為 unspecified。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.meat／alcohol prohibit 容易被讀成普遍禁止；原文只是對「肉身熱」者的醫療舉例（所羅門引文也是比喻）。",
+     "suggestion_zh": "stance 改 discourage，或移除 consumption.* 只留 health.body_care，並在 known_issues 強調僅限該體質。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "consumption.alcohol／meat 改 discourage，類型改 recommendation，known_issues 註明僅限「肉身熱」體質。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.3.02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.marital_relations prohibit 把「只為健康與延續後裔」的限制寫成禁止婚姻關係本身，方向誤導。",
+     "suggestion_zh": "改 discourage 或 proposed 概念；claim_type 宜為 ideal_or_exhortation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 sexuality.desire discourage＋sexuality.procreation recommend＋mind.sensual_pleasure discourage；類型改 ideal_or_exhortation。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees「男性」是由「排精」推出，原文僅用泛指的 הָאָדָם。",
+     "suggestion_zh": "改為「人」，在 known_issues 註明原文談排精。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "addressees 改為「人（הָאָדָם）」並說明依「排精」推為男性，support 改 interpretive；保留 men 標籤，因內容確指男性。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "以「keitsad?（怎樣做到？）」帶出的結構說明被當成理由；它只是承上文的舉例，並非「為什麼應該」。",
+     "suggestion_zh": "刪除該 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 keitsad 結構說明的理由。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「Before they are quite ripe, thy are like daggers to the body」說的是未熟的果實，並非「多吃」的後果；標為 if_violated 把兩件事接成因果。",
+     "suggestion_zh": "direction 改 unspecified，或移入 known_issues_zh 註明是另一句關於未熟果實的描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：未熟果實如刀劍是另一句描述；後果方向改 unspecified，加 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "原文只是描述「角豆始終不好」，沒有要求或勸告；claim_type recommendation 與立場 recommend 比原文強。",
+     "suggestion_zh": "改為描述性的陳述並以 discourage 為立場，或在 known_issues_zh 說明這是描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 recommend 改為 discourage，known_issues_zh 註明原文只是描述性評價；principle 本來就是描述句，維持。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「接近輕微腹瀉」比 'approximating to a relaxed condition'（腸道鬆弛）更強，易讀成腹瀉。",
+     "suggestion_zh": "改為「保持腸道通暢、略為鬆軟」。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "改為「略為偏向稀軟」，不寫腹瀉；但保留 שִׁלְשׁוּל 的字義說明，因為希伯來文確實比「通暢」更具體，不完全照建議改。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/interpretation_status",
+     "severity": "minor",
+     "problem_zh": "原文是描述性的原則（「只要……就不會生病」，並說明是『他們說』），抽取改寫成命令式「人要多運動……」；同時 interpretation_status 標 reasonable_interpretation 卻又 stance 都是直接陳述，前後不一致。",
+     "suggestion_zh": "principle 改成「據他們說，常運動、勤勞動、不吃到飽並保持腸道通暢的人不會生病」，speaker 反映引述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改寫為引述的描述性條件句，註明非祈使句；說話者原已標為引述，interpretation_status 維持 reasonable_interpretation（建議的讀法屬解讀）。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.15.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.healthy_foods 的定義是「蔬果、全穀等健康飲食」，本段只說「壞的食物」，沒有說哪些是好食物。",
+     "suggestion_zh": "改用 proposed 概念，或移除此立場，只留 consumption.moderation 之類確有字面依據者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說壞的食物，立場改為 health.disease_prevention recommend（後果是疾病）。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.15.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由只是重述原則（把「守舌」解釋為除所需外不說話），算不上「為什麼應該」；真正的依據是所引箴言，已在後果裡。",
+     "suggestion_zh": "移除此理由，改在 known_issues_zh 註明這是邁蒙尼德對箴言的解讀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除理由；在 known_issues_zh 註明「守舌」的意思是邁蒙尼德對箴言的解讀，箴言本身已在後果欄。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.meal_times 的定義是進食時間規範（如過午不食）；本句只是出浴後待身體平靜再吃，不屬於此概念。",
+     "suggestion_zh": "移除 consumption.meal_times，保留 health.body_care。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 consumption.meal_times，保留 health.body_care。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "「千人中有一人死於其他疾病，而〔那〕一千死於房事過多」語意不通。原文「אחד מאלף מת בשאר חולאים והאלף מרוב התשמיש」，Hyamson 譯為每一個死於他病者，就有一千個死於房事過多。",
+     "suggestion_zh": "改為「每有一人死於其他疾病，就有一千人死於房事過多」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「每有一人死於其他疾病，就有一千人死於房事過多」。"
+     }
+    },
+    {
+     "field": "claimed_consequences[3]",
+     "severity": "minor",
+     "problem_zh": "「在上述情況下，行房對他是一種醫治」是原文對該情況的定性（זה צריך לבעול ורפואה לו），不是遵行後果。",
+     "suggestion_zh": "改放 principle 或 scope.conditions_zh，或作為 permission 性質說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除該後果，把「這種情況下需要行房，行房對他是醫治」寫進原則並補原文引文。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文講 בעילה（行房）而未提婚姻或妻子；marital_relations 加 discourage 是概念不貼切，且 mind.temperance 是欲望節制，本段談的是身體健康。",
+     "suggestion_zh": "改用 sexuality.desire 或 proposed 概念，立場以 recommend 節制為宜；移除 mind.temperance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "marital_relations discourage 改為 proposed:房事的節度與時機 recommend（附 concept_proposals），移除 mind.temperance，保留 health.body_care。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本條是行房的時機規定，不是勸阻夫妻性生活；sexuality.marital_relations 加 discourage 與文意不合，原文也未限定婚姻。population 標 men 而原文為 אדם。",
+     "suggestion_zh": "改用較貼切的概念或 proposed；population 依原文用 all_people，並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場改為 proposed:房事的節度與時機 recommend。population 保留 men：本段主題是男性精液與男性生理徵象，在 known_issues_zh 說明原文用 אדם。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.19.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 4.19.b：marital_relations 加 discourage 不貼切；population 標 men 而原文為 אדם。",
+     "suggestion_zh": "改用較貼切的概念或 proposed；population 依原文。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場同 4.19.b 修正；population 保留 men，理由同 4.19.b，已在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「ושינוי וסת תחלת חלי」是格言式附句（Hyamson 加引號），原文沒有把它連到「這些做法只適合健康者」；寫成理由並標 appeal_to_consequence 是文本沒有的因果連結。",
+     "suggestion_zh": "移出 justifications，改寫進 known_issues_zh 說明此句與本主張的關係不明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "格言附句移出 justifications，寫進 known_issues_zh 並說明它與本主張的關係不明。"
+     }
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 sick，但本主張的對象是「本章做法只適合健康者」，病人只是被導向別的調養。",
+     "suggestion_zh": "改標健康者／all_people，並在 zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population 改為 all_people＋sick，zh 分別說明健康者與病人。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.4.23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:居住地的選擇，但批次的 concept_proposals 缺少 label_zh、domain、definition_zh、why_zh。",
+     "suggestion_zh": "補上 concept_proposals，或改用現有概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "該主張本身已附完整的 concept_proposals（label_zh、domain、definition_zh、why_zh 都有），check-batch 也通過；不需修改。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.sensual_pleasure condemn 是從「吃喝如節期」讀入的；原文談的是貪吃暴食，概念對應偏過度。",
+     "suggestion_zh": "改用 consumption.moderation 加 consumption.gluttony（若有），或只留 moderation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 mind.sensual_pleasure；清單沒有暴食概念，只留 consumption.moderation require。 刪除後只剩 require，claim_type 隨之由 action_prohibition 改為 action_obligation，以符合檢查器。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「滿是嘔吐污穢的桌席」是 5:1 引經文的比喻；stances 加 consumption.moderation require 是從 5:1 讀入，原文本句只說不坐這類桌席。",
+     "suggestion_zh": "移除 consumption.moderation，並在 known_issues 保留與 5:1 的呼應。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 consumption.moderation，只留 community.association prohibit；與 5:1 的呼應已在 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.03.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "worship.divine_name 標 require，方向錯：原文是「褻瀆了名」（חִלֵּל אֶת הַשֵּׁם），是譴責，不是要求。",
+     "suggestion_zh": "改為 prohibit 或 condemn（例如 worship.divine_name 的 profane 類立場，或 condemn）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 改為 condemn：原文說在無學識者面前喝醉是褻瀆神名（חִלֵּל אֶת הַשֵּׁם），是譴責。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本沒有給出分量標籤（只說「罪人」「可鄙」）。",
+     "suggestion_zh": "改為 unspecified，或在 note_zh 說明依據。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文自己給了分量標籤：稱喝醉者為罪人（חוֹטֵא），並把在無學識者面前喝醉定為褻瀆神名，屬於規範所說「嚴重的罪」；strength.note_zh 已寫明依據，維持 strong。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.hygiene 是從實用角度推的；原文沒有說明不用右手的理由，也沒說與衛生有關。",
+     "suggestion_zh": "改用 proposed 概念或 social.etiquette，並保留 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "health.hygiene 改為 social.etiquette prohibit（本段以端莊 צְנִיעוּת 為框架，與 5.06.e 一致）；known_issues 保留「原文沒有說明理由」。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.07.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification 只是下面喪家一例的理由（「他正心慌意亂」），被放成整條「有益且會被聽從才說」的理由；原文沒有為總原則另給理由。",
+     "suggestion_zh": "移到 scope.conditions 的例子說明，或註明只適用該例。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 justifications，把「因為他心慌意亂」移進 scope.conditions_zh 的喪家一例，並補引文。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "把愚人的做法與詛咒、祝福經文都放進後果；愚人的次序多為對比描述，且「sexuality.marriage recommend」超出原文（原文只談先後次序，不是勸人結婚）；strength 標 moderate 也無文本依據（僅稱「明理者之道」）。",
+     "suggestion_zh": "stances 改為只保留 work.livelihood，或把婚姻改為 proposed 次序概念；strength 改 unspecified／weak；愚人做法移入 known_issues 或標為對比。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "移除 sexuality.marriage（原文談次序，非勸婚）；強度改 weak；愚人的相反次序改列 known_issues。保留詛咒經文的解釋為後果，因原文明說「以致你的道路不得亨通」（כְּדֵי שֶׁלֹּא תַּצְלִיחַ），是明確的因果陳述；祝福經文仍標 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果「成為眾人的負擔」只是重述原則中「而成為眾人負擔」，屬 4.1 所說重述主張的假後果。",
+     "suggestion_zh": "刪除該後果，或把「成為負擔」只留在 principle／conditions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的「成為眾人負擔」後果，此意保留在 principle。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.13.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "此句與 5.13 其他句同為對學者品行的描述（「他不應侵入同伴的行業」），卻標 action_prohibition；property.fraud 概念過度——侵入他人行業不是詐欺。",
+     "suggestion_zh": "改為 virtue_or_character（或與同段一致），概念改用 proposed:不侵奪同行生計。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 virtue_or_character，與同段一致；property.fraud 改為 property.fair_trade praise（補丁格式無法攜帶 concept_proposals，故未用 proposed:），並在 known_issues 註明概念不完全貼切。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.5.13.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 與 speech.promises praise 對應偏弱：異讀講的是不在律法未要求處自我約束，並非慎言，亦非讚美守諾。",
+     "suggestion_zh": "去掉 speech.restraint，改用 proposed 或少放一個概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "移除 speech.restraint。保留 speech.promises，因原文目的句「כְּדֵי שֶׁיַּעֲמֹד בְּדִבּוּרוֹ וְלֹא יְשַׁנֵּהוּ」直接談信守言詞。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "遷居、獨居、入山洞荒野是原文依序遞進的處置（「若所有地方皆惡則獨居」「若惡人不容則入荒野」），寫成「例外」稍弱化了其作為正面指示的性質；第二項例外也未寫出獨居的規範性（יֵשֵׁב לְבַדּוֹ）。",
+     "suggestion_zh": "可在 principle 或 known_issues_zh 註明這是依情況遞進的指示，或把獨居／離去明確寫成要求。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：獨居、出往荒野是依處境遞進的正面指示，已由 exceptions 移入 principle 與 scope.conditions_zh，exceptions 清空，known_issues_zh 註明三層遞進。原第一項例外其實已寫「應獨自居住」，該小點不成立，但整體已改寫。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是重述後果「在來世沒有分」，並未陳述所責備的行為本身；與 claimed_consequences 完全重複。",
+     "suggestion_zh": "principle 改為「藉同伴的屈辱使自己受尊榮是被譴責的行為」，後果保留在 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：principle 改為「藉同伴的屈辱為自己求取尊榮，是受譴責的行為」，並註明原文以後果句表達譴責；「來世沒有分」只留在 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不受鞭刑」是對刑罰的限定，不是行為會「發生」的後果；以 if_violated 後果呈現略有誤導。",
+     "suggestion_zh": "改放 known_issues_zh 或以 legal_penalty 標明「不處鞭刑」並說明是法律層面的限定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「不處鞭刑」是刑罰限定，不是違反後發生的事；已從 claimed_consequences 移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只說「אֵינוֹ רַשַּׁאי」（不被允許），未給出罪名或輕重；strength 標 strong 是推測。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文只說 אֵינוֹ רַשַּׁאי，未給輕重；strength 改為 unspecified，note_zh 說明。principle 措辭同時理順。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只說「不被允許」，未給輕重；strong 非文本所給。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：同 6.05.b，strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "例外的引文全取自 6.09，而 6.06 本身沒有這項豁免；且與 clm.mt-deot.6.09.a 重複。「不予勸誡是虔敬」是讚許而非嚴格的豁免。",
+     "suggestion_zh": "保留於 6.09.a，6.06.a 以 known_issues_zh 互指，或在 exceptions 中說明是依 6.09。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "部分成立：依規範 3.4，例外歸入它所限制的主張，且 6.09「妥拉所責備的只是懷恨」確實限制了 6.06 的告知要求，所以保留例外與 6.09 的分段；已在例外中標明出自 6.09、屬讚許語氣（note_zh 說明豁免是推論），補上該句引文，並在 known_issues_zh 與 clm.mt-deot.6.09.a 互指。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「指出他以惡行得罪自己」有歧義：原文 שֶׁהוּא חוֹטֵא עַל עַצְמוֹ（Hyamson: wronging himself）是指對方傷害他自己，而 6.06 的「得罪自己」是得罪我，讀者易誤解為得罪勸誡者。",
+     "suggestion_zh": "改為「指出他的惡行是在傷害他自己」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：改為「讓他知道他是以自己的惡行害了自己（對自己犯罪）」，避免誤讀為得罪勸誡者；「對自己的過犯」也改為「對勸誡者本人的過犯」。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「能阻止而不阻止者要為他人的罪負責」本身是獨立的規範性主張（有能力即有義務制止），與勸誡義務放在同一筆，且被歸為 moral_evaluation 後果。",
+     "suggestion_zh": "可另立一筆，或在 principle 中明確納入。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：末句用的是「制止」（לִמְחוֹת），對象是所有能制止者，是獨立的罪責歸屬原則；另立 clm.mt-deot.6.07.b，6.07.a 移除該後果並在 known_issues_zh 互指。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆含括：初次勸誡不可嚴厲、不可羞辱以色列人（尤其當眾）、不可叫人難堪的名字、不可談令他羞恥之事，彼此可獨立成條。",
+     "suggestion_zh": "視情況拆分，至少把「勸誡時不可嚴厲致其羞愧」與「一般不可羞辱同伴」分開。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：把「勸誡之初不可言語嚴厲致人羞愧」拆為 clm.mt-deot.6.08.b；6.08.a 保留一般的羞辱禁令。當眾難堪、不叫羞名、不講令人羞愧之事是原文以「因此」（לְפִיכָךְ）推出的同一原則的具體做法，不再細拆。對神之事的例外兩筆都適用，各自列入。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不受鞭刑，但這仍是大罪」中「大罪」是定性標籤，「不受鞭刑」是刑罰限定，皆非後果。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「不受鞭刑、仍是大罪」移入 principle（定性），known_issues_zh 說明不列為後果；後果只留「當眾使人蒙羞者在來世沒有分」。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "原文直接說「הֲרֵי זוֹ מִדַּת חֲסִידוּת」，應為 direct_textual_claim；標 reasonable_interpretation 偏低。",
+     "suggestion_zh": "改為 direct_textual_claim。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文直說 הֲרֵי זוֹ מִדַּת חֲסִידוּת；interpretation_status 改為 direct_textual_claim，principle 與 scope 的 support 改為 explicit。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.6.10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "「與孤寡立約、他們呼求必蒙垂聽」是文本宣稱的神的回應，更接近後果／理由，而非讀者可辨的神學前提。",
+     "suggestion_zh": "改列為 claimed_consequences（unspecified）或 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「神與孤寡立約、因暴行呼求必蒙應允」是文本宣稱的神的回應，由 assumptions 移到 claimed_consequences（other，if_violated），註明原文未說應允的內容。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.7.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「其後緊接『不可袖手旁觀鄰人的血』」只是經文排序的說明，Doeg 是示例，兩者都不是『為什麼應當』的理由。",
+     "suggestion_zh": "改入 known_issues_zh 或標為示例，後果已有『致死許多人』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "經文排序（緊接「不可袖手旁觀鄰人的血」）與多益之例是經文依據與示例，不是理由；移到 known_issues_zh，justifications 清空。致死的後果保留。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.7.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本段未給條文層級的強度（無罪名分類），『strong』是抽取者的判斷。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本段無罪名分類，嚴重程度是比較的內容本身；強度改 unspecified 並附說明。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『三罪今世受罰、來世無分』是比較的前提／參照，不是惡言為何不可的理由。",
+     "suggestion_zh": "改入 known_issues_zh 或說明為比較基準。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "三罪「今世受罰、來世無分」改為比較基準寫入 principle，刪除該理由；known_issues_zh 註明原文沒有直接說惡言者來世無分。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.7.04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "玩笑與佯裝無知是兩種情形合在一筆；希伯來原文對『佯裝無知』只說『同樣是說惡言』，並無『受譴責』字樣，所有『explicit』的譴責主要來自玩笑一例（所羅門引文）與譯文『equally reprehensible』。",
+     "suggestion_zh": "可拆成兩筆，或將佯裝無知部分降為 translation／interpretive 並於 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：7.04.c 只留玩笑一種（譴責依所羅門箴言，explicit）；佯裝不知另立 clm.mt-deot.7.04.d，principle 改 interpretive，註明希伯來文只有「וְכֵן」、「equally reprehensible」是英譯措辭。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.7.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "本段末句『曠野先祖的判決只因惡言而定』是文本對惡言嚴重性的陳述，抽取者僅放在 known_issues_zh。",
+     "suggestion_zh": "可加入 claimed_consequences（unspecified，worldly/divine 後果），並說明不推廣為對接近者的刑罰。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "曠野先祖的判決是惡言這個罪本身的歷史後果；本主張的原則是不可住近、同坐、聽慣說惡言者，原文沒有把判決連到這個行為。放進 claimed_consequences 會造出原文沒說的因果連結（規範 4.1 第 2 類）；現有 known_issues_zh 已記錄並說明不泛化。"
+     }
+    }
+   ]
+  },
+  "clm.mt-deot.7.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『人宜（ראוי）對世間諸事寬容』是理想性勸勉，被寫成理由的一部分；『報復乃極壞品性』也只放在 known_issues_zh。",
+     "suggestion_zh": "將寬容勸勉另立 ideal_or_exhortation 主張，或在 principle 提及其為極壞品性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只留「世間諸事對明理者是虛空，不值得報復」；「人宜寬容」的勸勉移出，另立 clm.mt-deot.7.07.b（ideal_or_exhortation）；「雖不受鞭刑卻是極壞的品性」寫入 principle 並加引文。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "mt-deot.7.07",
+    "what_zh": "『人應當對世間諸事寬容、不計較』的理想性勸勉（ra'ui le-adam lihyot ma'avir al midotav），目前只被併入報復主張的理由。",
+    "quote": "אֶלָּא רָאוּי לוֹ לָאָדָם לִהְיוֹת מַעֲבִיר עַל מִדּוֹתָיו עַל כָּל דִּבְרֵי הָעוֹלָם",
+    "batch": "mt-deot.b009"
+   }
+  ]
  }
 }

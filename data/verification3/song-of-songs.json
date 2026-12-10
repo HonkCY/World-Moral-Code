@@ -1,0 +1,166 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "song-of-songs",
+ "claims": {
+  "clm.song-of-songs.02.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文是女子以誓言對眾女子的囑咐（הִשְׁבַּעְתִּי），用 action_prohibition 與 prohibit 並可接受，但作者自標 contested 與「強度未明」之間，禁止的分量偏強；也可能是描述性的誓願請求。",
+     "suggestion_zh": "類型可改 ideal_or_exhortation，立場用 discourage，或在 known_issues_zh 說明這是誓言形式的請求。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "誓言中的 אִם־תָּעִירוּ／וְאִם־תְּעֹרְרוּ 表達不得喚醒的囑咐，保留禁止型態；contested 涉及愛情或所愛者的指涉，unspecified 涉及傳統分量，兩者不取消否定囑咐。既有範圍及人物發言標記已限制其適用。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文「by the roes… hinds」所構成的誓言形式（以羚羊、母鹿為誓）未表達；「願意」的主詞（愛情）已列為爭議。",
+     "suggestion_zh": "在 known_issues_zh 提一句誓言格式，與 worship/speech.oaths 無關也要說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依希伯來文補記以羚羊或田野母鹿為誓的形式；未據此新增起誓規則。"
+     }
+    }
+   ]
+  },
+  "clm.song-of-songs.03.01-05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 2:7：禁止型態偏強，原文是誓言囑咐。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本句與 2:7 同樣以誓言形式囑咐勿喚醒，action_prohibition／prohibit 可忠實表達局部禁令；範圍未推廣，強度仍為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.song-of-songs.04.08-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "4:10 是男子讚美對方愛撫比酒更美，是情詩的讚詞，並非原文真的在排列價值高下；value_ranking／rank 容易被讀成倫理上的價值排序。",
+     "suggestion_zh": "改為 virtue_or_character 或 other 加 praise，或在 known_issues_zh 註明這只是修辭性比較。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "מַה־טֹּבוּ דֹדַיִךְ מִיַּיִן 直接比較愛撫與酒的美好程度，符合規範允許的價值判斷與真正比較高下；既有註記已限制為情愛比較，不引申飲酒規則。"
+     }
+    },
+    {
+     "field": "strength/speech_act",
+     "severity": "minor",
+     "problem_zh": "這是讚歎，不是規範，是否值得抽成主張可商榷（篩選本身標為 partial）。",
+     "suggestion_zh": "保留亦可，但降低類型強度。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "規範允許抽取詩歌中的價值判斷；本筆有明確優劣比較，且 strength 已為 unspecified，speech_act 已為人物發言，無需再降低。"
+     }
+    }
+   ]
+  },
+  "clm.song-of-songs.08.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 2:7。此段引文與前兩段略異（מַה־תָּעִירוּ，無「以羚羊為誓」），中文轉述一致但未註明差異。",
+     "suggestion_zh": "known_issues_zh 註明 8:4 省略以羚羊為誓，且動詞形式有別。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補明無羚羊或母鹿誓式及 מַה 反問差異；反問承接鄭重囑咐，仍表達勿喚醒，保留局部禁止分類。"
+     }
+    }
+   ]
+  },
+  "clm.song-of-songs.08.01-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「כִּי」引出的 8:6 後半，原文是說愛情強如死亡，是否作為請求的理由是合理解讀，但標 explicit 偏強；kind 標 analogy 也是比喻性描述，非理由類型。",
+     "suggestion_zh": "support 改 interpretive，或 kind 用 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由支持改為 interpretive，以反映 קִנְאָה 的選讀；כִּי 仍支持理由關係，比擬死亡與陰間符合 analogy，故保留該類型。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「眾水不能熄滅愛情」（8:7a）是另一句，沒有「因為」連接，把它列為同一請求的理由超出原文結構。",
+     "suggestion_zh": "改為 interpretive，或移到 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除第二個理由，將眾水與江河的愛情意象記入 known_issues_zh，避免未明示的理由連結。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "個人請求用 recommend 偏強，原文只是女子向對方的請求。",
+     "suggestion_zh": "改為 praise 或用 other。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.song-of-songs.08.01-07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文只說這樣的人必遭鄙視（בוז יבוזו），是描述後果或評價；condemn 與 virtue_or_character 可接受，但作者自己在 known_issues_zh 也說鄙視是評價而非後果，讀法本身有爭議（以財換愛？為愛付出？）。",
+     "suggestion_zh": "可保留 contested，並補另一讀法（愛不可買賣）作為 alternatives，或把 interpretation_status 與 support 一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依建議統一原則與範圍支持為 contested；既有註記已列「為愛付出」另一讀法，不把「愛不可買賣」另拆為重複主張。"
+     }
+    },
+    {
+     "field": "principle/support",
+     "severity": "minor",
+     "problem_zh": "principle 與 scope 標 interpretive，但 interpretation_status 是 contested，內部層級不一致。",
+     "suggestion_zh": "統一為 contested。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle.support 與 scope.support 均改為 contested，與整筆解讀狀態一致。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "song-of-songs.08.08-14",
+    "what_zh": "8:8–9 兄弟對小妹的處置（若是牆就加築銀塔，若是門就用香柏木板圍住）可視為對少女貞潔與保護的規範性意見，被整段標為 no。至少應列為 partial 並說明。",
+    "quote": "אִם־חוֹמָ֣ה הִ֔יא נִבְנֶ֥ה עָלֶ֖יהָ טִ֣ירַת כָּ֑סֶף וְאִם־דֶּ֣לֶת הִ֔יא נָצ֥וּר עָלֶ֖יהָ ל֥וּחַ אָֽרֶז׃",
+    "batch": "song-of-songs.b001"
+   },
+   {
+    "segment_id": "song-of-songs.04.08-16",
+    "what_zh": "4:12「關鎖的園、封閉的泉」若為貞潔意象，作者只在 known_issues 提及；至少應在篩選說明。",
+    "quote": "גַּ֥ן ׀ נָע֖וּל אֲחֹתִ֣י כַלָּ֑ה גַּ֥ל נָע֖וּל מַעְיָ֥ן חָתֽוּם׃",
+    "batch": "song-of-songs.b001"
+   }
+  ]
+ }
+}

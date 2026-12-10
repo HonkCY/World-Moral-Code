@@ -1,0 +1,966 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "zhongyong",
+ "claims": {
+  "clm.zhongyong.01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「戒慎恐懼」於不睹不聞處，與慎獨同屬自我省察，僅用 self.cultivation 較寬。",
+     "suggestion_zh": "可加 self.self_examination 或改用之。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "並列 self.self_examination praise，保留 self.cultivation。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "慎其獨屬自省，self.cultivation 過寬。",
+     "suggestion_zh": "改為 self.self_examination 或並列。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "並列 self.self_examination praise。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.01.e": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "說話者標為「子思（傳統所歸作者）」或「孔子」，但這筆是朱熹注釋的讀法，說話者應是朱熹，mode 標 commentary 卻掛子思。",
+     "suggestion_zh": "speaker_zh 改「朱熹（《中庸章句》注）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為朱熹（《中庸章句》注）。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.01.f": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "說話者標為「子思（傳統所歸作者）」或「孔子」，但這筆是朱熹注釋的讀法，說話者應是朱熹。",
+     "suggestion_zh": "speaker_zh 改為朱熹。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為朱熹。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 與「遏人欲於將萌」不甚相符；justifications[1] 是對「獨」的說明而非「為何應當」。",
+     "suggestion_zh": "改用 self.self_examination；第二條理由併入 known_issues 或標為解釋。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "加 self.self_examination；保留 mind.temperance（「遏人欲」即節制欲望）；第二條理由說明隱微之處最顯，是要「尤加謹」的理由，保留。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.01.g": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "說話者標為「子思（傳統所歸作者）」或「孔子」，但這筆是朱熹注釋的讀法，說話者應是朱熹。",
+     "suggestion_zh": "speaker_zh 改為朱熹。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為朱熹。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "第一個 stance 對「戒懼→致中、謹獨→致和」的工夫論用 define，recommend 才貼近；後果與理由混有朱注的形上前提。",
+     "suggestion_zh": "stances 調整；「天地萬物本吾一體」可列 assumptions（metaphysical）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "self.mean 改 recommend；「天地萬物本吾一體」移到 assumptions（metaphysical）。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文同時貶斥小人「反中庸」「無忌憚」，只標 praise，缺少對小人一側的 condemn。",
+     "suggestion_zh": "加一個 self.mean condemn，或另立小人無忌憚為一筆。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不對 self.mean 同時標 praise 與 condemn（相互矛盾）；在 known_issues 註明對小人一側的貶抑，轉述本已包含。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「人莫不飲食也，鮮能知味也」是類比，不是「為何應當」的理由。",
+     "suggestion_zh": "改為 known_issues 說明類比，或標為 analogy 類理由並註明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "理由已標 kind analogy，並有 note 說明是整理者讀為比喻；analogy 是規範允許的理由類型。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.secrets（守密與揭露）與「隱惡揚善」的對象（人言之善惡）不貼切。",
+     "suggestion_zh": "考慮 speech.gentle 或 speech.admonish，或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speech.secrets 改為 relationships.benevolence praise 與 governance.ruler_virtue praise。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.06.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "說話者標為「子思（傳統所歸作者）」或「孔子」，但這筆是朱熹注釋的讀法，說話者應是朱熹（此處標孔子）。",
+     "suggestion_zh": "speaker_zh 改為朱熹。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為朱熹；立場同步改為 governance.ruler_virtue、knowledge.inquiry。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "文本語氣是批評「自稱有智而不能守中庸」，stance 用 recommend 方向偏弱；原則句末的〔整理者讀為…〕混入解讀。",
+     "suggestion_zh": "改 condemn 或 discourage 相應概念，並把解讀移到 known_issues。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "解讀從原則句移到 known_issues；stance 保留 self.mean recommend，因被批評的是「不能守」而非中庸，對 self.mean 標 condemn 會反轉意思。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "known_issues 自承排序是難度而非價值，但仍標 value_ranking 與 rank 立場。",
+     "suggestion_zh": "改為 virtue_or_character 加 self.mean praise／define，或註明難度排序。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 virtue_or_character，立場 self.mean praise。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫子路，但答語『君子居之』泛指君子；10.b–e 同。",
+     "suggestion_zh": "addressees 寫「君子（答子路問強）」，推廣程度寫入 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "10.a–e 的 addressees 改為「君子（答子路問強）」，推廣程度寫入 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.10.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity（言行一致）與「不變所守」不甚相符。",
+     "suggestion_zh": "改用 self.diligence 或 proposed。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "self.diligence（精進不放逸）與「不變塞焉」（顯達後不改所守）更不合；self.integrity（表裡如一）是清單中最接近者。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用了 proposed 概念，但輸出缺少 concept_proposals 說明（label_zh、domain、definition_zh、why_zh）。",
+     "suggestion_zh": "補 concept_proposals。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "該主張已帶 concept_proposals（label_zh、domain、definition_zh、why_zh 俱全）。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.11.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "major",
+     "problem_zh": "說話者標為「子思（傳統所歸作者）」或「孔子」，但這筆是朱熹注釋的讀法，說話者應是朱熹（此處標孔子）。",
+     "suggestion_zh": "speaker_zh 改為朱熹。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為朱熹。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念無 concept_proposals；self.mean recommend 未有引文支撐。",
+     "suggestion_zh": "補 concept_proposals，或移除第二個 stance。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "concept_proposals 已存在；self.mean recommend 有引文支撐（「行之過而不用其中」）。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.punishment define 把「改而止」歸為刑罰概念，原文與朱注都只說治人，未說刑罰。",
+     "suggestion_zh": "改用 governance.ruler_virtue 單一立場，或標 proposed 概念「教化與治人」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 justice.punishment，只保留 governance.ruler_virtue define；原文與朱注皆未言刑罰。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.13.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由「以自己不願承受為準」只是原句「施諸己而不願」的重述，文本沒有另外給理由，且引文與 principle 相同。",
+     "suggestion_zh": "刪除此理由，改為空陣列。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只是原句重述，改為空陣列。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.13.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「君子胡不慥慥爾」是反問收束語，不是「為什麼應當」的理由，已在 principle 中處理。",
+     "suggestion_zh": "刪除此理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "反問收束語不是獨立理由，已刪。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「行富貴之所當行」中的「所當行」出自朱注（「為其所當為」），原文只有「行乎富貴」；principle 標 explicit 而混入注釋讀法。",
+     "suggestion_zh": "去掉「之所當行」，改為「於富貴處境中行事」，或以〔〕標明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「之所當行」出自朱注，改為「在富貴中行事」。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.14.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「射有似乎君子」是比喻本身，也是 principle 的一部分，不是獨立理由。",
+     "suggestion_zh": "刪除此理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "比喻本身即 principle，刪去理由。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此句是比喻式直接教導，並非引詩；mode 標 verse_maxim 不準。另 principle 只陳述比喻，未陳述規範內容，規範意涵靠朱注。",
+     "suggestion_zh": "mode 改 direct_teaching；interpretation 標明規範意涵依朱注。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mode 改 direct_teaching；known_issues 註明規範意涵依朱注。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice／worship.purity 標 recommend，但原文「使天下之人齊明盛服，以承祭祀」是描述鬼神的作用，並未勸人祭祀；容易讓讀者以為本段勸行祭祀。另「厭怠」是朱注對「射」的訓詁，主張卻掛 primary_text。",
+     "suggestion_zh": "stances 改為 worship.reverence 一類（或 proposed）並降為 praise／define，或在 known_issues 明說祭祀部分只是描述；principle 的〔不敬〕保留並註明依朱注。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去祭祀、潔淨的 recommend，known_issues 說明祭祀句只是描述；〔厭怠〕註明依朱注。未降為 praise/define：引詩反問「矧可射思」本身有勸誡語氣，改用 worship.devotion recommend。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 本身就是「大德必得位祿名壽、受命」的後果陳述，與 claimed_consequences 完全重複；規範內容（崇尚大德）並未單獨表達。",
+     "suggestion_zh": "principle 改為對大德的讚揚，後果留在 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為推崇大德（interpretive），位祿名壽與受命只留在 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "主張內容是期之喪只達到大夫、不及諸侯與天子，但 population 的 zh 寫「大夫（及以上的諸侯、天子）」，tags 又列 rulers，與主張方向相反。",
+     "suggestion_zh": "population 只標 officials，zh 寫「大夫」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population 改為只標 officials，zh 寫「大夫」。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.18.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文「父母之喪無貴賤一也」是描述周公所制之禮的一致性，沒有命令口吻；family.filial_piety 與 death.mourning 標 require 比文本強。",
+     "suggestion_zh": "改為 define，或在 known_issues_zh 註明 require 是整理者讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是描述周公所制之禮，兩個 require 改為 define。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.19.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「燕毛」補成「毛髮〔顏色〕」，這是朱注的訓解，原文只有「燕毛，所以序齒也」；以〔〕補入原文主張，混入注釋讀法。",
+     "suggestion_zh": "principle 只寫「燕毛，用來排列年齒」，毛髮顏色的說明留在 known_issues_zh 並註明朱注。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 刪去〔顏色〕與「祭後」，只寫「燕毛」用來排列年齒；朱注說明保留在 known_issues_zh。"
+     }
+    },
+    {
+     "field": "split",
+     "severity": "minor",
+     "problem_zh": "把修廟陳器的行事與五項禮序（昭穆、貴賤、賢、逮賤、序齒）合為一筆，各項的功能彼此獨立。",
+     "suggestion_zh": "可拆為行事一筆、禮序功能各自一筆，或維持合併但說明原因。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "五項禮序是同一宗廟祭祀程序的各個面向，原文以連續「所以」說明，各項單獨成筆無法獨立理解；維持合併並在 known_issues_zh 說明原因。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.19.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「明乎郊社之禮、禘嘗之義，治國其如示諸掌乎」是對知禮義後果的陳述，沒有要求。標為 ideal_or_exhortation，且 governance.ruler_virtue 為 recommend，比文本強。",
+     "suggestion_zh": "改為 define 或 praise 類立場，claim_type 視為 other，或在 known_issues_zh 註明是由後果推出的勸勉。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改 other，governance.ruler_virtue 改 praise，known_issues_zh 註明沒有命令語氣。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果 direction 標 if_followed，但條件是「明白」禮義，不是行為。",
+     "suggestion_zh": "direction 改 unspecified，或在說明中點明條件是知曉。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果 direction 改 unspecified，說明中點明條件是明白禮義。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "zhongyong.18",
+    "what_zh": "周公追王大王、王季，並以天子之禮祀先公：這是制禮的規範內容，同段主張只抽了葬祭與喪服。",
+    "quote": "追王大王、王季，上祀先公以天子之禮",
+    "batch": "zhongyong.b003"
+   }
+  ],
+  "clm.zhongyong.20.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 選了 meta.universality define，與「禮所生也」無關；且原則只取一種讀法，known_issues 已承認有兩讀。",
+     "suggestion_zh": "移除該概念，或把 interpretation_status 與原則措辭改為 contested／保留兩讀。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "interpretation_status 與原則支持改為 contested、原則並列兩讀；meta.universality 即「普遍之愛與差等之愛」，與親親之殺直接相關，保留。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「知天」未對應任何概念，known_issues 已說明；stances 以 knowledge.wisdom 代表「知人」，「知天」被略。",
+     "suggestion_zh": "可加 proposed 概念或在 known_issues 說明對應限制。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "known_issues_zh 已說明「知天」無對應概念且原文未說其內容；另立 proposed 概念會替原文補義。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p01.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說「及其知之一也」「及其成功一也」，並無排序或勸勉；claim_type value_ranking 與 rank／praise 立場是整理者解讀，卻以 explicit 支持原則。",
+     "suggestion_zh": "claim_type 與立場標為 interpretive／curator 層，或改用 virtue_or_character 並降低立場強度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改 virtue_or_character，去掉 rank；原則支持加註讚許屬整理者解讀。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p01.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆主張同時轉述朱熹自己的讀法與所引呂氏說，違反一主張一社群；「勿輕困知勉行」的建議（recommend/require）來自呂氏引文。",
+     "suggestion_zh": "拆為朱注與呂氏引文兩筆，或只留朱注並把呂氏寫入 known_issues。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "呂氏說是朱熹在注中引來申述己說，屬同一朱注社群，不拆；原則、說話者與 known_issues_zh 註明出處。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「知斯三者則知所以修身…」是知道三近（三者）的結果，不是「好學」本身的後果；寫成每筆的後果，把對象說成單項德目。",
+     "suggestion_zh": "改為 known_issues 說明，或在後果中註明對象是『知此三近』而非好學本身。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果改寫為知三近整體的結果並加註。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同 p02.a：後果屬於「知斯三者」，非「力行」。",
+     "suggestion_zh": "同 p02.a。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 p02.a。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同 p02.a：後果屬於「知斯三者」，非「知恥」。",
+     "suggestion_zh": "同 p02.a。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 p02.a。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p02.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把繼絕世、舉廢國、治亂持危、朝聘以時、厚往薄來合為一筆；清單應拆。「賜予厚而收納薄」用的是朱注解釋，卻放進依原文的原則。",
+     "suggestion_zh": "拆為數筆，或在原則中保持原文字面並把朱注釋義放入 known_issues。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "「厚往薄來」改回字面，朱注釋義移入 known_issues_zh；原文以「所以懷諸侯也」把這些做法合為一經，與其他八經一致，不拆。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「以層層前提相推」只是把原則本身（獲上有道、信友有道……）重述一遍，文本並沒有另給「為什麼應該」的理由，不宜列為理由。",
+     "suggestion_zh": "刪除該 justification，連鎖關係已在 principle 中。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：原文只陳述各環的前提關係，未另給「為什麼應該」的理由；該 justification 僅重述 principle，已刪除。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「信乎朋友」對應 relationships.loyalty 不精確（原文是取信於朋友，非忠誠）；且治民／獲上這一環沒有對應概念。",
+     "suggestion_zh": "改用較貼近『誠信』或政治領域的概念，或以 proposed 概念補上。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "「信乎朋友」（Legge：trusted by his friends）是取信於朋友，relationships.loyalty 改為 relationships.friendship。獲上一環清單中無貼切概念（loyalty_ruler 為忠君之道），且立場已達四個上限，未另加，寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.20.p03.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張核心是呂氏譴責以天質不美為由輟學（「是果於自棄，其為不仁甚矣」），方向應為 condemn，標成 diligence require 方向不貼切。",
+     "suggestion_zh": "加入 condemn 立場（如對放棄學習／自棄），保留 diligence 的 require 亦可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：呂氏核心是譴責「果於自棄，其為不仁甚矣」。加入 proposed:自棄 condemn（附 concept_proposals），保留 self.diligence require 與 self.cultivation define。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「誠者自成也，而道自道也」在原文中是對誠與道的界定，並未被當作「君子以誠為貴」的理由；與 assumptions 的「不誠無物」也重複。",
+     "suggestion_zh": "把界定句移出 justifications，或改標為前提；assumptions 與 justifications 不要重複同一句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把界定句「誠者自成也，而道自道也」從理由移到前提（metaphysical, interpretive），並刪去與理由重複的「不誠無物」前提。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.25.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「故時措之宜也」是原文對性之德、合外內之道的結語，不是行為的後果；列為 if_followed 後果略強。",
+     "suggestion_zh": "改為 principle 內的陳述，或標為 interpretive 並於 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「時措之宜」後果；該句已在原則陳述內，known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "原文描述至誠者與文王，population 標 all_people 過寬。",
+     "suggestion_zh": "改用 junzi／sages 一類標籤，或只寫至誠者、文王。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population 改為 junzi（清單無聖人標籤），zh 保留至誠者、文王，並於 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.27.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.hierarchy 用 define 與本句無關（句子不是界定上下位）；population 加 rulers 為推論，原文只說「居上」。",
+     "suggestion_zh": "stances 只留 mind.pride condemn（或另選概念）；population 去掉 rulers，或於 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "stances 只留 mind.pride condemn；population 去掉 rulers。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.27.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler praise 與 social.hierarchy define 超出原文：「倍」的對象（上）原文省略，不一定是君主；define 不適用。",
+     "suggestion_zh": "stances 改用較中性概念或 proposed；population 的 officials 說明為推論。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "stances 改為 social.roles praise，刪 governance.loyalty_ruler 與 social.hierarchy define；population 去掉 officials，known_issues_zh 說明對象省略。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.27.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "第一筆後果只重述 principle；第二筆是引《詩》作結，並非後果，且遺漏「保其身」這個詩句所給的結果／理由。",
+     "suggestion_zh": "合併為一筆後果，把「以保其身」寫成後果或理由，引《詩》作為其證據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩筆後果合為一筆，納入「以保其身」並以《詩》句為證；原則改寫為依時局言默（interpretive）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint praise 不完全貼合：本句是依國之有道無道決定言或默，不是一般慎言。",
+     "suggestion_zh": "加 define 或另選概念（如依時局進退），或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 speech.restraint praise（無道時之默確屬慎言），於 known_issues_zh 說明本句是依時局言默而非一般慎言。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.28.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「非天子不議禮」是界定誰有制禮作樂之權，governance.ruler_virtue define 並無文本依據（本句不談君德）。",
+     "suggestion_zh": "改以 social.hierarchy 為主；移除 ruler_virtue define 或改選更貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本句界定誰有制禮之權，不談君德；移除 governance.ruler_virtue define，保留 social.hierarchy require。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.28.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "孔子自述所從之禮，原文並未要求或勸勉他人；ideal_or_exhortation 偏強，且 stances 用 praise 亦略強。",
+     "suggestion_zh": "改用較中性的類型（如 other）並以 known_issues 說明；或維持而降低推廣。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "依規範，人物言行被當作典範時以 narrative_example 抽取；本主張已用此 mode，known_issues 已註明推廣屬解讀，ideal_or_exhortation 加 praise 合乎典範處理，不改。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文僅「今用之，吾從周」；夏禮不足徵與殷禮存宋是並列的學禮敘述，將其整理為『從周的理由』略有補述。",
+     "suggestion_zh": "理由只保留「周禮今用之」，夏殷部分留在原則敘述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只保留「今用之，吾從周」，夏殷兩句不再列為理由。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.28.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "括號「所以不自作禮，而從時王之制」為朱注所無的補述；『本章承為下不倍』是章末注，與此處引文不同處。",
+     "suggestion_zh": "刪去括號補述，分別引朱注原句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去括號補述，兩句朱注（本章注與章末注）分別引用並註明出處位置。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "朱注只說孔子不得位故從周，並未明言『要求』一般人；require 立場略強。",
+     "suggestion_zh": "改為較弱的立場或在 known_issues 註明推廣屬解讀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 require 改為 praise，並在 known_issues 註明推廣為居下位者規範屬解讀。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.29.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「質諸鬼神而無疑，知天也；百世以俟聖人而不惑，知人也」是對前兩事意義的說明，不是『為何應當』的理由。",
+     "suggestion_zh": "改放 known_issues，或標為說明而非理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「知天、知人」一句是意義說明，移出理由改放 known_issues。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫成『君子；Legge 譯作 the Ruler』，混入譯文讀法。",
+     "suggestion_zh": "原文只寫君子，Legge 讀法放 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "適用對象只寫「君子」，移除譯文證據，Legge 讀法放 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.29.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.benevolent_rule define 在朱注及原文中無對應（未談仁政）。",
+     "suggestion_zh": "移除或改為 governance.ruler_virtue 單一立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "朱注與原文都未談仁政，移除 governance.benevolent_rule。"
+     }
+    },
+    {
+     "field": "title_zh/claim_type",
+     "severity": "minor",
+     "problem_zh": "朱注只是解釋『君子』指誰與『本諸身』之義，未說『須』；action_obligation 與標題『須』較朱注強。",
+     "suggestion_zh": "改用 other/ideal_or_exhortation，標題去掉『須』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 ideal_or_exhortation，標題去掉「須」，立場改為 define（朱注以「有其德」界定本諸身）。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "該句是朱注轉引呂氏之說，非朱熹自己的讀法。",
+     "suggestion_zh": "註明出自呂氏（經朱注引錄）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "理由的轉述已寫明「朱注引呂氏」，證據也引自含「呂氏曰」的詮釋紀錄，出處已清楚。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "五組德性（聰明睿知／寬裕溫柔／發強剛毅／齊莊中正／文理密察）各有獨立的功能句，依規範『清單要拆』宜分五筆；合併理由（整體圖像）說服力有限。",
+     "suggestion_zh": "可拆為五筆，共用後果；或保留合併並在 known_issues 註明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "五組德性都是「唯天下至聖，為能……」這一句的述語，共同描寫同一個理想人格，後果（民敬、民信、配天）也屬於整體；拆開後各筆不是獨立的規範，known_issues 已說明合併理由。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩項後果（日章、日亡）只是把原則句重述一遍，原文「闇然而日章；的然而日亡」本身就是描述君子／小人之道，未另給後果。",
+     "suggestion_zh": "後果留空，或只在原則中呈現。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：日章／日亡已是原則本身的描述，移除兩項後果。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.33.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把孔子「聲色化民，末也」與《詩》「德輶如毛」「無聲無臭，至矣」合為一筆，說話者混雜（孔子／作者），可拆為兩筆。",
+     "suggestion_zh": "拆成孔子語一筆與作者引詩評價一筆，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：拆為孔子語（h）與作者引詩評價（新增 l），互列 alternatives，k 也連到 l。"
+     }
+    }
+   ]
+  },
+  "clm.zhongyong.33.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning 用 define 並不貼切；朱注是說明「為己之學」的立心，不是界定學習本身。",
+     "suggestion_zh": "改用 self.cultivation 加 recommend，或移除此立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：朱注講為己立心而非界定學習，移除 knowledge.learning define；self.cultivation recommend 原已存在。"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,876 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "exodus",
+ "claims": {
+  "clm.exodus.01.15-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "概念 governance.obedience_state 用 rank，但原文並未比較服從王命與敬畏神的高下；只說接生婆敬畏神、沒有照王命做。",
+     "suggestion_zh": "改為不用 rank，或刪去此立場，改以 proposed:敬畏神 與 life.saving_life 為主。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 governance.obedience_state rank；原文沒有比較高下，保留 life.saving_life 與 proposed:敬畏神。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.02.11-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "以 action_prohibition 表示敘事中摩西的一句責問與敘事者對打人者的稱呼，類型偏強；原文無禁令。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation，立場維持 condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character，立場維持 condemn。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「摩西以反問責備，並稱被打的人為你的同伴」只是重述情節，不是理由。",
+     "suggestion_zh": "刪除，必要時放入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述反問的理由；「你的同伴」的意涵移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.03.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name（神名與神聖之物的敬畏）與「在聖地脫鞋」不貼切；原文談的是聖地，不是神名。",
+     "suggestion_zh": "改用較貼近聖地敬畏的概念（如 worship.purity 或 proposed:聖地與聖物的敬畏）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:聖地與聖物的敬畏，並附概念提案。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.08.20-32.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.promises require 是過度對應；摩西說的是不要再「欺哄」（הָתֵל），法老的答應未被當作承諾義務來論。",
+     "suggestion_zh": "刪去 speech.promises，保留 speech.deception condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.promises，保留 speech.deception condemn。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這是摩西對法老的一次性要求，類型 action_prohibition 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或在 known_issues_zh 說明一次性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character（立場為 condemn），known_issues_zh 註明是一次性要求。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.09.22-35.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.promises require 並無文本依據；原文說的是法老「又犯罪、硬心」，未談承諾。",
+     "suggestion_zh": "改用 proposed:硬心不悔改 或 proposed:敬畏神，去掉 speech.promises。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.promises，改用 proposed:硬心不悔改 condemn，並附概念提案。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.12.15-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「凡吃有酵之物的，那人必從以色列中剪除」是違反的後果，不是理由，被放進 justifications。",
+     "suggestion_zh": "移到 claimed_consequences（if_violated）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「剪除」移到 claimed_consequences（if_violated），outcome_type 用 other，並註明含義原文未說。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.12.21-28.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.holy_days prohibit 不貼切；「不可出門直到早晨」不是聖日禁令。",
+     "suggestion_zh": "改用 proposed 概念或刪去立場並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.12.43-51.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.outsiders／strangers 用 prohibit 容易讀成禁止對待外人；本句是限制誰可以吃逾越節羊，且 12:45 的 תּוֹשָׁב 與 12:48 的 גֵּר 不同。",
+     "suggestion_zh": "把 stance 設為對應「限制參與資格」的立場，或加 known_issues_zh 區分 תּוֹשָׁב 與 גֵּר。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues_zh 補充：prohibit 是限制吃逾越節羊的資格，並區分 תּוֹשָׁב 與 גֵּר；立場本身留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.12.43-51.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "12:44 直接說受割禮後可吃，應為 direct_textual_claim，卻標為 reasonable_interpretation。",
+     "suggestion_zh": "改為 direct_textual_claim。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 direct_textual_claim；可吃／要吃的歧義保留在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.12.43-51.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.equality 與 community.strangers 把「同一條律法」推廣為一般平等原則；12:49 是在逾越節定例脈絡中。",
+     "suggestion_zh": "加 known_issues_zh 說明脈絡限於逾越節，或降低立場。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "建議的 known_issues_zh 已經存在（原文沒有說明「同一條律法」只指逾越節還是泛指一切律法）；12:49 字面說本地人與 גֵּר 同一律法，justice.equality 與 community.strangers 有字面依據，不另改。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.13.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "worship.sacrifice 立場",
+     "severity": "minor",
+     "problem_zh": "13:2 只說「分別為聖」，沒有提獻祭；獻祭是 13:12–15 才出現。",
+     "suggestion_zh": "移除 worship.sacrifice，只留 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 worship.sacrifice，只留 proposed:頭生歸神與贖回。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.13.01-10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把 13:8 要對兒子說的話當成守節的理由，且稱「連接詞的讀法見註記」，但 known_issues_zh 為空；13:8 是講述內容，不是文本給守節的理由。",
+     "suggestion_zh": "移除或改寫為 known_issues_zh 的說明，並補上所稱的註記。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除以 13:8 為據的理由；13:8 的講述內容與 בַּעֲבוּר זֶה 的兩種讀法寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.16.13-27.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.dietary_laws prohibit 套用過度：禁令是不可把嗎哪留到早晨，不是食物潔淨規定。",
+     "suggestion_zh": "移除該立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 consumption.dietary_laws。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.16.28-36.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "16:28 的責問是對 16:27 已發生之違犯的反應，不是「若違反將發生」的後果。",
+     "suggestion_zh": "移到 known_issues_zh，或改為說明責問的起因。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "16:28 的責問自後果移出，寫進 known_issues_zh 說明起因；責問本身另立 clm.exodus.16.28-36.c。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.17.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只有摩西的反問與地名由來，沒有禁令；known_issues_zh 自己也這樣說，但 claim_type 仍標 action_prohibition。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation，立場維持 condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改為 virtue_or_character，立場維持 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.17.14-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「記念神的作為」不貼切：被記念的是耶和華要抹去亞瑪力的記憶，不是神的救恩作為。",
+     "suggestion_zh": "改用 proposed 標籤，或少放一個立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（耶和華要抹去亞瑪力也可算神的作為，是否屬「記念神的作為」需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.19.07-15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.chastity require 套用過度；這是準備期間的暫時禁止，不是貞潔或獨身的要求。",
+     "suggestion_zh": "移除 sexuality.chastity，保留 marital_relations 與 purity，並註明原文只說「女人」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.chastity；known_issues_zh 已註明原文只說「女人」。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "exodus.16.28-36",
+    "what_zh": "16:28 耶和華責備百姓拒絕守祂的誡命與律法（對 16:27 有人安息日出去收取的譴責）。",
+    "quote": "עַד־אָ֨נָה֙ מֵֽאַנְתֶּ֔ם לִשְׁמֹ֥ר מִצְוֺתַ֖י וְתוֹרֹתָֽי",
+    "batch": "exodus.b002"
+   },
+   {
+    "segment_id": "exodus.23.20-33",
+    "what_zh": "23:31 命令把這地的居民從你面前趕出去；目前只在 g 的條件與 known_issues 提到，沒有獨立主張。屬小遺漏。",
+    "quote": "וְגֵרַשְׁתָּמוֹ מִפָּנֶיךָ",
+    "batch": "exodus.b005"
+   }
+  ],
+  "clm.exodus.20.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「說這話的是耶和華你的神，把你領出埃及」是說話者背景，不是為什麼不可有別神的理由",
+     "suggestion_zh": "刪除此理由，或移到 known_issues_zh",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：20:2 是說話者自我宣告，經文未以「因為」連接，屬說話背景；刪除該理由，改記於 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.20.08-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "nature.animal_treatment require 過度：原文只說牲畜也不可做工，並未談對待動物",
+     "suggestion_zh": "移除該立場，改列 work.rest 與 worship.holy_days",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 nature.animal_treatment；work.rest 與 worship.holy_days 原本已列。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.20.18-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion、meta.motivation 的 recommend 對應偏硬；原文只說敬畏使人不犯罪，且為敘事中人物言語",
+     "suggestion_zh": "改用較貼切概念或 proposed:敬畏神，少放一個",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.20.22-26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「你們親眼看見我從天上和你們說話」是命令的引言，原文並未以此為不可做金銀神的理由",
+     "suggestion_zh": "移到 known_issues_zh 或刪除",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：20:22 是轉告之言的引言，非經文給的理由；刪除該理由，改記於 known_issues_zh。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 文字夾帶斷句說明，讀來不順",
+     "suggestion_zh": "principle 只寫禁令，斷句差異留在 known_issues_zh",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為只寫禁令（以〔〕補「與耶和華並列」），斷句說明已在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.20.22-26.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 對應不當：禁用鑿石與神名無關",
+     "suggestion_zh": "改用 proposed:祭壇築法，或少放此概念",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（worship.divine_name 的說明含「神聖之物」，是否改用 worship.purity／sacrifice 需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.21.12-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "21:12（擊人致死）與 21:14（蓄意以詭計殺鄰舍，要從我的壇帶去處死）是兩個條件不同的規定，合為一筆；21:13 非蓄意情形被列為例外，但 21:13 在原文中是獨立的處置規定。",
+     "suggestion_zh": "建議拆成 21:12、21:14 兩筆，21:13 附於前者例外或獨立成筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：a 保留 21:12 與 21:13 的例外（非蓄意者有避難所，例外不改，known_issues 已說明 21:13 未明言免死）；21:14 另立 d。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.21.17-21.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "經文只規定傷人者無罪但須賠誤工並負責醫治，沒有字面上的禁止傷害；harm_injury prohibit 是推論。",
+     "suggestion_zh": "移除 life.harm_injury prohibit，或改以 restitution 為主；claim_type 可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 life.harm_injury prohibit，保留 property.restitution require。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.21.17-21.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans prohibit 是從「必受報」推出，原文談的是主人的刑責；『奴僕為主人銀錢』是對例外的理由，已放在例外中但未標成理由。",
+     "suggestion_zh": "可保留但在 known_issues 註明立場是由處罰推得；把 21:21 的 כִּי כַסְפּוֹ הוּא 另列為例外的理由。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場保留並在 known_issues 註明由處罰推得；「כִּי כַסְפּוֹ הוּא」是例外的理由，已寫在 exceptions 陳述與 assumptions，主張的 justifications 是對原則而言，不另列。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.21.22-25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此為「早產」讀法，life.abortion prohibit 與該讀法不符（經文未說胎兒死亡）；另外 21:24–25 的對等清單（眼、牙、手…）被併在孕婦案內，其適用範圍是否一般化未決。",
+     "suggestion_zh": "早產讀法移除 life.abortion；對等原則可另立一筆（承 known_issues 的說明）。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "移除 life.abortion。對等清單不另立一筆：經文把它列在孕婦案之下，拆出會把它一般化，適用範圍問題已在 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.21.22-25.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "流產讀法中 life.abortion prohibit 是把胎兒死亡算作被禁止的行為，原文只規定爭鬥傷孕婦後的罰款與災害時的抵償。",
+     "suggestion_zh": "保留時標註為該讀法的推論，或改用 life.harm_injury 為主。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依建議保留 life.abortion，在 known_issues 標註為該讀法的推論；另依 v3.1 規則移除 relationships.retaliation。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.21.28-32.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「牛的主人」，但 21:28 的命令句（要用石頭打死）沒有指明執行者，主人在此是『無罪』的一方。",
+     "suggestion_zh": "addressees 改為未指明（null）並於 conditions 說明主人無罪。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "addressees 改為 null，conditions 加入主人無罪與執行者未指明，population.zh 同步調整。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.22.01-05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.self_defense:permit 在原文沒有字面依據；原文只說竊賊挖洞破門時被打死不負血罪，known_issues 自己也承認「只是分類」。",
+     "suggestion_zh": "移除 life.self_defense，只留 life.killing_humans exempt。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 life.self_defense，只留 life.killing_humans exempt；known_issues_zh 同步刪去「只是分類」一語。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.22.14-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[1]",
+     "severity": "minor",
+     "problem_zh": "第二項「若是雇來的……」不是明確的例外，只是複述原文並附整理者推論；原文並未說雇用者免賠。",
+     "suggestion_zh": "改寫進 known_issues，說明原文對雇來的情況沒有明說是否免賠。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "租用一句移出 exceptions，寫進 known_issues_zh，註明原文沒有明說是否免賠。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.22.28-31.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "nature.animal_treatment:require 沒有文本依據；原文只說幼畜與母親同在七天，沒有給理由，known_issues 也這樣說。",
+     "suggestion_zh": "移除該立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去沒有文本依據的 nature.animal_treatment。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.23.01-05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.slander 指毀謗、背後說人壞話；「不可散布虛假的傳聞」較貼近 speech.lying 或 false_witness，概念對應過度。",
+     "suggestion_zh": "改用 speech.lying，或只留 false_witness。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.slander，保留 speech.false_witness（23:1–3 為訴訟語境）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.23.06-13.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "nature.environment:require 沒有字面依據；理由只說窮人與田野走獸得食，不是環境保護。",
+     "suggestion_zh": "移除該立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 nature.environment；原文目的是窮人與走獸得食。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.23.06-13.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.holy_days:require 無字面依據；known_issues 已指出本節沒有出現安息日一詞。",
+     "suggestion_zh": "移除，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 worship.holy_days；本節沒有安息日或聖日字樣。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.23.20-33.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張是「要拆毀、打碎」的義務，立場卻標 worship.idolatry:condemn，與主張方向不一致。",
+     "suggestion_zh": "改為與主張一致的立場並說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（清單沒有「拆毀他族崇拜物」的概念，需斟酌是否用 proposed:）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.25.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "25:2「你們要收取我的禮物」是命令句，標 recommend／weak 偏弱；強度是文本給的分量，文本未給分量。",
+     "suggestion_zh": "改 require 或把 strength 改 unspecified，並在 known_issues 說明「甘願」的條件。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "25:2 的命令是對收取者說的；對奉獻者而言，原文限定「心裡甘願」的人，奉獻本身是自願的，依規範「條件式或可選」記為 recommend／weak 合理，known_issues 已說明不甘願者未提及。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.25.01-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "25:8「好讓我住在他們中間」是造聖所的目的（理由），不是做了之後會發生的後果。",
+     "suggestion_zh": "移到 justifications，kind 用目的。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文 וְשָׁכַנְתִּי בְּתוֹכָם 是 weqatal「我就要住在他們中間」，是耶和華應許造成聖所後會發生的事，作為後果（if_followed）成立；WEB 的 that I may 只是譯法。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.29.26-37.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「因為這是舉祭」只是重述／定性（原文 29:28 כִּי תְרוּמָה הוּא），不是為什麼應歸祭司的理由。",
+     "suggestion_zh": "刪除，或寫進 principle 的定性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除該理由；「舉祭」的定性已寫在 principle。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.29.26-37.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 與外人不可吃聖物無字面關係；概念對應過度。",
+     "suggestion_zh": "刪除 worship.divine_name，改用 proposed:聖物與祭司之分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 改為 proposed:祭司職分（授任祭物歸亞倫與其子，外人不可吃）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.29.26-37.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 與剩肉須燒毀無字面關係。",
+     "suggestion_zh": "刪除，改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 改為 proposed:祭司職分（授任祭物的處理）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.30.22-33.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 對應過度；本條是聖膏油不可用於一般人。",
+     "suggestion_zh": "改用 proposed:聖所與聖器。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 改為 proposed:聖所與聖器（其定義含聖油）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.30.22-33.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 對應過度；本條是不可仿製聖膏油。",
+     "suggestion_zh": "改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 改為 proposed:聖所與聖器。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.30.34-38.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 對應過度。",
+     "suggestion_zh": "改用 proposed:聖所與聖器。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.divine_name 改為 proposed:聖所與聖器（其定義含聖香）。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.31.12-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "第三條理由（神六日造天地第七日歇息）與第一、二條界線不清，且結尾「永遠的記號」重述第一條。",
+     "suggestion_zh": "合併或去掉重述部分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第三條理由只保留 31:17b 神六日造天地、第七日歇息的部分，刪去重述「永遠的記號」的引文。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "absolute 是指最重類別或明說無例外；本文給的是處死／剪除的罰則，未用傳統分類名。",
+     "suggestion_zh": "改 strong，說明罰則。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文對在安息日做工者定 מוֹת יוּמָת（必須處死），是妥拉罰則中最重的一類，符合規範對 absolute「最重的一類」的定義；native_label 已寫原文罰則。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.32.25-35.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「本句把此事與當日獲賜祝福連結」是對文本結構的說明，不是後果內容；原文 32:29 為「使耶和華今日賜福給你們」。",
+     "suggestion_zh": "改寫為「獻身是為了使耶和華在這日賜福給利未人」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果改寫為 32:29 וְלָתֵת עֲלֵיכֶם הַיּוֹם בְּרָכָה 的內容：為了今日有福分賜給利未人；原文不定詞沒有寫出賜福者，故標 interpretive 並註明，不直接寫成「耶和華賜福」。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.33.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "33:5 命令除飾後還有目的子句「好使我知道怎樣待你們」（that I may know what to do to you），抽取只放了滅絕的威脅，漏掉這個直接理由／目的。",
+     "suggestion_zh": "在 justifications 補上該目的子句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 justifications 補上 33:5 的目的子句 וְאֵדְעָה מָה אֶעֱשֶׂה־לָּךְ（好使我知道要怎樣待你們），kind 用 other，並註明也可讀為結果、怎樣待他們原文未說。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.34.10-20.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「不可向別的神下拜」（34:14）直指只敬拜耶和華，清單有 worship.one_god；只標 worship.idolatry 不如加上 one_god。",
+     "suggestion_zh": "加入 worship.one_god prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "34:14 לֹא תִשְׁתַּחֲוֶה לְאֵל אַחֵר 字面就是只拜耶和華，加入 worship.one_god；但立場用 require 而非建議的 prohibit，因為概念是「敬拜獨一神」，標 prohibit 會變成禁止敬拜獨一神。保留 worship.idolatry prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.34.10-20.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只宣告「頭胎開母腹的都歸我」，是歸屬宣告，沒有字面的「要交付／奉獻」命令；stance 標 require 並給 strong 稍強，且與 constitutive_rule 類型不一致。",
+     "suggestion_zh": "stance 改用較弱方向或保留 interpretive 並在 strength 註明文本未明言交付義務。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第二個建議：principle 維持 interpretive，在 strength.note_zh 註明本節只以「歸我」宣告歸屬，沒有明說交付義務，要求的意思是由歸屬宣告與 34:20 的贖回規定推知。立場本身的方向留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.34.10-20.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「不可空手朝見」只要求有所帶來，未指明是獻祭；標 worship.sacrifice 略多，generosity.religious_dues 較貼近。",
+     "suggestion_zh": "改為 generosity.religious_dues，或兩者並列時說明理由。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（「不可空手」沒寫出要帶什麼，worship.sacrifice 的「供奉」與 generosity.religious_dues 都只是相近，需要斟酌。）"
+     }
+    }
+   ]
+  },
+  "clm.exodus.34.21-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "七七節（34:22 前半）與收藏節（34:22 後半）是兩項獨立的節期命令，依規範應各成一筆。",
+     "suggestion_zh": "拆成兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "34:22 的七七節與收藏節是兩個各自的節期命令，依「清單要拆」拆開：b 只留七七節（小麥收割初熟時），新增 clm.exodus.34.21-26.h 收藏節（歲序轉換時），並註明 h 的「要守」承接同節前半的 תַּעֲשֶׂה לְךָ。"
+     }
+    }
+   ]
+  },
+  "clm.exodus.34.21-26.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "34:24 的「我要趕出列國、擴大境界」較像耶和華對朝見期間的保障，而非朝見的理由；與 claimed_consequences 重疊，歸類為 appeal_to_consequence 略勉強。",
+     "suggestion_zh": "可移除該理由，只保留後果，或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "34:24 的 כִּי 子句（趕出列國、擴大境界）是耶和華的應許與保障，原文沒有說它是朝見的理由，刪去此 justification；「無人貪慕你的地」仍列為後果，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  }
+ }
+}

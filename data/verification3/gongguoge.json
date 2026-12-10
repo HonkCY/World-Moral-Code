@@ -1,0 +1,484 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "gongguoge",
+ "claims": {
+  "clm.gongguoge.xu.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "前兩項後果（積善之家必有餘慶、積善降祥造惡責禍）是序的一般背景，並非「依此格行持」的後果；序文只把「去仙不遠」連到依格行持。",
+     "suggestion_zh": "保留第三項為後果，前兩項移到 known_issues_zh 或 assumptions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：《易》與道科兩句是序開頭的一般善惡禍福說，原文沒有把它們連到「依此行持」。已移到 assumptions（分別標 metaphysical、theological），claimed_consequences 只留「去仙不遠」；known_issues_zh 同步說明。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.xu.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「與上天真司考校之數昭然相契」是序者的斷言，較接近前提而非行為後果。",
+     "suggestion_zh": "改放 assumptions（宗教／形上前提）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：「與上天真司考校之數昭然相契」是序者對此格可靠性的斷言，不是行為者做了之後會發生的事；「自知功過多寡」已在原則中。已刪除該後果，併入原有的 theological 前提並換成完整引文。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.fanli.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.deception 指以言語誤導他人；此處是記錄者不得在自己功過簿中隱過，概念對應偏強。",
+     "suggestion_zh": "改用 self.self_examination prohibit/require 之類，或 proposed:記錄誠實。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。speech.deception 的定義含「隱瞞」，但本句是不在自己的功過簿中隱過，沒有被誤導的他人；改用 self.self_examination（與禁止型主張的立場不合）或 proposed: 需要斟酌，暫不改。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.gong1.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.punishment 標 praise 易被讀成讚許刑罰；原文是讚許救免、減輕刑罰，且「依法定罪則無功」。",
+     "suggestion_zh": "移除 justice.punishment，改保留 justice.mercy 並視需要補 life.saving_life。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：原文是為救、免、減輕刑罰計功，justice.punishment praise 易被讀成讚許刑罰，已刪除，保留 justice.mercy praise。未補 life.saving_life：只有死刑一項言及「性命」，不足以代表整條。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.gong3.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「若受法信則無功」在原文緊接為施主誦經之後，抽取把它寫成適用於全部對象的例外，並加上括號解釋「法信」為信物、酬謝（原文無此說明）；known_issues 雖提及不確定，但 exceptions 與 principle 的呈現較原文確定。",
+     "suggestion_zh": "把例外限縮為『為施主誦經時』，或標為適用範圍未明；刪去對「法信」的括注。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外改寫為「若受法信，則不記功」，並說明此句緊接為施主誦經之後、是否及於其他對象原文未明；刪去對「法信」的括注。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.gong4.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`community.public_service` 在原文「興諸善事，利益一人」沒有字面依據（未提公共事務）。",
+     "suggestion_zh": "只保留 generosity.helping，或改用較貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去沒有字面依據的 community.public_service，只留 generosity.helping。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.gong4.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "又玄子小注「謂有而不著者是功」說明記功的前提是『有較好的衣而不穿』，這個條件實質限縮原則，卻只寫在 known_issues。",
+     "suggestion_zh": "把『有而不著』寫進 scope.conditions_zh，或另立注釋讀法主張。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "小注條件屬又玄子注釋層，依 5.6 不能寫進依原文主張的 scope；試立注釋讀法主張時，check-batch 報 interpreter 'youxuanzi' 不是 registry 中的注釋者，無法建立詮釋紀錄。依 5.6 保留在 known_issues_zh（已註明出處）。youxuanzi 登錄後可補立注釋讀法主張。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.gong4.12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "又玄子小注明言：沒有上味而吃中味、沒有中味而吃下味『非為功』，素食分級須以『有而故不食』為前提；principle 讀來像單純吃下味素食即得一功。這個條件只在 known_issues。",
+     "suggestion_zh": "把條件寫進 scope.conditions_zh；並考慮把「有而不食」與「素食分級」拆成兩筆。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "理由同 gong4.11.a：小注條件不能放進依原文主張的 scope，而 youxuanzi 未登錄 registry，無法另立注釋讀法主張，維持在 known_issues_zh。不拆「有而不食」與素食分級：兩者是同一飲食清單上的分級，小注也以「蓋有而故不食者為功」統說。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`property.fraud` 並非原文字面所說（原文只說厭禳人家、令見怪異而欲取財賄）。",
+     "suggestion_zh": "改用 proposed 概念，或只留咒詛邪法並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文沒有說是詐欺，刪去 property.fraud，改用有字面依據（欲取財賄、得財百錢）的 property.wealth_acquisition prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.04.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「施行科儀法術」「道教中行法」是抽取者推測的讀法；原文只有『為行法官，妄入罪者』。此讀法與官員讀法的並列缺乏文本依據。",
+     "suggestion_zh": "降低確定性，把此讀法併入 known_issues 而不另立主張，或明示其為整理者推測（curator 層）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立；官員讀法（.c）同樣沒有文本依據。刪去 .d，把 .c 改為不解釋「行法官」的單一主張，兩種讀法寫進 known_issues_zh 並標〔整理者推論〕。interpretation_status 改為 reasonable_interpretation，population 標 officials 與 clergy（所指未定）。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「殘言」語意不明，抽取者轉述為『以言語殘害他人』；這是推測，且 stances 用 mind.ill_will 而非言語類概念。",
+     "suggestion_zh": "在轉述中標〔〕，並改用 speech.* 概念或 proposed 概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "轉述中補的「以言語」改用〔〕標出，並附原文「欲殘言於人」。改用 speech.* 或 proposed 概念的建議：立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.06.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`speech.slander` 的邊界是毀謗、背後說壞話；原文「揚人惡事」未說所揚為虛為實，概念對應偏過。",
+     "suggestion_zh": "只保留 proposed 概念，或說明不採 slander。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文含「故傷」人（傷殺並稱），stances 只有 life.killing_humans。",
+     "suggestion_zh": "補 life.harm_injury。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「故傷殺人性命」的賓語是「性命」，傷殺連用指奪人性命；本條沒有像不仁門第 2、3 條那樣另列「害人不死而病」的等級，補 life.harm_injury 會讀過頭。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「無門可救，不生慈念」承「見殺不救」的情境（見到殺害），scope.conditions_zh 為空。",
+     "suggestion_zh": "補條件：見到殺害而無法救時。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope.conditions_zh 補上「〔承上句「見殺不救」，指〕見到殺害而沒有辦法可救時」，並以 repeats 與 guo1.10.b 互指。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "同 guo1.09.b，條件（見殺而無法救）未寫入 scope；且與 guo1.09.b 重複規則而未用 repeats 互指。",
+     "suggestion_zh": "補條件並加 repeats。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope.conditions_zh 補上「沒有辦法可救時」；本條原文沒有寫「見殺」，所以只用〔〕標為依條目次序的推測。加 repeats 與 guo1.09.b 互指。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo1.13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「人畜」含人，nature.animal_treatment 只涵蓋動物，與 relationships.compassion 並列時略偏窄。",
+     "suggestion_zh": "可保留 compassion 為主，或在 known_issues 註明『人畜』兼指人。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues 註明「人畜」兼指人，nature.animal_treatment 只對應牲畜部分；立場保留（「役使」牲畜正屬此概念）。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo2.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「以言指斥，毀天尊聖像」句讀不定：可能是『以言指斥而毀』一事，也可能是『指斥』與『毀』兩事；主張把二者並列轉述，且把經教三種過數的分配留白。",
+     "suggestion_zh": "在 known_issues 註明句讀歧義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues 寫明「以言指斥，毀天尊聖像」可讀為一事或兩事；principle 狀態與讀法狀態改為 contested。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo2.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "三個彼此獨立的情況（故意不朝真二過、因私務一過、因食酒肉葷辛／犯觸五過）合為一筆，且『因私務不及並非齋日』的並列讀法不確定；『食酒肉葷辛』沒有對應的飲食概念立場。",
+     "suggestion_zh": "依規範拆成各情況，必要時補 consumption 類立場。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "拆出「為食酒肉葷辛及犯觸不朝真為五過」為新主張 clm.gongguoge.guo2.03.c，補 consumption.alcohol、consumption.meat 立場；「並非齋日」照錄原文並寫明兩種讀法，狀態改 contested。故意（二過）、私務（一過）與公務開免是同一條「齋日不朝真」的等級與例外，不再拆。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo2.05.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為『一時有失』，轉述成『缺一時』，把『有失』（疏失、未如法）說成不做，意思偏強。",
+     "suggestion_zh": "改為『三時朝真中某一時有疏失』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「缺一時」改回「其中一時有失」，標題同改；known_issues 註明「有失」可指未行或行之有失。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo3.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.divisive 指言語挑撥離間；『教唆人鬪爭』未必是言語離間，概念略硬套。",
+     "suggestion_zh": "改用 proposed 概念或 life.harm_injury，或少放一個。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo3.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.filial_piety 與 relationships.elders 的依據只有『尊長父母同此論』，對象是『參授典教』行為，與孝的概念對應偏牽強。",
+     "suggestion_zh": "只留 relationships.teachers，其餘寫進 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 family.filial_piety 與 relationships.elders，只留 relationships.teachers；「尊長父母同此論」如何推及本項寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo3.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文『不交，設為一過』中的『設』未轉述，也未在 known_issues 說明（可能表示『假使』或『設置』）。",
+     "suggestion_zh": "在 known_issues 註明『設』語義未明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues 註明「設」可能作「假設」或「定為」解，不影響計一過。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo3.08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『偷盜』與『教人偷盜』是兩個行為，卻合為一筆。",
+     "suggestion_zh": "可拆為兩筆，或註明合併理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆只留偷盜；「教人偷盜」另立 clm.gongguoge.guo3.08.d（同一錢數計過）。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo4.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "『如受法信，百錢為一過』被說成沿『欺罔』情境理解，這是整理者的連結；原文也可能是獨立一項（傳法收受法信本身計過）。",
+     "suggestion_zh": "拆成獨立主張，或把連結標為 interpretive 並寫明另一種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "不再把「如受法信」說成沿欺罔情境；principle 改為照錄條文順序，scope 改 interpretive，讀法狀態改 contested，known_issues 寫明「緊承欺罔」與「獨立一項」兩種讀法。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo4.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『注撰』與『簡編』兩種行為、兩種過數合為一筆。",
+     "suggestion_zh": "可拆為兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆只留注撰（一篇二過）；「簡編一篇為一過」另立 clm.gongguoge.guo4.02.d。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "gongguoge.guo1.12",
+    "what_zh": "又玄子注把『慈念』解為見苦不能救時持念聖號經文、迴向結緣，改變了所要求的內容，依規範應另立注釋讀法主張（目前只寫在 known_issues）。次要遺漏。",
+    "quote": "凡言慈念者，謂見苦不能得救，止以持念聖號經文，迴向以結善緣也。",
+    "batch": "gongguoge.b003"
+   },
+   {
+    "segment_id": "gongguoge.guo2.08",
+    "what_zh": "又玄子注給出十過全扣功、一過扣一分的計功規則，屬注釋層的規範內容，可另立注釋讀法主張。次要遺漏。",
+    "quote": "凡言十過，其功全無，並是虛念。但一過去功一分，十過去功十分，所以不用也。",
+    "batch": "gongguoge.b003"
+   }
+  ],
+  "clm.gongguoge.guo4.04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「為和合事理，與友人飲，祭酒、待賓、服藥，皆不坐」緊接在整條飲酒規定之後，句末「皆不坐」可能涵蓋全條（至少第 04.a 的評議惡事不應適用，但 04.d 等是否適用不明），抽取只掛在 b 且把「為和合事理」與「與友人飲」併成連讀，歸屬範圍沒有說明。",
+     "suggestion_zh": "在 known_issues_zh 註明不坐條款可能適用於本條其他計過項，或說明為何只掛在 b。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "歸屬範圍的意見成立：在 known_issues_zh 補註不坐條款位置、為何掛在本筆（所列情形對應「無故」的「故」），以及對 04.a／04.c（目的相反，應不適用）與 04.d／04.e（原文未說）的判斷。「併成連讀」一點不成立：例外的 statement_zh 已用頓號把「為和合事理、與友人飲」並列，原有 known_issues_zh 也已註明兩種斷句，不再改。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo4.04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「助婬懽飲」只說助長淫事而飲，`sexuality.misconduct` condemn 是推及性不當行為本身，原文並未直接評價該性行為。",
+     "suggestion_zh": "拿掉 sexuality.misconduct，或改為 proposed 概念並說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（原文有「婬」字，重罰正因助婬，是否算對 sexuality.misconduct 的 condemn 需要斟酌。）"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo4.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:受觸之戒，但檔案沒有 concept_proposals 說明 label、domain、definition、why；且「受觸」本段未界定。",
+     "suggestion_zh": "補上 concept_proposals，或在文義不明時改用較保守的標籤。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "意見與檔案不符：本主張已附 concept_proposals（label_zh「受觸之戒」、domain sexuality、definition_zh、why_zh 齊全）。「受觸」本段未界定一點，known_issues_zh 已註明，標籤也直接用原詞，已經是保守做法。"
+     }
+    }
+   ]
+  },
+  "clm.gongguoge.guo4.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 06.a，proposed:受觸之戒 缺 concept_proposals。",
+     "suggestion_zh": "補上 concept_proposals。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "意見與檔案不符：本主張已附與 06.a 相同的 concept_proposals，欄位齊全。"
+     }
+    }
+   ]
+  }
+ }
+}

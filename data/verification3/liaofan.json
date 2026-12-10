@@ -1,0 +1,364 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "liaofan",
+ "claims": {
+  "clm.liaofan.1.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "此句是雲谷論證「佛菩薩不誑語」的前提，稱妄語為「釋迦大戒」；claim_type 標 action_prohibition 而 principle 只是描述「是大戒」，強度又標 unspecified，與「大戒」的文本分量不一致。",
+     "suggestion_zh": "claim_type 改為描述性或維持現狀但 strength 註明 native 說法「大戒」（level 至少 strong，note 說明為原文用語），並在 known_issues 說明這是論證前提。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文自稱「釋迦大戒」，強度改為 strong、native_label「大戒（雲谷語）」，note 說明本段未載戒律等級；known_issues 註明是論證前提。claim_type 保留 action_prohibition（所述的是一條戒）。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.1.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妄念相纏使人不能成聖」只是重述 principle（原文「只為妄念相纏耳」），屬假後果；stance mind.intention 也不貼切（妄念不等於意圖）。",
+     "suggestion_zh": "刪去該後果；概念改為更貼近「妄念」的概念或用 proposed:妄念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述原則的後果；mind.intention 改為 proposed:妄念（附 concept_proposals）。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.1.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees「袁了凡之子」的證據引文只是「汝之命，未知若何？」，原文並未說出「子」；對象來自作品說明而非本段。",
+     "suggestion_zh": "support 加註 curator 層或作品說明，或在 known_issues 註明對象依作品性質（訓子之書）推定。（1.06.b–h 同。）",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "對象改為「汝（推定指袁了凡之子）」，support 改 curator 層 interpretive，並加引 1.05「汝母不能書」與作品性質作依據；依驗證者附註，1.06.b–h 同樣修改。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.1.06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「蓋父母之愆」譯成「掩蓋父母之過」，「蓋」在此可解為彌補或遮蓋，轉述選了一種讀法，讀者可能讀成包庇過錯。",
+     "suggestion_zh": "保留原詞「蓋父母之愆」，或寫「〔彌補／遮蓋〕父母之過」並在 known_issues 說明兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "轉述保留「蓋父母之愆」原詞，〔〕內並列遮蓋或彌補兩讀，known_issues 說明原文未定。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.2.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「過失會招災或損福」即原文「重則降之百殃，輕則損其現福」，是後果而非理由，卻放在 justifications。",
+     "suggestion_zh": "移入 claimed_consequences（if_violated，supernatural_harm 類）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「重則降之百殃，輕則損其現福」移為 claimed_consequences（divine_punishment，if_violated）；「被人覷破，不值一文」也列為後果（worldly_harm）。反問收束語不再當理由。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.09.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「憤世之心」對應 mind.ill_will（惡意）偏強，憤世不等於對人有惡意。",
+     "suggestion_zh": "改用 proposed 或只保留 relationships.benevolence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "憤世不等於對人懷惡意，刪去 mind.ill_will，只留 relationships.benevolence。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance social.reputation discourage 超出原文：原文只說「名者，造物所忌」並描述名不副實者多禍，沒有勸人不要求名。",
+     "suggestion_zh": "改為描述後果的類型，stance 用較弱方向或移除。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場不改：原文「名者，造物所忌」及名不副實多奇禍是對盛名的負面評價，依規範 4.1 第 4 點，描述負面後果用 discourage 是合適的最弱負面立場；claim_type 已是 other。另在 known_issues 註明原文未直接勸人勿求名。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.11.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "概念「救助後接受酬謝」配 condemn，方向相反：孔子責備的是子貢「不受金」，並非責備受金。讀者會讀成孔子譴責接受酬謝，且與 3.11.b 同一概念 praise 互相矛盾。另 consequence「不受金使受金被視為不廉」語句不通順，方向標 unspecified，原文是子貢不受金的後果（if_violated 性質）。",
+     "suggestion_zh": "改概念為「救助後拒受酬謝」(proposed) condemn，或沿用原概念改為 require／praise 於 3.11.b 並於本筆以 condemn 對「拒受」；並改寫後果句為「子貢不受金，使其他受金者被視為不廉，貧者無力贖人，人們將不再贖人」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：孔子責備的是不受金。概念保留「救助後接受酬謝」，立場由 condemn 改為 recommend；後果改寫為子貢不受金→受金者被視為不廉→魯人不再贖人（if_violated）；補上「聖人舉事，可以移風易俗」的理由；標題改為「贖人不受官府償金為失」。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "與 3.11.a 共用的概念方向需一致；目前 3.11.a 為 condemn、本筆為 praise，容易被讀成同一行為既被譴責又被讚許。",
+     "suggestion_zh": "隨 3.11.a 修正後統一概念的命名與方向。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨 3.11.a 統一：同一概念，3.11.a recommend、3.11.b praise 方向一致；兩筆的 concept_proposals 定義一併改寫清楚。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不若前日真切的千金反為半」語句不通；原文是千金因施心「不若前日之切」而為半，二文為滿。",
+     "suggestion_zh": "改為「施心真切的二文為滿；施心不如前次真切的千金僅為半」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改寫為「施心甚真的二文為滿；施心不如前次真切的數千金只算半」。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "liaofan.1.03",
+    "what_zh": "「有百世之德者，定有百世子孫保之」等：德之厚薄決定子孫之有無與久暫，是本段與 3.01 的核心後果主張，目前只在 1.03.b 以「積善之家有餘慶」帶過。",
+    "quote": "有百世之德者，定有百世子孫保之；有十世之德者，定有十世子孫保之；有三世二世之德者，定有三世二世子孫保之；其斬焉無後者，德至薄也。",
+    "batch": "liaofan.b001"
+   },
+   {
+    "segment_id": "liaofan.1.04",
+    "what_zh": "暗室屋漏中常恐得罪天地鬼神：受教後的敬畏慎獨之行，作為正面典範。",
+    "quote": "在暗室屋漏中，常恐得罪天地鬼神",
+    "batch": "liaofan.b001"
+   },
+   {
+    "segment_id": "liaofan.3.05",
+    "what_zh": "屠康僖獄中細詢、為無辜者平反並不自居功：作為積善典範未抽。",
+    "quote": "公不自以為功，密疏其事，以白堂官",
+    "batch": "liaofan.b001"
+   },
+   {
+    "segment_id": "liaofan.3.08",
+    "what_zh": "中峰批評人不憾己之是非顛倒、反怨天報應有差：對怨天的譴責與自省要求。",
+    "quote": "不憾己之是非顛倒，而反怨天之報應有差乎",
+    "batch": "liaofan.b001"
+   },
+   {
+    "segment_id": "liaofan.3.12",
+    "what_zh": "呂公悔恨一味存厚、不加計較以致養成其惡：本段由此例得出的教訓（善心須配合分辨）只以定義帶過。",
+    "quote": "吾當時只欲存心於厚，不謂養成其惡，以至於此",
+    "batch": "liaofan.b001"
+   },
+   {
+    "segment_id": "liaofan.4.04",
+    "what_zh": "識見之士不忍自狹其量而自拒其福：以不謙為自拒其福的貶抑。",
+    "quote": "稍有識見之士，必不忍自狹其量，而自拒其福也。",
+    "batch": "liaofan.b002"
+   },
+   {
+    "segment_id": "liaofan.4.02",
+    "what_zh": "天將發人，先發其慧而使浮者自實、肆者自斂的說法，及夏建所的謙德典範。",
+    "quote": "凡天將發斯人也，未發其福，先發其慧；此慧一發，則浮者自實，肆者自斂",
+    "batch": "liaofan.b002"
+   }
+  ],
+  "clm.liaofan.3.15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本沒有給出分量，標 strong 是抽取者的判斷；且「先儒」「夫子」之語與作者對事例的評價混為一筆。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified，文本沒有給分量。先儒、夫子之語與舒翁、張翁、靳翁事例都是在說「從難處克己、難捨能捨、難忍能忍」這同一個原則，所以仍合為一筆，不拆開。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文「勿以己之長而蓋人」等只是勸誡，未給分量，標 strong 無依據。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「口頭與書面勸善不可廢棄」略強：原文「不可廢也」是就勸人為善（相較與人為善雖有形跡）說，韓愈語只是引述。",
+     "suggestion_zh": "改為「勸人為善雖較有形跡，但對症下藥時有奇效，不可廢」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為「勸人為善比起與人為善雖較有形跡，但對症下藥時有奇效，不可廢棄」。韓愈語只是引述，移到 known_issues_zh。同段 3.20.b 也用「當」，所以 strength 一併改成 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「失言失人，當反吾智」文本未給分量，strong 無依據。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「所舉事例能導水、防患……」只是重述舉例，不是理由（4.1 第 2 類）。",
+     "suggestion_zh": "刪除此理由，事例寫進 principle 或 scope。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述事例的 utility 理由；開渠、築堤、修橋、施茶飯等事例併入 principle 與其引文。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "claim_type 為勸勉，卻標 strong；文本無分量線索。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 由 strong 改 unspecified（「最宜」是勸勉，沒有分量線索）。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.3.26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "《周禮》此句規定犧牲不用牝，並非禁止殺動物，也非禁止祭祀；killing_animals／sacrifice 皆 prohibit 方向不準。",
+     "suggestion_zh": "改為較貼近的概念（或 proposed），不放 life.killing_animals prohibit；strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「犧牲毋用牝」只限制孟春犧牲的性別，既不禁殺生也不禁祭祀。刪除 life.killing_animals 與 worship.sacrifice 的 prohibit，改用 proposed:以雌獸為犧牲 prohibit（附 concept_proposals）；strength 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.4.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把謙受福、盈招損、丁敬宇事例及「受侮不答、聞謗不辯」混成一筆，且 claimed_consequences 末項是故事預言與應驗，不是規範的後果。",
+     "suggestion_zh": "拆為謙德被讚與自滿被貶兩筆，刪除故事預言一項或移入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：4.01.a 只讚謙德（含丁敬宇典範），盈滿被貶另立 4.01.b（mind.pride condemn）。刪除「預言丁敬宇中式並應驗」這項後果，移入 known_issues_zh；改補作者自己說的後果「人能如此，即天地鬼神，猶將佑之，豈有不發者」。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.4.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "只涵蓋馮開之與趙裕峰，漏掉同段夏建所「氣虛意下，謙光逼人」及「未發其福，先發其慧」的說法；interpretation_status 與其他相似故事主張不一致。",
+     "suggestion_zh": "補述夏建所，或另立一筆。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "夏建所事例與「未發其福，先發其慧」之說另立 4.02.b。interpretation_status 維持 reasonable_interpretation：馮開之有「此心果謙」一語，但趙裕峰一事原文只有敘述，沒有評語，說它是謙德典範要靠本篇的脈絡來解讀；4.01.a 則有作者明說的「極其謙虛」「惟謙受福」，兩者情況不同。"
+     }
+    }
+   ]
+  },
+  "clm.liaofan.4.03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「夢中人物要求積德無咎」過強：原文「須積德無咎者，方有名」是描述科第名單的條件，「幸自愛」才是勸語。",
+     "suggestion_zh": "改為描述條件並單列勸語。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為描述性的條件（陰間三年考較，須積德無咎者方有名，新有薄行者除名），勸語只取「幸自愛」，不再寫成夢中人物要求積德無咎。標題同步修改。"
+     }
+    }
+   ]
+  }
+ }
+}

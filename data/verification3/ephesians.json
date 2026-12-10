@@ -1,0 +1,86 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "ephesians",
+ "claims": {
+  "clm.ephesians.03.01-13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "Greek 3:13 為 ταῖς θλίψεσίν μου ὑπὲρ ὑμῶν（我為你們所受的患難），患難是保羅的，不是讀者的；本筆寫成「因為你們所受的患難」，歸屬有誤。",
+     "suggestion_zh": "改為「我〔保羅〕求自己不因為我為你們所受的患難而灰心」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：ταῖς θλίψεσίν μου ὑπὲρ ὑμῶν 是保羅為讀者所受的患難。原則改為「我〔保羅〕求〔自己〕不因我為你們所受的患難而灰心」。"
+     }
+    }
+   ]
+  },
+  "clm.ephesians.04.25-32.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 ὀργίζεσθε 是命令式（引自詩篇），文本容許生氣、只禁止犯罪與留怒；stance 標 mind.anger prohibit 方向過強，且與同批 .i（除去暴怒）混淆。",
+     "suggestion_zh": "改為 discourage（或不放 prohibit），並在 known_issues_zh 說明容許生氣但設限。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文以命令句禁止生氣時犯罪與怒氣過日落，discourage 未必更準；known_issues_zh 已說明 ὀργίζεσθε 不抽成發怒義務。"
+     }
+    }
+   ]
+  },
+  "clm.ephesians.04.25-32.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "βλασφημία 在此指詆毀、辱罵他人的話，清單已有 speech.slander／speech.harsh，不需 proposed 概念。",
+     "suggestion_zh": "改用 speech.slander 或 speech.harsh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：βλασφημία 兼含詆毀與辱罵，清單已有對應概念。立場改為 speech.slander prohibit ＋ speech.harsh prohibit，撤回 proposed:詆毀辱言。"
+     }
+    }
+   ]
+  },
+  "clm.ephesians.05.06-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「神的憤怒臨到不順服的人」是宣稱的後果，不是為何應不受欺騙的理由。",
+     "suggestion_zh": "移到 claimed_consequences（if_violated／unspecified），或改述為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「神的憤怒臨到悖逆之子」的內容是神罰，與 5:5 的處理一致，移到 claimed_consequences（divine_punishment）。原文沒有直說受騙者本人會受憤怒，方向標 unspecified，並在 note_zh 說明 γὰρ 的根據作用。"
+     }
+    }
+   ]
+  },
+  "clm.ephesians.05.06-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "同上：神的憤怒臨到不順服者是後果性陳述；且本筆合併 5:7 與 5:11 兩個禁令。",
+     "suggestion_zh": "將憤怒移至 claimed_consequences；可考慮 5:7（不同夥）與 5:11（不參與黑暗行為）分開。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：憤怒句移到 claimed_consequences（divine_punishment，unspecified，註明 οὖν 承接 5:6）。5:7（不與他們同夥）與 5:11（不參與黑暗無果效的行為）對象不同，拆開：本筆只留 5:7，5:11 新增為 clm.ephesians.05.06-14.g。"
+     }
+    }
+   ]
+  }
+ }
+}

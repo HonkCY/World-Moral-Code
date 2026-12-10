@@ -1,0 +1,172 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "philemon",
+ "claims": {
+  "clm.philemon.01.04-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "保羅的喜樂與安慰是他陳述的自身感受，並非「行此愛會帶來」的後果；與 principle 重述重疊，近似 4.1 所列的假後果。",
+     "suggestion_zh": "刪除，或改為只保留「眾聖徒的內心藉他得舒暢」；保羅的喜樂寫進 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：保羅的喜樂與眾聖徒得舒暢是稱許的內容，不是「行此愛會帶來」的後果。刪去 claimed_consequences，併入 principle。"
+     }
+    },
+    {
+     "field": "speech_act.mode",
+     "severity": "minor",
+     "problem_zh": "書信中的稱許用 other 過於籠統。",
+     "suggestion_zh": "改為 direct_teaching 或 recommendation_statement 之類較貼近的值，或在 note 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：這是書信感恩段中對收信者的稱許，既非教導也非建議；direct_teaching 或 recommendation_statement 會誤導讀者，mode 清單中沒有更貼切的值，維持 other。"
+     }
+    }
+   ]
+  },
+  "clm.philemon.01.04-07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "祈願句（ὅπως 子句，依附於第4節的祈禱）標為 recommend，方向偏強；proposed 概念「信仰的共享」尚可，但 stance 較接近 praise／ideal 而非建議。",
+     "suggestion_zh": "改用較弱的立場，或在 known_issues_zh 說明這是祈禱而非對收信者的指示。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；known_issues_zh 已說明本句是祈願。"
+     }
+    }
+   ]
+  },
+  "clm.philemon.01.08-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "第9節「為愛的緣故寧可懇求」說明保羅為何用懇求而不用命令，並非「為何應以弟兄相待阿尼西謀」的理由；掛在此主張下是理由錯置。",
+     "suggestion_zh": "移到說明保羅取向的另一處（known_issues_zh），或明寫它是懇求方式的理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：第9節說明的是保羅為何懇求而不命令。從本筆刪去，另立 clm.philemon.01.08-16.c。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「稱他為我的孩子、親愛的弟兄」是關係的稱呼與定性，與 principle 重疊，未說出「為什麼應當」。第11節（先前無用、如今有用）、第15節（暫時分離為要永遠擁有）才是文本給的相關說明。",
+     "suggestion_zh": "刪除第二條，或改引第15節（τάχα，語氣為「或許」）作為理由並標明語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「我的孩子、親愛的弟兄」是稱呼，與 principle 重疊。刪去，改列第15節（τάχα，標 interpretive 並註明是推測語氣）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張的核心是「不再當奴隸、而當弟兄」，只放 relationships.benevolence，未涵蓋 justice.slavery；known_issues 已說明不推為釋奴要求，故可用較弱方式處理。",
+     "suggestion_zh": "可加 justice.slavery 並用 recommend 或 define，或在 known_issues_zh 說明未選的理由。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；justice.slavery 該用何種立場需要斟酌，known_issues_zh 已說明不推為釋奴要求。"
+     }
+    }
+   ]
+  },
+  "clm.philemon.01.08-16.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "第14節是保羅說明自己「不願未經同意而行」的目的（ἵνα 子句），principle 把它寫成「收信者的善行應出於自願」的一般性陳述，比原文稍強。",
+     "suggestion_zh": "改寫成保羅表明其目的是使收信者的善行不出於勉強，而出於自願；通則化的部分寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：principle 改寫為保羅陳述的目的（他不願未經同意而行，為使收信者的善行出於自願而非勉強）；通則化的部分移入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.philemon.01.17-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.debt 標 require，會被讀成「應當償還債務」的一般要求；文本是保羅個人承擔對方可能的欠負。",
+     "suggestion_zh": "改用較貼切的立場，或在 known_issues_zh 說明這是個人承諾而非一般規範。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場留待逐概念分析；但在 known_issues_zh 註明這是保羅個人承擔欠負，不是償債的一般規範。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "第19節「不必說你連自己也欠我」是修辭性的提醒（παράλειψις），它支持的是保羅請求收信者接納，並非保羅自己承擔欠款的理由。",
+     "suggestion_zh": "改為只列在 known_issues_zh，或明寫其作用是加重對收信者的請求。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：第19節後半是加重請求的修辭（παράλειψις），不是保羅承擔欠款的理由。從 justifications 刪去，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.philemon.01.17-22.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.helping 概念對應偏寬：第20節是保羅請求自己得益與內心舒暢（ὀναίμην、ἀνάπαυσον），沒有說「助人」這一行為，且與第17節接納阿尼西謀的請求高度重疊。",
+     "suggestion_zh": "考慮改用 proposed 概念，或與 17.a 合併／說明關聯；把 stances 的字面依據寫清楚。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文沒有「助人」。改用 proposed:使人心得舒暢（呼應第7節），並在 known_issues_zh 說明在上下文中可能就是指第17節接納阿尼西謀。"
+     }
+    }
+   ]
+  },
+  "clm.philemon.01.17-22.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0].kind",
+     "severity": "minor",
+     "problem_zh": "「盼望藉祈禱得以回到你們那裡」是保羅預備住宿的原因與背景，歸為 appeal_to_consequence 不太貼切，也不是對收信者的理由。",
+     "suggestion_zh": "改為較中性的理由類型，或列入 known_issues_zh；注意 ὑμῶν 為複數，justification 與 scope 對象不一致，應說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：γάρ 子句是請求的背景理由，不是訴諸後果。kind 改為 other，轉述改為「得以被賜給他們」（不用「回到」），並註明單數命令與複數「你們」的不一致。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "philemon.01.17-22",
+    "what_zh": "第21節保羅表達對收信者順從的信心，並預期他會做得比所說的更多，這是對順從與超出要求之行的期待，帶有規範性。",
+    "quote": "πεποιθὼς τῇ ὑπακοῇ σου ἔγραψά σοι, εἰδὼς ὅτι καὶ ὑπὲρ ἃ λέγω ποιήσεις.",
+    "batch": "philemon.b001"
+   },
+   {
+    "segment_id": "philemon.01.08-16",
+    "what_zh": "第8–9節保羅有權以命令要求，卻因愛而寧可懇求，顯示以愛優先於權柄的取向；目前只作為 08-16.a 的（錯置的）理由。",
+    "quote": "διὰ τὴν ἀγάπην μᾶλλον παρακαλῶ",
+    "batch": "philemon.b001"
+   }
+  ]
+ }
+}

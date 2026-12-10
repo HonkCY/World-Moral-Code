@@ -1,0 +1,134 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "yinzhiwen",
+ "claims": {
+  "clm.yinzhiwen.03.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「信友」只是信，轉述寫成「忠信」多了「忠」。",
+     "suggestion_zh": "改為「應守信義對待朋友」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只有「信友」，轉述改為「應以信對待朋友」，刪去多出的「忠」；不採建議的「信義」，以免又多出「義」。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.03.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文「毋慢師長」是禁止句式，標為 action_obligation／require 並寫「應敬重」，多了「敬重」。",
+     "suggestion_zh": "改為 action_prohibition 或維持 recommend 風格，principle 寫「不可怠慢師長」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「毋」是禁止句：claim_type 改為 action_prohibition，立場改為 relationships.teachers prohibit，principle 改為「不可怠慢師長」，刪去「敬重」。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.03.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文「毋侮聖言」是禁止句式，卻標 require 並加「敬重」。",
+     "suggestion_zh": "改為禁止方向，principle 寫「不可侮慢聖人之言」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 action_prohibition，principle 改為「不可侮慢聖言〔聖人之言〕」，立場改為 proposed:侮慢聖言 prohibit，並更新 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「如濟涸轍之魚」是比喻，不是理由（規範 4.1 第 2 類）。",
+     "suggestion_zh": "移除 justifications，把比喻寫進 principle（已有）或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "涸轍之魚、密羅之雀是說明濟急救危方式的比喻，不是理由；已移除 justifications，比喻原本就寫在 principle。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.05.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「舉善薦賢」未限於官員，governance.officials 是硬套。",
+     "suggestion_zh": "改用 proposed 概念或少放這個立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（「薦賢」慣用義是向上推薦賢才，governance.officials 是否適用需要斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.08.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/principle",
+     "severity": "minor",
+     "problem_zh": "原文「勿棄字紙」是禁止句，轉述成「應保留字紙」並標 require，方向與句式不合。",
+     "suggestion_zh": "改為「不可丟棄字紙」，claim_type 用 action_prohibition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 action_prohibition，principle 改為「不可丟棄字紙〔寫有文字的紙〕」，刪去「應保留」；立場改為 proposed:丟棄字紙 prohibit，並更新 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「諧和宗族」談宗族和睦，family.ancestors 是祖先概念，不貼切。",
+     "suggestion_zh": "改用宗族／親屬相關概念或 proposed。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "概念清單中 family.ancestors 的定義是「祖先、宗族與傳宗接代」，明列宗族，不只指祖先；「諧和宗族」對應它並不算硬套，維持原樣。"
+     }
+    }
+   ]
+  },
+  "clm.yinzhiwen.10.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「口是心非」是言語與內心不一致，speech.truthfulness 更貼切；self.integrity 偏泛。",
+     "suggestion_zh": "加入或改用 speech.truthfulness。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speech.truthfulness 的定義包含「言語與內心一致」，加入 speech.truthfulness require；self.integrity（表裡如一）也有依據，保留。"
+     }
+    }
+   ]
+  }
+ }
+}

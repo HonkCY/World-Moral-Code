@@ -1,0 +1,104 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "esther",
+ "claims": {
+  "clm.esther.01.16-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "本段 1:17–20 明載米母干的理由（王后之事傳開，眾婦將輕看丈夫）與預期結果（「all the wives will give their husbands honor」），主張卻留空；這是文本有的理由，不是捏造。",
+     "suggestion_zh": "補上米母干提出的理由與預期結果，並註明出自臣僚進言、王採納。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：1:17–18、1:20 有米母干的理由與預期結果，1:21 說王照他的話行並發此信。補兩項理由（social_harmony：防眾婦藐視丈夫；appeal_to_consequence：諭旨傳開後眾婦尊敬丈夫），標 interpretive 並註明是臣僚進言、王採納。"
+     }
+    }
+   ]
+  },
+  "clm.esther.04.13-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`community.group_loyalty` 在文本中沒有字面依據；末底改只說「不要以為你在王宮能逃脫」「此時若沉默」。",
+     "suggestion_zh": "拿掉 group_loyalty，保留 life.saving_life 並說明為語境解讀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：4:13–14 只說不要以為在王宮能逃脫、此時不要沉默，沒有「忠於群體」的字面依據；刪去 community.group_loyalty，保留 life.saving_life（既有 known_issues 已註明是依語境的讀法）。"
+     }
+    }
+   ]
+  },
+  "clm.esther.08.03-06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這是以斯帖對王的具體請求（petition），不是規範原則；標為 recommendation 稍強。",
+     "suggestion_zh": "改用 other，或在 known_issues 說明此為請願，規範成分主要在理由（不忍見族人滅亡）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：8:5 是以斯帖對王的具體請願，不是建議性規範；claim_type 改 other，known_issues 註明規範成分主要在 8:6 的理由。"
+     }
+    }
+   ]
+  },
+  "clm.esther.08.07-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "8:11「טף ונשים」（their little ones and women）的所屬有歧義，可指攻擊者的婦孺或猶太人自己的婦孺；principle 直接寫成「包括婦孺」，等於採一種讀法，卻標 direct_textual_claim。",
+     "suggestion_zh": "狀態改 contested，principle 中立表述並在 known_issues 並列兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：8:11「הַצָּרִים אֹתָם טַף וְנָשִׁים」的婦孺可屬攻擊者或屬猶太人。interpretation_status 改 contested，principle 改中立表述，known_issues 並列兩種讀法。check-batch 仍有「contested 未連結 alternatives」的 WARN；依規範以文字寫出其他讀法，不另立重複主張。"
+     }
+    }
+   ]
+  },
+  "clm.esther.10.01-03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫的是「受悅納的正面描寫」，是描述，不是規範內容；真正可抽的是「求本族之益、向族人說平安」被讚許。",
+     "suggestion_zh": "改寫 principle 為末底改『求本族之益、向族裔說和平的話』被正面描寫。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：principle 改寫為末底改「為本族求好處、向全族說平安的話」受正面描寫，不再以「受悅納」為主。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`governance.public_good` 偏離文本，所求是『本族』的益處。",
+     "suggestion_zh": "改用較貼切的概念或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：10:3 所求的是「לְעַמּוֹ」本族之益，不是公共事務；立場改為 community.group_loyalty praise，刪去 governance.public_good。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "esther.04.13-17",
+    "what_zh": "以斯帖決定違法入見王，並表明甘冒死亡（自願承擔，非一般義務；可抽為 voluntary_commitment，宜標敘事人物言語）",
+    "quote": "וְכַאֲשֶׁ֥ר אָבַ֖דְתִּי אָבָֽדְתִּי",
+    "batch": "esther.b001"
+   }
+  ]
+ }
+}
