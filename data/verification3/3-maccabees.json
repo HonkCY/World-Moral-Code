@@ -1,0 +1,492 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "3-maccabees",
+ "claims": {
+  "clm.3-maccabees.01.16-29.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談的是「非法而傲慢的行動」與聖所被褻瀆，worship.divine_name 指神名與神聖之物的敬畏，對應偏寬。",
+     "suggestion_zh": "保留 mind.pride，聖所褻瀆可用 proposed 或移除 divine_name。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除過寬概念並改明非法傲慢之語出自祈求。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔闖入聖所〕為補字，且引文「μὴ περιδόντα…」是官員祈求神不要坐視，此處把它說成敘述者評價略強。",
+     "suggestion_zh": "註明這是官員與猶太人祈求中的說法，並與 βεβήλωσις 分開。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改明說話者與聖所褻瀆的敘述來源。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.01.16-29.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 與 rank 的搭配過度；原文是寧死不願見聖所被褻瀆，不是比較兩項價值的明確排序。",
+     "suggestion_zh": "保留 courage.martyrdom，去掉 divine_name 或改用 proposed:聖所不可褻瀆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 worship.divine_name 及其不當 rank。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.02.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "所多瑪人被燒毀的理由是「驕橫、惡行」；statement 把神的審判與所多瑪事例合成一筆，但 stances 只有 mind.pride，遺漏對「不義」的一般譴責。",
+     "suggestion_zh": "補充說明不義與驕橫並列，或拆分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補明原文並列不義、強橫與傲慢。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.02.01-11.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "justice.slavery condemn 過度；原文只說法老奴役神的子民而受罰，是對迫害神之民的審判，不是對奴役制度的立場。",
+     "suggestion_zh": "改用 proposed:壓迫神的子民，或刪除該 stance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以限定的 proposed 概念取代對奴役制度的泛化。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「呈現這種奴役的罪責」是抽取者的詮釋，原文並未說罪責。",
+     "suggestion_zh": "改為「祈禱援引神懲罰奴役者的先例」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為援引神懲罰奴役者的先例。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.02.01-11.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這只是對過往事蹟的敘述，並未讚揚信靠本身；用 virtue_or_character 加 praise 偏強。",
+     "suggestion_zh": "狀態標 interpretive 並降低 stance，或不立此筆。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆已標合理解讀並限定為過去拯救的先例；明示信靠者獲救足以支持此有限的正面呈現。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.02.01-11.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是神的許諾回顧，並非勸人祈禱；recommend 與 ideal_or_exhortation 屬推論。",
+     "suggestion_zh": "已標 reasonable_interpretation，建議改 interpretive 並強調這是群體的回述。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆已標 reasonable_interpretation 並明記是許諾回述，未把它當直接命令；不存在「interpretive」的 interpretation_status 值。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.02.12-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「神已分別這地為聖」是祈禱中的前提，並非明說為何褻瀆是錯，kind 標 purity 略勉強。",
+     "suggestion_zh": "改 other，或移入 assumptions。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "聖所已被神聖化是祈禱中褻瀆評價的直接理由，purity 類型可用。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.02.21-33.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "這是群體的行為與態度，不是敘述者的判斷；statement 以「厭棄」描述正確，但 stance condemn 歸於敘述者角度。",
+     "suggestion_zh": "known_issues 註明敘述者是否贊同並不明確。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在已知問題明記這是群體態度，敘述者是否贊同未明。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.03.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler 限於談忠君之道本身時，此處是對猶太人的辯護性描述。",
+     "suggestion_zh": "可保留但已標 interpretive，建議降為 praise 並註明辯護語境。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文直接稱猶太人對君王持不變的善意與忠信；本筆已標合理解讀及辯護語境，praise 合適。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.03.01-10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:正當行為 過於空泛。",
+     "suggestion_zh": "可改用現有 relationships 或 self 類概念，或不立 stance。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文泛稱正義的善行，現有概念沒有不失真的更精確對應；proposed 已提供定義與理由。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.03.11-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「敘述者貶斥」稍強；原文只是描述國王因順境自滿而不顧神的權能。",
+     "suggestion_zh": "寫成「敘述者描述…」並用 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為敘述者描述，不強稱直接貶斥。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.04.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「譴責」是抽取者的措辭；原文以敘述呈現官員的苛酷及連敵人也流淚。",
+     "suggestion_zh": "改為「敘述者描寫…並藉敵人也落淚突顯其過度」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為描寫苛酷及其突顯效果，不強稱直接譴責。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.05.01-12.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「不虔敬、違法」的評語來自猶太人祈禱（ἀνοσίαν）與敘述者（ἀθέσμου），principle 合併成「本段評為」，且 claimed_consequences 把神使國王沉睡寫成 if_violated 後果，是事件而非規範性後果。",
+     "suggestion_zh": "拆明說話者；將沉睡改為 known_issues 或僅作敘事背景。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "區分祈禱與敘述者評語，刪除把沉睡事件當普遍後果的內容。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.05.13-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張稱「敘述者…評為甚於法拉里斯」，其實原文是「ὠμότητα χείρονα Φαλάριδος ἐσχηκὼς」，確為敘述者評價，但第二筆引文（國王命令）屬國王言，易混淆。",
+     "suggestion_zh": "引文只保留敘述者評價部分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "只保留敘述者對殘酷的評價引文。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.05.42-51.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement 是「描寫」意圖，並未表達譴責；stance condemn 為推論。",
+     "suggestion_zh": "改寫為敘述者的負面描寫。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改寫為敘述者負面描寫的意圖。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.06.01-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "祈禱說他們被「不義地」滅亡；「被非法者任意當作陰謀者處死」是 6:12 的另一句，拼合成一句略偏。",
+     "suggestion_zh": "拆寫兩句並附各自的說話者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "分開兩處祈禱陳述及其來源。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.06.01-15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.idolatry 用 discourage 偏弱，原文是寧死不事虛妄的典範；且 martyrdom「praise」是祈禱中的援引。",
+     "suggestion_zh": "idolatry 改 condemn 或 prohibit；註明是祈禱援引的先例。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將 idolatry 由 discourage 改為 condemn，保留祈禱先例的限定。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.06.16-29.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「親信」「忠誠」的猶太人是國王語氣；國王把責任推給親信，本身是人物言說，不是本書立場。",
+     "suggestion_zh": "known_issues 已提醒，建議 speech_act 保持 narrative_character_speech 並降低 strength。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原紀錄已是人物言說、strength unspecified，且 known_issues 明記國王推責不可採。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.06.16-29.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "justice.slavery require 不貼切；解除不義拘禁不是廢奴；repair.repentance 也錯，「求寬恕」是請求猶太人原諒（παραιτησάμενοι），不是要求悔改。",
+     "suggestion_zh": "改為 justice.mercy 或 proposed:釋放不義受囚者，並移除 repentance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以「釋放不義受囚者」取代 slavery 與 repentance。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 是抽取者推測，王命並非規範性強度標示。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.06.30-41.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "屬群體制定的紀念日，constitutive_rule 可接受，但 strength strong 無文本依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.07.01-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "王令的 strong 無文本標示。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果是國王對自己（「我們」）說的，不是對所有人；放進一般禁令易誤讀。",
+     "suggestion_zh": "在 scope 說明警告針對國王本人。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "範圍明記警告中的「我們」是國王及其一方。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.07.10-23.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "community.apostasy condemn 沒有原文依據；本段是國王允許，不是文本對背教者的譴責。",
+     "suggestion_zh": "只保留 capital_punishment permit，另可用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 community.apostasy condemn。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "允許的是對「自願背棄神與律法者」行刑；justification 結合了猶太人的論點與國王接受，應分開。",
+     "suggestion_zh": "拆分說話者。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原 justifications 已明確標示猶太群體提出論點、國王接受，未混同為同一說話者。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.07.10-23.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "relationships.gratitude 對應過度；原文只是祭司向國王致祝詞，並無感恩。",
+     "suggestion_zh": "刪除此 stance 或整筆移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以 social.deference 取代 gratitude。"
+     }
+    },
+    {
+     "field": "title_zh",
+     "severity": "minor",
+     "problem_zh": "「施惠的國王」為補入。",
+     "suggestion_zh": "改為「祭司向國王致祝頌被視為合宜」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為不補入施惠。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.07.10-23.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「至死」被解釋為死亡威脅是抽取者詮釋，已標 interpretive，可接受；但 claimed_consequences 的「完全拯救」可能被讀成來世。",
+     "suggestion_zh": "已註明本次獲救，維持。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "已明確註記「完全拯救」是本次獲救，該意見亦承認可維持。"
+     }
+    }
+   ]
+  },
+  "clm.3-maccabees.07.10-23.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "3-maccabees.03.01-10",
+    "what_zh": "希臘人鄰居雖無力相助，仍鼓勵猶太人並暗中承諾援助，是對受難者的同情與互助。",
+    "quote": "πίστεις ἐδίδουν συνασπιεῖν, καὶ πᾶν ἐκτενὲς προσοίσεσθαι πρὸς ἀντίληψιν.",
+    "batch": "3-maccabees.b001"
+   },
+   {
+    "segment_id": "3-maccabees.06.01-15",
+    "what_zh": "祈禱稱神憎惡狂妄、富於憐憫（μισούβρι, πολυέλεε），是對神品格的規範性描述。",
+    "quote": "Καὶ νῦν μισούβρι, πολυέλεε, τῶν ὅλων σκεπαστά",
+    "batch": "3-maccabees.b001"
+   },
+   {
+    "segment_id": "3-maccabees.02.21-33",
+    "what_zh": "國王受罰後不悔改，反而更加作惡；敘述者對不悔改的評價。",
+    "quote": "οὐδαμῶς εἰς μετάμελον ἦλθεν ἐπιτιμηθεὶς",
+    "batch": "3-maccabees.b001"
+   },
+   {
+    "segment_id": "3-maccabees.06.30-41",
+    "what_zh": "猶太人將獲救的場所改為宴飲，並以不為飲酒與貪食而為感恩作為節日的目的，已抽；但國王隨後以奢華筵席感謝神，也是對神的感恩表現。",
+    "quote": "ἀδιαλείπτως εἰς οὐρανὸν ἀνθωμολογεῖτο μεγαλομερῶς",
+    "batch": "3-maccabees.b001"
+   }
+  ]
+ }
+}

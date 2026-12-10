@@ -1,0 +1,316 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "hosea",
+ "claims": {
+  "clm.hosea.01.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「受命娶淫亂之婦」是一次性的先知象徵行動，標 sexuality.marriage require 像是對婚姻本身提出要求，與 known_issues 自述的「不推廣為一般婚姻規則」不一致。",
+     "suggestion_zh": "改用 proposed 或 other 類標籤，或在 stances 之外說明；claim_type 亦可降為較描述性的類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 sexuality.marriage require 改為 proposed:先知的象徵行動（附 concept_proposals），避免讀成一般婚姻規則；類型保留 action_obligation，因原文確是給何西阿個人的命令，受話者已限定。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.01.01-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "1:4 只說耶和華將追討耶斯列的流血於耶戶家，沒有直接寫「殺人是惡」；life.killing_humans condemn 是由追討讀出，卻標 direct_textual_claim。",
+     "suggestion_zh": "interpretation_status 改為 reasonable_interpretation，或把立場說明為對特定流血事件的追討。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "詮釋狀態改為 reasonable_interpretation，原則改寫為「流血被當作要向耶戶家追討的罪」並改 interpretive；known_issues 註明譴責由「追討」讀出、指特定事件。保留 life.killing_humans condemn。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.02.01-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同一筆把「要除去淫亂」（2:2）與「追隨情人、向巴力燒香而忘記耶和華受譴責」（2:5、13）合為一個原則，且都歸給「以妻子為喻的以色列」，兩者方向不同（要求／譴責）。",
+     "suggestion_zh": "拆成兩筆：除去淫亂的要求，與對追隨巴力、忘記耶和華的譴責。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：b 只留 2:2 除去淫亂的要求（附 2:3「否則」的警告，立場 community.apostasy prohibit）；追隨情人、向巴力燒香而忘記耶和華的譴責另立 clm.hosea.02.01-15.c（附 2:8 理由與 2:9–13 後果）。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.04.01-14.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "אָלֹה 在此可是咒詛或（假）誓，與 כחש（說謊）連用；將它對應 speech.harsh（惡口與辱罵）超出概念邊界。",
+     "suggestion_zh": "改用 speech.oaths（若讀作假誓）或 proposed 標籤，並把歧義寫入 known_issues_zh；現有 known_issues 已提歧義但 stances 未反映。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場由 speech.harsh 改為 speech.oaths（אָלֹה 與說謊並列，較近起誓／假誓），原則與標題寫成「咒詛或起誓」，歧義寫入 known_issues_zh，詮釋狀態改為 reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.04.01-14.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "4:4 的 אַךְ אִישׁ אַל־יָרֵב וְאַל־יוֹכַח 語境與語意不明（可能是神對先知的指示、對祭司的控訴背景，或反諷），標成 action_prohibition 並 prohibit，強度偏強；known_issues 自己承認「不能據此建立普遍禁止」。",
+     "suggestion_zh": "interpretation_status 改為 contested，claim_type 改為較弱的類型，或把「不要責備」的讀法列為 alternatives。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型由 action_prohibition 改為 other，立場改為 speech.admonish discourage，詮釋狀態改為 contested；known_issues 寫出 4:4 的不同讀法（未另立主張，故 check-batch 留一則 WARN）。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.04.01-14.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "4:11 原文只描述「淫亂、酒與新酒奪去心智（לֵב）」，沒有說「應慎戒」；principle 加入勸誡語氣，且 claim_type 用 recommendation、立場用 discourage，比文本強。",
+     "suggestion_zh": "principle 改為描述性（淫亂與酒使人失去心智）；類型改 virtue_or_character 或描述性類型，立場視需要用 discourage 並註明為由後果讀出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則刪去原文沒有的「應慎戒」，改為負面評價並註明只說後果；類型由 recommendation 改為 virtue_or_character；立場保留 discourage 並註明是由後果讀出。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.04.15-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆含三項彼此獨立的指示：猶大不可犯罪、不要到吉甲、不要上伯亞文；並歸於 worship.idolatry prohibit 一個立場。",
+     "suggestion_zh": "可拆成「猶大不可犯罪／效尤」與「不要往吉甲、伯亞文」；後者文本未明說是偶像崇拜，宜註明為由語境讀出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆分：a 只留「即使以色列行淫，猶大也不可成為有罪」（community.apostasy prohibit，註明由行淫比喻讀出）；「不要往吉甲、上伯亞文」另立 clm.hosea.04.15-19.e，立場 worship.idolatry prohibit 並註明是由 4:13、4:17 語境讀出。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.05.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「偏離者」「宰殺或殺戮」所指不明，proposed:偏離者的宰殺行徑 只是複述原文，且 consequence『神將管教他們』與 principle 內『神將管教』重複。",
+     "suggestion_zh": "consequence 與 principle 去重；概念可評估 life.killing_humans，或保留 proposed 但改成較概括的標籤。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則刪去與後果重複的「神將管教他們」。提議概念的標籤需斟酌被殺者是人或牲畜，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.05.08-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:追隨人的命令 加了「人的」，原文 צָו 所指不明（known_issues 也說不明），標籤超出文本。",
+     "suggestion_zh": "標籤改為中性的「追隨 צו」或「依從不明的號令」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "提議概念改為中性的「追隨號令」，刪去原文沒有的「人的」，並更新 concept_proposals；原則同時刪去與後果重複的「受欺壓、被壓碎」。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.06.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "6:1–3 的勸呼是人民（或先知）的話，緊接 6:4 神以「你們的慈愛如早晨的雲」回應，暗示這番歸回宣告本身不深；principle 把它當成可直接推薦的要求，known_issues 只提到發言者身分，未提 6:4 的回應。",
+     "suggestion_zh": "known_issues 加註 6:4 對這番話的回應；interpretation_status 可改 reasonable_interpretation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues 加註 6:4 以「你們的慈愛如早晨的雲」回應這番話，可讀為批評其膚淺；詮釋狀態改為 reasonable_interpretation。同出 6:3 的 clm.hosea.06.01-11.b 比照加註並改狀態。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.10.09-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "consequence『祂將來臨，將公義降給他們』與 principle 內「直到祂來臨，將公義降給你們」是同一句，重複；12 節的「直到」是行動期限，不是另一個後果。",
+     "suggestion_zh": "刪去重複的 consequence，或只保留「祂來臨並降下公義」作為期限。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去與原則重複的後果；known_issues 註明「直到祂來臨」是尋求的期限，原文沒有明說因果。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.10.09-15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "10:13 說的是倚靠自己的道路與眾多勇士，沒有外邦援助；proposed:依靠外邦援助與軍力 的「外邦援助」在本節無依據。",
+     "suggestion_zh": "改為 proposed:倚靠自己的道路與軍力。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "提議概念改為「倚靠自己的道路與軍力」並更新 concept_proposals，刪去 10:13 沒有的外邦援助。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "hosea.01.01-11",
+    "what_zh": "1:7 神將憐憫猶大家，以耶和華拯救，而不是靠弓、刀、戰爭、馬匹或騎兵；關於得救不憑武力的主張（war 領域，可抽為一筆）。",
+    "quote": "וְלֹ֣א אֽוֹשִׁיעֵ֗ם בְּקֶ֤שֶׁת וּבְחֶ֨רֶב֙ וּבְמִלְחָמָ֔ה בְּסוּסִ֖ים וּבְפָרָשִֽׁים",
+    "batch": "hosea.b001"
+   },
+   {
+    "segment_id": "hosea.04.01-14",
+    "what_zh": "4:13 在山頂、山岡、橡樹下獻祭燒香（高處祭祀）受責，女兒行淫、媳婦姦淫是其後果；未抽取，worship 領域的譴責。",
+    "quote": "עַל־רָאשֵׁ֨י הֶהָרִ֜ים יְזַבֵּ֗חוּ וְעַל־הַגְּבָעוֹת֙ יְקַטֵּ֔רוּ",
+    "batch": "hosea.b001"
+   },
+   {
+    "segment_id": "hosea.05.01-07",
+    "what_zh": "5:1 祭司、以色列家與王家被審判，因為成了米斯巴的網羅與他泊山上張開的網（領袖誘人入罪／陷害）。",
+    "quote": "כִּֽי־פַח֙ הֱיִיתֶ֣ם לְמִצְפָּ֔ה וְרֶ֖שֶׁת פְּרוּשָׂ֥ה עַל־תָּבֽוֹר",
+    "batch": "hosea.b001"
+   },
+   {
+    "segment_id": "hosea.06.01-11",
+    "what_zh": "6:8 基列是作孽之人的城，滿有血跡（流血）；只抽了 6:9 的祭司結夥殺人。",
+    "quote": "גִּלְעָ֕ד קִרְיַ֖ת פֹּ֣עֲלֵי אָ֑וֶן עֲקֻבָּ֖ה מִדָּֽם",
+    "batch": "hosea.b001"
+   },
+   {
+    "segment_id": "hosea.07.01-12",
+    "what_zh": "7:5 王的日子，眾首領因酒的熱力而病，王與褻慢人攜手；與飲酒及領袖行徑有關的譴責。",
+    "quote": "הֶחֱל֥וּ שָׂרִ֖ים חֲמַ֣ת מִיָּ֑יִן מָשַׁ֥ךְ יָד֖וֹ אֶת־לֹצְצִֽים",
+    "batch": "hosea.b001"
+   },
+   {
+    "segment_id": "hosea.08.01-14",
+    "what_zh": "8:12 神為他寫了許多律法，他們卻視為與己無關的怪事（輕忽、拒絕神的律法）；與 8:1 背約不同，是另一處獨立控訴。",
+    "quote": "רבו תּֽוֹרָתִ֑י כְּמוֹ־זָ֖ר נֶחְשָֽׁבוּ",
+    "batch": "hosea.b001"
+   }
+  ],
+  "clm.hosea.13.01-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但 13:4 為神的自我宣告加「你不可認識別神」，文本未給傳統分類或分量標示，native_label 也為空。",
+     "suggestion_zh": "改為 unspecified，或說明 strong 的文本依據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "13:4 只以 לֹא תֵדָע 否定句表達，文本未給分量或傳統分類；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.14.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "14:4–7 的醫治、愛與如甘露的應許，經文並未以條件句連到「歸回」，列為 if_followed 是依段落次序推出的因果連結（抽取者已在 known_issues 自承）。",
+     "suggestion_zh": "direction 改 unspecified，或把應許移到 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "14:4–7 的應許未以條件句連到歸回；兩項後果方向改為 unspecified（保留 interpretive），known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.14.01-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "14:2 是教人說的禱詞內容；worship.sacrifice 標 recommend 把「承諾還上公牛」讀成對獻祭的勸勉，超出文本。",
+     "suggestion_zh": "sacrifice 立場改較弱或移除，只留 worship.prayer。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本讀法把口唇視為比喻性的祭，不是勸人獻公牛；刪除 worship.sacrifice，只留 worship.prayer recommend。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.14.01-09.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「這被呈現為正面的行路方式」是抽取者的後設說法，原文只說耶和華的道路正直、義人行在其中、悖逆者在其中跌倒。",
+     "suggestion_zh": "刪除後設語句，直接轉述原文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「這被呈現為正面的行路方式」，原則只轉述道路正直、義人行在其中；悖逆者跌倒仍在後果欄。"
+     }
+    }
+   ]
+  },
+  "clm.hosea.14.01-09.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "與 b 為同一禱詞的另一讀法，worship.sacrifice 標 recommend 同樣是把禱詞中的承諾推成勸勉。",
+     "suggestion_zh": "同 b：調整或移除 sacrifice 立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（此讀法下公牛祭有字面依據，是否標 recommend 需斟酌。）"
+     }
+    }
+   ]
+  }
+ }
+}

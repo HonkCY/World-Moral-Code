@@ -1,0 +1,182 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "lamentations",
+ "claims": {
+  "clm.lamentations.01.11-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「說話者表述主因這些過犯使自己失去力量」語句不通順，主詞與動詞糾纏，讀者難以對照原文。",
+     "suggestion_zh": "改寫為「說話者說自己的過犯如軛加在頸上，使她的力量衰敗，並被交在她無法抵擋的人手中」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改寫為「她的過犯由〔主〕親手繫成軛，加在她的頸上，使她力量衰敗；主把她交在她無法抵擋的人手中」。未完全照建議：建議句漏掉 1:14「בְּיָדוֹ（由他的手）」的施動者，故保留主的施動。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.01.16-20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「少女和青年被擄去」出自1:18，但文本在本段並未以因果連結把它說成悖逆的後果，只是並列；因果是抽取者補上的。",
+     "suggestion_zh": "移除，或標示為並列的描述而非後果，並在known_issues_zh說明；或引1:5等明示因果之處。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：1:18 只是把認罪與「少女和青年被擄」並列，沒有因果連接詞。移除該後果，並在 known_issues_zh 說明並列關係。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.02.11-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.deception 帶有故意誤導之意，與known_issues所說「未斷言先知明知而故意說謊」自相矛盾；speech.admonish recommend 也非原文字面談到（原文只說先知未揭露罪過）。",
+     "suggestion_zh": "去掉speech.admonish，或改用proposed概念；deception改為較中性的概念或proposed:虛假異象。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "speech.deception 與「未斷言故意說謊」確有張力，改為 proposed:虛假預言（附 concept_proposals）。speech.admonish 不刪：2:14「לֹא־גִלּוּ עַל־עֲוֺנֵךְ」明說先知沒有揭露她的罪孽，正是「指正他人過錯」的字面內容。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.02.16-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "2:20是向神提出的驚駭反問，並未譴責婦人；life.cruelty condemn把哀歌的悲鳴讀成對某行為的譴責，立場偏強。",
+     "suggestion_zh": "改用較中性的立場或proposed概念，或去除condemn；中文保留「是慘事」的哀歎語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：life.cruelty（施加不必要痛苦）在原文沒有字面依據，改為 proposed:食人與食子。known_issues_zh 註明 2:20 的反問是向耶和華申訴，不是指責婦人，也不是飲食禁令；保留「是慘事」的哀歎措辭。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.02.16-20.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "2:20反問是對神的申訴（2:21明說是神所殺），life.killing_humans condemn把申訴讀為對殺人行為的譴責，歸屬不穩。",
+     "suggestion_zh": "改為proposed概念（如聖所流血的哀歎）或移除stance並於known_issues_zh說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。life.killing_humans 有字面依據（יֵהָרֵג「被殺」）；condemn 應讀為對殺戮的驚駭，還是讀為向神的申訴，需要斟酌，本輪不改。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.03.25-27.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "3:25「耶和華善待等候他的人」是對等候者的描述，與3:26「等候是好的」並列，作為原則證據又同時當理由，重複使用。",
+     "suggestion_zh": "把3:25從principle的證據移出，只放在justification（或claimed_consequences，if_followed）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立，而且 3:25 字面是「耶和華善待等候他的人」，不是「等候是好的」。principle 只依 3:26（盼望並安靜等候耶和華的拯救是好的）；3:25 移到 claimed_consequences（supernatural_reward，if_followed），justifications 清空；標題相應修改。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.03.28-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies recommend：原文只有「打他的人」，沒有說是敵人；概念超出字面。",
+     "suggestion_zh": "去掉relationships.enemies，或改為proposed:承受他人打擊。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：ontology 的 relationships.enemies 定義是「對敵人與傷害者的回應」，3:30「יִתֵּן לְמַכֵּהוּ לֶחִי」（把臉頰給打他的人）正是對傷害者的回應，概念有字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.03.34-36.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "status為contested，但principle末句「不能置於主的察看之外」已採用「主豈未看見」的一種讀法，與「主不認可」的讀法並列未標明。",
+     "suggestion_zh": "principle只寫「踐踏囚犯受到否定」，把神是否看見的兩種讀法留在known_issues_zh或alternatives。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：principle 刪去「不能置於主的察看之外」，改為「把地上一切被囚的人踐踏在腳下，〔這事〕受到否定」；末句「主不認可／主豈未看見」兩種讀法只留在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.03.37-39.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.suffering discourage 不貼切：被勸阻的是對自身罪罰發怨言，不是受苦本身；principle也寫成反問句而非轉述的原則。",
+     "suggestion_zh": "改用self.patience或proposed:怨言；principle改為陳述句「活著的人不應〔或何必〕因自己的罪而發怨言」並保留反問語氣說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：被勸阻的是發怨言，不是受苦本身。wellbeing.suffering 改為 proposed:怨言 discourage（self.patience 比「不發怨言」寬，未採用）；principle 改為陳述句並註明原文是反問。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.03.40-42.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "3:42「我們已犯罪、悖逆，神尚未赦免」只是接續的告白，沒有「因為」之類的連接詞，把它當作省察與回轉的理由是抽取者補上的因果。",
+     "suggestion_zh": "改寫為assumption或移除，並在known_issues_zh註明3:42為後接的認罪詞。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：3:42 是舉心向神時的認罪詞，沒有連接詞表示因果。移除該理由，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.lamentations.04.06-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.pleasure rank 概念不貼切：原文比較的是死於刀劍與死於饑荒的境況，與快樂無關。",
+     "suggestion_zh": "改用proposed概念（如死亡方式的比較）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：4:9 比較的是死於刀劍與死於饑荒的苦況，與快樂的價值無關。wellbeing.pleasure 改為清單中已有的 wellbeing.suffering（rank），不另立 proposed 概念。"
+     }
+    }
+   ]
+  }
+ }
+}

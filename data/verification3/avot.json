@@ -11,7 +11,10 @@
      "severity": "minor",
      "problem_zh": "原文只說「讓你的家成為智者聚會之處」，沒有款待或接待之意；generosity.hospitality 立場超出文本。",
      "suggestion_zh": "移除 generosity.hospitality，保留 community.association。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 generosity.hospitality，只保留 community.association：原文只說讓家成為智者聚會之處，沒有說款待；標為款待會把本筆誤歸入款待客人的比較。"
+     }
     }
    ]
   },
@@ -24,7 +27,10 @@
      "severity": "minor",
      "problem_zh": "後果（招禍、荒廢妥拉、欣嫩谷）與「就自己妻子說的」範圍說明，原文標明是「מִכָּאן אָמְרוּ חֲכָמִים」「בְּאִשְׁתּוֹ אָמְרוּ」，即匿名後人／智者所說，並非約西本人；speech_act 只列約西。",
      "suggestion_zh": "在 speech_act 或 known_issues 註明後果與範圍說明出自匿名智者的附加。",
-     "resolution": null
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原紀錄已處理：speech_act.speaker_zh 已寫明「範圍說明出自匿名的「他們」，後果出自「智者們」（חֲכָמִים）」，scope 與三項後果的 support.note_zh 也都註明不是約西本人的話；speech_act 並非只列約西，不需再改。"
+     }
     }
    ]
   },
@@ -37,7 +43,10 @@
      "severity": "minor",
      "problem_zh": "population 標 judges，但原文與 scope 都說沒有明指對象，兩者不一致；「審問證人」屬推論。",
      "suggestion_zh": "population 改為 adherents 或在註記說明是依語境推論。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採建議的第二個做法：保留 judges（審問證人的是審判者；改成 adherents 反而變成要所有信徒審問證人），在 population.zh 與 known_issues 註明這是依「審問證人」推論的對象，與 scope 的說法一致。"
+     }
     }
    ]
   },
@@ -50,7 +59,10 @@
      "severity": "minor",
      "problem_zh": "「שֶׁמָּא…יִלְמְדוּ לְשַׁקֵּר」（免得他們學會說謊）是謹慎的目的／理由，歸為 if_violated 後果略不精確；population judges 亦屬推論。",
      "suggestion_zh": "改列為 justification（purpose），或註明兩者皆可。",
-     "resolution": null
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "「免得他們學會說謊」仍列為 if_violated 後果：規範把「不做會怎樣」定為後果，同批 1:11 的「免得」子句也這樣處理；已在該後果的註記說明此子句同時是勸告的目的（建議的「註明兩者皆可」）。population 的審判者同 1.09.a 加註為推論。"
+     }
     }
    ]
   },
@@ -63,7 +75,10 @@
      "severity": "minor",
      "problem_zh": "愛和平、追求和平、愛人、引人親近妥拉是可分的德目，依規範第 3.2 條可拆；community.proselytizing 對「引他們親近妥拉」略重，原文未說傳教。",
      "suggestion_zh": "考慮拆為二至三筆，或將 proselytizing 改為更中性的概念／proposed。",
-     "resolution": null
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依原文兩組並列的特質拆為兩筆：1.12.a「愛好並追求和平」，新增 1.12.b「愛人並引他們親近妥拉」（「引他們」的代名詞承「人」，兩者不再細拆）；篩選註記同步更新。community.proselytizing 保留在 1.12.b：概念標籤是「傳教與弘法」，「引人親近妥拉」合於弘法之意，清單沒有更貼切的概念；已在立場註記與 known_issues 寫明只取弘法之意、原文沒有說是否指使人皈依。"
+     }
     }
    ]
   },
@@ -76,7 +91,10 @@
      "severity": "minor",
      "problem_zh": "stances 的「以宗教或學問謀私」與 worship.sincerity 依賴 4:5 的讀法，本段只說「利用冠冕者消逝」；冠冕的指涉未在本批文本中確定，不應當作已知讀法，狀態宜更保守（contested 或 interpretive）。",
      "suggestion_zh": "stances 標為有爭議的讀法，或改用較中性的概念，known_issues 明示此依賴。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "interpretation_status 改為 contested；known_issues 寫明本段沒有說明冠冕所指（也可能泛指其他尊榮或權位），兩個立場只依「冠冕＝妥拉學問」（英譯補字與不在本批的 4:5）的讀法，立場註記也標出這個依賴。清單沒有更中性的概念可用，所以保留原概念；另一讀法沒有可據的具體內容，未另立主張，保留 contested 無 alternatives 的檢查警告。"
+     }
     }
    ]
   },
@@ -89,7 +107,10 @@
      "severity": "minor",
      "problem_zh": "contested 主張把兩種互相衝突的讀法（不可只顧自己／自己的努力有限）的立場都放進同一筆，違反「一主張一讀法」。",
      "suggestion_zh": "依兩種讀法各立一筆並以 alternatives 互連，或只保留一種並把另一種寫入 known_issues。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依兩種讀法拆開：1.14.b 只依英譯補「只」的讀法（不可只顧自己，relationships.benevolence），principle 以〔〕標出該讀法、層級改為 translation；另一讀法（自己的努力有限，self.humility）新增為 1.14.d，層級 curator；兩筆都標 contested 並互列 alternatives。篩選註記同步更新。"
+     }
     }
    ]
   },
@@ -102,7 +123,10 @@
      "severity": "minor",
      "problem_zh": "known_issues 已指出可讀為「避開有疑問的事」或「不要停留在疑惑中」，兩者方向不同，stance 卻只取前者（預防審慎）。",
      "suggestion_zh": "狀態標為 contested，或另立另一讀法。",
-     "resolution": null
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "interpretation_status 改為 contested，known_issues 寫明兩種讀法無法由原文判定。立場不必拆：提議概念「預防性的審慎」的定義同時包含「避開可疑的事」與「先釐清疑問」，並非只取前者；已在立場註記說明。兩讀的概念與方向相同，另立一筆只會重複，所以未另立讀法主張，保留 contested 無 alternatives 的檢查警告。"
+     }
     }
    ]
   },
@@ -115,7 +139,2432 @@
      "severity": "minor",
      "problem_zh": "「話多招罪」是獨立一句格言（וְכָל הַמַּרְבֶּה דְבָרִים מֵבִיא חֵטְא），outcome_type 標 character 不精確（是罪／宗教後果）；justification 寫「他一生所得的發現」是經驗依據，不是規範理由。",
      "suggestion_zh": "outcome_type 改為更貼近的類型（如 sin／other），並確認 justification 的 kind 可接受。",
-     "resolution": null
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "後果類型由 character 改為 other（清單沒有「罪」一類）。理由保留：「我一生在智者中間長大，沒有找到比沉默更好的」是原文為這個判斷給的依據，屬經驗依據的理由；kind 維持 other 並加註。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge define 在原文沒有字面依據，原文是在描述正路的標準（對己對人都光彩）。",
+     "suggestion_zh": "改用 social.reputation 為主，或以 proposed 概念表示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 meta.moral_knowledge define，保留 social.reputation praise。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是「要謹慎」，community.association discourage 的方向略強。",
+     "suggestion_zh": "改為較中性的概念，或在 known_issues 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；known_issues 已註明原文只說要謹慎。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.04.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.humility 是整理者歸類，原文沒有說不信任自己的哪方面。",
+     "suggestion_zh": "改用 proposed 概念或降低概念確定度。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；known_issues 已註明歸入謙遜是整理者分類。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.04.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由只是原則句後半「終究會被聽到」的重述。",
+     "suggestion_zh": "移除該理由，或把它留在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由確是原文給的理由（שֶׁסּוֹפוֹ），保留在 justifications；principle 刪去重述的後半。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar define 對「無知者不是虔敬者」的對應偏弱。",
+     "suggestion_zh": "改用 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans condemn 沒有文本依據；希列只陳述因果相報，沒有譴責殺人。claim_type 為 other 與立場不一致。",
+     "suggestion_zh": "移除 condemn，保留 justice.retribution，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 life.killing_humans condemn，保留 justice.retribution；known_issues 補說明。claim_type 維持 other。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果，只留在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.sensual_pleasure discourage 與 consumption.moderation recommend 原文沒有字面依據；原文只說肉多蛆多，可能是講死亡與短暫。",
+     "suggestion_zh": "移除或改為 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；known_issues 已註明立場由後果推得、「多肉」意義未明。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.polygamy discourage：原文沒有勸阻多妻，known_issues 也承認這點。",
+     "suggestion_zh": "移除該立場或改用描述性概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；known_issues 已註明原文未勸阻多妻。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_use discourage、sexuality.misconduct condemn 都是從後果推得，原文沒有此立場。",
+     "suggestion_zh": "降低立場或移除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_use discourage、property.theft condemn 同樣是推得，不是原文所說。",
+     "suggestion_zh": "降低立場或移除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「妥拉多生命多」與「得妥拉得來世」兩句合成一筆，且後果重述原則。",
+     "suggestion_zh": "拆成兩筆，並清空重述性後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：2.07.f 只留「妥拉多，生命多」，新增 clm.avot.2.07.l「得妥拉之言，得來世生命」；兩筆都不再列重述性後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.07.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.08.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar rank 套用不貼切；這是對人物的比較，不是德目比較。claim_type 也不宜為 value_ranking。",
+     "suggestion_zh": "改用 proposed 概念或標為敘事讚揚。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改 virtue_or_character，立場改 self.exemplar praise，known_issues 註明是人物比較。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.08.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 2.08.f，人物比較不是價值排序。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 2.08.f。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「好眼／壞眼」對應 relationships.benevolence 與 mind.envy 是整理者推論，且 mind.envy discourage 與原文「惡路」的 avoid 方向略有落差。",
+     "suggestion_zh": "保留其中一個並註明為推論。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；known_issues 已註明概念歸類是整理者推論。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.10.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「會被燙傷」是比喻的重述。",
+     "suggestion_zh": "移除或寫入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空後果；「免得被燙傷」已在 principle。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果欄只是把原則句的後半重述一次，屬於假後果。",
+     "suggestion_zh": "清空後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清空重述性的後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.13.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.self_examination define 沒有文本依據；原文是「不要在自己面前是惡人」。",
+     "suggestion_zh": "改為 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view recommend 對「知道怎樣回答伊壁鳩魯」是推論。",
+     "suggestion_zh": "改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 knowledge.right_view，保留 knowledge.learning。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是描述性比喻，沒有命令；stance self.diligence recommend 是整理者推得。",
+     "suggestion_zh": "claim_type 改為描述性，並降低立場。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "claim_type 改 other；self.diligence recommend 保留（known_issues 已註明是整理者從比喻推得），細調留待逐概念分析。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「工價豐厚」是比喻中的陳述之一，不是遵行後果。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「工價豐厚」後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.2.16.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把兩個獨立句子（學多得多報酬；義人得賞在來世）合為一筆，後果重述原則。",
+     "suggestion_zh": "拆成兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：2.16.b 只留「學妥拉多得工價多」（重述性後果刪除，「雇主可信」改列前提），新增 clm.avot.2.16.c「要知道義人得賞在將來」。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只是譴責把心轉向閒散，沒有要求勤勉；self.diligence 的 require 方向偏強。",
+     "suggestion_zh": "改為 condemn 類立場或 proposed 概念，或少放此概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "self.diligence require 改為 proposed:心向閒散 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「智慧能持久／不能持久」只是重述原則本身，不是獨立後果（4.1 第 2 類）。",
+     "suggestion_zh": "後果留空，或把持久性寫進 principle 即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果留空，持久性已寫在原則。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同上，後果重述原則。",
+     "suggestion_zh": "後果留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果留空，持久性已寫在原則。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「神也喜悅他」重述 principle，沒有新增後果。",
+     "suggestion_zh": "後果留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果留空；原文只說兩者相應。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.divine_name 與「褻瀆聖物（הַקָּדָשִׁים）」不貼切，且 require 方向與譴責不符。",
+     "suggestion_zh": "改用較貼切概念或 proposed，立場用 condemn/prohibit。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。另外，worship.divine_name 的定義是「神名與神聖之物的敬畏」，涵蓋 הַקָּדָשִׁים，概念本身不算誤用。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "輕蔑節期的立場標 require，方向與原文的譴責語氣不一致。",
+     "suggestion_zh": "改為 condemn。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（主題中性的概念要用 require 還是 condemn 表達方向，需統一斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.11.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 同時寫「輕慢」與「不合律法」，把英譯讀法與希伯來 שֶׁלֹּא כַהֲלָכָה 混在一起；原文以希伯來為準。",
+     "suggestion_zh": "principle 與標題只依一種讀法，另一讀法留給 3.11.f。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則、標題與對象只依「厚顏輕慢」一讀；שֶׁלֹּא כַהֲלָכָה 的處理寫進 known_issues_zh，「不合律法地解釋」留給 3.11.f。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.11.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "立場為 require，與對違律解經者的否定方向不符。",
+     "suggestion_zh": "改為 condemn/prohibit。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.taxation 與「強迫勞役下要溫順」對應過度。",
+     "suggestion_zh": "改用 proposed 概念或少放。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "governance.taxation 的定義是「賦稅與徭役」，邊界說明明列徭役；本筆依英譯 compulsory service（強迫勞役）讀 תִּשְׁחֹרֶת，正屬徭役，概念合適。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.elders 是長者，此處對象是年輕人（依該讀法），概念不符。",
+     "suggestion_zh": "改用 social.etiquette 或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（relationships.elders 含「長幼」，是否改用其他概念需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果完全重述 principle。",
+     "suggestion_zh": "後果留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果與原則相同，刪去後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.rights praise 對應偏強；原文只說人因按形像造而蒙愛。",
+     "suggestion_zh": "改用 proposed（人的尊嚴）或 define。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "justice.rights 的標籤是「權利與人的尊嚴」，人因按神的形像被造而蒙愛正是人的尊嚴；另立 proposed:人的尊嚴 會與既有概念重複。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "derekh eretz 在 known_issues 已承認詞義未定，卻選 social.ritual_propriety；該概念清單定義偏向禮儀，與英譯 right conduct 不盡相符，且 define 立場掩蓋了詞義爭議。",
+     "suggestion_zh": "改用較中性的概念（如 self.integrity 或 work.livelihood 之外的品行類），或保留一個並在 known_issues 說明歸類不確定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "social.ritual_propriety 依清單是以禮為行為規範，與詞義未定的 derekh eretz 不合，刪去；只保留 knowledge.scripture_study，known_issues 說明 derekh eretz 一端暫不歸類。"
+     }
+    }
+   ]
+  },
+  "clm.avot.3.17.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本句談 בינה 與 דעת 互相依存，只選 knowledge.wisdom，而「知識、學習本身」依清單不屬 wisdom。",
+     "suggestion_zh": "加上 knowledge.learning，或在 known_issues 註明歸類只是近似。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "加上 knowledge.learning（對應 דַּעַת），known_issues 註明兩個歸類都是近似。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "原文「שֶׁ」引導的「一件誡命帶出另一件」「誡命的報酬是誡命」是給出理由（for）的句子，被放進後果欄。",
+     "suggestion_zh": "改放 justifications，或註明是格言式的理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩個 שֶׁ 子句移到 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張是「逃離違犯」，立場卻標為 proposed:遵行誡命 require，方向與概念不貼切。",
+     "suggestion_zh": "改用 proposed:避免違犯 並標 prohibit／require，或移除。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "proposed:遵行誡命 的定義本身就包含「避免違犯」，require 表示要求避免違犯，方向一致；不另立新概念。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同 4.02.a，「違犯帶出違犯」是理由而非後果。",
+     "suggestion_zh": "移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩個子句移到 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_acquisition prohibit 是從「鏟子」比喻推出，原文只說得到好處的人會失去生命。",
+     "suggestion_zh": "移除該概念或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 property.wealth_acquisition；為配合 action_prohibition，改用 proposed:以妥拉謀取私利 prohibit，保留 worship.sincerity。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果只是重述主張本身（尊重者受尊重、褻瀆者受褻瀆）。",
+     "suggestion_zh": "移除，或把主張改寫為描述性並保留於 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為只寫被勸勉的行為（尊重、不褻瀆妥拉，標 interpretive），後果保留在後果欄，消除重複。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.courts define 並非原文所「界定」的對象；原文是評斷裁示時傲慢者。",
+     "suggestion_zh": "改為 mind.pride condemn 單一立場，或 justice.courts condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 justice.courts define，只留 mind.pride condemn。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "原文以 שֶׁ（因為）引出「研讀之失算作故意」，是理由而非「做了會怎樣」。",
+     "suggestion_zh": "移到 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由子句移到 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「今世好比前廳」是比喻性界定，依規範 4.1 第 2 點不應放入理由。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "前廳比喻移入 principle，justifications 清空。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.liberation rank 沒有原文的比較依據。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 wellbeing.liberation rank。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.18.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.respect define 沒有字面依據。",
+     "suggestion_zh": "移除，保留 social.reputation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 relationships.respect define，保留 social.reputation。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.20.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「有新罈裝滿陳酒，也有舊罈連新酒都沒有」是對比喻的舉例說明，不是『為什麼應該』的理由。",
+     "suggestion_zh": "移除 justifications，改寫入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「有新罈裝滿陳酒，也有舊罈連新酒都沒有」是原文為「不要看罈」給出的根據（罈的新舊不能說明內容），回答了為什麼應該如此，不是重述或定義，保留為理由。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『使人離開世界』與原則句相同，是重述主張本身，不是另外的後果。",
+     "suggestion_zh": "移除，或在 principle 中保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「使人離開世界」就是主張本身，刪除該後果，原則句保留並在 known_issues_zh 說明。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述三者的害處，未明言禁止或譴責；social.reputation 標 condemn 容易被讀成譴責榮譽本身，而原文（Kulp 補字）指的是對榮譽的渴求。",
+     "suggestion_zh": "改用 discourage，並重新考慮 social.reputation 的對應或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "三個立場改為 discourage；social.reputation 沒有更貼切的概念，保留並在 known_issues_zh 註明指追求榮譽。"
+     }
+    }
+   ]
+  },
+  "clm.avot.4.22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 是佛教式『正見』類概念，與『要知道一切依帳目』（神的審判與責任）對應過度。",
+     "suggestion_zh": "改用更貼近的概念（如責任、審判相關概念）或 proposed:。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "knowledge.right_view 在概念清單中定義為「正見與正確的信念」，不限佛教；「要知道一切依帳目計算」正是要求持有某一信念。justice.responsibility 談罪責歸屬，並不更貼切。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 並非貼切概念；原文談義人與惡人的賞罰。",
+     "suggestion_zh": "少放或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "self.core_virtue 改為 proposed:義人與惡人的報應。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.patience 並非原文字面所指；原文只說亞伯拉罕經十次試驗都站穩。",
+     "suggestion_zh": "移除 self.patience。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.patience，保留 self.exemplar。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.07.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.inquiry 與「承認真實」字面不合。",
+     "suggestion_zh": "移除，保留 speech.truthfulness。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 knowledge.inquiry。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.08.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:重罪 過於籠統；原文是應處死罪未交付法庭。",
+     "suggestion_zh": "改為更貼切的 proposed 標籤，如「司法程序」。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.08.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.holy_days 對應「第七年出產」不貼切，這是土地與農產的規定。",
+     "suggestion_zh": "改用 proposed 概念，如「安息年」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.holy_days 改為 proposed:安息年。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.09.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.holy_days 對應「土地釋放」不貼切。",
+     "suggestion_zh": "改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.holy_days 改為 proposed:安息年。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.09.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.holy_days 不貼切。",
+     "suggestion_zh": "改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "worship.holy_days 改為 proposed:安息年。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只稱此型為「中等品性」，是否為「rank」值得商榷；property.ownership rank 偏強。",
+     "suggestion_zh": "改用 define 或 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說「所多瑪的品性」，condemn 與「吝嗇」標籤是從傳統讀入。",
+     "suggestion_zh": "降低為 interpretive，或在 known_issues 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「所多瑪的品性」本身即為貶斥，condemn 有字面依據；「吝嗇」為整理者分類一事，known_issues_zh 已說明。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只稱「無學識者」，rank 立場缺乏依據。",
+     "suggestion_zh": "改用 define 類立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.10.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「虔敬者」與「惡人」兩個獨立原則併成一筆，標題只提虔敬者。",
+     "suggestion_zh": "拆為兩筆，或標題涵蓋兩者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆為兩筆：5.10.d 虔敬者（generosity.giving praise），新增 5.10.e 惡人（mind.greed condemn）。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述四種脾性的得失抵銷，mind.anger rank 偏強。",
+     "suggestion_zh": "改用 define 或說明為描述。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把四型學生併成一筆；評的是領會與記憶快慢，倫理性弱。",
+     "suggestion_zh": "可保留，但在 known_issues 說明非德性評價。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留一筆，known_issues_zh 註明評的是能力而非德性。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「去的人得到去的報償」只是重述原則，屬假後果。",
+     "suggestion_zh": "移除，或移入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文沒有評價高下，rank 立場無依據。",
+     "suggestion_zh": "改用 define 類立場，保留 interpretive 標記。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩條後果只是重述原則；relationships.benevolence 對應過度。",
+     "suggestion_zh": "移除重述，刪去 benevolence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除兩條重述原則的後果與 relationships.benevolence。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是對兩類人的後果陳述，ideal_or_exhortation 偏強；後果與理由多處重複原則。",
+     "suggestion_zh": "改用描述性類型，精簡後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character；刪除兩條 moral_evaluation 後果，併入範例理由。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「善目／惡目」本段未界定；慷慨（generosity.giving）、嫉妒（mind.envy）、善意三者皆為整理者推論，非字面依據。後果欄也把整組三特徵的歸宿重複掛在每一筆上。",
+     "suggestion_zh": "stances 只留最少且最貼近的概念或改用 proposed:；在 known_issues 註明後果是針對三特徵整體。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去推論出的 relationships.benevolence、generosity.giving、mind.envy，改為 proposed:善目與惡目（讚／貶）並附概念提案；known_issues 註明後果針對三特徵整體。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.19.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「נֶפֶשׁ שְׁפָלָה」原文是『低微的魂』，譯文才作 moderate appetite；contentment、temperance、greed 三個概念偏多，且依譯文而非原文。",
+     "suggestion_zh": "減為一至兩個概念並註明依譯文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場減為 mind.temperance praise、mind.greed condemn，known_issues 註明字面為「低微／寬大的魂」，概念依英譯讀法。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "兩條後果只是重述 principle 中的歸宿，重複。",
+     "suggestion_zh": "後果留一處即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改寫為讚知羞、貶厚顏的品格評價，歸宿只保留在後果欄，不再重複。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.pride condemn 依英譯 the arrogant，原文 עַז פָּנִים 為『臉硬／厚顏』，概念對應偏強（已在 known_issues 說明）。",
+     "suggestion_zh": "改用 proposed:厚顏或僅留 self.shame praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去依英譯 arrogant 加入的 mind.pride，只留 self.shame praise。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文為年齡階段列表，無命令語；歸為 recommendation 與 praise 式 recommend 立場偏強。",
+     "suggestion_zh": "改為描述性或標註更弱的類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 由 recommendation 改為 other；known_issues 補上「純描述人生階段」的另一讀法。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.21.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同 5.21.a，原文只是『十八歲—婚篷』的階段描述，recommend 為整理者解讀。",
+     "suggestion_zh": "降低強度或改 define／描述性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 5.21.a，claim_type 改為 other，並補另一讀法。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "受詞原文缺漏，work.livelihood 僅依英譯方括號補入。",
+     "suggestion_zh": "support 層級應標 translation；已有 known_issues，維持即可。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "principle 的 support 已標 translation 層、interpretive，known_issues 已說明生計只依英譯補足，驗證者亦建議維持；立場不改。另為與 5.21.a/c 一致，claim_type 改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.avot.5.23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "格言是描述報酬與辛苦相稱，並非明確勸勉；歸為 ideal_or_exhortation 且後果重述 principle。",
+     "suggestion_zh": "改為描述性類型，移除重複後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改為 other，刪去重述原則的後果；原則中「報酬由誰給、在何世」未說明的提醒移入 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sincerity 對應「לִשְׁמָהּ（為妥拉本身）」過寬，原文談的是動機純正於妥拉，不是敬拜的誠意。",
+     "suggestion_zh": "改用較貼切的概念或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 worship.sincerity（該概念指宗教行為不為人看；לִשְׁמָהּ 是為妥拉本身），保留 knowledge.scripture_study praise。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文只以「被稱為受責者」「天上之聲說人們輕慢妥拉有禍」表達譴責，沒有命令句；action_obligation 加 require 比文本強（known_issues 已承認是整理者歸類）。worship.scripture 也無字面依據。",
+     "suggestion_zh": "改為 virtue_or_character 或 ideal_or_exhortation，立場改 condemn（針對不從事者）；移除 worship.scripture。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "類型改為 ideal_or_exhortation，移除 worship.scripture；立場改為 knowledge.scripture_study recommend 而非 condemn，因為 condemn 標在研讀經典概念上方向會相反。另依 4.1 把重述原則的定性標籤「被稱為受責者」自後果移除。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.autonomy define 不貼切：原文「自由」是據「חרות/חרות」改讀而得，並未界定自主；且自由指何種自由原文未說。",
+     "suggestion_zh": "移除 self.autonomy，或改用 proposed 概念；保留 scripture_study praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.autonomy，保留 knowledge.scripture_study praise。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.reputation define 把「尊榮」界定為妥拉，近於解經指認而非對名譽的規範主張；known_issues 已說有兩種讀法。",
+     "suggestion_zh": "stances 只保留 knowledge.scripture_study praise，或註明為解經式指認。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 social.reputation define，只保留 knowledge.scripture_study praise；known_issues 保留兩種讀法的說明。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.asceticism 加 consumption.moderation：原文說的是妥拉之道的生活樣貌（麵包蘸鹽、睡地上），並非僧團修行或節制飲食的一般規範；與 6.04.b 同一句話拆成兩筆、後果完全相同，屬重複拆分。",
+     "suggestion_zh": "合併 a、b 為一筆並標 contested，或明確區分兩種讀法；移除 monastic.asceticism。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "移除 monastic.asceticism（非出家修行規範）；保留 consumption.moderation（麵包蘸鹽、按量喝水有字面依據）。不合併：a、b 是同一段的規定與描述兩種讀法，已標 contested 並以 alternatives 互連，符合抽取規範。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.suffering 標 recommend 太強：原文寫「過困苦的生活」是描述或規定的一部分，不是勸人接受或追求受苦；且與 6.04.a 重複。",
+     "suggestion_zh": "與 6.04.a 合併，或去掉 wellbeing.suffering。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "移除 wellbeing.suffering recommend（描述讀法下困乏不是被勸求的）。不合併，理由同 6.04.a：兩種讀法已明確區分並互連。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.humility require 不在原文字面（只說「不要為自己求顯達」）。",
+     "suggestion_zh": "移除 self.humility。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.humility，保留 social.reputation prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity 與 knowledge.learning rank 都需要解讀：原文只說「所做多於所學」，未談誠信，也未明白比較兩者價值高下。",
+     "suggestion_zh": "改用 rank 前確認；self.integrity 移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 self.integrity；knowledge.learning rank 保留：「יוֹתֵר מִלִּמּוּדְךָ עֲשֵׂה」以「多於」比較實行與學習，known_issues 已說明具體所指未明。類型隨之改為 value_ranking（原 action_obligation 在移除 require 類立場後不一致）。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「雇主可信、必付報酬」是對勤勞者的報酬保證，性質是後果而非不渴慕君王筵席的理由。",
+     "suggestion_zh": "移到 claimed_consequences（if_followed）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「雇主可信、必付報酬」自 justifications 移到 claimed_consequences（if_followed）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.contentment require 不在原文字面。",
+     "suggestion_zh": "移除或改為較貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.contentment，保留 mind.greed prohibit（תִּתְאַוֶּה 渴慕）。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 對應「嘴唇的排列／proper speech」過度，原文未說慎言。",
+     "suggestion_zh": "移除 speech.restraint。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 speech.restraint，保留其餘立場。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness 對應 יִשּׁוּב（安定、clear thinking）是硬套，guide 4.1 第 3 點。",
+     "suggestion_zh": "移除 mind.mindfulness。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.mindfulness，保留其餘立場。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.q": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.s": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.t": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.u": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.v": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.w": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.x": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.y": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.z": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.aa": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.fate 無字面依據。",
+     "suggestion_zh": "移除 wellbeing.fate。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 wellbeing.fate，保留其餘立場。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ab": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ac": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ad": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ae": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.af": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「蒙愛」不是行為或德性，social.reputation praise 是整理者歸類（known_issues 已說）；被誰所愛原文未說。",
+     "suggestion_zh": "可保留但標 interpretive，或移除立場概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ag": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ah": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ai": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 太籠統，「愛義行（צְדָקוֹת）」較貼近義行／施捨與公義。",
+     "suggestion_zh": "改選更貼切的概念或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.aj": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.fairness 對應 מֵישָׁרִים（正直）過度。",
+     "suggestion_zh": "改為 proposed 或較貼切的概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ak": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.admonish 是勸誡他人，此項是「愛受責備」，方向不同。",
+     "suggestion_zh": "改用接受規勸的概念或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.al": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.am": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.an": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ao": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ap": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.aq": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ar": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.as": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness 對應「心思安定於學習」是近似硬套。",
+     "suggestion_zh": "移除或改 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.mindfulness，保留其餘立場。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.at": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.au": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.av": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.aw": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ax": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.ay": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「妥拉藉四十八事獲得（包括此項）」只是重述主張的框架，不是做了此事會發生的後果（guide 4.1 第 2 點，重述主張本身）。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.06.az": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "第一筆後果重述「四十八事」框架，非真後果；第二筆「帶來救贖」才是真後果。",
+     "suggestion_zh": "將此框架移進 principle，claimed_consequences 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除後果「妥拉藉四十八事而獲得」；此框架已寫在 principle 中。保留「帶來救贖」一筆真後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.truthfulness 對應「引述時說出原說者」不精確（較近誠實歸屬／不竊取他人之言）。",
+     "suggestion_zh": "改 proposed 或移除。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:遵行宗教律法與誡命 為自創概念，且主張核心是對妥拉的讚頌與對遵行者的後果，並非新概念。",
+     "suggestion_zh": "改用現有概念或略去；本筆可標為讚頌性的 ideal_or_exhortation，已是如此。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.happiness praise 與 self.exemplar 不在字面；原文只說這些特質「與義人相稱」，也非勸人追求（known_issues 已承認）。",
+     "suggestion_zh": "stances 改為更貼近的概念，或標描述性。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "引《哈該書》2:8「銀子是我的，金子也是我的」之後，原文沒有說它如何支持「只住在有妥拉之地」。抽取者自己也在註記說明沒有連結，仍放進 justifications，等於替原文補了一個理由。",
+     "suggestion_zh": "移出 justifications，改寫進 known_issues_zh（說明原文並列引用此節但未說明用意），或標為 undetermined。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "《哈該書》2:8 引文移出 justifications，改寫進 known_issues_zh，說明原文並列此節但未說明用意。"
+     }
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 all_people，但 scope 為 null。原文是拉比對一個提議者的自述，只有「人離世時」一句是就一般人說的。",
+     "suggestion_zh": "population 改為未指明或僅標說話者，與 scope 一致；推廣程度留在 known_issues_zh。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "適用對象清單沒有「未指明」標籤；所附理由「人離世時」是就一般人（אָדָם）說的，all_people 是最接近的標籤，population.zh 已寫明「未指明（拉比約西自述）」，推廣程度也已在 known_issues_zh 說明。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「在今世引導人」由《箴言》6:22 的逐句解釋而來，主詞「它」原文未寫出，後果類型 worldly_benefit 偏重世俗利益，與「引導」不完全相符。",
+     "suggestion_zh": "outcome_type 改用較中性的類型，或明標為對引文的解讀（interpretive）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "outcome_type 由 worldly_benefit 改為 other；因主詞「它」為補足，兩筆後果的 support 都改標 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.avot.6.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「所多賜的妥拉與誡命，使以色列得功勞」只是重述 principle（「願使以色列得功勞，因此多賜妥拉與誡命」），屬 extract-guide 4.1 第 2 點的假後果。",
+     "suggestion_zh": "刪除此後果，功勞的說明留在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主張已刪除（見 removed_claims），假後果隨之移除。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.motivation 的定義是「為何行善：賞罰、本性、愛、理性」。本段講的是神為何多賜誡命，不是人為何行善，概念對應偏過度。",
+     "suggestion_zh": "改用 proposed 概念，或改選更貼近的概念；找不到就少放。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意 meta.motivation 對應過度；清單中沒有貼切概念，且補丁無法帶入 proposed 概念說明，連同 issue 2 一併刪除主張。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "本段是神學說明（神的用意），沒有要求、讚揚或禁止任何行為；claim_type 標 other、強度 unspecified。是否值得抽成一筆有疑義。",
+     "suggestion_zh": "保留時在 known_issues_zh 註明為教義性說明；也可把 screening 改為 no。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本段只說明神多賜誡命的用意，沒有行為指引；依篩選規則屬教義，刪除主張，avot.6.11 篩選改為 no。"
+     }
     }
    ]
   }

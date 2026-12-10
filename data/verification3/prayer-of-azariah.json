@@ -1,0 +1,66 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "prayer-of-azariah",
+ "claims": {
+  "clm.prayer-of-azariah.03.34-45.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「如同……燔祭」是比喻性的類比，不是「為什麼應該」的理由（規範 4.1 第 2 類）。",
+     "suggestion_zh": "移除該 justification，類比已在 principle 中表達。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：「如同燔祭」是描述所求接納方式的比喻，不是為何應痛悔謙卑的理由。已移除該 justification，比喻保留在 principle，並在 known_issues_zh 註明。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sacrifice 標 praise 過強：原文是祈願痛悔謙卑的心被接納「如同」燔祭，並說當時無祭物可獻，並未讚揚獻祭本身。",
+     "suggestion_zh": "移除 worship.sacrifice，或改用較貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：原文說當時無祭物可獻，只求痛悔謙卑的心被接納如同燔祭，未讚揚獻祭本身。已刪除 worship.sacrifice 立場。"
+     }
+    }
+   ]
+  },
+  "clm.prayer-of-azariah.03.34-45.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:加害他人 比原文寬：原文只談對神的僕人施惡者；原文是祈願其蒙羞，標 condemn 稍強。",
+     "suggestion_zh": "限縮標籤為「加害神的僕人」，或在 known_issues 註明 condemn 由祈願讀出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "提議概念限縮為「proposed:加害神的僕人」並更新 concept_proposals。condemn 保留：原文稱其所施為惡（κακά）並祈願其蒙羞，已在 known_issues_zh 註明立場由此讀出、原文是祈願而非禁令。"
+     }
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 標 all_people，但對象是「對神的僕人施惡者」，不是泛指全人類。",
+     "suggestion_zh": "改用較貼切的標籤（如 other／adversaries），或保留 zh 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "population.tags 只能從清單選，清單沒有 adversaries／other。原文是「所有（πάντες）向你的僕人施惡的人」，指任何做這事的人，不是固定的社會群體；all_people 是最接近的標籤，zh 已寫明「對神的僕人施惡者」。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "prayer-of-azariah.03.34-45",
+    "what_zh": "祈禱者自述全心跟隨、敬畏並尋求神的面（可抽為虔信／敬畏的自我承諾，或併入信靠一筆）；3:40 亦有「使我們完全跟隨你」之祈願。",
+    "quote": "Καὶ νῦν ἐξακολουθοῦμεν ἐν ὅλῃ καρδίᾳ, καὶ φοβούμεθά σε, καὶ ζητοῦμεν τὸ πρόσωπόν σου.",
+    "batch": "prayer-of-azariah.b001"
+   }
+  ]
+ }
+}

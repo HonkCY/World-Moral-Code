@@ -1,0 +1,2184 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "proverbs",
+ "claims": {
+  "clm.proverbs.01.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1:5 是目的子句（「使智慧人聽見而增學問」），譯成「也當聆聽」變成對智者的義務，比原文強；known_issues 雖有提醒，principle 本身仍偏強。",
+     "suggestion_zh": "改為「這些箴言的目的之一，是使智慧者聽了增進學識」，或降為勸勉並標示為書旨。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為書旨的目的句「使智慧者聽了增進學識……」，不再寫成「當」；勸勉讀法放在括號與 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.01-07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "1:7 只是描述愚妄人輕看智慧訓誨，並未直接說應受譴責；condemn 方向偏強。",
+     "suggestion_zh": "改用 discourage，或在 note 中說明是描述性貶抑。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（以「愚妄人」定性是否算 condemn 需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.08-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "1:9 的「它們將是你頭上的花冠」是益處／美化的比喻，標為 analogy 不精確。",
+     "suggestion_zh": "改標為 benefit 類理由，或移入 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "1:9 以 כִּי 引出、比喻教導對受教者的益處；理由類型改為 self_interest，仍列為理由。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.08-19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "1:18 描述的是罪人自己埋伏自己的性命，是對引誘者的諷刺性說明，不是「跟從者」的後果；標 if_violated 容易誤讀。",
+     "suggestion_zh": "改為理由（說明邀約的虛妄），或明寫是罪人自身的結局。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "1:18 是罪人自身的結局，移入 justifications（appeal_to_consequence），並註明原文沒有說跟從者同受；claimed_consequences 清空。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.08-19.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 1:19 只說「貪利者的道路如此，奪去擁有者的性命」，並無「應警戒」的命令；〔應警戒〕是整理者補上。",
+     "suggestion_zh": "principle 改為描述性：貪利之人的道路奪去其擁有者的性命，並把 type/stance 對應調整。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去〔應警戒〕，原則改為 1:19 的描述句；類型 virtue_or_character、立場 discourage 依描述性貶抑保留。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.20-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不要拒絕知識與訓誨」文本並無此命令句，是由 1:24–25、1:29–30 的控訴反推；卻標 explicit。",
+     "suggestion_zh": "原則只保留 1:23「要因我的責備回轉」，拒絕知識的部分改 interpretive 或另述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只保留 1:23「要因智慧的責備而回轉」，證據只引 1:23；改 interpretive／reasonable_interpretation（תָּשׁוּבוּ 也可讀為條件句）；控訴經文只作為後果背景。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "repair.correcting_faults 套用於「回轉聽智慧責備」偏遠。",
+     "suggestion_zh": "移除或改 proposed。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "תָּשׁוּבוּ לְתוֹכַחְתִּי 字面是「因責備而回轉」，責備指出過錯、回轉即改過，repair.correcting_faults 有字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.20-33.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只轉述智慧的反問（「為何仍喜愛譏誚」），沒有說出規範內容；且 1:22 同時責問愚蒙人愛愚蒙、愚頑人恨知識，只取其一。",
+     "suggestion_zh": "改寫為「喜愛譏誚、恨惡知識是受責問的態度」，並補入其他兩類。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「以譏誚為樂是智慧所責問的態度」；同節的愚蒙人、愚頑人依清單拆分原則另立 .d、.e，不併入本筆。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.01.20-33.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 為「譴責不選擇敬畏者」，但立場為 recommend、類型為勸勉，方向與敘述不一致；1:29 本身是控訴理由句。",
+     "suggestion_zh": "立場改為 condemn，或 principle 改寫為「要選擇敬畏耶和華」並註明來自控訴。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為與立場 recommend 一致的正面要求「〔應當〕選擇敬畏耶和華」，註明出自 1:29 控訴句，改 interpretive／reasonable_interpretation；標題改為「要選擇敬畏耶和華」。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.02.01-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "2:1–4 是一串條件句（「若你領受……則你要明白敬畏耶和華」），並非直接命令；寫成「要領受並珍藏……尋求」且標 explicit/direct 偏強。",
+     "suggestion_zh": "改為條件式勸勉並標 reasonable_interpretation，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為條件式勸勉並註明原文是「你若……」條件句，改 interpretive／reasonable_interpretation，known_issues_zh 說明主句在 2:5。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.02.09-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "2:13–15 描述惡人的道路，隱含貶抑但未直接下判斷；condemn 加 explicit 偏強。",
+     "suggestion_zh": "降為 discourage/interpretive，或註明是描述性貶抑。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文本身用了道德貶詞（רָע 惡、תַּהְפֻּכוֹת 乖謬、חֹשֶׁךְ 黑暗、עִקְּשִׁים 彎曲、נְלוֹזִים 偏邪），且把這些人當作智慧要救你脫離的對象，不只是描述；condemn 與 explicit 成立。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.02.09-22.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "文本只說「外女／陌生女子」以言語誘惑、離棄年輕時伴侶與神的約；並未說到性關係。sexuality.adultery 是推論，且 2:16 的 זרה/נכריה 讀法有爭議（外邦女子或不貞之婦）。",
+     "suggestion_zh": "interpretation_status 改 contested 並列出讀法，或概念改用 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "interpretation_status 改為 contested，known_issues_zh 列出三種讀法（不貞婦人／外族女子／象徵人物）並說明性關係只有 בָּאֶיהָ 可作此解；概念 sexuality.adultery 是否保留，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.03.01-04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning 對應「不要忘記訓誨、持守誡命」偏離：重點是遵行教導而非學習。",
+     "suggestion_zh": "改用 proposed:持守教導，或 family.obedience_parents 之類較貼近的概念（若有文本依據）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依 knowledge.learning 的邊界說明（學習、求知），改用 proposed:持守教導 並附概念提案；原文說話者未必是父母，不用 family.obedience_parents。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.03.05-10.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「用財物與初熟的出產尊榮耶和華」未說是獻祭；worship.sacrifice 略過度。",
+     "suggestion_zh": "改用較中性的 proposed:以財物尊榮神。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（初熟之物是傳統的供奉用語，worship.sacrifice 與 generosity.religious_dues、proposed: 之間需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.03.11-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "3:12「耶和華所愛的他就責備」是理由（神的愛），標為 analogy 不精確。",
+     "suggestion_zh": "kind 改為與神之愛相關的理由類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "3:12 拆為兩項理由：「耶和華所愛的，他就責備」（神的愛，清單無對應類型，標 other）與「如父親責備所喜悅的兒子」（analogy）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.03.19-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "3:26 耶和華作你的倚靠是神的保護，標 self_interest 不精確。",
+     "suggestion_zh": "改標 divine_protection／appeal 類。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "3:26 是耶和華的保護作為不必懼怕的根據，不是訴諸自身利益；清單沒有神的保護一類，改標 other 並加註。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.03.27-35.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "3:29「因為他安然與你同住」是原文給的理由（信任關係），被併入 principle 而未列為理由。",
+     "suggestion_zh": "把「他安然與你同住」移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留「不要圖謀加害你的鄰人」；「他安然與你同住」移入 justifications（relationship_role，interpretive），註明也可讀為加重情節。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.03.27-35.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "3:34 前半只是「他必譏誚那些譏誚者」；可標 explicit，不宜全部以 interpretive 處理。（小問題）",
+     "suggestion_zh": "可保留，但說明 3:34 後半未抽。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果本已標 explicit；原則是評價推論，維持 interpretive。依建議在 known_issues_zh 註明 3:34 後半另立為 .l。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "proverbs.01.20-33",
+    "what_zh": "愚頑人恨惡知識、愚蒙人愛愚蒙（受責問的態度）未單獨抽出，只抽了譏誚者。",
+    "quote": "וּ֝כְסִילִ֗ים יִשְׂנְאוּ־דָֽעַת",
+    "batch": "proverbs.b001"
+   },
+   {
+    "segment_id": "proverbs.03.27-35",
+    "what_zh": "耶和華賜恩給困苦／謙卑者（Ketiv 與 Qere 有異）未抽；screening 註明有意略過，但可抽為有 contested 標示的讚許。",
+    "quote": "ולעניים יִתֶּן־חֵֽן",
+    "batch": "proverbs.b001"
+   },
+   {
+    "segment_id": "proverbs.15.25-33",
+    "what_zh": "耶和華使寡婦的地界穩固：保護寡婦產業的描述，未在任何主張中涵蓋（a 只抽上半句）。可附於 15.25-33.a 或另立弱主張。",
+    "quote": "וְ֝יַצֵּ֗ב גְּב֣וּל אַלְמָנָֽה׃",
+    "batch": "proverbs.b004"
+   },
+   {
+    "segment_id": "proverbs.20.01-15",
+    "what_zh": "20:14 買主貶低貨物、事後自誇，含對欺瞞議價的隱含批評，批次未抽取。",
+    "quote": "רַ֣ע רַ֭ע יֹאמַ֣ר הַקּוֹנֶ֑ה וְאֹזֵ֥ל ל֝֗וֹ אָ֣ז יִתְהַלָּֽל׃",
+    "batch": "proverbs.b005"
+   },
+   {
+    "segment_id": "proverbs.25.21-28",
+    "what_zh": "25:27 後半「尋求自己的榮耀不是榮耀」（WEB：nor is it honorable to seek one's own honor）有規範性評價（對追求自己榮耀的貶抑），整批未抽；known_issues 雖說意涵難定，但至少該另立一筆 contested／undeterminable 的主張。",
+    "quote": "וְחֵ֖קֶר כְּבֹדָ֣ם כָּבֽוֹד׃",
+    "batch": "proverbs.b007"
+   },
+   {
+    "segment_id": "proverbs.27.13-22",
+    "what_zh": "朋友互相砥礪的教導（友誼的益處），可抽 relationships.friendship praise 一筆。",
+    "quote": "בַּרְזֶ֣ל בְּבַרְזֶ֣ל יָ֑חַד וְ֝אִ֗ישׁ יַ֣חַד פְּנֵֽי־רֵעֵֽהוּ׃",
+    "batch": "proverbs.b008"
+   },
+   {
+    "segment_id": "proverbs.29.18-27",
+    "what_zh": "從小嬌縱僕人終必如子的警戒（29:21），屬帶後果的行為勸誡，被篩選標為不抽。",
+    "quote": "מְפַנֵּ֣ק מִנֹּ֣עַר עַבְדּ֑וֹ וְ֝אַחֲרִית֗וֹ יִהְיֶ֥ה מָנֽוֹן׃",
+    "batch": "proverbs.b008"
+   }
+  ],
+  "clm.proverbs.04.10-19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 4:18–19「義人的路如晨光、惡人的路如幽暗」的比較描述併入 principle，與禁令混在一起；4:18 對義人之路的描述也沒有在後果中出現。",
+     "suggestion_zh": "principle 只留禁令；4:18 可寫入 claimed_consequences（if_followed）或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只留 4:14–15 的禁令並刪去 4:18–19 的引文；4:18 是比喻性描寫，依 4.1 不列為後果，改寫進 known_issues_zh；4:19 的絆跌仍留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.04.20-27.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「因為生命的出口由心而出」是 4:23 後半的理由（כִּי־מִמֶּנּוּ），卻寫進 principle，justifications 為空。",
+     "suggestion_zh": "把該句移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把 4:23 後半 כִּי 子句（生命的出口由心而出）移入 justifications，principle 只留「守護你的心」，引文分成兩段。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.05.01-06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 末尾〔不可只因她的甜言而受吸引〕是整理者補的勸阻；5:3–6 只描寫異女，並無明文勸令。",
+     "suggestion_zh": "刪除補字，或明確標為 curator 推論並降低為描述性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去補出的〔不可只因她的甜言而受吸引〕；類型由 recommendation 改為 virtue_or_character，principle 只寫 5:3–5 的描寫，警示作用註明來自 5:1–3 的語境。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "5:5 描述的是異女的去向，不是行為者做或不做會發生什麼，標 if_violated 過強；5:6 也未處理。",
+     "suggestion_zh": "direction 改 unspecified，或移至 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "5:5 說的是異女自己的去向，從 claimed_consequences 移到 principle 的描寫；5:6 的人稱與句法有歧義，只寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.05.15-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "5:22–23 說的是『惡人』被自己的罪纏住，文本未明說這是迷戀異女者的後果；interpretation_status 卻為 direct_textual_claim 並標 if_violated。",
+     "suggestion_zh": "status 改 reasonable_interpretation，後果 direction 改 unspecified 或註明為語境推讀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "interpretation_status 改為 reasonable_interpretation；後果的 support 改為 interpretive，並註明 5:22–23 泛說惡人，是依語境（同用動詞 שׁגה）連到迷戀異女者。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.06.20-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不可貪慕她的美色」的『她』沒有指明前文所指（6:24 的惡女／別人的妻子），讀者無法單看主張理解。",
+     "suggestion_zh": "principle 以〔〕補出指稱，如「〔6:24 所說的惡女〕」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 以〔〕補出「她」指 6:24 的惡婦、外女，並加上 6:24 的引文。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.06.27-35.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "6:31 的 ישלם 與 6:30 連成讓步式比較（連飢餓偷竊者被發現尚須賠七倍），主旨是用來類比通姦；把它直接寫成義務並以 action_obligation 歸類偏強，與 known_issues 自述的『敘述式表達』不一致。",
+     "suggestion_zh": "改為 reasonable_interpretation 之描述性／ideal 類型，principle 以『被發現時須賠七倍』並註明其類比功能。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型由 action_obligation 改為描述性的 other；principle 改寫成連飢餓竊賊被發現也要賠七倍，known_issues_zh 註明這是與 6:32–35 通姦者對比的類比，不當成獨立命令。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.07.10-23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是敘述青年被引誘並被比作牛與鳥，7:22–23 並未直接說出規範；規範意義（反對通姦）來自 7:24–27 的收束。",
+     "suggestion_zh": "改為較貼近文本的說法，例如「此警示故事以受引誘者的下場示警」，並在 known_issues_zh 註明規範性來自後段。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：7:10–23 只有敘事與比喻。principle 改寫為「以受引誘青年的下場示警」，known_issues_zh 註明明白的勸戒在 7:24–27（clm.proverbs.07.24-27.b）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.08.32-36.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「恨我的都喜愛死亡」（8:36b）是對恨智慧者的定性，不是「做了會發生什麼」的後果，屬 4.1 所列的定性標籤。另外本筆把 8:32–34 的聽、守、受教、等候併為一筆，較籠統。",
+     "suggestion_zh": "把「愛死亡」改寫進 principle 或 known_issues_zh；後果只留「傷害自己的魂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：8:36b「恨我的都喜愛死亡」是定性，移入 known_issues_zh；後果只留 8:36a「傷害自己的性命」，引文改為 8:36a。8:32–34 的聽、守、受教、等候是同一個勸勉，維持一筆。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.09.10-18.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "9:12b「若譏誚，你獨自承擔」是後果陳述，principle 卻整句放進原則欄、後果欄為空；類型 ideal_or_exhortation 與立場 discourage 是從後果推出，文本未直接禁止譏誚。",
+     "suggestion_zh": "principle 改為不譏誚（或譏誚者自負其責的描述），把「獨自承擔」放入 claimed_consequences，或改用描述性類型。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：9:12b 是條件式後果。principle 改為〔不宜〕譏誚（interpretive），「獨自承擔」移入 claimed_consequences（if_violated），interpretation_status 改 reasonable_interpretation，known_issues_zh 註明勸阻由後果推得。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.10.01-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title_zh",
+     "severity": "minor",
+     "problem_zh": "標題「不以不義積財」是禁令語氣，但 10:2 只說「不義之財無益，公義救人脫離死亡」，並未命令。principle 本身寫得準確，標題偏強。",
+     "suggestion_zh": "標題改為「不義之財無益，行義救人脫死」之類。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：10:2 沒有命令語氣，標題改為「不義之財無益，行義救人脫死」。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.10.01-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "把 10:3、10:6、10:7 三節併為一筆，且惡人的下場（被推開、名字朽壞）也標 if_followed，方向標示混亂。",
+     "suggestion_zh": "惡人側的後果改標 if_violated，或拆成義人與惡人兩側分別標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：後果拆為義人一側（10:3a、10:6a、10:7a，if_followed）與惡人一側（10:3b 上主推開欲求、10:7b 名字朽壞，if_violated），各引半節。三節同講義人與惡人的對照，維持一筆。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.10.01-12.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "10:12a 只說「恨惹起爭端」，是描述後果，並未斥責；stance 用 condemn 偏強（4.1 第 4 點）。",
+     "suggestion_zh": "改為 discourage，或在 principle 寫明為對恨的後果描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立（立場 minor，一眼可改）：10:12a 只描述恨的後果，立場改為 mind.ill_will discourage，principle 改為〔不宜〕懷恨，known_issues_zh 註明未直接斥責。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.11.01-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "11:1 說欺詐的天平是上主所憎惡（תּוֹעֲבָה）；這是文本自己給的分量線索，strength 卻是 unspecified 且沒有 native_label。",
+     "suggestion_zh": "native_label 填 תּוֹעֲבַת יהוה（上主所憎惡），並重新考慮強度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：native_label 填 תּוֹעֲבַת יְהוָה（上主所憎惡）。這是文本自己給的強烈否定，strength 改為 strong，note_zh 註明未說明具體懲罰。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.11.01-16.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 11:3、5、6、7、8、10 六節併成一筆，後果多達六條，且 11:7 的「惡人死時指望滅絕」標 if_violated，其餘惡人側卻標 if_followed，不一致。",
+     "suggestion_zh": "拆開（例如純全引導自己／義救人脫離患難／城邑為義人歡呼），或統一方向標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：拆成三筆。本筆留 11:3、11:5（純全正直引導自己），新增 clm.proverbs.11.01-16.n（11:6–8，行義使人脫離患難）與 clm.proverbs.11.01-16.o（11:10，城邑為義人歡樂）。義人一側的後果標 if_followed，惡人一側標 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.11.01-16.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "11:4 比較的是財富與公義「在忿怒之日能否救人」，並非價值高下；與 10:2 同義的 clm.proverbs.10.01-12.b 卻是 ideal_or_exhortation，類型不一致；wealth_acquisition 的 rank 立場過強。",
+     "suggestion_zh": "改用與 10.01-12.b 一致的類型，立場改為 discourage 或只保留公義一個概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：11:4 比較的是財富與公義能否救人，原文沒有比較高下。類型改為與 10:2 一致的 ideal_or_exhortation，刪去 property.wealth_acquisition rank（本節談的是一般財富，不是求財的方式），只留 proposed:行義與邪惡 praise，標題改為不帶排序的轉述。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.11.17-31.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "併了 11:18、19、20、21、30、31 六節以上；11:20「上主所憎惡／喜悅」被放進 justification（appeal_to_authority），其實是神對人格的評價，與主張本身性質相近而非理由。",
+     "suggestion_zh": "拆成較小的主張；11:20 改放原則或另立一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：11:20 是神對人格的評價，不是理由，從 justifications 移除，另立 clm.proverbs.11.17-31.k（比照 11:1 填 תּוֹעֲבַת יְהוָה、strong）。11:21、11:31 拆為 clm.proverbs.11.17-31.l；本筆留 11:18、19、30a。各後果依義人或惡人一側改標方向。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.12.01-15.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「埋伏流血」是惡人言語的比喻，標 life.killing_humans condemn 比原文多；原文談言語的惡意，不是殺人禁令。",
+     "suggestion_zh": "移除 life.killing_humans，或改用言語類概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文 אֱרָב־דָּם 字面是「埋伏流血」，言語內容可能就是謀害人命（參 1:11），是否保留 life.killing_humans 需斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.12.01-15.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.pride rank 對應過寬：原文比較的是無名而有僕人與自抬身價卻缺糧，核心不是驕慢概念。",
+     "suggestion_zh": "改用 proposed 概念或移除 rank 以外的強調。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。מִתְכַּבֵּד（自抬身價）與驕慢有字面關聯，改用哪個概念（如 social.reputation 或 proposed:）需斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.12.16-28.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文為 תּוֹעֲבַת יְהוָה，native_label 為空。",
+     "suggestion_zh": "補 to'evah。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "native_label 補「תּוֹעֲבַת יְהוָה（to'evah，耶和華所憎惡）」，note_zh 說明箴言未給罰則或等級，level 仍為 unspecified。同批 15:9（15.01-12.h）、15:26（15.25-33.b）用同一說法，一併補上以求一致。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.13.01-13.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/claim_type",
+     "severity": "minor",
+     "problem_zh": "recommend 與 recommendation 偏強：13:11 是描述財富增減的格言，且已標 contested。",
+     "suggestion_zh": "改為 virtue_or_character 或 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "13:11 只描述財富的增減，類型改為 virtue_or_character，立場改為 property.wealth_acquisition praise，標題改為「逐步積聚的財富會增長」。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.13.14-25.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.fairness 標 praise，但本句是在說不公毀掉窮人的收成，方向應為對不公的貶抑；且主詞（被毀者）原文未明。",
+     "suggestion_zh": "改為 condemn 或 justice.oppressed 相關概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。justice.fairness 是正面概念，直接改 condemn 會變成譴責公正；是否改用 justice.oppressed 或 proposed:欺壓貧弱者需斟酌。被毀者不明已寫在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.13.14-25.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "13:24「吝惜杖的恨惡兒子」是對管教的明確規範性主張，family.parental_duties 只標 praise 偏弱。",
+     "suggestion_zh": "考慮 require 或 recommend，並於 known_issues_zh 說明體罰措辭。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（13:24 是格言而非命令，praise 或 recommend 需斟酌）。known_issues_zh 已說明保留「杖」的措辭、不補管教限度。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.14.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「智慧的婦人建立自己的家」只是原則上半句的重述，不是獨立後果。",
+     "suggestion_zh": "刪除該後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則上半句的後果，claimed_consequences 改為空陣列。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.14.01-12.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "14:12 是警語（有一條路看似正直終局是死），標 recommendation／recommend 超出原文。",
+     "suggestion_zh": "改為 virtue_or_character 之類描述性類型，或移除 recommend。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "14:12 是警語，類型改為 virtue_or_character。原文沒有提到智慧，立場改為 proposed:自以為正 discourage（附 concept_proposals），known_issues_zh 註明這個立場是從警語讀出的。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.14.13-24.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是貶抑「藐視鄰舍」（犯罪），標 relationships.respect praise 方向間接。",
+     "suggestion_zh": "改用 condemn 並對應藐視／傲慢類概念，或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。relationships.respect 的邊界說明涵蓋「不輕慢」，概念本身合宜；立場該用 praise 還是其他標法需斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.15.01-12.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文用 תּוֹעֲבַת יהוה（耶和華所厭惡）；strength 未填傳統用語。",
+     "suggestion_zh": "native_label 填 to'evah（תּוֹעֲבַת יְהוָה）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "native_label 補「תּוֹעֲבַת יְהוָה（to'evah，耶和華所憎惡）」，並加 note_zh，level 不變。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.15.01-12.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association recommend 無字面依據：15:12 只描述褻慢人不走近智慧人，並非勸人親近智者。",
+     "suggestion_zh": "移除該 stance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "15:12 只描寫褻慢人不去見智慧人，沒有勸人親近智者，因此刪除 community.association recommend，保留 proposed:接受管教與勸戒 praise。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.15.13-24.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「智慧的兒子使父親喜悅」重述原則上半句；scope 寫「子女」而原文為「兒子」。",
+     "suggestion_zh": "刪除該後果；scope 改為兒子。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果。scope.addressees_zh 依原文 בֵּן 改為兒子，population 改為 sons。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.16.01-12.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "17:10b「לא ימעל פיו」語法上是陳述（他的口不致背信），principle 寫成「不應行背信」偏強。",
+     "suggestion_zh": "principle 保留為對王的理想描述，並以〔〕標示規範性讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改回 16:10b 的陳述語氣（他的口在審判中不致背信），規範性讀法以〔〕標出；立場隨之由 recommend 改為 praise。驗證意見誤記為 17:10b，實為 16:10b。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.16.01-12.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]/claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「כי בצדקה יכון כסא」是以「因為」帶出的理由，卻放在後果。",
+     "suggestion_zh": "改列 justifications，或維持後果但在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以 כִּי 帶出的「王位靠公義堅立」改列 justifications（appeal_to_consequence），後果清空。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.16.13-24.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "16:18 只說驕傲在敗壞之前，原文是描述式；「不應驕傲」是命令語氣，比原文強。",
+     "suggestion_zh": "改為「驕傲之後是敗壞，高傲的靈在跌倒之前」，類型用 virtue_or_character。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為描述式警戒（驕傲、高傲出現在敗壞與跌倒之前，原文未下命令），類型改 virtue_or_character；後果保留敗壞與跌倒。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.16.13-24.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把 16:21a 與 16:22 兩節混為一筆；「愚人的訓戒卻是愚昧」讓讀者以為是在評價愚人的教訓，且與主旨無關的 16:22b 被併入。",
+     "suggestion_zh": "建議拆為 16:21a（智者被稱為明辨）與 16:22a（見識是生命泉源）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆開：本筆只依 16:22a（見識是生命泉源），16:22b 的 מוּסָר 歧義寫進 known_issues_zh 而不再以「愚人的訓戒是愚昧」轉述；16:21a 另立 clm.proverbs.16.13-24.l。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.16.13-24.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「增添教益」來自 16:21b（מתק שפתים יסיף לקח），與 16:24 蜂房之喻混在同一筆；16:21b 又在 .k 重複出現。",
+     "suggestion_zh": "把「增添教益」移出，後果只留 16:24 的「甘甜於心、醫治骨頭」。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "後果拆成兩項，各引所屬半節（16:21b 增添教益；16:24 甘甜於心、醫治骨頭）。不刪「增添教益」：16:21b 與 16:24 都讚許甘美言語，是同段重複的同一原則（規範 3.5）；.k 引的是 16:23，不是 16:21b，沒有重複。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.16.25-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "16:25 只描述「有一條路人以為正直，終局是死亡」，「應保持明辨」是添加的命令。",
+     "suggestion_zh": "改為描述式表述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去添加的「應保持明辨」，改為描述式警語；類型改 virtue_or_character；後果只引 16:25 下半；立場改為原文直接談到的 proposed:自以為正 discourage（原文沒有提到智慧）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.17.01-15.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 是譴責嘲弄貧者，stance 卻標 respect 的 recommend。",
+     "suggestion_zh": "改為 condemn 或加入嘲弄貧者相關概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（relationships.respect 是正面德目，recommend 或 condemn 何者合宜需依概念慣例決定）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.17.16-28.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "17:21、25 只描述愚子使父母憂苦，並未譴責兒子；「兒子的愚昧受到譴責」是添加。",
+     "suggestion_zh": "改為「愚昧的兒子使父親憂愁、使母親苦惱」，類型降為描述性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 刪去原文沒有的「受到譴責」，改為愚子被描述為父母憂苦的來源；後果寫出 17:21、25 的內容；立場由 condemn 改為 discourage。類型原已是 virtue_or_character。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.18.01-12.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「引起爭端」只是重述 18:6a「愚人的嘴唇引起爭端」，屬假後果。",
+     "suggestion_zh": "刪除該後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述 18:6a 的假後果「引起爭端」，只留毆打、毀壞與網羅。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.19.10-21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "19:13a 只說愚子是父親的災禍，未譴責兒子；與 17.16-28.h 同一問題。",
+     "suggestion_zh": "同上，改為描述性表達。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 17.16-28.h：principle 改為描述（愚子是父親的災禍），引文只取 19:13 上半；立場改為 discourage。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.19.10-21.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "19:13b 只是描述妻子爭吵如滴漏，stance 標 condemn 偏強。",
+     "suggestion_zh": "改用 discourage 或僅描述。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（condemn 與 discourage 皆在 4.1.4 容許範圍內）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.19.10-21.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "killing_humans prohibit 把管教父母「不可心存使他死」套成殺人禁令，過度映射。",
+     "suggestion_zh": "移除 killing_humans，或改為 proposed 概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆就是「不可存心殺死他」的讀法：הֲמִיתוֹ 是 hiphil 不定詞「使他死／殺他」，life.killing_humans prohibit 有字面依據；另一讀法（不放任他走向死亡）已在 .k，且 .k 未標此概念。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.19.22-29.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是描述懶人的動作，claim_type 為 recommendation、stance 為 recommend，方向比原文強。",
+     "suggestion_zh": "類型改 virtue_or_character 並用 condemn/discourage 或描述性寫法。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "類型由 recommendation 改為 virtue_or_character，principle 註明是譏諷懶惰的誇張形象、未下命令。立場保留 self.diligence recommend：該概念是正面德目，標 condemn／discourage 會讀成反對勤勉；同批其他懶惰箴言也用 recommend。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.20.01-15.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "20:11 只描述孩童以行為顯露品格，recommend 方向偏強。",
+     "suggestion_zh": "改為描述性或 praise。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "描述句不是建議，類型改為 virtue_or_character；立場留待逐概念分析（meta.moral_knowledge 不宜標 praise）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.20.16-30.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength/scope",
+     "severity": "minor",
+     "problem_zh": "20:19 的「不要與張口多言者交往」為 action_prohibition；原文語法上可為勸誡，歸類可行但強度未標。",
+     "suggestion_zh": "可改為 recommendation。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "20:19b לֹא תִתְעָרָב 是 לֹא＋未完成式的第二人稱禁止句（與十誡同一句式），action_prohibition 符合原文；強度已標 unspecified，未憑感覺加重。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「勤勉者的籌劃受肯定、急躁冒進受否定」（interpretive），有餘／缺乏只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0].direction",
+     "severity": "minor",
+     "problem_zh": "受譴責或不鼓勵的行為所帶來的結果標成 if_followed，與同批其他主張（如 21.01-16.m 用 if_violated）不一致，易讓讀者以為遵守原則會得到該惡果。",
+     "suggestion_zh": "改為 if_violated（或 unspecified）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果方向改為 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.spouses 標 rank 不貼切：原文只比較居住處境與爭吵之妻共居的劣勢，並非在排序婚姻或配偶。",
+     "suggestion_zh": "去掉 family.spouses 或改用 proposed 概念（如爭吵的家人）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（family.spouses 是否保留需斟酌：原文確實談到好爭吵的妻子）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是描述惡人的性情，stance 標 relationships.benevolence recommend 比文本強（known_issues 也自承並非命令）。",
+     "suggestion_zh": "改為 praise 或描述性立場，或在 principle 標明是對惡人的描寫。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（recommend 改 praise 或改用否定冷酷的概念需斟酌；known_issues 已註明並非直接命令）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "類型為 recommendation，但 principle 把後果句直接當原則（「也不會得到答應」），原則與後果混在一起。",
+     "suggestion_zh": "principle 寫成「不要對窮人的呼求塞耳不聽」，後果另放 claimed_consequences（目前已有）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「不要對窮人的呼求塞耳不聽」，並註明勸誡語氣由後果推知；後果維持在後果欄。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.n": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文僅描述「暗中的禮物（שחד，賄賂）平息怒氣」，沒有讚許或建議；stance 標 recommend 方向過強，且與 known_issues「不推定對賄賂的允許」自相矛盾。另「受贈者的」怒氣為增補，原文只說怒氣平息。",
+     "suggestion_zh": "stance 改為描述性/無方向（或 contested），claim_type 與 title 不作建議；刪去「受贈者」；註明 שחד 即賄賂。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：21:14 只描述暗中的禮物與賄賂（שֹׁחַד）能平息怒氣，沒有褒貶；立場清單沒有無方向的選項，任何立場都會多說，因此刪除本主張，並在篩選註記說明。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.01-16.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重述原則的後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.17-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「耽愛享樂、耽愛酒與油受到否定」，匱乏只留在後果；後果方向一併改為 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.17-31.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title_zh",
+     "severity": "minor",
+     "problem_zh": "標題「勿吞盡家中財物」為命令語氣，原文只是智者與愚者的對照描述。",
+     "suggestion_zh": "改為描述性標題，如「智者家有積蓄，愚者耗盡」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「智者家有積蓄，愚者耗盡」。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.17-31.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是給「譏誚者」下的稱呼與描寫；把 mind.anger 標 condemn 並不直接，עברה 也可指溢出的驕橫而非怒氣。",
+     "suggestion_zh": "保守標示，去掉 mind.anger 或標 interpretive。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（עֶבְרָה 譯為怒氣或驕橫需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.17-31.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述懶惰人的欲望使他死亡，標 condemn 超出描述性文本（見規範 4.1 第 4 類）。",
+     "suggestion_zh": "改為 discourage。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（condemn 與 discourage 需斟酌；「懶惰人」本身是貶稱）。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0].direction",
+     "severity": "minor",
+     "problem_zh": "受譴責或不鼓勵的行為所帶來的結果標成 if_followed，與同批其他主張（如 21.01-16.m 用 if_violated）不一致，易讓讀者以為遵守原則會得到該惡果。",
+     "suggestion_zh": "改為 if_violated（或 unspecified）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果方向改為 if_violated。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為對懶惰的否定，死亡只留在後果；把「雙手拒絕工作」這個緣由併入原則與後果，刪去原理由欄。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.21.17-31.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0].direction",
+     "severity": "minor",
+     "problem_zh": "受譴責或不鼓勵的行為所帶來的結果標成 if_followed，與同批其他主張（如 21.01-16.m 用 if_violated）不一致，易讓讀者以為遵守原則會得到該惡果。",
+     "suggestion_zh": "改為 if_violated（或 unspecified）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果方向改為 if_violated。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「說謊的見證人受到否定」並保留與「聆聽的人」的對照，滅亡只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.01-12.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0].direction",
+     "severity": "minor",
+     "problem_zh": "受譴責或不鼓勵的行為所帶來的結果標成 if_followed，與同批其他主張（如 21.01-16.m 用 if_violated）不一致，易讓讀者以為遵守原則會得到該惡果。",
+     "suggestion_zh": "改為 if_violated（或 unspecified）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果方向改為 if_violated。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「播種不義的人受到否定」，災禍只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.01-12.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為對慷慨分餅給窮人者的肯定，蒙福只留在後果；原理由欄（蒙福的緣由）併入原則。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.01-12.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為對心地純潔、言語有恩者的肯定，君王為友只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.01-12.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此句為神的行動的神學敘述（雅威推翻背信者的言語），規範性弱；stance condemn 為推論，且後果只是重述原則。",
+     "suggestion_zh": "標 interpretive 並刪除重複後果，或視為篩選為無規範。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為 interpretive 的評價句（背信者的言語受否定），後果不再重述並改為 if_violated；known_issues 註明本節規範性較弱、condemn 由推知。保留主張，因為「推翻背信者的言語」仍表達了對背信的否定。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.13-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "主張轉述的是懶惰人（人物）的話，應用 narrative_character_speech；且 stance condemn 是從人物的推託讀入。",
+     "suggestion_zh": "mode 改 narrative_character_speech，在 known_issues 說明推廣程度。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "說話方式維持 narrative_example：懶惰人的話是被引用的反面例子，規範不是由他陳述，不符合 narrative_character_speech。已依建議在 known_issues 補上推廣程度，並說明 condemn 由貶稱與荒謬藉口推知（原則已是 interpretive）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.13-21.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為對以管教之杖對付愚妄的肯定，「使愚妄遠離」只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.13-21.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "support",
+     "severity": "minor",
+     "problem_zh": "與 22.13-21.d 同一節、同一句法歧義，d 標 contested 而 e 標 explicit，處理不一致。",
+     "suggestion_zh": "e 也標 contested，或兩者統一。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "兩筆的歧義不同：d 的爭議在於「惟至匱乏」是否也統攝前半句的「欺壓窮人」；「給富人」緊接「惟至匱乏」（נֹתֵן לְעָשִׁיר אַךְ־לְמַחְסוֹר），無論前半句怎麼讀，給富人都連到匱乏，所以 e 維持 explicit。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.22.22-29.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「工作熟練的人受到肯定」，立在君王面前只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.06-14.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「不可侵入孤兒田地」是禁止，卻標 ideal_or_exhortation，stance 為 property.ownership require 亦不貼切；principle 也把理由（贖回者強大）寫進原則，與 justifications 重複。",
+     "suggestion_zh": "claim_type 改 action_prohibition，stance 用 prohibit 或適當概念；principle 只留禁止。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改為 action_prohibition（原文 אַל־תָּבֹא 是否定命令）；原則只留「不可侵入孤兒的田地」，引文只引該半節；立場改為 property.theft prohibit 與 proposed:欺壓弱勢 prohibit（與 22:22 一致）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.15-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「我兒心裡有智慧受到肯定」，教導者的喜悅只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.15-28.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「我兒說正直的話受到肯定」，教導者的歡喜只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.15-28.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "同段其他主張的對象為「我兒」，此筆 scope 為 null、population 為 all_people，不一致。",
+     "suggestion_zh": "補 addressees「我兒（教導對象）」，population 與同段一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 補「我兒（教導對象）」（interpretive，引 23:19、23:26 的呼格），population 改為 sons。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.15-28.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果幾乎逐字重述原則本身（見規範 4.1 第 2 類：重述主張本身不算後果）。",
+     "suggestion_zh": "刪除該後果，或只保留原文另外說出的結果；格言的描述放在 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫為「兒子是義人、有智慧受到肯定」，父親的喜樂只留在後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.15-28.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使人間背信者增加」是婦人所做之事（她埋伏如搶奪者），不是遵守或違反某原則的後果；且標 if_followed 不當。",
+     "suggestion_zh": "改入 principle/比喻說明，或刪除該後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除該後果；「使人間背信者增加」已在原則中作為描寫。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.23.29-35.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "所有後果標成 if_followed，但本主張原則是「不要定睛貪看酒」，哀愁、蛇咬、幻覺等是流連於酒的結果，即違反時的後果；方向標反，讀者會讀成「遵守反而受苦」。",
+     "suggestion_zh": "三筆後果的 direction 改為 if_violated。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "三筆後果的方向改為 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.24.01-14.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「要領會並求得智慧」是由 24:3–5、13–14 的描述性句子組合推出，文本沒有對智慧的祈使句；24:5「智慧人有力量」被放進 claimed_consequences，實為對智慧人的描述。",
+     "suggestion_zh": "interpretation_status 改為 reasonable_interpretation；24:5 改記為描述或併入 principle 並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "部分同意：24:14 的 דְּעֶה 其實是命令式（要認識），所以有勸勉的字面依據；但原文沒有「求得」。原則改依 24:14 寫成「要認識智慧」，狀態改 reasonable_interpretation；24:5 的描述移出後果，寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.24.01-14.i": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "24:13–14 的蜂蜜是比喻：「如此你要知道智慧於你的心也是這樣」，蜂蜜喻智慧。把它另立為「建議吃蜂蜜」的飲食建議，是把比喻當成字面規範，並與 24.01-14.c（已以蜂蜜作智慧的理由）重複。",
+     "suggestion_zh": "刪除此筆；蜂蜜比喻只留在 .c 的 justifications。若保留，須標明為比喻、降為 reasonable_interpretation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：24:13 的吃蜜是 24:14「智慧也是這樣」（כֵּן）的喻體，不是飲食建議。刪除本筆，比喻保留在 .c 的理由裡，.c 的 known_issues 也註明了。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.24.15-22.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "תִּתְחַר 是「焦躁、因……而煩惱」，known_issues 也承認不等於憤怒；mind.anger prohibit 概念套用偏強。",
+     "suggestion_zh": "改用 proposed 概念（如「為惡人焦躁」）或只留 mind.envy 一筆，與 .d 合併考慮。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "תִּתְחַר 是 חרה（發怒、發熱）的 hitpael，字根就是怒氣，所以 mind.anger 有字面依據；known_issues 已經限定不擴充為一切憤怒。焦躁與嫉妒是兩個子句，依抽取規範各成一筆，不和 .d 合併。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.24.23-27.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時包含「稱惡人為義人受譴責」與「責斥有罪者受肯定」兩個方向的原則；stance 只有 justice.courts recommend，沒有反映對顛倒是非的譴責。",
+     "suggestion_zh": "拆成兩筆（condemn 稱惡為義；praise／recommend 責斥有罪者），或至少補 stance。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意一筆兩個方向。本筆只留 24:24 對稱惡為義的否定，立場改 justice.courts condemn，類型改 virtue_or_character；24:25 責斥者得福拆為新主張 clm.proverbs.24.23-27.e（justice.courts praise）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.25.14-20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "25:14 批評的是誇耀贈禮卻落空（空有雲風而無雨），原文 מַתַּת־שָׁקֶר 為虛假之禮；對應 speech.lying condemn 偏強，且 known_issues 自述不假定承諾。",
+     "suggestion_zh": "改用誇口類概念或 proposed，或降為 discourage。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.25.14-20.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.respect 並非原文所談；25:20 是對憂傷者不合時宜的歌的比喻，概念對應過度。",
+     "suggestion_zh": "改用 proposed（如「體貼他人心情」）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.25.21-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「你這樣做就是把炭火堆在仇敵頭上」是比喻性的定性，指南 4.1 說比喻性界定不屬後果；耶和華回報才是後果。",
+     "suggestion_zh": "把炭火句移到 known_issues 或 principle 說明；後果只留「耶和華將回報」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：炭火堆頭是意涵不明的比喻。移出後果，改寫進 known_issues；後果只留「耶和華必回報你」（supernatural_reward）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.25.21-28.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 是「關係被比作北風與雨」的比喻描述，並非規範；〔暗中說人壞話應受勸阻〕全由整理者補入。consequence 方向標 if_followed，實為做（讒言）的後果，應為 if_violated。",
+     "suggestion_zh": "principle 改為「暗中說人壞話引起怒容」並標明為描述性警戒；修正 direction。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去整理者補入的「應受勸阻」，原則改為「暗中說人壞話的舌頭被比作帶來雨的北風」，並註明是描述性警戒；後果方向改 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.25.21-28.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "אשת מדונים 為「好爭吵的女人／婦人」，原文未限定為妻子（和合本作『婦人』）；譯作「妻子」並用 family.spouses 偏窄。",
+     "suggestion_zh": "改「好爭吵的婦人」，並於 known_issues 說明傳統讀作妻子的可能。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "אֵשֶׁת 改譯「婦人」，標題一併改；known_issues 註明也可讀作妻子。立場 family.spouses 暫時保留（依妻子讀法），留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.26.13-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併 26:13–16 四節，principle 是對懶人的描寫而非規範；26:16 的「自以為有智慧」與懶惰是不同原則（已同時掛 pride condemn）。",
+     "suggestion_zh": "拆為懶惰與自以為智兩筆，principle 改為諷刺性描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意。本筆原則改為 26:13–15 的諷刺性描述，類型改 virtue_or_character，只留 work.diligence；26:16 自以為智拆為新主張 clm.proverbs.26.13-21.f（mind.pride condemn）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.26.13-21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle「〔應避免傳舌。〕」完全由整理者補入；26:20 只是描述「無傳舌者，爭端止息」。",
+     "suggestion_zh": "principle 改寫為描述句，並標 reasonable_interpretation；後果保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去整理者補入的「應避免傳舌」，原則改為「傳舌的人被比作使火延燒的柴」，並註明是描述性警戒；後果保留。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.26.13-21.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「好爭吵的人使爭端燃起」只是重述比喻本身（指南 4.1 的假後果）。",
+     "suggestion_zh": "刪除該後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意那是重述比喻。刪除該後果，「挑起爭端」併入原則。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.26.22-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "惡行在會眾中顯露是欺詐者的後果，direction 應為 if_violated，不是 if_followed。",
+     "suggestion_zh": "改 direction。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果方向改 if_violated。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.26.22-28.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「〔應避免設陷害人。〕」由整理者補入，26:27 只說挖坑者自陷、滾石者石頭反回；stance mind.ill_will 也非字面所談。",
+     "suggestion_zh": "principle 改為對該警戒格言的描述，stance 改 proposed（如「害人反害己」）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去整理者補入的「應避免設陷害人」，原則改為描述這則警戒格言。立場由 mind.ill_will 改為 proposed:設陷害人（附 concept_proposals）；沒有採用「害人反害己」，因為那是後果，不是行為。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.26.22-28.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「〔不宜諂媚。〕」純屬補入；26:28b 只說奉承的口造成敗壞，已是後果性描述。",
+     "suggestion_zh": "principle 改為「諂媚的口造成敗壞」，並標 reasonable_interpretation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去整理者補入的「不宜諂媚」，原則改為描述性警戒（滑舌諂媚的口）。「造成敗壞」留在後果，不在原則重述；引文縮到 26:28 後半。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.27.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "27:1 禁止的是對明日誇口（不知一日會如何），文本沒有談「驕傲」本身，mind.pride 略偏。",
+     "suggestion_zh": "改用 proposed 概念（如「不自恃明日」）或維持但在 known_issues 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析：誇口（תתהלל）是否歸入 mind.pride 或另立概念需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.27.01-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "27:3 只是比較愚人惹惱的分量重於石與沙，描述而非明確譴責；condemn 偏強。",
+     "suggestion_zh": "改 discourage，或用較描述性的立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析：כעס אויל 可指愚人的惱怒或愚人惹人的惱怒（已記於 known_issues_zh），概念與立場都需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.27.01-12.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "27:4 描述怒氣殘酷、嫉妒難敵，並未直接譴責怒氣；condemn 偏強（規範 4.1 第 4 類）。",
+     "suggestion_zh": "立場改 discourage 或僅作描述。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文以 אכזריות（殘酷）評斷烈怒，是對惡德的負面評價，不只是描述；規範 4.1 第 4 類正是把這類句子標 condemn 而非 prohibit。改 discourage 反而暗示原文給了勸告。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.27.01-12.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "27:4 「誰能站在嫉妒面前」是反問的描述，condemn mind.envy 偏強。",
+     "suggestion_zh": "改 discourage 或描述性處理。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析：קנאה 可指嫉妒或妒恨，反問句是否構成譴責需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.27.01-12.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies discourage 在 27:6 沒有字面依據（只說仇敵的吻多）。",
+     "suggestion_zh": "移除該立場，或改用 relationships.friendship 一項。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 relationships.enemies discourage；27:6 只描寫恨人者的親吻，沒有談如何回應仇敵。保留 relationships.friendship praise。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.27.13-22.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「看守無花果樹者吃其果」是 27:18 前半的平行類比，不是「為何應照料主人」的理由。",
+     "suggestion_zh": "改為 known_issues 說明平行句，或視為類比式後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 justifications 中 27:18 前半的平行句；原文沒有以「因為」連結，改寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.01-04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「義人有如獅子的安穩」「惡人無人追趕也逃跑」只是原句對照的重述，並非另外的後果。",
+     "suggestion_zh": "移入 principle 的對照描述，後果留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩則後果只是原句對照的重述；principle 改寫為惡人無人追趕也逃跑、義人坦然如少壯獅子的對照，後果留空。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.05-16.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使父親蒙羞」重述原則本身，屬假後果。",
+     "suggestion_zh": "移除，或將原則改成與貪食者為伴者使父蒙羞的描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「使父親蒙羞」已寫在 principle，刪去重述的後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.05-16.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "28:9 是說轉耳不聽訓誨者連祈禱也可憎（譴責），標 recommend 方向與內容不符；「祈禱可憎」亦未列為後果。",
+     "suggestion_zh": "立場改為 condemn/discourage（對拒聽訓誨），並把「祈禱可憎」放入 claimed_consequences。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "概念「遵守訓誨」是正面框架，譴責轉耳不聽者即是勸人聽從，recommend 方向正確；改 condemn 會變成譴責遵守訓誨。「祈禱可憎」是對此人宗教行為的定性（規範 4.1 第 2 類），不是事件性後果，known_issues_zh 已說明。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.05-16.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "mefached 字面為「（常）懼怕／戒懼」，未說懼誰；譯成「警惕」已偏向某一讀法。",
+     "suggestion_zh": "改為「常存戒懼（paḥad）」並在 known_issues 註明對象未明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "מפחד 改譯「戒懼」並在 known_issues_zh 註明對象未說；標題與 proposed 概念名一併由「警惕」改為「戒懼」；principle 不再重述「心硬陷入災禍」的後果。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.17-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "28:17 前半是對血債者的描述（逃亡），後半 jussive 才是命令；兩者合寫成一句，且 WEB 英譯為描述性「No one will support him」。",
+     "suggestion_zh": "拆開描述與命令，描述放後果或 known_issues，並註明英譯與原文語氣不同。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只保留 אַל־יִתְמְכוּ־בוֹ 的勸禁；前半「逃亡直到坑中」的描述移到 scope.conditions_zh 與 known_issues_zh，並註明 WEB 譯成描述句、以原文為準。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.17-28.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.filial_piety recommend 並非 28:24 字面所談，該節是譴責搶奪父母並否認過錯。",
+     "suggestion_zh": "移除該項，改為 property.theft condemn 加合適概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析：原文明說搶奪父母，family.filial_piety 有字面關聯，是否保留及立場方向需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.28.17-28.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「激起紛爭」重述原則本身。",
+     "suggestion_zh": "移除。另 rekhav-nefesh 譯「貪求」宜註明有「傲慢」之讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「激起紛爭」已寫在 principle，刪去重述的後果；רחב נפש 可讀作自大，known_issues_zh 原已註明。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.29.01-17.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "תרומות 在 WEB 為 bribes，extraction 譯「貢物」，並用 justice.fairness；清單有 property.bribery 更貼切。",
+     "suggestion_zh": "增加 property.bribery（condemn），並說明「貢物」譯法。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析：איש תרומות 有受賄與苛徵兩解（known_issues_zh 已記），加 property.bribery 會只取其一。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.29.18-27.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "29:27 只是雙方相互憎惡的描述，標 praise 正直無字面依據。",
+     "suggestion_zh": "改為描述性處理或 known_issues。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析：29:27 是兩類人互相憎惡的對照，該稱許正直或譴責不義需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.30.10-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "30:11 只描述「有一代人」咒父不祝母，並未直接譴責；而 stance 標 recommend 與「譴責」的中文方向不一致。",
+     "suggestion_zh": "改 condemn（或 discourage），claim_type 不宜為 ideal_or_exhortation。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "claim_type 改為 virtue_or_character（負面描畫，非勸勉）。立場不改：family.filial_piety 是正面的孝，譴責咒父不祝母即是肯定孝，改 condemn 會變成譴責孝。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.30.10-14.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "30:12 為描述，condemn 偏強；principle 標 explicit 但負面評價屬解讀。",
+     "suggestion_zh": "principle 標 interpretive 或改 discourage。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "principle 只轉述「自認潔淨卻未洗去污穢」，沒有加評價語，explicit 正確；以「污穢」（צאה）形容是表達厭惡，依規範 4.1 第 4 類可標 condemn。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.30.21-23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "把四種處境一概評為 condemn 其實依賴社會等級秩序的前提（僕作王、婢取代主母），未列於 assumptions。",
+     "suggestion_zh": "加入 social_order 前提，或將 condemn 改為較描述性的立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補列 social_order 前提（curator 層、interpretive）：僕人作王、婢女取代女主人的負面評價預設主僕尊卑不應顛倒；並註明另兩項不直接涉及身分等級。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.01-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "31:3 只說「不要把力量給婦女、道路給毀滅君王的事」，以 governance.ruler_virtue prohibit 標示過於籠統，未對應到文本所談的行為。",
+     "suggestion_zh": "改用較貼近的概念（如 sexuality.desire 之類，需謹慎）或 proposed 概念；或保留並在 known_issues 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（31:3 是對君王個人操守的告誡，governance.ruler_virtue 不算錯；改用性或欲望相關概念需要斟酌，known_issues_zh 已說明不擴寫。）"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.01-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「פן」（免得）引導的是禁令的目的或理由，並非「違反後會發生」的後果陳述；寫成「可能使他忘記」帶入了原文沒有的「可能」。",
+     "suggestion_zh": "改列為 justifications（如 preventing_harm），語氣照原文「免得他們喝了就忘記法令」。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不移到 justifications：פֶּן（免得）句說的是喝酒會導致的結果（忘記法令、扭曲公斷），符合「不做會怎樣」的後果定義，建議的 preventing_harm 也不在理由類型清單。採納語氣意見：改寫為「免得〔君王〕喝了酒，就忘記法令……」，刪去「可能」，並在 support 註明。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.01-09.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "31:7「讓他喝，忘記貧窮」是給酒的目的，不是文本宣稱的後果；不過兩者界線不明。",
+     "suggestion_zh": "可改為 justifications 或維持並註明為目的語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者第二個建議：31:7 保留為照做時的後果，改照原文寫成「讓他喝了，就忘記自己的貧窮……」，並在 support 註明它是表達目的的祈使語氣。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.01-09.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / 拆分",
+     "severity": "minor",
+     "problem_zh": "「為貧困窮乏者伸張公道」（31:9b）與 e 筆「按公義審判」（31:9a）同屬 31:9，兩筆有部分重疊；d 把 31:8 與 31:9b 合併。",
+     "suggestion_zh": "整理 d、e 的範圍：d 專談 31:8、31:9b（為弱者），e 只談按公義審判，避免重複。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "現有拆分已是建議的樣子：d 的 principle 只談 31:8 與 31:9b，e 只談 31:9a。重疊只在兩筆都引整節 31:9；改為 d 只引 31:9b（וְדִין עָנִי וְאֶבְיוֹן）、e 只引 31:9a（פְּתַח־פִּיךָ שְׁפָט־צֶדֶק）。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.10-21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "31:21 的「全家穿朱紅衣所以不怕雪」是詩對她的描寫，並非遵行某規範的後果；outcome_type 標 psychological 亦不貼切。",
+     "suggestion_zh": "移除此後果，或改寫進 principle／known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去後果。31:21 是詩對她的描寫，改寫進 principle：「她不為家人怕雪，因為全家都穿著朱紅衣」，也不再寫原文沒有的「使全家有衣服穿」。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.22-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "製作並販售織品與 work.diligence 的對應偏弱，更接近 work.livelihood／產業活動。",
+     "suggestion_zh": "可加 work.livelihood 或僅保留貼近文字者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "製作細麻衣出售、把腰帶交給商人是謀生的產業活動，加上 work.livelihood praise；work.diligence 保留。"
+     }
+    }
+   ]
+  },
+  "clm.proverbs.31.22-31.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「才當受讚揚」把 תתהלל（她將受讚美）譯成「當」，偏向規範語氣，強過原文的陳述。",
+     "suggestion_zh": "改為「敬畏耶和華的婦人將受讚揚」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "תִתְהַלָּל 是陳述，principle 改為「敬畏耶和華（YHWH）的婦人，她必受讚揚」；保留與魅力、美貌的對比，以及強調的 הִיא（她）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 是「虔信與皈依」，與「敬畏耶和華」略有出入。",
+     "suggestion_zh": "考慮 proposed:敬畏耶和華。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  }
+ }
+}

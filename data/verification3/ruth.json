@@ -1,0 +1,152 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "ruth",
+ "claims": {
+  "clm.ruth.01.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 1:8 的主命令是「各回母家」，1:9 的「得安歇於丈夫家」是祝願；以 sexuality.marriage recommend 標記把祝願升為建議，概念對應偏強。",
+     "suggestion_zh": "改為少放此概念或用 proposed，並維持祝願性質。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（1:8 主命令「各回母家」需另找概念，不是一眼可改；principle 與 known_issues 已註明 1:9 是祝願）。"
+     }
+    }
+   ]
+  },
+  "clm.ruth.01.11-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "一筆合併了 1:11–13（勸媳婦們不必等待、不再嫁）與 1:15（單對路得：跟妯娌回到她的人民和神）。兩者對象與內容不同，且 1:15 的『回到自己的神』並未反映在立場裡。",
+     "suggestion_zh": "拆成兩筆，或在 scope 與 stances 反映 1:15。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：1:15 對象只有路得、內容是回到她的人民和神，與 1:11–13 不同。本筆只留 1:11–13；1:15 另立 clm.ruth.01.11-22.c（proposed:回歸本族）。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由 kind 標 self_interest，但 1:12–13 說的是她無法提供丈夫（年紀、等待兒子長大）並『為你們悲傷』，不是自利。",
+     "suggestion_zh": "改用更中性的 kind 或寫進 principle。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "self_interest 在清單中是「自身福祉」，此處指受勸的媳婦們自己的前途（跟著拿俄米不會再有丈夫、不該為等候而不嫁），不是拿俄米的自利，故保留；但原 statement 只寫拿俄米的處境，易被誤讀，已改寫。「מַר־לִי מְאֹד מִכֶּם」讀法未定，寫入 known_issues，不列為理由。"
+     }
+    }
+   ]
+  },
+  "clm.ruth.02.01-13.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "原文 2:13 是路得的感謝與請求（願蒙恩、你安慰我、對我說貼心的話），不是對言語德性的讚許；speech.gentle praise 是從感謝推出，屬過度推論，且『盼望繼續蒙他恩待』是請求。",
+     "suggestion_zh": "可刪除此筆，或改用較弱的描述，立場不用 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：2:13 是路得的感謝與請求，沒有對言語德性的評價，speech.gentle praise 是推論過度，也沒有更弱的立場可以忠實表達。刪除本筆。"
+     }
+    }
+   ]
+  },
+  "clm.ruth.02.14-23.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "2:19 原文為『那留意你的人當蒙福』（noticed you）；『善待』是 2:20 的詞，且兩節說話內容不同，principle 把留意寫成善待略強。",
+     "suggestion_zh": "改寫為『留意她的人』，並將 2:20 另外說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：2:19 是 מַכִּירֵךְ（留意你的人）。principle、title、scope、population 改為「留意」；known_issues 另說明 2:20 及立場的推論依據。"
+     }
+    }
+   ]
+  },
+  "clm.ruth.02.14-23.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/speech_act",
+     "severity": "minor",
+     "problem_zh": "合併兩位說話者：2:21 是路得轉述波阿斯的命令式（你要緊隨），2:22 是拿俄米的評斷（好），強度與言語行為不同；波阿斯那句語氣為指示而非單純建議。",
+     "suggestion_zh": "拆為波阿斯與拿俄米兩筆，或在 known_issues 說明強度差異。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：一筆的 speech_act 無法容納兩位說話者與不同語氣。本筆只留 2:22 拿俄米的評斷；2:21 波阿斯（經路得轉述）的指示另立 clm.ruth.02.14-23.g，並註明其指示語氣。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind self_interest 不貼切，原文是避免她在別的田被侵犯（保護），非自利。",
+     "suggestion_zh": "改標保護類 kind。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "self_interest 在清單中是「自身福祉」，2:22 的理由正是路得自身的安全（不在別的田被侵擾），貼切；清單沒有「保護」類的理由類型，protecting_community 指共同體與其聲譽，不適用。"
+     }
+    }
+   ]
+  },
+  "clm.ruth.03.01-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "3:1 是拿俄米以反問自述打算，不是一般性勸勉；wellbeing.happiness 與『安身』（מנוח）對應偏寬，原文的『使你好』並未談幸福概念。",
+     "suggestion_zh": "claim_type 可用較描述性者，概念少放或用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：3:1 是拿俄米以反問自述打算。claim_type 改為 voluntary_commitment；wellbeing.happiness 改為 proposed:為寡居家人謀求安身（附 concept_proposals）。"
+     }
+    }
+   ]
+  },
+  "clm.ruth.04.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/title",
+     "severity": "minor",
+     "problem_zh": "type 標 constitutive_rule 且推廣到『較近親屬先有贖回資格』，實為本次交易中人物的說明；另漏掉那位親屬拒絕的理由（pen-ashḥit naḥalati，恐損害自己的產業），而此理由在文本中明示。",
+     "suggestion_zh": "補上拒絕理由於 known_issues 或 justifications；title 避免暗示通則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：claim_type 由 constitutive_rule 改為 permission，title 改為「近親讓出贖回權給波阿斯」，known_issues 註明不推為一般贖回法規；4:6 拒絕的理由（恐損害自己的產業）補入 justifications（self_interest，explicit）。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "ruth.04.01-12",
+    "what_zh": "波阿斯聲明買田時也要向路得買（娶她），目的是為亡者在其產業上興起名字（4:5）；4:10 再說明使亡者之名不從弟兄與本地城門中剪除。這是贖回／傳宗的明示目的與條件，應另立主張或寫入贖回主張的理由與條件。",
+    "quote": "בְּיוֹם־קְנוֹתְךָ֥ הַשָּׂדֶ֖ה מִיַּ֣ד נָעֳמִ֑י וּ֠מֵאֵת ר֣וּת הַמּוֹאֲבִיָּ֤ה אֵֽשֶׁת־הַמֵּת֙ קניתי לְהָקִ֥ים שֵׁם־הַמֵּ֖ת עַל־נַחֲלָתֽוֹ",
+    "batch": "ruth.b001"
+   },
+   {
+    "segment_id": "ruth.03.01-13",
+    "what_zh": "拿俄米對路得的具體指示（沐浴、抹膏、穿衣、下到打穀場，在波阿斯吃喝完畢前不要讓他知道）；為人物的特定指示，可作個別建議（篩選說明已刻意略過，屬輕微遺漏）。",
+    "quote": "אַל־תִּוָּדְעִ֣י לָאִ֔ישׁ עַ֥ד כַּלֹּת֖וֹ לֶאֱכֹ֥ל וְלִשְׁתּֽוֹת",
+    "batch": "ruth.b001"
+   }
+  ]
+ }
+}

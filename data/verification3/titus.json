@@ -1,0 +1,628 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "titus",
+ "claims": {
+  "clm.titus.01.05-09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念可接受，但 population 標 clergy 而對象是提多，並非被設立者。",
+     "suggestion_zh": "population 可改為 clergy 並在 zh 註明提多。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原紀錄已是 population.tags = clergy、zh = 提多，scope 也明列提多；建議內容與現有資料一致。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.05-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「as God's steward」是監督無可指責的理由，這個讀法可接受，但 kind 標 relationship_role 略勉強。",
+     "suggestion_zh": "保留，或改在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "ὡς θεοῦ οἰκονόμον 以上帝管家的角色說明監督的要求，relationship_role 貼合此角色理由，無須另改。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.05-09.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為條件句「若有人……」，是設立長老的資格；claim_type 寫 action_obligation，「應是」略強於資格描述。",
+     "suggestion_zh": "在 scope.conditions_zh 說明是任職資格。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原 scope.conditions_zh 已寫「設立教會領袖時的資格要求」；「應是」僅限此資格，不是對所有人的結婚命令。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.05-09.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "πάροινος 指嗜酒，標 prohibit 可接受，但原文是對領袖資格，強度 strong 未必有文本依據。",
+     "suggestion_zh": "strength 可改 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "δεῖ 統攝監督資格及 μὴ πάροινον，明確表示必須具備的任職條件；依強度規則，strong 有文本依據。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.05-09.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "ἐγκρατής（自制）對應 self.autonomy（自主與自律）；可接受但略偏，也可用 mind.temperance。",
+     "suggestion_zh": "考慮改為 mind.temperance。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.05-09.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「ἵνα 使他能勸勉」是目的而非後果，較接近 justification。",
+     "suggestion_zh": "改放 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "ἵνα 所表達的能力目的改放 justifications，保留原文引證，清空後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 為正見，此處是持守教導，對應略過度。",
+     "suggestion_zh": "改用 proposed 或保留並註記。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.10-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching require 不貼切：本句是要制止他人教導，並非要求教導。",
+     "suggestion_zh": "改用 proposed:制止錯誤教導。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:制止錯誤教導 require，並附概念提案。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「及負責教會者」為補入。",
+     "suggestion_zh": "addressees 只寫提多（隱含）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 與 population 刪除「及負責教會者」，僅保留語境中的提多；對象補足標為解讀。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.10-16.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "原文「διʼ ἣν αἰτίαν」承接的是「此見證屬實」，因此責備；寫成 appeal_to_authority 並說「作者認可先知」尚可，但把先知的族群概括當作責備理由，易被讀成要責備所有克里特人。",
+     "suggestion_zh": "理由改為「克里特人被說為說謊……，該見證屬實」，並明確責備對象為前述悖逆擾亂者，kind 用 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由改為見證內容及作者認為見證屬實，kind 改 other；明列前述擾亂者為責備對象並標解讀，另將健全信仰列為責備目的。"
+     }
+    }
+   ]
+  },
+  "clm.titus.01.10-16.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "漏掉前半「對潔淨的人一切都潔淨」。原文有明確的潔淨原則，抽取只列後半並放入 known_issues。",
+     "suggestion_zh": "將前半納入 principle，或另立一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將 πάντα καθαρὰ τοῖς καθαροῖς 納入同一對照原則，補入逐字引文。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "屬描述性評斷，stance condemn 可接受。",
+     "suggestion_zh": "保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原 claim_type 已是 virtue_or_character，與描述性評斷相符；此意見也建議保留。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "νηφάλιος 譯為「清醒節制」可，但 title 說「長者」未標男性。",
+     "suggestion_zh": "標題加男性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「年長男性應清醒節制」，與 πρεσβύτας 的對象一致。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 套用「信仰健全」略強，原文是對教導健全的信。",
+     "suggestion_zh": "可改 knowledge.right_view 或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使她們訓練年輕女性」是目的，且 ἵνα 子句屬於教導的目的，並非後果。",
+     "suggestion_zh": "改為 justification 或寫入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將 ἵνα σωφρονίζωσι τὰς νέας 目的子句改放 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使上帝的話不受毀謗」屬整組勸勉的目的，且是否為後果存疑；各筆重複掛上。",
+     "suggestion_zh": "可改為 justification（protecting_community）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文是年長女性要訓練年輕婦人如此，受規範者與施教者需分清。",
+     "suggestion_zh": "conditions 註明是由年長女性教導。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "conditions 明列年長女性為施教者，年輕女性為受教及實踐者；同組 l–r 一併明確化。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同前，目的子句寫成後果。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同前。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.o": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同前。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "ἁγνός 為純潔，對應 chastity 可接受。",
+     "suggestion_zh": "保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "意見認可 ἁγνάς 對應貞潔並建議保留；維持 sexuality.chastity。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.p": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.gender_roles 可接受；後果同前為目的子句。",
+     "suggestion_zh": "後果改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.q": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同前。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.01-05.r": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.spouses 與 .l 重複使用，但 .r 是順服，與愛丈夫不同，可接受。後果同前。",
+     "suggestion_zh": "後果改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把整組勸勉共享的「使上帝的話不受毀謗」改列為目的理由；各條仍是不同的行為要求。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.06-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar 是要人效法理想人格；此處是提多自己作榜樣，方向相反。",
+     "suggestion_zh": "改用 proposed:以身作則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依概念邊界改用 proposed:以身作則 require，並附提案。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.06-10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "ἵνα 子句屬目的，併入 d 也重複。",
+     "suggestion_zh": "改為理由；b/c/d 合併較佳。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "目的子句改列理由；b 是善行榜樣、c 是教導品格、d 是言語品質，屬不同要求，依抽取規範保留拆分及共享理由。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.06-10.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同上，且與 c 重複。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "目的子句改列理由；b 是善行榜樣、c 是教導品格、d 是言語品質，屬不同要求，依抽取規範保留拆分及共享理由。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.06-10.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使教導增添光彩」是目的而非後果。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將使教導增添光彩的目的子句改放 justifications。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為提多應勸勉奴僕；speech_act 與 scope 應標提多勸勉的對象。",
+     "suggestion_zh": "principle 加入「提多應勸勉」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 以〔〕補明提多應勸勉；scope 區分施教者及奴僕，並以 2:6 支持省略動詞的解讀。書信教導的 speech_act 維持 direct_teaching。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.06-10.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同上。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將使教導增添光彩的目的子句改放 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.06-10.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同上。",
+     "suggestion_zh": "改為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將使教導增添光彩的目的子句改放 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.11-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此「恩典教導我們」是理由，但 kind 標 liberation 不精確。",
+     "suggestion_zh": "改 divine_command 或 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "恩典已顯現並教導生活的理由改為 other，同一理由的 a–f 一併一致化。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "a–e 實為同一子句「ἵνα 棄絕……並生活」的並列分詞，拆五筆並重複掛同一理由。",
+     "suggestion_zh": "可接受，但需註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "加註 a–e 為同一句中的並列生活要求，依不同規範原則分列並共享理由；不因句法同屬一子句便合併。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.11-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 是節制欲望；此處是棄絕世俗欲望，可接受。",
+     "suggestion_zh": "保留，或改 mind.greed 不宜。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "此意見本身認可並建議保留；棄絕世俗欲望與 mind.temperance 的節欲義相合。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.11-15.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文「偉大上帝與救主」把 τοῦ μεγάλου θεοῦ καὶ σωτῆρος 拆為兩者，原文可讀作同一位（基督即偉大上帝與救主），此為著名爭議。",
+     "suggestion_zh": "改為中性寫法並在 known_issues_zh 註明可有兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主張改以盼望與榮耀顯現作中性表述，known_issues 記錄稱謂可同指或分指；不將其中一種讀法寫成唯一原文意思。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此屬分詞伴隨的描述，recommend 可接受。",
+     "suggestion_zh": "保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "分詞承接生活勸勉，原紀錄已用 ideal_or_exhortation 與 recommend，意見亦認可，維持。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.11-15.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文描述基督要潔淨一群熱心行善的子民，是目的而非對信徒的命令。",
+     "suggestion_zh": "principle 說成「基督要潔淨一群熱心行善的子民」並以 ideal 呈現。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原類型已為 ideal_or_exhortation；改寫 principle 以基督捨己目的為主詞，立場改 praise 呈現理想，刪除與主張重複的理由。"
+     }
+    }
+   ]
+  },
+  "clm.titus.02.11-15.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "population 標 all_people 過廣，實為對提多的保護。",
+     "suggestion_zh": "改成教會成員或不標。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population 改 adherents；scope 與 principle 以〔〕標出教會情境的補足，support 改 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.titus.03.01-11.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主詞為提多的堅持申述，與前面 b 的信徒行善重複。",
+     "suggestion_zh": "保留並互指 repeats。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題及 stance 改明列提多申述教導的責任。b 是信徒預備行善，f 是提多為促進行善而申述教導，規範對象與行為有別，故不標同一原則 repeats。"
+     }
+    }
+   ]
+  },
+  "clm.titus.03.01-11.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.association 偏於選擇交往對象，與拒絕結黨者大致相合，但同時是共同體處置，也可用 community.apostasy。",
+     "suggestion_zh": "考慮 proposed:拒絕結黨者。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.titus.03.12-15.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此為保羅對提多的具體行程指示（送行特定二人），被抽成普遍的「供應旅人」，標題與立場 generosity.helping 都有推廣。",
+     "suggestion_zh": "保留為具體指示並標 narrative_character 層，或不抽；title 勿稱「供應旅人的需要」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改標題及 scope，明確限於西納與亞波羅。原 principle 本已指名二人，保留其具體命令；書信不是人物敘事，speech_act 維持 direct_teaching，不增設規範未定義的 narrative_character 層。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "titus.01.05-09",
+    "what_zh": "「作上帝的管家」為對任職者的身分界定，已用作理由；另「勸勉並駁斥反對者」的能力要求已寫入 p。無明顯遺漏。",
+    "quote": "ἵνα δυνατὸς ᾖ καὶ παρακαλεῖν ἐν τῇ διδασκαλίᾳ τῇ ὑγιαινούσῃ",
+    "batch": "titus.b001"
+   },
+   {
+    "segment_id": "titus.03.01-11",
+    "what_zh": "救恩並非由於人的義行而是出於憐憫（神學前提），可作為 assumption 或獨立教導，未抽出。",
+    "quote": "οὐκ ἐξ ἔργων τῶν ἐν δικαιοσύνῃ ἃ ἐποιήσαμεν ἡμεῖς ἀλλὰ κατὰ τὸ αὐτοῦ ἔλεος ἔσωσεν ἡμᾶς",
+    "batch": "titus.b001"
+   }
+  ]
+ }
+}

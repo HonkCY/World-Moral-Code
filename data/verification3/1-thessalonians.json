@@ -1,0 +1,464 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "1-thessalonians",
+ "claims": {
+  "clm.1-thessalonians.01.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文為「愛的勞苦」「盼望的堅忍」「信的工作」，標 relationships.benevolence 與 self.patience 屬概念套用偏鬆；且此為感恩中的描述，並非要求。",
+     "suggestion_zh": "保留 praise，但 benevolence 可改為 proposed:愛的勞苦，或刪去較不貼切者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除無法直接貼合原文的仁愛、忍耐立場。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.02.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「神呼召你們進入自己的國和榮耀」其實是原則本身的描述性片語，標為 liberation 理由略有重述之嫌。",
+     "suggestion_zh": "可移入 scope 或保留但註明；亦可當成 assumptions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除將「呼召進入國和榮耀」重述為理由的欄位。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是 περιπατεῖν ἀξίως τοῦ θεοῦ（行事與神相稱），不是「蒙神喜悅」；proposed 標籤與 04.01 的 ἀρέσκειν θεῷ 混用同一概念。",
+     "suggestion_zh": "標籤改為「行事與神相稱」，或另用兩個標籤區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "概念改為「行事與神相稱」，與04章「討神喜悅」區分。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.02.13-16.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是描述這些人殺主耶穌、驅逐使者、不蒙神喜悅、阻撓傳道的陳述，並用 Ἰουδαίων 指稱；抽取者把它整理成譴責性的規範主張且 support 標 explicit，同時 speech_act 與 scope 對象含混。",
+     "suggestion_zh": "support 改為 interpretive；明確說明這是作者對所述施迫害者的評價；principle 保留「作者說他們……」的轉述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "譴責性概括改標為解讀，保留為作者對所述迫害者的評價。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「忿怒已臨到他們」是過去式事實陳述，direction 標 unspecified 可，但與主張「譴責」混成同筆。",
+     "suggestion_zh": "在 known_issues 註明 ἔφθασεν 為 aorist。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已註明ἔφθασεν為不定過去式及含義未定。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:迫害傳道者 的 condemn 是整理者歸納，原文並未直接下譴責命令。",
+     "suggestion_zh": "可降為 interpretive 並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場作為作者評價的整理已在證據註記標為解讀。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.03.01-05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是敘述差遣提摩太「為要使無人被這些患難搖動」，目的子句不是對信徒的直接勸令；寫成「不要動搖」並標 explicit 偏強。",
+     "suggestion_zh": "support 改 interpretive，principle 改為「提摩太受差遣，目的是使無人在患難中動搖」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為差遣提摩太的敘事目的，support標為interpretive。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「我們被置於患難」與「預告將遭患難」是敘事背景，不是為何不該動搖的明確理由，kind other 屬勉強。",
+     "suggestion_zh": "移入 known_issues 或標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除患難背景作為理由。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.04.01-08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「主對這一切事施行報應」緊接在 4:6 的「在這件事上不可越界」之後，而「這一切」所指不確定，直接掛到「遠離淫亂」並非完全確定。",
+     "suggestion_zh": "後果標 interpretive 並註明指涉範圍。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "4:6與4:8對本項的歸屬均改標為interpretive並註明範圍不定。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "4:8「拒絕這項教導即拒絕神」的 ὁ ἀθετῶν 所指範圍同樣不明確（可涵蓋 4:3–7 全部）。",
+     "suggestion_zh": "可保留，但標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "4:6與4:8對本項的歸屬均改標為interpretive並註明範圍不定。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 是由 4:6、4:8 的嚴厲語氣推得；文本沒有傳統分類。",
+     "suggestion_zh": "改 unspecified，或在 note_zh 說明依據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "πορνεία 對應 sexuality.misconduct 可接受，但 stance 為 prohibit 的同時 claim_type 為 action_prohibition 沒問題。",
+     "suggestion_zh": "無須改。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "性淫亂對應sexuality.misconduct及禁止語氣與原文相符，無需改。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.04.01-08.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "σκεῦος κτᾶσθαι 的讀法（身體／妻子）本身有爭議，抽取者將 support 標 contested、status 標 undeterminable，但 principle 仍以「取得或持有器皿」寫成義務，且 claim_type 為 action_obligation。",
+     "suggestion_zh": "principle 改為不下結論的轉述，claim_type 改 ideal_or_exhortation；並可拆兩個讀法為 alternatives（但仍需依原文讀法，不得混入注釋）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為ideal_or_exhortation，並保留器皿與κτᾶσθαι的未定性。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.desire 的 prohibit 過強：原文是 μὴ ἐν πάθει ἐπιθυμίας（不要在情慾的激情中），並非禁止欲望本身。",
+     "suggestion_zh": "改為 discourage／condemn 並註明限定語；或選 sexuality.misconduct。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "欲望概念的立場降為discourage，保留「情慾的激情」限定。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同 b，報應範圍不確定。",
+     "suggestion_zh": "標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "報應對本項的歸屬改標為interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.04.01-08.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「神呼召我們不是為污穢」與「拒絕即拒絕神」是否為此項的理由，視「這件事」的範圍而定，歸屬並不確定。",
+     "suggestion_zh": "標 interpretive 並註明共享。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩項共享理由均標為interpretive並說明範圍未定。"
+     }
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "known_issues 傾向性方面的讀法，但 ὑπερβαίνειν καὶ πλεονεκτεῖν 在傳統上亦有財物詐欺讀法；僅說「不讀入」不夠中立。",
+     "suggestion_zh": "改為說明兩種讀法都有，未斷定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為並列性方面與財物／其他侵害讀法，不作斷定。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.04.09-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「你們已蒙神教導相愛」（θεοδίδακτοι）是作者承認其已被教導，並不是「為何該更加愛」的理由，標 divine_command 偏強。",
+     "suggestion_zh": "改 appeal_to_authority 或移入 scope／known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為appeal_to_authority。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "φιλαδελφία 是對弟兄（信徒）之愛，relationships.benevolence 範圍較廣。",
+     "suggestion_zh": "可用 community.religious_community 或 proposed:弟兄之愛。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用proposed:弟兄之愛。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.04.09-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "ἵνα 子句為這一組生活勸勉的目的，直接掛在安靜生活一筆，並說「不缺乏任何事物或不需依賴任何人」兩讀並列，略多。",
+     "suggestion_zh": "標 interpretive，說明目的子句涵蓋 4:11 整組。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "目的子句對單筆的歸屬改標為interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.04.09-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「親手工作」對應 work.diligence 偏廣（原文是 ἐργάζεσθαι ταῖς χερσίν，未談勤勞程度），且 require 偏強。",
+     "suggestion_zh": "改 work.livelihood 或 proposed:親手工作，stance 用 recommend。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為勸勉類型、建議立場及親手工作概念；目的歸屬亦改為解讀。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "整段 4:11 以 φιλοτιμεῖσθαι（以之為志）起句，三項（安靜、料理己事、親手工作）皆在其下；單獨標為 action_obligation 與前兩筆的 ideal_or_exhortation 不一致。",
+     "suggestion_zh": "統一為 ideal_or_exhortation 或 recommendation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為勸勉類型、建議立場及親手工作概念；目的歸屬亦改為解讀。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.01-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community 對應偏廣；原文只談彼此勸慰建立。",
+     "suggestion_zh": "刪去，只留 proposed:安慰與鼓勵他人。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除過廣的community.religious_community立場。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.12-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "εἰδέναι 字面「知道」，ἡγεῖσθαι ὑπερεκπερισσοῦ 為「極為看重」；中文「尊重」之外並未明言順從。已標 interpretive，可接受，但「看重」兩字用〔〕括出較佳。",
+     "suggestion_zh": "保留並微調。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以〔看重〕呈現補足。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 用 relationship_role 不貼切，因理由是「他們的工作」。",
+     "suggestion_zh": "改 other 或 virtue_character。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由種類改為other。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.12-22.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.helping 的定義是「非財物為主的協助」，勉強可用；ἀντέχεσθαι 為「緊抓、扶持」。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "扶持軟弱者是非財物為主的協助，generosity.helping仍貼合。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.12-22.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "g 與 h 出自同一句（ἀλλά 連接），拆成兩筆可以，但 h 與 g 重疊度高。",
+     "suggestion_zh": "保留；兩筆互指 alternatives 或在 known_issues 註明同句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已註明與前筆出自同句但保留不同規範方向。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.12-22.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是神的旨意」之 τοῦτο 可指感謝一項，亦可涵蓋 5:16–18 整串；已註明但歸屬未標 interpretive。",
+     "suggestion_zh": "support 標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "神旨意只指感謝的歸屬改標為interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.23-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「呼召者是信實的，也必成就」是對祈願能實現的保證，不是「為何應當」的理由。",
+     "suggestion_zh": "改放 claimed_consequences（神成就）或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移出理由，改列為神成就祈願的結果性保證。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "祈願句 recommend 稍強，且與 04.c 共用 proposed 概念但方向不同。",
+     "suggestion_zh": "改 praise 或維持並註明祈願。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "祈願的立場改為praise，並與04.c區分。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.25-28.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以聖潔親吻問安列 community.religious_community 為立場偏廣。",
+     "suggestion_zh": "只留 social.etiquette。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除過廣的community.religious_community立場。"
+     }
+    }
+   ]
+  },
+  "clm.1-thessalonians.05.25-28.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "ἐνορκίζω（憑主鄭重囑咐）確有加重語氣，標 strong 可接受，但 native_label 缺；文本只顯示發誓式囑咐。",
+     "suggestion_zh": "note_zh 註明依據 ἐνορκίζω。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補native_label和note，說明強度來自ἐνορκίζω。"
+     }
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此為書信結尾的個別囑咐，mode 標 direct_teaching 欠精確。",
+     "suggestion_zh": "改 other 或 rule_formulation 並於 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speech_act.mode改為other。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "1-thessalonians.02.01-12",
+    "what_zh": "作者自述不用諂媚言語、不藏貪心、不向人求榮耀、為免累人日夜勞作——這是作者示範的行事標準，可作為 exemplar 主張（至少列入 known_issues 或另立一筆）。",
+    "quote": "οὔτε γάρ ποτε ἐν λόγῳ κολακείας ἐγενήθημεν, καθὼς οἴδατε, οὔτε ἐν προφάσει πλεονεξίας, θεὸς μάρτυς,",
+    "batch": "1-thessalonians.b001"
+   },
+   {
+    "segment_id": "1-thessalonians.02.01-12",
+    "what_zh": "作者說明傳道不為討人喜悅，而為討神喜悅（神察驗人心）。",
+    "quote": "οὐχ ὡς ἀνθρώποις ἀρέσκοντες ἀλλὰ θεῷ τῷ δοκιμάζοντι τὰς καρδίας ἡμῶν.",
+    "batch": "1-thessalonians.b001"
+   },
+   {
+    "segment_id": "1-thessalonians.04.13-18",
+    "what_zh": "4:15–17 論主來臨時死者先復起，未必規範性；但 4:18 已抽，無漏。",
+    "quote": "ὥστε παρακαλεῖτε ἀλλήλους ἐν τοῖς λόγοις τούτοις.",
+    "batch": "1-thessalonians.b001"
+   }
+  ]
+ }
+}

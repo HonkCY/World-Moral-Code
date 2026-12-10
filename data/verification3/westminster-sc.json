@@ -1,0 +1,1728 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "westminster-sc",
+ "claims": {
+  "clm.westminster-sc.Q001.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "major",
+     "problem_zh": "原文「chief end」是說人的首要目的，並未比較兩個價值的高下；claim_type 用 value_ranking、stance 用 rank 過度。「glorifie God」與「enjoy him」是並列的目的，不是互相排序。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 virtue_or_character；stance 用 require／recommend，或用 define（界定人生目的），概念可考慮 wellbeing.liberation 或 proposed:榮耀神。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文說人的首要目的，沒有比較高下。類型改為 ideal_or_exhortation，移除 rank；改標 wellbeing.liberation define（界定終極目的）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.supreme_principle 作為概念勉強；「榮耀神並以祂為樂」更接近敬拜／虔信與人生目的。",
+     "suggestion_zh": "加入 worship.devotion 或用 proposed:。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：移除 meta.supreme_principle，改加 worship.devotion recommend 對應「glorifie God」。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q002.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是說聖經是「唯一的準則」（認識論／權威主張），不是要求人做什麼；stance 用 require 方向偏強。",
+     "suggestion_zh": "用 define 或 rank，概念 meta.moral_knowledge 可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文是聖經為唯一準則的權威主張，立場由 require 改為 define。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "constitutive_rule 與 population 標為 adherents 皆可，但「我們」是教理問答的信徒立場，與 scope 一致即可。",
+     "suggestion_zh": "可保留，並在 known_issues_zh 註明是聖經作為唯一準則的教義主張。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型與適用對象照驗證者建議保留；在 known_issues_zh 加一句說明這是教義主張，不是直接命令某一行為。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q012.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是說約的條件是完全順服；這是描述約的結構，不直接是對所有人的 require。以 require 標 proposed 概念可接受，但 population 標 all_people 與 known_issues 說的「限於受造之初的立約對象」自相矛盾。",
+     "suggestion_zh": "population 改為與 scope 一致（亞當／初人），或用 adherents；stance 可改 define。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "適用對象改為與範圍一致的立約之人（不再用 all_people），known_issues_zh 補註 Q016 所說此約也為後裔而立。立場保留 require：原文「upon condition of perfect obedience」就是以完全順服為必要條件。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q012.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "consumption.dietary_laws 是「依宗教或禮制區分可食與不可食」的食物禁忌，此處是對立約之人的單一試驗性禁令，將其歸入飲食禁忌是概念套用過度。",
+     "suggestion_zh": "改用 proposed:遵從神的命令與律法 prohibit，或另提概念；不要用 dietary_laws。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：單一試驗性禁令不是依宗教區分可食與不可食的飲食禁忌。改為 proposed:遵從神的命令與律法 prohibit（與 Q012.a、Q014.a 同一提案概念），並附 concept_proposals。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement 補了〔與祂立生命之約的人〕與〔的果實〕，用〔〕標出可以；但原文「him」指剛受造的人，並非後世所有人，population all_people 與此不符。",
+     "suggestion_zh": "population 改為初人。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「him」指神剛創造的人，適用對象改為立約之人，不用 all_people。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只說「upon pain of death」，沒有以傳統分類標示強度。",
+     "suggestion_zh": "若依「違者處死」給分量可標 strong 並在 note_zh 說明依據；否則 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 strong，在 strength.note_zh 說明依據是「upon pain of death」（違者以死為罰），文本沒有另給分類名。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q014.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "此句是對「罪」的界定，依規範應用 virtue_or_character 加 define，而非 condemn；condemn 是對行為的譴責，這裡是定義。",
+     "suggestion_zh": "stance 改 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本句界定什麼是罪，依規範用 virtue_or_character 加 define；立場由 condemn 改為 define。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "引文末尾的「h.」是腳註標記，引文已截去，可。但中文「任何不合乎」已忠實。",
+     "suggestion_zh": "無須改。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "驗證者也認為不必改：引文已去掉腳註標記 h，中文轉述忠實。維持原狀。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "westminster-sc.Q003",
+    "what_zh": "聖經主要教導「人當信什麼論到神」與「神要求人盡什麼本分」——這是對信仰與責任的範圍界定，篩選為 partial 合理，但可抽一筆表示神對人有所要求（duty God requires of man）。",
+    "quote": "what duty God requires of man",
+    "batch": "westminster-sc.b001"
+   },
+   {
+    "segment_id": "westminster-sc.Q045",
+    "what_zh": "第一誡文本「不可有別神在我面前」本身是明確的禁令，且是十誡條文；雖然是被解說的經文，但本作品是第一個把它放進教理，Q046-Q048 已解說，不另抽尚可。",
+    "quote": "Thou shalt h•ve no other Gods before me.",
+    "batch": "westminster-sc.b002"
+   },
+   {
+    "segment_id": "westminster-sc.Q066",
+    "what_zh": "Q066 本身說明應許長壽與興盛及其限制（以有助神榮耀與自己益處為限），這是教理自己提出的規範性後果，只被當作後果附掛，缺獨立處理。",
+    "quote": "a promise of long life and prosperity (as far as it shal serve for Gods glory, and their own good)",
+    "batch": "westminster-sc.b003"
+   },
+   {
+    "segment_id": "westminster-sc.Q056",
+    "what_zh": "Q056 的神罰說明了違反第三誡的後果，但沒有對應「發誓／褻瀆」的獨立主張，且被錯掛於 Q054 要求。",
+    "quote": "yet the Lord our God will not suffer them to escape his righteous judgment.",
+    "batch": "westminster-sc.b003"
+   },
+   {
+    "segment_id": "westminster-sc.Q082",
+    "what_zh": "墮落後無人能完全守誡，每日在思想、言語、行為上犯誡。screening 標為 no，但這含有對人遵守誡命能力的規範性描述。",
+    "quote": "No meer man since the fall, is able in this life, perfectly to keep the Commandments of God, but doth dayly break them in thought, word, & deed.",
+    "batch": "westminster-sc.b004"
+   },
+   {
+    "segment_id": "westminster-sc.Q083",
+    "what_zh": "另可抽出罪的輕重區分的教義說明，現有主張已涵蓋，不需新增。",
+    "quote": "Some sins in themselves, and by reason of several aggravations are more heinous in the sight of God then others",
+    "batch": "westminster-sc.b004"
+   },
+   {
+    "segment_id": "westminster-sc.Q081",
+    "what_zh": "Q081 的 grieving at the good of our neighbor 與 envying 已合併，可保留。",
+    "quote": "envying or grieving at the good of our neighbor",
+    "batch": "westminster-sc.b004"
+   },
+   {
+    "segment_id": "westminster-sc.Q105",
+    "what_zh": "原文祈求中包含「如同我們饒恕得罪我們的人」，對饒恕他人的行為有規範性內容，未單獨抽出。",
+    "quote": "we are enabled from the heart to forgive others",
+    "batch": "westminster-sc.b005"
+   },
+   {
+    "segment_id": "westminster-sc.Q097",
+    "what_zh": "警告不合宜領受將招致審判，已作後果，但不合宜領受的禁止性（不當領受）未作為主張。",
+    "quote": "lest, coming unworthily, they eat and drink judgment to themselves.",
+    "batch": "westminster-sc.b005"
+   }
+  ],
+  "clm.westminster-sc.Q035.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "作品為教理注釋層，support 標 interpretive，但 interpretation_status 標 direct_textual_claim，二者不一致。",
+     "suggestion_zh": "改為 reasonable_interpretation，或統一處理方式。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "依 extract-guide 6.2，教理作品的要素一律標 tradition_commentary／interpretive，表示「這是該社群的讀法」；interpretation_status 衡量的是文本是否直接這樣說。本答直接界定成聖，direct_textual_claim 正確，兩者不衝突。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "成聖主要是神的恩典工作，倫理更新是結果。proposed 概念可接受，但 define 加上原文「愈來愈能向罪死、向義活」的人的面向，未與現有的 self.cultivation 區分。",
+     "suggestion_zh": "可保留 proposed，並在 known_issues 說明；或加 self.cultivation。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。既有 known_issues_zh 已說明本問以恩典的工作界定成聖、不改寫為人憑己力成聖。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q039.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本只說這是「神要求的本分」，沒有給出罪名或分量層級，標 strong 屬抽取者判斷。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文「The Duty which God requireth of man」明說是神所要求的本分，屬「明確約束」，不是沒有線索；保留 strong，並在 strength.note_zh 註明依據與文本未另分等級。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "提議的新概念「遵行神的旨意」放在 worship 領域，合理性有限；與 Q044.a 共用的概念定義還加入「遵守祂的誡命」，超出本問「revealed will」。",
+     "suggestion_zh": "定義限縮為順服神所啟示的旨意；領域改選 meta 或 worship 擇一並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "概念提案的定義限縮為「以順服神所啟示的旨意為人對神的本分」，去掉「遵守祂的誡命」；領域保留 worship 並在 why_zh 說明。Q044.a 改用自己的提案概念。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q040.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "本答只說道德律是神起初啟示的順服準則，是對來源與性質的界定，沒有直接提出義務；標 virtue_or_character 不合。",
+     "suggestion_zh": "改為 constitutive_rule 或 other，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本答界定順服的準則及其來源，不是德性描述；claim_type 改為 other，並在 known_issues_zh 說明。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge（如何知道善惡）加 define 勉強合理，但不是「什麼是某德」意義的 define。",
+     "suggestion_zh": "可保留，註明是啟示作為道德知識來源。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 meta.moral_knowledge define，在 known_issues_zh 註明標的是啟示作為道德知識的來源。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q042.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 的邊界是虔信、皈依；愛神盡心盡性盡力盡意與之相近但不完全同。meta.supreme_principle 用 define 可以，但 define 本應用於說明某德是什麼。",
+     "suggestion_zh": "可保留 worship.devotion require，meta.supreme_principle 的 define 可改為 rank 或省略。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文「The sum of the Ten Commandments, is」正是把愛神愛人界定為十誡的總綱，與 meta.supreme_principle（最高原則或總綱）字面相符；define 表示說明十誡的要求是什麼。原文沒有比較高下，rank 不合。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「strong」是抽取者判斷，原文未給分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本答只說這是十誡的總綱，未自述分量；strength 改為 unspecified 並註明。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「我們」，population 標 adherents；原文第一人稱複數對象為教理問答的信仰群體，adherents 可接受。",
+     "suggestion_zh": "維持，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "維持 adherents，在 known_issues_zh 說明「我們」指受教的信仰群體。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q042.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為 to love...and our Neighbor as our selves，是十誡總綱的一部分，句子結構與 Q042.a 一致，但證據引了前半句已含「love the Lord our God」，易被視為把愛神也混入。",
+     "suggestion_zh": "證據只引「and our Neighbor as our selves」與前面的動詞，或說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 證據改引「The sum of the Ten Commandments, is, to love」與「and our Neighbor as our selves」，不再包含愛神的分句。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.supreme_principle define 不合；愛鄰舍如己更貼近 relationships.golden_rule 或 benevolence。",
+     "suggestion_zh": "保留 relationships.benevolence require，移除或改 define。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "同 Q042.a：愛鄰舍如己是原文所說十誡總綱的一半，meta.supreme_principle define 有字面依據；relationships.benevolence require 照舊保留。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 為抽取者判斷。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified 並註明本答未自述分量。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q044.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念「遵行神的旨意」與 Q039.a 共用，但本問談的是守「所有誡命」，與「旨意」不完全相同。",
+     "suggestion_zh": "可考慮 proposed:遵守神的誡命，或在 known_issues 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:遵守神的誡命（遵守神所頒布的全部誡命），在 why_zh 說明與 proposed:遵行神的旨意 的關係，留待概念分析決定是否合併。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「bound」雖表約束，但 strong 仍為判斷；文本未給分量層級。",
+     "suggestion_zh": "可標 strong 並在 note_zh 說明依 are bound，或 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依驗證者的第一個選項保留 strong，strength.note_zh 註明依原文 we are bound。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 relationship_role 尚可；因神是主、是我們的神、救贖者，或也可視為 divine_command／liberation。",
+     "suggestion_zh": "可維持，並確保中文不加字。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "神是主、我們的神、救贖者，是以神與我們的關係為理由，relationship_role 合適；中文「因為神是主，是我們的神，也是救贖者」沒有加字，不改。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q046.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "knowledge.right_view 的邊界是正見（sammā-diṭṭhi）、正確信念；原文是「認識並承認神是唯一真神」，較接近 worship.one_god 或 worship.devotion，用 right_view 是概念對應過度。",
+     "suggestion_zh": "改為 worship.one_god require，或用 proposed:認識神。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是認識並承認神為唯一真神，knowledge.right_view 改為 worship.one_god require。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「認識並承認」是認知與信念要求，標 action_obligation 稍偏。",
+     "suggestion_zh": "可維持，或用 virtue_or_character／ideal_or_exhortation。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文以 requireth 明說要求「know and acknowledg」，承認是一種行為（認信），action_obligation 合適。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q046.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "證據引了整句答語（含前半認識神），不夠精簡，且與 Q046.a 證據重疊。",
+     "suggestion_zh": "只引「and to worship and glorifie him accordingly」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "證據改為「The first Commandment requireth us」「and to worship and glorifie him accordingly.」，另以「God to be the only true God, and our God;」短引文支持 accordingly 所指，並加 note_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.one_god 概念可接受；也可加 worship.prayer 但文本沒有，不要加。",
+     "suggestion_zh": "維持。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "驗證者建議維持 worship.one_god，無需修改。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q047.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「the denying, or not worshiping and glorifying the true God」把否認與不敬拜並列；本筆只抽「否認」，而引文卻包含不敬拜。證據與 principle 不一致，且與 Q047.b 重複。",
+     "suggestion_zh": "將 a、b 合併為一筆：第一誡禁止否認，或不敬拜、不榮耀真神為神；證據只引這一句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文以 or 並列「the denying, or not worshiping and glorifying」，是同一條禁止；Q047.a 改寫為禁止否認或不敬拜、不榮耀真神，並刪除重複的 Q047.b。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "knowledge.right_view prohibit 對應過度，原文並非談錯誤信念或見。",
+     "suggestion_zh": "改為 worship.one_god prohibit/require，或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "knowledge.right_view prohibit 改為 worship.one_god require；known_issues_zh 說明原文是禁止句，標 prohibit 會被讀成禁止敬拜獨一神。check-batch 對此留一則 WARN（禁止類型配 require 立場），屬有意的寫法。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q047.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "與 Q047.a 重複：二筆用同一句證據，a 說禁止否認，b 說要求敬拜並「禁止不這樣做」，後半是同一條禁止的反面，屬重複拆分。",
+     "suggestion_zh": "與 Q047.a 合併，刪除 b。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "與 Q047.a 合併，刪除 Q047.b。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文為 forbiddeth，立場標 require 是抽取者轉換；在 known_issues 自己承認，仍屬改寫方向。",
+     "suggestion_zh": "若保留，立場用 prohibit 配合原文。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "Q047.b 已刪除。合併後的 Q047.a 用 worship.one_god require：概念是「敬拜獨一神」，禁止「不敬拜」等於要求敬拜，標 prohibit 會把意思反轉；原文的禁止語氣由 claim_type action_prohibition 與 known_issues_zh 保留。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q047.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.idolatry 勉強可接受，原文是把當歸神的敬拜給別者，與偶像崇拜相近，但未提偶像。",
+     "suggestion_zh": "可保留，並在 known_issues 註明未提偶像像。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 worship.idolatry，在 known_issues_zh 註明原文沒有提到偶像，指廣義的敬拜別神。"
+     }
+    },
+    {
+     "field": "support",
+     "severity": "minor",
+     "problem_zh": "證據分兩段引文，第一段只有「The first Commandment forbiddeth」，過短不足以支持。",
+     "suggestion_zh": "引文以足以支持為度，可合併成完整的一筆引文或加長前段。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第一段引文提供動詞 forbiddeth，第二段提供被禁止的行為；extract-guide 第 5 節要求兩處分開引。合成一筆就得把 Q047.a 的分句一起引進來，且超過 150 字元，不改。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q048.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文講的是「神注意並甚不悅這種罪」，是神對罪的態度，不是對人的命令；virtue_or_character 偏弱。",
+     "suggestion_zh": "可用 ideal_or_exhortation 或 other，並說明是描述神的反應。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本答說另有別神是罪、神甚為不悅，是對惡行的譴責而非命令；extract-guide 4.1 第 4 點明列這種情況用 virtue_or_character 配 condemn，ideal_or_exhortation 並不更貼切。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「另有別神是罪」中「是罪」來自 the sin of having any other God，中文轉述可接受；但「神甚為不悅」屬後果或神的態度，宜放 claimed_consequences（divine_punishment 以外可用 moral_evaluation）。",
+     "suggestion_zh": "原則寫為另有別神是罪，神的不悅另列後果或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只寫「在我面前」教導另有別神是罪；神注意並甚為不悅移到 claimed_consequences（moral_evaluation，if_violated），並註明原文未說懲罰；標題的「厭惡」改為「甚為不悅」，貼近 much displeased。"
+     }
+    },
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "kind 寫成 theological，但規範允許的值是 anthropological/theological/metaphysical/social_order/other，該值合法；內容「神看見一切」來自原文，可接受。",
+     "suggestion_zh": "維持。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "驗證者建議維持，無需修改。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q050.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "major",
+     "problem_zh": "Q052 說這些是「附於第二誡的理由」，並非專為 Q050 的要求而設。三個理由（主權、所有權、熱忱）屬第二誡整體，未區分要求與禁止的對應；此外，「我們屬於神」是對 propriety 的轉述，略有擴充。",
+     "suggestion_zh": "保留但在 known_issues 註明理由是附於整條第二誡；statement 貼近原文，寫「神對我們的所有權」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「我們屬於神」改為貼近原文的「神對我們擁有所有權（propriety）」；known_issues_zh 註明三項理由附於整條第二誡，要求與禁止共用。"
+     }
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "commentary_work 的主張標 direct_textual_claim，與 interpretive 狀態不一致。",
+     "suggestion_zh": "改為 reasonable_interpretation 或說明慣例。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "interpretation_status 判斷的是作品本文是否直接這樣說；本答句逐字寫出 The second Commandment requireth…，是直接陳述。support 標 interpretive 是 6.2 對 commentary_work 的層級慣例（表示這是該社群的讀法），不代表需要解讀，兩者不衝突。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q051.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "Q051 的禁止是「以形像或任何未蒙設立的方式敬拜神」，worship.idolatry 傾向指崇拜偶像，而此處是以形像敬拜真神，概念略有出入。",
+     "suggestion_zh": "考慮只用 proposed 概念，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 worship.idolatry（原文明言 by Images），在 known_issues_zh 說明此處是以形像敬拜神而非敬拜別神，且還含任何未設立的方式，範圍比該概念廣。"
+     }
+    },
+    {
+     "field": "justifications",
+     "severity": "major",
+     "problem_zh": "同 Q050.a：理由是附於整條誡命，未分辨；「我們屬於神」為轉述擴充。",
+     "suggestion_zh": "註明理由附於整條誡命，用貼近原文的措辭。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 Q050.a：propriety 改譯為「所有權」，並註明理由附於整條第二誡。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q054.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "Q056 的神罰理由是附於第三誡的整體理由，針對違反者（禁止面）。把它掛在「要求」主張上，並標 if_violated，把違反禁止的後果當成不履行要求的後果。",
+     "suggestion_zh": "只保留在 Q055.a 禁止主張，或在此註明是附於整條第三誡。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不刪：Q056 的對象是 breakers of this Commandment，原文未把違反限於禁止面，未履行要求也是違反此誡。採驗證者的第二個建議，在 known_issues_zh 註明此理由附於整條第三誡、原文未區分要求與禁止。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q055.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "Q055 談的是褻瀆或濫用神藉以使自己被認識的一切事物，worship.divine_name 只部分涵蓋。",
+     "suggestion_zh": "可接受，建議在 known_issues 說明範圍較神名廣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues_zh 註明所禁範圍是 any thing whereby God makes himself known，比神名廣；立場不變。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q058.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "major",
+     "problem_zh": "Q062 的四項是附於整條第四誡的理由，被逐字複製到所有安息日主張；其中「神容許我們用六天」放在 kind other，「神賜福安息日」也被當成理由，需謹慎。",
+     "suggestion_zh": "保留於此主張，其他主張不必重複，或註明附於整條誡命。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "四項理由保留在此主張（原文明列為 Reasons annexed，「容許六日」「賜福安息日」依原文列為理由），known_issues_zh 註明附於整條第四誡。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「分別為聖歸給神」為轉述擴充，原文為 keeping holy to God such set time as he hath appointed。",
+     "suggestion_zh": "貼近原文：「持守神在聖言中指定的時間為聖」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「分別為聖歸給神」改為「守為聖、歸給神」，貼近 keeping holy to God。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q059.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "Q059 是陳述神指定哪一日為安息日，標為 constitutive_rule 且 stance require 可議；它是教義性陳述，同時被當作對信徒的要求。",
+     "suggestion_zh": "改為 value/recommendation 以外的合適類型，或說明為界定性質。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "claim_type 保留 constitutive_rule：本答句界定第四誡所守的是哪一日，屬構成性規定；但立場由 require 改為 define、標題改為「神指定的每週安息日」，known_issues_zh 註明守日要求見 Q058、Q060。"
+     }
+    },
+    {
+     "field": "justifications",
+     "severity": "major",
+     "problem_zh": "Q062 的理由是附於第四誡的安息日要求，不是為「第七日改第一日」提供的理由；掛在日期轉換上會令讀者誤以為文本如此論證。",
+     "suggestion_zh": "刪除這四項理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 Q062 的四項理由，segment_ids 移除 Q062；known_issues_zh 說明這些理由不是為改日提供的。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q060.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "Q062 理由附於整條第四誡，四筆重複。",
+     "suggestion_zh": "說明附於整條誡命，避免逐筆重複。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留重複，使每筆可單獨閱讀；已在 known_issues_zh 註明四項理由附於整條第四誡。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「連其他日子合法的……也要停止」中的「連」略強，原文是 even from such ... as are lawful on other days。",
+     "suggestion_zh": "改為「甚至連在其他日子合法的……」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「甚至連在其他日子合法的世俗工作與娛樂也要休止」，對應 even from such … as are lawful on other days。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q060.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "例外「except so much as...」原文語法上限定全部時間用於敬拜，對 .b 適用恰當；但 .a 的休息也套用，語意較不貼合。",
+     "suggestion_zh": "可接受，註明例外適用於整句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外子句緊接 spending the whole time，對本筆（敬拜）貼切，不改；在 Q060.a 的 known_issues_zh 註明例外是否也限定休息原文未明，依整句讀法列入。"
+     }
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "重複 Q062 四項。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留重複，使每筆可單獨閱讀；已在 known_issues_zh 註明四項理由附於整條第四誡。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q061.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "重複 Q062 四項理由。",
+     "suggestion_zh": "註明附於整條誡命。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留重複，使每筆可單獨閱讀；已在 known_issues_zh 註明四項理由附於整條第四誡。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「安息日」是從主張脈絡補，原文只說 the duties required，已用〔〕標出，可接受。",
+     "suggestion_zh": "無需修改。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "驗證者本身也認為無需修改：〔安息日〕已用〔〕標為補字。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q061.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 的證據引的是問題句，並未支持條件。",
+     "suggestion_zh": "改引答句中的 day。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 證據改引答句「the prophaning the day」。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q061.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "同 Q061.b，引用問句作證據。",
+     "suggestion_zh": "改引答句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 證據改引答句「the prophaning the day」。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q061.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "引問句作證據，且與 principle 的引文重複。",
+     "suggestion_zh": "改引答句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 證據改引答句「the prophaning the day」，conditions_zh 精簡為「安息日。」，不再重述 principle。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q064.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "Q066 的應許是附於第五誡整體；原文為 to all such as keep this Commandment，可掛，但在 .a 與 .b 兩筆重複同一後果會誤導。",
+     "suggestion_zh": "保留一筆即可，其他註明附於整條。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留；原文 to all such as keep this Commandment 涵蓋整條第五誡，故尊榮與義務兩面都適用；已在 known_issues_zh 註明應許附於整條誡命。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「維護尊榮」對應 relationships.respect 勉強；原文是 preserving the honour 屬各人地位。",
+     "suggestion_zh": "可加 social.roles 或 social.hierarchy。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（relationships.respect 的邊界說明已含「尊重人的地位」，是否加 social.roles／social.hierarchy 需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q064.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "同 Q064.a 的重複後果。",
+     "suggestion_zh": "註明附於整條誡命。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留；原文 to all such as keep this Commandment 涵蓋整條第五誡，故尊榮與義務兩面都適用；已在 known_issues_zh 註明應許附於整條誡命。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q065.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "Q066 的長壽應許是遵守誡命者的賞，把它掛在「禁止」主張上標 if_followed，語意可通但是重複；且未呈現違反後果文本並未提及。",
+     "suggestion_zh": "保留一筆，或在此刪除。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留；原文 to all such as keep this Commandment 涵蓋整條第五誡，故尊榮與義務兩面都適用；已在 known_issues_zh 註明應許附於整條誡命。if_followed 指遵守本禁令即屬遵守此誡，方向無誤；已註明原文未說違反的後果。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 honor and duty 是一個合併，拆成 .a、.b 兩筆禁止，同段的 principle 引文完全相同，拆分略過細。",
+     "suggestion_zh": "可合併或註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "不合併：honor 與 duty 是兩個不同的規範對象，且與 Q064 的分列（preserving the honour／performing the duties）一致，符合 3.1 一筆一原則；在 known_issues_zh 註明原文合為一句及拆分依據。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q065.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "與 Q065.a 重複。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "依 extract-guide 3.2「共同的理由或後果寫進每一筆」保留；原文 to all such as keep this Commandment 涵蓋整條第五誡，故尊榮與義務兩面都適用；已在 known_issues_zh 註明應許附於整條誡命。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q069.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 unjustly 的位置：「our own life, or the life of our neighbor unjustly」，其管轄範圍是否及於自己的生命有歧義，抽取者歸給鄰人，合理，但可在 known_issues 註明。",
+     "suggestion_zh": "註明 unjustly 的範圍有歧義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 註明 unjustly 是否也限定 our own life 原文有歧義，本主張依位置讀為只限定鄰人。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q071.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "除了貞潔，還涵蓋言語與行為，也可加 sexuality.modesty，但可接受。",
+     "suggestion_zh": "可不改。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "貞潔（sexuality.chastity）已涵蓋心、言、行三面；原文沒有服飾或男女之防的字面依據，不加 sexuality.modesty。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q074.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文為 requireth，沒有給出強度線索，卻標為 strong。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：原文以「第八誡 requireth／forbiddeth」把它列為上帝誡命明確要求或禁止的內容，同批 Q084 又說每一項罪都當受上帝的震怒與咒詛，這是「明確約束」的文本線索，strong 有依據；Q083 說罪有輕重，故不標 absolute。同批未被點名的 Q077、Q080、Q081 主張也都是 strong，保持一致。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q075.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "已有 property.wealth_acquisition、property.wealth_use 等較合適的概念，不必用 proposed。",
+     "suggestion_zh": "改用現有概念，或說明為何不適用。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：property.wealth_acquisition 是「財富可否追求、以何種方式取得」，標 prohibit 會讀成禁止求財；property.wealth_use 談花用與儲蓄。原文禁止的是不義地妨礙自己或鄰舍的財富與外在產業，現有概念都不貼切，保留 proposed 並已在 concept_proposals 說明。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本沒有給強度，卻標為 strong。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：原文以「第八誡 requireth／forbiddeth」把它列為上帝誡命明確要求或禁止的內容，同批 Q084 又說每一項罪都當受上帝的震怒與咒詛，這是「明確約束」的文本線索，strong 有依據；Q083 說罪有輕重，故不標 absolute。同批未被點名的 Q077、Q080、Q081 主張也都是 strong，保持一致。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q078.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "原文是 forbiddeth（禁止損害真實），卻標成 action_obligation 並用 require 立場，方向反了。",
+     "suggestion_zh": "改為 action_prohibition，立場改為 prohibit（可用 speech.deception 或 speech.lying，或標 define）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文為 forbiddeth：類型改為 action_prohibition；正面概念 speech.truthfulness 不能標 prohibit，改為 speech.lying、speech.deception prohibit，並在 known_issues_zh 註明原文未列舉具體行為、範圍可能更廣。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「要求避免」是迂迴說法，與原文 forbiddeth 不符。",
+     "suggestion_zh": "直接寫「禁止一切損害真實的事」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "轉述改為「第九誡禁止一切損害真實的事。」"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q078.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本沒有給強度，卻標為 strong。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：原文以「第九誡 requireth／forbiddeth」把它列為上帝誡命明確要求或禁止的內容，同批 Q084 又說每一項罪都當受上帝的震怒與咒詛，這是「明確約束」的文本線索，strong 有依據；Q083 說罪有輕重，故不標 absolute。同批未被點名的 Q077、Q080、Q081 主張也都是 strong，保持一致。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q080.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「right and charitable frame of spirit」較接近善意、仁愛的心態，用 benevolence 尚可，但「正直」也被轉述進去。",
+     "suggestion_zh": "可保留，但 principle 說明 right 的含義不確定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 relationships.benevolence；轉述不再把 right 譯成「正直」，改為「正當而仁愛的心態」並附原文，known_issues_zh 註明 right 的含義不確定；引文只取相關子句。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q081.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "原文為 forbiddeth all discontentment，卻標成 action_obligation 並用 mind.contentment require，方向與類型都錯。",
+     "suggestion_zh": "改為 action_prohibition，立場改為 condemn 或 prohibit，概念可維持 mind.contentment。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 action_prohibition，轉述改為「禁止……一切不滿」；mind.contentment 是正面概念，標 prohibit 會變成禁止知足，故改用 proposed:不知足 prohibit（附 concept_proposals），known_issues_zh 註明它與 mind.contentment 相對。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q081.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "evidence",
+     "severity": "minor",
+     "problem_zh": "第一段引文是 discontentment，與主張無關。",
+     "suggestion_zh": "只引後半句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 discontentment 引文，改引「The tenth Commandment forbiddeth」與後半句。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "inordinate motions and affections 對應 mind.greed 並不精確。",
+     "suggestion_zh": "可考慮 mind.attachment，或用 proposed:。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：本段是第十誡「不可貪戀」的說明，「對鄰舍任何東西的失序衝動與情感」就是對他人所有之物的貪求，mind.greed（貪與貪求）貼切；mind.attachment（執著與渴愛）較廣，並不更準確。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q083.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "value_ranking 用在罪的輕重，是教義性描述，而非行為規範。",
+     "suggestion_zh": "可標 other；stance 可用 rank，但要說明比較對象是罪。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：原文真的在比較高下（some sins … more heinous … then others），符合 value_ranking／rank 的用法；比較對象是罪，principle 已寫明，概念也是 proposed:罪的輕重。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q084.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "virtue_or_character 不適用於「罪應受震怒」。",
+     "suggestion_zh": "改為 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 other。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「當受上帝的懲罰」把 wrath and curse 弱化，並漏掉今生與來世。",
+     "suggestion_zh": "改為「每一項罪在今生與來世都當受上帝的震怒與咒詛」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "轉述改為「每一項罪在今生與來世都當受上帝的震怒與咒詛。」；原後果因此與 principle 完全重複（check-batch 也提示），一併刪去。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q085.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "信靠基督對應 worship.devotion（虔信與皈依）尚可，但 principle 與三項要求拆分後，證據重複引入另兩項。",
+     "suggestion_zh": "principle 只引信心一項的子句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 證據只引到「Faith in Jesus Christ,」；scope 證據也改為不含其他兩項的子句。"
+     }
+    },
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「為逃避震怒」是目的，標成 liberation 理由大致可接受。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "驗證者也認為可保留；liberation 理由維持不變。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q085.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "evidence",
+     "severity": "minor",
+     "problem_zh": "證據混入勤用外在途徑的引文。",
+     "suggestion_zh": "只引悔改一項。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 證據改為「…God requireth of us」與「Repentance unto life,」，不再引外在途徑一項；scope 證據同步縮短。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q085.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "「基督藉外在途徑傳恩惠」不是前提，而是主張自身的描述語，放進 assumptions 是重複。",
+     "suggestion_zh": "刪除，或併入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去與 principle 重複的前提；principle 證據也只引本項子句，不再引信心與悔改。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q086.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "信靠基督對應 worship.devotion define 可接受，但轉述「福音向我們提供的基督」是補足的字。",
+     "suggestion_zh": "補足處用〔〕標明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：「福音向我們提供的基督」對應原文「as he is offered to us in the Gospel」，是原文本有的字，不是補足，不需加〔〕。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q088.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "praise 立場是推論，原文只是描述途徑及其功效。",
+     "suggestion_zh": "可改為 define，或不放立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本段回答外在途徑「是什麼」，立場改為 proposed:救贖的外在途徑 define。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "功效與主張重複，不是獨立後果。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去與 principle 重複的功效後果。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q089.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "對讀經與宣道標 praise 是推論，原文只描述靈使其有效。",
+     "suggestion_zh": "改為 define，或不放立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    },
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "assumption 與 principle 幾乎相同。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去與 principle 幾乎相同的前提。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q090.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文 attend thereunto with diligence, preparation, and prayer 是專注，且殷勤、預備、祈禱為三項態度，轉述寫成「殷勤、預備並以祈禱來專注」，標題「殷勤預備祈禱」也含糊。",
+     "suggestion_zh": "寫成「以殷勤、預備與祈禱專注於聖道」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "轉述改為「以殷勤、預備與祈禱，專注於〔所讀所聽的〕聖道（attend thereunto）」；標題改為「以殷勤、預備與祈禱專注聖道」。"
+     }
+    },
+    {
+     "field": "evidence",
+     "severity": "minor",
+     "problem_zh": "四筆 Q090 的 evidence 全引整句，沒有區分各項。",
+     "suggestion_zh": "各筆只引相關子句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "Q090.a–d 四筆的 principle 證據都改為只引各自的子句（Q090.b–d 一併放進 replace_claims）。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q090.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「以信心與愛接受」標 worship.scripture 是勉強。",
+     "suggestion_zh": "可改為 worship.devotion。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q090.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「存於心中」對應 worship.scripture 是勉強，也可能被誤為尊重經典。",
+     "suggestion_zh": "可用 knowledge.scripture_study 或 proposed:。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q091.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "direction 標 if_followed 不精確；這是功效說明，不是遵守規範的後果。",
+     "suggestion_zh": "改為 unspecified 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果只是重述 principle 的功效說明，刪去。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "praise 是推論。",
+     "suggestion_zh": "改為 define，或不放立場。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q094.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "洗禮定義被標為 virtue_or_character，類型錯誤。",
+     "suggestion_zh": "改為 other 或 constitutive_rule。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "洗禮定義改為 other。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 與 worship.vows 同時 define，過度。",
+     "suggestion_zh": "保留較貼近的一個，或用 proposed:洗禮。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩個 define 立場改為與 Q095 一致的 proposed:洗禮 define（附 concept_proposals）。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "engagement to be the Lords 是承諾，原文沒有說「表明」，已寫成 signifie and seal 的內容。",
+     "suggestion_zh": "principle 照原文。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改 principle：原文 signifie and seal 同時支配三個受詞，轉述「表示並印證……以及我們歸屬主的承諾」已照原文；只把標題改為「洗禮表示並印證歸入基督」，不再以「表明承諾」為重點，並調整 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q095.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「期限止於他們表明信靠」是限定條件，不是例外，與 scope 重複。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「till they profess …」是限定條件，scope 已寫，刪去重複的例外。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q095.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "infants_under5 標籤與「嬰兒」大致相符，但年齡定義不同。",
+     "suggestion_zh": "可保留，註明對照。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 infants_under5，在 known_issues_zh 註明只是近似對照、原文未給年齡界限。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q096.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "聖餐的定義被標為 constitutive_rule 並混入「配領者」的後果。",
+     "suggestion_zh": "改為 other，後果可刪。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 other；後果「屬靈的滋養並在恩典中成長」不在 principle 內，是原文另說的功效，保留。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "direction 標 if_followed 與敘述重複。",
+     "suggestion_zh": "改為 unspecified 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果方向改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q097.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文要求省察知識、信心、悔改、愛與新的順服；只標 self.self_examination 不足，悔改（repair.repentance）有字面依據。",
+     "suggestion_zh": "加入 repair.repentance require。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "所有要素 support 為 interpretive，但整筆標 direct_textual_claim，內部不一致。",
+     "suggestion_zh": "改為 reasonable_interpretation，或把 support 與狀態一致化。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "依抽取規範 6.2，教理問答屬 tradition_commentary 作品，各要素一律標 tradition_commentary／interpretive（表示是該社群的讀法）；interpretation_status 衡量的是作品本身是否直接這樣說，本段答句直接如此陳述，所以 direct_textual_claim 與 support 並不矛盾。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "原文是「lest……」的警告，寫成 divine_punishment 後果並說「就是吃喝而使自己受審判」，把 judgment 的性質（神的審判）略加確定。",
+     "suggestion_zh": "保留「受審判」，不加「神罰」之外的細節，或在 known_issues_zh 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果改照「lest…」句式轉述為「以免……吃喝而使自己受審判」，去掉「就是」的定性語；known_issues_zh 註明原文沒寫審判者，divine_punishment 是整理者的歸類。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q098.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "祈禱定義被標三個 define：repair.confession 與 relationships.gratitude 套用過度，原文只是祈禱的組成要素；對 gratitude 的界定並未被原文談及（只是 thankful acknowledgment）。",
+     "suggestion_zh": "只保留 worship.prayer define；其餘最多保留 repair.confession，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 repair.confession 與 relationships.gratitude 的 define：原文界定的是祈禱，認罪與感恩只是其組成部分；只留 worship.prayer define，並在 known_issues_zh 說明。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "定義祈禱「是什麼」用 virtue_or_character 與規範不符；依專案政策可保留，但 constitutive_rule 更貼切。",
+     "suggestion_zh": "改為 constitutive_rule。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "抽取規範第 4 節：界定某事「是什麼」的句子目前一律用 virtue_or_character 加 define（類型政策待專案負責人決定）；驗證者也說依政策可保留。"
+     }
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "同上，status 與 support 不一致。",
+     "suggestion_zh": "改為 reasonable_interpretation。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "依抽取規範 6.2，教理問答屬 tradition_commentary 作品，各要素一律標 tradition_commentary／interpretive（表示是該社群的讀法）；interpretation_status 衡量的是作品本身是否直接這樣說，本段答句直接如此陳述，所以 direct_textual_claim 與 support 並不矛盾。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q099.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "support 為 interpretive 而整筆標 direct_textual_claim。",
+     "suggestion_zh": "統一。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "依抽取規範 6.2，教理問答屬 tradition_commentary 作品，各要素一律標 tradition_commentary／interpretive（表示是該社群的讀法）；interpretation_status 衡量的是作品本身是否直接這樣說，本段答句直接如此陳述，所以 direct_textual_claim 與 support 並不矛盾。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q100.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「as children to a father, able and ready to help us」是與前句同一句的態度描述（如同兒女對父親），已包含於 principle；另立為 analogy 理由屬重述，且「樂意」是譯意。",
+     "suggestion_zh": "刪除此理由，或把 ability/readiness 當成原文給出的理由（relationship_role），並避免與原則重複。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 analogy 理由：「as children to a father, able and ready to help us」是親近方式的描述，已併入原則（「如同兒女親近一位有能力、也預備好幫助我們的父親」），「ready」不再譯作「樂意」。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文為 teacheth us to draw neer，是教導，用 recommend 偏弱；strength unspecified 但 b 筆卻給 strong，兩筆不一致。",
+     "suggestion_zh": "兩筆強度標準一致；考慮 require 或統一為 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度不一致的部分：把 Q100.b 由 strong 改為 unspecified，兩筆一致。recommend 或 require 屬立場小問題，立場留待逐概念分析。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「〔祈禱時〕」為補字，但原文語境是主禱文序言，沒說所有祈禱；補字合理但應在 known_issues_zh 註明。",
+     "suggestion_zh": "註明補字依據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 註明〔祈禱時〕是依主禱文序言的語境補的，原文沒有明說適用於一切祈禱。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q100.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「we should pray with and for others」給 strong，但文本沒有給分量線索；與 Q100.a 不一致。",
+     "suggestion_zh": "改為 unspecified，或說明依據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只有「should」，沒有分量線索；強度改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談代禱與同禱，worship.prayer 可用，但 community.religious_community 或 relationships.benevolence 更貼切為補充。",
+     "suggestion_zh": "可考慮加入。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q101.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文是「我們祈求什麼」的內容說明，不是在建議人去祈禱；worship.prayer recommend 把描述變成建議。榮耀上帝（worship.devotion 或 define）才是內容。",
+     "suggestion_zh": "改用 define，或選 worship.devotion；claim_type 也應更保守。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本段說明第一項祈求求什麼，不是建議人祈禱；立場改為 worship.prayer define，類型改為 constitutive_rule；所求的「榮耀上帝」加 worship.devotion praise。"
+     }
+    },
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "同前，status 不一致。",
+     "suggestion_zh": "統一。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "依抽取規範 6.2，教理問答屬 tradition_commentary 作品，各要素一律標 tradition_commentary／interpretive（表示是該社群的讀法）；interpretation_status 衡量的是作品本身是否直接這樣說，本段答句直接如此陳述，所以 direct_textual_claim 與 support 並不矛盾。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q102.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同 Q101：祈求內容被標成 worship.prayer recommend，這是對祈禱本身的建議，不是原文所說。",
+     "suggestion_zh": "改為 define 或 proposed 概念（如上帝國度的推進）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 worship.prayer define，類型改為 constitutive_rule。所求內容（撒但國度被摧毀、恩典國度推進）主要是求上帝作為，沒有加 proposed 概念。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q103.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "原文祈求能知道、順從上帝旨意，可標 worship.devotion 或 meta.moral_knowledge；只標 worship.prayer recommend 遺漏核心內容並誤導方向。",
+     "suggestion_zh": "改用 define，另加 self.autonomy 以外更合適的概念（如 proposed:順服上帝旨意）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 worship.prayer define，並加 proposed:順服上帝旨意 praise（附 concept_proposals）；類型改為 constitutive_rule；known_issues_zh 註明原文以祈求表達理想，不是命令。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q104.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "祈求日用糧是內容說明，標 worship.prayer recommend 方向誤置；相關概念應是 property.wealth_use 或 wellbeing.*。",
+     "suggestion_zh": "改為 define 並加合適概念或 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場改為 worship.prayer define，類型改為 constitutive_rule。不加 property.wealth_use 或 wellbeing.*：原文是求上帝白白賜下足用的一份今生美物並同享祝福，沒有談如何使用財富或幸福本身，加上去會過度對應。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q105.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "major",
+     "problem_zh": "「我們更受鼓勵祈求，因為藉恩典我們能從心裡饒恕別人」是祈求的鼓勵／條件；kind 用 other 可接受，但它同時涉及饒恕他人，主張完全沒有對 relationships.forgiveness 的立場。",
+     "suggestion_zh": "保留理由，並加 relationships.forgiveness 與 repair.repentance 或 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留理由；立場改為 worship.prayer define 並加 relationships.forgiveness praise，known_issues_zh 註明原文把饒恕他人說成恩典所賜的能力，不是命令句。不加 repair.repentance：原文求的是上帝赦罪，沒有談悔改。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "只標 worship.prayer recommend，忽略原文直接談到的饒恕（forgive others）與赦罪。",
+     "suggestion_zh": "加入 relationships.forgiveness。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已加 relationships.forgiveness（見上一條）。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「為基督的緣故」「白白」準確，但原文還包含「as we forgive our debters」的饒恕他人，可另拆一筆。",
+     "suggestion_zh": "考慮另立「饒恕他人」一筆，標為注釋讀法。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不另立「饒恕他人」主張：原文把饒恕他人當作祈求赦罪受鼓勵的理由（依抽取規範 3.3，理由歸入原主張），而且是陳述恩典使人能做到，沒有另立規範；本作品本身就是注釋作品，也沒有「注釋讀法」可另立。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q106.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "同前：祈求內容被標為 worship.prayer recommend，且遺漏 repentance／temptation 相關概念。",
+     "suggestion_zh": "改為 define，並加合適概念或 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "立場改為 worship.prayer define，類型改為 constitutive_rule。不加悔改或試探相關概念：原文求的是上帝保守我們不受試探、受試探時扶持拯救，沒有談人的悔改或對人的行為要求，清單也沒有貼切概念。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q107.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「teacheth us to take our encouragement in prayer from God onely」，「只應」過強？原文確有 onely，可以接受；但補了〔主禱文的結語教導〕，應確認。",
+     "suggestion_zh": "可保留，並註明補字。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「主禱文的結語教導」出自原文（The Conclusion of the Lords Prayer … teacheth us），不是補字；去掉〔〕並補這句引文。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "鼓勵只取自上帝是行為指引，ideal_or_exhortation 可，但強度與立場 recommend 對比 teacheth。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文「teacheth us to」是教導，ideal_or_exhortation 加 recommend 合適，驗證者也建議保留。"
+     }
+    }
+   ]
+  },
+  "clm.westminster-sc.Q107.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文：we say Amen「in testimony of our desire and assurance to be heard」；statement 加了「〔主禱文結語中〕」，並把 say Amen 寫成界定；合理，但宜以 constitutive_rule 同時標明這是在祈禱結尾說阿們的行為。",
+     "suggestion_zh": "保留，可補說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主禱文結語的語境出自原文，去掉〔〕並補引文；原則改寫為在主禱文結語末尾說阿們的行為與其意義；類型原本就是 constitutive_rule。"
+     }
+    }
+   ]
+  }
+ }
+}

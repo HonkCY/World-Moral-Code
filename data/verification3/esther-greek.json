@@ -1,0 +1,128 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "esther-greek",
+ "claims": {
+  "clm.esther-greek.04.39-47.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「社群名譽」（social.reputation）與「厭惡不法者的榮耀（δόξαν ἀνόμων）」只是鬆散對應，原文談的是對不法者榮光的厭惡，不是名譽與榮辱的規範。",
+     "suggestion_zh": "少放此概念，或改用 proposed 概念，或保留並在 known_issues 註明對應鬆散。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（δόξα ἀνόμων 與 social.reputation 的對應寬窄需要斟酌，換成哪個概念不是一眼可定。）"
+     }
+    }
+   ]
+  },
+  "clm.esther-greek.04.39-47.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是艾斯德爾厭惡「我的驕榮之標誌（σημεῖον τῆς ὑπερηφανίας μου）」這個物件，不是普遍譴責驕傲；mind.pride condemn 略強。",
+     "suggestion_zh": "改為 discourage 或在 known_issues 說明這是對特定標誌的厭惡；「公開露面」亦為 ὁπτασία（顯現、儀容）的解讀，宜以〔〕標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則句與 scope 中 ὁπτασία 的補足改以〔於人前〕標出；known_issues 註明她厭惡的是頭上特定的「驕榮的標誌」，原文沒有一般性地譴責驕傲，mind.pride 只依該詞對應。立場本身未改。"
+     }
+    }
+   ]
+  },
+  "clm.esther-greek.08.13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope 全為 null，但文意明確針對以誤導之詞引導掌權者的人（παραμυθία、παραλογισμός），並指涉受託辦事的官員。",
+     "suggestion_zh": "addressees_zh 填「以惡意詭辯誤導掌權者的人」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope.addressees_zh 補為「以惡意的虛假詭辯誤導掌權者的人；受牽累的是許多被任命掌權的人」，附原文引文；population.zh 同步；known_issues 註明「受託處理友人事務者」一語可指進言者或被誤導者。"
+     }
+    }
+   ]
+  },
+  "clm.esther-greek.08.13.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫成「猶太人」，但詔書的命令對象是各省長官（ἐᾷν 是對他們的命令），猶太人是受益者。",
+     "suggestion_zh": "addressees 改為各省長官，受益對象猶太人寫進 conditions 或原則句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "ἐᾷν 是對收信長官的命令，意見成立。addressees 改為各省長官及支持王政者，猶太人移到 conditions_zh（受准許者），原則句補〔命各省長官〕，population 改為 officials。"
+     }
+    }
+   ]
+  },
+  "clm.esther-greek.08.13.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.holy_days 的定義是安息日、聖日與齋日；這裡是波斯王令要求在各地原有節期中設宴紀念拯救，不是宗教敬拜日。",
+     "suggestion_zh": "改用 proposed 概念（如紀念日慶典），或在 known_issues 說明概念對應寬鬆。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（ἑορταί 是節期，是否歸 worship.holy_days 或另立紀念日慶典概念需要斟酌。）"
+     }
+    }
+   ]
+  },
+  "clm.esther-greek.10.04-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文 ἔσονται 是未來式（「這些日子將成為他們的……」），英譯用 shall observe；claim_type 與 title 把它寫成義務，強於原文字面。",
+     "suggestion_zh": "改為 reasonable_interpretation 並在 known_issues 說明未來式可讀為規定或預言；或將 claim_type 降為 ideal_or_exhortation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者第一個建議：原則句改依未來式（「將成為……的日子」），principle 改 interpretive，interpretation_status 改 reasonable_interpretation，標題去掉命令語氣；known_issues 說明 ἔσονται 可讀為訂立節期或對將來的陳述，WEB 作 shall observe。claim_type 保留 action_obligation，因本主張採規定的讀法。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "esther-greek.04.39-47",
+    "what_zh": "艾斯德爾聲明自己未在哈曼席上用餐、未尊榮王的宴席、未喝奠祭之酒；與同段已抽出的「厭惡與外族同床」性質相同的個人潔淨／分別聲明，卻未抽。",
+    "quote": "Καὶ οὐκ ἔφαγεν ἡ δούλη σου τράπεζαν Ἀμὰν, καὶ οὐκ ἐδόξασα συμπόσιον βασιλέως, οὐδὲ ἔπιον οἶνον σπονδῶν.",
+    "batch": "esther-greek.b001"
+   },
+   {
+    "segment_id": "esther-greek.04.28-38",
+    "what_zh": "祈禱把外邦人讚美虛無之物、使凡人君王永遠受人稱羨，列為仇敵的惡行；含對偶像崇拜與君王崇拜的價值判斷，可抽或在 known_issues 說明不抽的理由。",
+    "quote": "καὶ ἀνοῖξαι στόμα ἐθνῶν εἰς ἀρετὰς ματαίων, καὶ θαυμασθῆναι βασιλέα σάρκινον εἰς αἰῶνα.",
+    "batch": "esther-greek.b001"
+   },
+   {
+    "segment_id": "esther-greek.08.13",
+    "what_zh": "詔書指出忘恩者自以為能逃脫「恨惡罪惡、洞察一切之神」的報應，含神必追討惡行的說法，未抽。",
+    "quote": "τοῦ τὰ πάντα κατοπτεύοντος ἀεὶ Θεοῦ μισοπόνηρον ὑπολαμβάνουσιν ἐκφεύξεσθαι δίκην",
+    "batch": "esther-greek.b001"
+   },
+   {
+    "segment_id": "esther-greek.03.13",
+    "what_zh": "王自述治理的原則：不因權力的自信而驕傲，以寬和溫厚待臣民、使其生活安穩。為敵對詔令中的自述，可酌情以 narrative_character_speech 抽取或在篩選註記說明，屬小遺漏。",
+    "quote": "μὴ τῷ θράσει τῆς ἐξουσίας ἐπαιρόμενος, ἐπιεικέστερον δὲ καὶ μετὰ ἠπιότητος ἀεὶ διεξάγων",
+    "batch": "esther-greek.b001"
+   }
+  ]
+ }
+}

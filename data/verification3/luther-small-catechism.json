@@ -1,0 +1,616 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "luther-small-catechism",
+ "claims": {
+  "clm.luther-sc.pref.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「責任所在」只是歸咎的說法（原文括號內 yours is the guilt），並非做了或不做會發生的後果；詛咒語 Woe unto you 才較接近宣告後果。",
+     "suggestion_zh": "刪去此後果，歸咎寫進 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去「責任所在」後果；歸咎（yours is the guilt）與「禍哉」改寫進 principle 作為譴責內容。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文為 I entreat and adjure（懇求），語氣是勸勉；強度標 strong 缺乏文本依據。",
+     "suggestion_zh": "改 unspecified 或 weak，claim_type 可用 ideal_or_exhortation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是懇求（I entreat [and adjure]）：claim_type 改 ideal_or_exhortation、立場改 recommend、強度改 unspecified 並加註。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同上，to have pity 是懇求句，不是文本給的強約束。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 p01.d：改為勸勉類型、recommend，強度 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p01.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「協助灌輸教理」與「無法做得更好者可使用本書表式逐字教導」（括號補充，帶許可性質）併成一筆；強度亦偏強。",
+     "suggestion_zh": "將表式使用另列許可或寫進 known_issues_zh；strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆只留「協助灌輸教理」（勸勉、unspecified）；「無法做得更好者逐字使用本書表式」另立 pref.p01.h（recommendation，weak，條件式）。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文為被動句（should be told…, should be turned back），並未指明誰來執行；addressees「負責教理及教會事務者」是推論。此筆也把多項處置併成一筆（告知否認基督、不得領聖餐、不得作保證人、不得行使自由、送回教宗）。",
+     "suggestion_zh": "addressees 改 null 並註明推論，或標 curator；考慮拆分。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原文為被動句，addressees 改 null，population 註明依序言受文者推定。未拆分：各項處置在原文是同一句中對同一群人的一連串排除措施，拆開只會重複條件與概念；理由寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此句在原文是 pref.p02.f 的理由（For whoever desires to reside…），另立為獨立義務主張造成與 f 的 justification 重複。",
+     "suggestion_zh": "併入 f 的 justification，或保留但在 known_issues_zh 註明重複。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "此句是 p02.f 的理由（For whoever desires…），已完整併入 f 的 justifications（含 no matter whether… 一句），刪除 g。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p03.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「破壞神的國與世俗國度」outcome_type 標 social_political 不精確（含神的國，屬神學性後果）；principle 也漏了原文 damnable sin（可咒詛的罪）這一定性。",
+     "suggestion_zh": "改 other 或 divine_punishment 以外較貼切類型；principle 補上原文的罪名。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 補入「可咒詛的罪（damnable sin）」與「說明為何是其義務」；「毀壞神的國與世俗國度」的後果類型改 other。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p03.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文語氣是 it is to be feared…（令人憂慮），並明說不立法強迫；strong 偏強。",
+     "suggestion_zh": "改 weak 或 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "強度維持 strong：路德以基督的吩咐（This do ye; He wants it done）為據，並把不尋求聖餐連到「不是基督徒」；「不立法強迫」限定的是手段（已由 p03.f、p03.g 表達），不是分量。已在 strength.note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.pref.p03.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此筆只是否認基督徒身分的標籤句（just as he is no Christian…），是 i 論證中的類比，並重複 i 的內容；worship.scripture 對應「聆聽福音」略牽強。",
+     "suggestion_zh": "併入 i，或僅留 knowledge.right_view 並在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "此句是 p03.i 論證中的類比（just as…），併入 i 的 justifications（analogy），刪除 j。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.1.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.harsh（惡口與辱罵）指對人的辱罵；此處是「奉神名咒罵」（fluchen），屬瀆神名，概念對應偏離。",
+     "suggestion_zh": "去掉 speech.harsh，只留 worship.divine_name，或用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.harsh，只留 worship.divine_name。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.1.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "清單已有 worship.divination（占卜、巫術與迷信），卻另用 proposed:奉神名施行巫術。",
+     "suggestion_zh": "改用 worship.divination（保留 worship.divine_name）。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（worship.divination 的邊界說明把咒術排除在外，是否適用於 zaubern 需要斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.1.08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「fälschlich belügen」譯為「以假話誣衊鄰人」稍過：belügen 是對鄰人說謊，「誣衊」已偏向毀謗（另由 c 筆承擔）；speech.slander 的立場亦可商榷。",
+     "suggestion_zh": "principle 改為「不可對鄰人說謊」；stances 以 speech.lying 為主。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為「不可用虛假的話對鄰人說謊」，標題同步；立場只留 speech.lying；belügen 與英譯 belie 的差異寫進 known_issues_zh，毀謗由 1.08.c 承擔。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.1.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆併了兩個獨立的指示（畏懼其忿怒而不違反；愛與信靠並樂意遵行）；且 justification 與兩個 consequences 內容完全重複。",
+     "suggestion_zh": "考慮拆為兩筆，並刪去與 consequences 重複的 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆為兩筆：1.11.a 畏懼神怒、不違反誡命（後果：神罰）；新增 1.11.b 愛並信靠神、樂意遵行誡命（後果：恩典與美善）。刪去與後果重複的理由。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.3.0.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion（虔信與皈依）在原文沒有字面依據；原文談的是像兒女向父親一樣放心祈求。",
+     "suggestion_zh": "只留 worship.prayer，或另說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 worship.devotion。本段要的是放心、確信地向父祈求（getrost und mit aller Zuversicht），屬去疑，依概念邊界不屬虔信；只留 worship.prayer recommend。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.3.1.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.apostasy（背教與異端）只勉強對應「anders lehret」，「anders lebet」並無對應；是近似概念硬套。",
+     "suggestion_zh": "改用 proposed 概念或只留 worship.divine_name condemn。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（「anders lehret … denn das Wort Gottes lehret」字面上是違背神的道的教導，與異端有對應；是否保留需斟酌，known_issues_zh 已註明只對應一半。）"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.3.3.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只描述神破除惡意、保守我們的作為（「das ist sein gnädiger, guter Wille」），沒有人應守信的指示；『堅守神的道與信心』作為理想的規範成分很薄，stance praise 於 worship.devotion 缺字面依據。",
+     "suggestion_zh": "可降為 screening no，或註明規範性僅為推論，並降低 stance。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不降為 screening no：本段肯定「被堅固在神的道與信心中直到終了」是神美善的旨意，並為此祈求（與 3.2.a 同樣處理）。但標題改為「願被堅固保守在神的道與信心中」，原則補上「我們求它也在我們中間成就」並引「aber wir bitten in diesem Gebet, daß er auch bei uns geschehe.」，known_issues_zh 明寫規範性僅為推論。立場 praise 已是最弱的正面立場，且「fest … in seinem Wort und Glauben」有字面依據，保留。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.3.5.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "reciprocity 理由只是結構說明（承接前一祈求），原文並未說『因為神饒恕我們所以我們饒恕』；屬於假理由。",
+     "suggestion_zh": "移除，改寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：該理由只是描述「So……wiederum auch」的承接結構，原文沒有說因神饒恕所以我們饒恕。已刪除，改寫進 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies：原文是「得罪我們的人」，不等於敵人。",
+     "suggestion_zh": "改為只留 relationships.forgiveness 或加 proposed。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "relationships.enemies 的定義是「對敵人與傷害者的回應」，包含傷害者；原文要對「die sich an uns versündigen」（得罪我們的人）衷心饒恕並「gerne wohlthun」（樂意善待），正是對傷害者的回應，超出單純寬恕，保留。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.3.6.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:抵擋試探，但輸出檔沒有 concept_proposals 說明（label_zh、domain、definition_zh、why_zh）。",
+     "suggestion_zh": "補上 concept_proposals。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "抽取結果中本主張已有 concept_proposals（label_zh「抵擋試探」、domain mind、definition_zh、why_zh 皆齊），驗證意見不成立。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.3.8.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張內容是確信祈求蒙垂聽；stance worship.prayer require 的依據其實是『神命令我們這樣祈禱』，那是另一個原則，卻只放在理由裡。",
+     "suggestion_zh": "另立一筆『依神的命令這樣祈禱』，或把 stance 改為更貼近信靠的概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（本主張直接談祈禱時應有的確信，worship.prayer 有字面依據；require 是否改為其他概念需斟酌。另立「依神的命令祈禱」一筆不採行，見 missing。）"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.4.1.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "馬太福音引文是在回答『哪一句神的話』，說明洗禮所依的話，而非『為何』如此；且 proposed:洗禮 沒有 concept_proposals 說明。",
+     "suggestion_zh": "改寫進 principle 或 known_issues_zh；補 concept_proposals。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "理由部分成立：《馬太福音》引文是回答「哪一句神的話」，屬洗禮界定的一部分而非「為何」，已從 justifications 移入 principle（含引文）。concept_proposals 部分不成立：本主張已附 proposed:洗禮 的 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.4.2.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本段是洗禮功效的教義描述，並非勸勉；ideal_or_exhortation 偏強。",
+     "suggestion_zh": "改為較描述性的類型或視為 doctrine 而少抽。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本段是洗禮功效與經文應許的教義陳述，沒有勸勉；claim_type 由 ideal_or_exhortation 改為 other。仍保留本主張，因為它宣稱信而受洗者得救、不信者被定罪的後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion recommend 與 proposed:洗禮 praise 缺字面依據，是抽取者加上的；原文只說功效與信者得救、不信者被定罪。",
+     "suggestion_zh": "stance 精簡，補 concept_proposals。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪除 worship.devotion recommend：「Allen, die es glauben」是相信這話與應許（信解），依概念邊界不屬虔信，原文也沒有勸勉。proposed:洗禮 praise 保留：本段整段在說洗禮給人什麼益處，有字面依據；concept_proposals 原本已有。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "luther-sc.3.8",
+    "what_zh": "『他自己命令我們這樣祈禱』可獨立成一筆：依神的命令祈禱（目前只放在理由裡）。",
+    "quote": "denn er selbst hat uns geboten, also zu beten",
+    "batch": "luther-small-catechism.b002"
+   },
+   {
+    "segment_id": "luther-sc.4.1",
+    "what_zh": "所引基督的大使命含施洗與教導的命令（教理問答視為洗禮所依的神的命令），未抽。",
+    "quote": "Gehet hin in alle Welt, lehret alle Heiden [Völker], und taufet fie im Namen des Vaters, und des Sohnes, und des heiligen Geistes.",
+    "batch": "luther-small-catechism.b002"
+   },
+   {
+    "segment_id": "luther-sc.duties.03",
+    "what_zh": "掌權者佩劍、向作惡者施行刑罰是神所命（國家執行刑罰的正當性），可另立一筆（permission 類）；目前僅被放進順服主張的理由。",
+    "quote": "For he beareth not the sword in vain; for he is the minister of God, a revenger to execute wrath upon him that doeth evil.",
+    "batch": "luther-small-catechism.b003"
+   }
+  ],
+  "clm.luther-sc.conf.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.fear 對應「sorgen」（不必煩惱）過度；原文是不要自尋煩惱、不要把認罪變折磨。",
+     "suggestion_zh": "移除 mind.fear 或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.fear；「soll nicht sorgen」只針對認罪時自找、編造罪，不是對一般憂懼的立場。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.conf.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 套在「堅信罪已蒙赦」上過度，那是對赦免的信，不是正見。",
+     "suggestion_zh": "移除 knowledge.right_view；必要時用 proposed:對赦免的信。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 knowledge.right_view；堅信罪已蒙赦是對赦免的信，不是正見，只留 repair.confession define。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.conf.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「奉主耶穌基督的命令赦免」是赦罪宣告詞的一部分，不是路德為這套程序給的理由。",
+     "suggestion_zh": "改寫進 principle 或刪除此理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「aus dem Befehl unsers HERRN Jesu Christi」是赦罪宣告詞的一部分，原則已轉述，刪去該理由，引文移入原則證據。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.5.1.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "證據引的是 5.2 的提問句，不是答句；且 5.3 明說「不是吃喝本身，而是話語」成就益處，把益處掛在「吃喝」的 if_followed 上略為偏移。",
+     "suggestion_zh": "引 5.2 答句，並註明益處藉所信的話語，不是吃喝本身。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果證據改引 5.2 答句（刪去提問句），加引 5.3「Essen und Trinken thut's freilich nicht, sondern die Worte」，並註明益處藉話語、不是吃喝本身；segment_ids 加 5.3。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "action_obligation／require 的語氣來自所引設立辭，教理問答本身只說基督設立給基督徒吃喝（抽取者已在 known_issues 說明）。",
+     "suggestion_zh": "可降為 constitutive_rule 或 recommendation 類。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本書以設立辭回答「寫在哪裡」，引文含命令句「solches thut zu meinem Gedächtniß」，且先說聖禮是「uns Christen zu essen und zu trinken」而設；改成 constitutive_rule 會失去這命令，recommendation 又偏弱。主張已標 reasonable_interpretation、強度 unspecified，known_issues 也說明規範語氣來自所引經文，維持原類型。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.5.4.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "appeal_to_authority 標籤不貼切：這是路德依「為你們」一語所做的解釋，不是訴諸權威。",
+     "suggestion_zh": "改用 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由是路德對「Für euch」一語的解釋，類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.prayers.1.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.prayer 對應「唱詩歌」不貼切；缺少工作相關概念。",
+     "suggestion_zh": "移除 worship.prayer，可改 work 類概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "唱詩不是禱告，刪去 worship.prayer；清單沒有貼切的工作概念（work.diligence 指勤勞不懈，不合「歡喜去工作」），不另加。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.prayers.2.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.sleep 文本沒有健康理由，只說禱後迅速愉快入睡。",
+     "suggestion_zh": "改用 proposed 或移除。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "health.sleep 的定義是「睡眠與作息」，不要求健康理由；原文「go to sleep promptly」直接談入睡的時機，有字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.prayers.3.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.fear 對應「care（Sorge）」過度；且原文只描述妨礙飽足，discourage 略強。",
+     "suggestion_zh": "移除 mind.fear；立場可改較描述性。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 mind.fear（care 不必等於憂懼）；discourage 已是清單中最輕的負面立場，known_issues 也已說明原文只描述妨礙，保留。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.duties.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "一筆包含無可指責、警醒、自守、端正、非新入教者數個獨立資格。",
+     "suggestion_zh": "建議把「非新入教者」等拆出。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把「not a novice」拆為 clm.luther-sc.duties.01.i；無可指責、警醒、自守、端正都是一般品格要求，保留為一筆。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.duties.01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "「一個妻子的丈夫」傳統上有多於一種讀法（禁多妻、禁再婚等），本段未解釋；標 reasonable_interpretation 並寫成禁多妻偏確定。",
+     "suggestion_zh": "改 contested 或 undeterminable，principle 保持字面。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改回字面「一個妻子的丈夫」，狀態改 undeterminable（本書沒有判定讀法的依據；不另立無文本依據的讀法主張，故不用需要 alternatives 連結的 contested），known_issues 列出不同讀法；立場 sexuality.polygamy prohibit 是各讀法共同排除的，保留。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.duties.01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "不打人、不好爭吵、要忍耐合為一筆。",
+     "suggestion_zh": "建議拆開或至少把立場理由寫清。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：本筆只留「不可打人」（life.harm_injury prohibit）；「要忍耐、不好爭競」另立 clm.luther-sc.duties.01.j（self.patience require）。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.duties.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「要使他們歡喜地警醒，不至憂傷」是目的句，不是後果；真正的後果只有「使他們憂傷對你們無益」。",
+     "suggestion_zh": "改寫為只述「不益」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "目的句「使他們歡喜、不至憂傷」移入原則；後果只留「若使他們憂傷，對你們無益」。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.duties.04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.hierarchy 文本只說各人所當得的，無階序字面依據。",
+     "suggestion_zh": "移除 social.hierarchy。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 social.hierarchy，只留 social.deference require。"
+     }
+    }
+   ]
+  },
+  "clm.luther-sc.duties.05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title_zh",
+     "severity": "minor",
+     "problem_zh": "標題「苦待」說的是行為，原文是「不可懷苦毒（bitter）」。",
+     "suggestion_zh": "標題改「丈夫不可苦毒對待妻子」或同義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「丈夫不可對妻子懷苦毒」。"
+     }
+    }
+   ]
+  }
+ }
+}

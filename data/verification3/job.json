@@ -1,0 +1,540 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "job",
+ "claims": {
+  "clm.job.01.06-17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "這是上帝在敘事中對撒但的一次具體限制（1:12），被標成 action_prohibition 並掛 life.harm_injury prohibit，容易讓讀者以為是一般禁令；known_issues 雖已說明，分類仍偏強。",
+     "suggestion_zh": "改用 other 或敘事性類型，stances 改為較中性或略去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除此主張（見 removed_claims）：它是敘事情節中對撒但的限制，改成 other 也得掛立場，仍會誤導；依「寧可少說」不保留。"
+     }
+    }
+   ]
+  },
+  "clm.job.01.18-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "assumptions 只是重述約伯的話「耶和華賜予也取走」，這是他稱頌時的陳述，不是另一層前提。",
+     "suggestion_zh": "移除該 assumption，或併入 principle。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "接受「重複」：principle 改為只寫稱頌與敘事者評語，「耶和華賜予也取走」只留在 assumptions。不接受「不是前提」：得失都出於耶和華正是約伯稱頌的根據，屬 assumptions 所收的神學前提，所以保留。"
+     }
+    }
+   ]
+  },
+  "clm.job.02.01-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「只要保全他的性命」是對撒但的敘事性限制，掛 life.killing_humans prohibit 概念對應偏強。",
+     "suggestion_zh": "降低概念標示或改用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除此主張（見 removed_claims）：理由同 clm.job.01.06-17.b，概念標示偏強的問題隨之消失。"
+     }
+    }
+   ]
+  },
+  "clm.job.02.01-10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "約伯 2:10 是反問，被分類為 ideal_or_exhortation 並標 worship.devotion recommend；原文沒有對他人下命令，principle 把三件事（反問、斥妻、敘事者評語）合在一筆。",
+     "suggestion_zh": "改為較描述性的類型，或把敘事者評語分開。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character、mode 改 narrative_example（同 clm.job.01.18-22.a 的處理），立場改為 wellbeing.suffering praise＋worship.devotion praise，不再寫成對他人的勸勉。斥妻、反問、敘事者評語是同一個典範的三部分（評語就是敘事者的肯定），所以不拆開；反問句的規範意思屬解讀，已寫進 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.job.05.08-16.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫「自以為智慧者」，原文 5:13 只說「智慧人」（חֲכָמִים），「自以為」是補入的說法。",
+     "suggestion_zh": "改為「智慧者在其狡詐中被抓住」，補字用〔〕。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。5:13 只說 חֲכָמִים（智慧人），principle 改為「在智慧人自己的狡詐中捉住他們」，不補「自以為」。"
+     }
+    }
+   ]
+  },
+  "clm.job.06.24-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title/claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是約伯個人要求朋友指出他的錯（6:24），title「指正須指出實際過失」與 recommendation 把它推廣成一般規範，超出原文；6:25「正直的言語何等有力」才是較接近規範的句子。",
+     "suggestion_zh": "title 改回對話內容，claim_type 降為描述性，或改抽 6:25。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。標題改為「請朋友指明己錯並質疑其責備」，類型改為 virtue_or_character；principle 原已引 6:25，改寫為「正直的言語何等有力，反問他們的責備究竟責備了什麼」，並在 known_issues 註明不推廣及 נִמְרְצוּ 的歧義。"
+     }
+    }
+   ]
+  },
+  "clm.job.06.24-30.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification「絕望者的話如風」只是重述 principle 內的理由，且 principle 說的是約伯的質疑而非對一般人的勸告。",
+     "suggestion_zh": "刪除重複的 justification，或把 principle 的理由部分留在其中一處。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立（重複）。principle 只保留反問本身，「絕望者的話如風」只作為 justification。反問句的勸阻語氣屬解讀，known_issues 原已說明，對象也已限於約伯的朋友，所以類型不再改動。"
+     }
+    }
+   ]
+  },
+  "clm.job.06.24-30.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "約伯在責難朋友（拿孤兒抽籤），方向是 condemn，但 stance 標 justice.oppressed recommend，方向不一致。",
+     "suggestion_zh": "改為 condemn。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。justice.oppressed 是正面命名的概念（為弱者伸張正義），照建議改成 condemn 會變成譴責為弱者伸張正義；要換正向立場或改用 proposed 概念，需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.job.06.24-30.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同一筆為責難朋友出賣友誼，stance 標 relationships.loyalty recommend，方向與內容（責難）不一致。",
+     "suggestion_zh": "改為 condemn。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。relationships.loyalty 是正面概念，改成 condemn 會變成譴責忠誠；方向如何表示（同 clm.job.17.01-05.a）需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.job.11.13-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "「惡人眼目衰敗…盼望只在斷氣」（11:20）以「但」與前文對照，原文沒有說這是未除去不義者的後果；標成 if_violated 並以 explicit 呈現，連結由抽取者補上。",
+     "suggestion_zh": "改標 unspecified 並註明是對照句，或移到 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。第三個後果改為 direction unspecified、status interpretive，並在 support.note_zh 註明是以「但」帶出的對照句。"
+     }
+    }
+   ]
+  },
+  "clm.job.13.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title",
+     "severity": "minor",
+     "problem_zh": "title「無知的辯護宜沉默」中的「無知」原文沒有；13:4 說的是「編造謊言」「無用的醫生」。",
+     "suggestion_zh": "title 改為「虛假的辯護不如沉默」之類。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。13:4 說的是「編造謊言的人」「無用的醫生」，標題改為「虛假的辯護不如沉默」。"
+     }
+    }
+   ]
+  },
+  "clm.job.13.13-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]/stances",
+     "severity": "minor",
+     "problem_zh": "consequence「不敬虔者不能來到上帝面前」只是重述 principle（4.1 第 2 類）；stance 標 discourage 沒有字面依據，13:16 是約伯對自己得救的理由，不是對行為的評價。",
+     "suggestion_zh": "刪除該 consequence，stance 改用較中性的標示或略去。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "後果部分成立：「不敬虔者不能來到上帝面前」已是 principle 的內容，刪除該後果。立場部分：13:16 隱含對不敬虔者的負面評價，discourage 是否合適需要斟酌，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.job.15.01-06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "15:6「你自己的口定你有罪」是以利法當下的指控，被寫成 if_violated 的後果並用「將」，屬於重述指控而非後果，時態也被改成未來。",
+     "suggestion_zh": "移除該後果，把指控寫進 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。15:6 是以利法當下的指控（WEB 作現在式），刪除該後果，指控寫進 principle，並去掉「將」。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "job.04.01-11",
+    "what_zh": "以利法稱許約伯過去教導許多人、以言語扶起跌倒者、堅固軟弱的膝（4:3–4），是對扶助軟弱者的正面評價，未抽取。",
+    "quote": "הִ֭נֵּה יִסַּ֣רְתָּ רַבִּ֑ים וְיָדַ֖יִם רָפ֣וֹת תְּחַזֵּֽק׃",
+    "batch": "job.b001"
+   },
+   {
+    "segment_id": "job.05.01-07",
+    "what_zh": "以利法說愚妄人扎根後其居所旋即受咒、其子女無人救援（5:3–4），是對愚妄者及其子女後果的報應主張，未抽取（與 4:8、17:5 類似的條目已抽）。",
+    "quote": "אֲֽנִי־רָ֭אִיתִי אֱוִ֣יל מַשְׁרִ֑ישׁ וָאֶקּ֖וֹב נָוֵ֣הוּ פִתְאֹֽם׃",
+    "batch": "job.b001"
+   },
+   {
+    "segment_id": "job.08.01-10",
+    "what_zh": "比勒達說約伯的兒女若得罪神，神就把他們交在其罪過手中（8:4），是明確的罪與罰因果主張，未抽取。",
+    "quote": "אִם־בָּנֶ֥יךָ חָֽטְאוּ־ל֑וֹ וַֽ֝יְשַׁלְּחֵ֗ם בְּיַד־פִּשְׁעָֽם׃",
+    "batch": "job.b001"
+   },
+   {
+    "segment_id": "job.15.29-35",
+    "what_zh": "以利法說惡人不致富、其財產不長存（15:29），屬於不敬虔者命運的報應主張，同段其他句已抽。",
+    "quote": "לֹֽא־יֶ֭עְשַׁר וְלֹא־יָק֣וּם חֵיל֑וֹ וְלֹא־יִטֶּ֖ה לָאָ֣רֶץ מִנְלָֽם׃",
+    "batch": "job.b001"
+   },
+   {
+    "segment_id": "job.29.14-25",
+    "what_zh": "約伯自述曾安慰哀傷者（並以微笑鼓勵失去信心者），可另列一筆同情或安慰類主張。",
+    "quote": "כַּאֲשֶׁ֖ר אֲבֵלִ֣ים יְנַחֵֽם׃",
+    "batch": "job.b002"
+   },
+   {
+    "segment_id": "job.35.09-16",
+    "what_zh": "35:10 指出受壓迫者呼求時『無人說：神我的造物主在哪裡』，隱含對不轉向神者的批評；未被抽出。",
+    "quote": "וְֽלֹא־אָמַ֗ר אַ֭יֵּה אֱל֣וֹהַּ עֹשָׂ֑י נֹתֵ֖ן זְמִר֣וֹת בַּלָּֽיְלָה׃",
+    "batch": "job.b003"
+   }
+  ],
+  "clm.job.18.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「先思考再發言」對應 speech.restraint（慎言與少言）略勝於原文；比勒達是在責備對方的言語冗長，並非談慎言德目。",
+     "suggestion_zh": "改用 proposed 概念或移除 stance，只留較貼近的標籤。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "speech.restraint 的邊界包含「言必有據、不輕易出口」；18:2「תָּבִינוּ וְאַחַר נְדַבֵּר」（先明白，然後再說）字面就是先想清楚再發言，概念貼切。是人物在辯論中責備對方的話，已寫在 known_issues_zh。移除後主張就沒有立場（至少要 1 個），改用 proposed 概念也沒有必要。"
+     }
+    }
+   ]
+  },
+  "clm.job.20.20-29.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「לֹא־יָדַע שָׁלֵו בְּבִטְנוֹ」字面是「腹中不得平安／安靜」，寫成「不知滿足」是把貪求的讀法放進原文主張。",
+     "suggestion_zh": "改為「腹中不得安寧、吞盡一切」，貪求讀法留在 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為「腹中不得安寧，吃得一無所剩，所喜愛的東西保不住，福樂不能持久」，標題同步改為「腹中不安、吞盡者福樂不久」。貪求無厭的讀法連同 mind.greed 立場的依據移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.job.22.21-30.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「眼目低垂者得到拯救」只是重述主張本身，不是另一項後果。",
+     "suggestion_zh": "刪除此後果，或把後果留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「眼目低垂者得到拯救」這項後果，它只是重述主張本身，claimed_consequences 改為空陣列。"
+     }
+    }
+   ]
+  },
+  "clm.job.22.21-30.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本節是對約伯的應許（他人將因其手潔淨而獲救），並未讚揚某種德行；praise 與 proposed:清白的行為 偏強。後果欄也只是重述原則。",
+     "suggestion_zh": "改為描述性類型，後果留空，歧義留在 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。22:30 是以利法對約伯回轉的應許（22:23「若歸向全能者……從帳棚除去不義」的結果），本身沒有讚揚某種德行，也不是獨立原則。依抽取規範第 3 條（後果不另立一筆），把它併為 clm.job.22.21-30.c 的後果（interpretive，注明是依上下文連讀），אִי־נָקִי 與「手潔淨」的歧義寫進該主張的 known_issues_zh，並刪除本主張。"
+     }
+    }
+   ]
+  },
+  "clm.job.27.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "約伯對自己立誓不說不義與詭詐，主張本身是自我承諾；praise 不貼切。",
+     "suggestion_zh": "stance 改用 require（對自己）或維持承諾類型並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "約伯對自己立誓，立場由 speech.truthfulness praise 改為 require（對自己）；類型維持 voluntary_commitment，known_issues_zh 已說明不推廣成對所有人的禁令。"
+     }
+    }
+   ]
+  },
+  "clm.job.27.01-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「願仇敵如惡人」是咒願；relationships.enemies condemn 把咒願當成對仇敵的譴責，方向與概念皆偏強。",
+     "suggestion_zh": "改用 proposed:咒願，或在 known_issues_zh 說明概念不貼切。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.job.28.12-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "speaker_zh 為 null 卻標 narrative_character_speech；本章位於 27:1 與 29:1 兩處「約伯又說」的框架內。",
+     "suggestion_zh": "speaker_zh 填約伯（框架推定）並於 known_issues_zh 註明，或改 mode。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 填「約伯（依 27:1 的引言推定）」，mode 維持 narrative_character_speech；known_issues_zh 註明第 28 章沒有重述說話者，29:1 又以同一句引出約伯，所以歸屬不完全確定。"
+     }
+    }
+   ]
+  },
+  "clm.job.28.20-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "28:28 同時界定「敬畏主」為智慧、「離惡」為明辨，stance 只有 knowledge.wisdom define，漏掉離惡一半。",
+     "suggestion_zh": "加上適當概念（如 proposed:離惡）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "knowledge.wisdom 的標籤是「智慧與明辨」，28:28 後半的 בִּינָה（明辨）正屬這個概念，define 已涵蓋兩個平行分句（敬畏主是智慧、離惡是明辨）。「離惡」是被用來界定明辨的內容，另立 proposed:離惡 會是泛指一切避惡的通用概念，不是本句界定的對象。"
+     }
+    }
+   ]
+  },
+  "clm.job.31.08-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 用 justice.courts condemn：原文 31:13 談的是對僕婢申訴的輕視（「若我藐視僕婢與我爭訟時的案件」），是主人的態度與對待，不是審判程序本身。",
+     "suggestion_zh": "改用較貼近的概念（如 justice.slavery／relationships.respect），或用 proposed 概念；並可補 31:14 『神興起時我怎麼回答』作為後果／理由。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。31:13 的 מִשְׁפָּט／רִיב 是爭訟用語，justice.courts 是否合適、或改用 justice.fairness 等，需要斟酌。31:14 已列在原則的證據中；它是反問，依 4.1 不另列為後果。"
+     }
+    }
+   ]
+  },
+  "clm.job.34.31-37.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "34:31-32 的 כִּי־אֶל־אֵל הֶאָמַר 為問句式（『有人曾對神說…嗎？』），抽取者寫成以利戶『提出人向神說的話』並用 recommend，把修辭問句讀成勸勉，稍強。",
+     "suggestion_zh": "在 known_issues_zh 註明此為修辭問句／歧讀，或把立場降為 praise 的模式描述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改寫成問句（有誰曾對神說……呢），勸勉標為〔整理者讀為〕；known_issues_zh 註明也可只讀作反問。立場 recommend 維持，屬推論讀法。"
+     }
+    }
+   ]
+  },
+  "clm.job.35.01-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "35:6-7 『你犯罪對祂有何影響？你義，能給祂什麼？』是推出『義惡只影響人』（35:8）的理由，被略去。",
+     "suggestion_zh": "將 35:6-7 列為 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "新增理由（rhetorical_question）：35:5–7 以反問指出人的罪與義不能損益神；原則證據改為只引 35:2、35:3、35:8。"
+     }
+    }
+   ]
+  },
+  "clm.job.35.09-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "35:9-12 的重點是受壓迫者呼求卻無人說『神我的造物主在哪裡』，因而呼求不被應允；現主張只寫 35:13 的結果，沒有交代『何謂虛空呼求』的原文線索，使主張近乎同義反覆。",
+     "suggestion_zh": "補上 35:10 的線索作為條件或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則補入 35:9–12（因壓迫呼喊，卻無人說『造我的神在哪裡』，因而無人回答），條件改為『受壓迫而呼求、卻不尋問造他們的神時』；這個連結在 known_issues_zh 標為整理者讀法。標題改為『不尋求造物主的呼求不蒙垂聽』。"
+     }
+    }
+   ]
+  },
+  "clm.job.36.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張描述的是神如何對待義人與惡人，屬神學描述；stance 用 proposed『義與惡的生活』praise，過於空泛，而清單有 justice.retribution 可用。",
+     "suggestion_zh": "改用 justice.retribution，或降為 known_issues 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。justice.retribution 談罪罰相當，本段是神如何對待義人與惡人的神學描述，配哪個立場需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.job.36.01-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification『神命令他們回轉離開罪惡』只是重述 principle（4.1 第 2 點），並非理由。",
+     "suggestion_zh": "刪除該 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除『神命令他們回轉離開罪惡』這條理由：它重述原則（4.1 第 2 點）。"
+     }
+    }
+   ]
+  },
+  "clm.job.36.13-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "所附英譯（WEB）與和合讀法為『不要讓財富引你發怒』（riches entice you to wrath），主張採希伯來原文歧讀『怒氣引入譏嘲』，與批次中的譯文差距大；雖標 contested 並寫入 known_issues，但未列出譯文的讀法為 alternatives。",
+     "suggestion_zh": "在 known_issues_zh 明列譯文的另一讀法（財富誘使發怒）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 列出三種讀法，包括批次英譯（WEB）的 Don't let riches entice you to wrath（把 סָפֶק 讀為財富）；本主張仍採原讀法。"
+     }
+    }
+   ]
+  },
+  "clm.job.36.13-23.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`proposed:贖價的迷惑` 可用既有概念 `property.bribery`（譯文作 bribe）。",
+     "suggestion_zh": "改用 property.bribery，並說明 כֹּפֶר 兼有贖價與賄賂之意。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。כֹּפֶר 兼有贖價與賄賂之意，是否改用 property.bribery 需要斟酌；known_issues_zh 已說明未硬定為賄賂。"
+     }
+    }
+   ]
+  },
+  "clm.job.37.14-24.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification 幾乎照抄 principle 的前半（全能者不可測度、能力大、不施壓迫），重複；且 37:24 『人敬畏祂』是陳述，principle 寫成『人應敬畏』稍強。",
+     "suggestion_zh": "justification 可刪或改寫為原文的因果（因此 לָכֵן）；principle 保留歧讀說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為依原文陳述語氣（因此人敬畏全能者），勸勉之意標為整理者讀法；理由改寫為 לָכֵן 所承接的第23節，不再重述原則，理由類型改為 other；標題改為『敬畏全能者』。"
+     }
+    }
+   ]
+  },
+  "clm.job.40.01-02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "40:2 是問句＋命令（『責備者要與全能者爭辯嗎？責備神的，讓他回答』），抽取句『要求與全能者爭辯、指責神的人回答』易被讀成神要求人去爭辯。",
+     "suggestion_zh": "改為『神責問：與全能者爭辯者要回答』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則依原文的問句加命令改寫：好爭辯的人要與全能者爭論嗎？指責神的，讓他回答；known_issues_zh 註明這不是要人去與神爭辯。"
+     }
+    }
+   ]
+  }
+ }
+}

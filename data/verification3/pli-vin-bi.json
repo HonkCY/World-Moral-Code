@@ -1,0 +1,1686 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "pli-vin-bi",
+ "claims": {
+  "clm.pli.vin.bi.pj05.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "加入 sexuality.misconduct prohibit：戒條只說比丘尼染心時接受男子鎖骨以下膝蓋以上的觸摸，並未談一般性的邪淫。",
+     "suggestion_zh": "刪除 sexuality.misconduct，或改用 sexuality.desire／sexuality.chastity 之外更貼切者；保留 monastic.opposite_sex。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 sexuality.misconduct，保留 monastic.opposite_sex。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj05.analysis-p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope.conditions_zh",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫的是「身上之物」的譯名說明，不是適用條件。",
+     "suggestion_zh": "把譯名說明移到 known_issues_zh；條件改寫為各情形的染心與部位組合，或填 null。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "譯名說明移到 known_issues_zh；conditions_zh 改寫為染心、部位、接觸方式與對象的組合，附引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj05.analysis-p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "第三類只列「一方有染心、鎖骨以上或膝蓋以下」，漏了雙方有染心、鎖骨以上或膝蓋以下時以身觸身上之物等也是突吉羅（原文 2.2.9–2.2.14）；「非人類男子」也不含黃門與人形畜生。",
+     "suggestion_zh": "補上雙方有染心的上部／下部情形，並把對象改為「夜叉、餓鬼、黃門、人形畜生」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "對照 2.2.9–2.2.14、2.2.22–2.2.56 重寫原則：補雙方有染心的上部／下部情形，對象改為夜叉、餓鬼、黃門、人形畜生；scope 一併補引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj05.origin-p02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文同時列出貶（難養、多欲、不知足、好群聚、懈怠）與讚，stances 只標 praise，貶的一面（例如 self.diligence 的反面懈怠）沒有對應立場。",
+     "suggestion_zh": "補一個 condemn（或 discourage）立場，或在 known_issues_zh 說明只取讚的一面。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場已達三個上限；在 known_issues_zh 說明只取讚的一面，被貶項目為所讚項目的反面。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj06.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.admonish require 指勸人改過；本戒是不舉發也不告知僧眾（paṭicodeyya、āroceyya），較貼近 monastic.confession／monastic.disputes 或 speech.secrets 的揭露面，admonish 對應偏弱。",
+     "suggestion_zh": "改用或加入更貼切的概念；speech.secrets 的方向以「不得覆藏」表達為宜。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "戒條 na sayaṁ codeyya（不自己指責、舉發）正是「指正他人」，speech.admonish require 有字面依據；不告知僧眾的覆藏面已由 speech.secrets prohibit（不得覆藏）表達，與建議一致。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj07.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.nuns 的定義是比丘尼與比丘的關係，勉強可通；方向標 prohibit 但同時 sangha_procedures 標 require，兩者混在一起，讀者難知主張的核心是不得追隨被舉者。",
+     "suggestion_zh": "保留 monastic.sangha_procedures 或 monastic.disputes 其一，並讓方向與原則一致。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj07.analysis-p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 已有內容，但 support 為 undetermined 且 evidence 空白，與內容不一致。",
+     "suggestion_zh": "改為有引文的 explicit，或把對象寫為 null。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "addressees_zh 改為 explicit，引 yā sā ukkhittānuvattikā bhikkhunī。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.sangha_procedures 標 require 不是這條主張的字面內容（它是罪的分級）。",
+     "suggestion_zh": "改為 monastic.disputes 或 monastic.nuns，方向依原文用 prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 monastic.sangha_procedures require，保留 monastic.nuns prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pj08.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title/principle",
+     "severity": "minor",
+     "problem_zh": "標題寫「為行淫」，但原文只說 etassa asaddhammassa paṭisevanatthāya（為了行此不正法），語釋未界定 asaddhamma；「行淫」是整理者的補充。principle 本身照原文寫「不正法」是對的。",
+     "suggestion_zh": "標題改為「……為行不正法而與染心男子八事相親」，或在 known_issues_zh 註明 asaddhamma 傳統解為性行為。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「為行不正法」，並在 known_issues_zh 註明傳統解釋。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss01.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「初犯即成僧殘」把 paṭhamāpattika 譯成「初犯」。語釋（paṭhamāpattikanti）的定義是 saha vatthujjhācārā āpajjati asamanubhāsanāya，即行為一做出就同時成立、不須先經僧團警告（asamanubhāsanāya），不是「第一次犯」。",
+     "suggestion_zh": "改為「行為一成立即犯僧殘（不需先經警告）」，並可將 ādikammikā（最初犯者，不犯）與此區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「初犯即成僧殘」改為依語釋的 paṭhamāpattika（行為成立即犯、不待警告）。補語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss02.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「初犯即成僧殘」把 paṭhamāpattika 譯成「初犯」。語釋（paṭhamāpattikanti）的定義是 saha vatthujjhācārā āpajjati asamanubhāsanāya，即行為一做出就同時成立、不須先經僧團警告（asamanubhāsanāya），不是「第一次犯」。",
+     "suggestion_zh": "改為「行為一成立即犯僧殘（不需先經警告）」，並可將 ādikammikā（最初犯者，不犯）與此區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「初犯即成僧殘」改為依語釋的 paṭhamāpattika（行為成立即犯、不待警告）。補語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss03.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「初犯即成僧殘」把 paṭhamāpattika 譯成「初犯」。語釋（paṭhamāpattikanti）的定義是 saha vatthujjhācārā āpajjati asamanubhāsanāya，即行為一做出就同時成立、不須先經僧團警告（asamanubhāsanāya），不是「第一次犯」。",
+     "suggestion_zh": "改為「行為一成立即犯僧殘（不需先經警告）」，並可將 ādikammikā（最初犯者，不犯）與此區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「初犯即成僧殘」改為依語釋的 paṭhamāpattika（行為成立即犯、不待警告）。補語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss03.origin.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「初犯即成僧殘」把 paṭhamāpattika 譯成「初犯」。語釋（paṭhamāpattikanti）的定義是 saha vatthujjhācārā āpajjati asamanubhāsanāya，即行為一做出就同時成立、不須先經僧團警告（asamanubhāsanāya），不是「第一次犯」。",
+     "suggestion_zh": "改為「行為一成立即犯僧殘（不需先經警告）」，並可將 ādikammikā（最初犯者，不犯）與此區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「初犯即成僧殘」改為依語釋的 paṭhamāpattika（行為成立即犯、不待警告）。補語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss03.origin.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「初犯即成僧殘」把 paṭhamāpattika 譯成「初犯」。語釋（paṭhamāpattikanti）的定義是 saha vatthujjhācārā āpajjati asamanubhāsanāya，即行為一做出就同時成立、不須先經僧團警告（asamanubhāsanāya），不是「第一次犯」。",
+     "suggestion_zh": "改為「行為一成立即犯僧殘（不需先經警告）」，並可將 ādikammikā（最初犯者，不犯）與此區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「初犯即成僧殘」改為依語釋的 paṭhamāpattika（行為成立即犯、不待警告）。補語釋引文。"
+     }
+    },
+    {
+     "field": "scope/principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫「獨自離眾過夜」，原文 ekā rattiṁ vippavaseyya 只說獨自過夜；scope 的「黎明時離開同伴一臂距離（hatthapāsa）之內」語意含糊，語釋是黎明時離開同伴的一臂範圍（hatthapāsaṁ vijahantiyā）成偷蘭遮，已離開（vijahite）成僧殘。",
+     "suggestion_zh": "principle 去掉「離眾」；scope 改為「黎明時脫離同伴一臂距離範圍：偷蘭遮；已脫離：僧殘」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 去掉「離眾」；scope 改為「黎明時脫離同伴一臂距離範圍：偷蘭遮；已脫離：僧殘」。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss03.origin.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「初犯即成僧殘」把 paṭhamāpattika 譯成「初犯」。語釋（paṭhamāpattikanti）的定義是 saha vatthujjhācārā āpajjati asamanubhāsanāya，即行為一做出就同時成立、不須先經僧團警告（asamanubhāsanāya），不是「第一次犯」。",
+     "suggestion_zh": "改為「行為一成立即犯僧殘（不需先經警告）」，並可將 ādikammikā（最初犯者，不犯）與此區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「初犯即成僧殘」改為依語釋的 paṭhamāpattika（行為成立即犯、不待警告）。補語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss05.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.desire 的 condemn 立場不是文本所說：戒條只把「avassutā」當作成罪條件，並未譴責欲念本身；抽取者自己也在 known_issues_zh 承認這是整理者歸納。",
+     "suggestion_zh": "移除 sexuality.desire condemn，或改為較中性的標示；保留 monastic.opposite_sex 與 monastic.alms。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：戒條只把 avassutā 當成罪條件，未譴責欲念本身。已移除 sexuality.desire condemn，保留 monastic.opposite_sex 與 monastic.alms，並刪去 known_issues 中相關說明。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss12.origin.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "戒條禁止的是「aññamaññissā vajjappaṭicchādikā」（互相隱覆罪過），卻標 monastic.confession（懺悔與出罪程序）prohibit，讀起來是「禁止懺悔」，方向與原文相反。monastic.confession 也不是本條的直接主題。",
+     "suggestion_zh": "移除 monastic.confession prohibit；若要表達隱覆罪過，用 proposed: 概念（如隱覆罪過）或 repair.correcting_faults 的對應立場；保留 community.association 與 community.religious_community 即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 monastic.confession prohibit；保留 community.association 與 community.religious_community。隱覆罪過無貼切概念，寫進 known_issues_zh。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「此罪稱為應遣出（nissāraṇīya）」只是語釋對罪名的解釋（saṅghamhā nissārīyati），是定義標籤，不是文本說的後果。",
+     "suggestion_zh": "移除此項，或把罪名的意思寫進 principle／known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除該後果；罪名的語釋寫進 known_issues_zh（principle 已有「應遣出」）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.ss13.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「此罪稱為應遣出（nissāraṇīya）」只是語釋對罪名的解釋（saṅghamhā nissārīyati），是定義標籤，不是文本說的後果。",
+     "suggestion_zh": "移除此項，或把罪名的意思寫進 principle／known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除該後果（含僧殘名稱的解釋），寫進 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.sangha_procedures 的邊界說明是「程序本身，不含個別學處內容」，本條是禁止鼓動被勸告者不改，標 prohibit 於「僧團議事與羯磨」不貼切。",
+     "suggestion_zh": "改用 monastic.disputes 或 proposed: 概念（如不聽僧團勸告），或只留 community.religious_community。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依邊界說明移除 monastic.sangha_procedures，只留 community.religious_community prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np01.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "第二筆理由是緣起故事中在家人的批評（敘事背景），不是佛陀制戒時給的理由；佛陀的理由只有「不能令未信者生信」。",
+     "suggestion_zh": "刪除或移到 known_issues_zh，避免把敘事當成理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除第二筆理由，移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np02.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "第二筆理由是緣起故事中在家人的批評（敘事背景），不是佛陀制戒時給的理由；佛陀的理由只有「不能令未信者生信」。",
+     "suggestion_zh": "刪除或移到 known_issues_zh，避免把敘事當成理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除第二筆理由，移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "pli.vin.bi.np01.analysis",
+    "what_zh": "另制：未捨出就使用應捨的鉢，犯突吉羅。僅在 scope 中提及，未獨立成主張（其他批次／本批對類似的另制突吉羅則有獨立抽出，體例不一致）。",
+    "quote": "Nissaggiyaṁ pattaṁ anissajjitvā paribhuñjati, āpatti dukkaṭassa.",
+    "batch": "pli-vin-bi.b004"
+   },
+   {
+    "segment_id": "pli.vin.bi.ss12.analysis",
+    "what_zh": "被勸告的比丘尼在私下三勸、僧中三勸後仍不捨，犯突吉羅：這是對被勸者另制的罪，僅混在 ss12.a 的 scope，未獨立成主張。",
+    "quote": "no ce paṭinissajjanti, āpatti dukkaṭassa.",
+    "batch": "pli-vin-bi.b004"
+   },
+   {
+    "segment_id": "pli.vin.bi.pc01.origin",
+    "what_zh": "佛陀呵責偷蘭難陀不知分量而讓人取走大量蒜（對不知節量的批評），未單獨抽出，只被併入蒜戒的 known_issues。",
+    "quote": "na mattaṁ jānitvā bahuṁ lasuṇaṁ harāpessati.",
+    "batch": "pli-vin-bi.b006"
+   }
+  ],
+  "clm.pli.vin.bi.np03.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "戒條原文為「acchindeyya vā acchindāpeyya vā, nissaggiyaṁ pācittiyaṁ」，但語釋說自己奪回犯捨墮、指使他人犯突吉羅（被指使者奪回時才成捨墮）。principle 把「自己奪回或令人奪回」統稱犯捨墮，與語釋的分級不一致，只靠 known_issues 與 scope 補救。",
+     "suggestion_zh": "principle 只說戒條字面（自奪或令人奪回，犯捨墮），並明寫語釋的分級（指使犯突吉羅、被指使者奪回成捨墮）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 保留戒條字面，並寫明語釋分級（自奪捨墮；指使突吉羅，奪回時成捨墮），補語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np04.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本戒是向居士索求某物後改索他物，monastic.alms（乞食與受供）偏向食物；monastic.laity_relations 或 monastic.possessions 較貼近。",
+     "suggestion_zh": "改用 monastic.laity_relations，必要時併 monastic.possessions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場改為 monastic.laity_relations 與 monastic.possessions。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np06.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「sesakaṁ upaneti」原文只說把剩餘（sesakaṁ）用上；譯文括號補入「依原用途用過後的」是補足語，應用〔〕標示而非（）。「sāmike apaloketvā」是告知／徵詢物主，轉述成「徵詢物主（施主）同意」多了「同意」，且把 sāmika 等同施主是補充。",
+     "suggestion_zh": "補足語改用〔〕；改為「告知（徵詢）物主後轉用」，不寫「同意」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補足語改〔〕；改為「告知（徵詢）物主後轉用」。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np07.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「sesakaṁ upaneti」原文只說把剩餘（sesakaṁ）用上；譯文括號補入「依原用途用過後的」是補足語，應用〔〕標示而非（）。「sāmike apaloketvā」是告知／徵詢物主，轉述成「徵詢物主（施主）同意」多了「同意」，且把 sāmika 等同施主是補充。",
+     "suggestion_zh": "補足語改用〔〕；改為「告知（徵詢）物主後轉用」，不寫「同意」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 np06。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np08.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「sesakaṁ upaneti」原文只說把剩餘（sesakaṁ）用上；譯文括號補入「依原用途用過後的」是補足語，應用〔〕標示而非（）。「sāmike apaloketvā」是告知／徵詢物主，轉述成「徵詢物主（施主）同意」多了「同意」，且把 sāmika 等同施主是補充。",
+     "suggestion_zh": "補足語改用〔〕；改為「告知（徵詢）物主後轉用」，不寫「同意」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 np06。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np09.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 的 generosity.supporting_religious define 並不貼切：本戒禁止的是把施主為特定用途所施之物改作他用，並未界定何謂供養僧伽；建議改為 property.misappropriation 類或清單中最近的施物／供養用途概念，或刪除 define。",
+     "suggestion_zh": "改用最近的概念，或刪除 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本戒並未界定供養，刪除 generosity.supporting_religious define，改為 monastic.alms prohibit；清單無 property.misappropriation。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.np10.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 的 generosity.supporting_religious define 並不貼切：本戒禁止的是把施主為特定用途所施之物改作他用，並未界定何謂供養僧伽；建議改為 property.misappropriation 類或清單中最近的施物／供養用途概念，或刪除 define。",
+     "suggestion_zh": "同 np09。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 np09，改為 monastic.possessions＋monastic.alms prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc01.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "佛陀呵責的對象是偷蘭難陀「不知量而讓人取走大量蒜」（na mattaṁ jānitvā bahuṁ lasuṇaṁ harāpesi），而戒條是全面禁止吃蒜；把「不能令未信者生信」掛在「吃蒜」這條禁止上，等於把呵責的行為說成了吃蒜。",
+     "suggestion_zh": "在理由的 statement_zh 註明呵責的是「不知量而大量取蒜」，或把 note_zh 說清楚兩者的落差（known_issues_zh 已部分提到）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由改寫為呵責「不知量而大量取蒜」，補引 1.22 原句，並註明與戒條（吃蒜）的落差。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.dietary_laws 是一般飲食規範的概念，用於僧尼專屬的戒條不夠精確；monastic.food 已足夠。",
+     "suggestion_zh": "刪除 consumption.dietary_laws。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "consumption.dietary_laws 定義為「依宗教或禮制區分可食與不可食」，禁食蒜正是宗教性的食物禁忌，保留可利於跨傳統比較；monastic.food 與之並存不衝突。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc02.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.modesty 在戒條與語釋中沒有字面依據；只有因緣中妓女的譏嫌（文本未列為制戒理由）。",
+     "suggestion_zh": "移除 sexuality.modesty，或改以 proposed 概念；保留 monastic.deportment。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.modesty；戒條與語釋只談除毛，妓女譏嫌未列為制戒理由。保留 monastic.deportment。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.chastity require 無字面依據；學處只說拍擊並享受觸感（samphassaṁ sādiyantī）。",
+     "suggestion_zh": "移除 chastity，保留 sexuality.desire 即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.chastity；保留有字面依據的 sexuality.desire。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.chastity require 無字面依據；語釋只說享受觸感而放入。",
+     "suggestion_zh": "移除 chastity，保留 sexuality.desire。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.chastity；保留 sexuality.desire。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc05.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "第一條不犯 dvaṅgulapabbaparamaṁ ādiyati 被譯成「兩指節以內或少於兩指節」，與第二條（少於兩指節）重複且多說了。",
+     "suggestion_zh": "第一條改為「取至兩指節為限者，不犯」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第一條不犯改為「取至兩指節為限者，不犯」，與第二條（少於兩指節）不再重複。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.desire 只出現在超限的語釋條件（享受觸感）中，戒條本身未談欲。",
+     "suggestion_zh": "可移除或僅在 scope 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 sexuality.desire；享受觸感只是犯相條件，已記在 scope.conditions_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc06.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "陳述說佛陀呵責「此行為」（持水扇侍立），但所引呵責語 kathañhi nāma bhikkhunī bhikkhussa pahāraṁ dassati 針對的是打比丘；known_issues 也承認此點，與 justification 陳述互相矛盾。",
+     "suggestion_zh": "改為說明呵責針對因緣中的打人行為，或將此理由移除，只留通用套語並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由陳述改為如實說明呵責語針對打比丘，並註明與戒條所禁的侍立不同。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.opposite_sex 是整理者推論，文本沒有談異性界限。",
+     "suggestion_zh": "移除或改為 monastic.nuns 單一立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 monastic.opposite_sex，保留 monastic.nuns。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc09.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`monastic.laity_relations` prohibit 與 `nature.plants` prohibit 無字面依據：戒文談的是在青草作物上棄置穢物，因緣為婆羅門抱怨污損麥田，並非草木保護或與在家眾往來的規範。",
+     "suggestion_zh": "改用 `health.hygiene` 或 `nature.environment`，或少放一個概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 monastic.laity_relations（婆羅門抱怨只是因緣，非戒文所談）；保留 nature.plants，因戒文字面就是在青草作物（harita）上棄物，比 health.hygiene 更貼近原文。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則寫「或叫人丟棄，犯波逸提」，但語釋說下令時犯突吉羅，受命者實際丟棄才犯波逸提；原則與條件略有出入。",
+     "suggestion_zh": "在原則中註明叫人丟棄的罪等依語釋區分，或只在 scope 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則補註叫人丟棄者下令時犯突吉羅、受命者丟棄時犯波逸提，並附語釋引文。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "將 vighāsa 的語釋 ucchiṭṭhodaka 譯作「用過的水」稍簡略（巴利為剩餘的洗食水）。",
+     "suggestion_zh": "可寫為「剩餘的洗食水」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "ucchiṭṭhodaka 改為「剩餘的〔洗食〕水」並附轉寫。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc10.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`mind.sensual_pleasure` prohibit 無字面依據：戒文只說前往觀看歌舞樂，「享受欲樂的在家婦女」只是眾人的抱怨。",
+     "suggestion_zh": "改用 `monastic.deportment` 單一概念，或用 proposed 概念（如娛樂觀賞）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.sensual_pleasure，只留 monastic.deportment。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc11.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`sexuality.modesty` 並非戒文或語釋字面所談（原文只講與男子單獨站立、交談），屬概念對應過度。",
+     "suggestion_zh": "只保留 `monastic.opposite_sex`，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 sexuality.modesty，只留 monastic.opposite_sex。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc12.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`sexuality.modesty` 並非戒文或語釋字面所談（原文只講與男子單獨站立、交談），屬概念對應過度。",
+     "suggestion_zh": "只保留 `monastic.opposite_sex`，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 sexuality.modesty，只留 monastic.opposite_sex。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc13.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`sexuality.modesty` 並非戒文或語釋字面所談（原文只講與男子單獨站立、交談），屬概念對應過度。",
+     "suggestion_zh": "只保留 `monastic.opposite_sex`，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 sexuality.modesty，只留 monastic.opposite_sex。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc14.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`sexuality.modesty` 並非戒文或語釋字面所談（原文只講與男子單獨站立、交談），屬概念對應過度。",
+     "suggestion_zh": "只保留 `monastic.opposite_sex`，或改用 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 sexuality.modesty，只留 monastic.opposite_sex。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了站立、交談、耳語與遣走同伴四種彼此獨立的行為（語釋各有不同罪等）；遣走同伴的要件（想做不當行為）也未在原則中說出，只在條件裡。",
+     "suggestion_zh": "可拆為男子共處／耳語與遣走同伴兩筆，或在原則註明遣走同伴須為做不當行為。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不拆：戒文是一條學處，律典規則為每條學處一筆，各行為的罪等已在條件中分列。原則補上遣走同伴須為想做不當行為（anācāra），並附語釋引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc15.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "語釋原文是「yo tasmiṁ kule manusso viññū taṁ anāpucchā」，指該家中那位有理解力的人；中文寫成「任何有理解力的人」，多了「任何」。另外犯相中「已疑而未告辭（Anāpucchite vematikā）」同犯波逸提，條件中未提。",
+     "suggestion_zh": "改為「未向該家中有理解力的人告辭」，並補一句「對是否已告辭有疑而離去，同犯波逸提」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "條件改為「未向該家中有理解力的人告辭」（依 yo tasmiṁ kule manusso viññū），並補「對是否已告辭有疑而離去，同犯波逸提」及其引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc18.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 的邊界說明明確排除毀謗、惡口等其他言語問題；relationships.judging（論斷他人）在文本中也沒有字面依據。兩者都是硬套（規範 4.1 第 3 點）。",
+     "suggestion_zh": "改用 proposed: 概念（如「因誤解而令人嫌責」），或只留最貼切的一個。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 speech.restraint 與 relationships.judging。補丁無法新增 concept_proposals，所以只留暫定的 speech.slander（依緣起，她把誤解的話說給他人聽），並在 known_issues 說明這個對應只在讀法 (1) 下成立。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "ujjhāpeti 是使役形（令人嫌責、抱怨），但誰是被嫌責者、誰是被促使抱怨者，從戒條本身看不出；標題「令人嫌責他人」與緣起（弟子向他人抱怨老師）的方向不完全對得上。known_issues 已承認歧義，但標題仍選定了一種讀法。",
+     "suggestion_zh": "標題與敘述保持與原文同樣的中性，不確定處標 contested／undeterminable，並在 known_issues 說明兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題與原則保留 ujjhāpeti 原詞，不選定方向；原則支持與 interpretation_status 改為 contested；known_issues 寫出兩種讀法。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc19.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.oaths 的定義是「以神明或他物為誓、起誓的限制」；戒條禁的是以地獄或梵行詛咒（abhisapati），不是立誓，概念不貼切。把它標 prohibit 暗示戒條禁止發誓。",
+     "suggestion_zh": "移除 speech.oaths，改用 proposed:詛咒，或只保留 speech.harsh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 speech.oaths（戒條禁的是詛咒，不是立誓），只保留 speech.harsh。"
+     }
+    },
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "atthapurekkhārāya、dhammapurekkhārāya 譯成「以說明意義／說明法為目的」缺乏依據；原文只有 purekkhāra（以…為先、為目的）加 attha／dhamma／anusāsani，語意可作「為了利益、為了法、為了教誡」。",
+     "suggestion_zh": "改為較字面的「以（對方的）利益為目的」「以法為目的」「以教誡為目的」，並在 known_issues 註明 attha 的解讀不確定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "不犯條款改為字面的「以利益（attha）為目的」「以法為目的」；known_issues 註明 attha 的解讀不確定。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc21.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.modesty require 是整理者的概念判斷；原文只有「naggā nahāyeyya」，制戒因緣也未把端莊當作理由。",
+     "suggestion_zh": "可保留但改用較中性的概念，或移除 modesty。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "sexuality.modesty 定義含服飾與裸露，本戒禁止不著衣洗浴，直接落在此概念；未把端莊寫成理由，理由欄只有十種利益，故保留。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc23.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle|title_zh",
+     "severity": "minor",
+     "problem_zh": "標題「須在四五日內縫好」與「除了四五日內之外」較模糊；語釋說明是起念「我不縫也不設法」放下責任即犯，並非過四五日才犯。",
+     "suggestion_zh": "標題改為「拆衣後不得棄置不縫」，並在principle說明四五日內為除外。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「拆衣後不得棄置不縫」；principle 改寫為四五日之內除外，犯相（放下責任即犯）已在 scope.conditions_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc26.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community prohibit 概念偏寬；本戒針對障礙僧眾得衣。",
+     "suggestion_zh": "可只留 monastic.possessions，或改用更貼近的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 community.religious_community，只留 monastic.possessions prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc28.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.outsiders（對外人、異教徒）與 monastic.laity_relations 套用偏寬；戒條只講給予在家人與遊方者衣物，並未談對外人的態度，laity_relations 也明文排除具體學處。",
+     "suggestion_zh": "保留 monastic.possessions 或 monastic.robes_dwelling，移除 community.outsiders。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "戒條只講給予在家人與遊方者沙門衣；移除 community.outsiders，monastic.laity_relations 依邊界說明不含具體學處，一併移除，只留 monastic.possessions。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc29.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.sangha_procedures 標 prohibit：本戒禁止的是因薄弱的得衣之望而讓衣時過去，不是僧團議事或羯磨本身。",
+     "suggestion_zh": "只留 monastic.robes_dwelling。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本戒不是羯磨程序本身，移除 monastic.sangha_procedures，只留 monastic.robes_dwelling。"
+     }
+    },
+    {
+     "field": "exceptions[1]",
+     "severity": "minor",
+     "problem_zh": "原文 ānisaṁsaṁ dassetvā nivāreti 沒有說明所阻止的對象；〔分衣〕是整理者補的字。",
+     "suggestion_zh": "改為「指出利益而加以阻止（nivāreti）者，不犯」，把「阻止什麼」放入 note。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「指出利益而加以阻止（nivāreti）者，不犯」，阻止對象的推測移入 note_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc30.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population.zh 寫入「本段之後同一優婆塞也向比丘尼僧請求」，是敘事說明而非規範對象。",
+     "suggestion_zh": "population.zh 只寫「比丘」，其餘已在 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population.zh 改為「比丘（bhikkhave）」；敘事說明已在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "第二筆「理由」是在家人看見後的批評（ujjhāyanti khiyyanti vipācenti），是緣起事實，不是佛陀所說的制戒理由；歸入 protecting_community 稍強。",
+     "suggestion_zh": "移到 known_issues_zh，或在 statement 中註明這是在家人的批評、佛陀的呵責重複其語。pc32 同。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在家人的批評是緣起事實，從 justifications 移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc32.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "同 pc31：在家人的批評被放進 justifications 並標 protecting_community，並非佛陀明說的理由。",
+     "suggestion_zh": "移到 known_issues_zh 或註明性質。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 pc31，移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc33.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.respect 與戒文（故意令比丘尼不安）的關係偏遠，是整理者的歸類，文本未談尊重。",
+     "suggestion_zh": "改用較貼近的概念（如傷害或惱亂他人類），或改為 proposed 並說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "清單無更貼近的「惱亂他人」概念（life.harm_injury 指身體傷害）；保留 respect（定義含尊重人的感受），加 monastic.deportment，並在 known_issues_zh 註明為整理者歸類。"
+     }
+    },
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "原文 'na aphāsuṁ kattukāmā āpucchā ...' 是一個條件（無意令其不安，且已徵詢才經行等），中文拆成兩個並列情形，讀來像二擇一。",
+     "suggestion_zh": "改寫為「無意令她不安，且先徵詢後才……」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改寫為「無意令她不安，且先徵詢後才……」的單一條件。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc36.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "語釋另有：個別勸告三次仍不捨者犯突吉羅（no ce paṭinissajjati, āpatti dukkaṭassa），摘要未提，只寫了羯磨階段的罪。",
+     "suggestion_zh": "在 conditions_zh 補一句個別勸告階段的突吉羅。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "conditions_zh 補個別勸告與僧中勸告不捨的突吉羅，並加原文引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc36.analysis.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "犯突吉羅的原文只寫 'Sutvā na vadanti'（聽到而不說）；中文括號寫「看見或聽到……聽到了卻不勸」，勸的義務對象含看見者，但罪名僅對聽到者有文，已稍處理但「勸至第三次」與僅對聽聞者定罪的區別不夠清楚。",
+     "suggestion_zh": "在 known_issues_zh 註明原文僅明載「聽到而不說」犯突吉羅，看見而不說未明載。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 註明原文僅明載聽到而不說犯突吉羅。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc39.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "學處是禁止雨安居中遊行，卻以 proposed:雨安居 的 require 立場表示，方向讀起來像「要求雨安居」，與禁止遊行不一致。",
+     "suggestion_zh": "改選較貼近的既有概念，或把 proposed 概念的立場與禁止遊行的內容對齊。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "禁止雨安居中遊行即要求守住雨安居；proposed:雨安居 的定義本身就是「雨季固定住一處、不外出遊行」，require 方向與戒條一致。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc40.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed:雨安居 用 define 並不對應戒條內容（要求安居竟後出行）；「安居竟」的定義只是犯緣條件。",
+     "suggestion_zh": "移除 define 立場或改為與出行義務相符的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 proposed:雨安居 define 立場及其概念提案，保留 monastic.deportment require。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc41.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫「前往……犯波逸提」，但語釋明說為觀看而前往只犯突吉羅，站在可見處看才犯波逸提；戒條原文 gaccheyya 與語釋分級不同，principle 未反映。",
+     "suggestion_zh": "在 principle 或 conditions 明確區分前往（dukkaṭa）與看見（pācittiya）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 以〔〕補註語釋分級：前往犯突吉羅，站在可見處觀看犯波逸提。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.sensual_pleasure 的依據只是在家人批評「像享受欲樂的在家婦女」，佛陀理由被 pe 省略，屬整理者推論。",
+     "suggestion_zh": "標明為推論，或改用較中性概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.sensual_pleasure；在家人批評已留在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc42.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.sensual_pleasure 同樣僅來自在家人的批評語，非律典自述理由。",
+     "suggestion_zh": "標明推論或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.sensual_pleasure，保留 monastic.robes_dwelling prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc45.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "anuvādādhikaraṇa 譯為「教誡（anuvāda，指責）」，「教誡」不準確，應為「指責諍事」。另「對方是已受具足者」的說法含糊：語釋 Upasampannāya 指被請求平息之諍事所屬的比丘尼是否受具足，而非請託者。",
+     "suggestion_zh": "改為「指責諍事」，並說明受具足與否係指諍事相關的比丘尼（依語釋字面）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「指責諍事」；受具足與否改依語釋字面，指涉未定寫入 known_issues_zh（未採驗證者「指諍事所屬比丘尼」的判定，因原文同樣未明言）。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.promises 為整理者推論，律文未以守諾為理由。",
+     "suggestion_zh": "標明推論或移除。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "戒條本身以「答應（paṭissuṇitvā）之後不辦」為犯緣，守諾是規範內容而非整理者補的理由；speech.promises require 符合戒條。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc47.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.ownership define 並無原文依據；本戒不是在界定所有權，只是規定公用衣用後須交出。",
+     "suggestion_zh": "刪除該 define 立場，或改用更貼近的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本戒規定公用衣用後須交出，並非界定所有權；刪除 property.ownership，保留 monastic.robes_dwelling。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc49.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說 tiracchānavijjā 是 yaṁ kiñci bāhirakaṁ anatthasaṁhitaṁ（外道的、無益的），並未提占卜咒術；worship.divination 立場來自整理者推斷（已在 known_issues_zh 說明），但仍把推斷放進正式立場。",
+     "suggestion_zh": "改用更中性的概念，或以 proposed 標籤，或刪除 worship.divination。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只語釋為外道的、無益的學問，未提占卜咒術；刪除 worship.divination，保留 knowledge.learning，並更新 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc50.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說 tiracchānavijjā 是 yaṁ kiñci bāhirakaṁ anatthasaṁhitaṁ（外道的、無益的），並未提占卜咒術；worship.divination 立場來自整理者推斷（已在 known_issues_zh 說明），但仍把推斷放進正式立場。",
+     "suggestion_zh": "改用更中性的概念，或以 proposed 標籤，或刪除 worship.divination。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 pc49；刪除 worship.divination，保留 knowledge.teaching，並更新 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc51.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "語釋 Jānāti nāma（自己知道、或他人告知）未寫入條件；「明知」的成立方式是本戒要件。",
+     "suggestion_zh": "在 scope.conditions_zh 補「明知指自己知道或經他人告知」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依語釋 Jānāti nāma（sāmaṁ vā jānāti, aññe vā tassā ārocenti, te vā ārocenti）在 conditions_zh 補「明知」的成立方式並附引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc52.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.harm_injury 指毆打等身體傷害，本戒的 akkosa／paribhāsa 是辱罵與恐嚇，不涉身體傷害。",
+     "suggestion_zh": "移除 life.harm_injury，或改以 speech.harsh 為主、必要時另加 life.cruelty 以外的更貼近概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "概念清單把「恐嚇」明列於 life.harm_injury；語釋以 bhayaṁ upadaṁseti（使生畏懼）界定 paribhāsa，保留。"
+     }
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「先前謀殺劫比多迦未遂」：原文只說她們商議「handa naṁ ghātemā」並以石塊覆蓋其住處、稱「已死」，「謀殺未遂」是概括。",
+     "suggestion_zh": "改寫為「她們曾商議殺害並以石塊覆蓋其住處」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改寫為曾商議殺害並以石塊、土塊覆蓋其住處、稱他已死。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc53.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "語釋 caṇḍīkatā「kodhanā vuccati」，直譯為瞋怒者／處於瞋怒；寫成「易怒者」有性格傾向的意味。",
+     "suggestion_zh": "改為「瞋怒者（處於瞋怒的）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「瞋怒者（kodhanā）」。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「…之類的話」：語釋只舉了 bālā etā abyattā etā… 這一句式，「之類」是擴大。",
+     "suggestion_zh": "改為「以『…』這樣的話」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「這樣的話」，並補該句引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc54.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[2]",
+     "severity": "minor",
+     "problem_zh": "sāmike apaloketvā bhuñjati 是「告知施主（並離席）後吃」，「徵得同意」比原文強。",
+     "suggestion_zh": "改為「告知施主後食用」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「告知施主後而食」；未採「並離席」，原文無此義。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "省略「接受時藥類供食用，每吞一口亦犯突吉羅」（Ajjhohāre ajjhohāre āpatti dukkaṭassa）。",
+     "suggestion_zh": "補一句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補「每吞一口亦犯突吉羅」及引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc55.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「（不願他尼前往）」出自語釋的犯相與緣起，不是戒條本身；戒條只有 kulamaccharinī assa。",
+     "suggestion_zh": "把括注移到 scope.conditions_zh，主文只轉述戒條。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主文只轉述戒條，「不願他尼前往」移入 scope.conditions_zh。"
+     }
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「不實之說」：緣起只寫該比丘尼說某處有惡犬、凶牛、泥地，未明說為假；不實是由不犯條款（santaṁyeva ādīnavaṁ）反推。",
+     "suggestion_zh": "改為「勸阻他尼前往」，並註明虛實由不犯條款推得。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「勸阻他尼前往」，並註明虛實由不犯條款反推。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc57.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「二部僧（比丘與比丘尼僧團）」：原文 ubhatosaṅghe 在本段未被界定，括注是整理者補充，未標〔〕。",
+     "suggestion_zh": "加〔〕或移入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "說明加〔〕並寫入 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc58.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.sangha_procedures 對「前往受教誡（八敬法）與共住」只是勉強對應，原文並未談僧團程序本身。",
+     "suggestion_zh": "可只保留 monastic.nuns，或改用更貼切的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 monastic.sangha_procedures，只保留 monastic.nuns require；ontology 邊界說明排除個別學處內容，戒條談的是前往受教誡與共住的義務，不是僧團程序本身。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc66.origin.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "以 novices 近似式叉摩那；原文對象是已獲學法同意、未受具的已嫁女（gihigatā），標籤不精確。",
+     "suggestion_zh": "改用最接近式叉摩那的標籤，或在 population.zh 明寫「已獲學法同意的已嫁女」並於註記說明近似。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population.tags 改為 novices＋women，zh 明寫「已獲兩年學六法同意、尚未受具足戒的已嫁女（滿十二歲；相當於式叉摩那）」，known_issues 說明近似。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "誓詞只見首條「離殺生」與末條「離非時食」，其餘因 …pe… 省略；立場只列殺人、殺動物與非時食，屬依可見部分。",
+     "suggestion_zh": "可維持；若有 life.nonviolence 或較貼近 pāṇātipātā 的概念，可考慮更換。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "pāṇātipātā veramaṇī 是普遍不殺生戒，依 ontology 改用 life.nonviolence（require）取代 life.killing_humans 與 life.killing_animals；同時把立場減到 3 個以符合 v3.1 規則。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc72.origin.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本段是授予「二年學六法」的學法同意（sikkhāsammuti）與受持學處的程序，並非授具本身；ordination define 略偏。",
+     "suggestion_zh": "可改用與式叉摩那學法更貼切的概念或 proposed:，或只保留 sangha_procedures。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文是 sikkhāsammuti（二年學六法的同意）與受持學處的程序，非授具；刪去 monastic.ordination define，保留 monastic.sangha_procedures define。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc74.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.teacher_pupil 標為 define，但本戒是禁止未滿十二年者授具（Yā pana bhikkhunī ūnadvādasavassā vuṭṭhāpeyya），並未界定師徒關係。",
+     "suggestion_zh": "刪去 teacher_pupil define，或改為 prohibit 並與 ordination 的方向一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：學處只禁止未滿十二年者授具，未界定師徒關係；刪去 monastic.teacher_pupil define，保留 monastic.ordination prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc76.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "戒條禁止的是被告知暫停度人並答應後又譏嫌；stances 標 monastic.ordination prohibit，方向像是禁止授具足戒，容易誤導。",
+     "suggestion_zh": "把 ordination 的 prohibit 拿掉，改用貼切的概念（如 speech 類的抱怨／不滿），或以 proposed: 標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 monastic.ordination prohibit；戒條禁止答應暫停度人後又譏嫌，並非禁止授戒。保留 sangha_procedures（vuṭṭhāpanasammuti 是僧團的許可）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc77.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "戒條與語釋沒有出現「承諾」一詞，speech.promises 屬概念對應過度；monastic.teacher_pupil require 在引文中也沒有字面依據。",
+     "suggestion_zh": "移除 speech.promises 與 teacher_pupil，保留 monastic.ordination；承諾的讀法已寫在 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.promises 與 monastic.teacher_pupil；原文只有條件句，無「承諾」或師徒義務字面依據。承諾的讀法仍在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc78.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 pc77：speech.promises 與 monastic.teacher_pupil 無字面依據（原文只有「兩年跟隨／侍奉」的條件句）。",
+     "suggestion_zh": "移除這兩個立場，保留 monastic.ordination。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 pc77，刪去 speech.promises 與 monastic.teacher_pupil，保留 monastic.ordination。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc79.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.opposite_sex prohibit 不符：戒條禁止的是為特定性格與交往狀態的式叉摩那授具足戒，並非規範比丘尼自己與異性的關係。",
+     "suggestion_zh": "移除 opposite_sex，或改用 proposed: 標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 monastic.opposite_sex；所禁的是為與男子交往的式叉摩那授戒，不是比丘尼自身與異性的界限。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc80.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.laity_relations require 只是間接推得，戒條只說未得父母或丈夫許可不得度，且不犯條款僅提「徵詢」。",
+     "suggestion_zh": "移除或改為 proposed: 概念；principle 本身忠實，可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 monastic.laity_relations require；戒條只說未得父母或丈夫許可不得度，保留 monastic.ordination prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc82.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "戒條與語釋談的是授具足戒的頻率與人數，只有犯相提到和尚尼犯波逸提；「monastic.teacher_pupil prohibit」並非戒條字面直接談到的概念。",
+     "suggestion_zh": "改以 monastic.ordination 為主，移除 teacher_pupil，或改用 monastic.nuns。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 monastic.teacher_pupil，只留 monastic.ordination prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc83.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "戒條與語釋談的是授具足戒的頻率與人數，只有犯相提到和尚尼犯波逸提；「monastic.teacher_pupil prohibit」並非戒條字面直接談到的概念。",
+     "suggestion_zh": "改以 monastic.ordination 為主，移除 teacher_pupil，或改用 monastic.nuns。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 monastic.teacher_pupil，只留 monastic.ordination prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc84.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同一概念 monastic.robes_dwelling 同時標 prohibit 與 exempt。",
+     "suggestion_zh": "只保留 prohibit，豁免已在 exceptions 表達。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重複的 monastic.robes_dwelling exempt；開許已在 exceptions。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "傘的語釋原文為 paṇṇacchattaṁ maṇḍalabaddhaṁ salākabaddhaṁ（有圓框與傘骨），中文只列三種傘，略去此限定。",
+     "suggestion_zh": "補上「有圓形傘框與傘骨者」或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "conditions_zh 補上「以圓框或傘骨編紮」（maṇḍalabaddhaṁ salākabaddhaṁ），並註明修飾範圍原文不明。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc85.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "sandamānikā 譯為「輕車」、vayha 譯為「車」等為推測，語釋只列詞，沒有說明其義。",
+     "suggestion_zh": "保留巴利詞並註明中譯為近似，或不逐詞翻譯。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為保留六個巴利詞，不逐詞中譯，只以〔〕概括為各類車乘與轎輿。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc89.rule.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.sensual_pleasure 立場只來自民眾批評「seyyathāpi gihiniyo kāmabhoginiyo」，佛陀的呵責與戒條並未說明理由，立場屬整理者推論。",
+     "suggestion_zh": "移除該概念，或在 curation 註明為整理者推論。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：該立場只出自民眾批評，已移除 mind.sensual_pleasure，known_issues 刪去推論句。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pc96.rule.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "語釋 saṅkaccika 為「adhakkhakaṁ ubbhanābhi」，adhakkhaka 指鎖骨下方，轉述成「從腋下」不精確。",
+     "suggestion_zh": "改為「自鎖骨下至臍上」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：akkhaka 為鎖骨，conditions_zh 改為「自鎖骨下至臍上」。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pd02-08.origin.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「沒有酪也安樂」，是從酪（dadhi）那筆複製過來；本筆的食物是油。",
+     "suggestion_zh": "改為「沒有油也安樂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：conditions_zh 誤抄酪的界定，已改為「沒有油也安樂」（原文以酪為例，其他項依…pe…同一格式）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pd02-08.origin.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「沒有酪也安樂」，是從酪（dadhi）那筆複製過來；本筆的食物是蜜。",
+     "suggestion_zh": "改為「沒有蜜也安樂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：conditions_zh 誤抄酪的界定，已改為「沒有蜜也安樂」（原文以酪為例，其他項依…pe…同一格式）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pd02-08.origin.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「沒有酪也安樂」，是從酪（dadhi）那筆複製過來；本筆的食物是糖。",
+     "suggestion_zh": "改為「沒有糖也安樂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：conditions_zh 誤抄酪的界定，已改為「沒有糖也安樂」（原文以酪為例，其他項依…pe…同一格式）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pd02-08.origin.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「沒有酪也安樂」，是從酪（dadhi）那筆複製過來；本筆的食物是魚。",
+     "suggestion_zh": "改為「沒有魚也安樂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：conditions_zh 誤抄酪的界定，已改為「沒有魚也安樂」（原文以酪為例，其他項依…pe…同一格式）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pd02-08.origin.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「沒有酪也安樂」，是從酪（dadhi）那筆複製過來；本筆的食物是肉。",
+     "suggestion_zh": "改為「沒有肉也安樂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：conditions_zh 誤抄酪的界定，已改為「沒有肉也安樂」（原文以酪為例，其他項依…pe…同一格式）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.pd02-08.origin.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「沒有酪也安樂」，是從酪（dadhi）那筆複製過來；本筆的食物是乳。",
+     "suggestion_zh": "改為「沒有乳也安樂」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：conditions_zh 誤抄酪的界定，已改為「沒有乳也安樂」（原文以酪為例，其他項依…pe…同一格式）。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.as01-07.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 yebhuyyasikā、tassapāpiyasikā、tiṇavatthārakoti 只列名，動詞承接前文 dātabbo／kāretabbaṁ（應給予、應處理），與 a–d 同構；標 permit 而 a–d 標 require，並加〔可用〕，語氣偏弱。",
+     "suggestion_zh": "與 a–d 一致處理，或在 known_issues_zh 說明省略動詞的讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：列名承接前文 dātabbo／kāretabbaṁ，立場改為 require，轉述改〔應採用〕，known_issues_zh 說明省略動詞的讀法。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.as01-07.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 yebhuyyasikā、tassapāpiyasikā、tiṇavatthārakoti 只列名，動詞承接前文 dātabbo／kāretabbaṁ（應給予、應處理），與 a–d 同構；標 permit 而 a–d 標 require，並加〔可用〕，語氣偏弱。",
+     "suggestion_zh": "與 a–d 一致處理，或在 known_issues_zh 說明省略動詞的讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：列名承接前文 dātabbo／kāretabbaṁ，立場改為 require，轉述改〔應採用〕，known_issues_zh 說明省略動詞的讀法。"
+     }
+    }
+   ]
+  },
+  "clm.pli.vin.bi.as01-07.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 yebhuyyasikā、tassapāpiyasikā、tiṇavatthārakoti 只列名，動詞承接前文 dātabbo／kāretabbaṁ（應給予、應處理），與 a–d 同構；標 permit 而 a–d 標 require，並加〔可用〕，語氣偏弱。",
+     "suggestion_zh": "與 a–d 一致處理，或在 known_issues_zh 說明省略動詞的讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：列名承接前文 dātabbo／kāretabbaṁ，立場改為 require，轉述改〔應採用〕，known_issues_zh 說明省略動詞的讀法。"
+     }
+    }
+   ]
+  }
+ }
+}

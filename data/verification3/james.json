@@ -1,0 +1,306 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "james",
+ "claims": {
+  "clm.james.01.12-18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "1:17「一切美善的賞賜都從上而來」與 1:13 之間沒有連接詞，原文並未明說它是不可歸咎於神的理由；標 explicit 偏強。",
+     "suggestion_zh": "改為 interpretive，或移入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "1:17 與 1:13 之間確無連接詞；該理由改標 interpretive，並在 note_zh 說明是依 1:16 之後的上下文讀為理由。"
+     }
+    }
+   ]
+  },
+  "clm.james.01.22-25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1:25 是對「察看完全的律法並持續」之人的描述（將蒙福），不是命令；原則句把它寫成「應持續專注於……律法並實行」，比原文多了一層命令。",
+     "suggestion_zh": "原則只保留 1:22「要作行道的人，不要只聽」，1:25 放進後果／理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只保留 1:22「要作行道的人，不要只聽而自欺」；1:25 已在後果中（蒙福），不再寫成命令。"
+     }
+    }
+   ]
+  },
+  "clm.james.01.26-27.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只否定「不勒住舌頭者的虔敬」（虛空），沒有直接命令；類型 action_obligation 與立場 require 偏強。",
+     "suggestion_zh": "改為 virtue_or_character，立場用 condemn／discourage，或維持 require 但降低強度並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改為 virtue_or_character，原則改為原文的評價語（這種虔敬是虛空的）。立場改為 proposed:清潔的虔敬 define 加 speech.restraint recommend；沒有用 condemn，因為 speech.restraint 是正面概念（慎言），condemn 會把方向弄反。"
+     }
+    }
+   ]
+  },
+  "clm.james.01.26-27.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「探視孤兒寡婦」以 proposed 概念處理，清單中 generosity.helping（或 generosity.poor）可用。",
+     "suggestion_zh": "加上 generosity.helping 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "加上 generosity.helping recommend（探視患難中的孤兒寡婦）；保留 proposed:清潔的虔敬 define。"
+     }
+    }
+   ]
+  },
+  "clm.james.02.01-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "2:1 希臘文是帶問號的反問，禁止的意思要由語氣讀出；support 標 explicit 偏強（known_issues 已說明）。",
+     "suggestion_zh": "改為 interpretive，狀態 reasonable_interpretation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "2:1 在 SBLGNT 是反問句；原則改標 interpretive，狀態改為 reasonable_interpretation。另把 2:6a 從理由引文中移出，改立新主張 clm.james.02.01-07.b。"
+     }
+    }
+   ]
+  },
+  "clm.james.02.08-13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "主張內容是「偏待人是罪」，屬禁止偏待，卻標 action_obligation／require。",
+     "suggestion_zh": "改為 action_prohibition，立場 prohibit。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "relationships.impartiality 是正面概念（平等對待與不偏私），改成 prohibit 會變成「禁止不偏私」。「偏待是罪」記為 impartiality require 是同一內容的正確編碼，與 clm.james.02.01-07.a 一致；只改類型為 action_prohibition 會與 require 立場衝突（檢查器警告），故維持原樣。"
+     }
+    }
+   ]
+  },
+  "clm.james.02.08-13.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "「不可通姦」是引自神所說的誡命（ὁ εἰπών），作者引用為論證；speaker 寫雅各偏向把命令歸給作者。",
+     "suggestion_zh": "speaker_zh 註明為作者引述律法中神的誡命。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為雅各引述律法誡命，並註明原文作 ὁ εἰπών、未寫出名字。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「本段引用這項禁令作為律法的要求」只是結構說明，不是理由（extract-guide 4.1 第 2 點）。",
+     "suggestion_zh": "刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「本段引用這項禁令作為律法的要求」這條結構說明；引述的論證背景改寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.james.02.08-13.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "同上，「不可殺人」是作者引述律法誡命，而非作者自己的原創命令。",
+     "suggestion_zh": "speaker_zh 註明引述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為雅各引述律法誡命（ὁ εἰπών）。"
+     }
+    }
+   ]
+  },
+  "clm.james.03.01-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「將受更重的審判」是作教師的後果，不是「為什麼」，卻放在 justifications 並標 appeal_to_consequence。",
+     "suggestion_zh": "移到 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「將受更重的審判」移到 claimed_consequences（divine_punishment，if_violated），並註明原文未說審判者。"
+     }
+    }
+   ]
+  },
+  "clm.james.03.01-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "3:9–10 談的是用口咒詛（καταρώμεθα）人，speech.harsh（惡口與辱罵）不完全貼切。",
+     "suggestion_zh": "酌用 speech.harsh 搭配 proposed:咒詛，或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.james.03.13-18.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "τοῖς ποιοῦσιν εἰρήνην 的與格可讀為「由」或「為」締造和平者播種；原則句採其一而標 explicit／direct_textual_claim，與 known_issues 自述的歧義不一致。",
+     "suggestion_zh": "改為 interpretive／reasonable_interpretation，或原則句保持中立。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則句保留與格 τοῖς ποιοῦσιν εἰρήνην 的兩種讀法（由或為締造和平者播種），改標 interpretive／reasonable_interpretation。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "james.02.01-07",
+    "what_zh": "責備讀者羞辱窮人（ἠτιμάσατε）：輕視貧窮者被當作過錯，未單獨成主張，也未見於理由。",
+    "quote": "ὑμεῖς δὲ ἠτιμάσατε τὸν πτωχόν.",
+    "batch": "james.b001"
+   }
+  ],
+  "clm.james.04.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「爭戰來自享樂欲求」是 4:1 責備的因果說明，與 principle 重複，並非行為後果。",
+     "suggestion_zh": "移到 principle 或刪除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「爭戰來自肢體中交戰的享樂欲求」是 4:1 的因果說明，重述了原則，不是行為後果。已刪去這項後果，把因果說明併入 principle。"
+     }
+    }
+   ]
+  },
+  "clm.james.04.01-10.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "repair.repentance 是讀入的概念，4:9 只命令哀痛、哭泣，沒有說悔改；命令句也只標 recommend 偏弱。",
+     "suggestion_zh": "改用 proposed 概念或移除該立場，必要時將立場改為 require。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "概念部分成立：4:9 只命令哀痛、哭泣，沒有說悔改，已移除 repair.repentance，改用 proposed:哀痛哭泣，並更新 known_issues_zh。recommend 或 require 要斟酌（本主張是 ideal_or_exhortation），立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.james.05.01-06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "wellbeing.suffering 與 recommend 不貼切；本句是對富人的警告式命令，不是勸人受苦。",
+     "suggestion_zh": "改用 proposed 概念，或移除該立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：本句是警告富人的命令，不是談如何面對苦。已把 wellbeing.suffering 換成 proposed:哀痛哭泣（與 4:9 同一個提案概念）。"
+     }
+    }
+   ]
+  },
+  "clm.james.05.07-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar 以 recommend 標示可疑；「以先知為榜樣」已含在忍耐的勸勉中，且主張混合了忍耐與榜樣兩個原則。",
+     "suggestion_zh": "考慮將榜樣另立或只保留 self.patience。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：5:10 明說 ὑπόδειγμα λάβετε…τοὺς προφήτας（以先知為榜樣），合乎 self.exemplar 的邊界「以理想人格為範本、要人效法」，有字面依據。先知是作為「受苦與忍耐」的榜樣提出，和忍耐是同一個原則，依抽取規範第 3 節不另立主張。"
+     }
+    }
+   ]
+  },
+  "clm.james.05.07-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 的依據是 Πρὸ πάντων（在一切之先），只是強調語，並非傳統給的分量。",
+     "suggestion_zh": "改為 unspecified，並在 note_zh 保留說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：Πρὸ πάντων 是強調語，無法確定它是否表示這條勸誡分量較重。強度改為 unspecified，並在 note_zh 保留說明。"
+     }
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "英譯（WEB）將 ὑπὸ κρίσιν 譯為 hypocrisy，與原文「審判之下」不同，抽取未註明。",
+     "suggestion_zh": "在 known_issues_zh 註明譯文出入。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：已在 known_issues_zh 註明 WEB 英譯作 hypocrisy，與原文 ὑπὸ κρίσιν πέσητε（落在審判之下）不同，本主張依原文。"
+     }
+    }
+   ]
+  },
+  "clm.james.05.13-18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "歌頌（ψαλλέτω）標為 worship.prayer 不精確。",
+     "suggestion_zh": "改用更貼切的敬拜概念或 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（worship.prayer 的「祈禱與禮拜」可以涵蓋敬拜中的歌頌；要不要另立歌頌讚美的概念，需要斟酌）。"
+     }
+    }
+   ]
+  }
+ }
+}

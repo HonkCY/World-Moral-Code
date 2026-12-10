@@ -1,0 +1,5322 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "aquinas-st",
+ "claims": {
+  "clm.aquinas-st.2-2.q023.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張直接談到「仇敵」（our enemies, whom we love out of charity）與罪人，但立場只放 proposed:愛德 define，漏掉清單內的概念。",
+     "suggestion_zh": "加入 relationships.enemies（require 或 define，依文本強度，宜用 define 以免過強）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文說愛德之友誼及於仇敵（our enemies, whom we love out of charity），加入 relationships.enemies define；保留 proposed:愛德。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q023.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.fairness 的定義是「公正無私」，原文談的是正義依「法律上的應得（legal due）」處理對人的行為，與公正無私不完全相符。",
+     "suggestion_zh": "拿掉 justice.fairness，或改用 proposed:正義的對象與法定應得。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（justice.fairness 是清單中最接近「正義」德性的概念，是否改為 proposed: 需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q023.a07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由 kind 標為 liberation（解脫／救贖／成聖），但原文只是說人的終極善是享有上帝，屬目的論前提，標籤偏重。",
+     "suggestion_zh": "改為 conceptual_definition 或 rational_principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由是由德性的定義推出的目的論論證，kind 改為 conceptual_definition，並補上「Virtue is ordered to the good」「the good is chiefly an end」兩句前提引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q023.a07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說這類行為「類別上為善、但不完善」（generically good, but not perfectly good），標 praise 偏強。",
+     "suggestion_zh": "在 known_issues_zh 註明僅是有限度的肯定，或改為 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第一個建議：在 known_issues_zh 註明只是「類別上為善、但不完善」的有限肯定；立場本身留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "aquinas-st.2-2.q023.a08",
+    "what_zh": "愛德被比作諸德的根與基礎，其他德性由它汲取養分（可另立或併入 a08.a 的理由）。",
+    "quote": "all other virtues draw their sustenance and nourishment therefrom",
+    "batch": "aquinas-st.b001"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q024.a10",
+    "what_zh": "愛德的保存不需要自由意志的運動，故不因自由意志的強度不足而減少（對異議三的答覆）。",
+    "quote": "no movement of the free-will is required for the safe-keeping of charity, else it would not remain in us while we sleep.",
+    "batch": "aquinas-st.b002"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q024.a08",
+    "what_zh": "今生愛德的圓滿不是絕對圓滿，故仍可增長；天上的全心恆常歸神在今生不可能。",
+    "quote": "The perfection of the way is not perfection simply, wherefore it can always increase.",
+    "batch": "aquinas-st.b002"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q024.a12",
+    "what_zh": "釋疑二：愛德可直接因實際輕蔑而失去，或間接因欲望、恐懼而違反愛德而失去；彼得屬後者且很快恢復。只在 known_issues 提及，未成為主張。",
+    "quote": "Charity may be lost in two ways; first, directly, by actual contempt, and, in this way, Peter did not lose charity.",
+    "batch": "aquinas-st.b003"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q024.a12",
+    "what_zh": "釋疑四：並非每種對受造物的失序愛戀都是大罪，只有直接違反神意者才是。目前僅放在 a 筆的 scope，未獨立成主張。",
+    "quote": "Not every inordinate affection for things directed to the end, i.e., for created goods, constitutes a mortal sin, but only such as is directly contrary to the Divine will;",
+    "batch": "aquinas-st.b003"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q024.a12",
+    "what_zh": "釋疑五：每一大罪都違反愛德，但只有某些特定罪才破壞信德與望德；愛德不能沒有形式而存留。",
+    "quote": "Consequently every mortal sin is contrary to charity, but not to faith and hope, but only certain determinate sins,",
+    "batch": "aquinas-st.b003"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q025.a04",
+    "what_zh": "從一般友誼角度，人對自己的愛是對他人友誼的形式與根源（人對自己不只是朋友）。屬教理說明，遺漏影響小。",
+    "quote": "the love with which a man loves himself is the form and root of friendship",
+    "batch": "aquinas-st.b004"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q026.a06",
+    "what_zh": "施惠（beneficence）上必須有差等，因為無法遍及所有人；與善意不可有差等相對。",
+    "quote": "As regards beneficence we are bound to observe this inequality",
+    "batch": "aquinas-st.b005"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q026.a11",
+    "what_zh": "對妻子與親屬：人離開所有親屬而與妻子在肉身結合與同居上相連（但在某些情況下應先救助父母）。",
+    "quote": "He does however leave all his kinsfolk, and cleaves to his wife as regards the union of carnal connection and co-habitation.",
+    "batch": "aquinas-st.b005"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q027.a08",
+    "what_zh": "引 1 John 4:21 作為完善愛德須延及鄰人的依據：愛上帝者也當愛弟兄（可補進 a08.b 的 justifications，或獨立成一筆）。",
+    "quote": "this commandment we have from God, that he, who loveth God, love also his brother",
+    "batch": "aquinas-st.b006"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q030.a02",
+    "what_zh": "引用使徒保羅的勸勉：與喜樂的人同樂、與哀哭的人同哭（同悲的命令）。",
+    "quote": "\"Rejoice with them that rejoice, weep with them that weep.\"",
+    "batch": "aquinas-st.b007"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q030.a04",
+    "what_zh": "基督宗教就外在行為而言，總括起來在於憐憫。",
+    "quote": "The sum total of the Christian religion consists in mercy, as regards external works",
+    "batch": "aquinas-st.b007"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q031.a02",
+    "what_zh": "即使無法對每個人施惠，仍可為所有人（包括不信者）祈禱，作為普遍可行的善。",
+    "quote": "as when we pray for all, for unbelievers as well as for the faithful.",
+    "batch": "aquinas-st.b007"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q032.a02",
+    "what_zh": "反面引述葛利果（Gregory）的勸告：有知識、財富、技藝或接近富人機會者，不可扣留而不施予；阿奎那用它證明列舉合宜。屬次要的勸誡。",
+    "quote": "Let him that hath understanding beware lest he withhold his knowledge",
+    "batch": "aquinas-st.b008"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q032.a03",
+    "what_zh": "奧古斯丁的指引：施予時不可傷害自己或他人，拒絕時不可忽略正義的要求；有時以責備代替所求之物。",
+    "quote": "You should give so as to injure neither yourself nor another",
+    "batch": "aquinas-st.b008"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q033.a04",
+    "what_zh": "下屬以傲慢責罵或背後說長上壞話，是對長上的失序『觸碰』（受譴責）；a04.c 只涵蓋勸誡時的態度，未涵蓋毀謗長上。",
+    "quote": "a subject touches his prelate inordinately when he upbraids him with insolence, as also when he speaks ill of him",
+    "batch": "aquinas-st.b009"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q040.a01",
+    "what_zh": "奧古斯丁所引：好傷人的欲望、殘酷的報復心、不平和而無情的精神、叛亂的狂熱、權力欲等，在戰爭中應受譴責（目前只放在 a01.a 的 known_issues）。",
+    "quote": "The passion for inflicting harm, the cruel thirst for vengeance, an unpacific and relentless spirit, the fever of revolt, the lust of power, and such like things, all these are rightly condemned in war.",
+    "batch": "aquinas-st.b010"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q040.a01",
+    "what_zh": "依君主或法官之命、或出於正義熱忱使用劍，不算「拿劍」、不應受罰；未經合法權威而持劍殺人才是「拿劍」。",
+    "quote": "is not to \"take the sword,\" but to use it as commissioned by another, wherefore it does not deserve punishment.",
+    "batch": "aquinas-st.b010"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q060.a02",
+    "what_zh": "法官是上帝的僕人，應判斷正當之事（法官職分的規範）。",
+    "quote": "A judge is appointed as God's servant; wherefore it is written (Deut. 1:16): \"Judge that which is just,\"",
+    "batch": "aquinas-st.b012"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q061.a04",
+    "what_zh": "報償的第一、二種形式：以同等的承受回報先前的侵害（人打人則被打），以及使他人受損者自己的財物也受損；並引出埃及記為律法所定。a04.a 只抽了『相當而非同態』。",
+    "quote": "for instance if a man strike, that he be struck back.",
+    "batch": "aquinas-st.b013"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q061.a04",
+    "what_zh": "神的審判依交換正義：賞按功、罰按罪分配。",
+    "quote": "in so far as rewards are apportioned to merits, and punishments to sins.",
+    "batch": "aquinas-st.b013"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q062.a08",
+    "what_zh": "答覆反論一：歸還的誡命形式雖為肯定，卻隱含禁止扣留他人財物的否定誡命（扣留他人財物違反正義）。",
+    "quote": "it implies a negative precept forbidding us to withhold another's property.",
+    "batch": "aquinas-st.b014"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q062.a03",
+    "what_zh": "答覆反論二：匝凱多出於願意做超過所負義務的事，才說四倍歸還，即四倍歸還並非義務。",
+    "quote": "Zachaeus said this being willing to do more than he was bound to do;",
+    "batch": "aquinas-st.b014"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q063.a02",
+    "what_zh": "屬靈事物的分配以公益為主，因此較不善者有時可在不構成徇私偏袒下被優先於較善者（類比神賜恩典）。",
+    "quote": "in the dispensation of spiritualities the simply less good are sometimes preferred to the better, without respect of persons",
+    "batch": "aquinas-st.b015"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q065.a01",
+    "what_zh": "所引金口若望認為自殘者「該受詛咒」、等同殺人者，可補入自殘禁令的強度或理由。",
+    "quote": "for a man is accursed who maims himself, since they are murderers who do such things.",
+    "batch": "aquinas-st.b017"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q068.a01",
+    "what_zh": "阿奎那在釋疑 1 說：未盡應盡之事是極重的過失，因為德行是人的圓滿；此點未抽出（可併入 a01.b 的 known_issues 或另立一筆）。",
+    "quote": "indeed it is a most grievous fault to fail to do what one is bound to do, since virtuous acts are perfections of man.",
+    "batch": "aquinas-st.b019"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q068.a04",
+    "what_zh": "不實控告者同時對被告個人與共同體犯罪，故兩方面都受罰；此規範性判斷只在 b 的例外中間接出現。",
+    "quote": "He who accuses wrongfully sins both against the person of the accused and against the commonwealth; wherefore he is punished on both counts.",
+    "batch": "aquinas-st.b019"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q071.a04",
+    "what_zh": "法官領取公款固定薪酬；證人可由雙方或傳喚方給付費用，但這是勞務補償而非作證報酬（呼應「證人不可出賣真實證言」）。",
+    "quote": "witnesses receive their expenses (not as payment for giving evidence, but as a fee for their labor) either from both parties or from the party by whom they are adduced",
+    "batch": "aquinas-st.b020"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q073.a04",
+    "what_zh": "縱使不是出於畏懼，若誘使他人毀謗，或因憎恨被毀謗者而樂聞毀謗，聽者的罪不亞於毀謗者，有時更重（應另立主張）。",
+    "quote": "And if he induces him to backbite, or at least if the detraction be pleasing to him on account of his hatred of the person detracted, he sins no less than the detractor, and sometimes more.",
+    "batch": "aquinas-st.b021"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q073.a03",
+    "what_zh": "毀謗者是偶然的殺人者（為他人憎恨或輕視鄰人提供機會）。",
+    "quote": "Accordingly a backbiter is a murderer occasionally, since by his words he gives another man an occasion for hating or despising his neighbor.",
+    "batch": "aquinas-st.b021"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q075.a02",
+    "what_zh": "釋疑 3：嘲弄就其本身比毀謗、辱罵輕（因只是玩笑而無輕蔑），但有時包含更大輕蔑而成重罪。",
+    "quote": "Derision considered in itself is less grievous than backbiting or reviling, because it does not imply contempt, but jest.",
+    "batch": "aquinas-st.b022"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q076.a02",
+    "what_zh": "就無理性物與有理性者的關係（服務、象徵、時地）而詛咒，文本以事例暗示可行；抽取僅記禁止面，未記此條件性允許（可標 interpretive）。",
+    "quote": "Now they are related to the rational creature in several ways. First by way of ministration",
+    "batch": "aquinas-st.b022"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q077.a01",
+    "what_zh": "人法與神法的分別：人法對未使用詐欺的過高或過低價格不加處罰，但價格差距過大（如被騙超過公正價格的一半）時，人法也要求歸還。",
+    "quote": "even human law demands restitution to be made, for instance if a man be deceived in regard to more than half the amount of the just price of a thing.",
+    "batch": "aquinas-st.b023"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q078.a01",
+    "what_zh": "白銀等物的次要用途可為交換以外的用途（展示、作擔保），這類使用可以收費；補充了「非消耗性物品可收租」的範圍。",
+    "quote": "a man might lend coins for show, or to be used as security",
+    "batch": "aquinas-st.b024"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q078.a01",
+    "what_zh": "猶太人可向外人取息，只是為避免更大惡而被容許，並非本身合法；這是對聖經允許的規範性評價。",
+    "quote": "not as though it were lawful, but in order to avoid a greater evil",
+    "batch": "aquinas-st.b024"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q079.a04",
+    "what_zh": "以不孝為例：不給父母應有的敬重是失職之罪；辱罵或傷害他們是越禁之罪。",
+    "quote": "it is a sin of omission, if one fail to give one's parents due reverence, while it is a sin of transgression to revile them or injure them in any way",
+    "batch": "aquinas-st.b024"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q101.a02",
+    "what_zh": "依主的詮釋，孝敬父母之「honor」包含應有的奉養，因奉養是對較尊者的應得。",
+    "quote": "the honor due to our parents includes whatever support we owe them",
+    "batch": "aquinas-st.b025"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q101.a04",
+    "what_zh": "若有他人可以照料（如殯葬），便可免除自己服事父母而專注事神，此條件可獨立成讀法或併入 a04.b 例外。",
+    "quote": "there were others, bound by the duties of kindred, to take care of him",
+    "batch": "aquinas-st.b025"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q104.a03",
+    "what_zh": "阿奎那明說服從並非絕對先於一切德性：信德在本性上先於服從，恩寵與德性的灌注在時間上也可先於服從。",
+    "quote": "Such a virtue is faith, whereby we come to know the sublime nature of divine authority",
+    "batch": "aquinas-st.b026"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q104.a04",
+    "what_zh": "神命可以超出通常的德行方式而不違反德性：亞巴郎殺子、取埃及人財物、歐瑟亞娶淫婦都不算不義或不貞，順從者無罪（目前只在 known_issues 帶過）。",
+    "quote": "the command given to Abraham to slay his innocent son was not contrary to justice, since God is the author of life and death.",
+    "batch": "aquinas-st.b026"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q110.a04",
+    "what_zh": "作者說謊言違反十誡，因為違反對神與鄰人的愛；十誡明文禁止作偽證害鄰人。",
+    "quote": "a lie is contrary to a precept of the decalogue, in so far as it is contrary to the love of God and our neighbor.",
+    "batch": "aquinas-st.b027"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q122.a04.p02",
+    "what_zh": "新法下主日的遵守是依教會制度與基督徒習俗，而非依誡命本身（可併入主日主張）。",
+    "quote": "not by virtue of the precept but by the institution of the Church and the custom of Christian people",
+    "batch": "aquinas-st.b028"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q122.a03",
+    "what_zh": "出於輕率、無判斷而起誓，即使所言為真，過失在起誓者而非誓言本身（隱含對輕率起誓的評價）。",
+    "quote": "when a man swears without judgment, through levity, if he swear to the truth, there is no vanity on the part of the oath itself, but only on the part of the swearer",
+    "batch": "aquinas-st.b028"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q142.a02",
+    "what_zh": "阿奎那指出罪經常出在人的好奇心所設計的欲望誘因（如講究的飲食烹調、女子的修飾）上，隱含對這類事物的批評。",
+    "quote": "certain incentives to desire devised by human curiosity, such as the nice (curiosa) preparation of food, or the adornment of women",
+    "batch": "aquinas-st.b030"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q147.a01",
+    "what_zh": "Jerome 的話：理性之人若把齋戒置於貞潔之前，便喪失尊嚴，即齋戒不可凌駕貞潔與感官的健全。a01.c 只取不得妨礙職責的部分，這個價值排序未獨立抽出。",
+    "quote": "Rational man forfeits his dignity, if he sets fasting before chastity, or night-watchings before the well-being of his senses.",
+    "batch": "aquinas-st.b031"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q148.a01",
+    "what_zh": "釋疑一：食物就其實質與本性不會在靈性上玷污人；使人玷污的是對食物失序的欲望（並否定猶太人與摩尼教徒依本性視某些食物為不潔）。",
+    "quote": "It is the inordinate desire of food that defiles a man spiritually.",
+    "batch": "aquinas-st.b032"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q149.a03",
+    "what_zh": "釋疑二：使徒說戒酒是好的，是指戒酒可避免使某些人跌倒的情形，並非單純地說戒酒為善。",
+    "quote": "The Apostle does not declare simply that it is good to abstain from wine, but that it is good in the case where this would give scandal to certain people.",
+    "batch": "aquinas-st.b032"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q154.a06",
+    "what_zh": "阿奎那解釋安博羅修的話時指出：丈夫不得做妻子不得做的事（丈夫與妻子在通姦上同一標準）。",
+    "quote": "Nor is it lawful for the husband to do what the wife may not.",
+    "batch": "aquinas-st.b035"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q154.a12",
+    "what_zh": "Reply 1 引奧古斯丁：違反自然的惡行應在任何地方、任何時候被憎惡與懲罰（阿奎那用以支持反自然罪冒犯上帝）。",
+    "quote": "should be everywhere and at all times detested and punished",
+    "batch": "aquinas-st.b036"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q161.a02",
+    "what_zh": "阿奎那說明過度自信比缺乏自信更違反謙遜（謙遜抑制對自己的希望或信心多於運用它）。",
+    "quote": "humility suppresses hope or confidence in self more than it uses it; wherefore excessive self-confidence is more opposed to humility than lack of confidence is.",
+    "batch": "aquinas-st.b038"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q161.a05",
+    "what_zh": "阿奎那明說愛德與其他直接使人趨近神的德性高於謙遜（謙遜只是預備性的傾向）。",
+    "quote": "so charity, and other virtues whereby man approaches God directly, are greater than humility.",
+    "batch": "aquinas-st.b038"
+   },
+   {
+    "segment_id": "aquinas-st.2-2.q162.a05",
+    "what_zh": "驕傲可從德性產生：人可以把德性當作驕傲的機會，甚至以自己的謙遜自傲（釋疑三）。",
+    "quote": "Hence some are even proud of their humility.",
+    "batch": "aquinas-st.b039"
+   }
+  ],
+  "clm.aquinas-st.2-2.q024.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "主張把「意志是愛德的主體」與「以神的善為對象」混為一筆，標題只說對象；原文核心答案是愛德的主體是意志而非感性欲望。又「愛神的善」之「愛」為轉述，略有補充。",
+     "suggestion_zh": "標題與敘述突出「愛德的主體是意志」，準則一句另列或標明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改題名與原則，突出本節結論為愛德的主體是意志。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此為形上／心理學界定，非行為規範；以 define 標「愛德」勉強可，但 population 標 all_people 無依據。",
+     "suggestion_zh": "population 可標 adherents 或略去，並在 known_issues_zh 說明這是教義界定。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「人」為文本的一般性對象，all_people 有依據；以 proposed:愛德 define 記錄此神學德性的界定仍可接受。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不能單憑自然能力獲得」是教義主張，與界定愛德合為一筆；且 assumptions 中「共享涉及恩賜」其實是文本給的理由（愛德超越自然），被放進前提而非 justification，並與主張重複。",
+     "suggestion_zh": "把「超越自然能力故須灌注」列為 justification；考慮拆成界定與起源兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將共享屬恩賜、愛德超越自然能力改列為理由，刪除重複的 assumptions；定義與其灌注來源保留在同一原則。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a04.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「愛德是諸德中最優」出自對異議的答覆，意在說明愛德就對象而言處於極致；「但不表示每個人的愛德行為都已達最大熱切程度」是從 Reply 2 的「並非每一愛德都處於極致」改寫，語意不完全同。又本節主旨是今生愛德能增長，抽取者把次要點當主張。",
+     "suggestion_zh": "精確轉述為「就對象（至善）而言，愛德居諸德之首；但就行為強度而言，並非每一愛德都達極致」；另可補「今生愛德可增長，增長是旅人愛德的本質」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為區分對象上的至善與行為強度，避免把「並非每一愛德」改寫成每個人的行為。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "rank 用於「最優」可接受，但原文為比較諸德，概念選 proposed:愛德 偏弱，可用 self.core_virtue。",
+     "suggestion_zh": "考慮 self.core_virtue。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將 rank 的概念改為 self.core_virtue。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 標 rational_principle 不貼切，這是以對象為至善的概念界定。",
+     "suggestion_zh": "改為 conceptual_definition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為 conceptual_definition。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "內容是描述愛德行為如何預備增長及立功，標為 other 而 stance 標 praise，文本並未讚揚。",
+     "suggestion_zh": "claim_type 與 stance 維持描述性，可去掉 praise 或改用較中性概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "保留描述性 claim_type，將 stance 由無依據的 praise 改為 proposed:愛德的 define，以表達本筆所述的作用機制。"
+     }
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "outcome_type 標 character 不精確，愛德增長更近超自然賞報／立功。",
+     "suggestion_zh": "改為 supernatural_reward。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "愛德增長的立功結果改為 supernatural_reward。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a07.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「信徒不應說夠了」來自「反之」引用的註解（gloss），阿奎那在「我答覆」中只論證愛德無增長上限，並未自己下勸勉。證據 quote 用的是「反之」之註解卻標為阿奎那的主張。",
+     "suggestion_zh": "改為阿奎那採取「今生愛德無上限」的論斷，註解中的勸勉另寫入 known_issues_zh 或標明轉引。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除轉引 gloss 的「不應說夠了」勸勉，改為阿奎那自身的今生愛德無固定上限論斷；轉引來源記入 known_issues_zh。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "「說夠了的人離開道路」是註解的比喻性定性，而非原文所稱的後果。",
+     "suggestion_zh": "移除，或放入 principle／known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除非後果性的「離開道路」比喻。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "recommend 立場原文未明言，strength 與 stance 偏強。",
+     "suggestion_zh": "可改為 praise／描述性，或限於轉引的勸勉。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將無依據的 recommend 改為 define，並調整題名與對象。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「今生所需不在輕看之列」是原則內建的條件（except as needs demand），列為例外尚可，但較接近 scope.conditions。",
+     "suggestion_zh": "可併入 principle 或 conditions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將今生生活所需的限定併入原則與 scope.conditions，不再列為 exceptions。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 virtue_or_character，但原文是描述圓滿的一種形式，define 可接受。",
+     "suggestion_zh": "無須大改。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆正是界定今生可有的一種愛德圓滿，virtue_or_character 搭配 define 與原文相符。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文用 incumbent 描述初學者首要之事，標 action_obligation 與 strong 偏強；文本是階段性的「主要追求」描述。",
+     "suggestion_zh": "改為 ideal_or_exhortation，strength 為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 ideal_or_exhortation，strength 改 unspecified，保留其階段性的首要追求。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由與 principle 引文重複同一句，且 kind 標 virtue_character 不貼切。",
+     "suggestion_zh": "改為 protecting 愛德免於被毀（other）或併入原則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除重複理由，將養護愛德免其被毀併入原則。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a10.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "direction 標 if_followed 錯誤；原文說犯大罪者應受收回愛德的處罰，是違反的後果，且為原文所說。",
+     "suggestion_zh": "改為 if_violated，並刪除 known_issues_zh 中奇怪的解釋。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "神收回愛德的後果方向更正為 if_violated，並刪除原有錯誤說明。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「貪愛受造物為終極目的」與大罪併成一筆，後者是 Reply 2 的細節，不等同全部大罪。",
+     "suggestion_zh": "拆分或在敘述中標明是舉例。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將把受造物作終極目的的貪愛明示為摧毀愛德的一種情形，不再等同全部大罪。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "內容是教義描述（大罪摧毀愛德），非禁令；stance condemn 對原文只在描述後果時略有過度。",
+     "suggestion_zh": "維持描述類型；stance 可改 define 或僅用 condemn 配合註記。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆維持 other 類型；文本明說每一大罪違反愛德，condemn 立場有字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a10.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "主張是小罪「不」減少愛德，卻標 condemn，方向與意思相反；原文並未譴責小罪，只說它不直接損害愛德。",
+     "suggestion_zh": "改為描述性立場（如 define）或不標 condemn，並說明為教義界定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將與結論相反的 condemn 改為 proposed:愛德 define，以記錄小罪不直接減損愛德的教義界定。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「小罪間接預備敗壞」與 c 筆重複引用同一句 disposes to corruption（含停行善工），重疊。",
+     "suggestion_zh": "a10.b 只留小罪，c 只留停行善工。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "證據改只引「小罪」為間接因素的文字；停行愛德行為僅留在 c 筆。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a10.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "以 discourage 標「中止愛德行為」，原文並未勸阻；反而是說單是中止（如睡眠）不減損愛德，除非涉及罪。",
+     "suggestion_zh": "改為描述性，並刪去 discourage；重點為愛德不因停止行為而減少。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除無文本依據的 discourage，改為 proposed:愛德 define。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「間接導致減損」引文確屬原文，但 principle 偏向後者，淡化了主要結論（不會直接減少）。",
+     "suggestion_zh": "主要句與次要句對調。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "調整原則語序，先說中止本身不直接減損愛德，再說其可間接促成敗壞。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a11.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "一筆合併三個層次：愛德本性不能犯罪、愛德之活動排除動機、愛德未活動時可能同意動機而失去愛德。原文第二點是「愛德就其本性不能犯罪」，是對愛德的抽象考察；而「具愛德者仍可能同意犯罪動機」是釋疑四的另一論點。把「不會犯罪」與「人仍可能犯罪」並列，容易讓讀者誤以為愛德本身會被人所犯。",
+     "suggestion_zh": "拆成兩筆：愛德本性與實際行動排除犯罪動機；在世途中愛德可因同意犯罪動機而喪失。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留愛德本性及其活動的論點；人在世中同意犯罪動機而失去愛德改為另加主張。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "direction 標 unspecified，但原文明確是「若同意此動機就失去愛德」，應為 if_violated 或 if_followed 之外的條件式後果；標示不精確。",
+     "suggestion_zh": "改為較貼近的方向，或在 statement 中註明條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原有後果已從此本性論點移出；另加主張明列同意犯罪動機的條件。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「仍在世途中」的限制出自原文，但引文是關於天上愛德不可失，而 principle 的第三句出自釋疑四，條件與證據對不上。",
+     "suggestion_zh": "scope 另引釋疑四或 a11 中「charity of the wayfarer」的句子。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移出的論點不再以天堂愛德的引文作為其適用條件。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 proposed:愛德 加 define 作為立場，但本段談的是愛德能否喪失，並非界定愛德是什麼；且概念可考慮 worship.devotion 或 self.core_virtue 以外的提案，領域標 worship 也值得商榷。",
+     "suggestion_zh": "改用與主題相符的概念，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以現有的 worship.devotion 取代 proposed:愛德。"
+     }
+    },
+    {
+     "field": "assumptions[0]",
+     "severity": "minor",
+     "problem_zh": "「承受者因自由意志而可以改變」被標為 anthropological，原文是神學心理說明，可接受，但出處是對愛德作為承受者變化的論述。",
+     "suggestion_zh": "維持，無需改動，或改標 metaphysical。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "自由意志使承受者可變是文本明述的人性前提；anthropological 為允許且貼切的分類。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此筆是在回應「愛德會失去就不是真愛德」的反駁，屬教義釐清，用 define 勉強可行，但與 a 筆完全相同，缺乏區辨。",
+     "suggestion_zh": "可合併進 a11 的概念筆或標 contested 說明為釋疑。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本筆處理愛德是否真實的不同問題，與 a 筆本性不能犯罪並非重複；兩者皆直接涉及對神之愛的界定。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「愛只打算持續一時就不是真愛」是釋疑二對奧古斯丁反駁的回答，主張歸屬於阿奎那的答辯，應在 known_issues 註明是釋疑而非正面論述。",
+     "suggestion_zh": "known_issues_zh 加註來源為釋疑二。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 已註明此為釋疑二的答覆。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a11.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "這是對格列高利反駁的釋疑，是教義性描述（愛德在意向中行大事），不是要求或德性勸勉；virtue_or_character 偏強。",
+     "suggestion_zh": "保留但註明為釋疑三，或視為與 b 筆重複性質而合併。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "claim_type 改為 other，並在 known_issues_zh 註明為釋疑三。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "define 與內容不貼切，原文並未界定愛德是什麼，只說明意向與實際行動的差別。",
+     "suggestion_zh": "可降低為 proposed 概念或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以 worship.devotion 的 define 立場表達文本所說愛德本質中的意向與行動之別。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a12.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "major",
+     "problem_zh": "「犯大罪應受永死；有愛德配得永生」出自反論（On the contrary）的論據，是阿奎那立場所引用的前提，並非獨立後果。把它與「一次大罪即失愛德」並列，把引為論據的經文推論當成主張的後果；direction 標 unspecified 也不當，兩半各有不同方向。",
+     "suggestion_zh": "移到 justifications（appeal_to_consequence）並分成兩個方向，或只保留失去愛德的後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "永死與永生改列為 appeal_to_consequence 論證理由；後果僅保留一次大罪立即失去愛德。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "kind 標 other 且內容是「愛德是灌注習性」的形上學說明，同時混入「大罪阻礙傾注」，應屬 assumptions 或另標類別。",
+     "suggestion_zh": "拆成前提（assumptions，theological／metaphysical）與理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將愛德為神所灌注及大罪阻礙傾注的內容改列為 theological assumptions。"
+     }
+    },
+    {
+     "field": "assumptions[0]",
+     "severity": "major",
+     "problem_zh": "kind 寫 \"theological\"，不在規範允許的 anthropological|theological|metaphysical|social_order|other 之外嗎？實際為允許值，但「愛德是與神的結合；每一大罪含背離神」出自釋疑五，是另一論點，與本筆主旨混合。",
+     "suggestion_zh": "標明出處為釋疑五，或另立一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "從本筆移除釋疑五的前提，另加釋疑五主張。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "條件「失序愛戀只有直接違反神意才構成大罪」來自釋疑四，並非 principle 的適用條件。",
+     "suggestion_zh": "移到 known_issues 或另立一筆釋疑主張。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "從 scope 移除釋疑四的限定，另加釋疑四主張。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張實質上包含「愛神超過一切」「服從誡命」的要求，只標 define 一個立場，且概念為提案；可補 worship.devotion 或 self.core_virtue。",
+     "suggestion_zh": "補上更貼切的現有概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 worship.devotion require，以反映愛神並服從誡命的要求。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q024.a12.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "對「小罪」標 condemn 是過度推論：原文只說小罪是大罪的預備（dispositions），並無譴責。",
+     "suggestion_zh": "改為描述性類型，立場不用 condemn；可用 discourage 或不放立場並以 proposed 概念標註。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "condemn 改為 discourage，避免把小罪為大罪預備的描述誇作譴責。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "major",
+     "problem_zh": "這個後果其實是對奧利振「逐漸跌落」的釋疑一，說完善的人不會突然犯大罪、但犯了一次就失去愛德。這與「小罪傾向大罪」只是鬆散連結，且後果內容與 principle 不一致。",
+     "suggestion_zh": "分成兩筆：小罪為大罪的預備；一次大罪即失去愛德（已在 a 筆）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除與小罪預備說不相符的後果；一次大罪失去愛德已由 a 筆處理。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "principle 只是教義陳述，不是規範，claim_type other 勉強可接受，但小罪一語出自釋疑中的順帶引用（參 I-II Q.88），並非本段主題。",
+     "suggestion_zh": "known_issues 註明是順帶引用。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 已註明為釋疑一的順帶引用。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談的是不可把近人當作終極目的（\"as though he were his last end\"），不是對一般善意本身的譴責；relationships.benevolence + condemn 方向容易被讀成譴責善意。",
+     "suggestion_zh": "改用 proposed 概念（如「愛的歸向」），或移除此立場並於 principle 保留原意。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文責備的是把近人當作終極目的而愛，不是善意本身；立場改為 proposed:以近人為終極目的之愛 condemn，並附概念提案。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「愛德是靈性生活的共同參與，人藉此抵達幸福」（Reply Obj. 2）是對愛德的界定，不是做或不做會發生的後果；屬 4.1 所列的定義性標籤。",
+     "suggestion_zh": "移除此後果，必要時併入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "Reply Obj. 2 是對愛德的界定，並以 hence 推出本主張；從後果移到理由（conceptual_definition），後果改為空陣列。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文說不能以愛德友愛非理性受造物有三個理由，只列了第三個；前兩個（不能對其願善、與其無生活共融）漏掉。",
+     "suggestion_zh": "補列另兩個理由，或在 known_issues_zh 說明僅取第三個。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補列前兩個理由（嚴格說來不能對非理性受造物願善；與其沒有由理性規範的生活共融），原則改為說明有三個理由。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "譯文為 \"virtue is more akin than money to friendship\"，意為德性比金錢更近於友誼；中文「德性比金錢與友誼更密切」把比較對象寫錯。",
+     "suggestion_zh": "改為「德性比金錢更接近友誼」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由改為「德性比金錢更接近友誼」，對應 virtue is more akin than money to friendship。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "善人樂於進入內心、無意志衝突，是原文以友誼五項特徵說明善人如何自愛，屬真正自愛的內容而非後果；且漏了「連極惡者也不可能有這種表面的自愛」。",
+     "suggestion_zh": "把這些特徵併入 principle 或 known_issues_zh，不列為後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "樂於進入內心、無意志衝突是友誼五項特徵用於善人自愛的內容，併入原則並刪除後果；補上 even this is not possible in those who are very wicked。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a09.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「得救不必要」（not necessary for salvation），沒有「通常」；原文的限定是「緊急情況除外」，中文「通常」是補入的語氣。",
+     "suggestion_zh": "刪去「通常」，把非緊急情況寫入 scope.conditions_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去補入的「通常」；以 Outside cases of urgency 一句把非緊急情況寫入 scope.conditions_zh，心中預備援助仍留在 exceptions；標題同步修改。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q025.a11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文說的是「不可能以愛德的友誼愛魔鬼」（cannot have），並附「魔鬼不應以愛德被愛」，主要是可能性與界定；標題「不可」與 action_prohibition + prohibit 稍強。",
+     "suggestion_zh": "考慮改用 virtue_or_character + 描述性立場，或在 known_issues_zh 註明原文用語是「不能」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "正解主要用 cannot／impossible 說明愛德友誼的範圍，且阿奎那說不著重於「魔鬼」一名；類型改為 virtue_or_character、立場改為 define、強度改為 unspecified，標題改為「愛德友誼不及於魔鬼」，known_issues_zh 註明原文的 should not 與 cannot。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.universality define 與本段無字面對應；本段說的是愛德的秩序以神為原理。",
+     "suggestion_zh": "改用較貼切的概念或 proposed:愛德的秩序。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "meta.universality（普遍之愛與差等之愛）正是本節所談：本節問「愛德中是否有秩序」，反論主張愛德應如信德一樣無先後（all things are believed equally），正解結論是 \"there must needs be some order in things loved out of charity\"，即愛德之愛有差等。另立 proposed:愛德的秩序 會與既有概念重複，維持原立場。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文只說 \"ought to bear bodily injury for his friend's sake\"，未界定程度；與 a05 釋疑三「愛德不一概要求冒身體危險」並存，易被讀成普遍強義務。",
+     "suggestion_zh": "scope.conditions_zh 註明限於承受傷害、不含冒生命危險，並於 known_issues_zh 指出與 a05.b 的關係。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "scope.conditions_zh 補上「為朋友承受身體損害；文本未界定程度」並附引文；同句的靈性事務限制（不可以犯罪受損來使鄰人脫罪）補為例外；known_issues_zh 指出與 a05.b、a05.c 的關係。未照建議把「不含冒生命危險」寫成條件，因原文沒有這樣說，只在 known_issues_zh 說明不據此推到冒生命危險。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.universality rank 與「愛的強度依接近神或愛者而有差等」並不對應，且與 a06.b 的普遍善意用同一概念易混淆。",
+     "suggestion_zh": "刪去 meta.universality，改用 relationships.benevolence 或 family.kin_priority 之類。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "本節正是在駁「即使在內在情感上也應平等愛所有鄰人」的意見（\"we ought, out of charity, to love all our neighbors equally, as regards our affection\" → \"But this is unreasonable\"），結論是愛的情感應有差等，正是 meta.universality（普遍之愛與差等之愛）的核心問題。a06.b 用同一概念、不同立場表達善意的普遍面，正好互補。family.kin_priority 在本節正解沒有字面依據（差等依接近神或接近愛者，不專指親屬），不採用。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion require 並非字面所談；原文只限定「憎恨」所指的範圍；relationships.enemies define 也偏離。",
+     "suggestion_zh": "移除 worship.devotion require，概念改用較貼切者或 proposed。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去沒有字面依據的 worship.devotion require。relationships.enemies define 暫留：釋疑一說就阻礙近神這一點而言親屬 \"not akin but hostile to us\"，並引 Micah 7:6 \"enemies\"；是否換成更貼切概念，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a08.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 無文本分量依據；原文只說 \"bound to support\"。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified；\"bound to support\" 表示義務（已由 action_obligation 表達），但未給分量，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 無文本分量依據；原文只說義務主要在尊敬。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified；\"duty ... consists chiefly in honor\" 只說義務內容，未給分量。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a09.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 無文本分量依據。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified；原文只說父母的義務尤在照顧，未給分量。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a09.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 無文本分量依據；原文只說 \"is bound\"。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified；\"is bound\" 表示義務、\"before all\" 表示優先次序，但未說明違反的嚴重程度。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時包含「所願之善」與「愛的強度」兩種相反次序，雖有 scope 說明，但讀者易誤讀成矛盾。",
+     "suggestion_zh": "可拆成兩筆（所願之善：愛更善者多；強度：愛己多於他人，僅次於上帝）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。兩種次序方向相反、理由不同，各是一個原則。本筆只留「所願之善：愛更善者多於己、愛較不善者少於己」；「愛的強度：愛己多於更善的鄰人，僅次於上帝」另立 clm.aquinas-st.2-2.q026.a13.e，並補 Reply Obj. 1、3 的引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a13.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`meta.universality:rank` 與原文對「依近神程度愛鄰人」並無貼切對應；普遍主義概念偏離本意。",
+     "suggestion_zh": "改為只留 relationships.benevolence:rank，或用 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（本節談愛的等差次序，meta.universality 是否貼切需斟酌，暫不改。）"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q026.a13.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只說「負有更大的義務」（under a greater obligation），並未給出分量等級。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。has to succor／under a greater obligation 是比較性的義務，文本未給輕重等級；strength 改為 unspecified，note_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q027.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此句為『愛德重在去愛』的例證（朋友受稱許於愛人、受愛不愛則受責），只標 condemn 偏單向，且 principle 同時含稱許。",
+     "suggestion_zh": "可加 relationships.friendship:praise，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立且一眼可改：原文同時說 more commended for loving 與 blamed，補 relationships.friendship:praise，標題改為「朋友以愛人受稱許，不回愛受責」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q027.a05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong；原文以 Deut. 6:5 與 'ought' 表達，未給出傳統自己的分量分類。",
+     "suggestion_zh": "改為 unspecified，或在 note_zh 說明是誡命引文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第二個建議：保留 strong（ought 加上以 Deut. 6:5「Thou shalt love…」誡命為據，屬明確約束），在 strength.note_zh 說明依據，並把 Deut. 6:5 列為 divine_command 理由。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q027.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`self.mean:require` 把阿奎那以愛德與理性為外在行動的尺度，等同於中道概念，略有硬套之嫌。",
+     "suggestion_zh": "改用 proposed 概念，或留 proposed:愛德 並去掉 self.mean。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不成立。本節正文明說受衡量之物會因 deficiency or by excess 而失度，並以醫生用藥 too much or too little 為例；外在愛德行動屬手段，須依理性衡量，正是 self.mean 邊界說明所說的「明白談適度、過與不及」，不是硬套。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q030.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說驕傲者因輕視他人而無憐憫，並引葛利果稱其「虔敬」為虛假、輕蔑；本身沒有直接譴責驕傲（condemn），也未在此段直接稱許憐憫（praise）。",
+     "suggestion_zh": "pride 改 discourage 或描述性立場，或略去 compassion praise。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 relationships.compassion praise（本段沒有直接讚揚憐憫）。mind.pride condemn 保留：原文引葛利果把驕傲者的虔敬評為「false godliness」、「disdainful」，是負面評價；原文沒有勸告語氣，改 discourage 反而不合。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q031.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「strong」不是文本給的分量；原文只說「不是我們使神得益，而是以服從尊崇祂」。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified；原文只說「to honor Him by obeying Him」，未給分量。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q031.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「每一個人都可能在某種情況下成為必須幫助的對象」是原文的理由說明（one may be bound to do good to him in some particular case），不是對義務的例外；且 strong 為推測。",
+     "suggestion_zh": "把該句移到 scope 或 justification；strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外只留「不必實際對每一個人施惠（不可能）」；「each individual … may be bound to do good to him in some particular case」改列為理由（說明為何要心中準備）；strength 改 unspecified，在 note_zh 說明原文用 should／binds 但未說分量。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q031.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「strong」沒有文本依據；claim_type 為 action_prohibition，但原文是「被剝奪施惠」的描述性陳述。",
+     "suggestion_zh": "strength 改 unspecified，類型可改為較中性者。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "strength 改 unspecified；principle 改照原文被動語氣「被剝奪一切施惠」轉述。類型不改：本節問的是是否應對所有人施惠，下文「Yet … we are bound to help them」與此對照，可見這句是對施惠的規範性限制，已寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q031.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據；並且原文只談「優先」，meta.universality rank 並非字面所談。",
+     "suggestion_zh": "strength 改 unspecified；可去掉 meta.universality。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "strength 改 unspecified（原文以「其他條件相同」為限並說無通則）。meta.universality rank 立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q031.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆含兩個原則：為公益冒生命危險有德，以及士兵為公益而優先救助陌生戰友。",
+     "suggestion_zh": "可拆為兩筆，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：本筆只留「為本國公益冒生命危險是有德的行動」；士兵為公益優先救助陌生戰友另立 clm.aquinas-st.2-2.q031.a03.g（permission，family.kin_priority exempt）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q031.a03.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees「同時為人子女與父母者」是整理者的推演，原文只談子女對父母與父母對子女的取捨；strong 無文本依據。",
+     "suggestion_zh": "scope 改為「子女（相對於父母）」，strength 改 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "addressees 改依原文泛稱 one（在自己的子女與父母之間取捨者），去掉整理者的「同時為人子女與父母者」框架。strength 不改：原文說捨棄父母「by no means lawful」，是明確的強語氣，已在 strength.note_zh 註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說慷慨（liberality）排除「過度愛財」所生的施捨障礙（excessive love of riches），是描述性說明；標 mind.greed:condemn 比原文強。",
+     "suggestion_zh": "改為較輕的立場（如 discourage），或只保留 generosity.giving 相關概念；principle 不必暗示譴責。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mind.greed 立場由 condemn 改為 discourage；原文只說過度愛財使人過度依戀財物、妨礙施捨，未作譴責。principle 原本就沒有暗示譴責，不改。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本條依第 2 節列舉施捨種類（\"we have to feed the hungry\" 等）標為 action_obligation／require；但同題第 5 節明說施捨只在有餘裕或對方極端急需時才是誡命，其餘屬勸諭。僅列舉種類，讀者易誤解為無條件義務。",
+     "suggestion_zh": "在 known_issues_zh 註明「此處為施捨種類的列舉，義務範圍見 q032.a05」，或把類型改為 recommendation／ideal_or_exhortation 並於 scope.conditions_zh 標示條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改：類型改為 ideal_or_exhortation、立場 require 改為 recommend，principle 改寫為「此需要以此施捨救助」；known_issues_zh 註明「we have to」處於列舉施捨種類的語境，義務範圍見第 5 節（有餘裕或極端急需才是誡命，其餘屬勸諭）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本條依第 2 節列舉施捨種類（\"we have to feed the hungry\" 等）標為 action_obligation／require；但同題第 5 節明說施捨只在有餘裕或對方極端急需時才是誡命，其餘屬勸諭。僅列舉種類，讀者易誤解為無條件義務。",
+     "suggestion_zh": "在 known_issues_zh 註明「此處為施捨種類的列舉，義務範圍見 q032.a05」，或把類型改為 recommendation／ideal_or_exhortation 並於 scope.conditions_zh 標示條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改：類型改為 ideal_or_exhortation、立場 require 改為 recommend，principle 改寫為「此需要以此施捨救助」；known_issues_zh 註明「we have to」處於列舉施捨種類的語境，義務範圍見第 5 節（有餘裕或極端急需才是誡命，其餘屬勸諭）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本條依第 2 節列舉施捨種類（\"we have to feed the hungry\" 等）標為 action_obligation／require；但同題第 5 節明說施捨只在有餘裕或對方極端急需時才是誡命，其餘屬勸諭。僅列舉種類，讀者易誤解為無條件義務。",
+     "suggestion_zh": "在 known_issues_zh 註明「此處為施捨種類的列舉，義務範圍見 q032.a05」，或把類型改為 recommendation／ideal_or_exhortation 並於 scope.conditions_zh 標示條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改：類型改為 ideal_or_exhortation、立場 require 改為 recommend，principle 改寫為「此需要以此施捨救助」；known_issues_zh 註明「we have to」處於列舉施捨種類的語境，義務範圍見第 5 節（有餘裕或極端急需才是誡命，其餘屬勸諭）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本條依第 2 節列舉施捨種類（\"we have to feed the hungry\" 等）標為 action_obligation／require；但同題第 5 節明說施捨只在有餘裕或對方極端急需時才是誡命，其餘屬勸諭。僅列舉種類，讀者易誤解為無條件義務。",
+     "suggestion_zh": "在 known_issues_zh 註明「此處為施捨種類的列舉，義務範圍見 q032.a05」，或把類型改為 recommendation／ideal_or_exhortation 並於 scope.conditions_zh 標示條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改：類型改為 ideal_or_exhortation、立場 require 改為 recommend，principle 改寫為「此需要以此施捨救助」；known_issues_zh 註明「we have to」處於列舉施捨種類的語境，義務範圍見第 5 節（有餘裕或極端急需才是誡命，其餘屬勸諭）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本條依第 2 節列舉施捨種類（\"we have to feed the hungry\" 等）標為 action_obligation／require；但同題第 5 節明說施捨只在有餘裕或對方極端急需時才是誡命，其餘屬勸諭。僅列舉種類，讀者易誤解為無條件義務。",
+     "suggestion_zh": "在 known_issues_zh 註明「此處為施捨種類的列舉，義務範圍見 q032.a05」，或把類型改為 recommendation／ideal_or_exhortation 並於 scope.conditions_zh 標示條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改：類型改為 ideal_or_exhortation、立場 require 改為 recommend，principle 改寫為「此需要以此施捨救助」；known_issues_zh 註明「we have to」處於列舉施捨種類的語境，義務範圍見第 5 節（有餘裕或極端急需才是誡命，其餘屬勸諭）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本條依第 2 節列舉施捨種類（\"we have to feed the hungry\" 等）標為 action_obligation／require；但同題第 5 節明說施捨只在有餘裕或對方極端急需時才是誡命，其餘屬勸諭。僅列舉種類，讀者易誤解為無條件義務。",
+     "suggestion_zh": "在 known_issues_zh 註明「此處為施捨種類的列舉，義務範圍見 q032.a05」，或把類型改為 recommendation／ideal_or_exhortation 並於 scope.conditions_zh 標示條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已改：類型改為 ideal_or_exhortation、立場 require 改為 recommend，principle 改寫為「此需要以此施捨救助」；known_issues_zh 註明「we have to」處於列舉施捨種類的語境，義務範圍見第 5 節（有餘裕或極端急需才是誡命，其餘屬勸諭）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a02.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「補足此缺陷屬於施捨的一部分」（it is a part of almsgiving to supply this defect by instruction），並要求顧及人、地、時；未說每個人「應」教導所有無知者。「應以教導補足」寫成義務偏強。",
+     "suggestion_zh": "改述為「以教導補足他人應知而不知之事，屬於施捨的一種」，類型改為 virtue_or_character 或 ideal_or_exhortation，stance 改 praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：答覆四只說應知之事的無知是缺陷、以教導補足屬於施捨，並未肯定反論的普遍教導義務。改為 virtue_or_character、knowledge.teaching praise，principle 照原文改寫，known_issues_zh 註明回應的反論。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "第二條理由「施捨的功德取決於受助者意願的合理滿足」出自答覆三（針對「身體施捨較受歡迎」的反對），並非支持「靈性施捨優先」的論證，而是另一個關於功德的原則。",
+     "suggestion_zh": "移出 justifications，另立一筆（施捨之功德取決於受助者合理的意願）或寫入 known_issues_zh。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不移出：此句是答覆反論三（身體施捨有時更受歡迎，故較可取），用意在維護靈性施捨優先，屬於支持本主張的論證。但原陳述讀來像獨立原則，已改寫為「答覆反論三：……〔因此受助者的偏好不能推翻靈性施捨的優先〕」，補足的推論以〔〕標出。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時含兩個方向：施捨身分所需之物是善的勸諭（recommend），以及「不應捨棄到無法合乎身分生活」（inordinate，即不宜）。stances 只有 recommend，漏了後半的 discourage 方向。",
+     "suggestion_zh": "拆成兩筆（勸諭 vs. 不宜過度捨棄），或在 stances 加上 generosity.giving:discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：a06.b 只保留「從身分所需中施捨是善的勸諭」（recommend）；「捨到不足以合乎身分生活是失序的」連同理由「no man ought to live unbecomingly」與三項例外移到新主張 a06.c（generosity.giving discourage）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "答覆二說明施捨賣聖職所得是可以的，理由是「這些財物不屬於付款者，他反倒該失去它們」（not due to him who paid, indeed he deserves to lose them）。此理由原文有，抽取未記。",
+     "suggestion_zh": "加入 justification：付款者無權取回，且理應喪失。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補入答覆二的理由：買賣聖職所得不是付款者應得的，他反倒理應失去它們（kind other）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是「不應把罪人當作罪人來幫助（即鼓勵他犯罪），而應當作人來幫助（支持其本性）」，談的是救助的方式；並未說有義務救助罪人。標 action_obligation／generosity.helping:require 偏強，也缺少「不得鼓勵犯罪」的禁止面。",
+     "suggestion_zh": "改為 permission 或 recommendation，並在 principle 清楚區分可救助其人性需要與不可助長其犯罪；視需要加一個 prohibit 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文說明救助罪人的方式，未說有救助罪人的義務。改為 permission、generosity.helping permit；principle 區分「就其為人扶持本性」與「不可就其為罪人而助長犯罪」，後者寫入 exceptions。清單沒有「助長他人犯罪」的貼切概念，不另加 prohibit 立場，於 known_issues_zh 註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q032.a10.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances|strength",
+     "severity": "minor",
+     "problem_zh": "原文只說施捨「不是為了使他過安逸日子，而是為了解除需要」並要求斟酌，沒有給出強度；標 moderate 與 action_obligation 是抽取者的感覺；generosity.motive 也只勉強貼合。",
+     "suggestion_zh": "strength 改 unspecified；claim_type 可改 recommendation，stances 改用 generosity.giving。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度改為 unspecified（原文沒有說明分量）。類型保留 action_obligation，因為原文寫 we must bring discretion，不是非強制的建議。generosity.motive 與 generosity.giving 的取捨要斟酌，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q033.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances|strength",
+     "severity": "minor",
+     "problem_zh": "「德行行為須合乎應有情境」是一般性論述，self.core_virtue 非原文直接談到的概念；strength=strong 沒有文本依據。",
+     "suggestion_zh": "strength 改 unspecified；概念改用 proposed 標籤或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified，note 註明是否違反誡命取決於情境。依 ▸ 邊界說明，self.core_virtue 不適用，改用與 a02.a 相同的 proposed:誡命的約束方式（define），類型隨之改為 constitutive_rule，消除類型與立場不一致的 WARN。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q033.a02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆混了兩個原則（對一般鄰人的幫助不必尋人；勸誡不得窺探他人）；「否則成為他人生活的密探」這個理由只在引文出現，未列入 justifications。",
+     "suggestion_zh": "拆成兩筆，並把窺探的理由放進 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立，已拆成兩筆。a02.g 只留「對一般鄰人當行的善不必尋人施予，修道人不必離開修院」，並補上奧斯定「當作機緣」的理由。勸誡只指正所見、不窺探他人的部分另立 a02.h，「否則成為密探，違反箴言 24:19」列入 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q033.a07.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "中文「為使對方脫罪，仍可須公開揭發」語句不通；原文是主要求我們公開揭發，使其良心脫罪，即使喪失名譽，語氣比『可』強。",
+     "suggestion_zh": "改寫為『為使其良心脫罪，應公開揭發，即使他因此失去名譽』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外改寫為「良心應優先於名譽，所以主願我們〔在需要時〕公開揭發弟兄，使他的良心脫離罪，即使他因此失去名譽」，去掉不通的「仍可須」，語氣依原文 Our Lord wished that we should。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q033.a07.p03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "conditions_zh 寫「未先私勸而公布」，原文只說「以這種方式公布」損及名譽即違反主的誡命；『未先私勸』是由上下文補入。",
+     "suggestion_zh": "scope 改為『公布的過失足以損害弟兄名譽時』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "conditions_zh 改為「修會集會中所公布的過失足以損害弟兄名譽時」，原則改寫成「以這種方式公布」。in this manner 承接第四反論中未先私勸就公布的做法，這層關係移到 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q033.a07.p03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.secrets 與 justice.courts 的 define 立場是推廣；原文談的是長上對隱密事的命令權限。",
+     "suggestion_zh": "只留最貼切的一個，或用 proposed。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。speech.secrets（secret things、hidden matters）與 justice.courts（judge、bind a man under oath）都有字面依據，取捨要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只說「並非全部禁止，禁止的是失序、危險而以殺戮或劫掠告終者」，沒有給罪責分量；strong 是抽取者的感覺。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文只說失序、危險而以殺戮或劫掠告終的演練被禁止，沒有給分量；strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "同段答辯三明說神職被禁止持武器「並非因為那是罪，而是因為這職業不合其身分」，主張寫「不得」「不相容」卻未說明此非罪的區分，讀者可能誤讀為作戰本身有罪。",
+     "suggestion_zh": "於 known_issues_zh 補一句該區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。在 known_issues_zh 補記答辯三「not as though it were a sin」與答辯四的區分：禁止是就神職職分而言，不表示作戰本身有罪。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "war.just_cause require 並非本句直接談的概念（句子談神職的責任），屬概念對應過度。",
+     "suggestion_zh": "移除 war.just_cause，或改以 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原文確有「engage in just wars」，war.just_cause 是否過度需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "此句是作者引人間法律作職務分工的類比，非作者自己提出的規範；strength strong 無文本依據。",
+     "suggestion_zh": "strength 改 unspecified，或視為說明例而併入 a02.f。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。這是作者舉人間法律為例，沒有給分量；strength 改為 unspecified。不併入 a02.f，因對象（士兵）與 a02.f（神職）不同，known_issues_zh 已說明只是舉例。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a02.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.vows require 過度：原文並未要求人發願，只說已發願者受更大之善約束。",
+     "suggestion_zh": "移除 worship.vows require，或改為 vows 的 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文沒有要求人發願，只說已發願者受更大的善約束；刪去 worship.vows require，保留 sexuality.marital_relations condemn。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文明說「always unlawful」，沒有例外，strong 低估了文本給的分量。",
+     "suggestion_zh": "strength 可改 absolute。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文「this is always unlawful」明說無例外；strength 改為 absolute，note_zh 註明原文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "同 a03.a：原文「always unlawful」，違背承諾欺敵無例外。",
+     "suggestion_zh": "strength 可改 absolute。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。同 a03.a，違背承諾欺敵「always unlawful」；strength 改為 absolute。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "principle 寫「應向敵人隱藏」帶義務語氣，但 claim_type 是 permission；原文只說計畫應隱藏，伏擊則「可合法採用」，兩者混在一筆。",
+     "suggestion_zh": "principle 改為「可隱藏作戰意圖，此種伏擊在正義戰爭中合法」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。本節結論是伏擊可合法採用；「作戰計畫更應向敵人隱藏」是由聖道須隱藏推出的前提，移入 justifications（並補上「不能稱為欺騙、不違反正義」一句）。principle 只寫允許，speech.secrets 隨之由 require 改為 permit。未照建議把「ought」改寫成「可」，以免改動原文語氣。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q040.a03.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.intention condemn 與句意不符：原文是說要求他人對自己無所隱瞞是意志失序，並非論行為意圖。",
+     "suggestion_zh": "改用更貼切概念或 proposed:意志失序。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（mind.intention 是否貼切、應換成 speech.secrets 或 proposed 概念需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q057.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「依自然相等應歸還」是定性說明，原文沒有給義務分量；strong 無依據，「原則上須歸還」也略強於原文（『若人性總是正直則總須遵守』）。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文只說歸還合於自然相等、「若人性總是正直」才須一律遵守；strength 改為 unspecified，標題改為「歸還寄存物合於自然相等」，principle 改得貼近原文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q058.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「審判者與臣民」的分工是答辯中對正義如何由不同人實行的說明，並非談審判與司法程序；justice.courts 對應偏窄。",
+     "suggestion_zh": "改用 justice.fairness 或少放概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：答第五異議談審判者與臣民各以何種方式給人應得者，不是審判程序；立場改為 justice.fairness define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q058.a01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「如同愛神包含愛鄰人」是類比，原文用來回應異議，並非說明為何事奉神包含給人應得者的理由。",
+     "suggestion_zh": "改寫入 known_issues_zh 或標明為類比。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原文以「just as… so too」作類比論證，理由類型本來就是 analogy，保留；但原理由重述了結論，改為只寫類比前提（愛神包含愛鄰人），並在 known_issues_zh 註明是答第六異議。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q058.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆混合兩個論點（答異議1的自願盡義務為德行、答異議2的強迫與必要之別）；stances 的 mind.intention 對應偏鬆。",
+     "suggestion_zh": "可拆為兩筆，或去掉 mind.intention。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不拆：兩個答辯都回應「做應做之事是否為德行、有無功德」，屬同一原則；改寫原則，強迫排除功德移入 exceptions，自願移入 conditions。mind.intention 確實偏鬆，改為 justice.fairness praise（異議明說這是正義的行為）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q058.a08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此句是奧古斯丁的界定，阿奎那引用以說明樞德的一般意義；主張歸屬未標明引自奧古斯丁。",
+     "suggestion_zh": "在 known_issues_zh 或 speaker_zh 註明引奧古斯丁。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "known_issues_zh 原已註明採奧古斯丁之說；另把 speaker_zh 改為「多瑪斯・阿奎那（引奧古斯丁 Augustine）」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q058.a09.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「偷取他人財物應受阻止」比原文強；原文只說正義與慷慨各從不同角度「hinders」偷盜，是在分辨哪個德性處理偷盜的哪一面。claim_type 為 action_prohibition 偏強。",
+     "suggestion_zh": "改述為「正義使人不偷盜，因偷盜違反外在事物應有的相等」，類型改 virtue_or_character。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文只說正義與慷慨各從一面「hinders」偷盜，旨在區分德性分工。類型改 virtue_or_character，立場改 property.theft condemn，原則改為「正義使人不偷取他人財物」，理由分寫兩個角度。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q059.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本主張區分習性與偶發行為，屬描述性界定；以 justice.fairness condemn 標示偏強。",
+     "suggestion_zh": "改用 define，或加入 justice.responsibility 之類概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本節界定何謂不義者（出於選擇的習性），並非譴責；立場改為 justice.responsibility define 與 justice.fairness define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q060.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 是概念邊界較偏佛教正見的概念，與「對神聖之事應相信而不評斷」不貼切。",
+     "suggestion_zh": "改用 proposed 概念（如對神聖之事的信從）或 faith 領域概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "概念清單沒有 faith 領域；knowledge.right_view 定義為「正見與正確的信念」，並非佛教專用，且 worship.devotion 的邊界說明明確把勸人生信、去疑導向 knowledge.right_view。維持原概念。"
+     }
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此為阿奎那引希拉里（Hilary）對「不要判斷」的另一讀法，說話者應標明或在 speaker_zh 註記。",
+     "suggestion_zh": "speaker_zh 寫「阿奎那（引希拉里）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為「多瑪斯・阿奎那（引希拉里 Hilary）」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q060.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此為金口若望（Chrysostom）的讀法，阿奎那以「or again」列出；說話者歸屬未標明。",
+     "suggestion_zh": "speaker_zh 寫「阿奎那（引金口若望）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為「多瑪斯・阿奎那（引金口若望 Chrysostom）」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q060.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把「憑微兆斷定他人惡為大罪」與「難免猜疑時仍須約束判斷、不形成固定斷見」兩個規範合為一筆。",
+     "suggestion_zh": "可拆為兩筆，或把後者移到 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "註解「約束判斷、不形成固定意見」是阿奎那以「Hence」引來支持第二級猜疑為大罪的同一規範，不是另一規範；故不拆分，從 principle 移出，改為 appeal_to_authority 理由並附引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q060.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「人的行為可有適合其事項的確定性」出自對反論一的答覆，是說明確定性可達成，並非為何不可憑猜疑定罪的理由；另 Reply 3 說明須外在表現時才直接屬不義，條件未寫入。",
+     "suggestion_zh": "移除或改寫為 known_issues_zh；把 Reply 3 的條件補入 scope.conditions_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除出自答反論一的假理由，改寫入 known_issues_zh；把答反論三「猜疑的判斷表現於外在行為時直接屬於不義、為大罪」補入 scope.conditions_zh。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q060.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.inquiry 與「判斷事物時力求符合實況」不甚貼切（談的是判斷合於事實，非探究）。",
+     "suggestion_zh": "改用更貼切概念（如 speech.truthfulness 相關或 proposed）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "knowledge.inquiry 是「求真與探究」，本主張要人使判斷合於事物實況，理由是「真是理智的善」，正是求真；建議的 speech.truthfulness 只涉言語，與判斷無關。維持原概念。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q060.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此句是阿奎那引安博（Ambrose）的話，說話者歸屬未標明。",
+     "suggestion_zh": "speaker_zh 寫「阿奎那（引安博）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speaker_zh 改為「多瑪斯・阿奎那（引安博 Ambrose）」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q061.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 moderate，但文本沒有給出分量（只是 ought 與類比於私人施予的讚責）。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只有 ought 與類比，沒有分量線索；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q061.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.hierarchy define 以及 property.wealth_use define 對應偏寬；原文談的是依地位按比例分配，不是談階層制度或財富使用。",
+     "suggestion_zh": "保留 justice.fairness，其餘刪除或改用較貼切概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原文有 position／wealth 等字面，刪改需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q061.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「毆打君主比毆打私人更大侵害」出自 Reply Obj. 3，說明身分如何影響事物大小，並非『須等量償還』的理由，屬假理由。",
+     "suggestion_zh": "移除此理由，改寫入 scope.conditions_zh（已有）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：君主之例說明身分如何影響事物大小，不是等量償還的理由。已移除，引文移入 scope 支持；改列原文以 Hence 連結的理由（交換是因收受他人之物而支付）。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 無文本分量依據（僅 'necessary to equalize'）。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "necessary 是論證上的必然，不是分量；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q061.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength strong 無文本分量依據。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只描述以數倍賠償處罰，未給分量；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q061.a04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength strong 無文本分量依據。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說須按比例衡量（necessary），未給分量；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q062.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "答覆反論三只說「分配者作補償……屬交換正義」，是在說明這類補償算交換正義，並非另下「應補足」的義務；「應」比原文強。",
+     "suggestion_zh": "改成描述性或界定性的說法（分配不足的補償因以物對物，屬交換正義），claim_type／stance 改為 define 之類，或降低強度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "答覆反論三只是把分配不足的補償歸入交換正義，並沒有規定義務。已改為 virtue_or_character／property.restitution define，強度改為 unspecified，原則改寫成歸類說明，並在 known_issues 註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q062.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.lying prohibit 的依據只是「without telling an untruth」，是恢復名譽時的附帶限制，並非本主張在談禁止說謊；反而未選更貼近的毀謗（speech.slander）類概念。",
+     "suggestion_zh": "移除 speech.lying，或改選 speech.slander／social.reputation 相關概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「without telling an untruth」只是恢復名譽時的附帶限制，已移除 speech.lying；保留 property.restitution 與 social.reputation。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q062.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只說「可藉表示敬重消除其影響」，是針對「無法歸還」反論的答覆，說明可行性；標成 recommendation／recommend 把可能性寫成建議，類型與立場不精確。",
+     "suggestion_zh": "claim_type 改為較中性者（例如視為得救所需補償的一種方式），或保留並於 known_issues 註明；stance 不宜用 recommend 若無建議語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "答覆反論三只說明可以藉敬重消除受辱的效果，用來回應「無從歸還」，沒有建議語氣。已改為 virtue_or_character／property.restitution define，刪去 relationships.respect recommend，原則中註明是答覆反論。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q062.a05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.ownership require 是從「不可用屬於他人的財物報恩」推得，概念略偏；主張主體是救助父母與報恩的次序及財源。",
+     "suggestion_zh": "可去掉 property.ownership 或改用更貼近的概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "property.ownership 偏離主張重點，已移除；保留 family.filial_piety 與 relationships.gratitude。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q062.a06.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合了兩個獨立點：須向神告罪（告解）與可透過司鐸歸還財物。",
+     "suggestion_zh": "可拆為兩筆，或保留但說明為同一答覆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "告解義務（require）與經司鐸歸還（permit）的方向不同，已拆成兩筆：a06.e 改為 permission，只談可以經聽告解的司鐸歸還；告解義務另立 a06.g。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.pr.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:徇私偏袒，但本批沒有 concept_proposals 說明（若概念清單已有對應概念應改用）。",
+     "suggestion_zh": "補 concept_proposals 或改用現有概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "意見前提不成立：本主張與其他用 proposed:徇私偏袒 的主張都已附 concept_proposals。是否改併入 relationships.impartiality 或 justice.fairness 需要斟酌，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 是依『更重的罪』推得，文本未給分量標籤。",
+     "suggestion_zh": "改 unspecified 或於 note 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「more grievous sin」只是與世俗分配比較，未給絕對分量；strength 改 unspecified，native_label 用 sin，note_zh 說明比較級。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "譯文用 'necessary'，但 strong 是否為傳統自己給的分量未明；justification（公益使較不聖潔者有時更有助益）其實支持『可偏離最優』，與『須擇較優』的主張不完全對應。",
+     "suggestion_zh": "strength 改 unspecified；調整理由；stance community.religious_community 套用偏寬，可移除。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "理由確實不對應：改為釋疑三「捨較勝任者須有與職位相關的理由，否則即徇私偏袒」的論證，公益理由移到新主張 a02.f；移除 community.religious_community。strength 保留 strong：原文說 it is necessary（就良心而言必須），是明確約束；native_label 改 null，並在 note_zh 說明依據。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.a02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.marriage permit 概念對應偏寬，主張談的是特許核發的優先，不是婚姻本身。",
+     "suggestion_zh": "改用較貼切概念或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文說的是較容易核發特許「不構成徇私偏袒」，不是允許婚姻本身；立場改為 proposed:徇私偏袒 exempt，並附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據；原文為 'should be honored'。另 filial_piety 只涵蓋父母，不含主人。",
+     "suggestion_zh": "strength 改 unspecified；stance 酌減。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "strength 改 unspecified（原文只有 should be honored）。family.filial_piety 保留：原文明說 parents should be honored；主人的部分由 social.deference 涵蓋。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，原文只有 should be honored。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q063.a03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，原文只有 ought to be honored；note_zh 註明僅因財富而敬重稱為 sin，未說輕重。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是在回答「殺牛是否算殺生罪」，結論是罪在侵害他人財物；以 virtue_or_character 不貼切。",
+     "suggestion_zh": "改為 action_prohibition（不可侵害他人財物），或維持並於 known_issues_zh 說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不改為 action_prohibition：原文是在判定殺他人之牛屬於哪一種罪（偷竊或搶奪，不是殺人），只說它是罪，沒有另外提出禁令；依 4.1 第 4 點維持 virtue_or_character＋condemn。採驗證者的第二選項，在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[1]",
+     "severity": "minor",
+     "problem_zh": "Reply Obj. 2 只說人間司法「allows time for repentance」，是描述上帝與人間司法的做法；寫成「應給予」語氣偏強。",
+     "suggestion_zh": "改為「人間司法對未嚴重傷害他人者，容許其有悔改時間」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "exceptions[1] 改為「人間司法依其能力效法上帝……容許他們有悔改的時間」，照原文 allows 的描述語氣，並補引 This also does human justice imitate。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 並非文本給的分量；文本只說 unlawful／不合宜（becomes not）。",
+     "suggestion_zh": "改為 unspecified，或在 note_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified；note_zh 註明原文只說 unlawful，並以「不合宜」（becomes not）和作新約合宜僕役為理由，沒有標示罪的輕重。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[3]",
+     "severity": "minor",
+     "problem_zh": "「不能為求善或避惡而作惡」（Rom. 3:8）是原則而非後果，與「失去悔改時間」混成同一筆 appeal_to_consequence。",
+     "suggestion_zh": "拆成兩筆理由：後果（失去悔改時間）與原則（不可行惡以致善）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原 justifications[3] 拆成兩筆：罪後自殺失去悔改時間（appeal_to_consequence），以及「不可行惡以致善」（羅馬書 3:8，rational_principle，針對怕將來同意犯罪而自殺的情形）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a06.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "一筆同時含「不應服從」與「無明顯不義則不犯」，且 justice.courts require 與 capital_punishment prohibit 的方向不貼切（原文談的是執行者是否該服從）。",
+     "suggestion_zh": "把「無明顯不義則不犯」留在 exceptions；stances 以 capital_punishment 為主，去掉 justice.courts。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只寫「判決含不可諒解錯誤時不應服從」，「無明顯不義則不犯」只留在 exceptions；stances 去掉 justice.courts，只留 justice.capital_punishment prohibit；另補原文給的理由（否則處決殉道者的人也可得辯解），標題改用原文的「不可諒解的錯誤」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "Reply Obj. 3 說的是神職人員自衛致死會有 irregularity，卻放進適用於所有人的自衛許可主張，且 scope 未提神職人員。",
+     "suggestion_zh": "移到 a04 相關主張或另立神職人員一筆，或在 scope 註明此後果僅對神職人員。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "不適格（irregularity）後果明確限定為神職人員，並改正「不一定有罪」為原文的「此行為本身無罪」（though sinless），補引法官之例；scope.addressees_zh 與 known_issues_zh 註明此後果只對神職人員。因為它是 Aquinas 對自衛許可所加的神職限定，留在本主張而不另立。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.self_defense 標 prohibit 方向誤導：原文禁的是自衛中「意圖殺人」，並未禁止自衛（a07.a 即許可適度自衛）。",
+     "suggestion_zh": "去掉 life.self_defense prohibit，只留 life.killing_humans prohibit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "去掉 life.self_defense prohibit：原文禁的是自衛中意圖殺人，不是自衛本身；只留 life.killing_humans prohibit。"
+     }
+    },
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "公共權力者的例外同時寫進 principle 與 exceptions，重複。",
+     "suggestion_zh": "principle 只寫禁止，例外只放 exceptions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為只寫「自衛時不可意圖殺死對方」，引文截到 in self-defense；公共權力者的例外只放 exceptions（scope 的引文也一併截短）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 非文本給的分量，原文僅說此處所禁的防衛是出於報復之怨。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified：原文只說經文所禁的是出於報復之怨的防衛，沒有給分量。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q064.a08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 非文本給的分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified，與 a08.a 一致；note_zh 註明原文說毆打孕婦是 unlawful、致死不能免於殺人罪責，但沒有直接標示罪的等級。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q065.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「整個人的生命不以人所擁有的某物為目的」是 Reply Obj. 2 用來區分「奪命」與「截肢」誰有權的理由，掛在「公共權力得處死」上略有錯位。",
+     "suggestion_zh": "改述為「為何私人不得奪命」的理由，或註明其對照截肢的語境。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：Reply Obj. 2 的「生命不以屬人之物為目的」是用來區分奪命與截肢權限的。理由改述為「因此取人性命不屬私人、只屬受託促進公益的公共權力；截肢則可為個人之益」，補引對照句並加 note_zh 說明所支持的部分。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原則同時包含「私人無權取人性命」，但立場只標 permit。",
+     "suggestion_zh": "可補 life.killing_humans prohibit（對私人），或於 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文「in no case does it pertain to a person to take anyone's life, except to the public authority」字面成立，補 life.killing_humans prohibit；population 補 all_people（私人），標題改為「取人性命之權只屬公共權力」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q065.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「慾望更迫切」是金口若望所說，與 justifications[1] 引文重疊，且屬所引權威之說，非阿奎那自己的後果主張。",
+     "suggestion_zh": "在 known_issues_zh 註明為金口若望之說，並避免與理由重複。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "在 known_issues_zh 註明此後果與 justifications[1] 都出自所引金口若望。不刪後果：「Nor is lust tamed thereby… more importunate」與理由所引「temptation is curbed… by curbing one's thoughts」是不同句子、不同內容，沒有重複；它確是金口若望對自殘後果的陳述，阿奎那引來支持結論。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q065.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.mean 並非文本直接談到的概念；原文談的是對奴隸威嚇的節制（moderation of correction），套用 self.mean 偏牽強。",
+     "suggestion_zh": "改用更貼切的概念，或少放並以 proposed: 標示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文說的是管教（懲罰）的節制（moderation of correction），不是中道德性本身；依 self.mean 的邊界說明改為 justice.punishment require（刑罰的尺度）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q065.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "Reply Obj. 3 的「監禁同時阻礙善行」說明的是為何只有一般性處置他人行動者才可監禁，是範圍理由；且 justifications[0]（Reply 1）說明的是為何罪人可被監禁，即例外的理由，而非禁止本身的理由。",
+     "suggestion_zh": "把兩條理由改掛在例外或 scope 上，或在說明中標清所支持的部分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：Reply 1 的理由移入 exceptions（說明罪人何以可被監禁），Reply 3 的理由移入 scope 的 support（說明監禁權何以限於有權一般處置他人者）；禁止本身的理由改用正解中身體之善的三分（監禁妨害肢體的活動與使用）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q065.a04.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說通姦「違反正義也違反貞潔」並說明將於論節制時討論，是分類性提及；標 condemn 與 virtue_or_character 偏強。",
+     "suggestion_zh": "降為描述性或 note，或移除該筆，改於 a04.c 的 known_issues_zh 註記。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：這句是分類性的順帶提及，作用是把通姦的討論移到論節制時（Q. 154, A. 8，該題在本作品範圍內，屆時另抽）。刪除 a04.d，改在 a04.c 的 known_issues_zh 註記。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q066.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文責備的是把財物視為首要屬於自己、忘了領受自上帝的態度，並非責備財產權本身；property.ownership condemn 容易被讀成反對私有。",
+     "suggestion_zh": "改選更貼近的概念（如 property.wealth_use），或用 proposed 概念，並避免 condemn 對象落在所有權。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文責備的是「視財物為首要屬於自己、忘了領受自上帝」的態度；清單中沒有一眼就貼切的替代概念（wealth_use 談使用，原文談的是歸屬的看法），需斟酌，暫不改。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q066.a05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張談的是暗中取回寄存物（Reply Obj. 3）；property.ownership condemn 會讓人誤以為在譴責財產權。",
+     "suggestion_zh": "改為 property.theft（或 property.restitution）為主，去掉 ownership condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "property.ownership condemn 改為 property.theft condemn（保留 restitution require）。本節反論三把暗中取回自己被保管的財物列為偷盜，釋疑判其為罪；並加一句 known_issues 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q066.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文（Reply Obj. 2）是在說明現世死刑只用於不可補救傷害或可怖惡性之罪，是限制性的說明；歸為 permission 加 permit 偏弱地表達了這個限制。",
+     "suggestion_zh": "可在 principle 或 known_issues 強調這是限制尺度（only for），或改以 justice.punishment 搭配。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依驗證者建議的第一種做法：標題改為「死刑只限於不可補救之害等罪」，原則改寫突出 only for，known_issues 說明 permission／permit 只表示所列情形下可處死、重點在限制。清單沒有「限制」立場，故類型維持 permission。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q066.a07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此主張的核心是極急需要下取用他人財物不算偷盜、並可救助近人；僅標 property.ownership permit 沒有抓到「不屬偷盜」與「救助生命」的重點。",
+     "suggestion_zh": "加入 property.theft（exempt）或 life.saving_life，替換 ownership。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文 nor is this properly speaking theft or robbery，立場改為 property.theft exempt，移除 property.ownership permit。未加 life.saving_life：原文只談以他人財物補救急需，沒有談救命的義務。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q066.a08.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 'unbelievers' 譯作「異教徒」略窄，且帶有後世含義；原文的依據是他們依世俗君主法律須沒收其財物。",
+     "suggestion_zh": "改為「不信者（unbelievers）」並保留英文原詞。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「異教徒」改為「不信者（unbelievers）」，標題、原則、條件與 known_issues 一併更正；原則補上 in so far as 的限定。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q068.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則句寫「以虛假罪名控告他人就是這類罪過」，但釋疑 1 明說：不實控告若非出於惡意（輕率、無可歸責的錯誤）不算誣告。主張句未帶出此限定，僅靠 known_issues 補救。",
+     "suggestion_zh": "在 principle 加上「出於惡意」，或註明誣告（calumny）指惡意的不實控告。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。釋疑 1 明說非出於惡意的不實控告不算誣告；原則改為「以虛假罪名控告即誣告；只有出於惡意才算」，並加引該句。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q068.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「只有出於惡意作不實控告，才是誣告」是定義或定性，不是『為什麼法官應辨別』的理由（extract-guide 4.1 第 2 點）。",
+     "suggestion_zh": "移入 principle 或 known_issues_zh；理由欄可留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。「只有出於惡意才是誣告」是定義，依 4.1 第 2 點移入 principle（附引文），justifications 改為空陣列。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q068.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "正文前提是控告人「未能證明其控告」（fails to prove），釋疑 1 才把它收窄為虛假且非出於無知的情形；scope 只寫「控告不實時」，與原文的『未能證實』有出入。另外 Ex 21:24「以眼還眼」是原文明給的理由，未列入 justifications。",
+     "suggestion_zh": "scope 改寫為未能證實其控告、且非出於無知或可諒解的錯誤；justifications 補上『正義的均等要求人承受自己意圖加於他人的傷害（出 21:24）』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。題目與反論以「未能證實其控告」為條件；標題、原則與 scope 改依此表述，非出於加害之心的不實控告仍列在 exceptions。另補一筆 appeal_to_authority 理由：原文所引出 21:24「以眼還眼，以牙還牙」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q069.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文說「never lawful to make a false declaration」，為無例外的說法；標 strong 偏低，可考慮 absolute 或在 note_zh 說明。",
+     "suggestion_zh": "strength 改依文本的『never』表述，或加 note_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文「it is never lawful to make a false declaration」是無例外的表述，strength 改為 absolute，加引該句，並在 note_zh 說明欺詐被視為具謊言效力、隱去應陳述的真相原文只說 unlawful。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q069.a02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "courage.martyrdom 的邊界較窄；本段說的是被告不肯為逃死刑而犯罪（如賄賂、謊言），並非為信仰殉道。",
+     "suggestion_zh": "改用 proposed 概念，或移除該立場。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改。courage.martyrdom 的定義是「殉道與舍生取義：為義或信仰捨命」，不限於為信仰殉道；原文「unwilling to commit a sin in order to escape from the death of the body」正是寧死不為惡、捨生取義，與 extract-guide 所舉「舍生取義→courage.martyrdom」同類。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同一筆合併「受上級依正義命令須作證」與「涉及定罪事項除非受上級正當約束否則不必作證」兩個原則。",
+     "suggestion_zh": "可拆成兩筆，或把後者移入 exceptions。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆分：本筆只留「受上級依正義秩序要求時須作證」，例外保留秘密事項；「涉及定罪的事項非受正當強制不必作證」及其理由另立 q070.a01.g。原理由移走後，改列正論中奧古斯丁「隱瞞真相者與說謊者都有罪」為理由。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文除「靜默即同意」的注解外，另引詩81:4、箴24:11作為理由，抽取只列了其中一項。",
+     "suggestion_zh": "補列詩篇與箴言的引用為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補列詩 81:4、箴 24:11 為 divine_command 理由，並把羅 1:32 與「靜默即同意」的注解合為一項理由。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文還提出「神法與人法皆合理確立」及「三為完全數／三位一體」的理由，未列入。",
+     "suggestion_zh": "補上神法與人法的確立與三的象徵性理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補三項理由：神法與人法都規定採信數名證人（附申 17:6）；兩名證人加控告人構成三重擔保；三是完全數（傳 4:12、奧古斯丁的三位一體說）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只說法官「ought to be more inclined to acquit」，沒有分量線索。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說 ought、should，沒有分量線索；strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據；此處是讓法官自行斟酌。",
+     "suggestion_zh": "改為 unspecified 或 weak。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "這是讓法官自行斟酌的指引，strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a02.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "阿奎那在釋疑中是說明該法令的理由，「認可」稍強；且數字清單與理由同筆較冗長。",
+     "suggestion_zh": "改為「作者說明羅馬教會職員定罪所需證人較多的規定及其理由」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為作者「說明」法令特別針對羅馬教會職員，並提出三項理由，不再寫「認可」；數目清單移入 known_issues_zh；標題相應調整。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim",
+     "severity": "minor",
+     "problem_zh": "此筆實為 q070.a02.f 第一項理由的重述，屬重複拆分；strength strong 與 community.religious_community 概念皆勉強。",
+     "suggestion_zh": "刪除，或併回 f。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆只是 q070.a02.f 第一項理由的重述（理由不另立主張），已刪除；內容保留在 f 的 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據；relationships.judging（論斷他人）對應是「不輕信他人」，有些偏離。",
+     "suggestion_zh": "strength 改 unspecified，概念可保留但註明或少放。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "strength 改為 unspecified，並補約壹 4:1「不要凡靈都信」為理由。relationships.judging 保留：推定他人為善、不輕信他人，正是對他人的論斷，概念貼切。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q070.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type 用 virtue_or_character，但內容是對偽證的罪責分類與十誡禁令，應為 action_prohibition。原文引出埃20:16十誡作為禁止偽證的依據，主張未提。",
+     "suggestion_zh": "改 action_prohibition，並補十誡禁令；第二項「例外」其實仍是大罪，宜改寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文明說十誡禁止作偽證，claim_type 改為 action_prohibition、立場改 prohibit，補出 20:16 為 divine_command 理由；「不義審判中的偽證」仍因違背誓言而是大罪，不是例外，改寫進原則。記憶脆弱的例外保留。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q071.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 只標 physicians，辯護人未標；justifications 漏掉原文首句「為窮人辯護屬慈悲之事，故與其他慈悲之事同理」。",
+     "suggestion_zh": "補理由並說明對象標籤限制。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補「為窮人辯護屬慈悲之事，答案與其他慈悲之事相同」為理由；概念清單沒有辯護人標籤，population 仍只能標 physicians，已在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q071.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「必要可排除不合宜，故可辯護自己或密切相關者的案件」在原文是針對名聲不佳、不信者、重罪者（such persons）所說，對修士司鐸並未明說。",
+     "suggestion_zh": "移除或註明為一般原則的推及。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "核對原文：「可為自己或密切相關者辯護」接在名聲不佳者等人之後。第一項例外改為原文的一般原則（不合宜者並非完全被禁止，必要可以排除不合宜），並在 known_issues_zh 註明具體條款是否及於修士、司鐸，原文沒有明說。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q071.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「自己輕視正義者不宜為他人辯護」只針對靈魂缺失者，不適用盲人。",
+     "suggestion_zh": "限定該理由適用對象。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由限定於靈魂方面的缺失（名聲不佳者、不信者、重罪者），並註明盲人只被說出庭不合宜，原文沒有另給理由。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q071.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「應予返還」比原文強：奧古斯丁引文是說「習慣上會要求返還」(it is customary to demand)。",
+     "suggestion_zh": "改為「依慣例會要求返還」，strength 改 moderate 或 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為「作者引奧古斯丁說，依慣例會要求返還」，不再寫「應予返還」；標題改為「惡意強索高費違反正義」；strength 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q072.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本主張是對「辱罵」的界定與分類，原文未在此處直接禁令；以 condemn 標示略強。",
+     "suggestion_zh": "改為 define，或在 known_issues_zh 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第一釋疑說辱罵者「acts unjustly against the respect due to the hearer」，condemn 有字面依據且已列為引文；依概念清單 ▸，define 只用於說明某德或某義務是什麼，界定、歸類一種惡行不是 define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q072.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文為規正而責斥的理由是類比「為矯正而打人或損人財物亦屬合法」（Reply 2），抽取未列此類比；現有理由其實是對審慎的說明。",
+     "suggestion_zh": "補上類比理由（analogy）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補上第二釋疑的類比理由（為規正而打人或損人財物是合法的，analogy），並補主與使徒稱人「無知」的先例（exemplar）；原有理由說明為何須審慎節制，保留。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q072.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "把輕微戲謔對應到 speech.harsh permit，概念不貼切（戲謔不是惡口）；且「為逗笑而不顧他人痛苦則有罪」的一面未反映在立場。",
+     "suggestion_zh": "改用較貼切概念或 proposed:戲謔，並加入對有害戲謔的 discourage／condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speech.harsh permit 改為 proposed:戲謔 permit（附 concept_proposals）；「為逗笑而不惜使被取笑者痛苦則有罪」加 speech.harsh condemn。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q072.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/strength",
+     "severity": "minor",
+     "problem_zh": "「抵制辱罵」對應 speech.admonish require 並不貼切（原文是自衛式反駁，目的是制止妄為）；strength 標 strong，原文只說 behooves。",
+     "suggestion_zh": "stance 改較貼切概念或少放；strength 改 moderate 或 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度改為 unspecified（原文只說 sometimes behooves）。概念保留 speech.admonish：原文說制止是為辱罵者的益處、使他不再重犯，且是「a duty of charity」，屬規勸指正，不是自衛。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q072.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "此為成因的描述（辱罵源於憤怒），不是禁令；以 speech.harsh condemn 標示偏強。",
+     "suggestion_zh": "stance 改 define 或略去，類型維持描述性。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（define 依清單 ▸ 不適用於歸類惡行，立場也不能為空。）"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q073.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主要是毀謗的定義與區分；condemn 立場原文在此節未直接給出。",
+     "suggestion_zh": "改為 define。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "正解說毀謗是以言語暗中傷害他人（one man injures another by words … secretly … by backbiting），condemn 有依據；依概念清單 ▸，界定一種惡行不是 define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q073.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「言語之罪較輕，因易出於失言」不是理由，而是原則內容的一部分（言語之罪在此面向較輕）。",
+     "suggestion_zh": "寫入 principle，justifications 清空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「言語之罪在這方面較輕，因易出於失言」移入 principle 並補引文；justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q073.a03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此為對毀謗影響的描述，標 condemn 偏強；claim_type other。",
+     "suggestion_zh": "stance 改 define 或略去。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q073.a03.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "concept_proposals",
+     "severity": "minor",
+     "problem_zh": "使用 proposed:褻瀆神性，但輸出檔沒有對應的 concept_proposals 說明；且本節只是歸類，非禁令。",
+     "suggestion_zh": "補 concept_proposals 或改用現有概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "抽取結果在本主張內已附 concept_proposals（褻瀆神性，domain worship），驗證者漏看；claim_type 已是 virtue_or_character 而非禁令，無需修改。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q073.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「因仇恨而喜聞毀謗或誘人毀謗者，罪不亞於毀謗者，有時更重」是獨立的原則，卻被塞進 scope.conditions_zh；另 strength 標 strong 但罪責主要是小罪。",
+     "suggestion_zh": "另立一筆主張；strength 改 moderate 並說明分級。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "誘使毀謗或因仇恨而以毀謗為樂「罪不亞於毀謗者，有時更重」移出 scope，另立 clm.aquinas-st.2-2.q073.a04.c；強度改為 moderate，native_label 註明通常為 venial、特定情況為 mortal。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q074.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主要為離間與毀謗的區分；condemn 在此節非直接給出。",
+     "suggestion_zh": "改為 define。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第三釋疑中阿奎那自己引德訓篇 28:15 說離間者「is accursed」，並說離間者使人不和，condemn 有依據；依概念清單 ▸，區分一種惡行的目的不是 define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q075.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "主張同時含小罪與死罪兩種判斷，strength 卻標 strong、native_label 為 'venial sin / mortal sin'，不是文本給的單一分量。",
+     "suggestion_zh": "改為 unspecified，或把 native_label 與 note_zh 說明分級（小罪／死罪）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆同含小罪與死罪兩級，強度改為 unspecified，native_label 與 note_zh 說明分級。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本只說不合法（unlawful），並未在此節給出「strong」的分量；死罪之說在 a03。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本節只說不合法，強度改為 unspecified，note_zh 指向第 3 節的死罪判斷。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "原文 'his guilt is deserving of being cursed' 是「配得被詛咒」，抽取寫成「是應當的」，變成義務，說得更強。",
+     "suggestion_zh": "改為「魔鬼的罪責配得被詛咒」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外與原則的「應當／應受」改為「配得被詛咒」。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "這是對 Ecclus 21:30 的解釋（罪人在此意義下被說成詛咒自己的靈魂），不是行為會發生的後果。",
+     "suggestion_zh": "移到 known_issues_zh，或改為說明性註記。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "這是對德訓篇 21:30 的解釋，不是後果；移出 claimed_consequences，改記於 known_issues_zh。"
+     }
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "主張同時含禁止（本性）與允許（罪責），單標 prohibit。",
+     "suggestion_zh": "principle 已兩者並陳，可補 permit 立場或註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主要原則是禁止，罪責部分已列為例外；不在同一概念上並列 permit，改在 known_issues_zh 註明。另將強度與 a01.a 一致改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "文本未給 strong 的分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified，native_label 記「褻瀆之罪」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "『排除於神的國』出自 sed contra 引 1 Cor 6:10，而非 respondeo 的論述；歸屬為阿奎那自己的後果主張稍強。",
+     "suggestion_zh": "在 known_issues_zh 註明此後果取自 On the contrary 的引證。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "在 known_issues_zh 註明此後果取自「反之」所引格林多前書 6:10。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "respondeo 說辱罵、挑撥、毀謗、嘲弄皆為說『過失之惡』，抽取只提毀謗；且『過失之惡比刑罰之惡更壞』的前提（justification 的關鍵）漏掉。",
+     "suggestion_zh": "補入該前提作 justification，並在 known_issues_zh 提及其他三種罪。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補入「過失之惡比刑罰之惡更壞」的前提作為 justification，並在 known_issues_zh 提及辱罵、挑撥、嘲弄。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.intention condemn 缺乏字面依據；本節是說願人暴死在意願上與殺人者無別。",
+     "suggestion_zh": "刪去 mind.intention，或換成 life.killing_humans 的相關立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去缺乏字面依據的 mind.intention condemn，保留 mind.ill_will。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q076.a04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.slander condemn：原文只說毀謗『同樣適用』受造物身分與罪責的區別，並未在此譴責毀謗。",
+     "suggestion_zh": "改為不放 speech.slander，或標為 define／rank 並於 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 speech.slander condemn，在 known_issues_zh 說明原文只說毀謗適用同樣的區別。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "正解的 sed contra 以馬太 7:12（你們願意人怎樣待你們，你們也要怎樣待人）推論「無人願意買價高於物值，故不應賣價高於物值」，這是文本給的理由，卻未列入。",
+     "suggestion_zh": "補一筆 justification（金律）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。「反之」段以馬太 7:12 推出不應高於物值出售，補一筆 reciprocity 理由，並註明出自 sed contra。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了「買賣相等」與「買方另有利益時賣方不應加價」兩個可分的原則。",
+     "suggestion_zh": "可拆開，或在 scope 說明後者是限制性條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。「買方另得之利，賣方不得加價」有自己的條件與理由，拆為 a01.g；a01.b 只留物價相等原則，並把相應理由移到 a01.g。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.wealth_acquisition（求財之道）對應偏寬；原文談的是賤買貴賣的欲求出於惡習而非本性，並提到人能以正義克服。",
+     "suggestion_zh": "可用 proposed 概念，或改選 property.fair_trade 並以 condemn 表示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。wealth_acquisition 的邊界不含貪欲；改為 property.fair_trade condemn，與 a01.b 對不等價買賣的用法一致。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a01.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.friendship require 是概念硬套：釋疑 3 是在區分交換正義與利益友誼，並非要求交友或規範友誼本身。",
+     "suggestion_zh": "移除該立場，改選 property.fair_trade。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。釋疑 3 不是規範交友；刪去 relationships.friendship。因後半句已刪（見下條），不採驗證者建議的 fair_trade，改用 relationships.gratitude require（原文談利益友誼中的回報 recompense）。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "後半句「買賣中對價應等於所買之物」與 a01.b 重複。",
+     "suggestion_zh": "刪去或與 a01.b 互指。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。刪去與 a01.b 重複的「買賣中對價應等於所買之物」，在 known_issues_zh 指向 a01.b。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併賣方詐欺與買方利用錯認兩個對象，且 Deut. 25:16「主憎惡行此事者」這個文本給的理由未列入 justifications。",
+     "suggestion_zh": "可拆為賣方、買方兩筆，並補上該理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。拆為賣方（a02.a）與買方（新增 a02.f）兩筆；a02.a 補上申命記 25:13–16（divine_command）與同段以賽亞 1:22（appeal_to_authority）兩個經文理由，並因原文 bound to restitution 加列 property.restitution require。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本句主要是限定：不必隨時助人，僅在特定情況才有。strength 標 strong 偏強，原文沒有給分量。",
+     "suggestion_zh": "strength 改 unspecified，並在 known_issues_zh 說明這是限縮條件句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。這是限縮語，原文未給分量；strength 改 unspecified，known_issues_zh 註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只說在此情況下負有告知之責，沒有給出強度分量。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立。原文只說 is so bound，未給分量；strength 改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q077.a04.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文是 should abstain，理由為「有惡的外貌」「令心遠離屬靈關懷」，未示禁止的分量；action_prohibition 與 strong 偏強。",
+     "suggestion_zh": "改 recommendation 或 ideal_or_exhortation，strength 改 moderate 或 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "強度部分成立：strength 改 unspecified。類型不改：原文說 should abstain，又以第一種交換對神職人員是 lawful 作對比，表示逐利經商對神職人員不合法，不只是厭惡或勸告，所以保留 action_prohibition／prohibit，並在 known_issues_zh 說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q078.a01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「這種增進是為了人的利益，而非神的利益」是譯文給的理由（this is for our own profit not for His），不是做了或不做會發生的後果。",
+     "suggestion_zh": "改放入 justifications，或寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「this is for our own profit not for His」是神要人增進屬靈善的理由，移到 justifications（self_interest），claimed_consequences 清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q078.a01.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張談的是出借並非處處是義務、屬勸諭，stance 用 property.usury exempt 容易讓人以為是豁免取息禁令。",
+     "suggestion_zh": "改為較貼切的概念（如 property.wealth_use）或 proposed 概念，並將立場改為 permit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "主張談出借非處處是義務，與取息豁免無關；立場改為 property.wealth_use permit，與 permission 類型一致。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q078.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle / exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "同一筆混了「可補實際損失」（許可）與「不得約定補償未得利益」（禁止，理由為不可出售尚未擁有之物）；後者被放進 exceptions，其實是限制與理由，不是例外。",
+     "suggestion_zh": "拆成許可與禁止兩筆，或把「不可出售尚未擁有之物」改放 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成兩筆：本筆只留「可約定補償實際損失」的許可；「不能以未得利潤約定補償」另立 q078.a02.k（action_prohibition），「不可出售尚未擁有之物」放其 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q078.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility 的定義是罪責歸屬；「不得誘使他人犯罪」（誘人立約取息、誘人指假神起誓）與此不貼切。",
+     "suggestion_zh": "考慮 proposed:不誘人犯罪（引人犯罪／主動絆倒），或少放此概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（清單無「引人犯罪」概念，是否新增 proposed 概念需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q078.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "中文「被動惡表」不通順，原文為 passive scandal（因對方惡意而生的被動絆倒）。",
+     "suggestion_zh": "改為「被動的絆倒（passive scandal）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改寫為「被動的惡表（passive scandal）」並說明其意：放貸者出於自己的惡意找到犯罪機會，而非出於軟弱或無知；補上對應引文。保留「惡表」，因它是天主教中文對 scandal 的常用譯名。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q078.a04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "標題為「不得…」，原文也說這樣做即成為罪的參與者（participator in his guilt），但 claim_type 用 virtue_or_character，與標題的禁止語氣不一致。",
+     "suggestion_zh": "改為 action_prohibition，或把標題改為描述性語句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說這樣做會成為罪的參與者（participator in his guilt），沒有用禁止句；保留 virtue_or_character／condemn，標題改為描述性的「存款助放貸者取息即成共犯」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q079.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「禁止性誡命設定界線」是對 transgress 一詞由身體移動而來的詞源類比，用來界定詞義，不是為何應避免越禁的理由。",
+     "suggestion_zh": "移出 justifications，併入 principle 的定性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去該理由；詞源類比（越過界線）與「禁止性誡命設定界線」併入 principle 的界定，並補引文。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張主要是界定「越禁是什麼」，stance 卻用 condemn；依規範 4.1，界定不等於譴責。",
+     "suggestion_zh": "改為 define。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原文也稱越禁為罪，condemn 與 define 皆有字面依據）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q079.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 但原文對習俗效力沒有給分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文明說可稱許的習俗「has the force of a precept」，違反它可以是罪與越禁，即有明確約束力，符合 strong 的定義；保留 strong，並在 strength.note_zh 註明依據與「未說輕重」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q079.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0] / claim_type / strength",
+     "severity": "minor",
+     "problem_zh": "原文是在說明 delictum 一詞狹義取用時有特別的嚴重性，因此需要更大補贖；理由「此種失職有其特殊的嚴重性」只是重述；以 action_obligation / strong 表達也偏強。",
+     "suggestion_zh": "justification 刪除；考慮改為描述性類型，strength 改 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去重述性的理由；strength 改為 unspecified，並在 known_issues_zh 說明本句是對 delictum 詞義的解釋。claim_type 保留 action_obligation，因原文說這種失職「demands a greater expiation」，是對補贖的要求。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q101.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文只說 \"it is fitting that his children should visit him and see to his cure\"（適宜），沒有「必須」的分量；標 strong 缺乏文本依據。",
+     "suggestion_zh": "strength 改 unspecified 或 moderate，principle 維持「適宜」的語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說「it is fitting」並歸入「service due」，沒有更明確的分量；強度改為 unspecified 並在 note_zh 註明，轉述與標題改為「適宜」的語氣。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q101.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把兩件事併成一條理由：需要而生的義務是原則本身的重述；「父母不是子女的繼承人」只是為何不必預先積蓄（lay by）的理由，不是供養的理由。",
+     "suggestion_zh": "理由只保留「自然次序下是子女繼承父母，故不必預先長期積蓄」，並註明它支持的是積蓄的限制。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：刪去重述原則的「因需要而生」一句（改放在原則的證據）；理由只留「子女繼承父母、非父母繼承子女」，並註明它支持的是不必預先積蓄的限制。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q101.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.obedience_parents exempt 不貼切：本段講的是敬親義務（piety）在妨礙事神時讓位，並非免除服從父母。",
+     "suggestion_zh": "改為 family.filial_piety exempt（或 rank），保留 worship.devotion require。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：本段談敬親義務在妨礙事神時讓位（duties of piety ... should be omitted），不是免除服從父母；family.obedience_parents exempt 改為 family.filial_piety exempt，保留 worship.devotion require。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q101.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.ordination prohibit 過強：原文禁止的是父母只能靠己維生時離棄父母而入會，並非禁止入會本身。",
+     "suggestion_zh": "以 family.filial_piety require 為主，移除 monastic.ordination prohibit，或改用 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文「he must not leave them and enter religion」確有字面依據，條件已寫入 scope 與 exceptions；是否改用 proposed 概念需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q101.a04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "monastic.robes_dwelling（衣著與住所）與「不得離開修院重返世務」只是勉強相關，屬概念套用過度。",
+     "suggestion_zh": "改用較貼切的修道概念（如守修院／持守誓願），找不到就用 proposed:。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：monastic.robes_dwelling 是衣、住處與用具的規定，與「不得以奉養為藉口離院重返世務」只是勉強相關；清單沒有貼切概念，改用 proposed:發願者離院重返世務（prohibit），並附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q104.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "此句是「反之段」引用額我略（Gregory）的話，阿奎那只是引為論據，並非他在本節正解中自己陳述；speaker 與 mode 未反映引述性質。",
+     "suggestion_zh": "speaker_zh 註明「引額我略」，或於 known_issues_zh 說明此為被採納的引文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原則是「反之」段所引額我略的話。speaker_zh 改為「多瑪斯・阿奎那（於「反之」段引額我略 Gregory）」，known_issues_zh 說明這是阿奎那採用的引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q104.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文是「使他人從他們（跟隨者）的榜樣得益」（others might profit by their example，指被宣揚的德行），譯文寫成基督留下榜樣讓他人得益，對象略有偏移。",
+     "suggestion_zh": "改為「使隱藏的德行被宣揚，他人可從這榜樣得益」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：their example 指跟隨者被宣揚的德行。理由拆成兩條：基督立下榜樣（exemplar）；德行被宣揚，是為了讓他人從這些跟隨者的榜樣得益。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "原文是 gave an example ... that they might wish，為示範性說法；中文「應願」偏強，且阿奎那只說這不是有約束力的神命。",
+     "suggestion_zh": "principle 改為示範性語氣（「基督示範了…」），或明寫非約束命令。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原則改為示範性語氣，並引「had no intention of binding them with the force of a divine precept」註明不是約束性命令；強度維持 unspecified，在 note_zh 說明；說話者註明引額我略。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q105.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title_zh/principle",
+     "severity": "minor",
+     "problem_zh": "標題「蔑視上級命令是大罪」與原文不合：正文是「不服從上級命令是大罪（違反愛上帝與愛鄰人）」；「須有蔑視」是釋疑一對嚴格意義悖逆的界定，並非大罪的條件。兩者混成一句容易誤讀。",
+     "suggestion_zh": "標題改為「不服從上級命令是大罪」，把「嚴格悖逆須蔑視」移到 known_issues_zh 或與 a 筆合併說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：標題改為「不服從上級命令是大罪」，原則只保留正文的判斷；釋疑一「嚴格的悖逆須有蔑視」移到 known_issues_zh，並說明它不是大罪的成立條件。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q105.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "「應避免」只是釋疑三的順帶結論，文本沒有給出分量；moderate 無依據。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文只說 should refrain，沒有給分量，強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q109.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文「it is sinful to praise oneself without due cause」是禁止性判斷，卻標 other。",
+     "suggestion_zh": "改為 action_prohibition（或 virtue_or_character 加 condemn），強度不要超出文本。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文「it is sinful to praise oneself without due cause」是判定為罪的禁止性判斷；類型改為 action_prohibition，立場改為 prohibit（與 q110.a03.a「every lie is a sin」的處理一致），強度維持 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q109.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「sinful to publish one's sin ... uselessly」是禁止性判斷，卻標 other。",
+     "suggestion_zh": "改為 action_prohibition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同上，「it is also sinful to publish one's sin」改為 action_prohibition＋prohibit，強度維持 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q109.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.core_virtue 並非本段談的概念；本段是在區分「生活之真」與言語之真，且作者明說此非本德所指。",
+     "suggestion_zh": "去掉該立場，或改用 proposed 概念，並在 known_issues_zh 註明這是區分用的說明。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原文說此正直「common to every virtue」，與 self.core_virtue 是否相合需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q109.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength=strong 沒有文本依據；原文只說「moral debt」且「does, in a manner, regard something as being due」。",
+     "suggestion_zh": "改為 unspecified 或 moderate，並在 note_zh 保留「in a manner」的限定語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度由 strong 改為 moderate：原文說是 moral debt，不及正義所考量的 legal debt，且只「in a manner」涉及應得之物；限定語氣寫入 strength.note_zh。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q109.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「令人愉悅」是 Philosopher 為「這樣更審慎」所給的理由，不是行為後果。",
+     "suggestion_zh": "移到 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「令人愉悅」是作者引亞里斯多德說明「這樣較審慎」的理由（because exaggerations give annoyance）；移到 justifications（appeal_to_consequence），並補上「誇大令人厭煩」的對照引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q109.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 speech.lying rank 表示「虛誇比虛貶更違審慎」概念對應偏過度；本段談的是自我表述的誇大與縮減，不是一般說謊。",
+     "suggestion_zh": "改用 speech.truthfulness 或 mind.pride，或少放一個概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（作者在 q110.a02 把虛誇與自貶列為說謊的本質分類，speech.lying 與 mind.pride 何者較貼切需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q110.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本筆主要是界定「什麼構成說謊」，卻標 other 加 condemn；原文在此處是定義與歸類（直接違反真實之德）。",
+     "suggestion_zh": "改為 virtue_or_character 加 define，或保留 condemn 並同時寫明是定義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本筆界定什麼構成說謊；依規範的界定政策改為 virtue_or_character＋speech.lying define。說謊為罪的判定已由 q110.a03.a 承載。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q110.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "本筆是依目的比較說謊罪責輕重，標 other 可接受，但 stance 用 condemn 不如 rank 貼切；原文沒有在此宣告各類說謊的對錯。",
+     "suggestion_zh": "改為 value_ranking／rank，或補一個 rank 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文明言八類謊言「enumerated in their order of gravity」，是真正的高下比較；類型改為 value_ranking，立場改為 speech.lying rank。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q110.a03.i": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "principle 只寫「真心承諾不算說謊；改變心意而不履行似乎是不守信」，原文用「seems」；標題「應守承諾」、類型 action_obligation、strength strong 都比 principle 強。",
+     "suggestion_zh": "標題與類型改弱（如 virtue_or_character 或 other），強度改 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "採納：標題改為「情況不變時才受承諾約束」，強度改為 unspecified，principle 補上「may be excused」，並把「情況不變才受約束」由 justifications 移到 scope.conditions_zh。不採納改類型：原文「to be bound to keep a promise」與需要免責理由，表明承諾有約束力，保留 action_obligation＋speech.promises require。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文只描述法律如何運作：「by first of all giving them precepts about those things where the notion of duty is most manifest」，並未說立法者或教師『應』如此做；主張寫成 recommendation／recommend 稍強。",
+     "suggestion_zh": "改為描述性類型（如 other 或 ideal_or_exhortation），principle 改寫成『法律的意圖是使人成德，並依次序先給義務最明顯之事的誡命』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：原文只描述法律依次序教化，未說應如此做。類型改 other，立場 recommend 改 define，principle 依原文改寫為法律的意圖與次序。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength/claim_type",
+     "severity": "minor",
+     "problem_zh": "此句是解釋公共事務為何不列入十誡（『must needs be administered in different ways』），是描述性的必要性，不是給出分量的義務；strength=strong 與 action_obligation 缺乏文本依據。",
+     "suggestion_zh": "strength 改 unspecified，類型改為較描述性者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：此句說明公益事務為何不列入十誡。類型改 other、強度改 unspecified，principle 補上「歸入司法誡命」並加引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "本段講立法教化的先後次序（order of generation），文本並未給出此要求的分量；strength=strong 為抽取者自行判斷。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：原文未給分量，強度改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a04.p02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張內容是為自己與鄰人供應生活必需（引 Prov 24:11 救被帶去受死者），generosity.helping 並不貼切；救助生命較近 life.saving_life。",
+     "suggestion_zh": "改用 life.saving_life 與 health.body_care，或只保留貼切者。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（供應鄰人身體所需屬助人或救命，需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a04.p02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "略去本段要點：新法下遵守主日是『not by virtue of the precept but by the institution of the Church and the custom of Christian people』，即主日守禮的依據是教會制度與習俗而非誡命本身。",
+     "suggestion_zh": "在 principle 或 known_issues_zh 補上這一層級說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：principle 補上主日遵守依教會制定與基督徒習俗、而非誡命本身，並加引文；另補豁免較易的理由（預象關乎宣示真理，工作本身可隨時地改變）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a06.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 放 mind.intention 並不直接對應『意志的同意』之義；另本段說明殺人的貪欲不需另立誡命（因殺人本身無『善』的面貌），此對比未反映。",
+     "suggestion_zh": "移除 mind.intention 或改以更貼切概念；可在 known_issues_zh 提及殺人貪欲不另禁的說明。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues_zh 補記同段殺人之貪欲不另立誡命的對比；mind.intention 立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q122.a06.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 g：mind.intention 對應不貼切；sexuality.desire prohibit 亦宜註明僅禁意志同意者，而非一般欲念。",
+     "suggestion_zh": "調整 stances。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析；只禁意志同意一點已寫在 principle 與 exceptions。另與 g 一致補記殺人之貪欲不另禁的對比。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q141.a01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "本段只是說明節制對應的恩賜是敬畏、其對象為何，是教理描述，並非勸人敬畏天主；ideal_or_exhortation 加 recommend 立場讀得偏強。",
+     "suggestion_zh": "改用描述性類型（如 virtue_or_character）並將立場改為 define 或以 proposed 概念表達；justification 的《詩篇》引文是佐證經文，可保留。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：回應三是在說明節制對應的恩賜（敬畏）及其主要、次要對象，「人最需要對天主的敬畏」是說明對應關係的理由，不是獨立勸勉。類型改為 virtue_or_character，立場 proposed:敬畏天主 由 recommend 改為 define，標題改為「節制對應的恩賜是敬畏」；《詩篇》引文照建議保留。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q141.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "回應四的規範性結論是精神快樂合乎理性、除偶然外無須節制；『精神快樂本性更大』只是前提，並非在排序價值。value_ranking／rank 偏過度。",
+     "suggestion_zh": "改為 virtue_or_character 加 define，或把立場改用較貼近的概念；另外『不那麼可感』與『合乎理性故無須控制』是兩個『也可答』的並列答法，宜在 known_issues_zh 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：回應四的結論是精神快樂合乎理性、除偶然外無須控制，「本性更大」只是接受的前提，不是排序。類型改為 virtue_or_character，立場改為 mind.temperance define 與 wellbeing.pleasure define；principle 改寫成兩個並列答法，補引「against whose impulse ... moral virtue」，並在 known_issues_zh 註明兩個答法是並列的（We may also reply）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q141.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "所引亞里斯多德『節制的人為了健康而欲求愉悅之物』支持的是『使用所需之物』，並不直接支持『妨礙健康者一概不用』，放在此筆當理由有錯位。",
+     "suggestion_zh": "移除或移到 a06.a／a06.c；本筆原則已由原句 'this would be a sin against temperance' 支持。另 health.body_care require 稍超出字面，可考慮刪去。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "理由錯位成立：亞里斯多德「為了健康而欲求愉悅之物」接在「節制兼顧兩種需要」之後（Wherefore），支持的是 a06.a，已從本筆移除並移到 a06.a 的 justifications。health.body_care require 不刪：原文明說這些東西是「a hindrance to health and a sound condition of body」，有字面依據；立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q141.a06.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『這條規則在兩約中都有確證』只是重述原則本身（原文 In both Testaments ... finds confirmation），不是理由，屬假理由。",
+     "suggestion_zh": "清空 justifications，將兩約之說留在 principle 中。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "部分成立：原 principle 已寫進「兩約皆有確證」，與理由重複，已把它從 principle 移除（引文改用「the rule forbidding him ...」一段）。但「這條規則在兩約中都有確證」是訴諸聖經權威，說明為何該守此規則，不是重述規則內容，所以保留為 appeal_to_authority 理由，不清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q142.a01.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "stance 為 mind.sensual_pleasure condemn，等於譴責感官享樂本身；原文譴責的是「拒絕必要的快樂」（insensibility），並說享樂在自然秩序中是應被使用的。方向被讀反。",
+     "suggestion_zh": "改用 proposed:無感（拒絕必要的快樂）condemn，並視需要加 mind.sensual_pleasure 的適當立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文譴責的是拒絕必要快樂的無感，不是感官享樂本身。改為 proposed:無感（拒絕必要的快樂）condemn，並加 mind.sensual_pleasure require（原文：natural order requires that man should make use of these pleasures, in so far as they are necessary），known_issues 註明範圍。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q142.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只是說理，沒有給出傳統分類或分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文只說為避免犯罪不可追求超過必要的快樂，未給罪的輕重。改為 unspecified 並註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q142.a02.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "stance 為 mind.temperance condemn，等於譴責節制；原文譴責的是不節制（unchecked concupiscence）。方向被讀反。",
+     "suggestion_zh": "改用 proposed:不節制 condemn，或以 mind.temperance require 表達。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：mind.temperance condemn 方向讀反，原文譴責的是不節制。改為 mind.temperance require（不另立 proposed 概念，因清單已有節制概念）。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「所欲之事不合宜」比原文 desires something disgraceful（可恥）弱；且本段主旨是分類（childish 的類比），規範性偏弱。",
+     "suggestion_zh": "改為「所欲之事可恥」，並於 known_issues 註明偏描述性。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「不合宜」改為「可恥」（disgraceful），並在 known_issues_zh 註明本段偏描述、以類比說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q142.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只是說理，沒有給出傳統分類或分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文只說理，未給分量。改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q142.a02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只是說理，沒有給出傳統分類或分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：改為 unspecified。"
+     }
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 parents、teachers，原句只講兒童身上哪些部分該培育或矯正，未指定責任人。",
+     "suggestion_zh": "population 改 children 或 all_people。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原句為被動句，未指定責任人。改為 all_people（不用 children，因兒童是被養育、矯正的對象而非受規範者），population.zh 與 known_issues_zh 註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q142.a02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 mind.temperance permit 表達「欲求自然所需無罪」，概念不貼切。",
+     "suggestion_zh": "改 consumption.moderation 或少放一個概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q146.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「醫術規範飲食量與質、節食規範內在情感」是區分節食與醫術的說明，不是節食為何是德性的理由。",
+     "suggestion_zh": "移到 known_issues_zh 或刪除。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不成立：釋疑二正是回應「規範飲食屬技藝而非德性」的反論；就關乎理性之善的內在情感規範飲食屬於節食，這是節食所以為德性而非醫術的概念依據，屬 conceptual_definition 類理由，不是單純的定性標籤。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q146.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只是說理，沒有給出傳統分類或分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文未給分量。改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q146.a01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但文本只是說理，沒有給出傳統分類或分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原文未給分量。改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.sincerity 指不為人看、不求名；原文說的是目的在神的榮耀而非自己，概念對應過度。",
+     "suggestion_zh": "改 proposed 或少放。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不成立：worship.sincerity 的界定含「不以宗教行為求名」；原文 for God's glory and not one's own 正是說節食不可為求自己的榮耀，且同節反論四提到節食者生驕傲之罪，對應貼切。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "文本只說伴隨惡德的齋戒徒勞，並未譴責齋戒本身；consumption.fasting 標 condemn 容易讓讀者誤解成貶抑齋戒。",
+     "suggestion_zh": "改標描述性立場，或在 known_issues_zh 註明所譴責的是失序之心，而非齋戒。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留 condemn（原文確實說伴隨惡德的齋戒徒勞），在 known_issues_zh 註明所譴責的是伴隨爭競、怒氣的齋戒，不是齋戒本身，並指向 a01.a。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 且 claim_type 為 action_prohibition，文本並無強度線索（Jerome 的話是警告過度節食）。",
+     "suggestion_zh": "strength 改 unspecified，或將類型降為較溫和者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文以正當理性界定減食限度，沒有罪責等級；強度改為 unspecified 並加說明。類型保留 action_prohibition（是理性所定的限度）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 同時講「教會有權規定」與「基督徒須守」，混合了權威歸屬與義務；標題「教會可規定」與 action_obligation 類型、addressees「基督徒」不一致。",
+     "suggestion_zh": "把重心放在義務，或拆成權威與義務兩筆；標題與類型對齊。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改以信徒遵守教會齋戒（實定法誡命）為重心，教會上級的立法權留作理由；標題改為「教會齋戒屬實定法誡命」，與 action_obligation、對象「基督徒」一致。義務與權威不另拆，避免與理由重複。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility 並非貼切概念；本筆講的是違反教會誡命的罪責輕重，屬套用較遠的概念。",
+     "suggestion_zh": "改用更貼近的概念或 proposed:，例如違反教會誡命的罪責。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "本筆談一般誡命何時可以不守（合理動機、立法者不會堅持）及何時構成死罪，依 ▸ 加 meta.exceptions define 為主概念；justice.responsibility 的範圍含「意圖與過失」，而原文正是以蔑視或合理動機決定罪責輕重，故保留，但立場由 condemn 改為 define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "引額勒我略關於四十日數字的三種解釋，說明的是四旬期的長度，不是「節慶前宜守齋」這個原則；理由與原則不對應。",
+     "suggestion_zh": "移除，或另立一筆四旬期齋戒的主張再掛此理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：額我略的四十日解釋說明的是四旬期的日數，不是節慶前守齋的理由。自 a05.a 移除，另立 a05.g「四旬期齋戒以四十日為合宜」承接，並補上奧古斯丁的第四個理由。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但原文只說「需要（need）守齋以準備授秩」，是理由式的需要，非明示的誡命強度。",
+     "suggestion_zh": "改 moderate 或 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只說 need to fast 以準備授秩，強度由 strong 改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a05.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文要說的是喜樂之齋「不應被列為誡命」，但 consumption.fasting 標 prohibit，單看立場像是禁止齋戒；claim_type 與強度 strong 也偏強。",
+     "suggestion_zh": "改用 proposed: 概念（如「不強制自願之齋」），或把立場與類型改為不含 prohibit 的表述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文說喜樂之齋 should not be a matter of precept，是把它排除在誡命之外而非禁止齋戒；立場改為 consumption.fasting exempt，類型改為 permission，強度改為 unspecified，known_issues_zh 改寫說明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a06.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "此筆與 a06.c 的例外（過量飲用仍可能犯罪、失去齋戒的善功）重複，同段同一原則出現兩次。",
+     "suggestion_zh": "合併為一筆，或移除 a06.c 的重複例外。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：保留 a06.d（同時涵蓋過量飲用與一餐吃得失度），刪除 a06.c 中重複的「飲用過量」例外，改以 known_issues_zh 指向 a06.d。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q147.a08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆同時含三個可獨立的規定：各齋禁肉、四旬期禁蛋乳、其他齋期依地方慣例；與 social.custom 另有一個立場，拆分不足。",
+     "suggestion_zh": "拆為禁肉、四旬期禁蛋乳、依地方慣例三筆，或至少把慣例一項改為範圍條件。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：拆為三筆。a08.a 只留各齋禁肉；a08.b 四旬期普遍禁蛋乳（理由：蛋乳來自供肉的動物、四旬期最莊嚴）；a08.c 其他齋期的蛋乳依所在地慣例（引熱羅尼莫）。蛋乳兩筆依「禁肉優先於禁蛋乳」標 moderate。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q148.a02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "Gregory 的「貪食使德性歸於無有」在釋疑四被阿奎那限定為由其所生的惡德所致；此條以「後果」形式寫出，語意繞口，且與大罪／小罪原則的關係不清。",
+     "suggestion_zh": "改寫為較明確的句子，或移到 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果改寫為「貪食所引發的惡德使德性歸於無有」，加引 Gregory「When the belly is distended…destroyed by lust」；並在 known_issues_zh 說明釋疑四只把德性喪失歸於所引發的惡德，不推出貪食一概是大罪。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「貪食欲望若使人背離終極目的，就是大罪」只是重述主張中的大罪條件，不是理由。",
+     "suggestion_zh": "刪除，或改寫為原文真正給的理由（如大罪與小罪依是否背離終極目的區分）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述大罪條件的理由，改為原文真正的理由：理性規範欲望分「導向目的之事物」與「目的本身」兩方面；並加入釋疑二「上帝作為終極目的應受愛高於一切」作為理由與神學前提。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q148.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此主張來自釋疑二的附帶語（貪食在背離終極目的時違反愛上帝，上帝應愛過於一切），以 worship.devotion rank 標示略為勉強；文本並未比較「愛上帝」與其他事物的高下作為獨立教導。",
+     "suggestion_zh": "可保留，但建議降為 ideal_or_exhortation 並在 known_issues_zh 註明為附帶語，或與 a02.a 合併。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者「與 a02.a 合併」的建議：「愛上帝高於一切」在釋疑二只是說明貪食何時為大罪的前提，依規範第 3、6 條應放在理由／前提，已併入 a02.a 的 justifications 與 assumptions，刪除 a02.b。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q148.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「貪食有某種嚴重性，因為它引起其他罪」是主張本身的第三項衡量標準，不是理由。",
+     "suggestion_zh": "併入 principle，不另列為理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把「因引發其他罪而有某種嚴重性（但只是偶然原因與機會）」併入 principle，作為衡量罪重的第三項標準，刪去該理由；保留「進食必要、適度難辨」作為罪責減輕的理由。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 為 consumption.moderation rank，但本主張是罪行輕重的衡量標準，並未排列飲食節制與其他價值的高下。",
+     "suggestion_zh": "改為 condemn，或說明 rank 的涵義。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（原文確實比較罪的輕重，rank 或 condemn 需斟酌。）"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q148.a06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆主張同時包含「貪食的五個女兒（結果）」與「因過量而使自己不得不嘔吐是有罪的」（釋疑二）兩個獨立原則。",
+     "suggestion_zh": "把「使自己需嘔吐也是有罪」拆成獨立主張，或至少在 a06.c 中並列；本筆只留惡德後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "把「因過量飲食而使自己需要嘔吐是有罪的」（釋疑二）拆為新主張 a06.d；a06.a 只留貪食所引出的惡德。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q149.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]/claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "同一句引文（過量飲酒更妨礙理性）同時列為理由與後果，重複。",
+     "suggestion_zh": "擇一保留；理由寫「適量最有益、過量最有害」，後果可另引「Sober drinking is health to soul and body」等原文。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由保留「適量最有益、過量最有害且比過量進食更妨礙理性」；後果改引本段所引《德訓篇》「Sober drinking is health to soul and body」與「wine drunken with excess raiseth quarrels…」，分列 if_followed／if_violated，不再重複同一引文。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q149.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0].kind",
+     "severity": "minor",
+     "problem_zh": "理由 kind 標為 liberation 不貼切；該句（釋疑一）說明為得救所需的智慧只要求戒除過量，不是 liberation 類理由。",
+     "suggestion_zh": "改為 rational_principle 或其他貼切類型，或移入 scope／known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "釋疑一的理由 kind 由 liberation 改為 other，並註明是回應反論一；另補上正解所依的《馬太福音》15:11（appeal_to_authority）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q149.a03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/strength/population",
+     "severity": "minor",
+     "problem_zh": "原文是「為完善地領受智慧，某些人需要完全戒酒，依人與地而定」，是追求完美的條件式勸勉（釋疑三：基督使一些人離開酒以追求完美），並非一般義務；以 action_obligation＋require 且 population 為 all_people 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 recommendation，stance 用 recommend；population 改為限定的『某些人』並標示不確定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 ideal_or_exhortation、consumption.alcohol recommend；對象限縮為「某些追求完善的人」（tags 用 adherents 並在 known_issues_zh 說明）；強度 weak（條件式）；principle 補入釋疑三「基督使某些人遠離酒，作為追求完善的障礙」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q150.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「喪失理性運用」是醉酒這種缺陷的定義（'defect itself … he loses the use of reason'），不是行為會帶來的後果。",
+     "suggestion_zh": "改寫進 principle 的定性，或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「喪失理性運用」是醉酒作為缺陷的界定（原文稱 penal defect），不是行為的後果。已移出 claimed_consequences，併入原則：缺陷本身不是罪，須與致醉的行為區分。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q150.a01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文談的是明知而過度戒酒傷害 nature，概念用 consumption.alcohol condemn 容易被讀成譴責飲酒。",
+     "suggestion_zh": "改用 consumption.moderation，或 proposed 概念，方向註明是過度戒絕。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本主張譴責的是明知而過度禁酒以致嚴重損害自然狀態，consumption.alcohol condemn 會被讀成譴責飲酒；consumption.moderation condemn 同樣會誤讀。改用 proposed 概念「無感（過度排斥感官快感）」condemn（原文 Reply 1 明說與節制相反的 insensibility），並附 concept_proposals。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q150.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本主張比較的是各種罪的輕重，consumption.alcohol rank 概念對應偏弱。",
+     "suggestion_zh": "可改 proposed 概念，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者的第二個建議：原文確實比較醉酒與直接冒犯神之罪的輕重，consumption.alcohol rank 有字面依據，保留；在 known_issues 說明 rank 指醉酒之罪在罪的輕重排序中較低，不是對飲酒本身的價值排序。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q153.a01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本段是界定淫欲的對象（'lust is especially concerned with such pleasures'），並未直接譴責性快感；sexuality.desire condemn 偏強。",
+     "suggestion_zh": "改 define，或移除 condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本節回答「淫欲的對象是什麼」，是界定；sexuality.desire 立場由 condemn 改為 define（類型 virtue_or_character 不變）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q153.a02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「童貞者的貞潔尤其更優」是由奧古斯丁引的童貞瑪利亞例子推廣；原文為 Susanna／Anna／Mary 的比較。",
+     "suggestion_zh": "在 known_issues 註明是由例子推廣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：原則改為照引文寫出奧古斯丁所舉蘇撒納、亞納、童貞瑪利亞的比較，再說明其一般化；known_issues 註明守寡、童貞的一般排序是由例子推廣，原文沒有用一般命題陳述。標題相應調整。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q153.a02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility exempt 與本主張（理性活動暫時中斷不違德）不對應。",
+     "suggestion_zh": "改用 proposed 概念或 self.mean。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：justice.responsibility（罪責歸屬）與本主張不對應；self.mean 談的是同段另一句（已在 a02.c）。改用 proposed 概念「理性活動的暫時中斷」permit，類型由 other 改為 permission，並在 known_issues 說明本句回應的反駁與睡眠類比。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q153.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong，但本段只說「無疑是罪」，未給大罪或其他分量。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本節只說淫欲「無疑是罪」與越必要之事違理越是罪，沒有標明大罪；強度改 unspecified，note_zh 說明引言第 3 問雖問是否大罪，答語未標明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q153.a03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文只說相反的惡德屬無感、出現在不履行婚內義務者身上；claim_type 為 action_obligation、stance 為 require 比原文強。",
+     "suggestion_zh": "改 virtue_or_character，立場改 condemn。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "類型部分成立：原文是把這種厭惡歸為「無感」之下的惡德，claim_type 改為 virtue_or_character，並加上 proposed「無感」condemn。立場不照建議把 sexuality.marital_relations 改成 condemn（會被讀成譴責婚內性生活）；保留 require，依據是原文把它稱為婚內的「債」（marriage debt），在 known_issues 註明。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q153.a05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "把心智、意志、心志、言語四類「淫欲之女」併成一筆，後果欄是描述性分類，可讀性差；言語一項（reply 4）未對應言語概念。",
+     "suggestion_zh": "可拆開，或在 principle 說明這是惡德的分類說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：言語方面的四種失序（淫穢、輕率、放蕩、愚妄之言）拆出另立 clm.aquinas-st.2-2.q153.a05.b，立場 speech.idle condemn＋sexuality.desire condemn；a05.a 的原則註明這是依額我略權威對淫欲之女兒的分類說明，後果欄只留理性與意志方面的惡德。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a01.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「性侵害」比原文 'a man's abuse of boys'（引自 gloss）更具體且帶現代法律意味。",
+     "suggestion_zh": "改為「對男童的不當對待（abuse）」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：「性侵害」帶現代法律意味；改為貼近英譯的「男子對男童的濫用（abuse of boys）」，註明出自 gloss，並在 known_issues 說明譯法。標題相應調整。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a02.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "《教令集》原文是「對偽誓與通姦、私通、故意殺人等罪行應施以同樣補贖」，轉述成「並列」並可，但以此作為『私通是大罪』的理由屬推論；另漏列反之段的主要依據《多俾亞傳》4:13（「crime」指大罪）。",
+     "suggestion_zh": "補一筆訴諸權威的理由（多俾亞傳 4:13 與 加 5:21），並更貼近引文改寫《教令集》一項。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補列《多俾亞傳》4:13（crime 指大罪）與加 5:21（只有大罪使人不得天國）兩項訴諸權威的理由；《教令集》一項改寫為「對偽誓施以與通姦、私通、故意殺人等重罪相同的補贖」，並引原文「Therefore simple fornication is a criminal or mortal sin」，表明推論是文本自己作出的。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a02.p02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "原文說的是男性對子女確定性的自然關切『會消失』，而非『使他無法確定親屬關係』，轉述略偏。",
+     "suggestion_zh": "改為：不確定的結合會使父親對子女確定性的關切消失，而養育責任落在他身上。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "改寫為貼近英譯：男子因負養育之責而對子女的確定性有自然關切，若結合不確定「這」就不復存在。未採「關切會消失」的單一讀法：英譯 this 也可指確定性（certainly 疑為 certainty 之誤植），兩可之處寫進 support.note_zh。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "native_label 填「自然法」是主張的依據而非傳統給的罪責分量，strength 為 strong 無文本線索。",
+     "suggestion_zh": "strength 改 unspecified，自然法放在 principle 或 note。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified，native_label 改 null；自然法已在 principle 中，並在 strength.note_zh 說明它是依據而非罪責分類。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a02.p03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "repair.atonement 標 praise 略強；文本是說善行使人預備悔改並補贖，同時限定其效力。",
+     "suggestion_zh": "可改 recommend 或移除，保留 sexuality.misconduct condemn。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a02.p03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "主張主體是「貪食就種類而言不是大罪」，並非譴責；strength strong、stance condemn 偏強，且 proposed 概念「貪食」偏向定性。",
+     "suggestion_zh": "strength 用 unspecified，stance 改 discourage，或以描述方式表達區分。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "strength 改 unspecified、native_label 改 null，在 note 說明兩層罪責（就種類而言非大罪；明知會改變一生仍食用則為大罪）。stance（condemn／discourage）與 proposed:貪食 的概念取捨：立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "主張是「為淫樂而親吻觸摸、同意其快感為大罪」，是禁止性的行為規範，標為 virtue_or_character 偏弱。",
+     "suggestion_zh": "改為 action_prohibition，或在 known_issues_zh 說明類型選擇。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "作者判定為淫樂而做的親吻撫摸是大罪，屬行為禁止；類型改為 action_prohibition，立場由 condemn 改為 prohibit 以保持一致。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "三項「後果」（過度飲食、貪欲思考、魔鬼擾動）其實是說明何時遺精的罪性來自先前原因，是主張的條件／例外，不是做了或不做會發生的後果；其中前一項與 principle 重複。",
+     "suggestion_zh": "移到 principle 的條件或 scope.conditions_zh，claimed_consequences 清空；claim_type 'other' 可改為 permission 或 constitutive_rule 並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：三項是說明遺精何時因先前原因而有罪，不是後果。移入 scope.conditions_zh（附引文），claimed_consequences 清空；類型由 other 改為 permission（豁免罪責）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "阿奎那所引出埃及記與申命記的補償規定，核心包括「須娶她為妻、不得終身休棄」，principle 只寫補償與罰責，略去這一部分（此為阿奎那以經文證明的內容，但用的是他的引文與解釋）。",
+     "suggestion_zh": "在 principle 或 scope 註明所引律法並提到娶為妻、不得休棄，或在 known_issues_zh 說明省略。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 補上所引律法「給妝奩並娶她、父親不肯則付聘金；給父親五十舍客勒銀、娶她且終身不得休棄」及奧古斯丁的說明，標明是所引律法；known_issues_zh 註明未說這些條文當時是否仍有約束力。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「proposed:劫持後歸還女子」過度特化；本主張的原文依據是「偷取之物必須歸還」，清單內 property.restitution 較貼切。",
+     "suggestion_zh": "改用 property.restitution（require），或說明為何不適用。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（原抽取刻意不用 property.restitution，涉及是否以財物歸還概念處理女子，需斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a07.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張寫「rape 是締結婚姻的障礙」，卻標 sexuality.marriage permit；方向與內容不符。且與 a07.c（可在父母同意下合法娶她）及原文「該議會決議已被廢止」並存時有張力，未說明。",
+     "suggestion_zh": "改 stance 為 define，或在 known_issues_zh 說明「障礙」指未經父母同意時婚姻不合法，且引述的議會決議已廢。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues_zh 說明「障礙」應與 a07.c「否則該婚姻不合法」連讀，並註明 Meaux 會議決議已被廢止或只適用於已訂婚者；立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a07.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說該男子「sins by using violence」，情境是 Obj 4 的以強力把妻子從父母家帶走並與之交合；principle 寫成「使用暴力對待妻子」並標 life.harm_injury，推廣到一般婚內暴力，超出文本。",
+     "suggestion_zh": "改寫為「以強力帶走（並與之交合）仍有罪，只是依婚約之權利不構成 rape」，並收窄 scope；概念可保留但在 known_issues_zh 註明情境。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：principle、scope 收窄到 Obj. 4 以強力從父母家帶走新婚妻子並交合的情境，標題改為「新婚夫強行帶走妻子仍有罪」；保留 life.harm_injury，known_issues_zh 註明不推廣到一般婚內暴力。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "漏掉原文所引傳道書 23:32 的理由之一：通姦首先違背至高者的法律（「不可姦淫」），作者說這點為一切大罪共有。",
+     "suggestion_zh": "可補一條 divine_command 類理由，或在 known_issues_zh 說明該點為一切大罪共有而不計。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補一條 divine_command 理由：所引德訓篇說通姦首先違背至高者的律法（不可姦淫），並註明作者說此點為一切大罪共有。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是分類陳述（持守貞潔指向敬神即成為宗教行為），沒有讚揚語；praise 與 virtue_or_character 是推論。",
+     "suggestion_zh": "stance 改為 define，或說明為作者對貞潔德行的定性。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（praise 與 define 都需斟酌：依 ▸ 說明，歸類行為不是 define）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此處「作者將此類行為判為除違反正當理性外，也違反人類性行為的自然秩序」只是重述主張的定性（原文 I answer 的分類句：contrary to the natural order of the venereal act），不是回答「為什麼」的理由。",
+     "suggestion_zh": "移除該理由，把「違反自然秩序」併入 principle 的定性；justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「違反性行為的自然秩序」是「違反自然之惡德」的定義，不是理由；併入 principle（附引文），justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此處「作者將此類行為判為除違反正當理性外，也違反人類性行為的自然秩序」只是重述主張的定性（原文 I answer 的分類句：contrary to the natural order of the venereal act），不是回答「為什麼」的理由。",
+     "suggestion_zh": "移除該理由，把「違反自然秩序」併入 principle 的定性；justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「違反性行為的自然秩序」是「違反自然之惡德」的定義，不是理由；併入 principle（附引文），justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a11.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此處「作者將此類行為判為除違反正當理性外，也違反人類性行為的自然秩序」只是重述主張的定性（原文 I answer 的分類句：contrary to the natural order of the venereal act），不是回答「為什麼」的理由。",
+     "suggestion_zh": "移除該理由，把「違反自然秩序」併入 principle 的定性；justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「違反性行為的自然秩序」是「違反自然之惡德」的定義，不是理由；併入 principle（附引文），justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a11.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "此處「作者將此類行為判為除違反正當理性外，也違反人類性行為的自然秩序」只是重述主張的定性（原文 I answer 的分類句：contrary to the natural order of the venereal act），不是回答「為什麼」的理由。",
+     "suggestion_zh": "移除該理由，把「違反自然秩序」併入 principle 的定性；justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：「違反性行為的自然秩序」是「違反自然之惡德」的定義，不是理由；併入 principle（附引文），justifications 清空。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張明說亂倫次於反自然性罪，但立場只放 proposed:反自然性行為，且批次沒有 concept_proposals；清單已有 sexuality.incest、sexuality.same_sex。",
+     "suggestion_zh": "加 sexuality.incest rank，並補 concept_proposals 說明 proposed 概念，或改用現有概念。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則明說「After it comes incest」，加 sexuality.incest rank。concept_proposals 其實已寫在主張內，不需補。反自然性罪包含不潔、獸交、雞姦等，不能等同 sexuality.same_sex，所以保留 proposed 概念。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q154.a12.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "內容談獸交、雞姦的輕重，只標 proposed 概念，未對應清單中的 sexuality.same_sex，也缺 concept_proposals。",
+     "suggestion_zh": "補 concept_proposals，或加上 sexuality.same_sex rank。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則明列雞姦（use of the right sex is not observed）的輕重位置，加 sexuality.same_sex rank，保留 proposed:反自然性行為。concept_proposals 原本已在主張內。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q157.a04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「怒氣是自由判斷真理的大障礙，故溫順使人自持」是文本給的理由，卻放進後果；第二筆後果（蒙上帝與人悅納）出自 Reply 2，與原則（受限的卓越性）關係不直接，並與 d 重複。標題「預備認識神」也與原則不一致。",
+     "suggestion_zh": "把怒氣妨礙判斷放進 justifications；移除或改述第二筆後果；標題對齊原則。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "「怒氣是自由判斷真理的大障礙，故溫順使人自持」改列 justifications，並補上所引《德訓篇》10:31。標題改為「溫順在抑惡諸德中有特定卓越」，與原則一致。釋疑一「使人預備認識上帝」保留為後果。釋疑二蒙上帝與人悅納的後果沒有刪除：文本明說溫順也有這項後果，而 d 只談寬仁，不算重複。已改寫成以「與愛德同指一個效果」為條件，並註明和 d 的關係。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q157.a04.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.scripture 是誦讀與尊重經典，本主張談的是溫順的內涵（不因怒氣而反駁真理之言），概念套得過度。",
+     "suggestion_zh": "改用 mind.anger 或 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "本主張界定溫順的內涵，文本也把反駁真理之言歸因於怒氣，所以把 worship.scripture define 改為 mind.anger define。不反駁聖經的內容保留在原則中。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q158.a01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "強度標 strong 無文本依據；原文只說 \"It is unlawful to desire vengeance considered as evil\"，未給分量。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：本段只說 unlawful，未給輕重（大罪的判定在第 3 節）；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q158.a01.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "強度標 strong 無文本依據；原文只說 \"We can and ought to be like to God in the desire for good\"。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：原文只說 can and ought，未給分量；強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q158.a03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.intention 在原文並無字面依據；本段談的是欲求不義報復的憤怒，不是心念的道德地位一般問題。",
+     "suggestion_zh": "移除 mind.intention。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：本主張自己的引文「should the consent of reason be given to this desire, without doubt it will be a mortal sin」與第 3 節區分憤怒運動先於理性判斷（小罪）或經理性同意（大罪），正是在談內在欲求本身何時成罪，mind.intention 有字面依據。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q158.a06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "justification 的 kind 標 appeal_to_consequence 不貼切；原文是從對象的吸引力與衝動性說明為何憤怒生出許多惡德，屬定義性說明而非後果訴求。",
+     "suggestion_zh": "改用較中性的 kind，或併入 principle 的定性說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：論證是依「首要惡德＝能衍生許多惡德者」的定義，說明憤怒的對象與衝動合乎此定義；理由類型改為 conceptual_definition，陳述補上定義並加引該句。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q158.a07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.intention condemn 缺乏字面依據；原文講的是籌畫報復手段、心念充滿報復（swelling of the mind）。",
+     "suggestion_zh": "移除 mind.intention，保留 relationships.retaliation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：本段只是把籌畫報復、心中充滿報復念頭歸類為憤怒所生的惡德，沒有討論心念本身的道德地位；刪去 mind.intention，保留 relationships.retaliation condemn。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q158.a08.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "此主張譴責的是「該怒而無怒」，但 stance 為 mind.anger condemn，方向在概念層級上與 a01.a 的 praise 相反，讀者依概念檢索會得到「本文譴責憤怒」的錯誤印象。",
+     "suggestion_zh": "改為 mind.anger 的 require／praise（限於理性要求懲治時），或用 proposed 概念「當怒而不怒」並標 condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同意：本主張譴責的是應怒而不怒，mind.anger condemn 會被讀成譴責憤怒；改為 mind.anger require，並在 known_issues_zh 註明只限於理性判斷要求懲治、應當發怒之時。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q161.a05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原則只說與驕傲相連的正義不再是德性、謙遜勝過的是這種正義；並未直接譴責驕傲本身，`mind.pride condemn` 略為過度。",
+     "suggestion_zh": "改為不放 condemn，或只保留對『與驕傲相連的正義』的定性；同段「罪因謙遜得赦」另見 a05.c。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文說與驕傲相連的正義「不再是德性」，對驕傲有負面評價的字面依據，是否算 condemn 需要斟酌。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q161.a05.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此為阿奎那引馬太福音作類比、說明『輕視塵世者被許以屬天之物』的例子，主張本身是應許而非對財富使用的勸阻；`property.wealth_use discourage` 對應過度，且與 a05.e 重複。",
+     "suggestion_zh": "併入 a05.e（作為同一原則的例證），或改以 claimed_consequences 表達並去掉 discourage 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：財富一例只是說明謙遜所得應許的類比。已併入 a05.e 的後果（附引文），並刪除本筆。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q161.a05.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 a05.f：世俗歡樂的例子只是類比，`wellbeing.pleasure discourage` 對應過度，且與 a05.e 重複。",
+     "suggestion_zh": "併入 a05.e 或去掉 discourage 立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：歡樂一例同樣只是類比。已併入 a05.e 的後果（附引文），並刪除本筆。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q161.a06.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`self.patience define` 的證據「to embrace patience by obeying…」出自反論所列的本篤規則，不是阿奎那自己對耐心的界定；阿奎那只說不因艱難而退卻。",
+     "suggestion_zh": "去掉 self.patience，或把該引文標為反論所引。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：刪去 self.patience define，只留 self.humility define；在 principle 的 support 註明第二筆引文是反論 1 所引的本篤會規第九級。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q161.a06.l": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「為缺失悲傷」是安瑟倫所列的一級，阿奎那只說它用來排除喜愛缺失；對應 `repair.repentance recommend` 過度，悔改並非本段所談。",
+     "suggestion_zh": "改用 proposed 概念或去掉該立場；claim_type 也偏向解說而非勸勉。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：本段講的是謙遜的一級（排除喜愛自身缺失），不是悔改。立場改為 self.humility define，類型改為 virtue_or_character。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q161.a06.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「向使自己受苦的人謙遜」不等於對敵人的要求，`relationships.enemies recommend` 對應偏強；引文並未提到敵人。",
+     "suggestion_zh": "去掉 relationships.enemies，或改以 proposed 概念。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "不改：relationships.enemies 的定義是「對敵人與傷害者的回應」。「those who make us suffer」（與「those who treat us with regard」相對）正是傷害者，字面上對得上。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說心志狹小在兩種意義下分別與宏量、謙遜相反，並未直接譴責它；stance 用 condemn 偏強。",
+     "suggestion_zh": "改為 define，或在 known_issues 說明僅為對立關係的界定。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文明稱「the vice of pusillanimity」，視心志狹小為惡德，condemn 有字面依據；僅在 principle 補上這句引文與「惡德」字樣，立場不改。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張的 principle 談驕傲的一種與為罪辯解，並未談說謊；speech.lying condemn 來自釋疑二「外在行為屬說謊」，屬概念過度對應。",
+     "suggestion_zh": "移除 speech.lying，或僅在 known_issues 提及。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 speech.lying；主張談的是驕傲的一種，說謊只見於釋疑二的區分，已在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「主要歸入」原文為 would seem to belong chiefly，帶推測語氣，轉述為肯定句稍強。",
+     "suggestion_zh": "加上「似乎」之類的保留語。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依 would seem to belong chiefly，principle 改為「似乎主要歸入」。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "population 改為 monastics，scope.addressees_zh 註明十二階出自伯爾納所列驕傲十二階與相對的謙遜十二階、第五階提及修院規則，speaker_zh 註明是引述，並在 known_issues_zh 說明推廣程度未說。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.etiquette praise 對「眼目低垂」是勉強的概念對應。",
+     "suggestion_zh": "改用 proposed 概念或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 social.etiquette，只留 self.humility define。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。驗證者未點名的同組 a04.l、a04.o、a04.p 也比照修改，以求一致（a04.i 原已是 monastics）。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.j": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.m": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a04.n": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "這十二階是引自伯爾納（Bernard）、對應修院生活的謙遜階梯（阿奎那採納並對照驕傲的相反情態）；主張標為普遍適用於「人」、說話者標阿奎那，對象範圍過寬。",
+     "suggestion_zh": "population 改為修士（monastics）或在 scope.addressees_zh 註明出自伯爾納／修院脈絡，並在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 a04.e：population 改為 monastics，scope.addressees_zh 與 known_issues_zh 註明伯爾納／修院脈絡，speaker_zh 註明是引述。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength.level 標 strong，但「最重的罪」是原文對罪的種類之比較，並非傳統給的約束分量等級；native_label 只是重述主張。",
+     "suggestion_zh": "改為 unspecified，native_label 設 null。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改為 unspecified、native_label 設 null；note_zh 註明排序是主張內容，死罪的分量見 a05.a。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.responsibility 與「強烈誘惑減輕罪的嚴重性」不甚貼切，且 rank 用在原文引述的一般原則。",
+     "suggestion_zh": "考慮改用 proposed 概念或減輕責任相關概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.aquinas-st.2-2.q162.a08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「虛榮屬於首要惡德」只出現在異論二的前提，釋疑二並未另行主張；稱為阿奎那的主張且標 condemn 缺乏文本直接依據，第一筆引文也沒有提到虛榮。",
+     "suggestion_zh": "principle 只保留「驕傲不等於虛榮，而是其原因；虛榮貪求卓越的外在顯示」，stance 改 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去只出自異論二的「虛榮屬於首要惡德」及不相干的引文，principle 只保留釋疑二的區分與因果，立場改 define，known_issues_zh 說明。"
+     }
+    }
+   ]
+  }
+ }
+}

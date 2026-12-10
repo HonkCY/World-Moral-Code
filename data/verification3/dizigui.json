@@ -1,0 +1,830 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "dizigui",
+ "claims": {
+  "clm.dizigui.0.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併三個子句（首孝弟次謹信、汎愛眾親仁、有餘力學文），原則句夾入已另立的汎愛眾、親仁；『聖人訓』是書的自我定位，不是行為的理由；relationships.elders 對應『謹信』缺乏依據。",
+     "suggestion_zh": "只保留『孝弟為首、謹信次之、有餘力學文』的次序；刪除不貼切的 relationships.elders；聖人訓移到 known_issues 或 speech_act。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則刪去已另立的汎愛眾、親仁，「聖人訓」移入 known_issues；relationships.elders 不改：它對應「首孝弟」的「弟」（敬兄長），不是謹信。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『這些規範是聖人的教訓』只是原文對本書來源的說明，不是為什麼應當如此的理由。",
+     "suggestion_zh": "justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "justifications 留空，「聖人訓」寫入 known_issues。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.0.01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『聖人訓』同上，不是理由。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「聖人訓」理由。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.0.01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "『親仁』對應 community.association 偏寬；原文是親近仁者。",
+     "suggestion_zh": "改用更貼切概念或 proposed:親近仁者。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "community.association 的邊界說明正是「親近善人、遠離惡人」，親仁＝親近仁者，貼切。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『聖人訓』不是理由。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除「聖人訓」理由。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/scope",
+     "severity": "minor",
+     "problem_zh": "『居有常、業無變』原文未說是為父母，scope 為 null 卻標 family.filial_piety require，是由上下文推入。",
+     "suggestion_zh": "scope 註明依入則孝上下文，或降低該立場並寫入 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 寫明依〈入則孝〉上下文為子女，known_issues 註明孝的歸屬是依章節位置讀出。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/consequences",
+     "severity": "minor",
+     "problem_zh": "self.autonomy prohibit 對應過度（原文談子女不擅自行事，不是否定自主）；『子道虧』是定性標籤，不是後果；〔不經父母同意〕為補字。",
+     "suggestion_zh": "移除 self.autonomy；『子道虧』寫入 principle 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 self.autonomy；「子道虧」移入原則作定性，後果留空；補字已用〔〕並在 note 說明；類型改 action_obligation。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.deception prohibit 與 property.ownership prohibit 原文無字面依據（原文只說『勿私藏』）。",
+     "suggestion_zh": "移除 speech.deception；ownership 可改為 proposed:不私藏物品。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 speech.deception 與 property.ownership，只留 family.filial_piety；類型改 action_obligation。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/principle",
+     "severity": "minor",
+     "problem_zh": "原文只是描述『身有傷、貽親憂』；principle 加了〔所以要愛護身體〕，並標 recommend，超出原文；principle 與 consequence 重複。",
+     "suggestion_zh": "改為描述性類型，或把『要愛護身體』明確標為 curator 讀法，立場用 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除補入的〔所以要愛護身體〕，改 virtue_or_character；重複的後果刪除；勸勉之意寫入 known_issues 註明是語境讀法。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/principle",
+     "severity": "minor",
+     "problem_zh": "同 1.04.b：加了〔所以要保全德行〕。",
+     "suggestion_zh": "同上。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 1.04.b，刪除〔所以要保全德行〕與重複的後果。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『親愛我、孝何難』是反問語，作為『理由』是 4.1 所說的反問收束，且其意是前半句對比，不是理由。",
+     "suggestion_zh": "移除 justifications，把對比寫進 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "反問句移入原則作對比，justifications 留空。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "『諫使更』與『怡吾色、柔吾聲』是兩個獨立條目（要諫／諫的方式）合為一筆。",
+     "suggestion_zh": "拆成兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆分：1.06.a 只留諫使更；怡吾色、柔吾聲另立 1.06.f。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『繼續懇求』為補入的解釋；兩讀法皆只依原文三字。",
+     "suggestion_zh": "把懇求內涵標為〔〕且說明為詮釋。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原則中的「繼續懇求」已用〔〕標出，status 為 interpretive、主張標 contested，known_issues 已說明原文沒有寫出懇求。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.06.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.remonstrance define 不貼切，原文只是『號泣隨』。",
+     "suggestion_zh": "改成 family.obedience_parents require 單一立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場只留 family.obedience_parents require。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.1.08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "一筆合併悲咽、居處變、酒肉絕三項，其中酒肉絕是獨立禁止。",
+     "suggestion_zh": "拆成哀悼、居處改變、不酒肉。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成 1.08.a 常悲咽、1.08.d 居處變、1.08.e 酒肉絕。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.2.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "『兄弟睦、孝在中』既是理想（兄弟和睦）也是孝的界定，被放為理由，兄弟睦本身未獨立抽出。",
+     "suggestion_zh": "把『兄弟睦』另立一筆或寫入 principle。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「兄弟睦、孝在中」移出理由，另立 2.01.d；孝的 define 立場一併移出。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.2.01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "『怨何生』是反問，作後果須註明為反問語氣。",
+     "suggestion_zh": "註明反問。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "後果的中文已註明「原文作反問『怨何生』」。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.2.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 action_prohibition，但立場是 require，方向不一致。",
+     "suggestion_zh": "立場改為 prohibit 對應不直呼其名，或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清單沒有「直呼尊長之名」的概念，若標 relationships.elders prohibit 意思會相反；改類型為 action_obligation，使與 require 一致。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.2.03.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.pride prohibit 無字面依據（原文只說勿見能）。",
+     "suggestion_zh": "移除 mind.pride。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 mind.pride；類型改 action_obligation。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.2.04.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 prohibition，立場卻為 require。",
+     "suggestion_zh": "統一方向。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 action_obligation，與 relationships.elders、social.deference require 一致。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.sleep require 方向容易誤導：原文是勸晚睡早起（珍惜時間），不是建議睡眠。",
+     "suggestion_zh": "移除 health.sleep，用時間珍惜相關概念或 proposed:惜時。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 health.sleep，保留 self.diligence。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "拆分",
+     "severity": "minor",
+     "problem_zh": "帽正、紐結、襪履緊三項合為一筆。",
+     "suggestion_zh": "可拆分或保持，並說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "冠、紐、襪履同屬穿戴整齊一事，本段就是一個原則，拆開沒有增加資訊；驗證者也表示可保持。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.03.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.hygiene rank 對應偏離（『潔』是整潔，不是衛生）。",
+     "suggestion_zh": "改用 property.wealth_use 單一立場或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 health.hygiene，只留 property.wealth_use rank。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances/type",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 prohibition，立場為 require；mind.contentment 無字面依據。",
+     "suggestion_zh": "改為 consumption.moderation discourage，移除 contentment。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪除 mind.contentment；不採 consumption.moderation discourage（會變成勸阻節制），改類型為 action_obligation 與 require 一致。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength/consequences",
+     "severity": "minor",
+     "problem_zh": "strength 標 strong 無文本依據；『飲酒醉、最為醜』是評價，被當成後果，且飲酒醉是獨立的貶斥。",
+     "suggestion_zh": "strength 改 unspecified；另立『飲酒醉最為醜』condemn 一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "strength 改 unspecified；「飲酒醉、最為醜」從後果移出，另立 3.04.d condemn。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.05.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 prohibition，立場卻是 require。",
+     "suggestion_zh": "改為 prohibit，或 etiquette 概念方向一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清單沒有被禁止舉止的概念，social.etiquette prohibit 會變成禁止禮儀；改類型為 action_obligation 與 require 一致。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.05.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 prohibition，立場卻是 require。",
+     "suggestion_zh": "改為 prohibit，或 etiquette 概念方向一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 3.05.e。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.05.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 prohibition，立場卻是 require。",
+     "suggestion_zh": "改為 prohibit，或 etiquette 概念方向一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 3.05.e。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.05.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 prohibition，立場卻是 require。",
+     "suggestion_zh": "改為 prohibit，或 etiquette 概念方向一致。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 3.05.e。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.06.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.diligence 與『寬轉彎、勿觸棱』無關。",
+     "suggestion_zh": "移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 self.diligence。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.diligence 對應過度，原文談的是謹慎小心。",
+     "suggestion_zh": "改用 proposed:謹慎持物。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "self.diligence 改為 social.etiquette；補丁不能新增 proposed 概念，沒有採 proposed:謹慎持物。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "『勿忙』不等於 self.diligence require。",
+     "suggestion_zh": "改 proposed:做事不匆忙。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（清單沒有「不匆忙」的概念，補丁不能新增 proposed）。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同時放三個概念（diligence、bravery、fear），對應過度。",
+     "suggestion_zh": "保留 mind.fear prohibit 一個即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場只留 mind.fear prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.07.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type prohibition 但立場 require；方向相反。",
+     "suggestion_zh": "改為 prohibit 或 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "類型改 action_obligation，與 community.association require 一致。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.3.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『倘不問、即為偷』是定性標籤（4.1 第 2 類），不是理由。",
+     "suggestion_zh": "移入 principle 作為界定，justifications 留空。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「倘不問、即為偷」移入原則作界定，justifications 留空。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "dizigui.3.04",
+    "what_zh": "飲酒醉最為醜：對醉酒的貶斥，只出現在後果中，未獨立抽取。",
+    "quote": "飲酒醉、最為醜",
+    "batch": "dizigui.b001"
+   },
+   {
+    "segment_id": "dizigui.2.01",
+    "what_zh": "兄弟和睦本身是被要求的理想，未獨立成筆。",
+    "quote": "兄弟睦、孝在中",
+    "batch": "dizigui.b001"
+   },
+   {
+    "segment_id": "dizigui.5.07",
+    "what_zh": "憎惡他人過失太過會招禍的警告（疾之甚、禍且作），可另立主張。",
+    "quote": "疾之甚、禍且作",
+    "batch": "dizigui.b002"
+   }
+  ],
+  "clm.dizigui.4.01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「惟其是」是求言之正確，並非少言；speech.restraint require 與句意不合，且 claim_type 為禁止卻帶 require 立場。",
+     "suggestion_zh": "刪 speech.restraint，改用 speech.truthfulness require 加 speech.flattery prohibit。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪除 speech.restraint；「是」兼有正確與真實二解，未依建議加 speech.truthfulness。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.4.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「奸巧語」是奸詐取巧之語，不等於諂媚；speech.flattery 為過度對應。",
+     "suggestion_zh": "保留 speech.deception，flattery 刪除或改 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 speech.flattery，保留 speech.deception。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.4.02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「市井氣」未限於言語，social.etiquette require 並無字面依據；與 4.02.b 共用 proposed 概念亦嫌混同。",
+     "suggestion_zh": "刪 social.etiquette；市井習氣另用 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 social.etiquette；改用新提 proposed:市井粗俗習氣，不再與 4.02.b 共用。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.4.07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「勿生戚」是憂傷，mind.fear（憂懼與焦慮）不貼切；mind.contentment require 亦是讀入。",
+     "suggestion_zh": "改 proposed 或只留 contentment 並標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 mind.fear；只留 mind.contentment（recommend），在 known_issues_zh 註明是近似歸類；所勸是心態，類型改 ideal_or_exhortation。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「行高者、名自高」與主張同義重述，屬假後果；且此段是描述名望來源，rank 與 value_ranking 偏強。",
+     "suggestion_zh": "刪該後果，改寫入 principle；考慮 claim_type 改 virtue_or_character。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "假後果刪除、移入 principle；原文以「非貌高」對比取捨，保留 value_ranking／rank。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「才大者、望自大」重述主張，屬假後果。",
+     "suggestion_zh": "同 5.02.a 處理。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "同 5.02.a：假後果移入 principle，保留 value_ranking。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.04.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「勿厭故、勿喜新」未提到朋友或舊識；relationships.loyalty、friendship 為讀入。",
+     "suggestion_zh": "改標 proposed:厭舊喜新，或標 interpretive 並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 proposed:厭舊喜新 prohibit，類型改 action_prohibition。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.slander 限於毀謗、背後說壞話；「揭短」未說不實，邊界說明已排除一般情形。",
+     "suggestion_zh": "改 proposed:揭人之短，或在 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speech.slander 改為 proposed:揭人之短；並刪除通用補充的 relationships.respect。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「疾之甚、禍且作」是對人過度憎惡的警告，文本並未明說是揚人惡的後果；寫成後果有原文未說出的因果連結。",
+     "suggestion_zh": "改為 known_issues 說明歸屬不定，或另立主張。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「疾之甚、禍且作」與上句「人知之、愈思勉」（道人善的效果）位置平行，作為揚人惡的後果是依文本結構的合理讀法；原後果已標 contested 並說明主語不明。補一筆 known_issues_zh 說明歸屬依據。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "property.fair_trade 指公平交易與度量衡，「取與貴分曉」泛指拿取給予分明，對應過度。",
+     "suggestion_zh": "改 proposed 或標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "property.fair_trade 改為 proposed:取與分明。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.5.12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles define 無字面依據；兩項要求（身端、慈寬）互相獨立，宜拆開。",
+     "suggestion_zh": "刪 social.roles，拆成兩筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 social.roles；拆成 5.12.a（身端）與新增 5.12.b（慈而寬）。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.6.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "段文首兩句「流俗眾、仁者希」被略去，且「人多畏」是描述仁者而非規範；speech.truthfulness 對「言不諱」亦偏強。",
+     "suggestion_zh": "principle 明示這是理想人格的描述，stances 調整。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 補入「流俗眾、仁者希」並標明是描述；speech.truthfulness 改 proposed:直言不諱，刪除 self.exemplar。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.6.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是把「無限好／無限害」兩個後果重述，沒有說出「宜親近仁者」；title 取的是後果。",
+     "suggestion_zh": "principle 改為親近仁者，無限好與害列入後果並標方向。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 改為親近仁者（interpretive）；無限好／無限害列為後果並標方向。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.7.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「心眼口三到」對應 mind.mindfulness 屬概念過度對應；原文只說讀書要三到，未談正念。",
+     "suggestion_zh": "拿掉 mind.mindfulness，保留 knowledge.learning。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.mindfulness，只保留 knowledge.learning require。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.7.02.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「方讀此、勿慕彼」是讀書專一，不等於 mind.mindfulness。",
+     "suggestion_zh": "拿掉 mind.mindfulness，或改用 proposed 概念（讀書專一）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.mindfulness，只保留 knowledge.learning require。"
+     }
+    }
+   ]
+  },
+  "clm.dizigui.7.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.hygiene 偏向健康衛生；原文只說房室几案清潔、筆硯擺正，未談健康。",
+     "suggestion_zh": "只保留 proposed:整理與愛惜物品，或確認 hygiene 的定義涵蓋居處整潔。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "health.hygiene 的標籤是「清潔與衛生」，原文「房室清、牆壁淨、几案潔」字面就是清潔，有字面依據；「筆硯正」的擺放部分已由 proposed:整理與愛惜物品 涵蓋，兩者並存不算過度對應。"
+     }
+    }
+   ]
+  }
+ }
+}

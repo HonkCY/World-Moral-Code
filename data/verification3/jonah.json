@@ -1,0 +1,38 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "jonah",
+ "claims": {
+  "clm.jonah.02.01-10.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 2:8 只是描述「持守虛妄之物者離棄自己的慈愛」，principle 寫成「受到貶抑」，把描述改成評價，而原文實際內容反而放進 claimed_consequences，等於把主張本身當後果重述；stance 標 condemn 亦偏強。",
+     "suggestion_zh": "principle 直接轉述「持守虛妄之物的人離棄自己的慈愛」，claimed_consequences 清空；stance 改 discourage 或維持 condemn 但在 known_issues 說明這是禱詞中的對比陳述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：2:8 原文是描述「持守虛妄之物的人離棄自己的慈愛」，原 principle「受到貶抑」是整理者的評價，後果又重述原句。principle 改為直接轉述，claimed_consequences 清空；condemn 保留，在 known_issues_zh 說明這是禱詞中的對比陳述、非禁令。"
+     }
+    }
+   ]
+  },
+  "clm.jonah.04.04-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "nature.animal_treatment praise 只依 4:11 末句「還有許多牲畜」，原文並未稱讚對動物的對待，概念對應過度。",
+     "suggestion_zh": "移除該立場，只留 relationships.compassion，或在 known_issues 提及牲畜。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：牲畜只是耶和華憐惜尼尼微的理由之一，原文沒有讚許人對動物的對待。移除 nature.animal_treatment praise，只留 relationships.compassion praise，並在 known_issues_zh 提及牲畜。"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "joshua",
+ "claims": {
+  "clm.joshua.04.04-14.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文 4:5–7 是約書亞對被選出的十二人說「你們要告訴他們」（ואמרתם），scope.addressees_zh 寫成「以色列人」、population 為 parents，比原文對象寬。",
+     "suggestion_zh": "addressees_zh 改為「被選出的十二人（約書亞對他們說話）」，推廣到以色列人／父輩寫入 known_issues_zh，並與 04.15-24.a（對全體以色列人說）區分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：4:4–7 是約書亞對被選出的十二人說「你們要告訴他們」。addressees_zh、population.zh 與原則中的補字改為這十二人，scope 證據補引 4:4–5；推廣到以色列父輩的問題寫入 known_issues_zh，並指向對全體以色列人說的 clm.joshua.04.15-24.a。population 標籤保留 parents（這十二人是以兒女的父親身分受命）。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.05.01-08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "5:6 是敘事者回述曠野世代因「不聽耶和華聲音」而消逝，並非提出行為規範；claim_type 用 virtue_or_character、stance 用 condemn 比原文只述事由與後果更強（4.1 第 4 類）。",
+     "suggestion_zh": "改為描述性類型或 ideal_or_exhortation，stance 改用 discourage，或僅放在 known_issues_zh；principle 目前是敘事轉述而非原則。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原則確是敘事轉述：改寫為「敘事者回述：戰士沒有聽從耶和華的聲音，本段以此說明這一代為何在曠野消逝」，後果另述，interpretation_status 改為 reasonable_interpretation，known_issues_zh 註明本段沒有命令句、譴責是依神罰回述作的解讀。claim_type 不改：抽取規範 4.1 第 4 類明定只描述後果時用 virtue_or_character。立場 condemn 改不改要斟酌（discourage 是「勸阻」，本段也沒有勸告），立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.06.12-25.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[1]",
+     "severity": "minor",
+     "problem_zh": "金銀銅鐵歸入耶和華庫的豁免，與同段另立的 clm.joshua.06.12-25.d 內容重複。",
+     "suggestion_zh": "保留其一（建議留在 d，b 的例外只寫喇合），或在兩筆間用 repeats／alternatives 互指。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：6:19 金屬歸耶和華為聖、入庫，與 clm.joshua.06.12-25.d 的原則重複（同段同一原則只抽一次）。刪去 b 的第二個例外，只留喇合；known_issues_zh 指向 d。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.06.12-25.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances[1]",
+     "severity": "minor",
+     "problem_zh": "stance worship.divine_name（神名與神聖之物的敬畏）過度套用：6:19 只說金銀銅鐵「歸耶和華為聖」並入庫，並未談神名或對聖物的敬畏。",
+     "suggestion_zh": "刪除 worship.divine_name；改用 proposed:聖物歸入聖庫 或僅保留 war.conduct。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：6:19 只說這些東西「歸耶和華為聖」（קֹדֶשׁ לַיהוָה），要收入耶和華的庫，沒有談神名，也沒有談對聖物的敬畏。刪去 worship.divine_name，只保留 war.conduct；不另立 proposed 概念。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.06.26-27.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act/scope",
+     "severity": "minor",
+     "problem_zh": "原文 וַיַּשְׁבַּע（hiphil）是約書亞使百姓起誓，英譯為「commanded them with an oath」；主張只寫「受詛咒」，未交代這是約書亞令人民立誓遵守的詛咒，addressees 也只寫「重建耶利哥的人」。",
+     "suggestion_zh": "在 known_issues_zh 或 scope 補明約書亞以誓令人民不得重建此城（文本字面為 hiphil 的使起誓）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：וַיַּשְׁבַּע 是 hiphil 使役式，約書亞是使〔人〕起誓。原則與標題改為在誓言中宣告詛咒；addressees_zh 寫成「受約書亞誓言約束的人（原文未寫出受誓對象）；詛咒所指為日後重建者」；known_issues_zh 說明 hiphil，並把「依語境為以色列人」標為整理者推論。本段譯文不提供，所以沒有引英譯。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.07.10-21.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances[0]",
+     "severity": "minor",
+     "problem_zh": "justice.courts（審判與司法程序）對應偏強：本段是耶和華以抽選逐層指出犯者，並非審判程序的規範。",
+     "suggestion_zh": "刪除 justice.courts，改用 proposed:抽籤查出犯者，或僅保留 justice.capital_punishment。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。7:14–15 由耶和華逐層選出犯者，再定罰，算不算 justice.courts 的「司法程序」要斟酌；驗證者建議的「抽籤」原文沒寫（沒有 גּוֹרָל），known_issues_zh 已註明選取所用的器具未說。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.09.01-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "此筆依據的是人物的一句反問（9:7「怎能與你們立約」），claim_type action_prohibition、stance prohibit 比反問所能支持的更強，且該句並未被敘事標為法條。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或維持 interpretive 但 stance 用 discourage；在 known_issues_zh 註明僅為人物反問。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues_zh 加註：依據只是以色列人（敘事人物）的反問，敘事沒有把它標為律法條文。claim_type 不改：反問「怎能與你立約」含的是限制，不是厭惡或後果描述（4.1 第 4 類的情形）；ideal_or_exhortation 會把限制誤寫成勸勉。強度標為未說明，讀法為合理解讀，說話者為人物，這幾項已表達它不是法條。prohibit 與 discourage 的取捨要斟酌，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "joshua.08.30-35",
+    "what_zh": "8:33 明說以色列人分站基利心山與以巴路山、在約櫃兩旁為百姓祝福，是依摩西起初所命；此一儀式要求連於摩西之命，與同段已抽的 8:31 築壇同屬「依摩西所命」，卻未抽取。",
+    "quote": "כַּאֲשֶׁ֨ר צִוָּ֜ה מֹשֶׁ֣ה עֶֽבֶד־יְהוָ֗ה לְבָרֵ֛ךְ אֶת־הָעָ֥ם יִשְׂרָאֵ֖ל בָּרִאשֹׁנָֽה׃",
+    "batch": "joshua.b001"
+   },
+   {
+    "segment_id": "joshua.10.15-27",
+    "what_zh": "約書亞命令戰士不要停留、追擊敵人、不讓他們進入城邑，理由是耶和華已將他們交在手中（特定戰役指令，限對象）。",
+    "quote": "אַל־תַּעֲמֹדוּ רִדְפוּ אַחֲרֵי אֹיְבֵיכֶם",
+    "batch": "joshua.b002"
+   }
+  ],
+  "clm.joshua.10.38-43.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "本段是敘事者報告約書亞「照耶和華所命」滅盡所攻之地（כַּאֲשֶׁר צִוָּה יְהוָה），命令本身沒有以直接引語出現；標為 rule_formulation 且說話者為耶和華，與文本形式不符。",
+     "suggestion_zh": "speech_act.mode 改為 narrative_example，說話者寫敘事者；known_issues_zh 註明命令內容由敘事回述推得。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "10:40 的「כַּאֲשֶׁר צִוָּה יְהוָה」是敘事者回述，命令沒有以直接引語出現。speech_act 改為 narrative_example、說話者改為敘事者（回述耶和華的命令），known_issues_zh 註明命令內容由敘事回述推得。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.11.06-09.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "『nature.animal_treatment require』把砍斷敵軍馬腿筋當作動物對待的要求，概念對應過度（原文談的是戰爭中毀去敵軍戰力）。",
+     "suggestion_zh": "移除 nature.animal_treatment，只留 war.conduct；或用 proposed 概念。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（砍斷馬腿筋字面上是對動物的處置，但用意在毀去敵軍戰力，是否保留 nature.animal_treatment 需要斟酌）。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.11.10-23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "11:12、11:15、11:20 是敘事者回述『照摩西／耶和華所命』，並非直接頒布的命令；標為 rule_formulation、說話者為耶和華經摩西，形式過強。",
+     "suggestion_zh": "mode 改為 narrative_example（敘事者回述），known_issues_zh 註明命令內容由敘事回述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "11:12、11:15、11:20 都是敘事者回述「照摩西／耶和華所吩咐的」。speech_act 改為 narrative_example（敘事者回述經摩西傳給約書亞的命令），known_issues_zh 註明命令內容由敘事回述推得。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.17.14-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "『property.wealth_acquisition recommend』與原文不貼切：約書亞建議的是開墾森林以取得更多可居之地，並非一般的求財。",
+     "suggestion_zh": "改用較貼切概念（如 property.inheritance），或 proposed 概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "17:14 爭議的是所分的產業（נַחֲלָה）只有一分，約書亞答以開墾山林、山地歸他們。這是分地問題，不是一般求財。立場改為 property.inheritance recommend，和本批其他分地主張一致。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.01-15.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本沒有給出分量標籤；此為先知式口吻的命令，強度是抽取者推定。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "修訂：強度改為 unspecified；文本只有人物的命令句，沒有分量標籤或罪名分類。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.01-15.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本沒有給出分量標籤；此為先知式口吻的命令，強度是抽取者推定。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "修訂：強度改為 unspecified；文本只有人物的命令句，沒有分量標籤或罪名分類。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.01-15.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本沒有給出分量標籤；此為先知式口吻的命令，強度是抽取者推定。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "修訂：強度改為 unspecified；文本只有人物的命令句，沒有分量標籤或罪名分類。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.01-15.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "立場標為 recommend，讀來像是推薦在祖先之神或亞摩利人之神中擇一；原文是「若你們以事奉耶和華為不好，今日就選擇」的條件式挑戰，並非建議事奉他神（known_issues 雖已說明，但標籤仍易誤導）。",
+     "suggestion_zh": "改用 other／不放 recommend，或把 claim_type 與立場改為描述「要求作出抉擇」，並保留條件。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文 בַּחֲרוּ 是條件式的命令，用 recommend 或 require 都要再斟酌；known_issues_zh 已寫明不解作允許崇拜他神。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.16-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.apostasy 標 condemn：百姓說「斷不敢離棄耶和華」是自我承諾的表態，原文並未對背教作出一般性譴責。",
+     "suggestion_zh": "移除 condemn 立場，或改為 worship.one_god require 加 worship.idolatry 的 prohibit 之類更貼近字面的標籤。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "חָלִילָה לָּנוּ（斷不敢）是表達厭惡的套語，對象正是「離棄耶和華去事奉別神」；依規範 4.1 第 4 點，表達厭惡用 condemn。立場的適用範圍由主張的 scope 限定，known_issues_zh 也已寫明這是百姓的集體承諾，不是普遍譴責。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.19-28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "「石頭將向他們作見證，防止否認上帝」不是做或不做會發生的後果，而是立石的目的（「恐怕你們背棄你們的上帝」）；屬 4.1 所說的假後果。",
+     "suggestion_zh": "移到 principle 說明或 known_issues_zh；後果只留降禍與滅盡。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立石作見證是目的（פֶּן「恐怕」），不是後果。已從 claimed_consequences 刪除，改記在 known_issues_zh。"
+     }
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「不赦免過犯與罪」被標為 if_violated；原文 24:19 是在約書亞說「你們不能事奉耶和華」時作為其理由直接陳述，並非明確掛在離棄的條件下。",
+     "suggestion_zh": "標為 unspecified，或移到 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "24:19 的「不赦免」是作為「你們不能事奉耶和華」的理由說出的。方向改為 unspecified，並用 note_zh 說明。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了「警戒背棄」（24:20）與「立石為見證」（24:26–27）兩件事，且 principle 標 interpretive 而 scope 標 explicit，不一致。",
+     "suggestion_zh": "principle 只寫條件式警告（若離棄耶和華事奉外神，他將降禍滅盡）；立石作見證另述或放 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 只留 24:20 的條件式警告（勸阻離棄耶和華、事奉外邦神），立石見證移到 known_issues_zh；標題同步修改。principle 是把條件句讀成勸阻，所以維持 interpretive 並寫明理由；scope 只記受話者，原文明說，所以維持 explicit。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本標籤。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。note_zh 註明不赦免、滅盡的警告記在後果欄。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.19-28.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本沒有給出分量標籤；此為先知式口吻的命令，強度是抽取者推定。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "修訂：強度改為 unspecified；文本只有人物的命令句，沒有分量標籤或罪名分類。"
+     }
+    }
+   ]
+  },
+  "clm.joshua.24.19-28.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strength 標為 strong，但文本沒有給出分量標籤；此為先知式口吻的命令，強度是抽取者推定。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "修訂：強度改為 unspecified；文本只有人物的命令句，沒有分量標籤或罪名分類。"
+     }
+    }
+   ]
+  }
+ }
+}

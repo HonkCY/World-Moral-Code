@@ -1,0 +1,2076 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "1-corinthians",
+ "claims": {
+  "clm.1-corinthians.01.10-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「同心、不要分裂」用 social.harmony 的 recommend，但原文是 παρακαλῶ 的懇求，且講的是教會內的分裂；概念可用，但強度與 recommend 一致。justification 的 kind 與 speech_act 皆可；主要問題是 population 以 adherents 標示，而原文對象是『弟兄們』，可接受。",
+     "suggestion_zh": "可考慮 community.religious_community 或 proposed 概念；保留現狀亦可。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.01.10-17.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為保羅陳述自己受差遣（οὐ γὰρ ἀπέστειλέν με Χριστὸς βαπτίζειν ἀλλὰ εὐαγγελίζεσθαι），是敘述性自我說明，被標成 action_obligation／require，並以 strong 強度與 community.proselytizing require 呈現，等於把個人使命當成普遍義務；known_issues 已承認不推廣，卻仍給了義務類型。",
+     "suggestion_zh": "改為描述性類型（如 other），stance 不用 require，strength 改 unspecified，speech_act 標 narrative_character_speech 或保留 argument 並於 known_issues 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：這是保羅個人受差遣的敘述，非可抽取的普遍規範主張。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「這是基督給保羅的差遣」只是重述主張本身，不是理由。",
+     "suggestion_zh": "刪除，改把 ἵνα μὴ κενωθῇ 視為目的／後果即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨主張刪除；所稱差遣只是重述。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.01.18-25.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "principle 寫「信靠〔所傳的信息〕受到肯定」，原文只說神樂意藉傳講的愚拙拯救信的人，是對神作為的描述，並未下規範或讚揚信靠；『受到肯定』是抽取者加上的評價。",
+     "suggestion_zh": "改為描述：神樂意藉所傳之道拯救信的人；claim_type other，stance 勿用 praise，或不抽成主張。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：經文描述神藉宣講拯救信者，未對信靠作規範性肯定。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「世界憑智慧未能認識神」是這項救法的背景說明，不是『為何應信』的理由，kind other 亦含糊。",
+     "suggestion_zh": "改放 known_issues 或標為前提。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨主張刪除。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果重述原則本身，且方向標 if_followed，但原文並未說『信則得救』的條件句，只是神的作為。",
+     "suggestion_zh": "direction 改 unspecified 或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨主張刪除。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.01.26-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 的 recommend 為「因主誇耀」所引伸；mind.pride 用 discourage 方向可，但原文 μὴ καυχήσηται 是目的子句，非直接命令。",
+     "suggestion_zh": "worship.devotion 可刪；principle 兩句分屬目的子句與引經，標為 ideal_or_exhortation 可，注意不說『明說』。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除由「因主誇耀」引伸的 worship.devotion 立場。"
+     }
+    },
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「在基督裡是出於神」讀作理由偏強，是陳述而非明示『因此』。",
+     "suggestion_zh": "可降為 assumptions 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除未明示構成理由的第二項。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.02.01-05.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文為保羅自述其傳講方式及目的（ἵνα…），並非對收信者的規範；抽成『目標是使信心以神能力為根據』並標 recommend／ideal_or_exhortation，把敘事變成教導。",
+     "suggestion_zh": "若保留，只作為保羅自述的目的，speech_act 用 narrative_character_speech，stance 勿 recommend；或視為 no-normative。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：保羅自述傳講目的，非對收信者的規範。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind exemplar 不貼切，這是保羅描述自己的傳講方式。",
+     "suggestion_zh": "改 other 或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨主張刪除。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.02.06-16.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「愛神受到肯定」原文沒有；2:9 引經只說神為愛他的人預備了事，是描述性宣告。stance praise worship.devotion 且 principle 為抽取者的評價語。",
+     "suggestion_zh": "改寫為「神為愛他的人預備了……」；claim_type other；stance 以描述為主或不抽。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：神為愛祂者預備之事是宣告，非對愛神的讚揚。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "此句與 principle 重疊，並被當作後果，但實為整項主張。",
+     "suggestion_zh": "合併，principle 直接寫該宣告。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨主張刪除。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.03.01-04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文用反問句指出他們屬肉體，是責備；『嫉妒、紛爭與分黨受到責備』基本忠實，但 proposed:群體紛爭 與 social.harmony（可用）重疊；strength unspecified 合適。",
+     "suggestion_zh": "可用 social.harmony 加 define／condemn 之外的方式；問題不大。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "保留 proposed:群體紛爭；它直接指向經文所責備的爭競與分黨，並不與正面的 social.harmony 重複。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.03.05-09.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「各按自己的勞苦領受報酬」是對同工的宣告，卻被標成 community.proselytizing 的 praise，原文並未讚揚傳教；此段談的是同工身分與神使其生長。",
+     "suggestion_zh": "stance 改為較貼切概念（如 proposed:同工的賞報），或不放 proselytizing praise。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除：同工報酬的敘述未直接讚揚傳教。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "報酬屬原文給的後果卻放在 principle 而 claimed_consequences 為空；此為後果結構錯置。",
+     "suggestion_zh": "principle 改寫為同工身分與責任（如不因人而誇），報酬放入 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "隨主張刪除。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.03.10-17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community recommend 為抽取者推論；原文只說各人要小心如何建造（βλεπέτω），建造材料未指共同體義務。",
+     "suggestion_zh": "改 proposed:謹慎建造或 self.diligence，不套共同體義務。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:謹慎建造，避免推為一般共同體義務。"
+     }
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "二則後果 direction 標 unspecified 不錯，但第二則 outcome_type 'other' 可改 worldly_harm/liberation_salvation 混合描述。",
+     "suggestion_zh": "可拆為損失與得救兩個後果。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "第二則後果忠實保留同一條件句中的受損與得救；不拆成會重複同一原則。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.03.10-17.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "3:17 為條件警告（εἴ τις τὸν ναὸν…φθείρει），principle 寫「毀壞神的殿受到警告」，concept 又為 proposed:毀壞宗教共同體，原文並未明說殿指共同體以外的任何意義，抽取者自行限定。",
+     "suggestion_zh": "改為「若有人毀壞神的殿，神必毀壞他」，claim_type 可 action_prohibition，並於 known_issues 說明殿=眾人（複數）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為條件警告，不預先限定神殿的具體意義或毀壞方式。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind purity 不貼切；原文是殿為聖。",
+     "suggestion_zh": "改 other 或 conceptual_definition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由種類改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.03.18-23.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.wisdom recommend 方向可疑：原文要自認有智慧者成為愚拙，未推崇『智慧』作為德性，反是貶世間智慧。",
+     "suggestion_zh": "改為 self.humility 為主，移除 knowledge.wisdom 或改 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 knowledge.wisdom，保留直接相關的謙遜。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.03.18-23.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "populations 標 adherents 但 addressees 為 null，與一般對『你們』說不一致；「所有都是你們的」是理由而非單純 other。",
+     "suggestion_zh": "addressees 填「收信者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 補為收信者（你們）。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.01-05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles recommend 勉強；這是要人如何看待使徒，非角色義務。",
+     "suggestion_zh": "可用 proposed:如何看待使徒。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:看待使徒職分。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.01-05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.loyalty 適用範圍是對朋友、主人的忠誠，這裡的πιστός 是管家的忠信可通，但概念邊界說明顯示需謹慎；strength strong 為抽取者感覺（ζητεῖται 為『所要求的』，可為 strong）。",
+     "suggestion_zh": "可保留，或用 proposed:管家的忠信。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:管家的忠信，避免關係忠誠的概念邊界。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.01-05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "把『主將照明暗中隱祕』與『各人稱讚』並為理由可，但稱讚部分屬後果；且 assumptions 把保羅自述放進前提過度。",
+     "suggestion_zh": "稱讚移至 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將各人從神得稱讚移入後果並刪除不必要前提。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.06-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 ἵνα μάθητε 是保羅用自己與亞波羅作比喻的目的，推為普遍 ideal_or_exhortation 可，但 justification 與 principle 內容重複（皆為避免自高）。",
+     "suggestion_zh": "justification 移除，避免重複。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除與原則重複的理由。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.06-13.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文 4:12-13 是保羅自述經歷，跨段拼接 4:16 的效法勸告成一筆『要效法受辱仍祝福的榜樣』，是兩處原文的推論合併，且 principle 以「作為被勸效法的榜樣」補入原文沒有連結的意思；強度與 stance（relationships.enemies recommend、self.patience praise）都是推導。",
+     "suggestion_zh": "改為描述保羅的實踐（narrative_example），stance 降為 praise 且 interpretive，並在 known_issues 說明連結 4:16 是詮釋。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為保羅與同工的經歷描述，明記與4:16效法勸告的連結屬解讀。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.14-21.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把提摩太提醒的事與效法放同一句，混為一個原則；效法保羅為勸告，提摩太之事為敘述。",
+     "suggestion_zh": "principle 僅寫 μιμηταί μου γίνεσθε，提摩太放 scope 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只保留效法保羅；提摩太事蹟移入註記。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.04.14-21.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「責備自高」中的『責備』為推論，保羅只描述他們自高並說要察看能力；interpretation_status 已標 reasonable，但 principle 內含『受到責備』。",
+     "suggestion_zh": "改寫為「有些人自高；保羅將察看其能力而非言語」，stance 用 condemn 需 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為經文所述自高及保羅將察看能力，不加「受到責備」。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.05.01-05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.incest 嫌過度：原文只說『有人有他父親的妻子』，不指明為生母；known_issues 已說但 concept 仍用亂倫。",
+     "suggestion_zh": "改用 sexuality.misconduct condemn。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "亂倫改為較不預設親屬關係的 sexuality.misconduct。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.05.01-05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是反問（οὐχὶ μᾶλλον ἐπενθήσατε），principle 改寫為「應當哀痛」尚可，但 mind.pride discourage 與 proposed 概念為推導。",
+     "suggestion_zh": "可接受，註明反問。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "反問句明確以哀痛替代自高；現有轉述及明示反問引文足以支持。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.05.01-05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "二項皆為目的子句（εἰς/ἵνα），標為 if_followed 後果尚可；但『所指向的結果』語意含糊。",
+     "suggestion_zh": "改為「目的是……」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果改明示為目的。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.05.06-08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "稱『要清除舊酵』為純誠真實的要求，已為比喻；stance mind.ill_will discourage 未必貼切（κακία 為惡毒）。",
+     "suggestion_zh": "可用 proposed:除去惡毒或保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "κακίας直接可指惡意；mind.ill_will 的勸阻未超出原文比喻。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.05.09-13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 混合「判斷內部」「外部由神判斷」與「除去惡人」；『判斷』為反問句（οὐχὶ τοὺς ἔσω ὑμεῖς κρίνετε），宜分開。",
+     "suggestion_zh": "拆為除惡人義務，與內外判斷範圍兩部分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原主張只保留除去惡人的命令；外部者判斷範圍另立新筆。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "1-corinthians.04.06-13",
+    "what_zh": "保羅『被罵就祝福、被逼迫就忍受、被毀謗就勸慰』的實踐描述未單獨抽取（僅混入 c）。",
+    "quote": "λοιδορούμενοι εὐλογοῦμεν, διωκόμενοι ἀνεχόμεθα,",
+    "batch": "1-corinthians.b001"
+   },
+   {
+    "segment_id": "1-corinthians.05.09-13",
+    "what_zh": "保羅說與世上罪人不必斷絕往來，否則須離世；對外人不判斷。已部分涵蓋，但外人不由教會審判的立場可單獨成筆。",
+    "quote": "τοὺς δὲ ἔξω ὁ θεὸς κρίνει;",
+    "batch": "1-corinthians.b001"
+   },
+   {
+    "segment_id": "1-corinthians.07.17-24",
+    "what_zh": "7:19 宣告割禮與否不重要，重要的是遵守神的誡命，是獨立的價值排序。",
+    "quote": "ἡ περιτομὴ οὐδέν ἐστιν, καὶ ἡ ἀκροβυστία οὐδέν ἐστιν, ἀλλὰ τήρησις ἐντολῶν θεοῦ.",
+    "batch": "1-corinthians.b002"
+   },
+   {
+    "segment_id": "1-corinthians.08.01-06",
+    "what_zh": "8:4–6 獨一神的陳述是後文論證的神學前提；批次未將其列為 assumptions。",
+    "quote": "οὐδὲν εἴδωλον ἐν κόσμῳ, καὶ ὅτι οὐδεὶς θεὸς εἰ μὴ εἷς.",
+    "batch": "1-corinthians.b002"
+   },
+   {
+    "segment_id": "1-corinthians.08.07-13",
+    "what_zh": "8:8 食物不影響人在神前的地位，可獨立作為飲食自由的評價。",
+    "quote": "βρῶμα δὲ ἡμᾶς οὐ παραστήσει τῷ θεῷ",
+    "batch": "1-corinthians.b002"
+   },
+   {
+    "segment_id": "1-corinthians.09.08-14",
+    "what_zh": "保羅說自己未用此權利、忍受一切，免得妨礙福音；這是自身榜樣。",
+    "quote": "Ἀλλʼ οὐκ ἐχρησάμεθα τῇ ἐξουσίᾳ ταύτῃ, ἀλλὰ πάντα στέγομεν ἵνα μή τινα ἐγκοπὴν δῶμεν τῷ εὐαγγελίῳ τοῦ Χριστοῦ.",
+    "batch": "1-corinthians.b003"
+   },
+   {
+    "segment_id": "1-corinthians.10.06-13",
+    "what_zh": "上帝不讓人受超過能力的試探並開出路（已降為 assumption，應獨立成主張或安慰）。",
+    "quote": "πιστὸς δὲ ὁ θεός, ὃς οὐκ ἐάσει ὑμᾶς πειρασθῆναι ὑπὲρ ὃ δύνασθε",
+    "batch": "1-corinthians.b003"
+   },
+   {
+    "segment_id": "1-corinthians.10.23-30",
+    "what_zh": "「凡事可行，但不都有益／造就人」本身是規範性價值排序。",
+    "quote": "Πάντα ἔξεστιν· ἀλλʼ οὐ πάντα συμφέρει.",
+    "batch": "1-corinthians.b003"
+   },
+   {
+    "segment_id": "1-corinthians.11.11-16",
+    "what_zh": "在主裡男女互相依存，不可獨立。",
+    "quote": "οὔτε γυνὴ χωρὶς ἀνδρὸς οὔτε ἀνὴρ χωρὶς γυναικὸς ἐν κυρίῳ",
+    "batch": "1-corinthians.b003"
+   },
+   {
+    "segment_id": "1-corinthians.13.01-03",
+    "what_zh": "13:1-3 以條件式暗示愛的優先於恩賜；已涵蓋，無新增。",
+    "quote": "ἀγάπην δὲ μὴ ἔχω, οὐθέν εἰμι.",
+    "batch": "1-corinthians.b004"
+   },
+   {
+    "segment_id": "1-corinthians.12.12-26",
+    "what_zh": "12:26 同受苦、同歡喜被排除，可另立一筆。",
+    "quote": "καὶ εἴτε πάσχει ἓν μέλος, συμπάσχει πάντα τὰ μέλη· εἴτε δοξάζεται μέλος, συγχαίρει πάντα τὰ μέλη.",
+    "batch": "1-corinthians.b004"
+   },
+   {
+    "segment_id": "1-corinthians.15.29-34",
+    "what_zh": "15:32 的「吃喝吧」是論敵觀點，已正確排除；但 15:34 的羞愧用意未處理。",
+    "quote": "πρὸς ἐντροπὴν ὑμῖν λαλῶ.",
+    "batch": "1-corinthians.b004"
+   },
+   {
+    "segment_id": "1-corinthians.16.01-12",
+    "what_zh": "16:3 要求由會眾認可的人攜帶捐款，涉及誠信與管理，被漏掉。",
+    "quote": "οὓς ἐὰν δοκιμάσητε διʼ ἐπιστολῶν, τούτους πέμψω ἀπενεγκεῖν τὴν χάριν ὑμῶν εἰς Ἰερουσαλήμ·",
+    "batch": "1-corinthians.b004"
+   },
+   {
+    "segment_id": "1-corinthians.12.27-31",
+    "what_zh": "12:28-30 以反問表示不是人人有同樣恩賜，涉及恩賜多樣與不應要求一致，被忽略。",
+    "quote": "μὴ πάντες ἀπόστολοι; μὴ πάντες προφῆται; μὴ πάντες διδάσκαλοι; μὴ πάντες δυνάμεις;",
+    "batch": "1-corinthians.b004"
+   }
+  ],
+  "clm.1-corinthians.06.01-08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community 標 require 超出文本；原文只用反問責備，未明令義務。",
+     "suggestion_zh": "刪除或改標 recommend，主立場用 justice.courts。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除無明文依據的共同體 require，並將審判世界／天使改列為 other 論證前提。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「聖徒將審判世界／天使」是保羅的論證前提，kind 標 rhetorical_question 不精確。",
+     "suggestion_zh": "改為 appeal_to_authority 或 other，語句寫成論證前提。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改正理由類型。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.06.01-08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「寧可自己受不公與侵奪」是反問，語氣被寫成直接勸告；claim_type 為 recommendation 偏強。",
+     "suggestion_zh": "改為「保羅反問：為何不寧可受不義、受虧負」，並用 ideal_or_exhortation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留「為何不」的反問，類型改為 ideal_or_exhortation。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.06.09-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把不義者的清單合為一筆並用 proposed 概念；清單中的行為（行淫、偶像崇拜、通姦、偷竊、醉酒、辱罵等）各有既有概念。",
+     "suggestion_zh": "改依各項標既有概念，或拆分。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依清單拆分為十項主張，逐項使用既有概念；術語範圍未定者提出概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.06.12-20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「凡事都可做」是口號，保羅限定「不都有益」，但寫成 recommend 偏強；meta.duty_vs_consequence 對應過度。",
+     "suggestion_zh": "改為 constraint 描述，概念改用 proposed 或 meta.exceptions，不用 duty_vs_consequence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為較弱的勸勉，並以「自由的益處限制」提議概念取代 meta.duty_vs_consequence。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.06.12-20.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "保羅第一人稱的宣告被標 recommend。",
+     "suggestion_zh": "改為 praise 或移除，維持 voluntary_commitment。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第一人稱決意的立場改為 praise，不標為對所有人的 recommend。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.06.12-20.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "三條理由 kind 都標 relationship_role，其中「結合娼妓成一體」是描述性論據，不必同 kind。",
+     "suggestion_zh": "酌調 kind，如 conceptual_definition。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將三項論據分別改為 other、conceptual_definition、other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.01-07.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "7:1「不觸碰女人」是保羅引用的哥林多人信中說法，7:7 又承認恩賜不同；合併成一筆並標 recommend，把引用語當成保羅主張。",
+     "suggestion_zh": "7:1 與 7:7 拆開；7:7 才是保羅個人願望，7:1 標明引述並降低強度。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "原文未明標 7:1 是引述，不能接受其為哥林多人話的斷言；但已移除 7:1，只保留保羅在 7:7 的願望與恩賜差異。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.01-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "claim_type 與 7:6「讓步」的所指未釐清，recommend 與 weak 合理，但 justification 把「因淫亂」直接當理由。",
+     "suggestion_zh": "理由 kind 改為 appeal_to_consequence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「因淫亂」的理由類型改為 appeal_to_consequence。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.01-07.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「免得撒但因你們不自制而試探」是後果／目的，被放進 justifications。",
+     "suggestion_zh": "移到 claimed_consequences 或標 if_violated。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將撒但試探移至 if_violated 後果。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.08-11.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.desire 標 rank 不貼切；原文只比較結婚與「焚燒」。",
+     "suggestion_zh": "刪除 desire/rank，保留 marriage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除 sexuality.desire 的 rank。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.08-11.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.marriage 標 require 方向不對；原文是不再婚或和好的二選一。",
+     "suggestion_zh": "改用 sexuality.divorce 的 define／condition，和好用 relationships.reconciliation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "以 divorce prohibit 取代不貼切的 marriage require。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.12-16.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「不信者在配偶身上成聖，兒女才聖潔」是理由，kind 標 purity 尚可，但需注明保羅標示這是自己的意見。",
+     "suggestion_zh": "保留，並在 speech_act 強調非主的命令。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "說話者明示保羅說「我說，非主」。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.17-24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "social.roles 標 require 偏強；原文是「各人照所蒙召的」，強度 strong 亦偏高。",
+     "suggestion_zh": "改為 recommend 並降低強度，或加上 7:21 所示限定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "social.roles 改 recommend，強度改 moderate。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.17-24.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.fear 對應「不要掛慮」勉強；mind.contentment 或 wellbeing.tranquility 較適合。",
+     "suggestion_zh": "改為較貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "mind.fear 改為較貼切的 mind.contentment。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.17-24.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.slavery prohibit 偏強；「不要成為人的奴隸」在上下文可能是比喻。",
+     "suggestion_zh": "降為 discourage 並在 known_issues 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "降為 discourage 與 moderate，並註明可能的比喻語境。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.25-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions",
+     "severity": "minor",
+     "problem_zh": "「結婚沒有犯罪」是保羅對主張的限定，可作例外，但 consequence「肉身患難」與 justification 重複。",
+     "suggestion_zh": "去除重複，只保留於一處。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除與理由重複的肉身患難後果。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.07.36-40.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "sexuality.marriage 標 require 方向偏誤；本節描述婚姻的拘束期與再婚自由，未要求結婚。",
+     "suggestion_zh": "改為 define 或 permit。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "婚姻立場改為 permit，忠實反映喪偶後再婚自由。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.08.07-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.conscience require 不貼切；主旨是不絆倒弟兄。",
+     "suggestion_zh": "改用 community.religious_community 與 relationships.benevolence。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 relationships.benevolence，反映勿絆倒弟兄的主旨。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.03-07.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「免於工作〔自給〕」是譯者補字，原文只問「無權不工作」。",
+     "suggestion_zh": "改為「有權不必（為生計）工作」，並註明依 9:6。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「不必〔為生計〕工作」，刪除自給補足。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此段是保羅論證自己的權利，stance 為 permit 可，但 claim_type 與 9:14 的主張重複部分內容。",
+     "suggestion_zh": "維持 permit，說明與 9:14 的關係。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：本筆記保羅與巴拿巴的個別權利，與 9:14 的一般命令不重複。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.03-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "family.spouses 與原文只論攜妻同行的權利，概念偏離，婚姻義務並未被談論。",
+     "suggestion_zh": "改用 proposed 或去掉，或 population 精簡。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用「使徒攜信主妻子同行」提議概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.08-14.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「保羅說這是為我們寫的」把引律法與保羅詮釋混為一體；而原文問句是「上帝豈是掛念牛嗎」。",
+     "suggestion_zh": "拆成律法引文與保羅對其意義的詮釋。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：原主張已明示律法引文及保羅「為我們寫」的解讀，未混同其來源。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "保羅在 9:12 自己未使用此權利，strong 可能過重；原文用 διέταξεν（吩咐）。",
+     "suggestion_zh": "若依 διέταξεν 保留 strong，須在 known_issues 說明。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：διέταξεν 是吩咐，保留 strong，並補充說明 9:12 是保羅自述。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.15-18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「若出於自願便有報酬」放在 if_followed 並不精確，原文是 μισθός 條件句，且 9:18 把報酬界定為免費傳福音。",
+     "suggestion_zh": "在後果中註明報酬依 9:18 指免費宣講，或不列為後果。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除報酬條件作為後果，以免混同 9:17–18。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則混入「並非可誇之處」，此為單獨命題。",
+     "suggestion_zh": "分清責任與不可誇耀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則僅保留保羅傳福音的責任。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.15-18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「珍視」「不願讓落空」帶有詮釋；原文是「寧死也不讓人使我的誇口落空」。",
+     "suggestion_zh": "貼近原文，標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改貼近「寧死也不讓人使誇口落空」，並標合理解讀。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 為 community.proselytizing praise，焦點其實是免費宣講與不用權利，概念偏離。",
+     "suggestion_zh": "改用 proposed 或 property.wealth_use 相關。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用「免費傳福音」提議概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.19-23.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "9:19-23 是保羅自述，並非勸勉；抽取者靠 11:1（另一段）把它升格為 recommend 的典範，且以 interpretive 掛 reading=primary_text，跨段推論過強。",
+     "suggestion_zh": "改為保羅自述的 narrative_example，描述其做法；或僅列 9:19-23 為證據，不引 11:1 作推廣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為保羅自述的典範敘事，不以 11:1 跨段推成勸勉。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "recommend 把保羅自述變成對他人的建議。",
+     "suggestion_zh": "改為 praise 或不標 recommend，strength 設 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 praise，強度 unspecified。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "11:1 不是 9:19-23 的上下文引用，證據混段。",
+     "suggestion_zh": "去掉 11:1 證據。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已移除 11:1 證據及收信者效法的範圍。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.24-27.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「眾人跑只有一人得獎」被當作理由，其實是比喻前提。",
+     "suggestion_zh": "可保留但註明是比喻，不推及信徒只有一人得救（已有註）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：賽跑事實是此比喻勸勉的明示論證前提，並已註明不推為僅一人得救。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.09.24-27.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "9:25 只是描述競技者節制，「信徒應節制」是推論；已標 interpretive 但 claim 同時含保羅 ὑπωπιάζω 自述。",
+     "suggestion_zh": "原則改為「保羅以競技者節制自己為喻，說自己制伏身體」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為競技比喻與保羅制伏身體的自述。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "ἀδόκιμος（不合格）寫成後果，擔憂而非宣稱後果。",
+     "suggestion_zh": "註明是保羅的憂慮。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除把保羅憂慮列為宣稱後果。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.06-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "與 .c .d .e 重複同一理由，屬清單共同理由，可接受，但 10:6 的 τύποι 並非 exemplar 的 kind。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：共同的鑑戒理由可重複附於清單各項，且 exemplar 類型可表達鑑戒。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.06-13.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "πορνεύειν 譯為「淫亂」可，但用 sexuality.misconduct 尚可；後果寫「一天倒斃二萬三千人」為既往事件，已註明，OK。",
+     "suggestion_zh": "無需大改。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：原有 stance 與既往事件的限定均符合原文。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.06-13.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "10:13 上帝信實不讓人受過分試探，被放進 assumptions，其實是對受試探者的獨立鼓勵／保證。",
+     "suggestion_zh": "另立一筆主張或改為 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已另立 10:13 上帝信實與出路主張，並自本筆 assumptions 移除。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.diligence 與「警醒免得跌倒」不貼；diligence 邊界說明明言不包含此類。",
+     "suggestion_zh": "改 proposed:警醒不跌倒 或 self.humility。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「警醒免得跌倒」提議概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.14-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不可同時分享主與鬼魔的杯和筵席」原文是 οὐ δύνασθε（你們不能），寫成「不可」略為加強。",
+     "suggestion_zh": "保留「不能」語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改「不可」為「不能」。"
+     }
+    },
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "10:22 反問收束語（「惹主嫉妒嗎？」）依指南屬假理由。",
+     "suggestion_zh": "移到 known_issues 或作為警示。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 10:22 反問收束語作理由。"
+     }
+    },
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "「一個餅一個身體」是理由／論證前提而非主要預設。",
+     "suggestion_zh": "可移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將一餅一身體移至 justifications。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.14-22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「你們自己判斷我的話」（10:15）是修辭邀請，不等於 knowledge.inquiry recommend，claim_type 亦偏強。",
+     "suggestion_zh": "降低強度或不抽取。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除：10:15 是修辭性邀請，非獨立倫理主張。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.23-30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「益處」為補字（已標〔〕）；stance relationships.benevolence 尚可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：〔益處〕已標為語境補足，relationships.benevolence 可用。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.23-30.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "原文 10:28 是「為那告訴你的人和良心」，10:29 說明是他人的良心；寫法大致正確，但 10:28 的人未明指為信徒或不信者。",
+     "suggestion_zh": "保持不指明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "例外未指明告知者身分，原筆已如此處理。"
+     }
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "10:23「凡事可行」是引用哥林多人口號，未列入，且與 10:25-27 的許可關係未說明。",
+     "suggestion_zh": "known_issues 註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補註 10:23 為引述口號，本筆限具體飲食許可。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "consumption.dietary_laws 可；但未標 exempt 或例外概念。",
+     "suggestion_zh": "可接受。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：既有飲食許可及 exceptions 已充分表達，無須另加 exempt。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.10.31-33.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 邊界為對神的虔信皈依，此處是凡事榮耀上帝的普遍準則，不貼切。",
+     "suggestion_zh": "改 proposed:凡事榮耀上帝，或 meta.motivation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用「凡事榮耀上帝」提議概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.01-10.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "稱讚已然持守，並非要求；用 virtue_or_character 可，但 social.custom 概念略偏。",
+     "suggestion_zh": "可接受。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：本筆忠實記錄稱讚持守傳承，類型與概念可接受。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.01-10.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「κατὰ κεφαλῆς ἔχων」未明說是什麼（蒙頭），且 οὐκ ὀφείλει 為「不應當」，寫成 prohibit/strong 可接受；「頭」是否指基督待議。",
+     "suggestion_zh": "known_issues 提及 κεφαλή 的雙關。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補記 κεφαλή 可指實際頭或與 11:3 關係相關，未裁定。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「是上帝的形像與榮耀」是 7 節理由，沒問題。",
+     "suggestion_zh": "無。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：11:7 作為理由已有直接引文。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.01-10.d": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "一筆混入 11:10「女人應在頭上有權柄」，且標 interpretive，與 11:5-6 的蒙頭要求混為一個原則；權柄意義不明。",
+     "suggestion_zh": "11:10 另立或僅放 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "自蒙頭原則移除 11:10 權柄語句，改列已知歧義。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "11:6 是條件論證不是 rhetorical_question，kind 標錯；並把「剪髮羞恥」當理由。",
+     "suggestion_zh": "改 appeal_to_consequence／other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.11-16.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "11:13 原文為「請你們自己判斷：女人不蒙頭禱告合宜嗎？」，抽取者把反問改寫成 discourage 並補〔意在勸阻〕，且 stance 用 discourage 與 11:5-6 的 require 不一致。",
+     "suggestion_zh": "principle 保留反問形式、標 interpretive；或與 11:5-6 的蒙頭主張互連。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除：只是同一蒙頭論證的反問，重複 11:5–6 而不另立勸阻。"
+     }
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "11:11-12 男女互相依存、「在主裡」被略去，屬重要限定。",
+     "suggestion_zh": "另立一筆主張或在 principle 提及。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "另加男女在主裡相互依存主張。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.11-16.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "11:15 的 ὅτι 子句是理由，無誤；但 11:16「無此習慣」未處理。",
+     "suggestion_zh": "另列或寫入 known_issues（已部分）。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：11:16 已在 known_issues 註明其習俗指向未明。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.17-22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是「我不稱讚」，抽取者寫成「斥為輕視」與「羞辱」，其中 11:22 是反問，被改成斷言性譴責，略強。",
+     "suggestion_zh": "保留反問語氣，標 interpretive。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改保留「不稱讚」和反問語氣，標合理解讀。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "提議概念「羞辱匱乏者」與現有 relationships.respect 可能重疊；且 11:21 醉酒未被概念化。",
+     "suggestion_zh": "可接受。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "拒絕：提議概念專指羞辱匱乏者，比一般尊重貼切；醉酒在此是情境描述。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.23-26.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「要如此行，以紀念耶穌」：原文是「為紀念我」，說話者為耶穌，且前一句「吃」未出現；原則受話者應為門徒及保羅傳交對象，speech_act 標 narrative_character_speech 與 strength strong 的依據是保羅傳遞，沒有指出這是普遍命令。",
+     "suggestion_zh": "principle 保留「紀念我」；speech_act 可標 direct_teaching（轉述主的命令）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「紀念我」，改 speech_act 為 direct_teaching，並不補「吃」。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "11:26「宣告主的死」是意義說明而非後果。",
+     "suggestion_zh": "改放 principle 或 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將宣告主死改入原則作儀式意義。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "proposed 概念含「共同領用的規範」，過大。",
+     "suggestion_zh": "分開概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "縮窄提議概念定義。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.27-34.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "major",
+     "problem_zh": "把 11:30「許多軟弱患病並有相當多人睡了」寫成 divine_punishment 並「歸因於此」，原文只說「因此」(διὰ τοῦτο)，未明言是上帝刑罰；且 11:31 兩句屬不同層次。",
+     "suggestion_zh": "outcome_type 改為 worldly_harm，註明「因此」的指向；11:32 屬管教，別混為刑罰。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改 worldly_harm，明示「因此」但不定為神罰；管教仍保留為神學前提。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「不相稱」ἀναξίως 與 11:29 「不分辨身體」被混為同義。",
+     "suggestion_zh": "分開寫。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "分開不相稱領受、不分辨身體與審察自己。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.27-34.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "「彼此等候」誤標 proposed:紀念主的餅與杯，與原文（共餐時禮讓）不符；概念與內容不對應。",
+     "suggestion_zh": "改 social.etiquette 或 community.religious_community。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用「共同進餐彼此等候」提議概念。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.11.27-34.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "「餓了在家吃」被標成「紀念主的餅與杯」，概念不對。",
+     "suggestion_zh": "改為 consumption.moderation 或 community 概念，或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用「飢餓者先在家吃」提議概念。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "ἵνα μὴ εἰς κρίμα 是目的子句；標 divine_punishment 偏強。",
+     "suggestion_zh": "改為 other／moral_evaluation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "後果改為 other，保留目的子句語氣。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.12.01-03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「不要對屬靈之事無知」被標為 knowledge.learning recommend，但原文談的是屬靈恩賜／屬靈之事，不是一般學習。",
+     "suggestion_zh": "改用 proposed 概念，或拿掉此立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 proposed:屬靈之事的認識。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.12.12-26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 12:21 說眼不能對手說「我不需要你」，是身體比喻的描述，並非「不可」的禁令；claim_type 標 action_prohibition、立場 prohibit 偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation，立場用 recommend/condemn，並保持比喻性質。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 ideal_or_exhortation 與 recommend，保留身體比喻性。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community 是概念邊界不明的總稱。",
+     "suggestion_zh": "可改用 proposed 概念或 relationships.respect。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 relationships.respect。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.12.12-26.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 ἵνα 子句是上帝配合身體的目的；『應』是轉述者加的。已在 known_issues 說明，但「同受苦、同歡喜」的規範性內容被棄置。",
+     "suggestion_zh": "考慮把同受苦同歡喜納入原則或另立一筆。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "理由類型已改 cosmic_order；12:26 是身體比喻的描述，沒有另立命令。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由 kind 用 other，可用 cosmic_order 或 divine_command 之類。",
+     "suggestion_zh": "換用較貼切的 kind。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為 cosmic_order。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.12.27-31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "ζηλοῦτε 的語氣已標為可能直述，卻標 interpretive 而 strength 給 moderate，依據不足。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.13.01-03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "ἀγάπη 對應 relationships.benevolence 可，但條件句三項合為一筆，把『鳴響的銅鈸』『什麼都不是』『毫無益處』混為一句。",
+     "suggestion_zh": "可保留，但 stance 可加 rank 以反映愛重於恩賜。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "條件句確實凸顯愛的重要，但未直接比較愛與所有列舉恩賜，未新增 rank。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.13.08-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「愛永不失落、恩賜將廢去」是對愛之持久的說明，作為『愛最大』的理由是轉述者的連結；原文 13:13 並未明說這是理由。",
+     "suggestion_zh": "改標 interpretive，或移到 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "該理由的支持狀態改為 interpretive。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.01-05.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "同一筆混合「切求屬靈恩賜」與「先知大於方言者」兩個原則。",
+     "suggestion_zh": "拆成兩筆，或把排序獨立。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將先知發言高於方言的排序拆為新增的 .c。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind protecting_community 不貼切，原文是造就（οἰκοδομή）。",
+     "suggestion_zh": "改 other 或 virtue_character。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "造就的理由類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.06-12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「如同向空氣說話」是比喻性收束，被當成後果；outcome_type relational 不貼切。",
+     "suggestion_zh": "移進 principle 或 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除把「向空氣說話」列為後果的欄位。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.13-19.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "祈使句標 strong，但原文是勸勉式命令，並無傳統分量說明。",
+     "suggestion_zh": "改 unspecified 或 moderate。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.prayer require 掩蓋了「求能翻譯」的實質。",
+     "suggestion_zh": "改用 proposed:方言與翻譯。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:方言與翻譯。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.13-19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 開頭「保羅提出」，把保羅自己的決意改寫成勸勉。已在 known_issues 說明，但 claim_type ideal_or_exhortation 偏強。",
+     "suggestion_zh": "改為說話者決意，或標 narrative_character_speech 式的示範。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 other，明記保羅的個人決意示範。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.13-19.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind protecting_community 不貼切。",
+     "suggestion_zh": "改 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.20-25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.wisdom 與「思想成熟」大致相合，但 strength moderate 缺文本依據。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.20-25.c": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "此句是反問，描述後果，並非 discourage 方言；把它抽成對方言的 discourage 立場，加上 14:22 對方言為「給不信者的記號」的內容未處理，容易讓讀者誤以為保羅勸阻方言。",
+     "suggestion_zh": "立場改 define 或移除，並補上 14:22 的區分說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除此筆；反問描述後果，不構成勸阻方言的主張。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.20-25.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "『被責明、查驗』等結果被整段轉成 principle，而非 claimed_consequences。",
+     "suggestion_zh": "原則改為先知發言對外人有益，結果放 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "將責明、查驗、敬拜等改列 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.26-36.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「先知的靈服從先知」「上帝不是混亂的上帝」kind 用 appeal_to_authority 不貼切；且 14:32-33 括號內容是否為理由有爭議。",
+     "suggestion_zh": "改 cosmic_order 或 divine_command。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為 cosmic_order。"
+     }
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使所有人都能學習、受勸勉」是目的句，outcome_type character 不貼切。",
+     "suggestion_zh": "改 other 或視為目的。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "目的結果的類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.26-36.e": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "14:34-35 的歸屬與範圍爭議極大（是否為哥林多人引語、γυναῖκες 為婦女或妻子、是否限於辨別時發言）。標 direct_textual_claim 並完全依希臘原文把譯文引號排除，過度確定；strength strong 亦無文本依據。",
+     "suggestion_zh": "interpretation_status 改 contested，並在 known_issues 列出主要讀法；strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "合併 .f，標為 contested，列出婦女／妻子、引語及範圍的主要爭議，強度改 unspecified。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「可恥」是評價，不一定是理由，kind other 可。",
+     "suggestion_zh": "可保留。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "「可恥」仍是文本給出的評價性理由，保留為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.26-36.f": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "此筆與 .e 實為同一句延續，拆分造成重複；且同樣有爭議卻標 direct_textual_claim；『律法也這樣說』未說明是哪條律法。",
+     "suggestion_zh": "併入 .e，並標 contested；strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "已併入 .e 並移除此重複主張；合併後註明律法條文不明。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.37-40.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文 ἐπιγινωσκέτω 是第三人稱命令，對象限於自認為先知或屬靈的人；轉述正確，但後果「他也不被承認」與 known_issues 自述的「ἀγνοεῖται 被動」處理不一致，英譯寫成「讓他無知」，兩種讀法都有文本支持。",
+     "suggestion_zh": "14:38 標 contested，並列出兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "14:38 改標 contested，列出被動陳述與英譯命令式兩種讀法。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge require 不貼切，實為承認使徒權威。",
+     "suggestion_zh": "改用 proposed:承認使徒權威。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:承認使徒權威。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.14.37-40.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是禁止阻止的命令（μὴ κωλύετε），claim_type 標 permission 可，但 strength strong 無依據。",
+     "suggestion_zh": "strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改為 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.15.01-11.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是陳述句（弟兄們所領受、站立、藉此得救，若持守所傳之言），並非「應持守」的命令。轉成 ideal_or_exhortation 並加上「以持守為條件」，是把條件句改成勸勉；stances 標 knowledge.right_view recommend 也過度。",
+     "suggestion_zh": "改為條件陳述（得救依持守），claim_type 用 other，並降低立場。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除此筆；原文是得救條件的陳述，未轉作勸勉。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.15.01-11.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "major",
+     "problem_zh": "15:9 是保羅的自我評價，並非對迫害教會的普遍譴責；stances 標 community.religious_community condemn 把個人懺悔推成對迫害行為的判斷，且 virtue_or_character 類型不符。",
+     "suggestion_zh": "改為敘事性自評，或不抽取。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除此個人自我評價，未推作普遍倫理譴責。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.15.29-34.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果與 principle 內容重複（惡友敗壞品行）。",
+     "suggestion_zh": "保留一處即可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪除與原則重複的後果。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "這句是引用的格言，說話者轉引他人，speech_act 應反映為格言引述。",
+     "suggestion_zh": "mode 改 verse_maxim。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "speech_act.mode 改為 verse_maxim。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.15.29-34.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同時包含「醒悟」與「不犯罪」，claim_type 只標 prohibition。",
+     "suggestion_zh": "改 action_obligation 或 ideal_or_exhortation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 action_obligation，並表達醒悟守正與不犯罪兩項立場。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.15.50-58.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "assumptions",
+     "severity": "minor",
+     "problem_zh": "假設 15:57 的內容放在此處，與 principle 關係不明；整段復活論證未被整理。",
+     "suggestion_zh": "移除或說明連結。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除與本勸勉關係不明的 15:57 假設。"
+     }
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind appeal_to_consequence 不貼切，實為前提知識。",
+     "suggestion_zh": "改 other。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由類型改為 other。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.01-12.a": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文 ἕκαστος… τιθέτω θησαυρίζων 是各人在家留存，並非向教會繳交；轉述「自己留存積蓄」正確，但 stances 標 generosity.religious_dues require 把它當成什一捐，並不貼切；strength strong 無依據。",
+     "suggestion_zh": "改為 proposed:為聖徒募款，或 generosity.giving；strength 改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 generosity.giving，強度改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.01-12.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.hospitality 不貼切，原文是使他無懼，不是款待。",
+     "suggestion_zh": "改 relationships.respect 或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 relationships.respect。"
+     }
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.01-12.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "strong 無文本依據。",
+     "suggestion_zh": "改 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "強度改 unspecified。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.01-12.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "generosity.helping 勉強，且與 .b/.c 對提摩太的三筆可併為一筆。",
+     "suggestion_zh": "考慮合併。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "使其無懼、不輕視、平安送行是相連但不同的指令，維持分列。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.13-24.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.right_view 把「站穩在信仰上」改成正見，過度對應。",
+     "suggestion_zh": "改 worship.devotion 或 proposed。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 worship.devotion。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.13-24.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.respect 與「認可（ἐπιγινώσκετε）」略有差距，且對象僅為司提反等三人。",
+     "suggestion_zh": "可保留，但 scope 寫明對象。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope 明列司提反、福徒拿都、亞該古這類人。"
+     }
+    }
+   ]
+  },
+  "clm.1-corinthians.16.13-24.h": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文是咒詛（ἤτω ἀνάθεμα），並非規範「愛主」的命令；把它抽成 worship.devotion require 並以 ideal_or_exhortation，讓讀者誤以為這是對愛主的要求。strength strong 無依據。",
+     "suggestion_zh": "claim_type 改 other，立場 condemn，保留「若不愛主」的條件並說明咒詛為表態。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為 other 與 condemn，保留咒詛的條件和表態性質，強度改 unspecified。"
+     }
+    }
+   ]
+  }
+ }
+}

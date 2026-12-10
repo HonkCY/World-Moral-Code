@@ -1,0 +1,78 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "nahum",
+ "claims": {
+  "clm.nahum.01.01-11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "1:7 說「耶和華本為善，在患難之日為山寨，並認識投靠他的人」；「蒙他眷顧」把 יֹדֵעַ（知道／認識）寫得比原文多，且主張描述的是神的性質，並未讚揚或要求人投靠，stance worship.devotion praise 偏強。",
+     "suggestion_zh": "principle 改貼近原文（耶和華是患難日的堡壘，認識投靠他的人）；stance 改為較弱或去除，known_issues 已有提醒但 principle 仍未收斂。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "成立的部分已改：principle 去掉「蒙他眷顧」，照 1:7 作「本為善、患難之日的堡壘、認識（יֹדֵעַ）投靠他的人」，標題改為「耶和華認識投靠他的人」，known_issues 寫明沒有命令或明文讚揚投靠者；1:2–8 是頌讚詩句，mode 改為 prayer_hymn。worship.devotion praise 依「認識投靠他的人」的隱含肯定暫留，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.nahum.02.01-13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances|claim_type",
+     "severity": "minor",
+     "problem_zh": "2:9 是攻城詩中的敘事性呼喊，並未被文本當作對行為的規範；war.conduct 概念是戰爭中的限制，用 recommend 標「奪取財寶」概念不貼切，claim_type ideal_or_exhortation 偏強。principle 中〔向進攻尼尼微者〕為抽取者補入。",
+     "suggestion_zh": "speech_act 與 known_issues 保留情境限定；stance 改為更貼切概念或 proposed，或考慮標為 narrative 而不立為建議。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：2:9「奪取銀子、奪取金子」是攻城詩中的呼喊，文本沒有把它當成對行為的教導，與 2:1、3:14 等未抽的備戰命令性質相同；war.conduct recommend 會讓人誤以為那鴻書建議劫掠。刪除本主張，並在篩選註記說明。"
+     }
+    }
+   ]
+  },
+  "clm.nahum.02.01-13.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "2:12 獅子「撕裂、扼殺」獵物並填滿巢穴，涉及殺戮與掠奪；只標 property.theft condemn 過窄，且「譴責」是由 2:13「我與你為敵」推得而非原文直言。",
+     "suggestion_zh": "加上 life.killing_humans 或改用 proposed 概念，並在 known_issues 說明譴責為依語境的讀法。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "known_issues 補上：原文沒有直接說掠奪是罪，「譴責」是依 2:13「我與你為敵」「剪除你的獵物」的語境讀出；獵物（טֶרֶף）兼涉殺戮與奪取。是否加 life.killing_humans 或改用 proposed 概念需要斟酌，立場留待逐概念分析。"
+     }
+    }
+   ]
+  },
+  "clm.nahum.03.01-07.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「將遭刀劍殺戮、屍體堆積」取自 3:2–3，該段的受害者是尼尼微還是其所殺之人，原文不明（3:1 稱其為血城）；寫成後果是一種讀法。",
+     "suggestion_zh": "將後果限於 3:5–7 耶和華明說的行動，3:3 的部分刪除或標示為不確定。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：原後果把 3:2–3 的屍體併入並標 explicit。已拆成兩筆：3:5–7 耶和華明說的行動保留 explicit（divine_punishment）；3:2–3 的殺戮另列為 worldly_harm、標 contested，註明 3:4 的「מֵרֹב」可讀為因果相接，但死者是誰原文不明。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "nahum.01.01-11",
+    "what_zh": "1:3 宣稱耶和華必不以有罪者為無罪（會懲罰有罪者），是關於道德報應的一般性陳述，可抽為一筆後果／報應主張。",
+    "quote": "וְנַקֵּ֖ה לֹ֣א יְנַקֶּ֑ה",
+    "batch": "nahum.b001"
+   }
+  ]
+ }
+}

@@ -1,0 +1,578 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "pli-vism",
+ "claims": {
+  "clm.pli-vism.01.00.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 的 mind.mindfulness 對應過度：原文為 sātaccakārī（持續而行）與 sampajānakārī（以慧正知而行），並未談 sati；另「覺音說：偈中說戒，顯示了超越惡趣的方法」是三學配對的結構說明，不是行為的後果。",
+     "suggestion_zh": "移除 mind.mindfulness；把三學配對移到 known_issues_zh 或標為教義性說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.mindfulness（同時解決 v3.1 立場超過 3 個的錯誤）；三學與惡趣、欲界、四果的配對是教法結構說明，移到 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.shame praise：原文只把 hirī-ottappa 說為戒的近因（padaṭṭhāna），並未讚歎慚愧本身。",
+     "suggestion_zh": "移除或改為 define 以外的貼切概念，或只留 self.core_virtue define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "慚愧只是戒的近因，移除 self.shame praise，只留 self.core_virtue define。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「善戒以無悔為目的、以無悔為功德」只是重述主張本身；且一筆混合經文、偈頌、比喻讚歎，後果條目偏多。",
+     "suggestion_zh": "刪去重述條目；比喻性讚歎（河水洗垢）可併入 principle 或 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去重述主張的無悔後果；河水洗垢的比喻併入 principle 並補引文。其餘後果有引文依據，保留。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.03.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.mindfulness recommend 無依據：原文談的是 kammaṭṭhānānuyoga（業處修習）與厭離（nibbidā），不是正念；claim_type value_ranking／rank 也強於文本，文本只依趨向命名四分。",
+     "suggestion_zh": "移除 mind.mindfulness；claim_type 改 ideal_or_exhortation，rank 改 recommend 或 define。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "移除 mind.mindfulness；類型改 ideal_or_exhortation，self.cultivation 由 rank 改 recommend。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.04.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[1]",
+     "severity": "minor",
+     "problem_zh": "「具足正行與行處等語的意義應依聖典所說理解」是結構說明，不是為何應避邪命的理由。",
+     "suggestion_zh": "刪除該條 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "理由只留「佛所呵責」，刪去「依聖典所說理解」的結構說明及其引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.04.p02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆把二十餘項互相獨立的身語不當行為併在一起，違反「清單要拆」；讀者難單獨對應。",
+     "suggestion_zh": "可依對象拆成：對上座、浴室水邊、入俗家同行、語的不當等數筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "拆成四筆：僧中身行（a）、浴室水邊（h）、入俗家（i）、語的不正行（j）。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.04.p02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文是界定「upanissayagocara＝具十論事德的善友」，claim_type action_obligation 與 relationships.friendship require 比文本強；文本沒有說必須親近。",
+     "suggestion_zh": "改為 virtue_or_character＋define，或 recommendation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文只界定依止行處是善友，類型改 virtue_or_character，兩個立場改 define。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.04.p02.g": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.shame praise 與 mind.intention define 對應不貼切：原文是對微小過失習於見怖畏（bhayadassāvī），並非談慚愧或意圖的界定。",
+     "suggestion_zh": "改用貼切概念或 proposed:於微過見怖畏。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改用 proposed:於微過見怖畏（附 concept_proposals）。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "大帝須長老的故事是例示、城門譬喻是為說明「律儀在速行剎那」這一教義前提，兩者都不是「為什麼應守護根門」的理由。",
+     "suggestion_zh": "故事改以 narrative 例示標註於 known_issues_zh；城門譬喻併入 assumptions 的支持。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "長老故事移到 known_issues_zh；城門譬喻引文併入速行剎那的 assumption 支持；justifications 清空。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "pli-vism.01.03.p01",
+    "what_zh": "戒依世間與出世間的分類中，說明戒的次第目的：由律到無悔、喜、樂、定、如實知見乃至解脫的鏈條；屬戒帶來解脫的後果說明，批次未抽。",
+    "quote": "vinayo saṃvaratthāya, saṃvaro avippaṭisāratthāya, avippaṭisāro pāmojjatthāya",
+    "batch": "pli-vism.b001"
+   },
+   {
+    "segment_id": "pli-vism.01.03.p02",
+    "what_zh": "三種增上戒（attādhipateyya、lokādhipateyya、dhammādhipateyya）是以自尊、畏世間譏責、尊崇法為動機而持戒，屬持戒動機的說明，批次未抽。",
+    "quote": "Lokāpavādaṃ pariharitukāmena lokagarunā loke gāravena pavattitaṃ lokādhipateyyaṃ.",
+    "batch": "pli-vism.b001"
+   }
+  ],
+  "clm.pli-vism.01.06.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "第二個立場 monastic.alms prohibit 概念對應過度：本條是妄稱上人法（波羅夷），「為活命」只是動機，不是乞食的禁止。",
+     "suggestion_zh": "只留 speech.lying，或以 proposed 概念表示妄稱上人法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 monastic.alms，只留 speech.lying prohibit。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.06.p01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "偷蘭遮（thullaccaya）標 strong，沒有文本給的分量線索。",
+     "suggestion_zh": "改 unspecified，或在 note_zh 說明這是整理者的歸類。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "偷蘭遮是傳統自己的罪名（字義粗重的過犯），保留 strong，但在 note_zh 註明這是整理者依罪名字義的歸類。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.08.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion require 對應過度：saddhā 在此是受持學處的信；strength strong 無文本分量支持。",
+     "suggestion_zh": "拿掉 worship.devotion；strength 改 unspecified。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "刪去 worship.devotion；strength 保留 strong，因原文明說乃至對生命也不顧惜、寧捨命不破戒，這是文本給的分量。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.08.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.temperance 與原文不甚相符（原文談念守護諸根、不取相）。",
+     "suggestion_zh": "少放一個概念或用 proposed:守護根門。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依概念邊界刪去 mind.temperance，只留 mind.mindfulness。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.08.p01.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "國王與王妃禮拜長老的故事是敘事，不是「為什麼應該」的理由。",
+     "suggestion_zh": "移入 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "國王與王妃禮拜的故事移出 justifications，寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.08.p01.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "毒瘡消失是單一故事中真實語的效驗，不是持根律儀的一般後果。",
+     "suggestion_zh": "移出 claimed_consequences，只留在 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "毒瘡消失移出 claimed_consequences，只留在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.08.p03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "courage.martyrdom rank 沒有原文比較高下的字面依據。",
+     "suggestion_zh": "改 praise 或刪去。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 courage.martyrdom rank。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.08.p03.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "scope.conditions_zh 把藥的「受取時有念／受用時無念」犯罪說法與一般資具混寫，易讀成對所有資具的規則。",
+     "suggestion_zh": "分開寫：袈裟飲食坐臥處每次省察；藥另有說法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "scope.conditions_zh 分開寫一般資具與藥；犯罪句的範圍不明仍保留在 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.09.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/title",
+     "severity": "minor",
+     "problem_zh": "標題把單一長老的臨終語推廣成一般價值排序，原文只是故事人物的言行。",
+     "suggestion_zh": "標題改描述性，claim_type 與 rank 降級。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改「重病長老：寧與戒同死」；claim_type 改 virtue_or_character；立場改 courage.martyrdom praise、worship.vows praise。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.09.p02.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "阿羅漢證果後對身體的厭離偈，virtue_or_character 加 condemn 偏強。",
+     "suggestion_zh": "立場改 discourage 或改 claim_type 為 ideal_or_exhortation。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "立場 mind.attachment 由 condemn 改 discourage；claim_type 原本已是 virtue_or_character。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.09.p02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.exemplar define 與止息清淨的定義不貼切。",
+     "suggestion_zh": "改 self.core_virtue define。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（self.core_virtue 也不貼切，止息清淨是對阿羅漢等之戒的界定）。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.11.p01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 的 mind.contentment praise 依據只是德目名單中的 appicchatā、santuṭṭhitā，並非本主張直接談的主題；主張核心是戒的雜染／清淨之界定。",
+     "suggestion_zh": "可刪去 mind.contentment，只留 proposed 概念，或另補 define 以外的貼切概念。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 mind.contentment；少欲知足只是清淨戒的構成條件之一。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.11.p02.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "後果清單混入定性標籤：「雖自稱比丘而實非比丘」（abhikkhuyeva）、「不堪共住」（asaṃvāsāraho）、「無價值」是對破戒者的比喻性定性，不是會發生的後果（extract-guide 4.1 第 2 類）。",
+     "suggestion_zh": "把這些標籤併入 principle 或 known_issues_zh，後果只留惡趣苦、不為天人所喜、不得殊勝等實際發生者。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「非比丘」「不堪共住」「不堪受恭敬」「無價值」移入 principle 作為定性；刪去 communal_sanction 後果；施物一條改為只寫實際後果（施物不得大果）。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.01.11.p04.k": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.vows define 套用過度：此處是頭陀支受持的見證人順序，不是敬拜誓願。",
+     "suggestion_zh": "改為只用 monastic.asceticism，或以 proposed 概念表示受持儀式。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。"
+     }
+    },
+    {
+     "field": "exceptions[0]",
+     "severity": "minor",
+     "problem_zh": "「也可以自己受持」（sayampi samādātuṃ vaṭṭati eva）是最後的補充許可，嚴格說不是對前列順序的例外，而是並列的容許。",
+     "suggestion_zh": "可保留，但建議註明為補充許可。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "保留在例外欄，並在 support.note_zh 註明這是補充許可，放寬了前列的次第。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「世尊捨棄迦尸布等上等衣而穿糞掃衣，誰不穿呢」出自偈末的反問句（ko taṃ paṃsukūlaṃ na dhāraye），屬 4.1 所說反問收束語，作為『理由』偏強。",
+     "suggestion_zh": "改為 known_issues_zh 的說明，或在 statement 中保留反問語氣並降低為勸勉。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "偈雖用反問句，但內容是具體的典範理由（世間導師捨上等衣而穿糞掃衣），不是 4.1 所說的空泛收束語；保留為 exemplar 理由。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.03.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「不犯別眾食、展轉食、行處等學處」中 cārittasikkhāpada 譯作「行處」不精確，該詞指先食後食入村、訪家之戒（慣例行止學處）。",
+     "suggestion_zh": "改為「別眾食、展轉食、行止（cāritta）等學處」並附巴利詞。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「別眾食（gaṇabhojana）、展轉食（paramparabhojana）、行止（cāritta）等學處」。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文另有『應較早入村（kālataraṃ pavisitabbaṃ），這樣才能捨棄不適處而到別處去』，principle 與 scope 都未轉述。",
+     "suggestion_zh": "在 principle 補上「宜較早入村，以便遇有妨礙時可改往他處」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 補上「應較早入村，才能捨棄不適當的地方而到別處去」，並附原文引文。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.08.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "此條實為對阿蘭若住支『黎明須在林野』的例外（Na dhutaṅgasuddhikena bhavitabbaṃ），按規範例外應歸入所限制的主張；另立 value_ranking／rank 略強，原文並未作一般性的價值比較。",
+     "suggestion_zh": "將其併入 clm.…02.08.a 的 exceptions，或保留獨立主張但改用 permission／obligation 類型並降低 rank 的使用。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文「tesaṃyeva kiccaṃ kātabbaṃ. Na dhutaṅgasuddhikena bhavitabbaṃ」明確把照顧病中師長放在頭陀支清淨之上，是真正的比較高下；而且本筆另有帶去村邊住處照顧、及早出去迎接黎明等自身的義務，不只是例外，所以保留為獨立的 value_ranking。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文有「非人夜裡叫嚷遊行，也不應被任何人打」（amanussā … na kenaci paharitabbā）。語法為義務分詞否定式，最自然的讀法是禁止擊打；抽取者因讀法不確定而全部省略。",
+     "suggestion_zh": "至少以 contested／interpretive 另列一句或在 principle 補上，並在 known_issues_zh 說明另一讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "principle 補上「非人夜裡叫嚷遊行，也不應以任何東西打牠們」，標 interpretive；另一讀法改寫在 known_issues_zh。"
+     }
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "「白天先確定所緣，墳場在夜裡就不會可怕」說明為什麼要這樣做，屬理由（為使夜裡不致可怕），而非主張的後果。",
+     "suggestion_zh": "移到 justifications。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "原文用未來式（evañhissa … na bhavissati），說的是這樣做之後會發生什麼，符合後果的定義；它同時也帶有動機，但這不妨礙列為後果。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.13.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「斷除…耽於臥樂…這種心的束縛」出自利益清單（upacchedana，是功德之一），與其他頭陀支一樣歸為後果較一致；放在理由欄造成各支處理不一。",
+     "suggestion_zh": "統一處理：移入 claimed_consequences。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "upacchedana 出自功德清單，已從 justifications 移到 claimed_consequences。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.14.p01.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 37.9 只是把人分成四類（頭陀／頭陀說者的有無），並未明確讚揚；self.exemplar、knowledge.teaching 的 praise 是推論，第一類 Bākula、第二類 Upananda 也未交代。",
+     "suggestion_zh": "stances 改為較中性的立場（如 define），或在 known_issues_zh 說明讚揚是由分類推得；補述四類中另兩類。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。原文以 ubhayasampanna／ubhayavipanna 評價，讚揚有一定依據；另兩類（Bākula、Upananda）與讚揚屬推論一事，known_issues_zh 已有說明。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.14.p01.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "『依「唯依少欲」等語稱為頭陀法』是命名的出處引用，不是為什麼應該的理由。",
+     "suggestion_zh": "改放 scope 或 curation_note，不列為 justification。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去該 justification，命名出處改記於 known_issues_zh。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "文本只界定五法為頭陀法，未讚揚知足或中道；mind.contentment／self.mean 的 praise 超出字面。",
+     "suggestion_zh": "保留 define，其餘改為 known_issues_zh 說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 self.mean；mind.contentment 改為 define（本段界定少欲知足即無貪）；保留 monastic.asceticism define。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.14.p02.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/strength",
+     "severity": "minor",
+     "problem_zh": "原文用 sevitabbāni／na sevitabbāni（應修／不應修），語氣強於 weak 建議；『不應修』被放進 exceptions，結構上其實是同一對立原則的另一半。",
+     "suggestion_zh": "考慮拆為『應修』與『減退者不應修』兩筆，或在 note 說明 strength 依據。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "不拆分：「減退者不應修」是限制同一原則的條件，依規範歸入 exceptions。strength 保留 weak（條件式指引），strength.note_zh 補上依據。"
+     }
+    }
+   ]
+  },
+  "clm.pli-vism.02.14.p02.h": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "本筆說的是頭陀支講說的目的（為成就少欲知足等德而說），並非直接勸人受持頭陀支；recommend 與 mind.contentment praise 略超出文字。",
+     "suggestion_zh": "claim_type 改為較貼近『說明目的』，stances 以 define 或保守處理。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "claim_type 改為 ideal_or_exhortation，known_issues_zh 註明本段說明講說的目的。立場保留：samādātabba 與 guṇehi 有字面依據。"
+     }
+    }
+   ]
+  }
+ }
+}
