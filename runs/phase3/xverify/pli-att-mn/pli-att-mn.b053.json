@@ -1,0 +1,110 @@
+{
+  "batch_id": "pli-att-mn.b053",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-att-mn/pli-att-mn.b053.json",
+  "summary_zh": "逐筆核對十二項主張及六個來源段落；八項無問題、兩項有輕微問題、兩項有重大問題。重大問題是擱置見論的概念方向反置，以及不還果敘述缺少所屬觀行條件；另有一項修道說明漏抽，使 mn64.p01 被誤篩為 no。",
+  "claims": [
+    {
+      "claim_id": "clm.pli-att.mn62.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.mn62.p03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "原則末句「如此修習，對有情的瞋怒將被捨斷」對應「Yo byāpādoti yo satte kopo, so pahīyissati」，是修習所宣稱的後果，而 claimed_consequences 卻為空。內容有保留，但原則與後果未依規範分欄。",
+          "suggestion_zh": "原則保留近行或安止的修習解釋，將捨除對有情之瞋怒移至 claimed_consequences，方向為 if_followed，並保留同一引文。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.mn63.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "概念「proposed:擱置無益見論」及其定義指的是「不作解答」這項行為，原文「diṭṭhigatāni nāma na byākātabbānīti evaṃ ṭhapitāni ceva paṭikkhittāni ca」肯定擱置不答；對這個正向命名的概念標 discourage，反而變成勸阻擱置，與原則方向相反。",
+          "suggestion_zh": "若保留「擱置無益見論」這個概念，改用 recommend；若保留 discourage，則概念應改為「解答無益見論」，同步修改提案的標籤與定義。仍保留這是佛陀對特定見論的處理，而非一律禁止探究的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.mn64.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「定中以三相觀察過的五蘊諸法」容易被讀成三相觀察在入定當下進行。原文「evaṃ tilakkhaṇaṃ āropetvā diṭṭhehi antosamāpattiyaṃ pañcakkhandhadhammehi」以 antosamāpattiyaṃ 限定五蘊諸法；前段亦說「antosamāpattikkhaṇeyeva samāpattisamuṭṭhitañca rūpādidhammajātaṃ」，說明所觀諸法與定的關係，未在此明說觀察的時間。",
+          "suggestion_zh": "改為「把心從已依三相觀察過的、定中的五蘊諸法收回」，或「把心從那些屬於定中、已依三相觀察過的五蘊諸法收回」，避免把觀察時間補成定中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.mn64.p02.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "major",
+          "problem_zh": "把「不能除盡者成為不還者」作成可單獨閱讀的主張，卻將條件留空，會使仍有止觀欲貪的一般修行者也被涵蓋。這句承接同段「So tattha ṭhitoti tāya tilakkhaṇārammaṇāya vipassanāya ṭhito」的觀行；唯讀經文 mn64:9.8 更限定為五下分結已盡而未達漏盡的修行者。不是僅憑未除盡止觀欲貪便保證成為不還者。",
+          "suggestion_zh": "在原則及 scope 明定這是上文安住三相觀、趣向不死界之修行者的兩種結果。條件的證據可引本注釋前文「So tattha ṭhitoti tāya tilakkhaṇārammaṇāya vipassanāya ṭhito」；五下分結已盡的經文條件則依規範放入 known_issues_zh 說明，勿把唯讀經文另抽為主張。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli-att.mn64.p01",
+      "what_zh": "[132] 注釋以砍樹的次第說明修道：定、觀、道分別如切樹皮、邊材與心材，並限定此處所說的行道須兼含世間與出世間。這是注釋對斷結之修行路徑的具體說明，不只是名詞清單；應以注釋讀法保留，勿推成此處未說的一般禪修義務。",
+      "quote": "tacacchedo viya hi samāpatti daṭṭhabbā, pheggucchedo viya vipassanā, sāracchedo viya maggo. Paṭipadā pana lokiyalokuttaramissakāva vaṭṭati."
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "pli-att.mn64.p01",
+      "problem_zh": "normative=no 過度排除：[132]「Paṭipadā pana lokiyalokuttaramissakāva vaṭṭati」配合定、觀、道的砍樹譬喻，對本處斷結行道作出兼含世間與出世間的限制。依抽取規範，注釋自提的修行方法說明須檢出；應至少標 partial，並抽取上述路徑說明，其餘結與隨眠的教理分析可仍不抽。"
+    }
+  ]
+}

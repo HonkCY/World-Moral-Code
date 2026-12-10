@@ -1,0 +1,116 @@
+{
+  "batch_id": "pli-vin-bi.b017",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bi/pli-vin-bi.b017.json",
+  "summary_zh": "已逐一核對十筆主張與二十四段巴利原文；六條主戒的主要內容、罪級及不犯項目均有收錄，篩選無誤。主要問題是受學誓詞合併了獨立條目、部分標籤與證據狀態不精確，以及攝受弟子戒的不犯條款把補出的受詞標成直接明示；另有兩段羯磨程序各漏了請求姿態與表決方式。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bi.pc64.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc64.origin.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc65.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc66.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc66.origin.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "scope 已明確填入比丘尼僧團及已滿十二歲的已嫁女，卻將整個 scope 的證據標成 undetermined 並留空。原文有「paripuṇṇadvādasavassāya gihigatāya」及「bhikkhunīnaṁ pāde vanditvā」，對象並非無從判定。",
+          "suggestion_zh": "為已填出的適用對象補列原文證據，將其狀態改為 explicit；conditions_zh 若沒有另列條件，仍可維持 null。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc66.origin.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claim_type",
+          "severity": "minor",
+          "problem_zh": "「pāṇātipātā veramaṇiṁ」與「vikālabhojanā veramaṇiṁ」是兩項可獨立遵守的受學內容，目前合成一筆 voluntary_commitment，並把告知誓詞的程序義務與誓詞內容放在一起。依抽取規範，彼此獨立的戒目應拆分；原文中略不妨礙拆出已實際出現的首末兩項。",
+          "suggestion_zh": "把兩年離殺生與兩年離非時食各列為一筆受持主張，共用本段的適用條件；需要保留「應告知如此說」的程序要求時，另以程序主張表達，勿補出被省略的中間四項。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆直接內容是受持離殺生、離非時食的誓詞，monastic.ordination require 對應過於籠統；life.nonviolence require 亦不如抽取規範對「pāṇātipātā veramaṇī」所指定的兩個殺生禁止概念精確。",
+          "suggestion_zh": "拆分後，離殺生主張使用 life.killing_humans prohibit 與 life.killing_animals prohibit，離非時食主張使用 consumption.meal_times prohibit；若另保留受學誓詞程序，可考慮 worship.vows 或 monastic.sangha_procedures，而非以出家受具概念代替誓詞內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc67.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc67.origin.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.support",
+          "severity": "minor",
+          "problem_zh": "scope 明確寫出比丘尼僧團與已學滿兩年的已嫁女，support 卻是 undetermined 且沒有證據。原文「Tāya paripuṇṇadvādasavassāya gihigatāya dve vassāni chasu dhammesu sikkhitasikkhāya saṅghaṁ upasaṅkamitvā」已交代申請者及程序所在的僧團。",
+          "suggestion_zh": "補列相應的申請者與比丘尼僧團原文，把 scope.support 改為 explicit；也可在 conditions_zh 明列已滿十二年、六法學滿兩年的條件，與 principle 保持一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc68.origin.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions[1].support.status",
+          "severity": "major",
+          "problem_zh": "不犯原文只有「pariyesitvā na labhati」（尋求後未能得到），未說尋求的受詞；主張補成「尋求〔他人代為攝受〕而不得」並標 explicit，把依上下文補出的、會限定豁免適用情況的對象當成原文直接給出的條件。known_issues_zh 雖承認受詞未說，仍未修正該要素的層級狀態。",
+          "suggestion_zh": "最保守的寫法是「尋求而不得時不犯」，保留受詞未明的說明；若保留「他人代為攝受」這個合理的上下文讀法，將該例外的 support.status 改為 interpretive，並註明受詞是依前文「na aññaṁ āṇāpeyya」補出的。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc69.origin.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.vin.bi.pc66.origin",
+      "what_zh": "小遺漏：請求學法同意時，申請者須到僧團前偏袒右肩、禮比丘尼足、蹲坐合掌。現有 clm.pli.vin.bi.pc66.origin.b 只收錄三請與羯磨，宜把這項儀式要求補入同一程序主張。",
+      "quote": "Tāya paripuṇṇadvādasavassāya gihigatāya saṅghaṁ upasaṅkamitvā ekaṁsaṁ uttarāsaṅgaṁ karitvā bhikkhunīnaṁ pāde vanditvā ukkuṭikaṁ nisīditvā añjaliṁ paggahetvā evamassa vacanīyo—"
+    },
+    {
+      "segment_id": "pli.vin.bi.pc66.origin",
+      "what_zh": "小遺漏：給予學法同意的表決中，同意者默然，不同意者發言。現有 clm.pli.vin.bi.pc66.origin.b 未收錄，宜補入同一程序主張。",
+      "quote": "Yassā ayyāya khamati itthannāmāya paripuṇṇadvādasavassāya gihigatāya dve vassāni chasu dhammesu sikkhāsammutiyā dānaṁ, sā tuṇhassa; yassā nakkhamati, sā bhāseyya."
+    },
+    {
+      "segment_id": "pli.vin.bi.pc67.origin",
+      "what_zh": "小遺漏：請求受具同意時，申請者須到僧團前偏袒右肩、禮比丘尼足、蹲坐合掌。現有 clm.pli.vin.bi.pc67.origin.b 未收錄，宜補入同一程序主張。",
+      "quote": "Tāya paripuṇṇadvādasavassāya gihigatāya dve vassāni chasu dhammesu sikkhitasikkhāya saṅghaṁ upasaṅkamitvā ekaṁsaṁ uttarāsaṅgaṁ karitvā bhikkhunīnaṁ pāde vanditvā ukkuṭikaṁ nisīditvā añjaliṁ paggahetvā evamassa vacanīyo—"
+    },
+    {
+      "segment_id": "pli.vin.bi.pc67.origin",
+      "what_zh": "小遺漏：給予受具同意的表決中，同意者默然，不同意者發言。現有 clm.pli.vin.bi.pc67.origin.b 未收錄，宜補入同一程序主張。",
+      "quote": "Yassā ayyāya khamati itthannāmāya paripuṇṇadvādasavassāya gihigatāya dve vassāni chasu dhammesu sikkhitasikkhāya vuṭṭhānasammutiyā dānaṁ, sā tuṇhassa; yassā nakkhamati, sā bhāseyya."
+    }
+  ],
+  "screening": []
+}

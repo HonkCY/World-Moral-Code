@@ -156,3 +156,15 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   (work/phase3/verify2_todo.json; xrevise.js with findings "verify2").
 - TODO before merging: merge.py reads only verify/<b>.json + <b>.resolutions.json for verification verdicts; teach it the second
   round (xverify|verify2 findings + <b>.x.resolutions.json).
+
+## 2026-12-10 Codex burn 3 (weekly quota 20 % → 98 %, 14:45–15:32, reset 15:36)
+
+- Codex cross-verification (`codex/xverify.py` → `xverify_one.sh`, 90 + 30 parallel) of 1,037 revised batches: all 271
+  Claude-extracted batches that had none (replaces the planned Sonnet "verify2" pass; verify2_todo.json removed) and 766
+  Codex-extracted, Claude-revised batches (Pali and Chinese first). Findings: 22,135 ok, 6,532 minor, 1,803 major, 3,253 missing.
+  xverify/ now means "Codex verification of the revised batch", whatever model extracted it. 0 failed jobs.
+- Not yet cross-verified: 570 batches (work/phase3/xverify_todo.json). Second-round revision (`workflows/xrevise.js`,
+  findings "xverify") is pending for these 1,037 plus the 24 in xrevise_todo.json.
+- Fix: `codex/usage.sh` spawned one python per session log on every call (120 workers → load 42, workers starved);
+  now one grep pass plus a 20 s cache (work/phase3/codex_usage_cache.log). At 120 parallel jobs Codex burns ≈ 3 %/min,
+  ≈ 0.11 % per verification; stop launching ≈ 6 % before the target, in-flight jobs add that much.

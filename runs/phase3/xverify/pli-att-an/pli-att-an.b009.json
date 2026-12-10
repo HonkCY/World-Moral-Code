@@ -1,0 +1,94 @@
+{
+  "batch_id": "pli-att-an.b009",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-att-an/pli-att-an.b009.json",
+  "summary_zh": "逐筆核對十二筆主張，中文原則、條件及既列理由與後果大致忠於巴利文；一筆將佛陀的敘事答語誤標為注釋者發言。另漏錄舍利弗關於親族出家的限定指令，以及注釋對疑離婆多禪修長處的明確讚許，其中前者所在段落不宜標為無規範內容。",
+  "claims": [
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p05.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p05.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p07.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "speech_act",
+          "severity": "major",
+          "problem_zh": "本筆抽的是故事中佛陀對毘舍佉的答語，卻將說話者標成「義疏注釋者（atthakatha-anon）」、mode 標成 commentary。原段先說「satthāraṃ pucchi」，接著是「Visākhe ramaṇīyaṃ vā hotu mā vā ...」的回答，並以「vatvā imaṃ gāthamāha」銜接佛陀所說偈頌；這不是注釋者直接向毘舍佉發言。",
+          "suggestion_zh": "將 speaker_zh 改為「佛陀（義疏故事中答毘舍佉）」，mode 改為 narrative_character_speech；仍保留 commentary_work 與 tradition_commentary 層級，避免把義疏所敘佛語改成經典原文主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p08.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p09.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p10.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.an1.198-208.p03.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli-att.an1.198-208.p06",
+      "what_zh": "舍利弗曾囑咐比丘：其親族皆持邪見，凡以其親屬身分前來者，應設法使其出家；本段比丘援引這項既有指示作為讓離婆多出家的依據。這是帶有對象與條件的出家指令，宜以敘事人物發言記錄，限於受囑的比丘及舍利弗親族；不推成普遍招度義務，也不自行補成父母同意規則的豁免。",
+      "quote": "amhākaṃ ñātakā sabbeva micchādiṭṭhikā, yo koci amhākaṃ ñātīti āgacchati, taṃ yena tenupāyena pabbājeyyathā"
+    },
+    {
+      "segment_id": "pli-att.an1.198-208.p08",
+      "what_zh": "注釋以疑離婆多（Kaṅkhārevata）能入佛所入的大多數禪定、晝夜熟練禪定的長處，說明他何以居禪修者之首；「imaṃ guṇaṃ gahetvā」明確把此作為受讚的品質。宜補入限定於此人物的禪修德行讚許，而非只記本段後半輸屢那的精進與安居住處；不將禪那直接等同正念，也不改寫成所有比丘的義務。",
+      "quote": "So dasabalena samāpajjitabbasamāpattīnaṃ appatarā ṭhapetvā bahutarā samāpajjanto ahorattaṃ jhānesu ciṇṇavasī ahosi. Atha naṃ aparabhāge satthā imaṃ guṇaṃ gahetvā jhāyīnaṃ aggaṭṭhāne ṭhapesi."
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "pli-att.an1.198-208.p06",
+      "problem_zh": "normative=no 漏掉了舍利弗對比丘所作、並被引為此次出家決定依據的親族出家指令（「yo koci amhākaṃ ñātīti āgacchati, taṃ yena tenupāyena pabbājeyyathā」）。這不是單純的身世或個人願望；應改為 partial，並保留人物、對象及適用條件。"
+    }
+  ]
+}

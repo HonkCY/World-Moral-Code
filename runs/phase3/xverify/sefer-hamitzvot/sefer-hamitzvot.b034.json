@@ -1,0 +1,116 @@
+{
+  "batch_id": "sefer-hamitzvot.b034",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/sefer-hamitzvot/sefer-hamitzvot.b034.json",
+  "summary_zh": "已逐筆核對全部 17 筆主張，並檢查 12 段的規範內容；主要禁令、地域與日期條件、豁免及希伯來譯文的證據層級大致忠實。發現一處節制概念的立場方向相反，以及一處分別負責的法律後果僅存於備註；第 187 條另漏掉所引複合案例的重要條件性刑責，應限於該案例補錄。",
+  "claims": [
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg184.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg185.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg186.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg187.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg187.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg187.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg188.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg189.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg190.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg191.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "本段明列「אכל לחם וקלי וכרמל חייב על כל אחת ואחת」（食用麵包、烘穀、嫩穀，各自負責），但 claimed_consequences 為空。known_issues_zh 雖已準確轉述，這仍是應結構化記錄的違禁法律責任，不能因本句未指明刑罰種類而僅留在備註。",
+          "suggestion_zh": "補入 legal_penalty、if_violated 的後果：同時食用這三類新穀食品，對每一類分別負責；保留本句未指明具體刑罰的說明，不補寫鞭刑。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg192.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg193.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg194.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg194.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg194.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg195.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "consumption.moderation 的概念是「飲食節制」，配上 prohibit 會表示禁止節制，方向與本段「הזהירנו מהיות זולל וסובא במאכל ובמשתה」所禁止的暴食酗飲相反。中文原則已保留少年與悖逆子法律條件，但結構化立場沒有正確表達禁止的行為。",
+          "suggestion_zh": "使用直接指向暴食酗飲的 proposed 概念並標 prohibit，附上所需 concept_proposals；保留少年時期及悖逆子法律條件，避免將禁令擴大為普遍禁酒。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.sefer-hamitzvot.neg187.g",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "sefer-hamitzvot.neg187",
+      "what_zh": "所引複合案例明列：節日以乳烹煮禁筋並食用，須負五項鞭刑責任；後文又把點火一項改為使用奉獻木材。現有主張只記錄乳肉的烹煮與食用責任，known_issues_zh 也只概述案例用途，未記錄五項累計責任及其中禁筋、節日烹煮、奉獻木材的責任。這是作者援用、未加否定的具體法律判斷；應在相關主張的條件與後果中補錄完整案例並保留後文替換，不必將它擴寫成無條件的一般禁令，也不應保留已被替換的點火項目為最終判斷。",
+      "quote": "המבשל גיד הנשה ביום טוב בחלב ואכלו לוקה חמש מלקיות משום אוכל גיד ומשום מבשל ביום טוב ומשום מבשל בשר וחלב ומשום אוכל בשר בחלב ומשום הבערה. ושם אמרו אפיק הבערה ועייל עצי הקדש"
+    }
+  ],
+  "screening": []
+}

@@ -1,0 +1,171 @@
+{
+  "batch_id": "xunzi.b011",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b011.json",
+  "summary_zh": "兩段的原文規範大致已涵蓋，13 筆均已核對，篩選為 yes 合適。主要問題是人格描述誤用效法聖賢概念、未明確比較高下卻標為價值排序；另有一項明認為整理者概括的前提仍歸原文層，須修正。楊倞新增的不足生亂、知足能長久之因果讀法只留在附註，尚缺獨立的注釋讀法紀錄。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.08.04.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "assumptions[0].support.layer",
+          "severity": "major",
+          "problem_zh": "前提寫成「〔不論出身，〕人都能經由學而成為士、君子乃至聖人」，並在 support.note_zh 承認「推及任何人是整理者的概括」，卻仍標 primary_text。引文「上爲聖人，下爲士君子，孰禁我哉」與路人之例支持勸學，但這個明確標為整理者所作的全稱概括，不應作為原文層的人性前提。",
+          "suggestion_zh": "若保留這項概括，把 support.layer 改為 curator，維持 interpretive 並保留推論說明；也可刪除此假設，只保留原文明說的學習與人格轉變。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「行之，曰士也；敦慕焉，君子也；知之，聖人也」是在描述、歸類人格，並未在這筆主張中要求效法。ontology-list 將 self.exemplar 限於以聖賢為範本、勸人效法的內容；self.exemplar／define 不適合代替各種人格描述的分類。",
+          "suggestion_zh": "保留 knowledge.learning／recommend；刪去 self.exemplar／define。士、君子、聖人的分類仍可留在轉述中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences / known_issues_zh[2]",
+          "severity": "minor",
+          "problem_zh": "原文以「《詩》曰：……受爵不讓，至于己斯亡。此之謂也」印證鄙夫之反，確有把受爵而不讓與自身敗亡相連的後果。附註以「屬引詩印證」為由一概不列後果，使目前只保留失名、名辱與身危，漏去這個更具體的後果。",
+          "suggestion_zh": "在既有謙讓主張的違反後果中補列「引《詩》說受爵而不謙讓，終至自身敗亡」，保留引詩的說話層次與受爵情境；不必另拆一筆重複主張。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.04.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.04.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「分不亂於上，能不窮於下，治辯之極也」承接「明主譎德而序位」與「忠臣誠能然後敢受職」兩項條件。本筆只說君主序位，卻將上下兩方面的完整結果一併標作 if_followed，未交代臣下量能受職也是條件。",
+          "suggestion_zh": "君主這筆可只列「分不亂於上」的結果；若保留上下合治的整體結果，明寫同時以臣下確有能力才受職為條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "轉述與 support.note_zh 都承認「是民德也」只將三種看法歸為民德，未明說它與勁士等的高下，卻使用 value_ranking 及 social.custom／rank、property.wealth_acquisition／rank。「以貨財爲寶」也沒有直接談求財的許可或取得方法，與 wealth_acquisition 的概念邊界不合。",
+          "suggestion_zh": "以描述、歸類民德的 other 等類型處理，不把段落排列本身編碼為確定的價值排序；刪除無直接依據的 rank 與求財概念，必要時提議貼合「民德的價值取向」的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances",
+          "severity": "minor",
+          "problem_zh": "楊注「民德，言不知禮義也」確有貶評，但沒有明列習俗、求財與禮義之間的價值排序；value_ranking 及三個 rank 把貶評改成了排序。注釋也未談財富應如何取得，property.wealth_acquisition 仍不貼切。",
+          "suggestion_zh": "依楊倞對不知禮義的評價選擇 virtue_or_character 等類型及適合的 condemn 立場，或提出貼合民德評價的概念；保留獨立的注釋讀法與楊倞說話者。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「行法至堅，不以私欲亂所聞，如是，則可謂勁士矣」是在描述、歸類人格，並未在這筆主張中要求效法。ontology-list 將 self.exemplar 限於以聖賢為範本、勸人效法的內容；self.exemplar／define 不適合代替各種人格描述的分類。",
+          "suggestion_zh": "刪除 self.exemplar／define；保留 mind.temperance／praise，必要時為堅持所學法度另選直接相關的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「如是，則可謂篤厚君子矣」是在描述、歸類人格，並未在這筆主張中要求效法。ontology-list 將 self.exemplar 限於以聖賢為範本、勸人效法的內容；self.exemplar／define 不適合代替各種人格描述的分類。",
+          "suggestion_zh": "刪去 self.exemplar／define，保留已有的 self.cultivation／praise 與 knowledge.teaching／praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「修百王之法若辨白黑……如是，則可謂聖人矣」是在描述、歸類人格，並未在這筆主張中要求效法。ontology-list 將 self.exemplar 限於以聖賢為範本、勸人效法的內容；self.exemplar／define 不適合代替各種人格描述的分類。",
+          "suggestion_zh": "刪去 self.exemplar／define，保留已有的 social.ritual_propriety／praise 與 social.harmony／praise；若再拆分，應按禮行、應變與治民等獨立內容處理。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「井井兮其有理也……如是，則可謂聖人矣」是在描述、歸類人格，並未在這筆主張中要求效法。ontology-list 將 self.exemplar 限於以聖賢為範本、勸人效法的內容；self.exemplar／define 不適合代替各種人格描述的分類。",
+          "suggestion_zh": "刪去 self.exemplar／define；依原文明說的具體德性選概念，已有 mind.joy／praise 可對應「樂人之臧」。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「炤炤兮其用知之明也」在此讚揚的是運用智慧、明辨的明澈，寫作「運用知識明澈」容易把人格上的明智縮成運用知識資訊。",
+          "suggestion_zh": "改為「運用智慧明澈」或「運用智慮明察」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.g",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「盡善挾治之謂神，萬物莫足以傾之之謂固，神固之謂聖人」是在描述、歸類人格，並未在這筆主張中要求效法。ontology-list 將 self.exemplar 限於以聖賢為範本、勸人效法的內容；self.exemplar／define 不適合代替各種人格描述的分類。",
+          "suggestion_zh": "刪去 self.exemplar／define；以已有的 self.core_virtue／define 表示盡善與堅固之德的界定，或另提更貼切的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.05.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0].kind",
+          "severity": "minor",
+          "problem_zh": "理由引「聖人也者，道之管也」「百王之道一是矣」，說的是聖人、百王與典籍所歸的道，這些引文沒有交代天道或宇宙秩序。僅因有「道」便分類 cosmic_order，會把本段的倫理、治道根據讀成宇宙論根據。",
+          "suggestion_zh": "保留理由轉述與原文證據，將 kind 改為 other，或在確定具體論證方式後選相符的非宇宙論類型。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "xunzi.08.05",
+      "what_zh": "楊倞注的新增理由與後果：不知足會生亂，知足才能長久。現有 clm.xunzi.08.05.f 只在 known_issues_zh 提及，未作為獨立的注釋讀法；應依注釋層另列，不把這套明示因果直接歸於原文。",
+      "quote": "亂生於不足，故知足然後能長久也。"
+    }
+  ],
+  "screening": []
+}

@@ -1,0 +1,121 @@
+{
+  "batch_id": "pli-mn.b016",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-mn/pli-mn.b016.json",
+  "summary_zh": "六筆主張的中文主幹大致忠於巴利原文，但五蘊我見的反對被標為勸阻「正見」，造成概念方向錯誤。其餘問題主要是效法人格標籤越界、已知範圍未填、重複後果與 define 誤用；另漏掉論辯中的具體勸誡及薩遮迦對自身挑戰行為的負面評價。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.mn35.p03.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "knowledge.right_view 的概念是「正見與正確的信念」，配 discourage 會成為勸阻正見。mn35:20.9–20.11 問的是把無常、苦、變易之物看作「etaṁ mama, esohamasmi, eso me attā」是否適當，答語是否定這種我見，並非否定正見。",
+          "suggestion_zh": "刪除這個方向相反的標籤，保留有原文依據的 mind.attachment／discourage；若需另標我見，使用明確指向五蘊我見的 proposed 概念並配 discourage。"
+        },
+        {
+          "field": "population.tags",
+          "severity": "minor",
+          "problem_zh": "tags 寫 all_people，但 scope 及 known_issues_zh 都明確限定問答對象為薩遮迦，並說原文未推廣到所有人。結構化對象與中文限定不一致。",
+          "suggestion_zh": "讓對象標記與限定說明一致；若仍採不推廣的讀法，可不加 all_people，保留具名對象。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mn35.p04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本句以「Ettāvatā ... mama sāvako sāsanakaro hoti」回答怎樣才算奉行教法的弟子，內容是如實觀五蘊非我。沒有另外要求效法某個人格範本；self.exemplar 的概念邊界明確排除沒有勸人效法的身分或人格描述。",
+          "suggestion_zh": "刪除 self.exemplar／define，保留直接對應所界定見解的 knowledge.right_view／define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mn35.p04.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "「Ettāvatā ... bhikkhu arahaṁ hoti」界定何種比丘是阿羅漢，並列出三無上；此處沒有以聖者為範本、要求人效法的語句。self.exemplar 超出該概念在清單中的適用邊界。",
+          "suggestion_zh": "刪除 self.exemplar，保留與解脫內容直接相符的標籤。"
+        },
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "scope 的對象與條件均標 undetermined／null，但 mn35:25.1–25.2 明示這是向薩遮迦回答關於比丘的問題；原則和 population 已辨明比丘，結構化 scope 卻未收錄。",
+          "suggestion_zh": "補上「回答薩遮迦；所說的是比丘」並引用相應問答，避免把已知範圍標為不明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mn35.p04.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "scope 全標 undetermined／null，然而引文本身以「Evaṁ vimuttacitto ... bhikkhu」限定於如此心解脫的比丘，並以 aggivessana 指明答話對象。這些限定已有原文依據。",
+          "suggestion_zh": "將對象填為「向薩遮迦說；所說的是如此心解脫的比丘」，條件填入相應限定並附原文依據。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mn35.p04.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「布施的功德隨受施者是否離貪瞋癡而有不同的歸屬」只是再次概括 principle 的功德歸屬，沒有增加另一項行為後果。抽取規範 4.1 明確排除把原則重述放進 claimed_consequences。",
+          "suggestion_zh": "刪除此重複後果；功德歸屬保留在原則中。"
+        },
+        {
+          "field": "scope",
+          "severity": "minor",
+          "problem_zh": "mn35:30.5–30.7 是此次設供後向薩遮迦的答話，以「tādisaṁ」「mādisaṁ」「tuyhaṁ」指向具體受施者與功德歸屬。scope 卻全標不明，標題和後果又概括成普遍歸屬規則；known_issues_zh 已承認這種推廣未定。",
+          "suggestion_zh": "在 scope 寫明此次設供、薩遮迦及佛陀的具體關係，標題也宜保留情境限定；不要讓結構欄位暗示原文已訂立所有布施都適用的分配規則。"
+        },
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "define 在概念清單中限於說明某德或某義務「是什麼」。本筆說的是布施功德將歸誰（「taṁ dāyakānaṁ bhavissati」「taṁ tuyhaṁ bhavissati」），屬後果／歸屬陳述，並非德目或義務的界定；新增概念本身不能擴張 define 的規定。",
+          "suggestion_zh": "保留歸屬內容，但註明這類後果陳述在現有 stance 列舉中缺少準確選項，交由分類政策處理；不要將 define 當作一般教義陳述的標記，也不要改成原文沒有的布施命令。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mn35.p02.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.mn35.p02",
+      "what_zh": "mn35:11.5–11.6：佛陀針對薩遮迦援引大眾支持的答語，要求他自己釐清、申辯自己的主張。這是具體論辯中的要求，應限定於薩遮迦，不能擴充成一般反對多數意見的原則。",
+      "quote": "Kiñhi te, aggivessana, mahatī janatā karissati? Iṅgha tvaṁ, aggivessana, sakaññeva vādaṁ nibbeṭhehī”ti."
+    },
+    {
+      "segment_id": "pli.mn35.p02",
+      "what_zh": "mn35:16.1–16.3：佛陀要求薩遮迦先用心思量再回答，並指出前後答語不相合。這個作答方式的勸誡未被「三問不答」主張涵蓋；需保留特定問答的範圍。",
+      "quote": "Manasi karohi, aggivessana; manasi karitvā kho, aggivessana, byākarohi."
+    },
+    {
+      "segment_id": "pli.mn35.p03",
+      "what_zh": "mn35:17–20 多次重複先用心思量再回答的勸誡，並指出前後答語不相合。應在本段抽取一次；不同段重複教導依規範各自收錄，不能只留五蘊非我的主張。",
+      "quote": "Manasi karohi, aggivessana; manasi karitvā kho, aggivessana, byākarohi."
+    },
+    {
+      "segment_id": "pli.mn35.p04",
+      "what_zh": "mn35:27.2–27.6：薩遮迦自評以論辯冒犯佛陀是冒犯、魯莽的作為，並以狂象、火聚、毒蛇的比較說明挑戰佛陀不能安穩。這是人物明示的負面行為評價；說話者須標薩遮迦、模式用 narrative_character_speech，限定此次挑戰，不能冒充佛陀頒布的普遍禁令。",
+      "quote": "mayameva, bho gotama, dhaṁsī, mayaṁ pagabbā, ye mayaṁ bhavantaṁ gotamaṁ vādena vādaṁ āsādetabbaṁ amaññimha."
+    }
+  ],
+  "screening": []
+}

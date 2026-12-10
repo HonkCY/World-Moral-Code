@@ -1,0 +1,154 @@
+{
+  "batch_id": "xunzi.b010",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b010.json",
+  "summary_zh": "逐一核對十五筆主張及三段原文，主要論旨與人物歸屬相符，未見重大錯義、重要漏抽或篩選錯誤。八筆有輕微問題，涉及轉述精確度、概念與立場、稱號與後果的區分，以及獨立規範的合併；既有註記對部分歧義已有適當保留。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.08.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "將「不滅主」括解為「不取代、不毀滅其主」，其中「不取代」未區分暫時代主與廢滅主位。同段恰說「以枝代主而非越也」，故這個括解容易使兩筆主張看似矛盾。",
+          "suggestion_zh": "保留「不滅主」，或改為「不廢滅成王的主位」，把重點放在成人後歸政所表明的義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "「故以枝代主而非越也，以弟誅兄而非曓也，君臣易位而非不順也」是對周公特殊事例的正當性判斷，並未界定某項德性或義務是什麼；meta.exceptions 搭配 define 不符合本體對 define 的限制。",
+          "suggestion_zh": "刪除這一個 define 立場，保留已有限定個案的 social.hierarchy／exempt；若保留 meta.exceptions，應用能表達此處權變評價的立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle; stances",
+          "severity": "minor",
+          "problem_zh": "「法先王，隆禮義，謹乎臣子而致貴其上」包含效法先王、尊崇禮義、臣子與上位者之間的行為三類內容。全部合成一筆，既使原則不再是最小單位，也使「法先王」沒有相應的概念索引。",
+          "suggestion_zh": "至少將效法先王、尊崇禮義、臣子之道與尊上分成可獨立閱讀的主張，各自保留對秦昭王答語及描述儒者的語境。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].statement_zh; claimed_consequences[0].support",
+          "severity": "minor",
+          "problem_zh": "原則對「不豫賈」保留原字，後果卻確定轉述為「不敢預先抬價」。原文只有「魯之粥牛馬者不豫賈」，楊倞訓為「定爲高價」「不敢高價」；即採此訓，也未必包含先有一個價格再抬高的意思。「預先抬價」比所引原文及該訓解更具體。",
+          "suggestion_zh": "避免「抬價」所增加的價格變動含義；可改用較保守的「不虛定高價」，並註明所採訓解，或在後果中同樣保留「不豫賈」。若保留有爭議的確定讀法，將相應 support 改為 interpretive。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].statement_zh",
+          "severity": "minor",
+          "problem_zh": "後果末尾的「這樣的人稱為人師」對應「夫是之謂人師」，是稱號與定性，不是行為帶來的後果。known_issues_zh 已指出這一點，但結構欄位仍保留了同一問題。",
+          "suggestion_zh": "把「稱為人師」移入原則或僅留在註記，後果保留近者歌謳、遠者趨附及天下從服。"
+        },
+        {
+          "field": "principle; stances",
+          "severity": "minor",
+          "problem_zh": "「志意定乎內，禮節修乎朝，法則度量正乎官，忠信愛利形乎下」分別談內在志意、朝廷禮節、官府法度及對臣民的態度，並非同一個行為。合併後只標統治者德性與仁政，朝廷禮節及官府法度的獨立規範不易檢索。",
+          "suggestion_zh": "按內在志意、朝廷禮節、官府法度、對下忠信愛利拆分，並說明天下歸服是整組治道的段落層次後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1].concept",
+          "severity": "minor",
+          "problem_zh": "「曷謂中？曰：禮義是也」在本段直接把「中」指為禮義準則，沒有說過與不及之間的適度。映射 self.mean 會帶入本體所指的中道、中庸與適度；同段 d 的註記也已明確排除此讀法。",
+          "suggestion_zh": "刪除 self.mean，保留 social.ritual_propriety／require；如要另立禮義準則的界定，仍以禮義相關概念表達。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle; stances",
+          "severity": "minor",
+          "problem_zh": "本筆把「謫德而定次，量能而授官」與「言必當理，事必當務」等內容全部合為選官主張。後兩句另有對言論與行事的獨立要求，不能只由 governance.officials 的讚揚概括；原則雖保留文字，仍未依最小單位拆分。",
+          "suggestion_zh": "將按德能定位授官與言當理、事當務的要求分開，各用直接對應其內容的概念；其餘內容可保留為君子所長的語境。"
+        },
+        {
+          "field": "principle.support.evidence",
+          "severity": "minor",
+          "problem_zh": "所列引文只有授官段及「言必當理，事必當務」段，沒有包含原則中「萬物各得其宜，事變得到應對」及慎、墨、惠施、鄧析的敘述。這些內容確實見於同段原文，但現有引文不足以單獨核對完整原則。",
+          "suggestion_zh": "補引「萬物得其宜，事變得其應，慎、墨不得進其談，惠施、鄧析不敢竄其察」，或在拆分、精簡時刪去不再需要的轉述。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.03.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "原則要求按是否「有益於理」取捨事行、知說，並稱合格者為「中事」「中說」；它沒有要求欲望、行為或判斷取適度。唯一概念卻是 self.mean，與本筆註記「不是過與不及之間的適度」相衝突。",
+          "suggestion_zh": "依同段「中」即禮義的明示，改用 social.ritual_propriety／require，或為按是否有益於理取捨事行與學說提出更精確的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.03.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.02.g",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

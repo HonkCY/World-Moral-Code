@@ -1,0 +1,274 @@
+{
+  "batch_id": "pli-att-sn.b001",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-att-sn/pli-att-sn.b001.json",
+  "summary_zh": "既有 12 筆主張的核心轉述大致有巴利注釋依據，但有後果方向錯誤、立場標籤不合、理由及反面後果遺漏、拆分與中文精度問題。主要缺陷是覆蓋不足：多項明確勸告、德性界定、修行後果與價值排序僅留於 interpretations 或被篩除，六段篩選／說明需更正；missing 逐項列出 22 處待補內容，其中一項涵蓋渡流的七組替代解釋。",
+  "claims": [
+    {
+      "claim_id": "clm.pli-att.sn1.1.p03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type",
+          "severity": "minor",
+          "problem_zh": "原文只說「mahatā hitā paribāhiro」（被排除於重大利益之外），沒有把利益限定為現世利益；worldly_benefit 比引文更窄。",
+          "suggestion_zh": "保留「失去重大利益」的轉述，後果類型改為 other，註明本句未限定利益種類。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.1.p06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.1.p06.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications",
+          "severity": "minor",
+          "problem_zh": "六失的理由全部留空。原文逐項以 hi 解說過遠須高聲、過近會碰觸、上風以體味擾人、高處表示不敬，以及正前與正後觀看的不便；末以「Tasmā ... ete cha ṭhānadose vajjetvā」回扣避失，並非只有位置名稱的訓詁。",
+          "suggestion_zh": "將逐項不便及不敬的說明附為這項侍立規範的理由；若拆分六項，各保留相應理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.5.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "主張寫「應斷除下分結」，原文「tāni anāgāmimaggena chindeyyāti vadati.」也保留應行的語氣；define 卻把這項修行勸勉標成德目／義務的定義。",
+          "suggestion_zh": "將 stance 改為 recommend，與 ideal_or_exhortation 及中文的「應」一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.5.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "主張寫「應捨離上分結」，原文「tāni arahattamaggena jaheyyāti vadati.」也保留應行的語氣；define 卻把這項修行勸勉標成德目／義務的定義。",
+          "suggestion_zh": "將 stance 改為 recommend，與 ideal_or_exhortation 及中文的「應」一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.5.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.6.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.7.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.9.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications; claimed_consequences; 拆分",
+          "severity": "minor",
+          "problem_zh": "「慢會破戒」被另立為 .g，而此筆理由與後果皆空；依規約，相關理由／後果應隨同捨慢原則。另本段釋「mānakāmassa」後明說「evarūpassa puggalassa samādhipakkhiko damo natthi」，愛慢者欠缺定分調伏的說明亦未被保留。",
+          "suggestion_zh": "把 .g 的破戒說明併回本筆相關理由／後果，並保留愛慢者無定分調伏的注釋性說明；不要把「定」改稱正念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.9.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「不追悔過去」容易被理解為不悔改昔日過錯。原文以「ekacce paccayabāhullikā viya」及昔日飲食、衣服的例子，說的是不哀念已失的優厚資具；雖然 scope 限於資具，主張文字仍不夠精確。",
+          "suggestion_zh": "改為「不哀念昔日享用的優厚飲食衣服，不企求未來的優厚資具，以當下任何所得維生」。"
+        },
+        {
+          "field": "拆分",
+          "severity": "minor",
+          "problem_zh": "三種行為被視為不可分的一項，但注釋以「tena tividhenāpi kāraṇena」明說是三種原因，且分別解釋不哀念過去、不企盼未來、以現在所得維生；它們可獨立理解。",
+          "suggestion_zh": "依清單拆分規則分成三筆，各保留衣食資具的範圍，並註明容色清明是文本歸於三者的共同後果。"
+        },
+        {
+          "field": "claimed_consequences",
+          "severity": "minor",
+          "problem_zh": "只保留正面的容色清明，未保留 [10.2] 所說企求未來、哀念過去使人如割下放在熱石上的青蘆一般枯萎：「yathā harito naḷo lāyitvā uṇhapāsāṇe pakkhitto sussati, evaṃ sussantīti.」",
+          "suggestion_zh": "將反面容色衰損的後果附於相應的兩項原則，標為 if_violated；保留比喻，不改寫為現代醫學診斷。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli-att.sn1.9.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "major",
+          "problem_zh": "本筆以 condemn 譴責慢，卻將「有慢會造成戒的破壞」標成 if_followed，將遵從負向立場與持有被譴責的慢混為一談；此方向會使破戒看似遵循捨慢教導的結果。",
+          "suggestion_zh": "若併回捨慢的 .a，將有慢造成破戒標為 if_violated；若保留純描述性評價，使用 unspecified，明寫有慢的條件。"
+        },
+        {
+          "field": "拆分; claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "本筆將 .a 所涉的同一捨慢教導之理由／後果另立一筆，又在 principle 與 claimed_consequences 中重複「慢會破戒」，不符合原則與理由後果合為一筆的要求。",
+          "suggestion_zh": "將破戒的因果評價併回 .a，不再以同一句同時充當獨立原則與重複後果。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli-att.sn1.1.p03",
+      "what_zh": "[1.16] 注釋以善士／非善士評價阿難不把如來所宣法歸為己作、承認弟子身分的做法；這是注釋自身的德性評價，可按阿難的例子記錄，無須改成人人皆須說同一句話。現僅有 interpretation，沒有 claim。",
+      "quote": "āyasmā ānando tathāgatappaveditaṃ dhammaṃ attano adahanto asappurisabhūmiṃ atikkamati, sāvakattaṃ paṭijānanto sappurisabhūmiṃ okkamati."
+    },
+    {
+      "segment_id": "pli-att.sn1.1.p03",
+      "what_zh": "[1.17] 注釋解說「如是我聞」時提出，對如此親承正等覺者的法義、詞句、字音不應疑惑。須保留其所傳佛語的限定及注釋層級，不能只留 interpretation。",
+      "quote": "na ettha atthe vā dhamme vā pade vā byañjane vā kaṅkhā vā vimati vā kattabbā"
+    },
+    {
+      "segment_id": "pli-att.sn1.1.p04",
+      "what_zh": "[1.37] 佛陀亦已般涅槃的提醒，用來警醒沉醉於生命的人、激發其對正法的努力；這是注釋者解釋經首所含的修行勸勉，不能因採反問形式便全部篩除。不要推成禁止一切生存願望。",
+      "quote": "sopi bhagavā parinibbuto, kena aññena jīvite āsā janetabbā’’ti jīvitamadamattaṃ janaṃ saṃvejeti, saddhamme cassa ussāhaṃ janeti."
+    },
+    {
+      "segment_id": "pli-att.sn1.1.p06",
+      "what_zh": "[1.55–56] 注釋對欲、有、見、無明四暴流提出自己的危害說明：使受其支配者墮惡趣，或阻礙至涅槃而流轉諸有。這是煩惱的行為／心態後果評價，未被兩筆親近、侍立主張涵蓋。",
+      "quote": "Ayañhi attano vasaṃ gate satte adho gameti, nirayādibhedāya duggatiyaṃyeva nibbatteti, uparibhāvaṃ vā nibbānaṃ gantuṃ adento adho tīsu bhavesu catūsu yonīsu pañcasu gatīsu sattasu viññāṇaṭṭhitīsu navasu sattāvāsesu ca gametītipi attho."
+    },
+    {
+      "segment_id": "pli-att.sn1.1.p07",
+      "what_zh": "[1.59] 注釋中的佛陀判斷這位自以為智的天子，若未捨慢便不能領受教說，故先抑其慢、待其謙下詢問再解說。應以此敘事中的人物與受法情境記錄驕慢的障礙，不泛化成任意羞辱學生的權利。",
+      "quote": "ayaṃ kiliṭṭhavatthaṃ viya raṅgajātaṃ abhabbo imaṃ mānaṃ appahāya desanaṃ sampaṭicchituṃ, mānaniggahaṃ tāvassa katvā puna nīcacittena pucchantassa pakāsessāmī"
+    },
+    {
+      "segment_id": "pli-att.sn1.1.p07",
+      "what_zh": "[1.60] 完全漏掉注釋用七組讀法評價渡流的障礙：煩惱／業造作；渴愛與見／其餘煩惱與業造作；渴愛／見；常見／斷見；沉滯／掉舉；欲樂耽溺／自我折磨；不善造作／世間善造作。應保留各讀法與沉沒、被沖走的對應及解脫語境，不能從中推出一般禁止精進或行善。現有 screening 誤把本段內容說成另一段的四諦醒悟。",
+      "quote": "Kilesavasena hi santiṭṭhanto saṃsīdati nāma, abhisaṅkhāravasena āyūhanto nibbuyhati nāma. Taṇhādiṭṭhīhi vā santiṭṭhanto saṃsīdati nāma, avasesakilesānañceva abhisaṅkhārānañca vasena āyūhanto nibbuyhati nāma. Taṇhāvasena vā santiṭṭhanto saṃsīdati nāma, diṭṭhivasena āyūhanto nibbuyhati nāma. Sassatadiṭṭhiyā vā santiṭṭhanto saṃsīdati nāma, ucchedadiṭṭhiyā āyūhanto nibbuyhati nāma. Olīyanābhinivesā hi bhavadiṭṭhi, atidhāvanābhinivesā vibhavadiṭṭhi. Līnavasena vā santiṭṭhanto saṃsīdati nāma, uddhaccavasena āyūhanto nibbuyhati nāma. Tathā kāmasukhallikānuyogavasena santiṭṭhanto saṃsīdati nāma, attakilamathānuyogavasena āyūhanto nibbuyhati nāma. Sabbākusalābhisaṅkhāravasena santiṭṭhanto saṃsīdati nāma, sabbalokiyakusalābhisaṅkhāravasena āyūhanto nibbuyhati nāma."
+    },
+    {
+      "segment_id": "pli-att.sn1.3",
+      "what_zh": "[3.5] 注釋把天神所勸、以梵世長壽為目的的禪修說為不能導出輪迴之說，並把佛陀所指的寂靜解為涅槃；這是對修行目的與解脫方向的評價。可記錄該評價及所捨世間餌的兩種解釋，不能把天神的長壽願望當成作者的終極主張。",
+      "quote": "Atha bhagavā – ‘‘ayaṃ devatā aniyyānikaṃ vaṭṭakathaṃ kathetī’’ti vivaṭṭamassā dassento dutiyaṃ gāthamāha. Tattha lokāmisanti dve lokāmisā pariyāyena ca nippariyāyena ca. Pariyāyena tebhūmakavaṭṭaṃ lokāmisaṃ, nippariyāyena cattāro paccayā. Idha pariyāyalokāmisaṃ adhippetaṃ. Nippariyāyalokāmisampi vaṭṭatiyeva. Santipekkhoti nibbānasaṅkhātaṃ accantasantiṃ pekkhanto icchanto patthayantoti."
+    },
+    {
+      "segment_id": "pli-att.sn1.5",
+      "what_zh": "[5] 除了斷下分結、捨上分結與修五根，注釋另將渡過四暴流者解為超越貪、瞋、癡、慢、見五種繫著的人；這項修行者的德性／成就界定未進入 claims。",
+      "quote": "Pañca saṅgātigoti rāgasaṅgo dosasaṅgo mohasaṅgo mānasaṅgo diṭṭhisaṅgoti ime pañca saṅge atikkanto. Oghatiṇṇoti vuccatīti caturoghatiṇṇoti kathīyati."
+    },
+    {
+      "segment_id": "pli-att.sn1.6",
+      "what_zh": "[6] 「覺醒／沉睡」的界定未涵蓋注釋其後的染淨後果：五蓋攫取煩惱塵，前起欲貪等成為後起者的條件；由五根得清淨。應記錄此修行後果及其注釋性理由。",
+      "quote": "Pañcahi pana nīvaraṇeheva kilesarajaṃ ādiyati gaṇhāti parāmasati. Purimā hi kāmacchandādayo pacchimānaṃ paccayā hontīti pañcahi indriyehi parisujjhatīti ayamattho veditabbo."
+    },
+    {
+      "segment_id": "pli-att.sn1.7",
+      "what_zh": "[7] 末句把已覺知者的「在不平正中行平正」解為處於不平正的世界、人群或煩惱中仍行平正；這是修行者行止的正面界定，與對未醒者的勸告不同。勿逕譯成人際平等或政治平等。",
+      "quote": "Caranti visame samanti visame vā lokasannivāse visame vā sattanikāye visame vā kilesajāte samaṃ carantīti."
+    },
+    {
+      "segment_id": "pli-att.sn1.9",
+      "what_zh": "[9–9.1] 注釋將善安住於定解為近行定、安止定，並將欠缺定者所無的 mona 解為知四諦的四道智；此一修行品質及條件說明未被捨慢與林居放逸兩項涵蓋。",
+      "quote": "Tattha monanti catumaggañāṇaṃ, tañhi munātīti monaṃ, catusaccadhamme jānātīti attho."
+    },
+    {
+      "segment_id": "pli-att.sn1.9",
+      "what_zh": "[9.1] 善美之心（sucetaso）被界定為與智相應；不與智相應的心不稱善美，並轉述為應成為與智相應的善心者。這是注釋自身的德性界定。",
+      "quote": "Sucetasoti ñāṇasampayuttatāya sundaracitto. Ñāṇavippayuttacittena hi sucetasoti na vuccati, tasmā ñāṇasampayuttena sucetaso hutvāti attho."
+    },
+    {
+      "segment_id": "pli-att.sn1.9",
+      "what_zh": "[9.1] 漏掉增上戒的規範性界定及不同解法：五戒、十戒與波羅提木叉律儀的區分，求涅槃者受持五戒十戒亦屬增上戒，另有世間／出世間戒的解法。須把限定與替代解法保留，不能只當不相關名目。",
+      "quote": "Apica nibbānaṃ patthayantena samādinnaṃ pañcasīlampi dasasīlampi adhisīlameva."
+    },
+    {
+      "segment_id": "pli-att.sn1.9",
+      "what_zh": "[9.1] 漏掉增上心的修行界定：通常八等至與作為觀基礎之禪那的區別，接續求涅槃的讀法下八等至亦為增上心，以及世間／出世間的另一解法。應保留修行目的與讀法，不將定等同正念。",
+      "quote": "Aṭṭha samāpattiyo cittaṃ, vipassanāpādakajjhānaṃ adhicittaṃ."
+    },
+    {
+      "segment_id": "pli-att.sn1.9",
+      "what_zh": "[9.1] 漏掉慧與增上慧的界定：知業為自己所有是慧，觀（vipassanā）是增上慧；末又以世間／出世間作另一區分。這屬修行智慧德目的界定。",
+      "quote": "Kammassakatañāṇaṃ paññā, vipassanā adhipaññā."
+    },
+    {
+      "segment_id": "pli-att.sn1.10",
+      "what_zh": "[10] 注釋另外提出林居比丘修禪、強烈心一境性生起而令心清明、血與色身清淨、面色明淨的因果說明；這是注釋新增的修行後果敘事。可用 narrative_example 的限定內容記錄，無須改成普遍作息戒條或現代醫學主張。",
+      "quote": "Tesañca evaṃ nisinnānaṃ balavacittekaggatā uppajjati. Tato visabhāgasantati vūpasammati, sabhāgasantati okkamati, cittaṃ pasīdati. Citte pasanne lohitaṃ pasīdati, cittasamuṭṭhānāni upādārūpāni parisuddhāni honti, vaṇṭā pamuttatālaphalassa viya mukhassa vaṇṇo hoti."
+    },
+    {
+      "segment_id": "pli-att.sn1.11",
+      "what_zh": "[11.1] 注釋增加帝釋勸慰出現死亡徵兆諸天的話：不要悲歎，沒有不會壞滅的諸行。這是特定情境中的人物勸告，須標明帝釋及對象，不泛化成對所有人的禁哀命令。",
+      "quote": "sakko devānamindo ‘‘mā paridevittha, abhijjanadhammā nāma saṅkhārā natthī’’ti ovaditvā tattha pavesāpeti."
+    },
+    {
+      "segment_id": "pli-att.sn1.11",
+      "what_zh": "[11.2–11.4] 注釋對自誇天界快樂者的貪著提出負面評價：被五欲纏覆、受貪支配，因而看不見作為貪之出離的涅槃，並錯認享受常住。這不是只有中性的天界敘事。",
+      "quote": "dibbehi pañcahi kāmaguṇehi ovuto nivuto pariyonaddho lobhābhibhūto hutvā lobhanissaraṇaṃ nibbānaṃ apassanto"
+    },
+    {
+      "segment_id": "pli-att.sn1.11",
+      "what_zh": "[11.4] 注釋將此偈所稱的諸行寂止之樂，專門解為涅槃；在反駁天界欲樂自誇的語境中，這是對安樂與終極目標的價值性解釋。應限於此偈的樂，不能轉述成一切世間愉快皆不存在。",
+      "quote": "Tesaṃ vūpasamo sukhoti tesaṃ saṅkhārānaṃ vūpasamasaṅkhātaṃ nibbānameva sukhaṃ."
+    },
+    {
+      "segment_id": "pli-att.sn1.12",
+      "what_zh": "[12.1–12.3] 注釋逐舉子女、牛群失散、死亡、損傷及其恐懼，說明五欲的依據是憂愁之所依，並對比四種依俱無的漏盡者無憂。這是對依著之後果及無依狀態的評價，屬規約所收的心態後果；不要改成禁止養育子女。",
+      "quote": "Tasmā narassa socanā sokavatthukamevāti veditabbā. Na hi so socati, yo nirūpadhīti yassa pana catubbidhāpete upadhiyo natthi, so nirupadhi mahākhīṇāsavo kiṃ socissati, na socati devateti."
+    },
+    {
+      "segment_id": "pli-att.sn1.13",
+      "what_zh": "[13.1] 注釋評價穀物是無可比擬的財富，並以饑荒時金銀與牛群都被拿去換穀物為理由；這是文本自己的價值排序，非僅重引經文。不要衍生普遍禁止持有金銀的規則。",
+      "quote": "Dhaññena ca samaṃ dhanaṃ nāma natthi. (Yadā hi sattā dubbhikkhā honti), tathārūpe hi kāle hiraññasuvaṇṇādīni gomahiṃsādīnipi dhaññaggahaṇatthaṃ dhaññasāmikānameva santikaṃ gahetvā gacchanti."
+    },
+    {
+      "segment_id": "pli-att.sn1.13",
+      "what_zh": "[13.1] 注釋將智慧之光置於日光等之上，理由是日光僅照局部、除當前之暗，智慧可照萬世界並除遮蔽過去等之暗；這是明確的智慧讚揚與比較，不能以純比較訓詁篩除。",
+      "quote": "Paññāya ca samā ābhā nāma natthi. Sūriyādayo hi ekadesaṃyeva obhāsanti, paccuppannameva ca tamaṃ vinodenti. Paññā pana dasasahassimpi lokadhātuṃ ekappajjotaṃ kātuṃ sakkoti, atītaṃsādipaṭicchādakañca tamaṃ vidhamati."
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "pli-att.sn1.1.p04",
+      "problem_zh": "normative=no 不當。[1.37] 不只是文法、地名或孤立反問，還明說警醒沉醉生命者並令其於正法生起努力；應至少標 partial，抽取注釋所作的勸勉解釋。"
+    },
+    {
+      "segment_id": "pli-att.sn1.1.p07",
+      "problem_zh": "partial 可保留，但 note_zh 所稱「未通四諦、隨外道見者應醒悟」是 pli-att.sn1.7 的內容；本段是抑慢受法及渡流七組解釋，且完全沒有相應 claims。應改正說明並補抽。"
+    },
+    {
+      "segment_id": "pli-att.sn1.3",
+      "problem_zh": "normative=no 不當。[3.5] 評價求梵世長壽的說法不能出離輪迴，對比涅槃的究竟寂靜，並限定世間餌的含義；應標 partial 並抽注釋的修行目的評價。"
+    },
+    {
+      "segment_id": "pli-att.sn1.11",
+      "problem_zh": "normative=no 不當。帝釋有特定對象的勸慰、對受貪支配者的負面評價及涅槃之樂的解釋，都落在規約的勸告、心態評價與價值性內容；應至少標 partial。"
+    },
+    {
+      "segment_id": "pli-att.sn1.12",
+      "problem_zh": "normative=no 不當。規約包括行為／心態的後果；本段有注釋者對依著如何導致憂愁的展開說明，並與四依俱無的漏盡者對比，應至少標 partial。"
+    },
+    {
+      "segment_id": "pli-att.sn1.13",
+      "problem_zh": "normative=no 不當。規約包括價值排序與德性讚揚；[13.1] 對穀物、智慧的比較均由注釋提供理由，應至少標 partial；不能據親人失養的敘述推成贊成棄養。"
+    }
+  ]
+}

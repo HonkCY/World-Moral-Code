@@ -1,0 +1,234 @@
+{
+  "batch_id": "pli-dn.b005",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-dn/pli-dn.b005.json",
+  "summary_zh": "逐一核對十八筆主張與九個原文段落；多數中文能保留論辯情境，但有兩筆實質問題：將證得條件標作必須解脫，以及把佛陀所反駁的推論歸為對方已持有的信念。另有概念邊界、證據選取與條件細節問題，並漏掉見阿羅漢的正面評價、人物所述惡趣後果及終身皈依承諾；兩段標為 no 應改 partial。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.dn3.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.dn3.p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "avusitavā／vusitamānī 在此接續對師長交談禮貌的質問與學生的失禮行為；「未修成／已修成」容易被理解為佛教修證成就，將教養、受訓的語境模糊化。",
+          "suggestion_zh": "改為「未受好教養（或未完成訓練），卻自以為有教養（或已完成訓練）」；若保留修成之讀法，應交代詞義的不確定性，勿將其限定為宗教證量。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.dn3.p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.dn3.p04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "「問到第三次仍不答時」是頭裂後果的條件；回答義務在 1.20.2 的 akāmā byākātabbo 已提出，1.20.11 又直接命令 byākarohi。現有 scope 把處罰門檻與義務成立時間混在一起。",
+          "suggestion_zh": "區分立即回答此如法問題的要求，以及被如來問至第三次仍不答的後果條件。"
+        },
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "akāmā byākātabbo 表示即使不願也必須回答，並以頭裂七片警告；文本已有明確約束線索，unspecified 的理由不能只是沒有傳統罪名分級。",
+          "suggestion_zh": "改為 strong，native_label 可維持 null，依據為明確的強制措辭與警告。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.dn3.p05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0].support",
+          "severity": "minor",
+          "problem_zh": "理由中文包含混合出身者得座、得水、受供、學咒與兩種被逐者的待遇；所引只有 Mātito／Pitito ... anupapanno，僅直接支持母系／父系不合資格，不能呈現整個比較論證。",
+          "suggestion_zh": "補引相應待遇的問答，尤其 1.26 與 1.27 對被逐婆羅門、剎帝利的不同回答。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p05.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "self.exemplar 的概念邊界要求以理想人格為效法範本；此偈的直接內容是明行具足者的優越地位（so seṭṭho devamānuse），沒有要求效法。",
+          "suggestion_zh": "保留種姓排序，另以 proposed 概念標示明行具足的價值排序，避免把 self.exemplar 當所有理想人物描述的通用概念。"
+        },
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "Brahmunā ... gāthā bhāsitā 直接說明偈頌出處；把這一出處解作佛陀用以成立結論的「訴諸權威」是可能的論證解讀，但現以 explicit 記錄，未區分出處與理由。",
+          "suggestion_zh": "將出處保留在 principle／speech_act；如保留權威理由，support 改 interpretive，說明是對引用功能的解讀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p06.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "major",
+          "problem_zh": "wellbeing.liberation=require 把本段改成「必須解脫」的要求。原文 ārakā te ... 與 Pahāya ... sacchikiriyā hotī 說的是受束縛者遠離明行具足、捨棄束縛才可證得，沒有命令所有人必須解脫。",
+          "suggestion_zh": "刪除此 require 立場；保留對出身執著與慢的勸阻，明行具足的證得放在有條件的後果中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p06.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆界定明與行，卻以 self.exemplar=define 泛指理想人格，又以 mind.mindfulness=praise 對應整組四禪。清單明確區分禪那整體與 sati；第三、四禪雖有 sati，不能因此將整組明行的界定標成對正念的讚揚。wellbeing.liberation=define 也未直接對應本筆所界定的術語。",
+          "suggestion_zh": "用 proposed 概念標示明、行或明行具足的界定；如果保留 sati 概念，須限定為直接談 sati 的子內容，勿代替整個禪那與明行。"
+        },
+        {
+          "field": "principle.support",
+          "severity": "minor",
+          "problem_zh": "現有引文「這是行」「這是明」及無更上者，只支持總結，未引初至四禪、引心向知見或 nāparaṁ itthattāyāti pajānāti，讀者無法由所附證據核對中文的主要定義。",
+          "suggestion_zh": "補引 2.2.8、2.2.10、2.2.12、2.2.14 的修習內容及 2.2.17、2.2.19 的明之內容；保留省略部分不補寫的限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p06.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "四項在原文是逐級退求：第二項還不能做到 pavattaphalabhojanatā，第三項又不能做到 kandamūlaphalabhojanatā，第四項還不能做到 aggipāricariyā。現只保留不能成就明行的共同條件，漏掉各級的附加條件。",
+          "suggestion_zh": "在同筆中補明各項的累進條件；標題「四種苦行」可改「四種退求之途」，以涵蓋供養來客等內容。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p07.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "major",
+          "problem_zh": "「就以為自己因此成了仙人或正在修仙人之道」把佛陀提出並否定的推論，變成阿摩晝師徒自述或確有的信念。引文 tyāhaṁ mante adhiyāmi sācariyako 只引「我與老師學習那些咒文」；tāvatā tvaṁ bhavissasi ... netaṁ ṭhānaṁ vijjati 是佛陀判斷僅憑此不足以成為仙人，未記載對方自認已成仙人。",
+          "suggestion_zh": "改為「僅憑與老師學習古仙的咒文，不能因此成為仙人或行仙人之道」，刪去對其內在信念的歸屬。"
+        },
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "self.exemplar=define 將「學咒不足以成為仙人」的資格判斷當成效法聖賢；本段沒有提出以仙人為效法對象的要求。",
+          "suggestion_zh": "改用直接對應仙人資格或誦習與實踐關係的 proposed 概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances / strength / 拆分",
+          "severity": "minor",
+          "problem_zh": "本筆自己承認是在列古仙與師徒生活的差別，以此否定其仙人資格；這是 p07.a 論證的例證，未另立一個行為指引。self.exemplar=define 未符合效法概念的邊界，weak 也沒有相應的文本分量依據。",
+          "suggestion_zh": "優先合入 p07.a 的理由，保存古仙生活對比；若獨立保留，以仙人資格的 proposed 概念表達，strength 改 unspecified。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p07.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "mind.pride=condemn 能表達此處對輕蔑言論的批評；另加 relationships.respect=require 把特定言論的負面評價提升為正面的普遍義務，而原文只說 yāva aparaddhaṁ（何等過失）。",
+          "suggestion_zh": "刪去 require，或以對輕蔑言論的 condemn 表達同一評價，維持人物與情境限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.dn3.p09.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances / known_issues_zh",
+          "severity": "minor",
+          "problem_zh": "註記把 nekkhamme ānisaṁsaṁ（出離的利益）也稱為單純的說法主題，因而僅保留諸欲的負面立場。它與 kāmānaṁ ādīnavaṁ 同樣直接帶有價值判斷，前者為正面、後者為負面。",
+          "suggestion_zh": "保留出離之利的正面評價，以合適概念標 praise；按一方向一原則，宜與諸欲的過患分成相應的主張，勿只以主題不詳為由排除其立場。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p09.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].outcome_type / stances",
+          "severity": "minor",
+          "problem_zh": "dīgharattaṁ hitāya sukhāya 未限定現世，worldly_benefit 仍加入原文未有的範圍，雖在註記承認近似。relationships.respect 也不宜用於此處對佛陀的禮拜敬信；清單將聖者的恭敬禮拜歸 worship.devotion。",
+          "suggestion_zh": "後果類型可用 other 並保留未定現世／來世的註記；刪除 relationships.respect，保留 worship.devotion 與供養相關概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.dn3.p02.d",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.dn3.p01",
+      "what_zh": "人物所轉述及重申的價值判斷：見這樣的阿羅漢是善事（1.2.8、1.4.7）。這是對具體拜訪行為的正面評價；應保留轉述與富沙羅娑提的說話者層次，不升格為佛陀的普遍命令。",
+      "quote": "Sādhu kho pana tathārūpānaṁ arahataṁ dassanaṁ hotī"
+    },
+    {
+      "segment_id": "pli.dn3.p08",
+      "what_zh": "富沙羅娑提譴責阿摩晝如此為人辦事，說一個人有這樣的辦事者，死後可能墮惡趣地獄；下一句指出阿摩晝反覆冒犯佛陀，也使老師受到指責。應限於此人物的評價及條件式後果，不推定為佛陀的業報定律，亦不將純敘事的踢打抽成許可。",
+      "quote": "evarūpena kira, bho, puriso atthacarakena kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapajjeyya."
+    },
+    {
+      "segment_id": "pli.dn3.p09",
+      "what_zh": "富沙羅娑提宣告自己連同子女、妻子、隨從等皈依佛、法、僧，並請佛陀自今日起承認自己為終身皈依的在家信徒。這是直接的自願承諾（voluntary_commitment），不能由 p09.c 的禮敬後果取代；不推定家人逐一另作承諾。",
+      "quote": "Esāhaṁ, bho gotama, saputto sabhariyo sapariso sāmacco bhavantaṁ gotamaṁ saraṇaṁ gacchāmi dhammañca bhikkhusaṅghañca. Upāsakaṁ maṁ bhavaṁ gotamo dhāretu ajjatagge pāṇupetaṁ saraṇaṁ gataṁ."
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "pli.dn3.p01",
+      "problem_zh": "應由 no 改為 partial。Sādhu ... arahataṁ dassanaṁ hotī 對見阿羅漢這一行為作正面評價；不能只因位於人物轉述中便視為沒有規範性。其他大人相與派遣察看的敘事可維持敘事分類。"
+    },
+    {
+      "segment_id": "pli.dn3.p08",
+      "problem_zh": "應由 no 改為 partial。2.15.2、2.15.4 的 evarūpena ... atthacarakena ... nirayaṁ upapajjeyya 是人物對辦事者的譴責及死後後果判斷；因果範圍不確定應在抽取時標 interpretive／contested 並限定說話者，不能因此整段排除。"
+    }
+  ]
+}

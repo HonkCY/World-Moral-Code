@@ -1,0 +1,105 @@
+{
+  "batch_id": "xunzi.b012",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/xunzi/xunzi.b012.json",
+  "summary_zh": "逐筆對照原文，11 筆主張中 7 筆無問題、4 筆有輕微問題，未見須判為 major 的既有主張。主要問題是把大儒的描述標為效法理想人格，以及雅儒主張省略認知能力的限制；另有兩處規範性內容未納入主張，兩段的篩選判定均可保留。",
+  "claims": [
+    {
+      "claim_id": "clm.xunzi.08.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "本筆以「用百里之地，而不能以調一天下，制彊曓，則非大儒也」界定大儒的治世能力，並未要求讀者效法大儒。self.exemplar 的概念邊界明確排除只有理想人物描述而沒有效法要求的情形，故目前的 self.exemplar／define 對應不貼切。",
+          "suggestion_zh": "保留大儒的能力標準，改用直接對應儒者治世能力的概念；現有概念不足時可提出新概念，不以 self.exemplar 概括此種描述。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「桀、跖之世不能汙」直接支持操守不受亂世汙染；「仲尼、子弓是也」則指認具有這些特徵的人。這裡沒有提出效法要求，額外標 self.exemplar／praise 超出該概念的邊界。",
+          "suggestion_zh": "刪除 self.exemplar／praise，保留直接對應本文操守描述的 self.integrity／praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle; claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "「知之曰知之，不知曰不知」之前有「然而明不能齊法教之所不及，聞見之所未至，則知不能類也」。本筆完全省略雅儒尚不能推類及於未聞未見之事的限制，直接寫成誠實自陳知與不知「因此」產生尊賢畏法的後果，收窄了「以是」所承接的內容，也削弱雅儒與後文大儒能「舉統類而應之」的區別。",
+          "suggestion_zh": "補明雅儒對成法、聞見之外尚不能推類而知，因而不冒充知道，尊賢畏法、不敢怠傲；若保留後果欄，應讓其承接這整個認知限制與自知的情境，不只承接誠實說話。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.i",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「舉統類而應之」「張法而度之」所讚揚的是面對未見變故時的推類與判斷能力，knowledge.wisdom／praise 已直接對應。原文沒有另行要求效法大儒，故 self.exemplar／praise 仍是把人物描述擴充為效法標籤。",
+          "suggestion_zh": "刪除 self.exemplar／praise，保留 knowledge.wisdom／praise。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.xunzi.08.07.j",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "xunzi.08.06",
+      "what_zh": "荀子以周公伐紂後休止甲兵、合天下並建立聲樂的敘事，說明民眾化順、天下安定而無須戒備。這是反駁「勝敵而愈戒」的重要典範與教化內容，目前只抽出出兵時的答語，未抽出戰後的作為及其效果。宜保留為此一歷史情境中的典範敘事，不推成無條件的普遍裁軍命令。",
+      "quote": "反而定三革，偃五兵，合天下，立聲樂，於是《武》、《象》起而《韶》、《護》廢矣。四海之內，莫不變心易慮以化順之，故外闔不閉，跨天下而無蘄。當是時也，夫又誰爲戒矣哉！"
+    },
+    {
+      "segment_id": "xunzi.08.07",
+      "what_zh": "大儒這一層的「法先王，統禮義，一制度」未進入主張。g 只處理雅儒的「法後王，一制度」，f 處理「隆禮義」，i 則從「以淺持博」起筆，因此仍漏掉大儒統貫禮義並統一制度的標準。宜補入 i；「先王」的校改爭議可保留於 known_issues_zh，不能僅在 g 的異文說明中提及而省去整組規範內容。",
+      "quote": "法先王，統禮義，一制度，以淺持博，以古持今，以一持萬"
+    }
+  ],
+  "screening": []
+}

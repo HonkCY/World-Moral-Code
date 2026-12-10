@@ -1,0 +1,90 @@
+{
+  "batch_id": "pli-vin-bu.b003",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b003.json",
+  "summary_zh": "六筆主張的主要戒條、受具足戒裁定與德目轉述大致忠實，六段的規範性篩選也均正確。主要問題是將行為的貶義定性列為獨立理由；另有德目清單合併過多、明確禁令強度標示不足等較小問題。尚未完整記錄對蘇提那憂悔的肯定，以及遍知欲想、調伏欲渴、根除欲尋三項教導。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.rule.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "justifications[3]",
+          "severity": "major",
+          "problem_zh": "「asaddhammaṁ gāmadhammaṁ vasaladhammaṁ duṭṭhullaṁ odakantikaṁ rahassaṁ dvayaṁdvayasamāpattiṁ」是對行淫的貶義定性，「akusalānaṁ dhammānaṁ ādikattā pubbaṅgamo」是對蘇提那的評語；本項沒有另外陳述為何應守戒的理由。把這些評語放進 justifications，將文本的譴責轉成一項獨立論據，違反抽取規範 4.1 對定性標籤不得充作理由的明確要求。",
+          "suggestion_zh": "移出 justifications；需要保留時，在 principle 簡述佛陀如何譴責該行為，或於 known_issues_zh 記錄這些稱呼與對蘇提那的評語。真正的離欲目的、後果比較與制戒十利可保留為理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "原句「so āgato na upasampādetabbo」直接規定不得為這種人授具足戒，已有明確約束的線索。未列違犯者的罪名，只能說 native_label 無法確定，不能因此把明確禁令的強度一併標成 unspecified。",
+          "suggestion_zh": "strength.level 可改為 strong，native_label 保持 null；註明本句為明確禁令，但本批未給授戒者違反禁令的罪名。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / stances / 拆分",
+          "severity": "minor",
+          "problem_zh": "「subharatāya suposatāya appicchassa santuṭṭhassa」及對應的呵責清單分別列易養、易滿、少欲、知足。中文保留了內容，但把四項獨立列舉的德目合成一筆，且只有 mind.contentment 的 praise，不能充分表達易養、易滿等項；原文未把這四項定為不可分的一項原則。",
+          "suggestion_zh": "依獨立德目拆分，分別保留相應讚歎與呵責的文本；少欲、知足可使用 mind.contentment，易養與易滿則依原文選擇貼切概念，必要時提出概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / stances / 拆分",
+          "severity": "minor",
+          "problem_zh": "本筆合記對「saṅgaṇikā」的呵責，以及對「sallekhassa dhutassa pāsādikassa apacayassa」的讚歎。註記已正確承認這些只是清單剩餘項目，並非原文建立的對應關係，但這仍不是一項規範原則；唯一的 monastic.asceticism praise 也無法表達對群聚的譴責及對 pāsādika 的讚歎。",
+          "suggestion_zh": "至少把群聚的呵責、令人生信之品質的讚歎，與其餘修削／頭陀德目分開；再按原文各獨立項目整理。每筆配置與其原則相符的概念及方向，無貼切既有概念時使用 proposed:。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.vin.bu.pj01.origin-p05",
+      "what_zh": "比丘們對蘇提那表示：在善說的法與律中出家，卻不能終身修持圓滿清淨的梵行，足以使他憂悔。現有主張未記錄這項針對他的心態評價；應保留比丘們的說話者身分與特定對象，勿推成普遍命令。",
+      "quote": "Alañhi te, āvuso sudinna, kukkuccāya alaṁ vippaṭisārāya yaṁ tvaṁ evaṁ svākkhāte dhammavinaye pabbajitvā na sakkhissasi yāvajīvaṁ paripuṇṇaṁ parisuddhaṁ brahmacariyaṁ carituṁ."
+    },
+    {
+      "segment_id": "pli.vin.bu.pj01.origin-p05",
+      "what_zh": "佛陀重述所教的「遍知欲想」（kāmasaññānaṁ pariññā）；現有戒條 justifications[1] 只摘要捨欲與止息欲熱惱，漏了這個關於欲想的具體教導。可補入該理由，不必另造一條戒罪。",
+      "quote": "kāmasaññānaṁ pariññā akkhātā,"
+    },
+    {
+      "segment_id": "pli.vin.bu.pj01.origin-p05",
+      "what_zh": "佛陀重述所教的「調伏對欲的渴求」（kāmapipāsānaṁ paṭivinaya）；現有離欲理由未記錄此項。可補入戒條的理由，並與對一般渴愛滅盡的概括區分。",
+      "quote": "kāmapipāsānaṁ paṭivinayo akkhāto,"
+    },
+    {
+      "segment_id": "pli.vin.bu.pj01.origin-p05",
+      "what_zh": "佛陀重述所教的「根除欲尋／欲的思惟」（kāmavitakkānaṁ samugghāta）；現有離欲理由未記錄這項針對思惟的教導。可補入戒條理由，不應將它另說成與實際行淫相同的波羅夷犯緣。",
+      "quote": "kāmavitakkānaṁ samugghāto akkhāto,"
+    }
+  ],
+  "screening": []
+}

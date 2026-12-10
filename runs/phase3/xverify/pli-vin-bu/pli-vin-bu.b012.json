@@ -1,0 +1,73 @@
+{
+  "batch_id": "pli-vin-bu.b012",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b012.json",
+  "summary_zh": "已逐筆對照七筆主張，並檢查全部七段的規範內容；第四波羅夷的主要規則、增上慢例外、語釋與犯相，以及五大盜等教導均有涵蓋，未發現另須補抽的重要主張。主要問題是因緣呵責主張漏掉所稱上人法不實的條件；另有概念邊界、後果連結與強度標記的小問題。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.rule.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.origin-p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.origin-p02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "speech.deception 在概念清單中特指非言語方式、半真話或隱瞞；原文「tathāgatappaveditaṁ dhammavinayaṁ pariyāpuṇitvā attano dahati」只說把學得的如來法與律歸於自己，沒有交代採取這些欺騙方式。known_issues_zh 雖交代整理者歸類，仍未使此標籤符合概念邊界。",
+          "suggestion_zh": "保留目前忠實而保守的原則轉述；改用 proposed:冒認法與律的歸屬 並補概念提案，避免推定原文未交代的欺騙方式。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.origin-p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.origin-p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.origin-p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].direction",
+          "severity": "minor",
+          "problem_zh": "後果的中文本身忠實，但 if_violated 將「惡人因惡業生地獄」連為違反本筆受食價值排序的後果。前偈只說「Pāpā pāpehi kammehi, nirayaṁ te upapajjare」，原因是惡業，沒有明確把它限定為破戒者受食；後偈才比較吞鐵丸與受國人供養。",
+          "suggestion_zh": "若保留為相鄰偈的相關後果，將 direction 改為 unspecified，並簡註此偈泛說惡業的果報；亦可另立該偈的主張，避免暗示受食就是此處明定的墮獄原因。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj04.origin-p02.f",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / scope.conditions_zh / claimed_consequences[0]",
+          "severity": "major",
+          "problem_zh": "主張及適用條件只寫為了肚腹向在家人互讚上人法，連墮惡趣的後果也如此表述，遺漏本次呵責所針對的不實性。前段佛陀問「“Kacci pana vo, bhikkhave, bhūtan”ti?」，比丘答「“Abhūtaṁ, bhagavā”ti.」，隨即才有此段呵責。抽取目前使如實稱讚彼此修證以求食的情況也看似直接適用同一呵責與果報；僅限定婆裘河岸比丘仍不足以保留這項關鍵事實。",
+          "suggestion_zh": "在 principle、scope 與 claimed_consequences 中補明「不實地稱讚彼此的上人法」，將 pli.vin.bu.pj04.origin-p01 加入 segment_ids，並引用該段問答支持。不由此事例推定如實稱讚的罪責或果報。"
+        },
+        {
+          "field": "strength.level",
+          "severity": "minor",
+          "problem_zh": "unspecified 以「未定罪名」為由忽略了原文已有明確分量：「akappiyaṁ akaraṇīyaṁ」即不允許、不應做，並以剖腹及墮地獄作強烈警誡。依規範，沒有正式罪名不等於文本沒有強度線索。",
+          "suggestion_zh": "將 level 改為 strong；native_label 維持 null，說明這是明確禁止與強烈呵責，並未另立律典罪名。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

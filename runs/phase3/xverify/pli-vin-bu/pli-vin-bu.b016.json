@@ -1,0 +1,47 @@
+{
+  "batch_id": "pli-vin-bu.b016",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b016.json",
+  "summary_zh": "兩筆主張的出精犯僧殘、故意用力而未出精犯偷蘭遮，以及各種目的、顏色與犯相的整理，均有原文依據；十段篩選亦無誤。主要問題是未遂主張沒有承接整條學處末尾的不犯條款，另有整理者說明與原文支持層級混用的小問題。未發現整批完全漏抽的獨立規範主張。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.ss01.rule.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "exceptions[1].support",
+          "severity": "minor",
+          "problem_zh": "三種不犯判定有直接依據，例如「Ceteti na upakkamati muccati, anāpatti.」；但其後「構成要件不足，與夢中、瘋狂等不犯事由性質不同」是已標示為〔整理者〕的分類說明，原文沒有提出這種區分。整個要素仍標 explicit／primary_text，未區分這句說明的來源層級。",
+          "suggestion_zh": "保留三種原文不犯判定及其 explicit 支持；將〔整理者〕的分類說明移到 known_issues_zh，避免放在同一原文明示要素的 statement_zh。"
+        },
+        {
+          "field": "assumptions[0].support.layer",
+          "severity": "minor",
+          "problem_zh": "引文「vaṭṭupacchedāya taṇhākkhayāya virāgāya nirodhāya nibbānāya dhammo desito?」支持教法以斷輪轉、涅槃為目的；但「有可以斷除的輪轉」被本筆 note_zh 明確說明為由此讀出的前提。依抽取規範，整理者推論出的前提須標 curator 層，目前仍標 primary_text。",
+          "suggestion_zh": "將這項推論前提的 layer 改為 curator，保留 interpretive、原文引文及推論說明；教法以涅槃為目的的原文內容可留在現有理由中。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.ss01.analysis-p07.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "exceptions; known_issues_zh[0]; segment_ids",
+          "severity": "major",
+          "problem_zh": "偷蘭遮判定「Ceteti upakkamati na muccati, āpatti thullaccayassa.」與僧殘判定同在八句犯相表內，表後隨即列整條學處的「Anāpatti—」：supinantena、namocanādhippāyassa、ummattakassa、khittacittassa、vedanāṭṭassa、ādikammikassa。原文沒有將這些不犯條款限於已出精的僧殘。本筆卻以沒有逐項說明與偷蘭遮的關係為由，全部不列入例外，會使單獨閱讀本筆者誤以為瘋狂、心亂、苦痛所逼或最初行為者有意用力而未出精時仍受罰。另一筆列出例外，不能補足本筆適用範圍。",
+          "suggestion_zh": "將本學處的通用不犯條款承接到未遂主張，至少完整保留相關身心狀態與最初行為者的豁免；加入 pli.vin.bu.ss01.nonoffence 的 segment_id 及原文證據，修正刻意排除全部條款的註記。夢中與無出精意圖等條款可註明其與未遂構成條件的關係。"
+        },
+        {
+          "field": "exceptions[0].support",
+          "severity": "minor",
+          "problem_zh": "「Ceteti na upakkamati na muccati, anāpatti.」及「Na ceteti upakkamati na muccati, anāpatti.」直接支持兩種不犯情形；但「構成要件不足，不是另立的不犯事由」是整理者的分析，不是這兩句另外明示的分類，不能隨整個 statement 一起標為 explicit／primary_text。",
+          "suggestion_zh": "原文兩種不犯情形保留 explicit 支持；將〔整理者〕的分析移到 known_issues_zh。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

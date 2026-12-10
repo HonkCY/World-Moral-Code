@@ -1,0 +1,102 @@
+{
+  "batch_id": "pli-vin-bu.b004",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b004.json",
+  "summary_zh": "逐筆核對十項主張並檢查七個段落，主要犯相、例外與判例內容均有涵蓋，未發現重大意思錯誤或明確漏項。五項主張有輕微問題，涉及三道與二道的摘要措辭、不共住的表述，以及罪責與出罪的立場標籤；其餘五項可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.analysis-p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.analysis-p03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "原則把女性、兩性人、黃門與男性並列後，一概接「大便道、小便道或口」，容易讀成每一類皆有三道。原文對黃門明列「dve magge … vaccamagge, mukhe」，男性亦為二道；scope 已正確區分，因此屬原則措辭不精確。",
+          "suggestion_zh": "在原則內直接區分：女性與兩性人為大便道、小便道、口三道，黃門與男性為大便道、口二道。"
+        },
+        {
+          "field": "claimed_consequences[1].statement_zh",
+          "severity": "minor",
+          "problem_zh": "「不再與比丘們共住」沒有在此欄說清楚共住的制度性意義，容易理解為不得同住一處。原文緊接定義「saṁvāso nāma ekakammaṁ ekuddeso samasikkhatā」，指共同羯磨、共同誦戒與同等學處；這一定義雖已列在 known_issues_zh，宜直接限定後果的意思。",
+          "suggestion_zh": "改為「不共住：不再具有共同羯磨、共同誦戒與同等學處的共同體關係」，並補引該定義句。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.analysis-p04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.analysis-p07.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.analysis-p07.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1].stance",
+          "severity": "minor",
+          "problem_zh": "justice.responsibility 的概念切合罪責歸屬，但 define 不合本專案的狹義定義。原文「paṭibuddho sādiyati, ubho nāsetabbā」與「Paṭibuddho na sādiyati, dūsako nāsetabbo」是在規定哪些人應被驅出，沒有界定某德目或義務是什麼。",
+          "suggestion_zh": "移除此筆 justice.responsibility／define 標籤；保留已有的 sexuality.misconduct／prohibit，罪責區分繼續由原則與條件表達。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[1].stance",
+          "severity": "minor",
+          "problem_zh": "判語「Anāpatti, bhikkhave, asādiyantiyā」是對不樂受者的免責判定；justice.responsibility／define 把免責歸類標成了德目或義務的界定，不符合 ontology 對 define 的限制。",
+          "suggestion_zh": "將 justice.responsibility 的 stance 改為 exempt，與不犯判語一致；或移除此附加標籤。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p01.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "monastic.confession／exempt 將出罪的開許與非共有罪的不犯合在一個標籤中。涉及出罪程序的原句是「tā āpattiyo bhikkhunīnaṁ santike vuṭṭhātuṁ」，承接 Anujānāmi，允許在比丘尼面前處理共有罪；後句「tāhi āpattīhi anāpattī」才是對非共有罪的免責。",
+          "suggestion_zh": "將 monastic.confession 的 stance 改為 permit，以準確對應共有罪的出罪開許；非共有罪的不犯可繼續由原則明確表達。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.cases-p01.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[2]",
+          "severity": "minor",
+          "problem_zh": "monastic.confession／exempt 未區別共有罪的出罪開許與非共有罪的免責。出罪程序對應「tā āpattiyo bhikkhūnaṁ santike vuṭṭhātuṁ」，承接 Anujānāmi；「tāhi āpattīhi anāpattī」則只說非共有罪不犯。中文原則已正確保留兩者，標籤宜與程序開許相符。",
+          "suggestion_zh": "將 monastic.confession 的 stance 改為 permit；非共有罪的免責繼續保留於原則。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

@@ -1,0 +1,68 @@
+{
+  "batch_id": "pli-mil.b009",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-10",
+  "target": "runs/phase3/revise/pli-mil/pli-mil.b009.json",
+  "summary_zh": "六筆主張大致忠實，條件式勸勉與教義斷言的層級多有妥善區分。主要問題是將正見標為勸阻方向，另有一項修行資格遺漏與一處負面評價標籤偏弱；覆蓋方面漏掉比丘尼出家與正法住世年限相連的後果評述。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.mil5.1.7.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.mil5.1.7.p02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh / scope.conditions_zh",
+          "severity": "minor",
+          "problem_zh": "[7.5] 的條件句包含「buddhaputtā pañcahi padhāniyaṅgehi samannāgatā」（佛子具足五種精勤支），但原則只保留不放逸、三學、戒行等，scope.conditions_zh 亦為 null。known_issues_zh 說本段未列五支內容，並未保留「具足五支」這項明示資格。",
+          "suggestion_zh": "在原則或條件欄補上「具足五種精勤支」，保留本段未逐一解說五支的註記，不從外部補列各支。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mil5.1.8.p01.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "原文「tasmā na vattabbā ‘kammasambhavā sabbā vedanā’ti」勸止的是「所有感受都由業產生」這項錯誤說法；knowledge.right_view 在概念表指正見與正確信念，配上 discourage 卻把勸阻方向套在正見上，與原則要排除錯誤見解的方向相反。",
+          "suggestion_zh": "若保留 knowledge.right_view，將方向改為 recommend，表達應正確認識感受的多種起因；若要直接標示被勸阻的說法，改用明確指向「一切感受皆由業生之見」的 proposed 概念並補 concept_proposals。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.mil5.1.8.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.mil5.1.9.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.mil5.1.10.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh / stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "本段不只有引語「bhavaṃ na vaṇṇemi」（不讚許有），亦說「garahitā ca tathāgatassa sabbabhavā」（一切有都受如來譴責）。目前只寫「不讚許」並標 discourage，雖保留負面方向，卻弱化了同一引證中的明確譴責。",
+          "suggestion_zh": "原則補述如來對一切有的譴責，stance 用 condemn；仍維持這是對 bhava 的價值評判，不推成禁止延壽等行為規則。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "pli.mil5.1.7.p01",
+      "what_zh": "[7.2] 那先引述「若比丘尼未出家，正法可住千年；現在只住五百年」，將比丘尼出家與正法住世年限的縮短相連。這是對出家行為的後果評述，屬抽取規範納入的行為後果內容；現有主張與後果欄均未記錄。應忠實記錄條件式後果及引述歸屬，不推成禁止女性出家的戒條。",
+      "quote": "vassasahassaṃ, ānanda, saddhammo tiṭṭheyya, sace bhikkhuniyo na pabbājeyyuṃ. Pañceva dāni, ānanda, vassasatāni saddhammo ṭhassatīti."
+    }
+  ],
+  "screening": []
+}
