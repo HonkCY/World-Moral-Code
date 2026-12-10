@@ -178,6 +178,21 @@
       ]
      },
      "kind": "relationship_role"
+    },
+    {
+     "kind": "other",
+     "statement_zh": "對「借方自願給付利息，所以可以收」的異議，作者回答：付息者並非單純出於自願，而是出於某種必然——他需要借錢，而物主不肯無息出借。",
+     "support": {
+      "status": "interpretive",
+      "layer": "translation",
+      "evidence": [
+       {
+        "segment_id": "aquinas-st.2-2.q078.a01",
+        "role": "translation",
+        "quote": "He who gives usury does not give it voluntarily simply, but under a certain necessity, in so far as he needs to borrow money which the owner is unwilling to lend without usury."
+       }
+      ]
+     }
     }
    ],
    "claimed_consequences": [],
@@ -231,12 +246,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：補上答覆七（付息者並非單純自願）作為理由。"
     }
    }
   },
@@ -286,7 +301,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "出借非消耗性物品者",
-    "conditions_zh": "收費所對應的使用不消耗該物；例如居住房屋或使用銀器。錢幣若有交換以外的次要用途（如供展示或作擔保），〔依上下文〕也屬此類。",
+    "conditions_zh": "收費所對應的使用不消耗該物；例如居住房屋或使用銀器。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -300,11 +315,6 @@
        "segment_id": "aquinas-st.2-2.q078.a01",
        "role": "translation",
        "quote": "The principal use of a silver vessel is not its consumption"
-      },
-      {
-       "segment_id": "aquinas-st.2-2.q078.a01",
-       "role": "translation",
-       "quote": "a man might lend coins for show, or to be used as security."
       }
      ]
     }
@@ -329,7 +339,7 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "原文只說錢幣也可有次要用途（供展示或作擔保），沒有明說這種出借可以收費；這是依同一回答中銀器的對比推論。"
+    "原文在同一回答中說錢幣也可能有交換以外的次要用途（例如出借供展示或作擔保），但沒有明說這種出借可以收費；〔整理者推論〕依同一回答中銀器的對比，或可歸入本主張的範圍。"
    ],
    "stances": [
     {
@@ -359,12 +369,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：把錢幣的次要用途（供展示、作擔保）併入適用範圍，並在 known_issues_zh 註明是推論。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：錢幣次要用途的推論從 scope.conditions_zh 移到 known_issues_zh。"
     }
    }
   },
@@ -629,7 +639,7 @@
     "zh": null
    },
    "strength": {
-    "level": "strong",
+    "level": "unspecified",
     "native_label": null,
     "note_zh": null
    },
@@ -644,12 +654,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原文只用 ought，沒有分量線索，strength 改為 unspecified。"
     }
    }
   },
@@ -801,7 +811,7 @@
     "zh": null
    },
    "strength": {
-    "level": "strong",
+    "level": "unspecified",
     "native_label": null,
     "note_zh": null
    },
@@ -816,12 +826,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原文只用 ought not，沒有分量線索，strength 改為 unspecified。"
     }
    }
   },
@@ -1119,11 +1129,12 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "不能以錢沒有生出利潤為由約定補償，另立一筆（clm.aquinas-st.2-2.q078.a02.k）。"
+    "不能以錢沒有生出利潤為由約定補償，另立一筆（clm.aquinas-st.2-2.q078.a02.k）。",
+    "原文說補償實際損失「不是出售金錢的使用」，即不屬於利息（usury）；因此立場用 property.restitution，不用 property.usury。借方可用所得回報貸方，見 clm.aquinas-st.2-2.q078.a02.l。"
    ],
    "stances": [
     {
-     "concept": "property.usury",
+     "concept": "property.restitution",
      "stance": "permit"
     }
    ],
@@ -1149,12 +1160,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：原筆混合許可與禁止，且把禁止的理由放在 exceptions；拆出禁止部分另立 q078.a02.k。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：立場由 property.usury permit 改為 property.restitution permit，以免被讀成准許取息。"
     }
    }
   },
@@ -1295,7 +1306,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "本句是在說明哪些借貸條件不構成利息；立場 property.usury permit 指出借時同時向對方借取別的東西可以，不是准許收取利息。"
+   ],
    "stances": [
     {
      "concept": "property.usury",
@@ -1324,12 +1337,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：保留 property.usury（清單中涵蓋放貸），在 known_issues_zh 註明 permit 不是准許取息。"
     }
    }
   },
@@ -2853,7 +2866,7 @@
    "segment_ids": [
     "aquinas-st.2-2.q079.a02"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "constitutive_rule",
    "title_zh": "可稱許的習俗有誡命效力",
    "reading": {
     "basis": "commentary_work",
@@ -2945,12 +2958,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：保留 strong（原文明言有誡命的約束力），在 strength.note_zh 註明依據。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原則是在說可稱許的習俗具有誡命的效力，類型改為 constitutive_rule；strength 依第一輪的決定保留 strong。"
     }
    }
   },
@@ -3108,7 +3121,7 @@
     "aquinas-st.2-2.q079.a03"
    ],
    "claim_type": "virtue_or_character",
-   "title_zh": "受侵犯不以失去童貞為罪",
+   "title_zh": "受侵犯者不因失去童貞而犯失職",
    "reading": {
     "basis": "commentary_work",
     "interpretation_ids": [],
@@ -3180,12 +3193,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂：標題改為只說不因失去童貞而犯失職，與原文一致。"
     }
    }
   },
@@ -3528,7 +3541,7 @@
     "community": "ic-thomist"
    },
    "principle": {
-    "statement_zh": "失職若涉及對神之事，或故意而近乎輕蔑地棄置職責，便具有須以較大補贖彌補的嚴重性。",
+    "statement_zh": "狹義的 delictum（指涉及對神之事的失職，或故意而近乎輕蔑地棄置職責）具有一定的嚴重性，因此須以較大的補贖彌補。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -3536,7 +3549,7 @@
       {
        "segment_id": "aquinas-st.2-2.q079.a04",
        "role": "translation",
-       "quote": "the omission of something concerning God, or for a man's intentional and as it were contemptuous dereliction of duty:"
+       "quote": "but sometimes it is taken strictly for the omission of something concerning God, or for a man's intentional and as it were contemptuous dereliction of duty:"
       },
       {
        "segment_id": "aquinas-st.2-2.q079.a04",
@@ -3598,12 +3611,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：刪去重述主張的理由；原文未給要求的分量，strength 改為 unspecified。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：principle 補上「狹義的 delictum」的限定；類型依第一輪的決定保留。"
     }
    }
   },
@@ -4013,6 +4026,10 @@
     {
      "concept": "speech.harsh",
      "stance": "condemn"
+    },
+    {
+     "concept": "life.harm_injury",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -4037,12 +4054,99 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b024",
      "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原文也說 injure them in any way，補上 life.harm_injury condemn。"
+    }
+   }
+  },
+  {
+   "id": "clm.aquinas-st.2-2.q078.a02.l",
+   "segment_ids": [
+    "aquinas-st.2-2.q078.a02"
+   ],
+   "claim_type": "permission",
+   "title_zh": "借方可用所得回報貸方",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-thomist"
+   },
+   "principle": {
+    "statement_zh": "借方因借款而避免的損失，可能大於貸方因出借所受的損失；這時借方可以用自己所得的〔利益〕回報貸方。",
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "aquinas-st.2-2.q078.a02",
+       "role": "translation",
+       "quote": "It may also happen that the borrower avoids a greater loss than the lender incurs, wherefore the borrower may repay the lender with what he has gained."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "借方",
+    "conditions_zh": "借方因借款避免的損失大於貸方所受的損失時。",
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "aquinas-st.2-2.q078.a02",
+       "role": "translation",
+       "quote": "the borrower avoids a greater loss than the lender incurs,"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "本句緊接在「貸方可約定補償實際損失」之後（見 clm.aquinas-st.2-2.q078.a02.c）；原文沒有說明回報的數額是否以貸方的損失為限。"
+   ],
+   "stances": [
+    {
+     "concept": "property.restitution",
+     "stance": "permit"
+    }
+   ],
+   "population": {
+    "tags": [
+     "all_people"
+    ],
+    "zh": "借方"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "多瑪斯・阿奎那（Thomas Aquinas）",
+    "mode": "commentary"
+   },
+   "tradition": "christianity",
+   "system": "christianity",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "aquinas-st.b024",
+     "candidate_ids": [],
      "relation_to_candidates": "curator_added"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：依驗證意見補上本段以孝親為例的規範性內容。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依第二輪驗證意見補上答覆一中借方可用所得回報貸方的許可。"
     }
    }
   }

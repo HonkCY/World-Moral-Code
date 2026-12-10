@@ -1,0 +1,287 @@
+{
+ "batch_id": "lamentations.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/lamentations/lamentations.b001.json",
+ "summary_zh": "整體保守忠實，沒有捏造理由或把哀訴寫成普遍命令；問題多為 stance 對應過度、理由或後果重述主張，以及少數 explicit 標得過強。未發現 major。另有兩處小遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.lamentations.01.06-10.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.01.06-10.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.01.11-15.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「主使說話者力量衰敗，交在無法抵擋者手中」與 principle 幾乎逐字重複（1:14 同一句），屬重述主張，不是另一件發生的事。",
+     "suggestion_zh": "刪去該後果，或只保留 principle；stance condemn 也是由哀訴讀入，可改為較中性的描述性處理。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.01.16-20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張內容是說話者承認自己悖逆（כי פיהו מריתי）並稱神公義，概念清單已有 repair.confession（認罪與告白），卻用 proposed:罪過與悖逆 condemn；方向與主張主題不完全相符。",
+     "suggestion_zh": "改用 repair.confession（方向依清單，如 recommend 或 praise 皆需謹慎），或維持 proposed 但說明為何不用 confession。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.01.21-22.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由併入「敵人因說話者的災禍而歡喜」，但 1:21 的歡喜並未被文本當成求報應的因；只有 1:22 末「כי רבות אנחתי」是明示的 ki 子句。kind emotion_sympathy 也不貼切。",
+     "suggestion_zh": "理由只保留 1:22「我的歎息甚多，心中愁苦」，敵人歡喜移到 scope.conditions_zh 或 known_issues；kind 改 other。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.02.11-15.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances[1]",
+     "severity": "minor",
+     "problem_zh": "speech.admonish recommend 是由「未揭露罪孽」反推，原文並未勸人規勸；主張實為責難先知，方向不一致。",
+     "suggestion_zh": "刪去 speech.admonish，或改為 condemn 並於 known_issues 註明是『未規勸』之失。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.02.16-20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「孩子們因饑餓昏倒在各街頭」是呼求的內容與對象（為孩子舉手），不是『為什麼應當呼求』的理由；與 scope.conditions 重複。",
+     "suggestion_zh": "移除該理由或寫入 scope.conditions_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.02.16-20.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「condemn 食子」讀來像譴責婦人行為，但 known_issues 自己說明這是對神的質問、不是對婦人的指責；stance 方向與說明不一致。2:20 的反問只是表達驚駭。",
+     "suggestion_zh": "保留 principle 的『慘事』語氣，stance 若無更貼切者，建議在 known_issues 更明說『非對行為者的譴責』，或不立此主張而併入描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.02.16-20.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "同 02.16-20.b：life.killing_humans condemn 把反問的驚駭讀成對『殺人』行為的譴責；原文反問的對象是神，且未指明誰殺。",
+     "suggestion_zh": "同上；考慮降級為描述性（不立 stance）或明確標為對處境的哀歎。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.03.25-27.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.03.25-27.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "known_issues 已說「軛」所指未明，卻將其映射為 wellbeing.suffering praise（讚揚受苦），多讀了一層；原文只說『好』。",
+     "suggestion_zh": "stance 改為較中性概念，或減為 praise 以外並說明；或用 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.03.28-30.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文 כי נטל עליו 的 ki 是『因為（他）加在他身上』，principle 寫成『當〔軛〕加在身上時』成了條件句，且『軛』是補字。",
+     "suggestion_zh": "改為『因為〔主〕將〔軛〕加在他身上，……』，並維持〔〕標記。"
+    },
+    {
+     "field": "stances[1,2]",
+     "severity": "minor",
+     "problem_zh": "self.humility 與 relationships.enemies recommend 無字面依據：原文沒說『謙遜』，打人者也未被稱作敵人；屬概念對應過度。",
+     "suggestion_zh": "保留 self.patience，其餘刪去或改 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.03.34-36.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.cruelty 界定為『施加不必要痛苦、以他人痛苦為樂』，踐踏囚犯的壓迫與此不盡相符；較貼切的是對被囚者的不義（justice 域），或 proposed。",
+     "suggestion_zh": "改為 justice 域較合適的概念或 proposed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.03.34-36.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.03.37-39.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文為反問『活人何必發怨言？』，principle 寫成『不應』，語氣略強；且 3:39 的 על חטאו 字面為『為了他的罪』，『所受的刑罰』是補足（已標〔〕）。理由（3:37-38）與 3:39 之間無連接詞，僅為解讀。",
+     "suggestion_zh": "principle 改『活著的人何必因自己的罪〔所受刑罰〕發怨言』，justification 維持 interpretive 並在 known_issues 註明連結是讀出來的。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.03.40-42.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.03.40-42.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.03.55-57.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.03.58-60.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.03.64-66.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances[1]",
+     "severity": "minor",
+     "problem_zh": "relationships.enemies recommend 方向含糊：主張是向神求報應，不是勸人對敵人如何回應；且 justice.retribution 已涵蓋。",
+     "suggestion_zh": "刪去 relationships.enemies，或改為與主題相符者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.04.01-05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/support",
+     "severity": "minor",
+     "problem_zh": "4:3 說『我民的女子成為殘酷，像曠野的鴕鳥』，4:4 描述幼兒無人分餅；兩者以並列相接，原文未寫『因不餵養幼兒而殘酷』。principle 與 title 把殘酷直接連到不餵養幼兒，屬解讀，卻標 explicit／direct_textual_claim。另 principle 省了『像鴕鳥』的比較，而說『以哺育幼獸的動物作對照』只對應豺狼。",
+     "suggestion_zh": "status 改 interpretive／reasonable_interpretation；principle 寫出『像曠野的鴕鳥』與『豺狼尚且哺乳』兩個對照。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.04.06-10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "known_issues 已說 עון／חטאת 可指罪或罪罰，stance 卻固定為 condemn 罪過；若為罪罰比較則非譴責。",
+     "suggestion_zh": "狀態 contested 已標，stance 也宜降為不下方向的概念，或說明此依『罪』讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.04.06-10.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.lamentations.04.11-15.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把『被指出是災禍的原因』寫進原則，又在 claimed_consequences 重列災禍，造成重複；4:14-15 的『血染、不可觸』被略過，雖在 known_issues 提及，但 4:14 的『沾染血污』與流血罪連在一起。",
+     "suggestion_zh": "principle 只寫『先知與祭司在城中流義人的血，被稱為罪過』，災禍留在 consequences。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.04.21-22.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果句末『其罪過將受追討』與 principle 重複；principle 本身也是對以東的預告，未明說規範性要求。",
+     "suggestion_zh": "後果只保留『杯臨到以東，使她醉倒赤身』。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.05.01-12.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "主張內容是『後代承擔父輩罪過』的哀訴；stance 設為 condemn 罪過，與主張主題（連帶承擔）不相符。",
+     "suggestion_zh": "改為描述性、不下 stance，或用 proposed:世代承擔。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.lamentations.05.13-18.a",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "lamentations.03.22-24",
+   "what_zh": "說話者以『耶和華是我的分』為由，決心仰望他（個人承諾）；可立 voluntary_commitment 或描述性主張。",
+   "quote": "חֶלְקִ֤י יְהוָה֙ אָמְרָ֣ה נַפְשִׁ֔י עַל־כֵּ֖ן אוֹחִ֥יל לֽוֹ׃"
+  },
+  {
+   "segment_id": "lamentations.01.11-15",
+   "what_zh": "向過路人呼籲留意、同情說話者的苦難（呼籲關注受苦者）。",
+   "quote": "ל֣וֹא אֲלֵיכֶם֮ כָּל־עֹ֣בְרֵי דֶרֶךְ֒ הַבִּ֣יטוּ וּרְא֗וּ"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "lamentations.03.22-24",
+   "problem_zh": "標為 no，但 3:24 含個人承諾（因耶和華是我的分而仰望他），宜改 partial。"
+  }
+ ]
+}

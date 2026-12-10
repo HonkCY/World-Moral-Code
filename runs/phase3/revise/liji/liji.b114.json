@@ -62,12 +62,12 @@
   },
   {
    "segment_id": "liji.25.012",
-   "normative": "no",
+   "normative": "partial",
    "kinds": [
-    "procedural",
+    "ritual_instruction",
     "doctrine"
    ],
-   "note_zh": "說明鋪筵設几及室、祊儀節的通神意義，未另立行為要求。"
+   "note_zh": "說明鋪筵設同几、詔祝出祊的儀節及其通神之義，屬禮儀內容；只有儀節與用意，不另抽主張。"
   },
   {
    "segment_id": "liji.25.013",
@@ -625,7 +625,7 @@
    "justifications": [
     {
      "kind": "other",
-     "statement_zh": "廟中象徵境內；餕禮中由上而下的分配，象徵恩惠由上及下，民眾由此知惠必將至。",
+     "statement_zh": "廟中象徵境內；餕禮中由上而下的分配，象徵恩惠由上及下。",
      "support": {
       "status": "interpretive",
       "layer": "primary_text",
@@ -634,18 +634,30 @@
         "segment_id": "liji.25.009",
         "role": "original",
         "quote": "廟中者，竟内之象也。"
-       },
-       {
-        "segment_id": "liji.25.009",
-        "role": "original",
-        "quote": "是故上有大澤，則民夫人待於下流，知惠之必將至也，由餕見之矣。"
        }
       ],
       "note_zh": "這是象徵讀法，不是類比論證。"
      }
     }
    ],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "social_political",
+     "direction": "if_followed",
+     "statement_zh": "在上者有大澤時，民眾人人在下游等待，知道恩惠必將到來；這從餕禮可以看出。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.25.009",
+        "role": "original",
+        "quote": "是故上有大澤，則民夫人待於下流，知惠之必將至也，由餕見之矣。"
+       }
+      ]
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "在上者",
     "conditions_zh": "在上者有大澤時",
@@ -666,7 +678,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "原文以描述語氣說明施惠之政的理想（「惠必及下」「非上積重……」），不是明確命令；本筆以 praise 處理。"
+    "原文以描述語氣說明施惠之政的理想（「惠必及下」「非上積重……」），不是明確命令；本筆以 praise 處理。",
+    "「尸亦餕鬼神之餘也，惠術也，可以觀政矣」是經文所引古之君子的話，其餘是經文作者的申論；speaker_zh 依經文作者留 null。"
    ],
    "stances": [
     {
@@ -696,12 +709,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b114",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改為描述性的 virtue_or_character／praise；理由 kind 改 other（象徵）；併入古君子「惠術也，可以觀政」一句。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：「民夫人待於下流，知惠之必將至」是後果，由理由移到 claimed_consequences；註明古之君子引語。"
     }
    }
   },
@@ -710,7 +723,7 @@
    "segment_ids": [
     "liji.25.010"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "virtue_or_character",
    "title_zh": "外教尊君長",
    "reading": {
     "basis": "primary_text",
@@ -718,7 +731,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "君子在外的教化，應教人尊敬自己的君長。",
+    "statement_zh": "君子的教化，在外是教人尊敬自己的君長。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -735,7 +748,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "君子",
-    "conditions_zh": "對外施教時",
+    "conditions_zh": "在外施教",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -752,15 +765,17 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "原文描述君子之教的內容，沒有「應」「必」的命令語氣；不寫成義務。"
+   ],
    "stances": [
     {
      "concept": "knowledge.teaching",
-     "stance": "require"
+     "stance": "define"
     },
     {
      "concept": "social.deference",
-     "stance": "require"
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -785,12 +800,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b114",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：relationships.respect 不含對君長的恭敬，改 social.deference；原文無「忠」，不用 governance.loyalty_ruler。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：描述性句式，由 action_obligation／require 改為 virtue_or_character，knowledge.teaching define、social.deference recommend。"
     }
    }
   },
@@ -799,7 +814,7 @@
    "segment_ids": [
     "liji.25.010"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "virtue_or_character",
    "title_zh": "內教孝親",
    "reading": {
     "basis": "primary_text",
@@ -807,7 +822,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "君子在內的教化，應教人孝順自己的父母。",
+    "statement_zh": "君子的教化，在內是教人孝順自己的父母。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -824,7 +839,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "君子",
-    "conditions_zh": "對內施教時",
+    "conditions_zh": "在內施教",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -841,15 +856,17 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "原文描述君子之教的內容，沒有「應」「必」的命令語氣；不寫成義務。"
+   ],
    "stances": [
     {
      "concept": "knowledge.teaching",
-     "stance": "require"
+     "stance": "define"
     },
     {
      "concept": "family.filial_piety",
-     "stance": "require"
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -874,12 +891,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b114",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：描述性句式，由 action_obligation／require 改為 virtue_or_character，knowledge.teaching define、family.filial_piety recommend。"
     }
    }
   },
@@ -896,7 +913,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "〔明君〕盡其道、端正其義，教化就由此產生。",
+    "statement_zh": "明君在上，諸臣就服從；〔明君〕盡其道、端正其義，教化就由此產生。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -904,46 +921,18 @@
       {
        "segment_id": "liji.25.010",
        "role": "original",
-       "quote": "是故明君在上，則諸臣服從；崇事宗廟社稷，則子孫順孝。盡其道，端其義，而教生焉。"
+       "quote": "是故明君在上，則諸臣服從；"
+      },
+      {
+       "segment_id": "liji.25.010",
+       "role": "original",
+       "quote": "盡其道，端其義，而教生焉。"
       }
      ]
     }
    },
    "justifications": [],
-   "claimed_consequences": [
-    {
-     "outcome_type": "social_political",
-     "direction": "if_followed",
-     "statement_zh": "明君在上，諸臣服從。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "liji.25.010",
-        "role": "original",
-        "quote": "是故明君在上，則諸臣服從；"
-       }
-      ]
-     }
-    },
-    {
-     "outcome_type": "relational",
-     "direction": "if_followed",
-     "statement_zh": "崇敬事奉宗廟社稷，子孫順孝。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "liji.25.010",
-        "role": "original",
-        "quote": "崇事宗廟社稷，則子孫順孝。"
-       }
-      ]
-     }
-    }
-   ],
+   "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": null,
@@ -958,7 +947,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「盡其道，端其義」的主詞原文未寫，依上文「明君在上」補為明君；原文是描述教化的由來，不是對在上者的勸勉。"
+    "「盡其道，端其義」的主詞原文未寫，依上文「明君在上」補為明君；原文是描述教化的由來，不是對在上者的勸勉。",
+    "「明君在上，則諸臣服從」以明君在上為條件，作為並列描述寫進原則，不列為盡道端義的後果；並列的「崇事宗廟社稷，則子孫順孝」另立 clm.liji.25.010.f。"
    ],
    "stances": [
     {
@@ -986,12 +976,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b114",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：去掉勸勉語氣，降為描述性類型；兩個後果保留。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：刪去兩個後果；明君一句改為原則中的並列描述，崇事宗廟一句另立 010.f。"
     }
    }
   },
@@ -1313,7 +1303,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "依祭祀之道，由孫充當祖父（王父）的尸；充當尸的人，在祭者而言是子輩；祭者（即尸的父親）面向北事奉他，以此顯明子事父之道。",
+    "statement_zh": "依祭祀之道，由孫充當祖父（王父）的尸；充當尸的人，對祭者而言是子輩；父〔輩的祭者〕面向北事奉他。這就是父子之倫。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1321,7 +1311,12 @@
       {
        "segment_id": "liji.25.014",
        "role": "original",
-       "quote": "夫祭之道，孫爲王父尸。所使爲尸者，於祭者子行也；父北面而事之，所以明子事父之道也。"
+       "quote": "夫祭之道，孫爲王父尸。所使爲尸者，於祭者子行也；父北面而事之，"
+      },
+      {
+       "segment_id": "liji.25.014",
+       "role": "original",
+       "quote": "此父子之倫也。"
       }
      ]
     }
@@ -1329,7 +1324,7 @@
    "justifications": [
     {
      "kind": "relationship_role",
-     "statement_zh": "藉此顯明子事父之道，呈現父子之倫。",
+     "statement_zh": "藉此顯明子事父之道。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -1337,7 +1332,7 @@
        {
         "segment_id": "liji.25.014",
         "role": "original",
-        "quote": "父北面而事之，所以明子事父之道也。此父子之倫也。"
+        "quote": "父北面而事之，所以明子事父之道也。"
        }
       ]
      }
@@ -1396,12 +1391,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b114",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：釐清尸是祭者的子輩、父是祭者；加 family.filial_piety define（明子事父之道）。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：去掉「即尸的父親」，與「子行」為子輩一致；「此父子之倫也」是定性，移出理由寫進原則。"
     }
    }
   },
@@ -1485,6 +1480,115 @@
      "by": "agent:claude-opus-5-5",
      "date": "2026-11-27",
      "notes_zh": "修訂：依驗證意見補抽十倫的界定。"
+    }
+   }
+  },
+  {
+   "id": "clm.liji.25.010.f",
+   "segment_ids": [
+    "liji.25.010"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "崇事宗廟社稷則子孫順孝",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "〔明君〕崇敬事奉宗廟與社稷。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.25.010",
+       "role": "original",
+       "quote": "崇事宗廟社稷，則子孫順孝。"
+      }
+     ],
+     "note_zh": "原文以條件句肯定此舉，沒有命令語氣。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "relational",
+     "direction": "if_followed",
+     "statement_zh": "子孫因而順從孝敬。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.25.010",
+        "role": "original",
+        "quote": "崇事宗廟社稷，則子孫順孝。"
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "明君（依上文補）",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.25.010",
+       "role": "original",
+       "quote": "是故明君在上，則諸臣服從；崇事宗廟社稷，則子孫順孝。"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "主詞原文未寫；宗廟社稷由君主奉祀，依上文「明君在上」補為明君。"
+   ],
+   "stances": [
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "recommend"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "rulers"
+    ],
+    "zh": "明君（依上文補）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "direct_teaching"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b114",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依驗證意見，把原在 010.c 後果中的「崇事宗廟社稷，則子孫順孝」獨立成筆。"
     }
    }
   }

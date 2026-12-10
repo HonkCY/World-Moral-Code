@@ -1,0 +1,88 @@
+{
+ "batch_id": "zhuangzi.b058",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-11",
+ "target": "runs/phase3/revise/zhuangzi/zhuangzi.b058.json",
+ "summary_zh": "整體忠實，未見捏造的理由或後果，原文／郭注分開處理得當。問題集中在郭象第一筆（c）把描述性語句標成勸勉與 recommend、合併兩條注釋，以及野語（e）以排列次序推出 rank，另有若干歸屬說明在批次檔中無依據。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.15.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「一之精通」被轉述為「精純而通達」，是譯者的詮釋（Legge 作 ethereal amalgamation，字義可有不同讀法），卻與其他字面內容一起標 explicit。",
+     "suggestion_zh": "保留「一之精通」原詞，或把該詮釋部分標 interpretive／寫入 known_issues_zh。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.15.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「能體純素，謂之眞人」同時稱名並標舉真人這一理想人格，但 stances 只有 define，沒有對應的讚揚或理想人格概念；known_issues 只說「留待分析」。",
+     "suggestion_zh": "若清單有理想人格／真人概念，補一個 praise；否則用 proposed 概念或拆出一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.15.04.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "郭注「常以純素守乎至寂而不蕩於外，則冥也」是狀態描述，「與神為一，非守神也……」是概念區分，都不是明確勸勉；claim_type 為 ideal_or_exhortation，且對 proposed:守神 標 recommend，與郭象「非守神也」的限定方向不合，wellbeing.tranquility recommend 也屬推出。",
+     "suggestion_zh": "改為描述性或 virtue_or_character 類型，立場用 define 或移除守神 recommend；至寂概念若保留要標明是推論。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了 int.1 與 int.2 兩條彼此獨立的注釋，違反一主張一原則。",
+     "suggestion_zh": "拆成兩筆，或明說為何為同一讀法。"
+    },
+    {
+     "field": "known_issues_zh[0]",
+     "severity": "minor",
+     "problem_zh": "稱此注「附於經文「與神爲一」之後」，批次檔只列出注釋區塊而未標示附著位置，此說無依據。",
+     "suggestion_zh": "刪去附著位置的說法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.15.04.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.15.04.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文只說「聖人貴精」與其他人各重其所重，沒有直接比較高下；高下次序是由排列推得（作者自承）。依規範，value_ranking／rank 只用於原文真的比較時，現標 rank 三項偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 virtue_or_character，聖人貴精用 praise；利、名只作對照而不標 rank。"
+    },
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「作者以「故」接下文，表示採用其說」是推論；且稱郭象注「不遠其精，非貴精也」是注此句，批次檔並未顯示附著位置。",
+     "suggestion_zh": "改為「可能」並註明為推論；刪除郭注附著說法。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.15.04",
+   "what_zh": "郭象對「精」的界定（精為物之真），是理解「貴精」「不遠其精」的注釋讀法，未建詮釋紀錄。",
+   "quote": "精者，物之真也。"
+  }
+ ],
+ "screening": []
+}

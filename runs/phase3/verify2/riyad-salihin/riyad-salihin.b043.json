@@ -1,0 +1,189 @@
+{
+ "batch_id": "riyad-salihin.b043",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-11",
+ "target": "runs/phase3/revise/riyad-salihin/riyad-salihin.b043.json",
+ "summary_zh": "整體忠實：行為敘事多半未被升格為普遍規則，問者限定的答語限定在問者，譯文出入（وكلوها、على ولده、يعجب）也被正確處理。問題集中在少數小處：章題定性使用不一致、敘事寫成「要」、目的子句寫成命令、一則多餘立場。另有一處小遺漏；修訂檔沒有 concept_proposals 欄，卻使用了三個 proposed: 概念，需確認管線會補。",
+ "claims": [
+  {
+   "claim_id": "clm.riyad.168.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.168.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.168.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.168.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.168.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "「هذه البهائم」是先知路過一頭腹背相貼的瘦駱駝時所說（segment 內「مر ... ببعير قد لحق ظهره ببطنه」），scope 與 known_issues 沒有交代這個場合，addressees 為 null，讀者可能把它當成脫離情境的一般命令。",
+     "suggestion_zh": "在 scope.conditions_zh 或 known_issues_zh 補一句：此話是路過一頭瘦弱駱駝時所說，推廣程度原文未說。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.riyad.168.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.169.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.169.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.169.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.169.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.170.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "古蘭經 43:12-14 是目的子句（لتستووا ... ثم تذكروا ... وتقولوا，「使你們……記念……並說」），不是祈使句。principle 寫成「要記念……並讚頌」、狀態 direct_textual_claim／explicit，比文本強。",
+     "suggestion_zh": "將主張狀態改為 reasonable_interpretation／interpretive，並在 known_issues_zh 註明原文為目的子句，並非直接命令。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.riyad.170.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.170.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.171.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.171.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.171.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.172.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.174.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.175.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.176.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "章題為「استحباب القدوم نهارا وكراهته في الليل لغير حاجة」（瑙威自己把夜間返家歸為被厭惡〔karāha〕，且帶「無需要時」限定），但 claim 以 action_prohibition＋prohibit、strength unspecified 呈現，known_issues 只說不補入章題例外，沒有交代章題的 karāha 定性；同批 168.g、178.a 都採用了章題的定性，處理不一致。",
+     "suggestion_zh": "在 known_issues_zh 註明章題以 karāha 定性（並有「無需要時」限定），strength.native_label 記為 makrūh／karāha，level 依政策設 weak 或 moderate。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.riyad.178.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.179.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "兩則傳述條件不同：阿布‧胡賴拉所傳限於「一日一夜路程」並指「信真主與末日的婦女」，伊本‧阿巴斯所傳無路程限定。principle 只寫無條件的「不可……旅行」，限定只在 scope.conditions，主句會被讀成適用所有旅行；併為一筆也使「一主張一讀法」較勉強。",
+     "suggestion_zh": "principle 內加註「阿布‧胡賴拉傳本限一日一夜路程；另一傳本未限」，或依兩則傳述分成兩筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.riyad.179.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.179.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`proposed:女性旅行的陪同限制` require 並非這句答語字面所說：「انطلق فحج مع امرأتك」只說去陪妻子朝覲，與禁婚親屬規則的連結是由同段 989/990 推得，違反「只選文本有字面依據的概念」。",
+     "suggestion_zh": "刪除該 proposed 概念，保留 worship.pilgrimage；與 179.a 的關係寫入 known_issues_zh 即可。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.riyad.169.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.riyad.168.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「他們……要等卸下鞍具之後才作禮拜」把「كنا ... لا نسبح حتى نحل الرحال」（我們習慣上……不作自願拜）這句過去習慣的敘述寫成帶義務口吻的「要」。",
+     "suggestion_zh": "改為敘述式：「阿納斯說：他們旅途中到了落腳處，習慣上卸下鞍具之後才作自願拜」，建議性來自章題的部分單獨說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "riyad.171",
+   "what_zh": "975、976 記述弟子與先知（及其軍隊）上坡念「真主至大」、下坡念「讚頌真主超絕」的慣行；章題以此為旅行者之做法，168.g、178.a 已以同樣方式（範例＋章題）抽取，此處卻僅在 171.b 的 known_issues 帶過，沒有對應的範例主張。（minor）",
+   "quote": "كان النبي صلى الله عليه وسلم وجيوشه إذا علوا الثنايا كبروا، وإذا هبطوا سبحوا"
+  }
+ ],
+ "screening": []
+}

@@ -1,0 +1,76 @@
+{
+ "batch_id": "mozi.b038",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b038.json",
+ "summary_zh": "整體忠實，無捏造；原則與引文大致對得上，主要問題在 stances 的概念選擇：多筆把論辯中的反駁、類比結論標成對殺人、戰爭或祈禱的 condemn，超出文字。沒有漏掉的規範性主張，篩選正確。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.46.18.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 為 life.killing_humans condemn，但墨子並未譴責殺人；他是以「宣揚此說者會被人想殺」反駁巫馬子「愛有差等」之說。known_issues 自己也說「沒有直接說此說為惡」，與 condemn 不一致。",
+     "suggestion_zh": "概念改為 meta.universality（兼愛與差等之愛），立場用 define 以外較貼切者，或改 discourage；不要用 life.killing_humans condemn。"
+    },
+    {
+     "field": "claimed_consequences[0].direction",
+     "severity": "minor",
+     "problem_zh": "direction 標 if_violated，但本段沒有被違反的規範；後果是「宣揚此說」的後果。",
+     "suggestion_zh": "改 unspecified，並在 statement_zh 寫明是宣揚此說的後果。"
+    },
+    {
+     "field": "principle.support",
+     "severity": "minor",
+     "problem_zh": "「經者口也，殺常之身者也」字面難解（known_issues 已承認），卻標 explicit。",
+     "suggestion_zh": "結論句的 support 改 interpretive 並註明依 Mei 讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.19.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.46.20.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說「竊」宋鄭之邑並類比偷餅，沒有說發動戰爭；war.just_cause condemn 是讀入的（known_issues 已承認）。",
+     "suggestion_zh": "改為 property.theft condemn（字面依據），若保留 war 概念須說明；或兩者並列。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.21.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.prayer condemn 範圍過寬；原文批評的是不互信卻只祈求和睦，known_issues 也說不推廣為否定祈禱。",
+     "suggestion_zh": "改為較窄的概念（如 relationships.reconciliation 或 relationships.loyalty 的相關面），或 stance 改 discourage 並以 note 限縮；至少不要單列 prayer condemn。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.46.22.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "life.killing_humans condemn 不是本段所談；墨子談的是「好勇」的名實（追殺勇士是惡勇不是好勇），且 known_issues 說不擴成殺人禁令。",
+     "suggestion_zh": "改為 courage.bravery（define 或 condemn），移除 life.killing_humans。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

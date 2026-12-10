@@ -1,0 +1,192 @@
+{
+ "batch_id": "mozi.b030",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b030.json",
+ "summary_zh": "整體忠實，引文與主張大致對得上，無捏造或方向錯誤。問題多為概念選擇偏差、少數理由與後果歸類不當，以及 35.04、35.06 中君主典範與被譴責行為的後果略有遺漏（皆輕度）。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.35.01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由「有命論者被斥為不仁，其言阻礙百姓從事」多是重述前一筆主張的內容，並非獨立理由；原文僅說「故當執有命者之言，不可不明辨」承上文而來。",
+     "suggestion_zh": "可保留但註明承上文，或刪去重述部分。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.01.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "三表是立言的方法論準則（「言必有三表」），並非行為義務；以 action_obligation 與 meta.moral_knowledge require 略偏強。",
+     "suggestion_zh": "改用 constitutive_rule 或 ideal_or_exhortation，或在 known_issues_zh 說明其方法論性質。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 填「天下之士君子」，但該段結尾的反問「不亦可錯乎」並未指定對象；士君子出現在前文敘述中。",
+     "suggestion_zh": "改為 null 並在 known_issues_zh 說明，或註明為依上下文推定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.officials 概念邊界為選賢與官吏、用人；此處講的是有義者居上（統治者），貼合度一般。",
+     "suggestion_zh": "可考慮 governance.benevolent_rule 一類概念，或維持並註明。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "湯、文王的事例實為支持「義人在上則天下治」這個後果的證據，放在 justifications(exemplar) 與 claimed_consequences 兩處有重複意味。",
+     "suggestion_zh": "可僅保留一處，或在 note 說明事例用來證明後果。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自創 proposed:親族間慈孝，而 family.filial_piety 與 family.parental_duties 已可涵蓋孝與慈兩端。",
+     "suggestion_zh": "改用 family.filial_piety 加 family.parental_duties，免新增概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.05.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.05.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.05.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「男女有辨」為男女之別，對應 sexuality.modesty（端莊與男女之防）略偏窄但可接受；原文未談端莊。",
+     "suggestion_zh": "可維持，並在 known_issues_zh 註明「辨」的範圍未說。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.05.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.05.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "work.professional_duty 對「守城不崩叛」並不貼切；其意較近臣民對上的忠誠、不叛。",
+     "suggestion_zh": "考慮 governance.loyalty_ruler（若讀為對上不叛）或維持並說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.05.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.05.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.05.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.06.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "窮民「貪於飲食，惰於從事，是以衣食之財不足而飢寒之憂至」是原文明說的因果，卻被放進 justifications 的 exemplar，而 claimed_consequences 為空；暴王「遂以亡失國家」同理。",
+     "suggestion_zh": "把這些因果移到 claimed_consequences（若維持此筆主張），或另立筆處理。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.35.07.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.08.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.35.05.j",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 以〔〕補入「即賞罰依人的賢與暴而定」，並寫入「墨子以此反駁」，帶有解讀；且證據含英譯，把賞罰的敘述與墨子對有命論的反駁合成一筆。",
+     "suggestion_zh": "把〔〕補語改為較貼近原文的說法，或將反駁部分移到 known_issues_zh。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode 標 narrative_example 但 claim_type 為 ideal_or_exhortation，且主張本身是依墨子立場推廣的規範，兩者略不一致。",
+     "suggestion_zh": "維持並在 known_issues_zh 已有的說明之外，確認推廣程度。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.35.04",
+   "what_zh": "湯、文王與百姓兼相愛、交相利並率民尊天事鬼，因而天鬼富之、諸侯與之、百姓親之，終王天下：作為君主應行之道及其後果的正面典範，未另立主張（目前僅作 35.04.b 的例證）。",
+   "quote": "與其百姓兼相愛、交相利，移則分，率其百姓，以上尊天事鬼。是以天鬼富之"
+  },
+  {
+   "segment_id": "mozi.35.06",
+   "what_zh": "紂不肯事上帝鬼神、不祭祖先，天因而棄之不保：被譴責的行為及其後果；另窮民貪飲食惰於從事則衣食不足。",
+   "quote": "紂夷處，不肎事上帝鬼神，禍厥先神禔不祀"
+  }
+ ],
+ "screening": []
+}

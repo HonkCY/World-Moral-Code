@@ -1,0 +1,141 @@
+{
+ "batch_id": "zhuangzi.b104",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "summary_zh": "主張大致忠實，多為人物自述且已標 narrative_character_speech。主要問題：部分 stance 方向或概念偏差（08.b、11.a、11.d、11.e），28.09 列子辭粟被篩為 no 而漏掉其理由，28.08 漏掉對顏闔「眞惡富貴」的讚許。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.28.08.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.08.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文是對「危身棄生以殉物」的悲歎與否定，stances 卻標 health.body_care「recommend」，方向與原文的貶抑不同，且愛惜身體之外原文還涉及殉物（為物犧牲）。",
+     "suggestion_zh": "改為 discourage／condemn，或另配貼切概念（如殉物、重物輕生）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.08.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併「無功不受賞」與「不願貪爵祿使君有妄施之名」兩種理由，principle 把理由混進原則；人物自述，population 填 all_people 卻 zh 為屠羊說，不一致。",
+     "suggestion_zh": "把「不貪爵祿使君蒙妄施之名」移到 justifications，population 與 scope 一致標為特定人物自述。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「使吾君有妄施之名」出自屠羊說的反問，是他拒受的理由而非行為所帶來的後果主張。",
+     "suggestion_zh": "改放 justifications，或保留並註明為反問語。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.10.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「學而不能行謂之病」是對「病」的界定，依規範應用 define；標 recommend 超出原文字面。",
+     "suggestion_zh": "stance 改為 define（或 condemn，並於 known_issues 說明），claim_type 維持 virtue_or_character。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「比周而友」指結黨營私的交往，relationships.friendship discourage 讀來像是勸人少交友。",
+     "suggestion_zh": "改 proposed:結黨營私，或保留並在 known_issues 說明指的是結黨式交友。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.learning discourage 會被讀成「不鼓勵學習」，但原文貶抑的只是「為人」（取悅他人）的學習動機。",
+     "suggestion_zh": "改用 proposed:為人而學 condemn，或加註動機限定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "knowledge.teaching discourage 同樣會被讀成不鼓勵教導；原文貶抑的是「為己」的動機。",
+     "suggestion_zh": "改用動機相關的 proposed 概念，或加註。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.11.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement 寫「奢華的裝飾」，原文只說「輿馬之飾」，「奢華」是補入的評價。",
+     "suggestion_zh": "改為「以輿馬作裝飾」，補字用〔〕。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.28.09",
+   "what_zh": "列子拒收因他人之言而來的饋贈，理由是君主因人言贈粟，也可能因人言而加罪；敘事結尾子陽果被殺，作為印證。",
+   "quote": "以人之言而遺我粟，至其罪我也，又且以人之言。此吾所以不受也。"
+  },
+  {
+   "segment_id": "zhuangzi.28.08",
+   "what_zh": "敘事者以顏闔拒絕魯君幣禮為典範，評為真正厭惡富貴。",
+   "quote": "若顏闔者，眞惡富貴也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "zhuangzi.28.09",
+   "problem_zh": "標 no，但列子以理由拒收饋贈並為敘事所印證（子陽被殺），與同批 28.10 同為以人物言行呈現的典範，應標 partial 或 yes 並抽主張。"
+  }
+ ]
+}

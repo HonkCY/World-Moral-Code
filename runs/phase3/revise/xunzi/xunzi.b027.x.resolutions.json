@@ -1,0 +1,28 @@
+{
+ "batch_id": "xunzi.b027",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "findings": "runs/phase3/xverify/xunzi/xunzi.b027.json",
+ "resolutions": [
+  {"claim_id": "clm.xunzi.18.10.c", "issue": 0, "action": "fixed", "note_zh": "刪去原文沒有的「作亂」限定，改為「征討殘暴者、誅殺兇悍者，是治理達到盛境的表現」。"},
+  {"claim_id": "clm.xunzi.18.10.d", "issue": 0, "action": "fixed", "note_zh": "「殺人者死」與「傷人者刑」是不同犯行的不同處置，依 extract-guide 3.2 拆開：18.10.d 只留殺人者死（justice.capital_punishment），新增 18.10.e 傷人者刑（justice.punishment）；兩筆都保留「百王之所同」的說明。"},
+  {"claim_id": "clm.xunzi.18.14.a", "issue": 0, "action": "fixed", "note_zh": "「同服」保留原詞，不再確定為服飾相同；known_issues_zh 說明服飾（Dubs）與服制等級（下文甸服、侯服，楊倞注「同為要荒之服」）兩種讀法。「備飾」也不再譯為服飾。"},
+  {"claim_id": "clm.xunzi.18.19.b", "issue": 0, "action": "fixed", "note_zh": "身分歸類不是 define，改為 social.hierarchy praise（敘述聖王的作法），並在 scope 補「聖王在上」的條件。"},
+  {"claim_id": "clm.xunzi.18.19.c", "issue": 0, "action": "fixed", "note_zh": "principle 改以「故天子生則天下一隆，致順而治，論德而定次，死則能任天下者必有之矣」完整引文為據，把保證限定在聖王生前致治、論德定次的情境；scope.conditions_zh 補入此前提與「天下有聖」的條件，並寫明「聖王已沒，天下無聖，則固莫足以擅天下」。"},
+  {"claim_id": "clm.xunzi.18.19.c", "issue": 1, "action": "fixed", "note_zh": "define 依 ontology ▸ 邊界不適用於制度論斷，改為 proposed:王位傳承 praise（肯定聖者承位）；否定擅讓的方向由 18.24.a 的 condemn 承擔。"},
+  {"claim_id": "clm.xunzi.18.24.a", "issue": 0, "action": "fixed", "note_zh": "立場改為 proposed:王位傳承 condemn，並在 known_issues_zh 說明 condemn 的對象是「堯舜擅讓」之說，不是禁止讓位或譴責讓國。"}
+ ],
+ "missing": [
+  {"segment_id": "xunzi.18.11", "action": "added", "claim_id": "clm.xunzi.18.11.b", "note_zh": "第一輪因讀法有歧義而只放進 known_issues_zh；依 extract-guide「有不止一種合理讀法→contested 並寫出其他讀法」，另立 contested 主張「治則刑重，亂則刑輕」，各讀法（治世刑重／刑重所以治／楊倞的治世犯者少罪當重說）寫進 known_issues_zh；18.11.a 的 known_issues_zh 改為指向本筆。"},
+  {"segment_id": "xunzi.18.15", "action": "rejected", "claim_id": null, "note_zh": "不另立主張：楚越屬時享、歲貢、終王之列是 18.14.b 差等服制原則對楚越的應用，不是獨立原則；已依建議的第二個做法併入 clm.xunzi.18.14.b（segment_ids 加 xunzi.18.15，principle 與引文寫入此判準）。"},
+  {"segment_id": "xunzi.18.17", "action": "rejected", "claim_id": null, "note_zh": "「天下無隱士，無遺善」是反駁擅讓說的論證前提（無可讓之人、無須求賢禪位），依 extract-guide 3.6 前提放 justifications，不另立用人主張；已列為 clm.xunzi.18.24.a 的理由並限定於道德純備的理想天子。"},
+  {"segment_id": "xunzi.18.17", "action": "rejected", "claim_id": null, "note_zh": "「同焉者是也，異焉者非也」同為反駁擅讓說的論證前提，依 extract-guide 3.6 列為 clm.xunzi.18.24.a 的 assumptions（social_order），並在 known_issues_zh 註明限於道德純備、智惠甚明的理想天子，不推廣為任何在位君主。"},
+  {"segment_id": "xunzi.18.23", "action": "added", "claim_id": "clm.xunzi.18.23.a", "note_zh": "「故曰：諸侯有老，天子無老」是作者對老衰休退說的結論，依 extract-guide 3.6 應抽；第一輪「屬論證結論，不另抽」與規範不符。新增主張，天子奉養安逸的描述作為理由，立場 condemn 指向原文斥為「畏事者之議」的天子老而休之說。"}
+ ],
+ "screening": [
+  {"segment_id": "xunzi.18.15", "action": "fixed", "note_zh": "維持 partial，note_zh 改為說明楚越判準已併入 clm.xunzi.18.14.b。"},
+  {"segment_id": "xunzi.18.17", "action": "fixed", "note_zh": "維持 partial（本段主要是論證），kinds 加 virtue_description；本段的理想天子描述與是非判準已抽為 clm.xunzi.18.24.a 的理由與前提，note_zh 相應修改。"},
+  {"segment_id": "xunzi.18.23", "action": "fixed", "note_zh": "維持 partial，抽出「諸侯有老，天子無老」為 clm.xunzi.18.23.a，note_zh 相應修改。"}
+ ],
+ "removed_claims": []
+}

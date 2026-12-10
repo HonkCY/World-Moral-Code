@@ -1,0 +1,127 @@
+{
+ "concept": "speech.lying",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分析紮實：541 筆主張全數歸群、引用的主張 id 都存在，conflict 的 logical 判定（為保命可否說謊）有理由，三組 no_conflict 與一組 justification_only 也有檢查。主要問題有兩項。（1）概括過度：agreements[0] 與摘要稱十二個傳統都有說謊的禁令，但墨家（託辭虛偽）、道教（引述佛戒的敘事人物）、斯多噶（以不說謊為例）、錫克（品格描述）、儒家 Mencius（假作大話）的主張並非明確禁令，應分開處理。（2）clu.speech.lying.19 混合了寬許、義務、他說、可選說法等不同規範，且作為 mixed 群不符合分群規範。另有若干次要問題：一些 agreements 的理由或「最重」「更嚴」說法在所引主張中找不到依據；war-peace-spouses 把夫妻情境放入沒有對立方的衝突；缺少伊斯蘭、猶太教的傳統內衝突紀錄；幾個群（17、20、21、26、27）把不同規範併在一起。措辭大致中性。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0] 與 comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "「所收十二個傳統都把說謊（明知不實而說）列為應戒除之事」過度概括。墨家 clm.mozi.39.02.b 說的是以「重親」為名而厚待妻子的虛偽託辭（原主張的核心是 family.filial_piety 與言行不符），並非禁止說謊的規範；道教 clm.liaofan.1.02.b 是雲谷在論證中引述「釋迦大戒」（敘事人物的話、佛教戒，主張自己的 known_issues 說「不直接推為普遍義務」）；斯多噶 clm.enchiridion.52.b 只是以「不說謊」為哲學實踐的例子（interpretive）；錫克教 clm.sukhmani.09.1.a 是描述不染者品格（discourage）；儒家 clm.mencius.2B.12.c 談的是內心不然而假作大話。把這五個傳統與其他傳統併列為 same_norm，會讓讀者以為十二個傳統都有同等明確的禁令。",
+   "suggestion_zh": "把 same_norm 的範圍縮到有明確禁令的傳統（上座部、伊斯蘭、猶太教、基督宗教、印度教、耆那教、東亞大乘、儒家《弟子規》），或另列一項說明墨、道、錫克、斯多噶只有間接或引述性的相關主張；summary_zh 的首句改為「多數傳統有明確禁令，其餘四個傳統語料僅有一筆間接相關主張」。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "major",
+   "problem_zh": "position_zh 稱該筆「針對的是以虛假理由掩飾的言辭」，等於把批評儒者「假託重親、實則徇私」的論辯解讀成對說謊的立場。原主張的 principle 與理由都在談喪服與厚薄不一致，沒有談「說不實的話」；stance 標為 condemn:speech.lying 本身就是邊緣歸類。",
+   "suggestion_zh": "position_zh 應明說：此筆只與「以虛假理由掩飾」間接相關，不是關於說謊的規範；stances 與 claims 保留，但在 cannot_claim 或 notes 註明「不能據此說墨家對說謊有立場」（cannot_claim 目前只說「各只有一筆」，沒有指出內容並非禁令）。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「《了凡四訓》提到不妄語是釋迦所立的大戒之一」，描述正確，但 comparison.systems 與 agreements[0] 仍把道教當成有「道教的立場」；該筆是佛教戒律的引述，也是敘事人物（雲谷）論證的前提。",
+   "suggestion_zh": "在 scope_zh 或 position_zh 補上「敘事人物引述佛教戒，不代表道教自身戒律」，並在 agreements[0] 移出道教。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 對道教、墨家、錫克、斯多噶、儒家只說「只有一筆」，沒有說明這些筆的性質（引述、間接、例示、品格描述），也沒有列出「不能說墨家／道教／斯多噶明確禁止說謊」。",
+   "suggestion_zh": "補一條：「不能把墨家（託辭虛偽）、道教（佛戒引述）、斯多噶（以不說謊為例）、錫克（品格描述）的筆數視為與其他傳統同等的禁令」。"
+  },
+  {
+   "where": "comparison.agreements[1]（作證）",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，並稱理由分別是「業報、神的懲罰與對無辜者的傷害」。引用的 clm.trent-cat.3.08.p02.d 與 clm.proverbs.19.01-09.d 都沒有 justifications（主張本身列為空），「對無辜者的傷害」在所引主張中找不到依據；clm.sefer-hamitzvot.neg249.a 談的是為否認欠款作偽誓（寄存／債務），不是出庭作證；clm.trent-cat.3.08.p02.d 主要談幫助親族者不得作偽證。",
+   "suggestion_zh": "把理由欄改為只寫有主張支持的部分（上座部的業報屬 clm.pli.an3.28.a 之外的主張；猶太教「不能逃罰」是後果而非理由），或把 kind 改為 same_norm；neg249 另列為「以誓言否認債務」。"
+  },
+  {
+   "where": "comparison.agreements[2]（宗教權威說謊）",
+   "severity": "minor",
+   "problem_zh": "statement 稱各傳統「都把冒用神聖權威的不實之言視為最重的一類」。證據只有阿奎那 q110 a2 把「宗教教義中的謊言最重」排第一、巴利律與四分律把虛稱上人法判波羅夷、聖訓 riyad.260 把「聲稱見過未見之事」稱為最嚴重的捏造（這是妄稱所見，不是假託神言）。猶太教引用的 neg027、Jeremiah 並沒有「最重」的排序。另外，佛教的「虛稱證得上人法」是抬高自己，伊斯蘭／猶太教的「假託神言」是冒用神的權威，規範內容不同，放進同一個 overlapping 容易讓人以為是同一規範。",
+   "suggestion_zh": "去掉「最重的一類」（僅阿奎那與聖訓有排序），並把佛教虛稱修證與假託神言分成兩項 overlapping，各自標明差別。"
+  },
+  {
+   "where": "comparison.agreements[3]（出家或修行者）",
+   "severity": "minor",
+   "problem_zh": "statement 稱這些傳統對遁世者、梵行學生的規定「都比一般信徒更嚴」，但所列證據裡有 clm.sutrakritanga.2.07.p03.j（耆那在家誓戒粗重妄語，是在家的對照）；《摩奴法論》2.177 只說學生避免說不實的話，並沒有與在家比較；上座部律與四分律也沒有在所引主張內與在家相比。「更嚴」只有耆那有分層證據。",
+   "suggestion_zh": "改為「出家／修行者有身分性的戒律；耆那另有明文的在家（粗重）與出家（一切）分層」，並把 p03.j 標為對照而非出家證據。"
+  },
+  {
+   "where": "comparison.agreements[5]（特定宗教時段）",
+   "severity": "minor",
+   "problem_zh": "把布薩日（上座部）、齋戒（伊斯蘭 clm.riyad.223.d 是譴責齋戒而不棄虛假言行）、祭祖（摩奴 3.223）、耆那在家臨終禁食誓願併列為 overlapping，四者規範內容與對象各異（兩個是時段性的戒律，伊斯蘭一筆是批評，耆那一筆是特定信徒自立的誓願，其 known_issues 說不是普遍命令）。",
+   "suggestion_zh": "拆成「定期的修行時段」（布薩、齋戒）與「儀式／臨終」兩項，或明說這只是主題上的並列而非規範相同。"
+  },
+  {
+   "where": "comparison.summary_zh 與 differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "摘要稱「邁蒙尼德為和平開例外」，並在 differences 中把它與伊斯蘭的說謊寬許並列。clm.mt-deot.5.07.h 的 principle 是「〔學者〕說話不改動〔事實〕」，known_issues 說原文沒有寫出「不改動」的對象，且對象限於學者；是否為「說謊的例外」是整理者的讀法。同樣，clm.riyad.031.l、031.m 的 known_issues 說原文沒有出現「說謊」一詞，是依上文語境讀為寬許。",
+   "suggestion_zh": "摘要與 differences 中加上「依整理者的讀法」，並說明邁蒙尼德的例外限於學者、對象未明。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫邁蒙尼德「說學者說話不增不減，但為了和平等事不在此限」，與主張一致；但 internal_variation_zh 稱「經文的一般禁令與邁蒙尼德『為了和平』的例外並存」，把一個對象為學者、內容未明的說法當成對一般禁令的例外。",
+   "suggestion_zh": "改為「邁蒙尼德對學者說話的要求有『為了和平』的但書，與 Lev 19 的一般禁令的關係語料未說明」。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.lie-to-save-life]",
+   "severity": "minor",
+   "problem_zh": "claims 列入 clm.pli-att.sn17.13-20.a（自己被盜賊捉住將被殺也不故意說謊），但 evidence 與 description 只談保護第三者；自己保命與保護無辜者是不同條件。另外該衝突的伊斯蘭一側是瑙威（注疏者）的 require，不是聖訓本文，Aquinas 與上座部注釋也是各自傳統中的後期注疏，依 guide「logical：相同條件下」應註明雙方受眾不同（穆斯林與基督徒），這是跨傳統的規範對立，不是同一個人面對的邏輯矛盾。type=logical 大致可接受。",
+   "suggestion_zh": "在 conditions_zh 區分「為自己保命」與「為保護他人」，把 sn17.13-20.a 標為另一子情境；在 description 註明伊斯蘭一側為瑙威的讀法。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.war-peace-spouses]",
+   "severity": "minor",
+   "problem_zh": "把戰爭、調解、夫妻三個情境放在一個衝突裡，但夫妻交談在基督宗教與猶太教沒有對應的主張（阿奎那、要理問答、邁蒙尼德都沒有談），所以「夫妻」並沒有對立的另一方；調解一側的對立也只有邁蒙尼德的但書（與阿奎那／要理問答是否相反並不確定）。riyad.031.l、031.m 的 known_issues 明說原文沒有「說謊」一詞。",
+   "suggestion_zh": "拆成「戰爭」（伊斯蘭 vs 阿奎那 q040/q071，可能 interpretive）與「調解／和平」（伊斯蘭 vs 邁蒙尼德 vs 要理問答），夫妻只記為伊斯蘭一側的寬許、不列衝突；並在 description 說明 031.l、031.m 的「說謊」是整理者的讀法。"
+  },
+  {
+   "where": "conflicts（缺少）",
+   "severity": "minor",
+   "problem_zh": "缺少傳統內部的衝突紀錄：（1）伊斯蘭：一般禁令（riyad.004.e、riyad.261.a、riyad.073.k 的「連開玩笑也要放棄」）與寬許清單（riyad.031、riyad.261.d）、義務說謊（riyad.261.b）並存；（2）猶太教：Lev 19 與邁蒙尼德的但書；（3）耆那：clm.acaranga.2.03.03.e 的 known_issues 明說與同批 2.4.1 Jacobi 注「只許說真話」有張力，conf.speech.lying.jain-travelers 沒有提到這個文本內張力。目前的 war-peace-spouses 把伊斯蘭內部的差異當成跨傳統衝突的一側。",
+   "suggestion_zh": "新增 intra_tradition 的 conf.speech.lying.islam-general-vs-license 與 judaism-mt-deot 兩筆，並在 jain-travelers 的 description 補上 2.4.1 的張力。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.19]",
+   "severity": "major",
+   "problem_zh": "一群內混了不同規範：伊斯蘭 exempt（說調解者不算說謊者、對戰爭與夫妻的言語給予寬許）、permit（261.d 列舉的許可情境）、require（261.b 義務說謊）、一筆 prohibit（261.a 說謊本屬禁止，列為 variant）、印度教「有些人」的無過說（作者未必採納）、邁蒙尼德的但書（stance 為 prohibit，變成 variant）、耆那出家人對旅人說「不知道」（與沉默並列的可選回應）。「不算說謊」、「允許」、「義務」、「有些人說」、「可選說法」是五種不同的要求，且標 polarity 為 mixed，成員之間不是規範相同或相近。",
+   "suggestion_zh": "至少拆成：伊斯蘭的「特定情境寬許（戰爭、調解、夫妻）」、「瑙威的義務性說謊」、「《喬達摩法經》『有些人』的無過說」、「耆那出家人答『不知道』」；邁蒙尼德的但書與 261.a 移到 clu.22 或單獨成「寬許的界限」群。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.17]",
+   "severity": "minor",
+   "problem_zh": "一群內放入不同層次：阿奎那 q071.a03.c（允許審慎隱藏，只禁虛假）、trent p07.c（困難中信靠上帝，stance discourage）、耆那 sutrakritanga 2.02.p02.b（為己或親屬說謊有罪，並沒有談保命）、Vidura 35.028（不因私欲說謊受肯定）、youposai 14.major03（為身命也不虛稱修證，是虛稱修證的子情形）。標籤是「保命、救人、助親或對敵人也不可說謊」，其中有幾筆只部分符合。",
+   "suggestion_zh": "把 variant 保留但在 note_zh 說明各自只覆蓋標籤中的哪一個情境，或把「為親族說謊」（trent p02.d、耆那 2.02.p02.b、Vidura）另立一群。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.20]",
+   "severity": "minor",
+   "problem_zh": "標籤為「不構成妄語或不致重罪的情形」，但成員 clm.youposai.24.p04.b 的主張是「異本而說即妄語」（只說某些情形『不名具足』），原文判為妄語，並不是豁免；同一筆又在 21。",
+   "suggestion_zh": "把 youposai.24.p04.b 移出 20，或把 20 的標籤改為「不致重罪或不具足」並在 note 註明。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.26]",
+   "severity": "minor",
+   "problem_zh": "標籤是「許下不打算履行的承諾」，但 quran.029.r01.g 說的是不信者以代負罪過誘人跟從，經文斥為謊言；snp1.6.p02.j 是以妄語欺騙沙門婆羅門（已在 13）；snp1.7.p03.n 前半是虛張己德。只有 snp1.7.p03.n 的後半（「說我會做」而不想做）與標籤相合。",
+   "suggestion_zh": "把 quran.029 與虛張己德移到「虛假保證／誇耀」另群，或把 26 的標籤改為「虛假的承諾或保證」。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.21, 22, 25, 27]",
+   "severity": "minor",
+   "problem_zh": "21 把阿奎那的定義（意欲表達虛假）、上座部經的「八非聖語」、dhp.18.07.b 的「此處妄語指損人利益」（是縮窄範圍）與律的條文並列；22（輕重分級）的依據有損害、目的、對象、方式四種；25 把「如來不說不實或無益之語」、《摩奴》「不說悅耳的假話」、邁蒙尼德「不增不減」放在同一群；27 把「對同信者／同伴」的限定（nawawi、利未記）與 Psalms 12 的斥責兩面諂媚並列。這些群的差別大於共同點，容易讓人以為是同一規範。",
+   "suggestion_zh": "每群增加子群或在 member note_zh 中說明差別；至少把 dhp.18.07.b 標為 peripheral，並把 25 的真實語與悅耳語分成兩群。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「注釋明言即使為保命或救被盜賊挾持的母親也不應故意說謊，連開玩笑也不說謊」，把「連開玩笑也不說謊」（clm.pli.mn61.p01.a，經）與注釋的保命說並列，讀者會以為玩笑一條也是注釋；另一方面「在家眾以五戒與布薩八支受持」與 stances 中 require 對應 an10.171.e／173.e，沒有被 position 提到。",
+   "suggestion_zh": "把經、律、注釋的來源分開寫；stances 中的 require 與 exempt 在 position_zh 中各給一個依據。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「聖訓在戰爭、調解、夫妻交談三種情況給予寬許」，同時 internal_variation_zh 說「封閉清單式的寬許」。clm.riyad.031.l/m 的 known_issues 明說：原文是烏姆·庫爾蘇姆的轉述，沒有「說謊」一詞，三項前的「تعني」顯示列舉可能出自後續傳述者的解說。position 沒有交代這一點，會把整理者的讀法當成聖訓原文。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 補上「依烏姆·庫爾蘇姆傳述及瑙威的編排而讀為說謊的寬許」。"
+  }
+ ]
+}

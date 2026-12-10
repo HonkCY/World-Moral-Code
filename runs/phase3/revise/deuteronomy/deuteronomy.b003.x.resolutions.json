@@ -1,0 +1,42 @@
+{
+ "batch_id": "deuteronomy.b003",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "findings": "runs/phase3/verify2/deuteronomy/deuteronomy.b003.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.deuteronomy.10.12-22.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "10:13 לְטוֹב לָךְ 接在「我今日所吩咐你的」之後，說的是吩咐的目的，不是遵行後會發生的事。已從 claimed_consequences 移到 justifications，kind 用 self_interest（驗證者建議的 benefit 不在類型清單中）。"
+  },
+  {
+   "claim_id": "clm.deuteronomy.12.01-14.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "worship.idolatry require 會被讀成要求拜偶像。清單沒有「毀除異教崇拜物」的概念，改為 proposed:毀除異教崇拜處所與器物 require，並附 concept_proposals。"
+  },
+  {
+   "claim_id": "clm.deuteronomy.12.01-14.h",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "依本主張的讀法，12:4 禁的是以列國的方式敬拜耶和華，不是改拜別神，所以 worship.idolatry 不貼切。改為 proposed:仿效列國的敬拜方式 prohibit，並附 concept_proposals。12:31 的同句（clm.deuteronomy.12.29-32.a）也加上同一概念，以便兩處互相對照。"
+  },
+  {
+   "claim_id": "clm.deuteronomy.12.15-19.e",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "generosity.supporting_religious 是正面概念，標 prohibit 方向相反，已改為 require。12:19 原文是否定句（הִשָּׁמֶר לְךָ פֶּן־תַּעֲזֹב），所以類型保留 action_prohibition，並加 proposed:撇棄利未人 prohibit。這樣類型與立場一致，也消除 check-batch 的 WARN。"
+  },
+  {
+   "claim_id": "clm.deuteronomy.12.29-32.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "12:31 的理由是「耶和華所憎惡、所恨的」（תּוֹעֲבַת יְהוָה אֲשֶׁר שָׂנֵא），訴諸的是神的好惡，不是潔淨規定。kind 由 purity 改為 other；不用 divine_command，因為這裡沒有命令，只說神恨惡。理由的轉述補上「一切可憎之事」。"
+  }
+ ],
+ "missing": [],
+ "screening": [],
+ "removed_claims": [],
+ "notes_zh": "驗證者在摘要中提到，多數命令的 strength 標 strong 而沒有 native_label，但沒有逐筆列出。申命記 12–13 章是以命令句頒布、明確約束的律法，符合規範對 strong 的定義（明確約束），所以本輪不全面改動；之後若有逐筆意見再個別處理。"
+}

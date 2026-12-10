@@ -1,0 +1,307 @@
+{
+ "batch_id": "mt-teshuvah.b003",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mt-teshuvah/mt-teshuvah.b003.json",
+ "summary_zh": "整體忠實：引文與意思大致對得上，未見捏造理由或後果，也沒有注釋混入；3:6 的十四類逐項拆開完整。問題集中在後果 direction／outcome_type、對描述性或習俗句標 condemn／recommend 過強、少數概念對應（出賣同伴、悖逆者）與標籤（伊比鳩魯派譯成「否認啟示者」）。無重大錯誤。",
+ "claims": [
+  {
+   "claim_id": "clm.mt-teshuvah.03.01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0] / stances",
+     "severity": "minor",
+     "problem_zh": "後果 direction 標 unspecified，但原文是「後悔者」才喪失善功，應為 if_violated；stance 標 condemn，原文只陳述失去善功的後果，沒有直接的譴責語。",
+     "suggestion_zh": "direction 改 if_violated；stance 改 discourage 或在 known_issues 註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.03.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle / claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "原文起句「如同人死時衡量其功過，每年也衡量」，主張略去死時衡量這個比照基準；後果『義人得生、惡人死亡』整個標 divine_punishment，但得生並非懲罰；stance condemn 對審判描述略強。",
+     "suggestion_zh": "補一句死時亦衡量；後果類型改 other 或拆成賞報／刑罰；stance 以描述性處理。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.03.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type / stances",
+     "severity": "minor",
+     "problem_zh": "原文只陳述中間者悔改與否的判決結果，並無勸悔命令（known_issues 自己也承認），但標 ideal_or_exhortation 加 repair.repentance recommend，比文本強。",
+     "suggestion_zh": "claim_type 改 other，stance 改 define 或略去，後果保留。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle.statement_zh",
+     "severity": "minor",
+     "problem_zh": "「關注自己的生命」對應 הַבִּיטוּ לְנַפְשׁוֹתֵיכֶם，字面是「看顧你們的靈魂／自身」，譯作「生命」不精確。",
+     "suggestion_zh": "改為「顧念自己的靈魂（נפש）」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[*].direction",
+     "severity": "minor",
+     "problem_zh": "兩項後果分別是犯一罪、行一誡的結果，原文條件明確，但 direction 都標 unspecified。",
+     "suggestion_zh": "犯一罪者標 if_violated，行一誡者標 if_followed。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.05.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.05.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "「因為以色列人全體都有來世的份」及以賽亞書 60:21 的引文是文本給的理由，卻只混在主張與後果中，justifications 為空；後果與原則重複。",
+     "suggestion_zh": "把「所有以色列人都有來世的份，雖然犯罪」連引文另列為 justification，後果只留審判一項。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.05.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.07.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.08.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "title_zh / principle.statement_zh",
+     "severity": "minor",
+     "problem_zh": "標題稱「被斥為異端」，但原文把 מינים（異端）與 אפיקורסין 分成不同類別（3:7 vs 3:8）；「否認啟示者」標籤也未涵蓋「創造者不知人行」。",
+     "suggestion_zh": "標題改為「否認預言與天意者」；principle 的類別名保留原詞。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.08.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.09.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.09.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "本段只界定『使眾人犯罪』的範圍，並無評價語（譴責見 3:6 的列表），主張卻標 condemn。",
+     "suggestion_zh": "stance 改 define，譴責已在 03.06.g 表達。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.11.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.11.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.12.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "加了 life.killing_humans 與 life.harm_injury condemn，但原文談的是把人交給外邦人殺害或毆打，而不是殺人或傷人本身，概念對應過度。",
+     "suggestion_zh": "去掉這兩個概念，只留 proposed:出賣同伴。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.12.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.13.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances / claim_type",
+     "severity": "minor",
+     "problem_zh": "原文用 נָהֲגוּ 敘述全以色列的習俗，並無勸告或命令；標 recommend 超出文本（known_issues 已承認）。",
+     "suggestion_zh": "claim_type 以描述習俗處理，stance 不用 recommend，或改 praise／註明為 custom。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.04.g",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances / claim_type",
+     "severity": "minor",
+     "problem_zh": "同 03.04.f：原文只敘述夜起祈禱的習俗，stance recommend 超出文本。",
+     "suggestion_zh": "同 03.04.f 的處理。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.05.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle.statement_zh",
+     "severity": "minor",
+     "problem_zh": "把 אֶפִּיקוֹרוֹסִין 稱為「否認啟示者」，但 3:8 的三類還包括「主張創造者不知人的行為」，標籤過窄。",
+     "suggestion_zh": "保留希伯來原詞，或稱「伊比鳩魯派者（אפיקורוס）」，不用「否認啟示者」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.f",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文 מוֹרְדִים（悖逆者）本段未說悖逆對象，英譯 apostates 與原文不同；放 community.apostasy 是借用英譯／3:9 的概念。",
+     "suggestion_zh": "改用 proposed:悖逆者，或在 known_issues 註明概念出自英譯。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.g",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.h",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.i",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.j",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.k",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.l",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.m",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mt-teshuvah.03.06.n",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

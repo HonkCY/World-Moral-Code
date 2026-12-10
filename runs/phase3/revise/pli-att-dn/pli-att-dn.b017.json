@@ -266,12 +266,13 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "這是注釋對敘事人物的描述及負面定性，不將其推廣為獨立的普遍禁令。"
+    "這是注釋對敘事人物的描述及負面定性，不將其推廣為獨立的普遍禁令。",
+    "注釋接著說他死後生為同家之犬，但所述佛語把生為犬連到先前輕慢佛陀，並未說是慳吝所致；本主張不列此後果。"
    ],
    "stances": [
     {
-     "concept": "generosity.giving",
-     "stance": "discourage"
+     "concept": "proposed:慳吝不施",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -292,7 +293,7 @@
      "label_zh": "慳吝不施",
      "domain": "generosity",
      "definition_zh": "因不願財物減少而吝惜、不肯施予。",
-     "why_zh": "既有布施概念指施予行為；此處直接貶稱的是不肯施予的慳吝。"
+     "why_zh": "generosity.giving 指施予行為；此處貶稱的是不肯施予的慳吝，以布施概念配否定立場會倒轉評價對象。"
     }
    ],
    "tradition": "buddhism",
@@ -302,12 +303,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b017",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：降為對敘事人物慳吝不施的勸阻性評價。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：立場由 generosity.giving discourage 改為 proposed:慳吝不施 condemn，原標法倒轉了評價對象。"
     }
    }
   },
@@ -871,7 +872,7 @@
    "segment_ids": [
     "pli-att.dn11.p01"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "action_prohibition",
    "title_zh": "應捨五欲貪",
    "reading": {
     "basis": "commentary_work",
@@ -912,10 +913,6 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "proposed:捨離五欲貪",
-     "stance": "require"
-    },
-    {
      "concept": "mind.attachment",
      "stance": "prohibit"
     }
@@ -933,14 +930,6 @@
     "speaker_zh": "長部注釋者（atthakatha-anon）",
     "mode": "commentary"
    },
-   "concept_proposals": [
-    {
-     "label_zh": "捨離五欲貪",
-     "domain": "mind",
-     "definition_zh": "捨棄對五種欲樂對象的貪著。",
-     "why_zh": "原文以 pajahatha 明言捨離行動；既有概念只涵蓋被捨棄的執著，未涵蓋捨離行動。"
-    }
-   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -948,12 +937,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b017",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：捨離五欲貪列為應實行的行動，並保留被禁止的執著概念。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：刪除與立場欄重複的 proposed:捨離五欲貪，只保留 mind.attachment prohibit，類型相應改為 action_prohibition；原則已限定為五欲貪。"
     }
    }
   },
@@ -1189,11 +1178,16 @@
    "justifications": [
     {
      "kind": "other",
-     "statement_zh": "注釋說，不懂得如何提問而反覆問，會使人難以理解。",
+     "statement_zh": "注釋說，諸佛的慣例是對不懂得如何提問的人，先指出問法的錯誤、教會提問，再作解答；因為不懂得如何提問而發問的人，難以使他明白（duviññāpaya）。",
      "support": {
       "status": "interpretive",
       "layer": "tradition_commentary",
       "evidence": [
+       {
+        "segment_id": "pli-att.dn11.p02",
+        "role": "original",
+        "quote": "Āciṇṇaṃ kiretaṃ buddhānaṃ, pucchāmūḷhassa janassa pucchāya dosaṃ dassetvā pucchaṃ sikkhāpetvā pucchāvissajjanaṃ."
+       },
        {
         "segment_id": "pli-att.dn11.p02",
         "role": "original",
@@ -1259,16 +1253,226 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b017",
      "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：理由改為提問者本人難以被教明白，並補入諸佛先教問法再作答的慣例。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.dn10.p01.c",
+   "segment_ids": [
+    "pli-att.dn10.p01"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "輕慢佛陀招致惡報",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [
+     "int.pli-att.dn10.p01.atthakatha-anon.2"
+    ],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "注釋所述故事中，佛陀把杜提耶對佛陀的輕慢（paribhava）說成招致惡報的行為：他生前以「bho, bho」相稱而輕慢佛陀，轉生為犬後又向佛陀吠叫。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dn10.p01",
+       "role": "original",
+       "quote": "todeyya tvaṃ pubbepi maṃ ‘bho, bho’ti paribhavitvā sunakho jāto, idānipi bhukkāraṃ katvā avīciṃ gamissasī"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "karmic_rebirth",
+     "direction": "if_violated",
+     "statement_zh": "依佛陀所說，杜提耶先前輕慢佛陀，因而生為犬。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dn10.p01",
+        "role": "original",
+        "quote": "pubbepi maṃ ‘bho, bho’ti paribhavitvā sunakho jāto"
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "karmic_rebirth",
+     "direction": "if_violated",
+     "statement_zh": "依佛陀所說，他如今又向佛陀吠叫，將往無間地獄（avīci）。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dn10.p01",
+        "role": "original",
+        "quote": "idānipi bhukkāraṃ katvā avīciṃ gamissasī"
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "杜提耶（已轉生為犬）",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dn10.p01",
+       "role": "original",
+       "quote": "Sunakho bhagavantaṃ disvā bhukkāraṃ karonto bhagavato samīpaṃ gato. Tato naṃ bhagavā avoca"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是注釋故事中佛陀對特定人物所說的話，推廣程度未明，不改寫為普遍禁令。",
+    "paribhavitvā sunakho jāto 以絕對分詞連接輕慢與生為犬，讀為因果是合理解讀；注釋未說生為犬是慳吝所致。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:輕慢佛陀",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "佛陀（長部注所述故事）",
+    "mode": "narrative_character_speech"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "輕慢佛陀",
+     "domain": "worship",
+     "definition_zh": "以言語或舉動輕視、不敬佛陀。",
+     "why_zh": "relationships.respect 明言不含對聖者的恭敬；worship.devotion 指虔信與皈依，配否定立場會倒轉評價對象。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-dn.b017",
+     "candidate_ids": [],
      "relation_to_candidates": "curator_added"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：區分佛陀制止籠統問法與正確限定，並補入問法難懂的理由。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依第二輪驗證補回輕慢佛陀的業報敘事，限於注釋故事中的人物言語。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.dn11.p02.c",
+   "segment_ids": [
+    "pli-att.dn11.p02"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "梵天帶開比丘出於虛偽",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [
+     "int.pli-att.dn11.p02.atthakatha-anon.2"
+    ],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "注釋自問大梵天為何把比丘帶到一旁，答以「因為虛偽（kuhaka）」，對這一舉動作負面定性。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dn11.p02",
+       "role": "original",
+       "quote": "Ekamantaṃ apanetvāti kasmā evamakāsi? Kuhakattā."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是注釋者對特定敘事人物動機的負面評價，不推廣為普遍命令；同段注釋說梵天自知無法回答，怕說「不知道」會遭輕視，於是岔開話題。"
+   ],
+   "stances": [
+    {
+     "concept": "speech.deception",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "長部注釋者（atthakatha-anon）",
+    "mode": "commentary"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-dn.b017",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依第二輪驗證補回注釋對梵天虛偽的負面定性，與同批慳吝主張的處理一致。"
     }
    }
   }
  ],
  "notes_zh": "僅抽取注釋本身的規範讀法；人物言語與慣例不推廣為普遍義務。依本次工作指示使用 atthakatha-anon 及大寺派注釋社群。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

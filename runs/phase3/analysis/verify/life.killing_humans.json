@@ -1,0 +1,91 @@
+{
+ "concept": "life.killing_humans",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體紮實：679 筆主張全數歸群、引用 id 皆存在、position 引用的主張皆屬該傳統，多數衝突已用適用對象與條件化解並寫明，沒有無依據的 complementary。主要問題有三：(1) defense 與 enemy-in-hand 兩條標為 logical，但條目自己的說明已顯示許可不等於要求、典範敘事不等於規範，且對象不同，應降為 contextual/interpretive；(2) 「不殺投降者」的 same_norm 把儒家列入，但荀子條目只有不殺老弱、不屠城；(3) summary 與例外差異漏掉儒家與墨家的例外，cannot_claim 缺少若干限制（基督教例外來自後世教理、印度教條文不代表整體、少筆數傳統不具代表性）。另有數個分群把強度或規範型態不同的條目併在一起（22、02、16），一個群標籤帶評價詞（18）。",
+ "issues": [
+  {
+   "where": "conflicts[conf.life.killing_humans.defense]",
+   "severity": "major",
+   "problem_zh": "type 標為 logical，但本條自己的 conditions_zh 已承認：摩奴、出埃及記是「許可」，不要求殺人，不殺即可同時符合兩邊，只是評價矛盾；唯一接近邏輯對立的是《誡命書》「必須殺死追逼者」，但該條針對以色列子民，佛教條目針對比丘、優婆塞與菩薩，對象與條件不同（resolution_zh 也寫了）。此外佛教條目都沒有談到「為救他人而殺」，「要求殺」與「禁止殺」的直接對立缺少佛教方面的正面主張，只是律文沒有寫防衛例外（語料沈默）。",
+   "suggestion_zh": "主型改為 contextual（對象不同），logical 只留作 alternative_types 並限於《誡命書》對佛教戒的假設性對照；在說明中講明佛教條目未處理救他人的情形，把「沒有防衛例外」標成語料沈默而非主張。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.enemy-in-hand]",
+   "severity": "major",
+   "problem_zh": "type 標為 logical，但雙方對象與文體不同：《維杜羅訓言》是對君王的處世與政治勸告（理由是自身安全），長生王子是律中的典範敘事，並非規範性禁令；沒有佛教條目說「掌握中的仇敵不可殺」，只是敘事中王子選擇不殺。resolution_zh 自己也承認文體不同。把敘事結局與勸告當成「要求」與「禁止」相對，屬過度判為邏輯衝突。",
+   "suggestion_zh": "改為 contextual 或 interpretive，說明一方是君王謀略勸告、一方是敘事典範，且 Vidura 內部另有求庇護者不可殺；logical 只留作備選並註明需把典範敘事讀成規範。"
+  },
+  {
+   "where": "comparison.agreements[戰鬥中不殺投降、棄械者]",
+   "severity": "major",
+   "problem_zh": "same_norm 列入儒家，但所引儒家主張（clm.xunzi.15.16.c「不殺老人和弱者」、15.16.k「不屠城」）談的是老弱與屠城，沒有說不殺投降、放下武器、宣認歸順者；statement 的規範（不殺降者）與儒家證據不符，「同一規範」不成立。四個傳統其實是兩種規範：不殺降/棄械（阿帕斯坦巴、伊斯蘭、感應篇）與不殺老弱/不屠城（荀子）。",
+   "suggestion_zh": "把儒家移出此條，或改成 overlapping 並明寫兩個子規範；另立「不殺老弱、不屠城」一條，列荀子與胡拜卜（對敵方孩童）。"
+  },
+  {
+   "where": "comparison.agreements[出家者或神職人員不親手殺人]",
+   "severity": "minor",
+   "problem_zh": "statement 稱出家者「即使在一般信眾可以參與的情形（如司法處死）也不親手殺人」，但上座部與《四分律》條目並沒有說在家人可以參與司法處死（AN 5.178 只是把國王處罰當作既有事實，execution-kamma 條自己把行刑寫成招致惡報）。比丘戒是一般殺人禁令與教唆禁令的一部分，阿奎那是對神職身分的特別限制，範圍與理由不同，overlapping 只在「出家/神職人員不得促成處死」一點成立。",
+   "suggestion_zh": "刪去「一般信眾可以參與」的前提，改寫成「兩者都有出家/神職人員不得促成處死的規定，但佛教屬一般禁令，阿奎那屬神職身分限制」。"
+  },
+  {
+   "where": "comparison.agreements[殺害先知、義人、聖者]",
+   "severity": "minor",
+   "problem_zh": "把先知、義人、殉道者（猶太教、基督教、伊斯蘭）與阿羅漢、辟支佛（上座部）併為「特別嚴重」：上座部是依被害者修證身分的無間業類別，一神教是以神所差遣者或義人為被害者的譴責，被害者範疇與罪責機制不同；cluster 09 同樣併群（41 筆），cluster 13 又重複收入阿羅漢。",
+   "suggestion_zh": "在 statement 與 cluster 09 的 note 標明佛教條目屬「依被害者身分加重」，或把阿羅漢/辟支佛移到 cluster 13，cluster 09 保留先知/義人/殉道者。"
+  },
+  {
+   "where": "comparison.summary_zh / differences[exceptions] / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "summary 與 differences 說有例外的傳統是猶太教、伊斯蘭、婆羅門法典與天主教/改革宗，漏掉儒家（弒君、弒父者「殺無赦」，殺人越貨者不待教而誅）與墨家（「殺盜非殺人」以定義排除）；cannot_claim 雖寫「不能說儒家反對死刑」，卻與 summary 的例外名單不一致。另外，基督教被歸入「有例外」只依阿奎那、特倫托等後世教理，新約條目本身不談例外（position 已寫，summary 未提）。",
+   "suggestion_zh": "summary 與 exceptions 補上儒家、墨家，並註明基督教的例外來自教理書而非新約條目；cannot_claim 第一條同步補上。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條應有的限制：(1) 不能把《薄伽梵歌》或摩奴的作戰/自衛條文讀成印度教整體贊成戰爭殺人（同一部《歌》第一章不殺）；(2) 不能把阿奎那、特倫托的例外說成整個基督教的立場（新約條目只有無條件禁令）；(3) 耆那教、道教、道家、錫克教、法家筆數很少（9、8、2、2、1），summary 首句「十三個傳統都把殺人…列為禁止或譴責」對只有 1-2 筆者過強；(4) 不能說上座部「不談死刑」或「反對死刑」，只有業報敘事與 AN 5.178 的陳述。",
+   "suggestion_zh": "補上述幾條，並把 summary 首句改成「所收各傳統的條目都含有禁止或譴責殺人（至少殺無辜）的主張，但筆數懸殊（上座部 307 筆，法家 1 筆）」。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.22]",
+   "severity": "minor",
+   "problem_zh": "「戰鬥中或對敵人殺戮：命令、許可、無過或讚許」把命令（《薄伽梵歌》11、古蘭經）、許可（喬達摩、誡命書）、無過（法典）與讚許（詩篇137、士師記5 的稱頌）併在一起，強度與規範型態不同，且 praise 類是敘事或詩歌，不是規範。",
+   "suggestion_zh": "拆成「戰鬥殺敵被命令」「戰鬥殺敵許可/無過」「對敵人殺戮被讚許（詩歌、敘事）」，或至少用 variant/peripheral 與 note_zh 標示強度差。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.02]",
+   "severity": "minor",
+   "problem_zh": "把「依正當權理」（古蘭經 bi-l-ḥaqq，具體內容語料未界定）、公共司法、合法戰爭與必要防衛等不同例外併成一群；讀者可能以為古蘭經的 ḥaqq 就是司法、戰爭與防衛。",
+   "suggestion_zh": "在 norm_zh 或 note_zh 說明古蘭經/聖訓條目只說「正當權理」，戰爭、防衛的例外來自天主教教理書；或分成「概括保留」與「列舉例外」兩群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.16]",
+   "severity": "minor",
+   "problem_zh": "同一群把「勸阻為私怨殺人」「受害者不報復、雙方互饒性命」與「殺人之親會招致對方殺己之親」併為「不以殺人報私仇」，後者是宣稱的後果，不是要求，規範型態也不同。",
+   "suggestion_zh": "把「報復招致報復」的後果性條目移到 peripheral 並加註，或另立後果群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.18]",
+   "severity": "minor",
+   "problem_zh": "label_zh「暴君與掌權者濫殺、滅族受譴責」使用「暴君」「濫殺」這類評價詞，由整理者的聲音給出；群內條目（如 1 Maccabees 2:27、Esther 7/9 的敘事）是否皆為譴責君王殺人也需逐筆確認，部分是被害者或反抗者方的敘事。",
+   "suggestion_zh": "label 改為中性，如「君王、官長或軍隊殺人、滅族被譴責或受神罰」，並檢查是否混入方向相反的條目。"
+  },
+  {
+   "where": "comparison.agreements[同一規範不同理由：殺無辜]",
+   "severity": "minor",
+   "problem_zh": "statement 稱五傳統「理由不同」，列出猶太教、基督教（阿奎那）、墨家、儒家四種理由，道教沒有交代理由（所引 ganying.31.a「枉殺…交換刀兵而相互殺戮」是報應式後果，不是理由）；基督教理由在此寫「人由上帝所造的本性」，在 differences[reasons] 寫「人是神的形像」，兩處不一致。",
+   "suggestion_zh": "說明道教條目的依據或從該條移除；統一基督教理由的描述，並分開「理由」與「後果」。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.destroy-city]",
+   "severity": "minor",
+   "problem_zh": "把申命記 13「毀滅背教之城」與路加 9 門徒想以天火毀滅不接待耶穌的村莊並置為 contextual 衝突，但路加是門徒的提議被責備，並未回應申命記，且一為經查證的背教、一為不接待；conditions_zh 自己也說條件不同。這比較像整理者搭出的對照，而非語料中的衝突。",
+   "suggestion_zh": "降為 no_conflict 或刪除，或明確標示為「整理者提出的對照，語料中沒有互相回應」。"
+  },
+  {
+   "where": "conflicts[missing]",
+   "severity": "minor",
+   "problem_zh": "可能漏掉的衝突/差異：(1) 基督教內部：新約條目的無條件「不可殺人」與阿奎那、特倫托、西敏的例外（intra_tradition）；(2) 墨家「殺盜非殺人」以定義排除盜賊，與佛教/耆那教「殺生涵蓋一切有情」及猶太教、基督教「殺人者償命」的對照；(3) 佛教（殺生涵蓋一切有情）與一神教（以人為對象）的受保護範圍差異，只在 differences 提過，未立 translation_granularity 型條目。",
+   "suggestion_zh": "視需要補 1-2 條 intra_tradition 與 translation_granularity 型條目，並註明不是邏輯衝突。"
+  }
+ ]
+}

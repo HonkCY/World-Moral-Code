@@ -168,3 +168,33 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Fix: `codex/usage.sh` spawned one python per session log on every call (120 workers → load 42, workers starved);
   now one grep pass plus a 20 s cache (work/phase3/codex_usage_cache.log). At 120 parallel jobs Codex burns ≈ 3 %/min,
   ≈ 0.11 % per verification; stop launching ≈ 6 % before the target, in-flight jobs add that much.
+
+## 2026-12-10/11 Claude burn + reset ticket (29 % → 96 %, ticket reset 23:45 → 0 % → 96 %; week still resets 12/11 08:00)
+
+- The 12 missing works are in: Codex extracted (`codex_extract` via `extract_one.sh`, 80 parallel, ≈ 0.15 % Codex per batch,
+  Codex weekly 3 → ≈ 50 %); Sonnet screened quran, riyad-salihin and the rest of zhuangzi first (53 screen batches, 2.5 min).
+  Claude verified + revised all 292 batches (0 failures) and merged them: quran 44 batches / 3,013 claims, riyad-salihin 74 /
+  2,414, zhuangzi 124 / 1,703, nawawi40 142, rehat-maryada 280, japji 63, sukhmani 356, acaranga 706, sutrakritanga 661,
+  uttaradhyayana 715, kalpa-samacari 53, enchiridion 112.
+- `make_batches.py`: `ALPHA_SOURCE = {"riyad-salihin"}` — its zh-Hans translation made it count as CJK (one hadith per batch,
+  185 batches); with the alphabetic budget it is 74. Zhuangzi's second part was appended (b042–b124) without rebuilding b001–b041
+  (scratchpad `mb_append.py` logic: exclude segments already batched, continue the numbering, append to the manifest).
+- `cekb/check3.py`: after a merge, every interpretation of an already merged batch was reported as "already exists in the
+  knowledge base" (merged p3 records carry no `_batch`); a merged p3 interpretation whose segments lie inside the batch is now
+  treated as the batch's own. This had made 12 Confucian second-round revisions report FAIL although they were fine.
+- Second review round now covers the corpus: of 2,145 batches, 2,083 have a second revision (`<b>.x.resolutions.json`),
+  40 had no findings in the second check, 4 were clean in round 1, 18 remain (work/phase3/xrevise_todo.json: westminster-lc/sc,
+  wisdom, yoga-sutra, zechariah, zephaniah — findings in runs/phase3/xverify). Second checks: Codex xverify for 1,062 batches,
+  Sonnet verify2 (runs/phase3/verify2) for the 570 never cross-verified + the 292 new ones (xverify_todo.json removed).
+  Costs (Claude weekly %): Sonnet verify2 ≈ 0.025, Opus revise2 ≈ 0.05, first verify ≈ 0.033, first revise ≈ 0.05 per batch;
+  ≈ 35–50 %/h with 50–80 agents.
+- Per-concept analysis pilot (`workflows/analyze.js`) on consumption.alcohol, speech.lying, life.killing_humans,
+  life.killing_animals, family.filial_piety: 0 failures, 180 clusters, 5 comparisons, 76 typed conflicts, ≈ 0.4–0.5 % per
+  concept (analyze + Sonnet check + revise). Merged with `merge_analysis.py`.
+- Finding from the pilot: concept tagging is incomplete across concepts — e.g. Quran 4:43 (no prayer while intoxicated) is tagged
+  only worship.prayer, the hadith on the drinking penalty only justice.punishment, so consumption.alcohol has 3 Islamic claims.
+  Before the full analysis run, add a concept-tag completion pass (secondary concepts per claim), then rerun the pilot concepts.
+- TODO (unchanged): merge.py does not yet record second-round verdicts in provenance.verification.
+- The pilot analyses predate tonight's second-round revisions (claims added/renamed/retagged), so `merge_analysis.py` now
+  rejects them (unclustered new claims, unknown ids); data/analysis is empty again. Raw pilot outputs stay in
+  runs/phase3/analysis/. Rerun the pilot (≈ 2.5 %) after the concept-tag pass.

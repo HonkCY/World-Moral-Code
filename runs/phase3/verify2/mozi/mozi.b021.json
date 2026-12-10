@@ -1,0 +1,109 @@
+{
+ "batch_id": "mozi.b021",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b021.json",
+ "summary_zh": "整體忠實，引文與理由、後果大致對應原文，沒有發現捏造。主要問題在立場標註：mozi.25.11.e 把「節喪」標成 death.mourning require，方向相反；另有幾筆立場偏強或概念不貼切。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.25.08.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.25.08.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.25.09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文只說「厚葬久喪果非聖王之道」，是對聖王之道的判斷，並未直接譴責；condemn 比原文強。主張類型為 other 而立場為 condemn 也不一致。",
+     "suggestion_zh": "改為 discourage，或保留 condemn 但在 known_issues_zh 說明其由「非聖王之道」推得。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "第一條理由前半「墨子以三王葬例反駁……」是對論證結構的描述，不是理由本身。",
+     "suggestion_zh": "只寫堯、舜、禹的葬法簡約。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.25.10.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.duty_vs_consequence 的 require 是把墨子「依實效判斷」的方法當成被要求的行為，與原文「為人謀者不可不勸」（勸行該方案）不是同一件事；方案本身的概念（death.funeral／death.mourning）沒有出現。",
+     "suggestion_zh": "stances 可改為 death.funeral／death.mourning 加條件式 recommend，並在 known_issues_zh 註明為條件式；或保留 meta 概念但改用更貼切的立場。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.25.10.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.admonish 的定義是規勸指正他人改過；「不可不沮」是對厚葬方案的勸阻，不太相符。修訂者在 10.a 以「不合邊界」刪去同一概念，這裡卻保留，前後不一致。",
+     "suggestion_zh": "移除 speech.admonish，或改為 death.funeral／death.mourning 的 discourage。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.25.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "這段是舉食長子、棄大母等例子並反問「豈實仁義之道哉」，內容是被引的反例與反問，不是為何不能以習俗斷定仁義的獨立理由；kind 標 analogy 不精確。",
+     "suggestion_zh": "kind 改 exemplar 或 rhetorical_question，並刪去「雖被……仍反問」的重述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.25.11.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.25.11.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "「哭往哭來」在葬法中是描述送葬往返時的哭泣（譯文為 may be weeping），並非要求守喪；death.mourning require 說得過強。",
+     "suggestion_zh": "改為 permit，或僅保留 work.livelihood require 並在 principle 註明哭泣是被容許的。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.25.11.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.25.11.e",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "墨子主張的是「節喪」，即節制喪事；death.mourning require 在概念清單的意義是「必須守喪」，方向與原文相反，讀者會以為墨子要求守喪。",
+     "suggestion_zh": "改標 death.funeral require（節葬），或使用 proposed 概念「節葬／節喪」；不要在 death.mourning 上標 require。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

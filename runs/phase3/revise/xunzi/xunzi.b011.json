@@ -43,6 +43,21 @@
    "quote": "養生爲己至道，謂莊生之徒。民德，言不知禮義也。",
    "reading_label_zh": "楊注：以養生為至道指莊生之徒；民德＝不知禮義",
    "summary_zh": "楊倞把「以養生爲己至道」指為莊周一派，並以「不知禮義」解釋「民德」。"
+  },
+  {
+   "id": "int.xunzi.08.05.yang-liang.2",
+   "segment_ids": [
+    "xunzi.08.05"
+   ],
+   "interpreter": "yang-liang",
+   "layer": "tradition_commentary",
+   "location": {
+    "kind": "segment_commentary",
+    "segment_id": "xunzi.08.05"
+   },
+   "quote": "猒，足也。亂生於不足，故知足然後能長久也。",
+   "reading_label_zh": "楊注：猒＝足；亂生於不足，知足然後能長久",
+   "summary_zh": "楊倞把「猒猒兮其能長久也」的「猒」解為足，並補出因果：亂由不足而生，所以知足才能長久。"
   }
  ],
  "claims": [
@@ -165,7 +180,7 @@
      "statement_zh": "〔不論出身，〕人都能經由學而成為士、君子乃至聖人：原本混同於路人者也能與堯、禹並列，沒有誰能禁止。",
      "support": {
       "status": "interpretive",
-      "layer": "primary_text",
+      "layer": "curator",
       "evidence": [
        {
         "segment_id": "xunzi.08.04",
@@ -178,7 +193,7 @@
         "quote": "混然涂之人也，俄而竝乎堯、禹"
        }
       ],
-      "note_zh": "原文以第一人稱說；推及任何人是整理者的概括。"
+      "note_zh": "原文以第一人稱「我」設問，並舉「涂之人」為例；推及任何人是整理者的概括，故標 curator 層。"
      }
     }
    ],
@@ -224,8 +239,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：君子無爵而貴等描述移入原則，不列為後果。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：人性前提屬整理者概括，改標 curator 層。"
     }
    }
   },
@@ -646,8 +661,6 @@
    "segment_ids": [
     "xunzi.08.04"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "ideal_or_exhortation",
    "title_zh": "明主依德排定位次",
    "reading": {
@@ -656,7 +669,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "明主「譎德而序位」，〔依德行〕排定職位的次序，這是〔上下〕不亂的原因。",
+    "statement_zh": "明主「譎德而序位」，〔依德行〕排定職位的次序，這是〔名分〕不亂的原因。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -690,7 +703,7 @@
     {
      "outcome_type": "social_political",
      "direction": "if_followed",
-     "statement_zh": "上面名分不亂、下面能力不窮，是治辯（治理有序）的極致。",
+     "statement_zh": "明主依德序位，上面的名分就不亂；再加上忠臣確有能力才敢受職、下面的能力不窮，兩者合起來是治辯（治理有序）的極致。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -698,9 +711,15 @@
        {
         "segment_id": "xunzi.08.04",
         "role": "original",
+        "quote": "忠臣誠能然後敢受職，所以爲不窮也。"
+       },
+       {
+        "segment_id": "xunzi.08.04",
+        "role": "original",
         "quote": "分不亂於上，能不窮於下，治辯之極也。"
        }
-      ]
+      ],
+      "note_zh": "「能不窮於下」承「忠臣誠能然後敢受職」，不是明主序位單方面的結果。"
      }
     }
    ],
@@ -751,17 +770,19 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "xunzi.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "「譎」字義不明，取依德評定之讀；Dubs 的不同譯法寫入 known_issues_zh。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：治辯之極的後果註明也以忠臣量能受職為條件。"
     }
    }
   },
@@ -770,7 +791,7 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "claim_type": "value_ranking",
+   "claim_type": "virtue_or_character",
    "title_zh": "從俗為善、以財為寶，是「民德」",
    "reading": {
     "basis": "primary_text",
@@ -816,16 +837,12 @@
    ],
    "known_issues_zh": [
     "「以養生爲己至道」：本主張依本子「己」字讀作「自己的至道」；Dubs 譯 supporting one’s parents is to have already reached the right Way，似把「養生」解為奉養父母、「己」讀為「已」。楊倞注則指莊生之徒（見 clm.xunzi.08.05.b）。",
-    "本段依次列民德、勁士、篤厚君子、聖人，民德為最低一層是整理者依段落次序的推斷，原文未明說高下。"
+    "本段依次列民德、勁士、篤厚君子、聖人；民德較低是整理者依段落次序的推斷，原文未明說高下，故不作價值排序。"
    ],
    "stances": [
     {
-     "concept": "social.custom",
-     "stance": "rank"
-    },
-    {
-     "concept": "property.wealth_acquisition",
-     "stance": "rank"
+     "concept": "proposed:民德",
+     "stance": "define"
     }
    ],
    "population": {
@@ -843,6 +860,14 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "民德",
+     "domain": "self",
+     "definition_zh": "一般百姓所持的德行標準或價值取向（如以從俗為善、以財貨為寶），常與士、君子、聖人等人格層級並列。",
+     "why_zh": "荀子〈儒效〉界定何謂「民德」而未直接評價，楊倞注則貶為不知禮義；social.custom、property.* 只涵蓋其中個別項目，無法表達對這種德行標準本身的界定或評價。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -854,8 +879,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：原則刪去整理者補入的「最低一層」，改記於 known_issues_zh。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：原文只界定民德而未比較高下，改為 virtue_or_character；刪去 rank 與求財概念，改用提議概念「民德」。"
     }
    }
   },
@@ -864,7 +889,7 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "claim_type": "value_ranking",
+   "claim_type": "virtue_or_character",
    "title_zh": "楊倞：民德是不知禮義，養生指莊生之徒",
    "reading": {
     "basis": "interpretation",
@@ -916,16 +941,8 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "social.custom",
-     "stance": "rank"
-    },
-    {
-     "concept": "property.wealth_acquisition",
-     "stance": "rank"
-    },
-    {
-     "concept": "social.ritual_propriety",
-     "stance": "rank"
+     "concept": "proposed:民德",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -943,6 +960,14 @@
     "speaker_zh": "楊倞",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "民德",
+     "domain": "self",
+     "definition_zh": "一般百姓所持的德行標準或價值取向（如以從俗為善、以財貨為寶），常與士、君子、聖人等人格層級並列。",
+     "why_zh": "荀子〈儒效〉界定何謂「民德」而未直接評價，楊倞注則貶為不知禮義；social.custom、property.* 只涵蓋其中個別項目，無法表達對這種德行標準本身的界定或評價。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -954,8 +979,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：說話者改為楊倞、mode 改為 commentary；訓解移入原則；刪去無依據的 health.body_care。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：楊注「不知禮義」是貶評而非排序，改為 virtue_or_character 與 condemn；刪去求財等概念。"
     }
    }
   },
@@ -964,8 +989,6 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "勁士：行法至堅，不以私欲亂所聞",
    "reading": {
@@ -1010,10 +1033,6 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "self.exemplar",
-     "stance": "define"
-    },
-    {
      "concept": "mind.temperance",
      "stance": "praise"
     }
@@ -1033,17 +1052,19 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "xunzi.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "本段層級的第二級。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：此句只描述人格層級而未要人效法，依概念邊界刪去 self.exemplar define。"
     }
    }
   },
@@ -1052,8 +1073,6 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "篤厚君子：修正所聞以矯飾情性",
    "reading": {
@@ -1122,10 +1141,6 @@
    ],
    "stances": [
     {
-     "concept": "self.exemplar",
-     "stance": "define"
-    },
-    {
      "concept": "self.cultivation",
      "stance": "praise"
     },
@@ -1149,17 +1164,19 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "xunzi.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "本段層級的第三級；矯飾情性所含的人性前提標為整理者推論。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：此句只描述人格層級而未要人效法，依概念邊界刪去 self.exemplar define。"
     }
    }
   },
@@ -1168,8 +1185,6 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "聖人：修百王之法、應時變、安於禮",
    "reading": {
@@ -1214,10 +1229,6 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "self.exemplar",
-     "stance": "define"
-    },
-    {
      "concept": "social.ritual_propriety",
      "stance": "praise"
     },
@@ -1241,17 +1252,19 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "xunzi.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "本段層級的最高一級（第一種描述：能力）。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：此句只描述人格層級而未要人效法，依概念邊界刪去 self.exemplar define。"
     }
    }
   },
@@ -1260,8 +1273,6 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "聖人氣象：有理、敬己、樂人之臧",
    "reading": {
@@ -1270,7 +1281,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "井井然有條理，嚴嚴然能敬重自己，分分然有始有終，猒猒然能長久，樂樂然執守道而不危殆，炤炤然運用知識明澈，修修然依統類而行，綏綏然有文采，熙熙然樂於他人的善，隱隱然憂恐他人不當：這樣的人可以稱為聖人。",
+    "statement_zh": "井井然有條理，嚴嚴然能敬重自己，分分然有始有終，猒猒然能長久，樂樂然執守道而不危殆，炤炤然運用智慮明察，修修然依統類而行，綏綏然有文采，熙熙然樂於他人的善，隱隱然憂恐他人不當：這樣的人可以稱為聖人。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1302,17 +1313,19 @@
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
-   "alternatives": [],
+   "alternatives": [
+    "clm.xunzi.08.05.i"
+   ],
    "known_issues_zh": [
-    "疊字形容語（井井、嚴嚴、猒猒等）保留原字。楊倞注逐一訓解，並說「此已上皆論大儒之德也」；又以「亂生於不足，故知足然後能長久也」解「猒猒兮其能長久」。"
+    "疊字形容語（井井、嚴嚴、猒猒等）保留原字。楊倞注逐一訓解，並說「此已上皆論大儒之德也」；楊倞以「亂生於不足，故知足然後能長久也」解「猒猒兮其能長久」，另立注釋讀法 clm.xunzi.08.05.i。"
    ],
    "stances": [
     {
-     "concept": "self.exemplar",
-     "stance": "define"
+     "concept": "mind.joy",
+     "stance": "praise"
     },
     {
-     "concept": "mind.joy",
+     "concept": "knowledge.wisdom",
      "stance": "praise"
     }
    ],
@@ -1331,17 +1344,19 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "xunzi.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "與前一筆同為界定聖人，但內容是十種氣象，分立。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：刪去 self.exemplar define，改依「用知之明」加 knowledge.wisdom；「用知」改譯為運用智慮。"
     }
    }
   },
@@ -1350,8 +1365,6 @@
    "segment_ids": [
     "xunzi.08.05"
    ],
-   "tradition": "confucianism",
-   "system": "confucianism",
    "claim_type": "virtue_or_character",
    "title_zh": "聖人之道出於一：執神而固",
    "reading": {
@@ -1403,10 +1416,6 @@
    ],
    "stances": [
     {
-     "concept": "self.exemplar",
-     "stance": "define"
-    },
-    {
      "concept": "self.core_virtue",
      "stance": "define"
     }
@@ -1426,17 +1435,19 @@
     "speaker_zh": "荀子",
     "mode": "direct_teaching"
    },
+   "tradition": "confucianism",
+   "system": "confucianism",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
      "unit_id": "xunzi.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "accepted_as_is"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-19",
-     "notes_zh": "界定聖人之道的統一根據。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：此句只描述人格層級而未要人效法，依概念邊界刪去 self.exemplar define。"
     }
    }
   },
@@ -1474,7 +1485,7 @@
    },
    "justifications": [
     {
-     "kind": "cosmic_order",
+     "kind": "other",
      "statement_zh": "聖人是道的樞要（管）；天下之道以它為樞要，百王之道統一於它，天下之道全在於此。",
      "support": {
       "status": "explicit",
@@ -1490,7 +1501,8 @@
         "role": "original",
         "quote": "天下之道畢是矣。"
        }
-      ]
+      ],
+      "note_zh": "這裡的「道」是聖人、百王與典籍所歸之道，原文沒有談天道或宇宙秩序。"
      }
     }
    ],
@@ -1591,8 +1603,130 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：「是」改解為以聖人為樞要的道；刪去經典列舉的理由。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂：理由類型由 cosmic_order 改為 other。"
+    }
+   }
+  },
+  {
+   "id": "clm.xunzi.08.05.i",
+   "segment_ids": [
+    "xunzi.08.05"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "楊倞：知足然後能長久",
+   "reading": {
+    "basis": "interpretation",
+    "interpretation_ids": [
+     "int.xunzi.08.05.yang-liang.2"
+    ],
+    "community": "ic-yangliang",
+    "label_zh": "楊倞注"
+   },
+   "principle": {
+    "statement_zh": "依楊倞注，「猒猒兮其能長久也」的「猒」是足，指〔聖人〕知足。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.xunzi.08.05.yang-liang.2",
+       "quote": "猒，足也。"
+      },
+      {
+       "segment_id": "xunzi.08.05",
+       "role": "original",
+       "quote": "猒猒兮其能長久也"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "worldly_benefit",
+     "direction": "if_followed",
+     "statement_zh": "楊倞：知足，然後能長久。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.xunzi.08.05.yang-liang.2",
+        "quote": "故知足然後能長久也。"
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "worldly_harm",
+     "direction": "if_violated",
+     "statement_zh": "楊倞：亂由不足而生。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.xunzi.08.05.yang-liang.2",
+        "quote": "亂生於不足"
+       }
+      ],
+      "note_zh": "「不足」可指匱乏，也可指不知足；楊注以它與下句「知足」相對。"
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [
+    "clm.xunzi.08.05.f"
+   ],
+   "known_issues_zh": [
+    "原文「猒猒兮其能長久也」只描述聖人，沒有說出不足生亂的因果；這個因果是楊倞補的。"
+   ],
+   "stances": [
+    {
+     "concept": "mind.contentment",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "junzi"
+    ],
+    "zh": "聖人（楊注：此已上皆論大儒之德）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "楊倞",
+    "mode": "commentary"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "xunzi.b011",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依第二輪驗證補楊倞以知足解「猒猒」的注釋讀法。"
     }
    }
   }

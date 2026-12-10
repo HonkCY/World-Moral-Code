@@ -1,0 +1,132 @@
+{
+ "batch_id": "philemon.b001",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/philemon/philemon.b001.json",
+ "summary_zh": "修訂版整體忠實，沒有捏造理由或後果，原文引文與主張對得上，主張拆分合理。沒有 major 問題；剩下的多是立場方向偏強（17-22.b、17-22.e、08-16.b）、概念選擇或用語不一致（08-16.a、08-16.c、17-22.c）。段落篩選與覆蓋無明顯遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.philemon.01.04-07.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.philemon.01.04-07.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.philemon.01.04-07.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.philemon.01.08-16.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文字面談到「不再如奴隸(δοῦλον)而是親愛的弟兄」，但立場只放 relationships.benevolence（一般善意與愛），沒有反映奴隸身分這個直接對象；benevolence 對「如何看待奴隸」只是間接貼合。",
+     "suggestion_zh": "可加上 justice.slavery 或 social.hierarchy 的適當立場（known_issues 已聲明不斷定法律釋奴，立場方向需謹慎），或維持 benevolence 並在 known_issues 說明未選 justice.slavery 的原因。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.philemon.01.08-16.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope.conditions_zh",
+     "severity": "minor",
+     "problem_zh": "「在保羅為福音受囚禁時代收信者服事保羅」語意不通：原文 ἵνα ὑπὲρ σοῦ μοι διακονῇ 是阿尼西謀代替收信者服事保羅，不是收信者本人服事；「時代」也不是原文用語。",
+     "suggestion_zh": "改為「涉及讓阿尼西謀留在保羅身邊，代收信者在保羅為福音受囚禁期間服事他」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 與 known_issues 都說這是保羅陳述自己作法的目的、不推廣為通則，但立場用 meta.motivation recommend，讀起來像一般建議。",
+     "suggestion_zh": "若保留，宜在 known_issues 註明立場是依 ἵνα 子句的目的推出；或改為較描述性的處理。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.philemon.01.08-16.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope.conditions_zh",
+     "severity": "minor",
+     "problem_zh": "條件寫「保羅在基督裡有權命令」，concept_proposals 也寫「有權命令」，但原文是 παρρησίαν ἔχων ἐπιτάσσειν（有膽量／坦然），principle 譯為「膽量」，三處不一致，「有權」多說了一點。",
+     "suggestion_zh": "scope 與 definition_zh 改為「有膽量（παρρησία）命令」，或在 known_issues 說明 παρρησία 兼有坦然與權利之意。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "tags 標 adherents，但 zh 寫「保羅本人」，known_issues 也說不推廣到其他有權柄者，兩者矛盾。",
+     "suggestion_zh": "population.zh 保持，tags 考慮改為 null／空或另註；若不能，至少在 known_issues 說明對象僅限保羅。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "kind 用 emotion_sympathy 對應「為了愛」，愛的主體與方向原文未明（known_issues 已承認），歸為同情／情感略偏。",
+     "suggestion_zh": "可改為 other，或維持並註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.philemon.01.17-22.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.philemon.01.17-22.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "立場為 property.debt require，但這是保羅個人承諾代償（voluntary_commitment），known_issues 也聲明不是償債的一般規範；require 暗示對債務的普遍要求，方向偏強。另外 ἠδίκησεν（虧負）與 ὀφείλει（欠）更貼近 property.restitution，保羅的親筆承諾也可考慮 speech.promises。",
+     "suggestion_zh": "改用 property.restitution（或加 speech.promises），立場避免 require；若保留 property.debt，在 known_issues 說明僅為個人承擔。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.philemon.01.17-22.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「讓自己在主裡從他得益」中的「他」所指不清（可被讀成阿尼西謀）；原文是 σου（你），ὀναίμην 又是祈願式（願我得益），principle 把它寫成直接請求，語氣略強。",
+     "suggestion_zh": "改為「從你得益」或「從收信者得益」，並在 known_issues 註明 ὀναίμην 為祈願語氣。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "第7節同樣的 τὰ σπλάγχνα ἀναπέπαυται 在 04-07.a 用 relationships.benevolence praise，這裡卻另提 proposed 概念，且 why_zh 自己引第7節為相關，兩筆處理不一致。",
+     "suggestion_zh": "統一：兩處都用 benevolence，或兩處都用同一個 proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.philemon.01.17-22.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.philemon.01.17-22.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "第21節是保羅表達「有信心、確知」對方會多做，屬期待的陳述；立場用 recommend 偏強（4.1 第4類：只表達期待不宜升為建議），且 proposed 概念沿用了「做得更多」的 recommend 方向。",
+     "suggestion_zh": "立場改用 praise 或不加方向性強的 recommend，並在 known_issues 保留現有說明；或把 claim_type 改為較描述性的類型。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

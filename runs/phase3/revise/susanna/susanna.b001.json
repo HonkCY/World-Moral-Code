@@ -21,7 +21,7 @@
     "virtue_description",
     "exemplar_narrative"
    ],
-   "note_zh": "人物與審判背景為主；包含長老不法的評語、蘇撒納敬畏主及義父母依律法教導女兒的典範。"
+   "note_zh": "人物與審判背景為主；包含長老不法的評語、蘇撒納敬畏主，以及她的父母為義人並依律法教導女兒的典範。"
   },
   {
    "segment_id": "susanna.13.07-18",
@@ -57,9 +57,11 @@
    "kinds": [
     "dialogue",
     "praise_or_prayer",
-    "narrative"
+    "narrative",
+    "exemplar_narrative",
+    "consequence_story"
    ],
-   "note_zh": "抽取蘇撒納對偽證惡意的譴責；判決、祈禱蒙聽及達尼爾出場不另立規則。"
+   "note_zh": "抽取蘇撒納對偽證惡意的譴責，以及她向神呼求而蒙垂聽的敘事典範；判決與長老的證詞屬情節。"
   },
   {
    "segment_id": "susanna.13.47-58",
@@ -285,10 +287,28 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "蘇撒納說，若順從長老的要求做這事，對她就是死亡。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "susanna.13.19-27",
+        "role": "original",
+        "quote": "ἐάν τε γὰρ τοῦτο πράξω, θάνατός μοι ἐστίν·"
+       }
+      ],
+      "note_zh": "原文未說明是何種死亡（依律受刑或在神前的死亡），故用 other。"
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "蘇撒納自身",
-    "conditions_zh": "兩位長老要求與她發生性行為，並威脅若拒絕就指證她與青年在一起。蘇撒納說，若做這事，對她就是死亡；若不做，也逃不出長老之手。",
+    "conditions_zh": "兩位長老要求與她發生性行為，並威脅若拒絕就指證她與青年在一起。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -302,11 +322,6 @@
        "segment_id": "susanna.13.19-27",
        "role": "original",
        "quote": "Εἰ δὲ μὴ, καταμαρτυρήσομέν σου, ὅτι ἦν μετὰ σοῦ νεανίσκος, καὶ διὰ τοῦτο ἐξαπέστειλας τὰ κοράσια ἀπὸ σοῦ."
-      },
-      {
-       "segment_id": "susanna.13.19-27",
-       "role": "original",
-       "quote": "Καὶ ἀνεστέναξε Σωσάννα, καὶ εἶπε, στενά μοι πάντοθεν· ἐάν τε γὰρ τοῦτο πράξω, θάνατός μοι ἐστίν· ἐάν τε μὴ πράξω, οὐκ ἐκφεύξομαι τὰς χεῖρας ὑμῶν."
       }
      ]
     }
@@ -346,12 +361,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "susanna.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：以義務與結果的排序對應其寧不犯罪的選擇，兩難處境移入適用條件。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：把「做了就是死亡」移入 claimed_consequences；「不做也逃不出長老之手」已在原則中，不重複列為後果。"
     }
    }
   },
@@ -958,12 +973,23 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "第二位受訊問的長老；責備所說的行為以複數歸於兩位長老",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "susanna.13.47-58",
+       "role": "original",
+       "quote": "ἐκέλευσε προσαγαγεῖν τὸν ἕτερον, καὶ εἶπεν αὐτῷ,"
+      },
+      {
+       "segment_id": "susanna.13.47-58",
+       "role": "original",
+       "quote": "Οὕτως ἑποιεῖτε θυγατράσιν Ἰσραὴλ, καὶ ἐκεῖναι φοβούμεναι ὡμίλουν ὑμῖν·"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1002,12 +1028,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "susanna.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：避免把 ὡμίλουν 直接譯成「交合」，標記其語境讀法。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依 13:56–57 寫明受話者為第二位長老，責備以複數涉及兩位長老。"
     }
    }
   },
@@ -1447,12 +1473,18 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "第二位受訊問的長老",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "susanna.13.59-64",
+       "role": "original",
+       "quote": "Εἶπε δὲ αὐτῷ Δανιὴλ, ὀρθῶς ἔψευσαι καὶ σὺ εἰς τὴν σεαυτοῦ κεφαλὴν·"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1491,12 +1523,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "susanna.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：由原 a 拆出神罰宣告；「σε」指第二位長老，「ὑμᾶς」指兩位長老，非一般偽證的普遍刑罰。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：依 13:59 的「αὐτῷ」「καὶ σὺ」寫明受話者為第二位長老；ὑμᾶς 的說明保留在 known_issues_zh。"
     }
    }
   },
@@ -1587,7 +1619,7 @@
     "susanna.13.01-06"
    ],
    "claim_type": "virtue_or_character",
-   "title_zh": "義父母依律法教導女兒",
+   "title_zh": "父母為義人並依律法教女",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
@@ -1657,12 +1689,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "susanna.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：依「父母為義人」與教養行為並列的正面敘述讀為典範；不另推成凡教導律法者必為義人。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：標題避免「義父母」被讀成非親生的義親。"
     }
    }
   },
@@ -1828,8 +1860,147 @@
      "notes_zh": "修訂：對行為的負面評價由 παράνομοι 與滿足觀美欲望的敘述合讀；不是所有揭面行為的禁令。"
     }
    }
+  },
+  {
+   "id": "clm.susanna.13.36-46.b",
+   "segment_ids": [
+    "susanna.13.36-46"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "蘇撒納向神呼求蒙垂聽",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "蘇撒納被判死後大聲向永恆的神呼求，申明自己無辜；敘事者記述主垂聽了她的聲音。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "susanna.13.36-46",
+       "role": "original",
+       "quote": "Ἀνεβόησε δὲ φωνῇ μεγάλῃ Σωσάννα, καὶ εἶπεν, ὁ Θεὸς ὁ αἰώνιος,"
+      },
+      {
+       "segment_id": "susanna.13.36-46",
+       "role": "original",
+       "quote": "Καὶ εἰσήκουσε Κύριος τῆς φωνῆς αὐτῆς."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_followed",
+     "statement_zh": "主垂聽了她的聲音；她被帶去處死時，神激發名叫達尼爾（Δανιήλ）的少年的聖靈，達尼爾隨即大聲宣告自己與這女子的血無涉。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "susanna.13.36-46",
+        "role": "original",
+        "quote": "Καὶ εἰσήκουσε Κύριος τῆς φωνῆς αὐτῆς."
+       },
+       {
+        "segment_id": "susanna.13.36-46",
+        "role": "original",
+        "quote": "Καὶ ἀπαγομένης αὐτῆς ἀπολέσθαι, ὁ Θεὸς ἐξήγειρε τὸ πνεῦμα τὸ ἅγιον παιδαρίου νεωτέρου ᾧ ὄνομα Δανιήλ."
+       },
+       {
+        "segment_id": "susanna.13.36-46",
+        "role": "original",
+        "quote": "Καὶ ἐβόησε φωνῇ μεγάλῃ, ἀθῶος ἐγὼ ἀπὸ τοῦ αἵματος ταύτης."
+       }
+      ],
+      "note_zh": "神在本案中的回應，不歸為賞報或一般的現世利益，故用 other。"
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": "她已被會眾判處死亡，正被帶去處死。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "susanna.13.36-46",
+       "role": "original",
+       "quote": "καὶ κατέκριναν αὐτὴν ἀποθανεῖν."
+      },
+      {
+       "segment_id": "susanna.13.36-46",
+       "role": "original",
+       "quote": "Καὶ ἀπαγομένης αὐτῆς ἀπολέσθαι,"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [
+    {
+     "kind": "theological",
+     "statement_zh": "神是永恆的，知道隱密的事，在萬事發生之前就知道一切。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "susanna.13.36-46",
+        "role": "original",
+        "quote": "ὁ Θεὸς ὁ αἰώνιος, ὁ τῶν κρυπτῶν γνώστης, ὁ εἰδὼς τὰ πάντα πρὶν γενέσεως αὐτῶν,"
+       }
+      ]
+     }
+    }
+   ],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "依敘事把祈禱蒙聽讀為典範；本節沒有祈禱的命令，也不保證祈禱必能免死。"
+   ],
+   "stances": [
+    {
+     "concept": "worship.prayer",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "蘇撒納"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "敘事者",
+    "mode": "narrative_example"
+   },
+   "tradition": "christianity",
+   "system": "christianity",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "susanna.b001",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：補入 13:42–46 祈禱蒙聽的敘事典範，限於本案。"
+    }
+   }
   }
  ],
  "notes_zh": "依希臘原文抽取；敘事中的道德評價與人物發言保留其個案範圍，不將情節動作改寫為普遍命令。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

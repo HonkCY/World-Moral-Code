@@ -1,0 +1,23 @@
+{
+ "batch_id": "xunzi.b035",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "findings": "runs/phase3/xverify/xunzi/xunzi.b035.json",
+ "resolutions": [
+  {"claim_id": "clm.xunzi.21.03.a", "issue": 0, "action": "fixed", "note_zh": "原文只作「紂縣於赤旆」，「頭」來自楊注所引《史記》；後果改為「紂被懸於赤旆」，懸首之說寫進 known_issues_zh。"},
+  {"claim_id": "clm.xunzi.21.04.b", "issue": 0, "action": "fixed", "note_zh": "成立：relationships.loyalty 標 condemn 會讀成譴責忠誠。改為 proposed:背叛 condemn（附概念提案），known_issues_zh 同步改寫。"},
+  {"claim_id": "clm.xunzi.21.04.c", "issue": 0, "action": "fixed", "note_zh": "本筆核心是「知賢之為明，輔賢之謂能」的界定，依抽取規範第 4 節改為 virtue_or_character；「勉之彊之，其福必長」是同一句傳文的收束，不另拆一筆。"},
+  {"claim_id": "clm.xunzi.21.05.a", "issue": 0, "action": "fixed", "note_zh": "成立：原文批評片面之知，不是譴責智慧。刪去 knowledge.wisdom condemn，只留 proposed:解蔽 condemn，並刪去 known_issues_zh 中相應的說明。"},
+  {"claim_id": "clm.xunzi.21.05.a", "issue": 1, "action": "fixed", "note_zh": "population.zh 改為「曲知之人；文中所評諸子」；「賓孟」楊注讀為周景王佞臣、Dubs 譯為遊士，讀法不定，寫進 known_issues_zh。"},
+  {"claim_id": "clm.xunzi.21.06.a", "issue": 0, "action": "fixed", "note_zh": "「無欲、無惡……」轉述為「不偏於……」是依上段的解讀；principle.support 改為 interpretive（仍為 primary_text 層），補上 xunzi.21.02 原文作證據並加說明。"}
+ ],
+ "missing": [
+  {"segment_id": "xunzi.21.02", "action": "added", "claim_id": "clm.xunzi.21.02.a", "note_zh": "本段把十種致蔽之由評為「心術之公患」，是對心術缺失的負面評價；依規範第 3 節第 5 條，不同段的同一教導各段各抽一筆。十項由「凡萬物異則莫不相為蔽」總括，合為一筆，不拆成十條。"},
+  {"segment_id": "xunzi.21.01", "action": "added", "claim_id": "clm.xunzi.21.01.c", "note_zh": "楊注「治世用禮義則自復經常之正道」把原文未說明的「經」具體化為以禮義復正道，改變了規範內容（與 21.07 的「道謂禮義」同類）。新建詮釋紀錄 int.xunzi.21.01.yang-liang.1 與注釋讀法主張，與 clm.xunzi.21.01.b 以 alternatives 互連；21.01.b 的 known_issues_zh 同步改寫。第一輪只把這個讀法寫進 known_issues_zh，沒有明說不另立主張的理由，故不算重開已決事項。"}
+ ],
+ "screening": [
+  {"segment_id": "xunzi.21.02", "action": "fixed", "note_zh": "改為 yes，kinds 為 argument、title_or_list，並補抽 clm.xunzi.21.02.a。"}
+ ],
+ "removed_claims": [],
+ "check_note_zh": "check-batch 只剩一個錯誤：int.xunzi.21.07.yang-liang.1「interpretation id already exists in the knowledge base」。這筆詮釋紀錄來自 r1 底本（未改動），r1 已併入 data/interpretations/p3-xunzi.json，內容相同。cekb/check3.py 第 189 行對詮釋紀錄用 _batch 判斷是否同批，但程式沒有任何地方設定 _batch，所以已併入知識庫的批次只要含詮釋紀錄，重新檢查都會報這個錯（底本 r1 本身也一樣，xunzi.b020 亦同）。本補丁新增或修改的部分沒有錯誤或警告。"
+}

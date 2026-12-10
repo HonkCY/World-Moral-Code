@@ -77,12 +77,13 @@
   },
   {
    "segment_id": "pli-att.an1.219-234.p07",
-   "normative": "no",
+   "normative": "partial",
    "kinds": [
     "narrative",
-    "dialogue"
+    "dialogue",
+    "argument"
    ],
-   "note_zh": "魚腹獲兒、兩家撫育及繼承裁決均屬特定傳記事件；河浴保健是人物的信念。"
+   "note_zh": "主要是跋拘羅出生的傳記。國王令收養者撫育嬰兒、並附理由裁定兩家同為其母家與繼承對象，屬規範性內容，但注釋未把這些個案命令當作教導或典範，不抽主張；河浴保健是人物的信念。"
   },
   {
    "segment_id": "pli-att.an1.219-234.p08",
@@ -1335,7 +1336,24 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "supernatural_reward",
+     "direction": "if_followed",
+     "statement_zh": "佛陀對難陀表示：他修沙門法，若死時仍有再結生（sappaṭisandhikā kālakiriyā），佛陀擔保他得到那些天女。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.an1.219-234.p09",
+        "role": "original",
+        "quote": "Sace te sappaṭisandhikā kālakiriyā bhavissati, ahaṃ etāsaṃ paṭilābhatthāya pāṭibhogoti."
+       }
+      ]
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "難陀（Nanda）",
     "conditions_zh": "難陀見到天女並要求佛陀作擔保後",
@@ -1357,7 +1375,7 @@
    "alternatives": [],
    "known_issues_zh": [
     "難陀先以佛陀願作擔保為自己修沙門法的條件，佛陀隨後勸他安心修習；此為個別引導，不是所有修行人的承諾。",
-    "敘事中的擔保是「Sace te sappaṭisandhikā kālakiriyā bhavissati, ahaṃ etāsaṃ paṭilābhatthāya pāṭibhogoti.」：若難陀死亡時仍有再結生，佛陀為其得到那些天女作擔保。保留為此個別對話的背景，不列作修沙門法的一般後果。"
+    "天女的擔保只對難陀個人，且附有「死時仍有再結生」的條件；列為本筆的後果，不推成修沙門法的一般果報。"
    ],
    "stances": [
     {
@@ -1395,12 +1413,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-an.b013",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：將個別天女擔保移入敘事說明，原則改為個別建議並校正說話者。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：把佛陀附條件的天女擔保列入 claimed_consequences，保留只對難陀個人的範圍與條件。"
     }
    }
   },
@@ -2103,7 +2121,7 @@
    ],
    "stances": [
     {
-     "concept": "monastic.laity_relations",
+     "concept": "proposed:引見來訪者",
      "stance": "require"
     }
    ],
@@ -2122,6 +2140,14 @@
     "speaker_zh": "阿難（Ānanda，依注釋敘述）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "引見來訪者",
+     "domain": "monastic",
+     "definition_zh": "侍者或弟子讓前來求見佛陀或導師的人得以會見的安排與職責。",
+     "why_zh": "原文 tiroraṭṭhā tirojanapadā … āgataṃ parisaṃ 只說遠方來見佛陀的人群，未限定為在家眾；monastic.laity_relations 會加入原文沒有的身分限制，清單中也沒有涵蓋引見來訪者的概念。"
+    }
+   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -2129,12 +2155,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-an.b013",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：依八願原文補入此項個別任職條件及其理由，與其餘條件分列。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：來眾未限定為在家人，立場概念由 monastic.laity_relations 改為 proposed:引見來訪者。"
     }
    }
   },
@@ -2496,8 +2522,316 @@
      "notes_zh": "修訂：補入對迦葉消除眾人疑慮的個別指示及其理由。"
     }
    }
+  },
+  {
+   "id": "clm.pli-att.an1.219-234.p02.c",
+   "segment_ids": [
+    "pli-att.an1.219-234.p02"
+   ],
+   "claim_type": "action_obligation",
+   "title_zh": "王子囑家人臣屬續供僧眾",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "須曼那王子（Sumana）在入雨安居那天召集妻兒與臣屬，要他們在這三個月裡照同樣的方式，繼續布施供養十萬位漏盡者（khīṇāsava）。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.an1.219-234.p02",
+       "role": "original",
+       "quote": "attano puttadāre ca amacce ca pakkosāpetvā āha"
+      },
+      {
+       "segment_id": "pli-att.an1.219-234.p02",
+       "role": "original",
+       "quote": "tumhe khīṇāsavasatasahassassa imināva nīhārena temāsaṃ dānaṃ dadeyyāthā"
+      }
+     ]
+    }
+   },
+   "justifications": [
+    {
+     "kind": "other",
+     "statement_zh": "王子說，佛陀是從遠方來到他們這裡的。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.an1.219-234.p02",
+        "role": "original",
+        "quote": "satthā amhākaṃ santikaṃ dūratova āgato"
+       }
+      ]
+     }
+    }
+   ],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "須曼那王子的妻兒與臣屬（敘事中人物）",
+    "conditions_zh": "佛陀在此度雨安居的三個月，王子本人受持十戒期間",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.an1.219-234.p02",
+       "role": "original",
+       "quote": "So vassūpanāyikādivase dānaṃ datvā"
+      },
+      {
+       "segment_id": "pli-att.an1.219-234.p02",
+       "role": "original",
+       "quote": "dasa sīlāni samādiyitvā idheva vasissāmi"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是王子在個別敘事中對自家人的安排，不推成在家人的一般義務。",
+    "原文把「佛陀遠道而來」與「諸佛重法、不著眼於物供」一起放在「因此」（tasmā）之前，帶出王子自己受戒（clm.pli-att.an1.219-234.p02.b）與家人續施兩項安排；把前者對應到續施是整理者的讀法。"
+   ],
+   "stances": [
+    {
+     "concept": "generosity.supporting_religious",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "laity"
+    ],
+    "zh": "須曼那王子的妻兒與臣屬"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "須曼那王子（Sumana，敘事中人物）",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-an.b013",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補入王子對家人臣屬的續施指示，與 p02.b 王子本人的受戒承諾分列（對象與行為不同）。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.an1.219-234.p04.b",
+   "segment_ids": [
+    "pli-att.an1.219-234.p04"
+   ],
+   "claim_type": "voluntary_commitment",
+   "title_zh": "三王子侍佛期間自持十戒",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "三位王子（日後的三迦葉）認為，在照料佛陀的期間應做與此相稱的事；於是委派三位臣屬分別負責籌辦供養物資、掌管收支、為以佛陀為首的僧眾分送飲食，自己則受持十戒，三個月守護學處。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.an1.219-234.p04",
+       "role": "original",
+       "quote": "amhehi dasabalaṃ paṭijaggantehi anucchavikaṃ kātuṃ vaṭṭatī"
+      },
+      {
+       "segment_id": "pli-att.an1.219-234.p04",
+       "role": "original",
+       "quote": "ekaṃ amaccaṃ uppādakaṭṭhāne ṭhapetvā ekaṃ āyavayajānanakaṃ katvā ekaṃ buddhappamukhassa bhikkhusaṅghassa parivesakaṭṭhāne ṭhapetvā"
+      },
+      {
+       "segment_id": "pli-att.an1.219-234.p04",
+       "role": "original",
+       "quote": "attanā dasa sīlāni samādāya temāsaṃ sikkhāpadāni rakkhiṃsu"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "三位王子本人（敘事中人物）",
+    "conditions_zh": "向父王求得照料佛陀三個月的願之後，在這三個月中",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.an1.219-234.p04",
+       "role": "original",
+       "quote": "temāsaṃ dasabalaṃ paṭijaggissāmā"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是優樓頻螺迦葉（Uruvelakassapa）往昔事蹟中人物的自我勸策與實踐，與 clm.pli-att.an1.219-234.p02.b 須曼那王子的受戒承諾相近；不推成在家人的一般義務。",
+    "十戒細目本段未列，不自行補入。"
+   ],
+   "stances": [
+    {
+     "concept": "worship.vows",
+     "stance": "recommend"
+    },
+    {
+     "concept": "generosity.supporting_religious",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "laity"
+    ],
+    "zh": "三位王子"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "三位王子（敘事中人物的心念，依注釋敘述）",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-an.b013",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補入三王子以「應做相稱之事」自勉而委派供養、自持十戒的個案。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.an1.219-234.p09.d",
+   "segment_ids": [
+    "pli-att.an1.219-234.p09"
+   ],
+   "claim_type": "action_obligation",
+   "title_zh": "佛陀令比丘教誡比丘尼",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "注釋記述：當時佛陀說，比丘們應當教誡比丘尼（bhikkhū bhikkhuniyo ovadantu）。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.an1.219-234.p09",
+       "role": "original",
+       "quote": "Tena samayena satthā ‘‘bhikkhū bhikkhuniyo ovadantū’’ti āha."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "比丘（注釋所述當時的比丘們）",
+    "conditions_zh": "下文「輪到自己時」顯示比丘們依次輪流前往；輪值的細節未述",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.an1.219-234.p09",
+       "role": "original",
+       "quote": "Thero attano vāre sampatte"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "本段只記這句指示與依次輪值的事實，未說明輪值程序、教誡內容或違反時的罪名，不自行補入律典的教誡比丘尼規定。",
+    "佛陀要求難陀迦本人輪值時親往、不派人代替的個別命令另見 clm.pli-att.an1.219-234.p09.a。"
+   ],
+   "stances": [
+    {
+     "concept": "monastic.nuns",
+     "stance": "require"
+    },
+    {
+     "concept": "knowledge.teaching",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "bhikkhus"
+    ],
+    "zh": "比丘（bhikkhū）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "佛陀（依注釋敘述）",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-an.b013",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補入佛陀對比丘的一般教誡指示，與 p09.a 對難陀迦本人的命令分列。"
+    }
+   }
   }
  ],
  "notes_zh": "依巴利原文抽取；傳記中的教導限於原敘事對象，不據此建立普遍戒條。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

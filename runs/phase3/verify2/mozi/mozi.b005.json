@@ -1,0 +1,132 @@
+{
+ "batch_id": "mozi.b005",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b005.json",
+ "summary_zh": "整體忠實，沒有捏造或方向錯誤；主要是小瑕疵：部分「後果」其實是理由或重述目的、一筆描述性陳述被標成勸勉、各筆之間有少量重複。另有尚賢事能的正面主張與得士後果未被抽出。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.08.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「賢良之士衆，則國家之治厚；寡則薄」說的是為何應衆賢（賢士多寡與治理厚薄的關係），並非做了某事會發生的結果；direction 為 unspecified 但放在後果欄，較像理由。",
+     "suggestion_zh": "改放 justifications（kind 如 utility／causal），或保留後果並在 known_issues 說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.08.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「國中良士可以因此增多」與 principle 開頭的目的（欲使賢士增多）和類比理由重複，屬重述主張本身，不是新增的後果。",
+     "suggestion_zh": "刪除此後果，或僅保留在 justifications 的類比中。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 recommendation，但 stance 用 require，二者強度不一致（原文「必將」「亦必且」較近要求，而 claim_type 較弱）。",
+     "suggestion_zh": "統一為 require 配 ideal_or_exhortation，或 recommend 配 recommendation。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.08.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "聖王宣告之後，原文以「上之所以使下者，一物也；下之所以事上者，一術也」與盜賊入門的譬喻、「上得要也」說明為何此政有效，這部分既不在理由也不在 known_issues。",
+     "suggestion_zh": "加入一筆 justification（機制或類比），或在 known_issues_zh 說明未收。"
+    },
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "claim_type 為 action_prohibition，但內容是聖王的施政宣告（不義者不予富貴親近），且強度未分級；較貼近 ideal_or_exhortation 或 other。",
+     "suggestion_zh": "改為 ideal_or_exhortation，或在 known_issues 說明何以用 prohibition。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.08.04.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.08.05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「以德就列」同時出現在本筆與 08.05.c 的原則與引文，內容有重複。",
+     "suggestion_zh": "本筆只保留舉能降無能與不分農工商，「以德就列」留在 c；或在 repeats／known_issues 註明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.08.05.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.08.05.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement_zh 為描述聖王做法（「聖王施政以德就列……」），沒有規範語氣，卻標 ideal_or_exhortation 與 recommend，與 a、b、e 的表述（〔為政者〕應……）不一致；「以德就列」又與 a 重複。",
+     "suggestion_zh": "改成〔為政者〕應依德定位次、依職事任官、依勞定賞、量功分祿，或改標描述性類型並說明聖王範例。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.08.05.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "justice.fairness 對應「舉公義，辟私怨」略偏寬；原文談的是用人時以公義取代私怨，且 known_issues 自己承認「公義」語義有歧。",
+     "suggestion_zh": "保留 governance.officials，justice.fairness 若無把握可刪或改 proposed。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "「舉公義，辟私怨，此若言之謂也」是引述成語或格言，mode 標 narrative_example 不貼切。",
+     "suggestion_zh": "改為 verse_maxim 或 argument。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.08.07.a",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.08.02",
+   "what_zh": "墨子指出王公大人未能「以尚賢事能為政」，等於正面主張為政應當尚賢事能；目前只抽出「衆賢」，尚賢事能作為為政方式的主張只在 known_issues 被排除。",
+   "quote": "是在王公大人爲政於國家者，不能以尚賢事能爲政也。"
+  },
+  {
+   "segment_id": "mozi.08.06",
+   "what_zh": "以堯舉舜、禹舉益、湯舉伊尹、文王舉閎夭泰顛為舉用賢士的典範，並宣稱得士則謀不困、名立功成；是尚賢的範例與後果，目前沒有任何主張涵蓋，08.06 標 partial 但零抽取。",
+   "quote": "故得士則謀不困，體不勞，名立而功成，美章而惡不生，則由得士也。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "mozi.08.06",
+   "problem_zh": "標為 partial 並說「沒有直接可抽取的勸勉主張」，但段末有得士後果與聖王舉賢範例，宜抽一筆（exemplar／後果）或在 note 明確說明為何不抽。"
+  }
+ ]
+}

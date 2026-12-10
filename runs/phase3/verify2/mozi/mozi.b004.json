@@ -1,0 +1,109 @@
+{
+ "batch_id": "mozi.b004",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b004.json",
+ "summary_zh": "整體忠實，原文引文與意思大致相符，節用各段的主張、後果與範圍正確。主要問題在 mozi.07.02 的 stance 方向（recommend 與原意相反）、06.06 漏列「儉節則昌，淫佚則亡」後果，以及 06.01.b 的層級偏強與和 .a 重複。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.06.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stances 含 governance.taxation condemn，但本筆 principle 只講宮室應節制，對重斂的責難已由 clm.mozi.06.01.b 承擔，重複。",
+     "suggestion_zh": "刪去 governance.taxation，改放 property.wealth_use 與 governance.ruler_virtue，或維持單一概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.06.02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.06.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.06.04.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.06.05.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.06.06.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "原文「儉節則昌，淫佚則亡」是本段最直接的後果句，卻未列入 claimed_consequences；只列了「夫婦節而天地和」「衣服節而肌膚和」。",
+     "suggestion_zh": "補一筆 if_followed「儉節則昌」與一筆 if_violated「淫佚則亡」，引原文逐字。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原則含「儉節（聖人）／淫佚（小人）」的褒貶，stances 只有 require。",
+     "suggestion_zh": "可加 property.wealth_use praise／condemn 或維持，視概念清單而定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.07.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原則是「樂非所以治天下」（對功效的否定），並未直接禁止或勸止音樂活動；stance discourage 與 proposed 概念偏強，且與 known_issues 說明「不讀為禁絕」略有張力。",
+     "suggestion_zh": "stance 保持 discourage 時於 known_issues 說明是指不作治國手段；或依概念清單另找貼切者，或少放。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.07.02.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "major",
+     "problem_zh": "stance 標為 recommend（音樂活動），方向不對：本段墨子的意思是聖王對音樂的態度是「多寡之」（使之減少）、「有樂而少，此亦無也」，與勸人從事音樂相反；principle 只是描述性的語意說明，也無推薦之意，known_issues 又說明不轉寫成命令，stance 與之自相矛盾。",
+     "suggestion_zh": "改為 discourage（限制／節減），或不放 stance 並將本筆改為純解釋性說明；strength 維持 unspecified。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 為描述「無樂」的語意，非規範內容；若保留，應明示是『聖王用樂極少』的說明而非命令。",
+     "suggestion_zh": "在 known_issues 保留不確定性，principle 避免『因此也可稱為』的結論強度，或與 07.01 合併。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.06.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "interpretation_status",
+     "severity": "minor",
+     "problem_zh": "原文只是陳述「當今之主……必厚作斂於百姓，暴奪民衣食之財」，與聖王對比，並無明言「不可」；標 explicit／direct_textual_claim 偏強，責難是由對比與「暴奪」一詞讀出，應為 reasonable_interpretation／interpretive。同段其他三節（衣食舟車）的相同批評未另拆，處理不一致。",
+     "suggestion_zh": "改為 reasonable_interpretation，principle 的 support 標 interpretive；或與 06.01.a 合併。"
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "if_violated 後果與 clm.mozi.06.01.a 的同一後果重複（左右法象、財用不足、國貧民難治）。",
+     "suggestion_zh": "保留於 .a，刪去 .b 的重複後果，或合併兩筆。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

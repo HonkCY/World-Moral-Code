@@ -1,0 +1,85 @@
+{
+ "batch_id": "liji.b099",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b099.json",
+ "summary_zh": "整體忠實，無捏造理由或後果；多為儀節記述，強度與層級標註保守。小問題：066.a 的 define 立場用法、066.b 的對象與立場、064.c 稱謂句的語意含糊；067 韠制篩選與 066.a 納幣規格的處理不一致，且 066 末句燕居髮式被略去。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.21.064.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "原文只說「以夫人之禮行／入」，未指明行禮者；population 標 rulers、officials 是推定，且被出夫人的諸侯並非受禮的對象。",
+     "suggestion_zh": "population 的 zh 保持不確定（或 tags 留空），說明原文未點名行禮者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.064.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.21.064.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「致告者舅在稱舅，舅歿稱兄，無兄稱夫」語意含糊，可被讀成致告者「稱呼」舅；原文「如舅在則稱舅」是指以誰的名義致辭（Legge: the message ran as from him）。",
+     "suggestion_zh": "改寫為「致辭以舅的名義；舅歿以兄的名義；無兄則以夫的名義」，並在 known_issues 註明此為依譯文與語境的讀法。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.065.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.21.066.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "概念清單說 define 只用於說明某德或義務「是什麼」；此處只是聘幣尺寸規格，不是界定德目。",
+     "suggestion_zh": "stances 改用 social.etiquette 搭配合適立場，或在清單無適當立場時省略立場並於 known_issues 說明；或視為與 067 同類的非規範性記述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.066.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "原文「兄弟、姑、姊妹皆立于堂下，西面北上」，被要求站位者是兄弟、姑、姊妹，而 scope 與 population 只列「婦」；且 known_issues 自承無命令語氣，stance 卻標 require，與 claim_type constitutive_rule 不一致。",
+     "suggestion_zh": "scope／population 補上兄弟、姑、姊妹（站立者）與婦（見者）；立場降為與儀節記述相稱者。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.21.066.c",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.21.066",
+   "what_zh": "「燕則鬈首」是女子燕居時的髮式規定，與笄禮同為服飾儀節；批次卻抽了納幣規格而略去此句，處理不一致（目前只放進 066.c 的 known_issues）。",
+   "quote": "燕則鬈首"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.21.067",
+   "problem_zh": "標 no，稱「未提出行為要求」；但韠的長廣與裝飾是禮服制度，與已抽取的 066.a 納幣規格性質相同。兩者應一致：要麼都抽（constitutive_rule），要麼都視為非規範性記述。"
+  }
+ ]
+}

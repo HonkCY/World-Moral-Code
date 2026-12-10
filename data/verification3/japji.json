@@ -1,0 +1,586 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "japji",
+ "claims": {
+  "clm.japji.02.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文是條件句「若理解神命，則無人說 haumai」，principle 加〔當〕改成命令式，語氣比原文強；stances 的 mind.pride discourage 也是由後果讀出。",
+     "suggestion_zh": "改寫為「理解神的命令者，不再有以自我為中心的言說」，或標明命令式是轉述者的勸勉讀法；stances 可改為較中性的 define／recommend 或維持 pride 並註明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是條件句（若理解 hukam 則無人說 haumai），去掉〔當〕改寫為條件描述，類型改 virtue_or_character；原後果與新原則重複而刪去。mind.pride discourage 保留，並在 known_issues 註明是由條件句讀出。"
+     }
+    }
+   ]
+  },
+  "clm.japji.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "以「擺上什麼才能看見宮廷、說什麼才能蒙其垂愛」的反問作理由（rhetorical_question），這是本段的提問結構，不是「為什麼應該」；依規範 4.1 第 2 項不應放入 justifications。",
+     "suggestion_zh": "刪除該理由，必要時寫進 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "反問是本段的提問結構，不是理由（4.1 第 2 項）；刪去該理由，改寫進 known_issues_zh。"
+     }
+    }
+   ]
+  },
+  "clm.japji.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "後果「事奉者獲得尊榮」與 principle 同一句（jin sevia tin pāiā mān）重複，且 supernatural_reward 的分類原文沒有；原文只說「尊榮」（mān）。",
+     "suggestion_zh": "刪去重複的後果或改為 other；principle 若保留，可直接寫成「事奉者得尊榮」。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "後果類型改為 other（原文只說得 mān，未說來源與場域）並補譯文證據。不刪後果：原則是「事奉受肯定」的方向，後果是「得尊榮」的結果，不是重述；這也是本批其他效益型主張的一致結構。"
+     }
+    }
+   ]
+  },
+  "clm.japji.05.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文是第一人稱的願望「我不忘記」（so mai visar na jāī），抽取者把它放進 ideal_or_exhortation + recommend，變成對一般人的勸勉；speech_act 標 prayer_hymn 但類型不一致。",
+     "suggestion_zh": "claim_type 改為 voluntary_commitment 或 other，stance 改為較貼近的描述，並在 known_issues_zh 說明推廣程度。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第一人稱願望（願我不忘記祂）不作勸勉：類型改 other，立場改 worship.devotion praise（本行無 nām，原 worship.divine_name 沒有字面依據），known_issues 說明推廣程度。"
+     }
+    }
+   ]
+  },
+  "clm.japji.06.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫「須以悅納為準」，原文是「若祂悅納，那裡就是我沐浴的聖地；不蒙悅納，沐浴有何用」，沒有「須」；stances 的 discourage（朝聖、潔淨）與 known_issues 自己說的「不是一概禁止」互相矛盾。",
+     "suggestion_zh": "principle 去掉「須」，改述為對沐浴效力的條件；stances 改用 rank／define 或不標 discourage。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "去掉原文沒有的「須」，依原文與 Macauliffe 改述為「蒙祂悅納才是聖地沐浴，否則沐浴何用」；類型改 value_ranking，朝聖與潔淨的立場由 discourage 改為 rank，與「不是一概禁止」一致，並列出兩種讀法。"
+     }
+    }
+   ]
+  },
+  "clm.japji.06.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 05.c：第一人稱願望被當成 recommend 的勸勉。",
+     "suggestion_zh": "同 05.c 的處理。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 05.c：類型改 other，立場改 worship.devotion praise，known_issues 說明第一人稱願望的推廣程度。"
+     }
+    }
+   ]
+  },
+  "clm.japji.08.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/consequences",
+     "severity": "minor",
+     "problem_zh": "1) 聆聽的對象「神聖教導」是抽取者補的；Macauliffe 譯文與上下文是「聽聞（神）名」，與 13–15 段用「神名」不一致。2) 後果「〔領會〕成就者、宗教導師…」把 sidh pīr sur nāth 讀成「領會」，但譯文是「成為（become）」，兩種讀法未在 known_issues 說明；領會與成為意思不同。",
+     "suggestion_zh": "對象統一依譯文與上下文寫「神名」（或標為補入並說明）；後果依譯文寫「成為／達到」或在 known_issues_zh 標示兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "聆聽對象依譯文（the name of God）與 12–15 段的 nām 改為〔神名〕，概念改為 proposed:聆聽神名；後果拆開：第一行依譯文作〔成為〕sidh、pīr、sur、nāth，第二、三行依譯文作〔領會〕，並在 known_issues 說明動詞省略與讀法。"
+     }
+    }
+   ]
+  },
+  "clm.japji.09.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/consequences",
+     "severity": "minor",
+     "problem_zh": "同 08.a：對象補為「神聖教導」；「濕婆、梵天與因陀羅」前加〔領會〕，但譯文是「成為如濕婆、梵天、因陀羅」，且「卑劣者也以口讚頌」與譯文「低者獲高度讚揚」不同，雖列為已知歧義，標題「聆聽使卑劣者讚頌」仍把一種讀法定死。",
+     "suggestion_zh": "對象與動詞依譯文處理，標題改中性；known_issues_zh 列出兩種讀法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "對象改〔神名〕；首行依譯文作〔成為如〕濕婆、梵天、因陀羅；卑下者一行把「以口讚頌」與 Macauliffe「受到高度讚揚」兩讀並列（支持標 contested）；標題改為中性的「聆聽神名受肯定（第 9 段）」。"
+     }
+    }
+   ]
+  },
+  "clm.japji.11.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「〔領會〕謝赫、宗教導師與君王」把譯文的「成為（become）」改成「領會」，意思有別，也沒有說明。對象「神聖教導」同 08.a。",
+     "suggestion_zh": "依譯文改為「成為」或標明歧義。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「謝赫、皮爾與君王」依譯文改為〔成為〕並另列一項後果；對象改〔神名〕。同一理由也把未被點名的 10.a 對象一併改為〔神名〕以保持一致。"
+     }
+    }
+   ]
+  },
+  "clm.japji.12.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "原文描述「信受者的境界不可言說，企圖述說者事後後悔」；principle 加〔不宜〕轉成勸誡，stances 用 speech.restraint（慎言與少言）也不貼切，這裡談的是神聖境界的不可言傳，不是一般慎言。",
+     "suggestion_zh": "principle 改為描述句，後果保留；stances 改為 proposed 概念或移除。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "去掉〔不宜自以為能〕，原則改為描述句（信受者的境界不可言說），類型改 virtue_or_character；後果方向改 unspecified；speech.restraint 不貼切，改用本批已有的 proposed:信受神名 praise。"
+     }
+    }
+   ]
+  },
+  "clm.japji.18.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了兩個獨立項目：盜賊（chor）與「吃不正當所得者」（harām-khor）。依規範第 3 節清單要拆；work.livelihood 的對應也偏寬。",
+     "suggestion_zh": "拆成兩筆，或至少把 stances 限縮在原文字面（偷盜）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清單兩項拆開：18.b 只留盜賊（property.theft condemn）；harām-khor 另立 clm.japji.18.g，改用 property.wealth_acquisition condemn（以不義之財為生），不再用偏寬的 work.livelihood。"
+     }
+    }
+   ]
+  },
+  "clm.japji.19.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "原文 asaṅkh kahahi sir bhār hoi 語意歧義（譯文為「無數人……」，另有「說『無數』仍是重擔」等讀法）；principle 取其中一種讀法，並由「負擔」推出 speech.restraint recommend，勸勉是讀入的，雖標 contested 但主張本身偏強。",
+     "suggestion_zh": "principle 保持中性描述，stances 若無字面依據則改 proposed 或移除；把其他讀法寫進 alternatives。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "此行有三讀（說「無數」仍是負擔；Macauliffe 正文「無數人竭力誦念祢名」；腳註「倒立苦行」或「企圖描述者頭負罪擔」），主讀法是對神不可言說的教義陳述、無行為指引，speech.restraint recommend 是讀入的。改成中性描述後已無可立的規範立場，故刪除本主張，並在第 19 段篩選註記說明。"
+     }
+    }
+   ]
+  },
+  "clm.japji.20.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/justifications",
+     "severity": "minor",
+     "problem_zh": "原文是以類比說明「罪染之心由神名之愛洗淨」（手腳用水洗、衣服用肥皂洗）；principle 加〔當〕變成命令，且文本明給的洗滌類比（analogy）沒有放進 justifications。",
+     "suggestion_zh": "principle 改為條件描述或標明勸勉讀法；justifications 加一筆 analogy，引 hathu pair tan deh kharaṛīai 等行。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "去掉〔當〕，原則改為原文的描述句（被罪填滿的心智由神名之愛洗淨）；補入文本明給的洗滌類比（水洗身、皂洗衣）為 analogy 理由；原後果與新原則重複而刪去；known_issues 說明勸勉意味的來源。"
+     }
+    }
+   ]
+  },
+  "clm.japji.21.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 的受詞〔神的創造之全貌〕是補入，上下文談的是「創造的時間無人知曉」；Macauliffe 譯文把 āpau jāṇai 譯為「自傲者」，兩種讀法差異未在 known_issues 說明。",
+     "suggestion_zh": "受詞改為「創造的時間與奧秘」或標明讀法；known_issues_zh 提 Macauliffe 的譯法。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去補入的受詞〔神的創造之全貌〕與〔不應〕，改為「自以為〔憑自己就〕知曉者受貶斥」；known_issues 並列 Macauliffe 的 he who is proud 譯法並補譯文證據。"
+     }
+    }
+   ]
+  },
+  "clm.japji.22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把勸勉（稱祂偉大）與教義陳述（只有祂自己認識自己）併在一句；後半是理由，應放 justifications。title 也難懂。",
+     "suggestion_zh": "principle 只留「稱祂為偉大」，後半移入 justifications。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只留「稱祂為偉大」（補 Macauliffe: call Him great），「只有祂自己知道自己」移入 justifications；標題改為「稱神為偉大」。"
+     }
+    }
+   ]
+  },
+  "clm.japji.25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「否認施予者」與「只顧享用」是原文兩行獨立的描述（ketē lai lai mukar pāhi；ketē mūrakh khāhī khāhi），「愚昧」（mūrakh）只出現在第二行；合成一筆並把「愚昧」套到兩者，超出原文。",
+     "suggestion_zh": "拆成兩筆，或把標籤限制在第二行。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "兩行拆開：25.a 只留「領受而否認」（無「愚」字，負面評價來自清單語境）；「愚者只顧吃」另立 clm.japji.25.e（proposed:只顧享用 condemn），「愚」只用在該行。"
+     }
+    }
+   ]
+  },
+  "clm.japji.25.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "原文是祈禱中的肯認「這也是祢的賜予」，principle 本身是描述句；claim_type 為 ideal_or_exhortation、stance 用 recommend，把肯認推成勸勉；wellbeing.suffering 的 recommend 在字面上沒有依據。",
+     "suggestion_zh": "改為 virtue_or_character 或 other，stance 用 praise／define 之類的較弱立場，或加強 known_issues 的推廣說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "祈禱中的肯認不作勸勉：類型改 other，wellbeing.suffering 立場由 recommend 改 define（只表示說明苦的地位），刪去沒有字面依據的 wellbeing.fate；known_issues 說明。"
+     }
+    }
+   ]
+  },
+  "clm.japji.28.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把七個修行用具重釋（耳環、乞缽、行囊、灰、補衲衣、生活方法、杖）合併成一筆，且 principle 句子沒有動詞，看不出是命令或勸勉；規範要求獨立條目要拆。",
+     "suggestion_zh": "至少依兩行拆成兩筆，並補明「當以…為…」的語氣來源（譯文 Make）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "依兩行拆開：28.a 留第一行（知足、saram、冥想），另立 clm.japji.28.e 為第二行（死亡、純潔身體、信心）；原則補上命令語氣並註明來源（原文 karahi 與 Macauliffe 的 Make），known_issues 列出 Macauliffe 的不同斷句；各加一個有字面依據的概念（mind.contentment、worship.devotion）。"
+     }
+    }
+   ]
+  },
+  "clm.japji.28.d": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "「Ādes tisai ādes」是敬禮的讚詞，不是對聽者的命令；歸成 ideal_or_exhortation + recommend 過強，known_issues 也說「勸勉」。同一讚詞在 29.c、30.a、31.a 重複。",
+     "suggestion_zh": "claim_type 改為 other 或 virtue_or_character，stance 用 praise；30、31 兩段篩選為 partial 的讚詞可不必另立。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "ādes 是敬禮讚詞：類型改 other，立場改 worship.one_god praise，known_issues 改為「古魯自己的致敬，不是對聽者的命令」。30、31 兩段的同一讚詞依抽取規範第 3 節第 5 條（不同段重複各抽一筆）保留，不刪。"
+     }
+    }
+   ]
+  },
+  "clm.japji.29.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "〔偏離所向的〕是補入；譯文是「財富與神通是別人（others）的滋味」，抽取成「另一種滋味」並推為 discourage 的勸誡，超出譯文語氣；justification 與原文關係也只是「祂是主」。",
+     "suggestion_zh": "principle 改為依譯文「…是他人所享之味」，stance 若保留 discourage 需標 interpretive 並說明。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "去掉補入的〔偏離所向的〕，依譯文改為「財富與神通是他人的滋味」；discourage 保留為解讀（支持已是 interpretive），known_issues 說明勸離意涵由同行「以祂為主」的對照讀出；理由改寫並補譯文，說明與原則的對照關係。"
+     }
+    }
+   ]
+  },
+  "clm.japji.29.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 28.d。",
+     "suggestion_zh": "同 28.d。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 28.d：類型改 other，立場改 worship.one_god praise。"
+     }
+    }
+   ]
+  },
+  "clm.japji.30.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 28.d；且本段篩選為 partial，主要是創世描述。",
+     "suggestion_zh": "同 28.d。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 28.d：類型改 other，立場改 praise。本段雖以創世描述為主，結尾讚詞依「不同段重複各抽一筆」保留。"
+     }
+    }
+   ]
+  },
+  "clm.japji.31.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type/stances",
+     "severity": "minor",
+     "problem_zh": "同 28.d。",
+     "suggestion_zh": "同 28.d。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "同 28.d：類型改 other，立場改 praise。"
+     }
+    }
+   ]
+  },
+  "clm.japji.32.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle/speech_act",
+     "severity": "minor",
+     "problem_zh": "原文是假設性的第一人稱：「若一舌化作無數舌，我會千萬遍稱說……」；principle 改寫成「也要」的一般勸令，換了說話對象與語氣。",
+     "suggestion_zh": "principle 改為第一人稱假設，或標明推廣；speech_act 寫明是古魯那納克自述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則改為假設句（若一舌化作十萬舌……就把神名說千萬遍），不再寫成「也要」的一般命令；speaker 標明古魯自述；known_issues 說明 ākhīahi 為無人稱、Macauliffe 作第一人稱，推廣依據是下一行無人稱的「循此路登階」。"
+     }
+    }
+   ]
+  },
+  "clm.japji.32.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "title/principle",
+     "severity": "minor",
+     "problem_zh": "principle 只是重述原文「kūṛī kūṛai ṭhīs」；title「虛妄的自誇無用」中的「無用」原文沒有；justification 「憑恩眷而獲得」是同一行的前半，位置合理，但關係未說明。",
+     "suggestion_zh": "title 改為「虛妄者的自誇是虛妄」之類，不寫「無用」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "標題改為「虛妄者的自誇是虛妄」，去掉原文沒有的「無用」；理由改寫為與後半句的對照，並在 known_issues 說明同一行前後半的關係。"
+     }
+    }
+   ]
+  },
+  "_missing": [
+   {
+    "segment_id": "japji.18",
+    "what_zh": "「無數罪人行罪而去」，是與盜賊、殺人者、說謊者同列的貶斥項目，未抽取（小遺漏）。",
+    "quote": "ਅਸੰਖ ਪਾਪੀ ਪਾਪੁ ਕਰਿ ਜਾਹਿ ॥",
+    "batch": "japji.b001"
+   },
+   {
+    "segment_id": "japji.34",
+    "what_zh": "在神的法庭依行為審察，善惡在彼處被分辨；是宣稱行為後果的規範性內容，篩選註記稱「無具體行為後果」不準確，可另立一筆（或併入 20.b 的後果）。",
+    "quote": "ਕਰਮੀ ਕਰਮੀ ਹੋਇ ਵੀਚਾਰੁ ॥",
+    "batch": "japji.b001"
+   }
+  ],
+  "clm.japji.36.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說「此境之事無法說出；若有人說，事後懊悔」，是不可言說加上後果的陳述。原則寫成「不宜強作言說」是從描述讀出的勸戒，抽取者雖在 known_issues_zh 承認，但主張標題與 principle 仍以規範語氣呈現。",
+     "suggestion_zh": "principle 改為較貼近原文的「此境之事無法說出；若有人試圖言說，事後會懊悔」，把『不宜』只留在 known_issues_zh，或把 claim_type 改為較弱的描述性類型。",
+     "resolution": {
+      "action": "partly_fixed",
+      "note_zh": "標題改為描述性的「此境不可言說，強說者懊悔」；原則以原文「此境之事無法說出」為主，勸阻部分標〔〕並在 support.note_zh 註明是依懊悔句讀出。為了讓 discourage 立場有所依附，原則保留一句軟化的勸阻；懊悔只留在後果欄，不在原則重述。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "speech.restraint 的定義是言語謹慎、少言，指一般言語倫理；本句談的是對某一靈性境界的不可言說，對應偏寬。",
+     "suggestion_zh": "若保留，請維持 discourage 並在 known_issues_zh 說明這是不可言說性而非一般慎言；或改用 proposed: 概念（如「不可言說之境」），不要硬套。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "採驗證者第一個選項：保留 speech.restraint discourage，在 known_issues_zh 註明這裡指不強作描述不可言說之境，不是一般的慎言、少言。"
+     }
+    }
+   ]
+  },
+  "clm.japji.37.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「不死、不被欺騙」與「享有喜樂」是原文對『心中有神者』這種狀態的描述（ਨਾ ਓਹਿ ਮਰਹਿ ਨ ਠਾਗੇ ਜਾਹਿ ॥ ਜਿਨ ਕੈ ਰਾਮੁ ਵਸੈ ਮਨ ਮਾਹਿ），與 principle 所讚許的對象是同一件事；以 if_followed 列為後果近於重述主張，且「心中有神」不是一個被要求的行為。",
+     "suggestion_zh": "把這兩項併入 principle（描述該狀態），或將 direction 改為 unspecified 並說明這是狀態的描述而非行為的報償。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「不死、不受欺」與「喜樂」是原文對心中有神者的描寫，不是某一行為的報償；兩項後果的 direction 改為 unspecified，support.note_zh 註明是狀態描寫。它們不是原則的重述（原則是讚許該狀態，後果是頌句歸給該狀態的結果），所以保留在後果欄。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "本段是對 Karam Khand 境域的描寫，「讚許虔信」是從描述推出的立場；claim_type 用 virtue_or_character、stance 用 praise 稍強。",
+     "suggestion_zh": "保留 interpretive，known_issues_zh 已說明；可補一句這裡的『虔信者』是居住在該境域者，並非一般勸勉。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則補上頌句描寫的是 Karam Khand（ਕਰਮ ਖੰਡ）境中的人與虔信者；known_issues_zh 加一句：虔信者是住在該境域者，頌句是描寫而非一般勸勉。"
+     }
+    }
+   ]
+  },
+  "clm.japji.38.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「聖言在真實的鑄坊中被鑄成」（ਘੜੀਐ ਸਬਦੁ ਸਚੀ ਟਕਸਾਲ）是這個鑄造譬喻的收束句，principle 已含「澆鑄甘露」，此處是譬喻的重述而非行為的後果。",
+     "suggestion_zh": "刪除該後果，或併入 principle 作為譬喻的完成句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "ਘੜੀਐ ਸਬਦੁ ਸਚੀ ਟਕਸਾਲ 是鑄造譬喻的收束句，原則的引文本已包含它；改為併入原則（「如此，聖言便在真實的鑄坊中鑄成」），後果欄清空。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 缺乏字面依據：原文只有 ਭਉ（畏）與 ਭਾਉ（愛）作為譬喻中的器具，沒有談對神的虔信或皈依。",
+     "suggestion_zh": "移除 worship.devotion，保留 self.cultivation 與 self.patience（ਧੀਰਜੁ）。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "刪去 worship.devotion：原文只有 ਭਉ（畏）與 ਭਾਉ（愛）作為譬喻中的器具，沒有談皈依或對神的虔信；保留 self.cultivation 與 self.patience。"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「明辨為砧」：ਮਤਿ 是智力、理解，「明辨」略有增添；ਵੇਦੁ 譯為「知識」可，但宜標明原詞。",
+     "suggestion_zh": "改為「智性（ਮਤਿ）為砧、知識（ਵੇਦੁ）為工具」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "改為「智性（ਮਤਿ）為砧、知識（ਵੇਦੁ）為工具」，其他譬喻要素（ਜਤੁ、ਧੀਰਜੁ、ਭਉ、ਤਪ、ਭਾਉ）也一併標出原詞。"
+     }
+    }
+   ]
+  },
+  "clm.japji.38-salok.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文只說善惡在法（ਧਰਮੁ）前被宣讀、各人依自己的行為有近有遠，並無「人應重視」的命令；勸勉是推出的。principle 的後半句與 claimed_consequences 幾乎完全相同，造成重複。",
+     "suggestion_zh": "principle 只寫推出的勸勉部分並維持 interpretive，後果欄保留審判與遠近之說，不要兩處重述同一句。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原則只保留讀出的勸勉「〔人應重視自己所做的〕善行與惡行」，維持 interpretive，並在 support.note_zh 說明依據；善惡受審與依行為遠近只留在後果欄。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "以 proposed:行善避惡 放在 meta 域，概念偏泛。本句談的是行為被審查與依行為而近遠，與現有的 meta.motivation（賞罰）較接近。",
+     "suggestion_zh": "考慮改用 meta.motivation，或維持 proposed 但說明與 meta.motivation 的區別。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "維持 proposed:行善避惡，不改用 meta.motivation：本句勸人留意善惡行為本身，審判與遠近是後果，不是在討論為何行善。已在 concept_proposals.why_zh 寫明兩者的區別。"
+     }
+    }
+   ]
+  },
+  "clm.japji.38-salok.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "批次注釋說此 salok 一般認為是古魯安迦德（Guru Angad）所作，而「Nanak」是諸古魯共用的署名；將說話者寫成「那納克（頌中署名）」可能讓讀者誤以為是古魯那納克本人。known_issues_zh 雖提到歸屬，speech_act 仍不夠清楚。",
+     "suggestion_zh": "speaker_zh 寫成「署名 Nanak（注者稱一般認為作者為古魯安迦德）」，a 筆同樣處理。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "b 與 a 的 speaker_zh 都改為「署名 Nanak（Macauliffe 譯注：一般認為此頌作者是古魯安迦德 Guru Angad）」，避免讀者以為一定是古魯那納克本人。"
+     }
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.diligence（精進與不放逸）對應 ਮਸਕਤਿ ਘਾਲਿ（辛勞）偏寬；此處的辛勞在原文未限定為努力不懈怠，且 known_issues_zh 自己說不補入謀生之義。",
+     "suggestion_zh": "保留 worship.divine_name，將 self.diligence 移除或以 proposed 概念處理。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（ਮਸਕਤਿ ਘਾਲਿ 字面是付出辛勞，與 self.diligence 的「努力」有字面關聯，是否偏寬需斟酌）。"
+     }
+    },
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「面容明亮」（ਮੁਖ ਉਜਲੇ）標為 supernatural_status，這是榮耀、清白的慣用譬喻，分類不精確。",
+     "suggestion_zh": "改為較中性的類型（如 other 或名譽類）並保持原文表述。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「面容明亮」（ਮੁਖ ਉਜਲੇ）是表示榮耀、清白的慣用語，接在善惡受審之後；outcome_type 由 supernatural_status 改為 moral_evaluation，陳述保留原文說法，support.note_zh 說明慣用語的意思。"
+     }
+    }
+   ]
+  },
+  "clm.japji.38-salok.c": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "reading",
+     "severity": "minor",
+     "problem_zh": "Macauliffe 是 1909 年的英譯者與學者，不是錫克傳統內的注釋社群；support.layer 標 tradition_commentary 並將 community 設為 null，層級與社群歸屬都不夠準確（抽取者已在 notes_zh 說明 registry 沒有登錄）。",
+     "suggestion_zh": "若規範允許，layer 改為 scholarly；否則維持現狀並在 curation_note_zh 註明來源是外部譯者腳註，由協調者補登錄。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "Macauliffe 是 1909 年英譯者，批次把他的腳註標為 translation 層，也不是登錄的 interpreter（check-batch 因此報錯）。不能把它當成傳統注釋社群的讀法，所以刪除 c 筆與詮釋紀錄 int.japji.38-salok.macauliffe.1；腳註原文依規範 5.6 寫進 b 筆的 known_issues_zh 並註明出處，b 的 alternatives 清空。"
+     }
+    }
+   ]
+  }
+ }
+}

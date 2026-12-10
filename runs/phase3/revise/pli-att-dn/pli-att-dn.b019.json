@@ -63,12 +63,13 @@
   },
   {
    "segment_id": "pli-att.dn14.p08",
-   "normative": "no",
+   "normative": "partial",
    "kinds": [
     "doctrine",
-    "narrative"
+    "narrative",
+    "consequence_story"
    ],
-   "note_zh": "解脫分類與菩薩傳記中的天子心態敘述，無獨立規範主張。"
+   "note_zh": "解脫分類與菩薩傳記為主；[17.3] 說大福德天子依布施、持戒、修習而臨終不懼，已抽為果報說明。"
   },
   {
    "segment_id": "pli-att.dn14.p09",
@@ -237,7 +238,7 @@
       {
        "segment_id": "pli-att.dn14.p03",
        "role": "original",
-       "quote": "Yadā pana rājāno dhammikā honti, tadā uparājānopi dhammikā hontīti purimanayeneva yāva brahmalokā sabbepi dhammikā honti."
+       "quote": "Evaṃ yāva bhavaggā ṭhapetvā ariyasāvake sabbā devabrahmaparisāpi adhammikāva honti."
       }
      ]
     }
@@ -255,17 +256,22 @@
        {
         "segment_id": "pli-att.dn14.p03",
         "role": "original",
-        "quote": "Tesaṃ dhammikattā samaṃ candimasūriyā pariharanti, yathāmaggena vāto vāyati,"
+        "quote": "Tāsaṃ adhammikatāya visamaṃ candimasūriyā pariharanti, vāto yathāmaggena na vāyati,"
        },
        {
         "segment_id": "pli-att.dn14.p03",
         "role": "original",
-        "quote": "Evaṃ kālena utu sampajjati, devo sammā vassati,"
+        "quote": "tasmiṃ asampajjante na sammā devo vassati,"
        },
        {
         "segment_id": "pli-att.dn14.p03",
         "role": "original",
-        "quote": "tehi sampāditaṃ bhojanaṃ paribhuttampi sammā paripākaṃ gacchati, tena sattā arogā dīghāyukā honti."
+        "quote": "tena sassāni visamapākāni honti,"
+       },
+       {
+        "segment_id": "pli-att.dn14.p03",
+        "role": "original",
+        "quote": "Taṃ paribhuttaṃ kucchiyampi tīhākārehi paccati. Tena sattā bahvābādhā ceva honti, appāyukā ca."
        }
       ]
      }
@@ -321,12 +327,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b019",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：拆分如法與不如法的相反因果敘述，並不將其寫成明示命令。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原則與後果的引文改為不如法一向的原句，移除誤引的如法句。"
     }
    }
   },
@@ -704,11 +710,16 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "原文將諸行為合述為界間地獄的業因，不另增每一項單獨成立的充分條件；殺生未限定有情種類。"
+    "原文將諸行為合述為界間地獄的業因，不另增每一項單獨成立的充分條件。",
+    "pāṇavadha（殺生）未限定有情種類，依抽取規範對 pāṇātipāta 的處理同時標殺人與殺害動物；「ādi…sāhasikakamma」（殺生等暴行）的其他項目原文未列舉，只舉盜賊為例。"
    ],
    "stances": [
     {
-     "concept": "life.nonviolence",
+     "concept": "life.killing_humans",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_animals",
      "stance": "condemn"
     },
     {
@@ -744,12 +755,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-dn.b019",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：pāṇavadha 未分人與動物，改用泛指一切生命的概念。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：life.nonviolence 是正向的不傷害總原則，配 condemn 會反轉語意；改為殺人與殺害動物各標 condemn。"
     }
    }
   },
@@ -869,8 +880,166 @@
      "notes_zh": "修訂：由原先合併主張拆出如法一向的因果敘述。"
     }
    }
+  },
+  {
+   "id": "clm.pli-att.dn14.p08.b",
+   "segment_ids": [
+    "pli-att.dn14.p08"
+   ],
+   "claim_type": "other",
+   "title_zh": "大福德天子臨終前兆現前不懼",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [
+     "int.pli-att.dn14.p08.atthakatha-anon.1"
+    ],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "義疏說，天子臨終的前兆出現時，以微弱善業投生的天子恐懼不知將生何處；大福德（mahāpuñña）的天子則依自己所行的布施（dāna）、所守的戒（sīla）、所修的修習（bhāvanā），想著將在更上的天界享受福樂，因而不恐懼。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dn14.p08",
+       "role": "original",
+       "quote": "Tattha ye mandena kusalakammena nibbattā devaputtā, te tesu uppannesu – ‘‘idāni ko jānāti, ‘kuhiṃ nibbattessāmā’ti’’ bhāyanti."
+      },
+      {
+       "segment_id": "pli-att.dn14.p08",
+       "role": "original",
+       "quote": "Ye mahāpuññā, te ‘‘amhehi dinnaṃ dānaṃ, rakkhitaṃ sīlaṃ, bhāvitaṃ bhāvanaṃ āgamma upari devalokesu sampattiṃ anubhavissāmā’’ti na bhāyanti."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "psychological",
+     "direction": "if_followed",
+     "statement_zh": "大福德的天子在臨終前兆出現時不恐懼。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dn14.p08",
+        "role": "original",
+        "quote": "Ye mahāpuññā, te ‘‘amhehi dinnaṃ dānaṃ, rakkhitaṃ sīlaṃ, bhāvitaṃ bhāvanaṃ āgamma upari devalokesu sampattiṃ anubhavissāmā’’ti na bhāyanti."
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": "天界臨終前兆（pubbanimitta）出現時；限於該段所述的大福德天子。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.dn14.p08",
+       "role": "original",
+       "quote": "Imāni pana pubbanimittāni yathā loke mahāpuññānaṃ rājarājamahāmattādīnaṃyeva ukkāpātabhūmicālacandaggāhādīni nimittāni paññāyanti, na sabbesaṃ; evaṃ mahesakkhadevatānaṃyeva paññāyanti, na sabbesaṃ."
+      },
+      {
+       "segment_id": "pli-att.dn14.p08",
+       "role": "original",
+       "quote": "Ye mahāpuññā, te ‘‘amhehi dinnaṃ dānaṃ, rakkhitaṃ sīlaṃ, bhāvitaṃ bhāvanaṃ āgamma upari devalokesu sampattiṃ anubhavissāmā’’ti na bhāyanti."
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [
+    {
+     "kind": "metaphysical",
+     "statement_zh": "善業的強弱決定天子投生之處與臨終心境；布施、持戒、修習是將來天界福樂的依據。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "segment_id": "pli-att.dn14.p08",
+        "role": "original",
+        "quote": "Tattha ye mandena kusalakammena nibbattā devaputtā, te tesu uppannesu – ‘‘idāni ko jānāti, ‘kuhiṃ nibbattessāmā’ti’’ bhāyanti."
+       },
+       {
+        "segment_id": "pli-att.dn14.p08",
+        "role": "original",
+        "quote": "Ye mahāpuññā, te ‘‘amhehi dinnaṃ dānaṃ, rakkhitaṃ sīlaṃ, bhāvitaṃ bhāvanaṃ āgamma upari devalokesu sampattiṃ anubhavissāmā’’ti na bhāyanti."
+       }
+      ]
+     }
+    }
+   ],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「將在更上的天界享受福樂」是引號內天子自己的預期，義疏未另作斷言；本主張不推廣為所有人必然升天或臨終無懼的保證。",
+    "原文沒有讚揚或勸勉的字眼；立場的 praise 只依本段把三事說成大福德者不懼的依據而定。"
+   ],
+   "stances": [
+    {
+     "concept": "generosity.giving",
+     "stance": "praise"
+    },
+    {
+     "concept": "proposed:持戒",
+     "stance": "praise"
+    },
+    {
+     "concept": "proposed:修習（bhāvanā）",
+     "stance": "praise"
+    }
+   ],
+   "concept_proposals": [
+    {
+     "label_zh": "持戒",
+     "domain": "self",
+     "definition_zh": "受持並守護戒（sīla），使身語行為不犯戒條。",
+     "why_zh": "本段以 rakkhitaṃ sīlaṃ 與布施、修習並列；清單中沒有泛指守戒的概念。"
+    },
+    {
+     "label_zh": "修習（bhāvanā）",
+     "domain": "mind",
+     "definition_zh": "以心的培養為內容的修行（bhāvanā），未限定為念或禪那。",
+     "why_zh": "本段 bhāvitaṃ bhāvanaṃ 只說修習，未指明是念（mind.mindfulness）或定，不宜硬套。"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "大福德的天子（mahāpuññā devaputtā）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "義疏注釋者（atthakatha-anon）",
+    "mode": "commentary"
+   },
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-dn.b019",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補回本段布施、持戒、修習與臨終無懼的果報說明，限定於所述天子。"
+    }
+   }
   }
  ],
  "notes_zh": "依巴利注釋原文抽取；被注釋經文僅作上下文。人物個別請求、傳記行動與受戒習俗未提升為普遍義務。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

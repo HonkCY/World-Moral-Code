@@ -644,11 +644,11 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "立場針對ἀναιδεῖ（無恥）的負面評價，祈禱不等於向所有人頒布知恥命令。"
+    "所貶的是ψυχῇ ἀναιδεῖ（無恥的心）；祈禱不等於向所有人頒布知恥命令。"
    ],
    "stances": [
     {
-     "concept": "self.shame",
+     "concept": "proposed:無恥之心",
      "stance": "condemn"
     }
    ],
@@ -667,6 +667,14 @@
     "speaker_zh": "祈禱者",
     "mode": "prayer_hymn"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "無恥之心",
+     "domain": "self",
+     "definition_zh": "不知羞恥、無所顧忌的心態（ψυχὴ ἀναιδής），是知恥（self.shame）的反面。",
+     "why_zh": "原文所貶的是無恥；把condemn掛在self.shame（知恥）上會讀成譴責知恥。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -674,12 +682,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：recommend改condemn，明示所貶的是無恥之心。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：概念由self.shame改為proposed:無恥之心，避免condemn反向譴責知恥。"
     }
    }
   },
@@ -864,6 +872,23 @@
     {
      "outcome_type": "moral_evaluation",
      "direction": "if_violated",
+     "statement_zh": "〔多起誓者〕若犯錯，罪歸在他自己身上；若他輕忽，便是雙重犯罪。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "sirach.23.07-15",
+        "role": "original",
+        "quote": "ἐὰν πλημμελήσῃ, ἁμαρτία αὐτοῦ ἐπʼ αὐτῷ, κᾄν ὑπερίδῃ, ἥμαρτε δισσῶς"
+       }
+      ],
+      "note_zh": "πλημμελήσῃ（犯錯）與ὑπερίδῃ（輕忽）的賓語原文省略，不補成特定的違誓行為。"
+     }
+    },
+    {
+     "outcome_type": "moral_evaluation",
+     "direction": "if_violated",
      "statement_zh": "若徒然起誓，便不被判為義。",
      "support": {
       "status": "explicit",
@@ -936,12 +961,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：分開多誓與徒然起誓的後果，保留條件；不因後果嚴重而自動升為強制義務，原文也非全面禁止起誓。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補23:11犯錯則罪歸其身、輕忽則雙重犯罪的條件性罪責。"
     }
    }
   },
@@ -1215,7 +1240,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "speech.restraint",
+     "concept": "proposed:粗鄙言語",
      "stance": "discourage"
     }
    ],
@@ -1234,6 +1259,14 @@
     "speaker_zh": "便西拉（Sirach）",
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "粗鄙言語",
+     "domain": "speech",
+     "definition_zh": "粗鄙、放肆、缺乏教養的言語（ἀπαιδευσία ἀσυρής）。",
+     "why_zh": "原文勸阻的是粗鄙言語，不是多言；speech.restraint（慎言）搭配discourage會反成勸阻慎言，speech.harsh（惡口辱罵）也不完全貼切。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -1241,12 +1274,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：概念由speech.restraint改為proposed:粗鄙言語，避免discourage反向勸阻慎言。"
     }
    }
   },
@@ -1945,6 +1978,23 @@
    ],
    "claimed_consequences": [
     {
+     "outcome_type": "psychological",
+     "direction": "if_followed",
+     "statement_zh": "吃她的人還會再餓，喝她的人還會再渴。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "sirach.24.13-22",
+        "role": "original",
+        "quote": "Οἱ ἐσθίοντές με ἔτι πεινάσουσι, καὶ οἱ πίνοντές με ἔτι διψήσουσιν."
+       }
+      ],
+      "note_zh": "原文只說仍會飢渴；讀作愈享用愈渴慕智慧需要解讀，不補成身體飢餓或不滿足的負面判斷。"
+     }
+    },
+    {
      "outcome_type": "relational",
      "direction": "if_followed",
      "statement_zh": "聽從智慧者不會蒙羞。",
@@ -2027,12 +2077,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：改為在智慧之中行事並保留人格化語境；ἐν ἐμοί不是明確的與她一起工作，故不照該建議直譯。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補24:21享用智慧者仍飢渴的意象，保留字面。"
     }
    }
   },
@@ -3623,14 +3673,14 @@
     "sirach.25.01-15"
    ],
    "claim_type": "ideal_or_exhortation",
-   "title_zh": "仇敵報復格外可怕",
+   "title_zh": "仇敵所致禍患格外可怕",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "仇敵的報復與怒氣被視為格外可怕的禍患。",
+    "statement_zh": "憎恨者帶來的災患、仇敵的報復與怒氣，被視為格外可怕的禍患。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -3691,7 +3741,7 @@
     {
      "label_zh": "遭受仇敵報復",
      "domain": "relationships",
-     "definition_zh": "仇敵的報復與怒氣被評為格外可怕的遭遇。",
+     "definition_zh": "憎恨者帶來的災患、仇敵的報復與怒氣被評為格外可怕的遭遇。",
      "why_zh": "評價受害處境，未要求如何對待敵人。"
     }
    ],
@@ -3702,12 +3752,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：概念限定於遭受仇敵報復的處境，不推出對敵義務。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原則補入25:14前半憎恨者帶來的災患。"
     }
    }
   },
@@ -3724,7 +3774,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "說話者寧願與獅子和大蛇同住，也不願與邪惡女子同住，並說一切惡與女子的惡相比都小。",
+    "statement_zh": "說話者寧願與獅子和大蛇同住，也不願與邪惡女子同住；又說一切惡與女子的惡相比都小，並願罪人的分落在她身上。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -3744,6 +3794,40 @@
    },
    "justifications": [],
    "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "unspecified",
+     "statement_zh": "女子的惡使她的容貌改變，使她的面容晦暗如麻布。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "sirach.25.16-26",
+        "role": "original",
+        "quote": "Πονηρία γυναικὸς ἀλλοιοῖ τὴν ὅρασιν αὐτῆς, καὶ σκοτοῖ τὸ πρόσωπον αὐτῆς ὡς σάκκον."
+       }
+      ],
+      "note_zh": "希臘文作ὡς σάκκον（如麻布）；WEB 英譯作 like that of a bear，依原文。"
+     }
+    },
+    {
+     "outcome_type": "psychological",
+     "direction": "unspecified",
+     "statement_zh": "她的丈夫坐在鄰人中間，聽見了便苦苦嘆息。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "sirach.25.16-26",
+        "role": "original",
+        "quote": "Ἀναμέσον τοῦ πλησίον αὐτοῦ ἀναπεσεῖται ὁ ἀνὴρ αὐτῆς, καὶ ἀκούσας ἀνεστέναξε πικρά."
+       }
+      ],
+      "note_zh": "ἀκούσας沒有說聽見什麼。"
+     }
+    },
     {
      "outcome_type": "psychological",
      "direction": "unspecified",
@@ -3777,7 +3861,8 @@
    "known_issues_zh": [
     "這是對邪惡女子的強烈貶斥，不擴張為所有女子的性質。",
     "25:24 將罪與死亡起源歸於女人，屬本段的神學說明，未另推導女子普遍有罪的規範。",
-    "25:23兩分句是同一妻子負面評價的描寫；不使丈夫有福保留為修飾，不另推出取悅丈夫的獨立義務。"
+    "25:23兩分句是同一妻子負面評價的描寫；不使丈夫有福保留為修飾，不另推出取悅丈夫的獨立義務。",
+    "25:19後半κλῆρος ἁμαρτωλοῦ ἐπιπέσοι αὐτῇ是祈願語氣，屬說話者的詛願，不當作必然發生的神罰。"
    ],
    "stances": [
     {
@@ -3815,12 +3900,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：修正標題歧義，改說話者評價，後果標unspecified；25:17並非原後果所引，未照錯誤定位添加。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補25:17容貌變暗、25:18丈夫嘆息與25:19後半的詛願。"
     }
    }
   },
@@ -3866,11 +3951,11 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是多嘴妻子對安靜丈夫如沙坡的比喻，未另頒妻子少言的命令；discourage表示比喻的負面評價。"
+    "這是多嘴妻子對安靜丈夫如沙坡的比喻，未另頒妻子少言的命令；discourage表示比喻中對多嘴的負面評價。"
    ],
    "stances": [
     {
-     "concept": "speech.restraint",
+     "concept": "proposed:多言饒舌",
      "stance": "discourage"
     }
    ],
@@ -3889,6 +3974,14 @@
     "speaker_zh": "便西拉（Sirach）",
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "多言饒舌",
+     "domain": "speech",
+     "definition_zh": "話多、喋喋不休（γλωσσώδης），是慎言少言（speech.restraint）的反面。",
+     "why_zh": "原文負面描寫的是多嘴；speech.restraint搭配discourage會反成勸阻少言。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -3896,12 +3989,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：補明比喻及評價性質，population改all_people，避免當作只向妻子發布的義務。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：概念由speech.restraint改為proposed:多言饒舌，避免discourage反向勸阻少言。"
     }
    }
   },
@@ -4287,6 +4380,23 @@
        }
       ]
      }
+    },
+    {
+     "outcome_type": "psychological",
+     "direction": "unspecified",
+     "statement_zh": "無論富人或窮人，〔有良妻者〕心境美好，時時面容喜悅。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "sirach.26.01-12",
+        "role": "original",
+        "quote": "Πλουσίου δὲ καὶ πτωχοῦ καρδία ἀγαθὴ, ἐν παντὶ καιρῷ πρόσωπον ἱλαρόν."
+       }
+      ],
+      "note_zh": "δὲ承接26:1–3的良妻語境，原文沒有寫明主語是良妻的丈夫；也可讀作一般的心善面喜之語。"
+     }
     }
    ],
    "scope": {
@@ -4333,12 +4443,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：祝福描寫方向改unspecified，不把善妻當作丈夫履行規範的結果。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補26:4不分貧富皆心境美好、面容喜悅，與良妻的連接標interpretive。"
     }
    }
   },
@@ -5685,7 +5795,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "proposed:持守正義",
+     "concept": "proposed:背義入罪",
      "stance": "condemn"
     }
    ],
@@ -5706,10 +5816,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "持守正義",
+     "label_zh": "背義入罪",
      "domain": "self",
-     "definition_zh": "追求正義、避免不義或從正義轉入罪惡。",
-     "why_zh": "泛指正義生活，未專論公正無私或司法。"
+     "definition_zh": "從正義轉向罪惡（ἐπανάγων ἀπὸ δικαιοσύνης ἐπὶ ἁμαρτίαν）。",
+     "why_zh": "原文譴責的是背離正義；與正面的「持守正義」分開，避免condemn反成譴責持守正義。"
     }
    ],
    "tradition": "christianity",
@@ -5719,12 +5829,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪標題的必，改述將交付刀劍的文本後果。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：概念改為proposed:背義入罪，不再以condemn修飾持守正義。"
     }
    }
   },
@@ -6192,8 +6302,8 @@
     {
      "label_zh": "持守正義",
      "domain": "self",
-     "definition_zh": "追求正義、避免不義或從正義轉入罪惡。",
-     "why_zh": "泛指正義生活，未專論公正無私或司法。"
+     "definition_zh": "追求並持守正義的生活。",
+     "why_zh": "泛指正義生活，未專論公正無私或司法；背離正義另有「背義入罪」。"
     }
    ],
    "tradition": "christianity",
@@ -6203,12 +6313,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：配合26:28的處理，持守正義的定義刪去「從正義轉入罪惡」，只留正面內容。"
     }
    }
   },
@@ -6827,22 +6937,18 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "揭露祕密會毀壞信任，使人失去親密朋友，也使修復友誼失去希望。",
+    "statement_zh": "〔不宜〕洩漏祕密：文本以洩密者所受的損失來貶斥洩密。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "sirach.27.16-24",
        "role": "original",
        "quote": "Ὁ ἀποκαλύπτων μυστήρια ἀπώλεσε πίστιν, καὶ οὐ μὴ εὕρῃ φίλον πρὸς τὴν ψυχὴν αὐτοῦ."
-      },
-      {
-       "segment_id": "sirach.27.16-24",
-       "role": "original",
-       "quote": "Ὅτι θραῦσμά ἐστι καταδῆσαι, καὶ λοιδορίας ἐστὶ διαλλαγή· ὁ δὲ ἀποκαλύψας μυστήρια ἀπήλπισε."
       }
-     ]
+     ],
+     "note_zh": "27:16是描述句，勸戒語氣由描述整理而來。"
     }
    },
    "justifications": [],
@@ -6850,7 +6956,7 @@
     {
      "outcome_type": "relational",
      "direction": "if_violated",
-     "statement_zh": "信任遭破壞，找不到知心朋友。",
+     "statement_zh": "洩密者毀壞信任，找不到知心朋友。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -6866,7 +6972,7 @@
     {
      "outcome_type": "relational",
      "direction": "if_violated",
-     "statement_zh": "傷口可以包紮，辱罵之後可以和好；洩密者卻失去希望。",
+     "statement_zh": "洩密者陷於無望。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -6874,9 +6980,10 @@
        {
         "segment_id": "sirach.27.16-24",
         "role": "original",
-        "quote": "Ὅτι θραῦσμά ἐστι καταδῆσαι, καὶ λοιδορίας ἐστὶ διαλλαγή· ὁ δὲ ἀποκαλύψας μυστήρια ἀπήλπισε."
+        "quote": "ὁ δὲ ἀποκαλύψας μυστήρια ἀπήλπισε."
        }
-      ]
+      ],
+      "note_zh": "ἀπήλπισε沒有說無望於什麼；依同節前半的對照，多理解為友誼無法挽回。"
      }
     }
    ],
@@ -6891,9 +6998,11 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "27:21以傷口可以包紮、辱罵之後可以和好，對照洩密者的無望；這是對照，不是洩密造成的後果。"
+   ],
    "stances": [
     {
      "concept": "speech.secrets",
@@ -6922,12 +7031,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原則改為標interpretive的保密勸戒，失信、失友與無望只列於後果；27:21的傷口與和好對照移至註記。"
     }
    }
   },
@@ -8090,7 +8199,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "要遠離爭鬥，不助長急躁的爭吵。",
+    "statement_zh": "要遠離爭鬥。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -8099,11 +8208,6 @@
        "segment_id": "sirach.28.01-12",
        "role": "original",
        "quote": "Ἀπόσχου ἀπὸ μάχης, καὶ ἐλαττώσεις ἁμαρτίας· ἄνθρωπος γὰρ θυμώδης ἐκκαύσει μάχην."
-      },
-      {
-       "segment_id": "sirach.28.01-12",
-       "role": "original",
-       "quote": "Ἔρις κατασπευδομένη ἐκκαίει πῦρ, καὶ μάχη κατασπεύδουσα ἐκχέει αἷμα."
       }
      ]
     }
@@ -8209,12 +8313,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原則限於28:8直接說出的遠離爭鬥，28:11只留在後果。"
     }
    }
   },
@@ -8372,6 +8476,28 @@
        }
       ]
      }
+    },
+    {
+     "outcome_type": "worldly_harm",
+     "direction": "unspecified",
+     "statement_zh": "鞭打只留下傷痕，舌頭的打擊卻能折碎骨頭；倒在刀劍下的人雖多，卻不及因舌頭倒下的人。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "sirach.28.13-26",
+        "role": "original",
+        "quote": "Πληγὴ μάστιγος ποιεῖ μώλωπας, πληγὴ δὲ γλώσσης συγκλάσει ὀστᾶ."
+       },
+       {
+        "segment_id": "sirach.28.13-26",
+        "role": "original",
+        "quote": "Πολλοὶ ἔπεσαν ἐν στόματι μαχαίρας, καὶ οὐχ ὡς οἱ πεπτωκότες διὰ γλῶσσαν."
+       }
+      ],
+      "note_zh": "28:17–18泛說舌頭，依上下文（28:14–16的γλῶσσα τρίτη）屬讒舌的害處；是修辭性比較，不是可量化的統計。"
+     }
     }
    ],
    "scope": {
@@ -8422,12 +8548,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：咒責改詛咒，損害方向改unspecified，交代受害者不是違反詛咒命令者。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補28:17–18舌傷碎骨、因舌倒下者多於刀劍的修辭性後果。"
     }
    }
   },
@@ -9942,7 +10068,7 @@
     "sirach.29.14-20"
    ],
    "claim_type": "virtue_or_character",
-   "title_zh": "勿毀保證人財物並負恩",
+   "title_zh": "毀保人財物與遺棄恩人受貶",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
@@ -9985,7 +10111,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "relationships.gratitude",
+     "concept": "proposed:忘恩負義",
      "stance": "condemn"
     }
    ],
@@ -10004,6 +10130,14 @@
     "speaker_zh": "便西拉（Sirach）",
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "忘恩負義",
+     "domain": "relationships",
+     "definition_zh": "辜負、遺棄曾施恩或解救自己的人（ἀχάριστος），是感恩與報恩（relationships.gratitude）的反面。",
+     "why_zh": "原文譴責的是忘恩者與罪人；relationships.gratitude搭配condemn會反成譴責感恩。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -10011,12 +10145,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sirach.b005",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪去不直接對應毀壞保證人財物的property.debt，保留字面忘恩譴責，不補償還命令。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：概念由relationships.gratitude改為proposed:忘恩負義；標題去掉命令語氣，配合描述性類型。"
     }
    }
   },
@@ -10617,8 +10751,90 @@
      "notes_zh": "修訂：補26:28首項戰士因貧受困，保留說話者悲傷，未補救助命令。"
     }
    }
+  },
+  {
+   "id": "clm.sirach.25.01-15.t",
+   "segment_ids": [
+    "sirach.25.01-15"
+   ],
+   "claim_type": "value_ranking",
+   "title_zh": "心靈創傷最難承受",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "說話者寧可承受任何創傷，也不願承受心靈的創傷。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "sirach.25.01-15",
+       "role": "original",
+       "quote": "Πᾶσαν πληγήν καὶ μὴ πληγὴν καρδίας"
+      }
+     ],
+     "note_zh": "原文省略動詞，「寧可承受……也不願」是依句式補足的讀法。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "同節後半與25:23（πληγὴ καρδίας γυνὴ πονηρά）都把心靈創傷連到邪惡女子，本句可能是後半句的鋪陳；本主張只記錄字面的比較，不推出忍受其他傷害的義務，也不禁止情緒。"
+   ],
+   "stances": [
+    {
+     "concept": "wellbeing.suffering",
+     "stance": "rank"
+    }
+   ],
+   "population": {
+    "tags": [
+     "all_people"
+    ],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "便西拉（Sirach）",
+    "mode": "verse_maxim"
+   },
+   "tradition": "christianity",
+   "system": "christianity",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "sirach.b005",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依驗證意見補25:13前半對心靈創傷的比較評價。"
+    }
+   }
   }
  ],
  "notes_zh": "依希臘文抽取；祈禱中的願望保留祈禱語氣，人物引語與比喻不改作普遍命令。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

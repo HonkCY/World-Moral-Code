@@ -93,8 +93,6 @@
     "pli.vin.bu.pc08.analysis-p04",
     "pli.vin.bu.pc08.nonoffence"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "不向未受具者說自己實得的上人法",
    "reading": {
@@ -218,12 +216,12 @@
    ],
    "known_issues_zh": [
     "不犯條款「upasampannassa, bhūtaṁ āroceti」可讀作一項（向受具者說實有）或兩項（向受具者說；說實有），本主張取前者並標 interpretive。",
-    "制戒因緣中比丘所說的上人法，原文未說是否屬實；佛陀問「bhūtan」，答「bhūtaṁ」。",
+    "制戒因緣中佛陀問「Kacci pana vo, bhikkhave, bhūtan」，比丘答「Bhūtaṁ, bhagavā」，即所讚說的上人法屬實，與戒條「bhūtasmiṁ」（實有）的條件相應。",
     "戒條本身未寫明是「自己」的上人法，制戒因緣中比丘讚說的是他人（asuko bhikkhu）；〔自己〕是依語釋中第一人稱的犯相例句（如「paṭhamaṁ jhānaṁ samāpajjin」）補入。第三人稱的說法另見主張 clm.pli.vin.bu.pc08.analysis-p05.a（突吉羅）。"
    ],
    "stances": [
     {
-     "concept": "monastic.laity_relations",
+     "concept": "proposed:向未受具者披露上人法",
      "stance": "prohibit"
     },
     {
@@ -246,6 +244,16 @@
     "speaker_zh": "佛陀（依律典敘述）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "向未受具者披露上人法",
+     "domain": "monastic",
+     "definition_zh": "出家人向未受具足戒者（比丘、比丘尼以外的人）告知禪那、道果等上人法的成就，即使屬實。",
+     "why_zh": "這是具體學處；monastic.laity_relations 的邊界說明排除具體學處，speech.restraint 只表達一般的慎言，都不能指出所限制的披露內容與聽者。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -255,18 +263,18 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "依戒條、語釋、犯相與不犯條款整理為一條學處。修訂：known_issues 註明〔自己〕的依據；緣起呵責加註非戒條條件；conditions 移出罪名分級。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：更正 known_issues 中關於是否屬實的矛盾註記；依 monastic.laity_relations 的邊界說明，改用 proposed 概念。"
     }
    }
   },
   {
    "id": "clm.pli.vin.bu.pc08.analysis-p05.a",
    "segment_ids": [
-    "pli.vin.bu.pc08.analysis-p05"
+    "pli.vin.bu.pc08.analysis-p05",
+    "pli.vin.bu.pc08.rule",
+    "pli.vin.bu.pc08.nonoffence"
    ],
-   "tradition": "buddhism",
-   "system": "theravada",
    "claim_type": "action_prohibition",
    "title_zh": "以「那位比丘」的第三人稱方式向未受具者說上人法",
    "reading": {
@@ -275,7 +283,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "比丘以間接說法向未受具足戒者說上人法，例如「住在你寺院的那位比丘已入初禪」「受用你衣、食、住處、藥的那位比丘……」「你因他而布施寺院、衣……的那位比丘……」，犯突吉羅（dukkaṭa）。",
+    "statement_zh": "比丘以間接說法向未受具足戒者說〔實有的〕上人法，例如「住在你寺院的那位比丘已入初禪」「受用你衣、食、住處、藥的那位比丘……」「你因他而布施寺院、衣……的那位比丘……」，犯突吉羅（dukkaṭa）。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -303,31 +311,58 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "比丘",
-    "conditions_zh": "對象是未受具足戒者；以「那位比丘」的第三人稱方式說出。",
+    "conditions_zh": "對象是未受具足戒者；以「那位比丘」的第三人稱方式說出。本段是「向未受具者說實有上人法」這條學處（戒條「bhūtasmiṁ」）的犯相分別，所說同樣以實有為前提；本小段未重述此條件。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "pli.vin.bu.pc08.analysis-p05",
        "role": "original",
        "quote": "anupasampannassa— “yo te vihāre vasi so bhikkhu"
+      },
+      {
+       "segment_id": "pli.vin.bu.pc08.rule",
+       "role": "original",
+       "quote": "Yo pana bhikkhu anupasampannassa uttarimanussadhammaṁ āroceyya bhūtasmiṁ, pācittiyan”ti."
       }
-     ]
+     ],
+     "note_zh": "「實有」的條件依同一學處的戒條承接，故標 interpretive。"
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "最初犯者（ādikammika），不犯。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "pli.vin.bu.pc08.nonoffence",
+        "role": "original",
+        "quote": "Anāpatti—"
+       },
+       {
+        "segment_id": "pli.vin.bu.pc08.nonoffence",
+        "role": "original",
+        "quote": "ādikammikassāti."
+       }
+      ],
+      "note_zh": "本學處的不犯條款未限於波逸提，同樣適用於本段的突吉羅。向受具足戒者說的情形已在 scope 之外。"
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [
     "clm.pli.vin.bu.pc08.origin.a"
    ],
    "known_issues_zh": [
-    "原文未說所指的比丘是否就是說話者本人，也未說所說是否屬實；「間接說自己」是常見讀法，本主張不作此補足。"
+    "本小段未重述「實有（bhūta）」的條件；本主張依它屬於同一學處（戒條「bhūtasmiṁ」）的犯相分別而承接此條件。原文未說所指的比丘是否就是說話者本人；「間接說自己」是常見讀法，本主張不作此補足。"
    ],
    "stances": [
     {
-     "concept": "monastic.laity_relations",
+     "concept": "proposed:向未受具者披露上人法",
      "stance": "prohibit"
     },
     {
@@ -350,6 +385,16 @@
     "speaker_zh": "律典語釋（佛陀依律典傳統）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "向未受具者披露上人法",
+     "domain": "monastic",
+     "definition_zh": "出家人向未受具足戒者（比丘、比丘尼以外的人）告知禪那、道果等上人法的成就，即使屬實。",
+     "why_zh": "這是具體學處；monastic.laity_relations 的邊界說明排除具體學處，speech.restraint 只表達一般的慎言，都不能指出所限制的披露內容與聽者。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
    "provenance": {
     "extraction": {
      "run_id": "phase3-extract-v1",
@@ -359,8 +404,8 @@
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-26",
-     "notes_zh": "犯相中另制較輕罪名，依規範另立一筆。修訂：標題改為中性，不預設所指比丘是他人；第三式改引寫出完整的句子並註明省略。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：承接同一學處「實有」的條件並加入戒條證據；加入最初犯者不犯的例外；依 monastic.laity_relations 的邊界說明，改用 proposed 概念。"
     }
    }
   }

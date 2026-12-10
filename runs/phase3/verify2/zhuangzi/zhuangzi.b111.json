@@ -1,0 +1,69 @@
+{
+ "batch_id": "zhuangzi.b111",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-11",
+ "target": "runs/phase3/revise/zhuangzi/zhuangzi.b111.json",
+ "summary_zh": "修訂後整體忠實：兩段皆為知和對无足的反駁，已標敘事人物言說，無捏造理由或後果，无足的論敵說法未被當成主張。剩餘問題多為次要：10.c 的人群標籤與對象不一致、「則可以有之」讀法偏單一、11.a 六害的後果類型與方向、「滿若堵耳」的譯法與概念對應略鬆。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.29.10.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.29.10.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.29.10.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "known_issues 與 10.a 都以「知者」為對象，本筆 population 卻標 all_people，並寫「知者；以堯、舜、善卷、許由為例」，標籤與文字不一致，也把寓言人物的行為推廣到所有人。",
+     "suggestion_zh": "改為 junzi（比照 10.a，並註明清單無「知者」標籤），或將 zh 說明為「知者（以堯舜善卷許由為例）」。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「天下稱賢焉，則可以有之」的「之」可指稱譽，也可指前文所辭的天下／富貴（若如此，意為可以擁有而不必辭）。原則句直接寫成「〔這份稱譽〕可以擁有」，是採單一讀法。",
+     "suggestion_zh": "在原則句中保持與原文同樣的含糊，或把另一讀法補進 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.body_care recommend 的字面依據是「不以美害生」「不以事害己」，談的是不為外物傷害生命與自己，並非保養身體；對應略鬆。",
+     "suggestion_zh": "可保留但在 known_issues 註明；或改為 proposed 概念（不以外物傷己）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.29.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "六害原文是對「今富人」現況的描述，並非條件式後果；列為 direction=if_violated 並以 note 說明，仍把描述寫成後果。「疾」以 worldly_harm 標示，但原文「可謂疾矣」為比喻性定性，與 health_risk（統計風險）不同。",
+     "suggestion_zh": "direction 改 unspecified；「疾」維持 worldly_harm 或 psychological 皆可，但不要暗示為健康風險。"
+    },
+    {
+     "field": "claimed_consequences[3]",
+     "severity": "minor",
+     "problem_zh": "「滿若堵耳」被譯為「積滿如牆」並補〔財物〕；Legge 與另一種讀法是「像塞住耳朵、聽不進勸」。補字決定了讀法，且「辱」的後果因此改變。",
+     "suggestion_zh": "改為較字面的「滿溢而不知退避（滿若堵耳）」，不補〔財物〕，讀法分歧寫入 known_issues_zh（現有 known_issues 已提 Legge，可再明確說明）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.body_care recommend 在本段只有「繚意（絕）體」的字面依據，且是作為徒勞之害，不是勸人保養身體；mind.greed（貪財、貪權）反而有字面依據而未選。",
+     "suggestion_zh": "以 mind.greed discourage 取代或補充 health.body_care。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

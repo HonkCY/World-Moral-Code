@@ -285,6 +285,10 @@
    "stances": [
     {
      "concept": "consumption.fasting",
+     "stance": "require"
+    },
+    {
+     "concept": "consumption.meal_times",
      "stance": "prohibit"
     }
    ],
@@ -310,12 +314,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：補明《克里托特》的論據；分開卡雷特神罰與過失違反的贖罪祭責任。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：贖罪日禁止進食即要求禁食，consumption.fasting 立場由 prohibit 改為 require；另以 consumption.meal_times prohibit 表達該日進食受禁。"
     }
    }
   },
@@ -1212,6 +1216,10 @@
     {
      "concept": "consumption.alcohol",
      "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1236,12 +1244,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：立場改對應酒；標明味道如本體的規則為本段引述《拿細耳篇》的解釋。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：禁限及於浸泡葡萄的飲品與葡萄的味道，不只酒類，增列 consumption.dietary_laws prohibit。"
     }
    }
   },
@@ -1619,7 +1627,8 @@
    "alternatives": [],
    "known_issues_zh": [
     "本條以五類禁物的計罰說明它們分屬不同誡命；此論證不另拆成五條重複禁令。",
-    "本段對五類拿細耳禁物的一般說明：葡萄酒、葡萄、葡萄乾、葡萄籽和葡萄皮各自計罰；同吃鮮葡萄、葡萄乾、籽、皮並喝擠出的葡萄汁，受五次鞭刑。這些拿細耳人的禁物也可合計達一橄欖量而受鞭刑；酒與醋不另計兩次。 證據包括「אכל ענבים לחים ויבשים חרצנים וזגים וסחט אשכול של ענבים ושתה לוקה חמש.」及「שאיסורי נזיר אלו כלם מצטרפין לכזית ולוקה על כזית מכלן.」。"
+    "本段對五類拿細耳禁物的一般說明：葡萄酒、葡萄、葡萄乾、葡萄籽和葡萄皮各自計罰；同吃鮮葡萄、葡萄乾、籽、皮並喝擠出的葡萄汁，受五次鞭刑。這些拿細耳人的禁物也可合計達一橄欖量而受鞭刑；酒與醋不另計兩次。 證據包括「אכל ענבים לחים ויבשים חרצנים וזגים וסחט אשכול של ענבים ושתה לוקה חמש.」及「שאיסורי נזיר אלו כלם מצטרפין לכזית ולוקה על כזית מכלן.」。",
+    "本段說明醋之所以受禁，是因為酒變質成醋後，其禁制的根源並未離開：「שהחומץ אמנם נאסר כי שרש איסורו לא יסתלק ממנו בהפסדו」；因此酒與醋同屬一項禁令，不分計兩次。"
    ],
    "stances": [
     {
@@ -1649,12 +1658,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：五類禁物計罰與合量的一般說明移入 known_issues_zh；本條後果只保留葡萄皮的鞭刑。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：在 known_issues_zh 補上本段對醋仍受禁的理由。"
     }
    }
   },
@@ -1735,8 +1744,12 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "worship.purity",
+     "concept": "proposed:拿細耳人接近死者",
      "stance": "prohibit"
+    },
+    {
+     "concept": "worship.purity",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1754,6 +1767,14 @@
     "speaker_zh": "邁蒙尼德（Maimonides）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拿細耳人接近死者",
+     "domain": "worship",
+     "definition_zh": "拿細耳人因死者（包括父母）而沾染不潔，或進入有死者的帳幕（אהל המת）。",
+     "why_zh": "worship.purity 只能以 require 表達保持潔淨；被禁止的具體行為（因死者沾染不潔、進入屍帳）需要另一個概念才能標 prohibit。本批 neg207、neg208 共用。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1761,12 +1782,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：增列因死者沾染不潔的具體行為概念標 prohibit；worship.purity 改為 require，避免讀成禁止潔淨。"
     }
    }
   },
@@ -1840,8 +1861,12 @@
    ],
    "stances": [
     {
-     "concept": "worship.purity",
+     "concept": "proposed:拿細耳人接近死者",
      "stance": "prohibit"
+    },
+    {
+     "concept": "worship.purity",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1859,6 +1884,14 @@
     "speaker_zh": "邁蒙尼德（Maimonides）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拿細耳人接近死者",
+     "domain": "worship",
+     "definition_zh": "拿細耳人因死者（包括父母）而沾染不潔，或進入有死者的帳幕（אהל המת）。",
+     "why_zh": "worship.purity 只能以 require 表達保持潔淨；被禁止的具體行為（因死者沾染不潔、進入屍帳）需要另一個概念才能標 prohibit。本批 neg207、neg208 共用。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1866,12 +1899,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：在後果標明引述來源，並把探病例子移到 known_issues_zh。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：增列進入屍帳的具體行為概念標 prohibit；worship.purity 改為 require，避免讀成禁止潔淨。"
     }
    }
   },
@@ -2208,7 +2241,7 @@
    "segment_ids": [
     "sefer-hamitzvot.neg212"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "action_prohibition",
    "title_zh": "不完整葡萄串須留給窮人",
    "reading": {
     "basis": "primary_text",
@@ -2267,6 +2300,10 @@
     {
      "concept": "generosity.poor",
      "stance": "require"
+    },
+    {
+     "concept": "proposed:收取留貧作物",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -2284,6 +2321,14 @@
     "speaker_zh": "邁蒙尼德（Maimonides）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "收取留貧作物",
+     "domain": "generosity",
+     "definition_zh": "收割時收盡田角或拾取落穗等原應留給窮人的作物。",
+     "why_zh": "generosity.poor 可表達留給窮人的要求，但其 prohibit 易被讀成禁止救濟；另提具體收取行為，以表達不得收盡或拾取的禁限。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -2291,12 +2336,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：依希伯來文說明其他樹木句無否定詞，並指出其後明述遺忘物規定；不依其他語言版本改寫。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：本條是禁止採收不完整葡萄串的消極誡命，主類型改為 action_prohibition，增列收取留貧作物 prohibit，與 neg210、neg211 一致。"
     }
    }
   },
@@ -2400,7 +2445,7 @@
    "segment_ids": [
     "sefer-hamitzvot.neg213"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "action_prohibition",
    "title_zh": "落地葡萄須留給窮人",
    "reading": {
     "basis": "primary_text",
@@ -2452,6 +2497,10 @@
     {
      "concept": "generosity.poor",
      "stance": "require"
+    },
+    {
+     "concept": "proposed:收取留貧作物",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -2469,6 +2518,14 @@
     "speaker_zh": "邁蒙尼德（Maimonides）",
     "mode": "rule_formulation"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "收取留貧作物",
+     "domain": "generosity",
+     "definition_zh": "收割時收盡田角或拾取落穗等原應留給窮人的作物。",
+     "why_zh": "generosity.poor 可表達留給窮人的要求，但其 prohibit 易被讀成禁止救濟；另提具體收取行為，以表達不得收盡或拾取的禁限。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -2476,16 +2533,16 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sefer-hamitzvot.b035",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂：本條是禁止收集落地葡萄粒的消極誡命，主類型改為 action_prohibition，增列收取留貧作物 prohibit，與 neg210、neg211 一致。"
     }
    }
   }
  ],
  "notes_zh": "僅據本批希伯來文譯本抽取；證據均標 translation／interpretive。理由、刑罰與補正規定歸入所屬規範。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

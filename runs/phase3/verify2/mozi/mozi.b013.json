@@ -1,0 +1,140 @@
+{
+ "batch_id": "mozi.b013",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b013.json",
+ "summary_zh": "整體忠實，引文與歸屬大致正確，沒有捏造要素。主要問題是尚同下的後果漏列、少數立場與類型偏強或不貼切，以及 14.04.c 把理由另立一筆。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.13.09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "原文「愛民不疾，民無可使」直接說不深切愛民的後果是人民無可使用，且「爲政若此，唯欲毋與我同，將不可得也」是照做的後果，兩者都沒有放進 claimed_consequences。",
+     "suggestion_zh": "補入 if_violated（民無可使）與 if_followed（人民無不與上同）兩項後果，outcome_type 可用 social_political。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.13.09.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「爲政若此，唯欲毋與我同，將不可得也」是依上述做法施政的後果（人民必與上同），三筆都未收入後果欄。",
+     "suggestion_zh": "補一項 if_followed 後果，引「爲政若此，唯欲毋與我同，將不可得也」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.13.09.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「爲政若此，唯欲毋與我同，將不可得也」是依上述做法施政的後果（人民必與上同），三筆都未收入後果欄。",
+     "suggestion_zh": "補一項 if_followed 後果，引「爲政若此，唯欲毋與我同，將不可得也」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.13.09.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.14.01.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.14.02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.14.02.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "`meta.universality` 的 define 立場用來標示「亂源的診斷」不貼切：define 只用於說明某德或義務是什麼，本筆是因果診斷（亂起於不相愛），並非界定兼愛。",
+     "suggestion_zh": "改用較貼切的概念（例如 relationships.benevolence 的 condemn／proposed 概念），或少放該立場；claim_type other 與之相配。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement_zh 以「文本診斷……」開頭，是整理者的後設說法，不是轉述原文。",
+     "suggestion_zh": "直接寫「亂起於不相愛：各人只愛自己或己方而不愛對方，因而虧損對方以自利」。"
+    },
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "population 標 children、parents、rulers、officials，但本筆 scope 還列盜賊、大夫、諸侯，標籤未涵蓋盜賊。",
+     "suggestion_zh": "population 改為 all_people，或僅保留 zh 描述。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.14.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 寫的是因果論斷（兼相愛便能致治），原文是「若使天下兼相愛」的假設與反問，並無「應當」；卻標 ideal_or_exhortation 與 recommend 立場。known_issues 已承認這點，但類型與立場仍偏強。",
+     "suggestion_zh": "可維持主張，但立場改為 praise 或在 curation_note 說明；或將兼愛作為原則、致治作為後果。"
+    },
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "盜賊消失標 worldly_benefit 不貼切，與第三項同屬社會秩序。",
+     "suggestion_zh": "改為 social_political。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.14.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "principle 為「不可不禁惡、勸愛」（義務性，claim_type 為 action_obligation），立場卻標 recommend；且「禁相惡」與兼愛（meta.universality）未反映在立場。",
+     "suggestion_zh": "立場改為 require，並視需要加 mind.ill_will（禁相互憎惡）與 meta.universality。"
+    },
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "speaker_zh 為 null，但 principle 的證據與 scope 都引「故子墨子曰不可以不勸愛人者」，說話者是墨子（同段 14.04.c 即標墨子），兩筆不一致。",
+     "suggestion_zh": "speaker_zh 改為「墨子」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.14.04.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "本筆內容與 14.04.a 的 justification 完全相同（「天下兼相愛則治，交相惡則亂」），是把理由另立一筆；規範要求理由不另立。且這是條件式因果句，標 ideal_or_exhortation 與兩個 recommend 立場超出原文。",
+     "suggestion_zh": "併入 14.04.a 作理由（已有），或保留但改為描述性類型、立場改 praise/condemn（愛／交惡），並在 known_issues 註明與 14.04.a 重複。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.14.02",
+   "what_zh": "原文把不孝、不慈、盜賊竊賊、大夫亂家、諸侯攻國都稱為「亂」（負面定性）；現有抽取只留下亂源診斷，沒有一筆把這些行為列為被否定的對象。",
+   "quote": "臣子之不孝君父，所謂亂也。"
+  }
+ ],
+ "screening": []
+}

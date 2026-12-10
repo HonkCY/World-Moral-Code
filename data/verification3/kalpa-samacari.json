@@ -1,0 +1,288 @@
+{
+ "note": "Independent AI verification findings and how the revision agent resolved them (phase 3).",
+ "work": "kalpa-samacari",
+ "claims": {
+  "clm.kalpa-samacari.01.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "justifications",
+     "severity": "minor",
+     "problem_zh": "原文 [1]-[2] 明說大雄於此時開始的理由是此時在家人多已整理好住屋（塗灰泥、鋪草、塗牛糞、挖溝等）；抽取只列「沿襲先例」，漏掉文本實際給的理由。",
+     "suggestion_zh": "補一筆 justification：在家人此時已整理、清潔住屋（引 [2]），並保留沿襲一筆。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "第1–2行自問自答，明白給出大雄此時開始安居的理由（在家人已整理住屋）；補為一筆 justification（kind other），保留沿襲先例一筆，並註明文本未說住屋整理與安居時間的關聯。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.04.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "原文三句皆為「allowed」（准許給／准許受），principle 也是准許，但 claim_type 為 constitutive_rule、立場為 require，方向偏強。",
+     "suggestion_zh": "改為 permission 類並用 permit，或明確說明是依師長指示而定的准許規則。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "三句皆為 allowed（准給／准受，並排除另一方）；claim_type 改為 permission，立場改為 monastic.teacher_pupil permit。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.05.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "清單明列 liquor 與 meat，僅用 monastic.food；可另加 consumption.alcohol／consumption.meat（文字面有依據）。另英譯是限制「經常」取用，與全面禁止不同，principle 已寫經常，維持即可。",
+     "suggestion_zh": "加上 consumption.meat 或 consumption.alcohol 立場（prohibit 或 discourage），或在 known_issues 說明未加之由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "清單明列 liquor 與 meat，加上 consumption.alcohol、consumption.meat（prohibit），並在 known_issues_zh 說明只禁止強健者在安居期間經常攝取，不是全面禁止。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.06.b": {
+   "verdict": "major",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "[18] 施者說「You may after (the sick man has got his share) eat it or drink it」，被許可食用的是向施者受食的乞食者（Sir），不是病者；抽取寫成「允許病者取份後自行食用」，把受益者換成病者，意思錯誤。",
+     "suggestion_zh": "改為：施者在病者取得所需份量後，允許乞食者自己食用多出之物時，可接受；但不可假稱是為病者而接受。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "意見成立：施者對被稱為 Sir 的乞食者說 You may … eat it or drink it，可食用者是乞食者。已改寫 principle 與標題。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.09.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "原文為「is allowed to accept only one kind of drink」，是對可受飲料的限定許可，以 action_prohibition／prohibit 呈現偏強。",
+     "suggestion_zh": "可改為 permission，stance 加 consumption.fasting，或在 principle 保留「僅准」的語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "原文是 is allowed to accept only one kind of drink 的限定許可；與 09.a–d 一致改為 permission／monastic.food permit，principle 保留「只准」與不含熟米的條件。未加 consumption.fasting：本條規範的是可受的飲料，不是斷食本身。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.09.f": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "全不進食者的飲水條件（過濾、有限、足量）以 monastic.food require 標示，未標示斷食本身；英譯用 allowed only 的限定語氣。",
+     "suggestion_zh": "加 consumption.fasting，並說明是對可受飲料的限定。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析（consumption.fasting 應配何種立場需斟酌；principle 已寫「只可接受」，must 諸條件仍屬要求）。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.10.e": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "reading",
+     "severity": "minor",
+     "problem_zh": "此條只來自 Jacobi 注 300:4，該注是在說明（並可能轉述）注釋者對條文的理解；以 primary_text 讀法、speaker 為 Jacobi 呈現，與規範的 commentary 規則不一致，且用 mode other。",
+     "suggestion_zh": "改為注釋讀法（basis interpretation／commentary）並註明出處，或降為原文主張的 known_issues。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "此筆只依 Jacobi 譯注300:4，不是正文規定，也不屬可登錄的傳統注釋社群讀法；刪除本筆，內容改寫進 10.b 的 known_issues_zh 並註明出處。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.17.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "許可對象清單遺漏 Ganadhara（gaṇadhara）與 founder of the Gana，並把 head of the Gana 譯為「團體領袖」而未分列。",
+     "suggestion_zh": "補上「教團首領（Ganadhara）、教團創立者」。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "補列教團首領（Ganadhara）與教團創立者（founder of the Gana），head of the Gana 改譯為教團之長並分列；同時併入原 17.b 的譯注內容、清空 alternatives。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.17.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "reading",
+     "severity": "minor",
+     "problem_zh": "「全年適用」只來自 Jacobi 注 306:1，注文主語為注釋傳統（commentary 的說法），以 primary_text 讀法呈現、speaker 為 Jacobi，會被誤讀為經文本身的主張。",
+     "suggestion_zh": "改立為注釋讀法並標註來源，或僅寫入 17.a 的 known_issues_zh。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "「全年適用」只見於 Jacobi 譯注306:1，正文只說安居期間；刪除本筆，改寫進 17.a 的 known_issues_zh 並註明出處。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.18.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆合併了服藥、醫療、較高苦行、臨終斷食、出入、飲食、便溺、學習、守夜多項各自獨立的請准要求；且 §48 以省略回指 §46 的理由（教師知道如何補正錯誤）及准駁，justifications 卻為空。",
+     "suggestion_zh": "可拆成請准服藥／醫療、請准苦行與臨終修行、請准日常行事等；並補上回指的理由。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "所列事項性質差異大（服藥醫療、苦行與臨終斷食、日常行事），拆為 18.a（服藥與醫療）、新增 18.b（較高苦行與臨終斷食）、18.c（出入飲食便溺學習守夜）；三筆都補上第48節以省略回指第46節的理由（教師知道如何補正錯誤），引第18段回指句與第17段原句，segment_ids 加入 kalpa-samacari.17。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.22.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "便器（糞、尿、唾盂）歸在 monastic.robes_dwelling（衣、住處與用具）勉強；是否有更貼切概念可考慮 proposed。",
+     "suggestion_zh": "可維持並於 known_issues 說明，或用 proposed:便器配備。",
+     "resolution": {
+      "action": "rejected",
+      "note_zh": "monastic.robes_dwelling 的定義是「衣、住處與用具」，三個便器屬出家眾的用具，概念貼切，不需改用 proposed。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.22.b": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "一筆混合了「安居期間不得留短髮」「男子應剃或拔」與三種週期；原文未明確連結週期是否專屬安居期（KI 已提及）。",
+     "suggestion_zh": "可拆為除髮義務與週期兩筆，或在 principle 保留不確定語氣。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "除髮義務與所列週期在正文緊連，維持一筆；principle 改為「正文接著列出」並明寫週期是否只限安居期間正文未說。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.24.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "譯文沒有給這條規則任何分量標記或罪名（只有 should / not allowed），標 strong 是抽取者的感覺。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：譯文只有 should，沒有罪名或處分。strength 改為 unspecified，note_zh 註明譯文措辭。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.25.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "譯文沒有給這條規則任何分量標記或罪名（只有 should / not allowed），標 strong 是抽取者的感覺。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：譯文只有 should／must，沒有罪名或處分。strength 改為 unspecified，note_zh 註明譯文措辭。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.26.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "譯文沒有給這條規則任何分量標記或罪名（只有 should / not allowed），標 strong 是抽取者的感覺。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：譯文只有 should，沒有罪名或處分。strength 改為 unspecified，note_zh 註明譯文措辭。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.27.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "譯文沒有給這條規則任何分量標記或罪名（只有 should / not allowed），標 strong 是抽取者的感覺。",
+     "suggestion_zh": "改為 unspecified。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：譯文只有 not allowed，沒有罪名或處分。strength 改為 unspecified，note_zh 註明譯文措辭。"
+     }
+    }
+   ]
+  },
+  "clm.kalpa-samacari.concl.a": {
+   "verdict": "minor",
+   "by": "claude-sonnet-5-5",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "community.religious_community recommend 與文本不合：結語談的是守行規者的解脫後果與出生次數，不是宗教共同體的義務。",
+     "suggestion_zh": "改用 wellbeing.liberation（或 monastic.asceticism），或少放一個。",
+     "resolution": {
+      "action": "deferred",
+      "note_zh": "立場留待逐概念分析。（改用 wellbeing.liberation 也不貼切：解脫在此是後果，不是主張對解脫的立場；需斟酌，暫不改。）"
+     }
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "譯文只宣稱守行規者將解脫（'some will reach perfection... none will have to undergo more than seven or eight births'），沒有勸勉句；「勸勉」是從語境讀出，known_issues 也承認。",
+     "suggestion_zh": "principle 改為描述性：宣稱遵守雨季長老行規的無繫派出家人將在一至三生內解脫；claim_type 可保留 ideal_or_exhortation 但註明是推讀。",
+     "resolution": {
+      "action": "fixed",
+      "note_zh": "成立：principle 改為描述性的後果宣稱，刪去「勸勉」措辭；沒有照建議寫「一至三生內解脫」，因為譯文說有的要到第七、八生。標題改為「守雨季行規者將得解脫」；claim_type 保留 ideal_or_exhortation，並在 known_issues_zh 註明這是推讀。"
+     }
+    }
+   ]
+  }
+ }
+}

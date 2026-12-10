@@ -1,0 +1,140 @@
+{
+ "batch_id": "mozi.b009",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b009.json",
+ "summary_zh": "多數尚同主張忠於原文，引文與條目對應大致正確；主要問題是 11.02.g 與 11.04.a 把述古敘事升格為命令（g 並把諸侯國君也寫成選賢者），以及 e 把後果放進原則、c 的適用對象誤寫為各層。11.01 對互助（相勞、相分、相教）的隱含譴責未被抽出。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.11.02.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.11.02.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "理由引自 11.01 的無政長亂象，但原文並未在此處明說「所以要以上級是非為是非」，該連結是尚同論證的結構（「夫明虖天下之所以亂者，生於無政長」）；標 explicit 略強。",
+     "suggestion_zh": "support 改 interpretive，或加引 11.02 開頭「夫明虖天下之所以亂者，生於無政長」並於 known_issues 說明連結出自論證結構。"
+    },
+    {
+     "field": "claimed_consequences[2]",
+     "severity": "minor",
+     "problem_zh": "第三筆後果是政長「壹同其義」使鄉國天下得治，主體是政長而非遵行的百姓，與本主張（百姓上同）對象不一致；註已自承，但仍易讀成百姓服從的後果。",
+     "suggestion_zh": "可刪，或改寫為『政長統一標準使所治得治，百姓上同為其機制』並標 interpretive。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "自造 proposed:尚同於上，但清單已有 governance.obedience_state（服從政權）與 governance.loyalty_ruler 可部分對應；至少應說明為何不採用。",
+     "suggestion_zh": "在 concept_proposals.why_zh 說明與 obedience_state 的差異（統一是非而非守法）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees 寫「受各層政令的百姓」，但「上有過則規諫之，下有善則傍薦之」只出現在天子對天下百姓的政令，里長、鄉長、國君三層政令並無此句。",
+     "suggestion_zh": "addressees 改為「天下之百姓（天子政令所對）」，證據已是天子政令，去掉『各層』。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.11.02.e",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把懲罰與譴責的後果直接寫進原則句，而 claimed_consequences 為空；依規範後果應放後果欄。且引文只引了賞譽句與罰毀句，原則（應上同而不下比）僅由賞罰反推，狀態 explicit 稍強。",
+     "suggestion_zh": "原則只寫『上同而不下比』；賞譽、罰毀各放 claimed_consequences（outcome_type communal_sanction/legal_penalty）。"
+    },
+    {
+     "field": "title/split",
+     "severity": "minor",
+     "problem_zh": "與 clm.mozi.11.02.b（以上級是非為是非＝上同）內容高度重疊，e 的新增部分只有「不下比」，未清楚區分。",
+     "suggestion_zh": "說明 e 專指『不下比（不與下結黨）』與 b 並列，或合併為一筆。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.f",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.11.03.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「則葘猶未去也」（只上同於天子而不上同於天，災害仍未除）是明文的後果，未列入後果，只寫在 known_issues；現有後果只有天罰。",
+     "suggestion_zh": "補一筆 if_violated 後果：只上同於天子而不上同於天則災害未去（葘＝災，依閒詁），標注 OCR/字義。"
+    },
+    {
+     "field": "strength",
+     "severity": "minor",
+     "problem_zh": "義務語氣（『須』）來自推論，strength unspecified 合理，但 claim_type action_obligation 對一個以災罰申說的論述略強。",
+     "suggestion_zh": "可維持，但 curation_note 註明為 argument 推得。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.02.g",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "原文「是故選天下之賢可者，立以爲天子」等是述古的敘事（天下未有政長之時如何立政長），沒有命令語氣；修訂改寫為「應選擇……」並設為 action_obligation、addressees『立置政長者』，把敘事當成普遍命令。",
+     "suggestion_zh": "改為 narrative/ideal 性質（claim_type ideal_or_exhortation，speech_act narrative_example 或 argument），statement 用『依本段敘述，天下有政長是由選賢者設立』，known_issues 說明推廣程度。"
+    },
+    {
+     "field": "principle/evidence",
+     "severity": "major",
+     "problem_zh": "principle 把「立諸侯國君」也列為選賢者，但引文「故畫分萬國，立諸侯國君」並未說選賢可者；只有天子、三公、正長明言『賢可者』。另譯文『Heaven chose』的主語『天』原文沒有。",
+     "suggestion_zh": "principle 去掉諸侯國君的賢可說，或明寫其未言賢；不要依譯文補『天』。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees『立置政長者』原文沒有明指誰來選，是修訂者補的說法。",
+     "suggestion_zh": "寫 null 並標 undetermined。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.11.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「古者聖王爲五刑……所以連收天下之百姓不尚同其上者也」是述古與類比（絲縷有紀、網罟有綱），不是命令；作 action_obligation 並用 justice.punishment require 偏強，且 addressees『聖王』為古人。",
+     "suggestion_zh": "claim_type 改 ideal_or_exhortation 或 other，stance 改 praise/define，明記為對聖王做法的肯定性敘述，並在 known_issues 說明推廣程度。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "mozi.11.01",
+   "what_zh": "無政長時有餘力、財、良道而不互相幫助、教導，被描述為『天下之亂，至若禽獸然』；隱含對不相勞、不相分、不相教、以水火毒藥相害的譴責，可至少抽一筆（condemn，並標 interpretive），目前 11.01 僅以 partial 帶過、無任何主張。",
+   "quote": "腐㱙餘財不以相分，隱匿良道不以相教"
+  }
+ ],
+ "screening": []
+}

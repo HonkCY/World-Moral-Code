@@ -1,0 +1,178 @@
+{
+ "batch_id": "zhuangzi.b105",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-11",
+ "target": "runs/phase3/revise/zhuangzi/zhuangzi.b105.json",
+ "summary_zh": "整體忠實，沒有捏造理由或後果；主要問題是少數補字過寬（13.b「所有」）、15.a 把孔子自述加強為「君子應」、數個概念對應偏鬆，皆為 minor。幾處敘事中的評價句未漏，但 28.12 曾子典範與 28.15 孔子斥子路子貢為「細人」未另抽，屬小遺漏。",
+ "claims": [
+  {
+   "claim_id": "clm.zhuangzi.28.12.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "本筆 speech_act.mode 標 narrative_example，但 .b、.c 同為「故……者忘……」的結論句卻標 direct_teaching，三筆不一致；「故」句是敘述者的歸結，並非曾子的敘事。",
+     "suggestion_zh": "三筆統一，建議皆標 direct_teaching 或 verse_maxim 之類，並在 known_issues 說明是由曾子敘事歸結而來。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.12.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.12.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.13.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 把兩件事併成一句：格言「知足者，不以利自累也」與「顏回心意受孔子讚許」（敘事評價）；後半是敘事，不是格言內容。",
+     "suggestion_zh": "principle 只寫格言；孔子讚許顏回放進 known_issues_zh 或 curation_note。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.13.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「失去〔所有〕」的〔所有〕是補字，且比原文更廣；原文只說「失之」，known_issues 自己也承認所指未明，與 principle 的補字矛盾。",
+     "suggestion_zh": "改為「失去〔所得之外的東西〕」或乾脆寫「失之而不懼」的字面意思，不補「所有」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.fear 標 discourage 比原文強；原文只描述自得者不懼，並未勸人不要憂懼。",
+     "suggestion_zh": "可去掉 mind.fear 或維持 praise equanimity 一項。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.13.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.14.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "health.body_care 的定義是「愛惜身體、不毀傷身體」；「重生」是看重生命，與保養身體不完全相同。同批 12.b 才刪掉過無字面依據的 body_care。",
+     "suggestion_zh": "改用 proposed:重生，或附 known_issues 說明對應是近似。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.14.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.14.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "「可謂有其意矣」的「其意」，Legge 譯為對道「有些理解」（some idea of it），principle 與概念卻作「向道的志意」；兩種讀法不同，只採用其中一種而未註明。",
+     "suggestion_zh": "在 known_issues_zh 註明 Legge 讀為「對道有些領會」，並把 proposed 概念定義放寬為「有其意」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.15.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原文「故內省而不窮於道，臨難而不失其德」是孔子描述自己（承上「今丘抱仁義之道」）的結論，並非明說「君子應」；principle 用「應」把自述加強成對君子的規範。",
+     "suggestion_zh": "改為「孔子說自己內省而不困於道，臨難不失其德」，並在 known_issues 說明此為作者所肯定的理想，不是命令。"
+    },
+    {
+     "field": "missing",
+     "severity": "minor",
+     "problem_zh": "同段孔子說「陳、蔡之隘，於丘其幸乎！」（把困厄稱為幸）未入此筆。",
+     "suggestion_zh": "可補入理由或另列。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.15.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.15.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.16.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.officials 的範圍是「選賢與官吏、出仕的條件」；無擇斥責的是舜以天下相讓並沾污自己，並非對官吏的評價，對應偏鬆。",
+     "suggestion_zh": "改用 proposed:恥受讓位，或在 known_issues 說明對應為近似。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "principle 一句話很繞（「以舜從田間轉而遊於堯門，且又要……為可羞的行為」），且「辱」是原文括號內補字，未在 known_issues 說明。",
+     "suggestion_zh": "簡化中文並註明「辱」為整理者校補之字。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.16.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "self.integrity 的定義是「言行一致、不因處境改變操守」；注文「殺身以成化，無求生以害仁」談的是捨生成仁，沒有直接談操守。",
+     "suggestion_zh": "刪去 self.integrity，保留 courage.martyrdom。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.zhuangzi.28.16.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "mind.greed condemn 比注文強；郭象只說兩者高下如天地，並未直接譴責貪利。",
+     "suggestion_zh": "改為 rank 一項即可，或在 note 說明 condemn 為由比較推得。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "zhuangzi.28.15",
+   "what_zh": "孔子斥子路、子貢「細人」，暗示以窮通外境評量君子是淺見；可另立一筆 condemn 或併入 15.c。",
+   "quote": "由與賜，細人也！"
+  },
+  {
+   "segment_id": "zhuangzi.28.12",
+   "what_zh": "曾子貧困而天子不能臣、諸侯不能友，作為不為權位所屈的典範，未抽；可視為 exemplar 主張。",
+   "quote": "天子不得臣，諸侯不得友。"
+  }
+ ],
+ "screening": []
+}

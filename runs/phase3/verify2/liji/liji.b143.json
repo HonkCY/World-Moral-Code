@@ -1,0 +1,20 @@
+{"batch_id":"liji.b143","verifier_model":"claude-sonnet-5-5","date":"2026-12-10","target":"runs/phase3/revise/liji/liji.b143.json",
+"summary_zh":"本批單段五筆主張，引文與意思大致忠實，未見捏造或方向錯誤。問題集中在：a、b 把泛指的「男教／婦順不脩→日月食」掛成界定句的 if_violated 後果；c、d 將「蕩」譯為「整治」略偏、概念偏少；e 的 scope.addressees 為 null 卻標 explicit。皆為 minor。",
+"claims":[
+{"claim_id":"clm.liji.44.009.a","verdict":"minor","issues":[
+{"field":"claimed_consequences[0]","severity":"minor","problem_zh":"原則是對天子職分的界定（「天子脩男教，父道也」，非命令），後果句「男教不脩……日爲之食」原文泛指男教，未說是天子不修所致。把它掛成本主張的 if_violated 後果，等於把『界定』當成『可違反的義務』，連結依賴抽取者推論（known_issues 已承認）。","suggestion_zh":"後果改標 direction=unspecified 並註明連結為整理者的推論，或移到 justifications／known_issues，不放進 claimed_consequences。"},
+{"field":"assumptions[0]","severity":"minor","problem_zh":"「天子與后如日月、陰陽，相須而後成」是原文自己的類比陳述，並非本主張所依賴的形上前提；標 metaphysical 且 explicit 略強。","suggestion_zh":"可降為 known_issues 或標為 interpretive 的類比。"}]},
+{"claim_id":"clm.liji.44.009.b","verdict":"minor","issues":[
+{"field":"claimed_consequences[0]","severity":"minor","problem_zh":"同 a：原文「婦順不脩……月爲之食」泛指婦順，未限於后；且原文此處用「婦順」，主張用「女順」，兩詞在文中被視為同指是推論。","suggestion_zh":"同 a 處理，並在 known_issues 說明婦順／女順的對應是推論。"},
+{"field":"assumptions[0]","severity":"minor","problem_zh":"同 a，類比被當成形上前提。","suggestion_zh":"同 a。"}]},
+{"claim_id":"clm.liji.44.009.c","verdict":"minor","issues":[
+{"field":"principle","severity":"minor","problem_zh":"「蕩天下之陽事」的「蕩」是滌除、清除之意（Legge 譯 purifying），轉述為「整治」意思偏向治理。","suggestion_zh":"改為「滌除天下的陽事〔之失〕」或照原詞「蕩」保留。"},
+{"field":"stances","severity":"minor","problem_zh":"日食時素服修職是儀制性行為，只標 social.roles define，未含 social.ritual_propriety；概念覆蓋偏少。","suggestion_zh":"可加 social.ritual_propriety（define），或維持現狀並接受次優。"}]},
+{"claim_id":"clm.liji.44.009.d","verdict":"minor","issues":[
+{"field":"principle","severity":"minor","problem_zh":"同 c：「蕩天下之陰事」轉述為「整治」略偏，原義為滌除。","suggestion_zh":"改為「滌除」。"},
+{"field":"stances","severity":"minor","problem_zh":"同 c，缺 social.ritual_propriety。","suggestion_zh":"同 c。"}]},
+{"claim_id":"clm.liji.44.009.e","verdict":"minor","issues":[
+{"field":"scope.addressees_zh","severity":"minor","problem_zh":"addressees_zh 為 null，但 scope.support 標 explicit 並附引文；規範要求原文沒說時用 undetermined（known_issues 也說服喪者身分原文未說）。","suggestion_zh":"scope.support 改為 status undetermined、evidence 為空，或只對 conditions_zh 給支持並分開標註。"}]}
+],
+"missing":[],
+"screening":[]}

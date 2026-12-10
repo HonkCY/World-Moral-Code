@@ -555,8 +555,8 @@
      }
     },
     {
-     "kind": "analogy",
-     "statement_zh": "不能敬其身，就是傷其親；傷其親就是傷其本；本受傷，枝也隨之而亡。",
+     "kind": "relationship_role",
+     "statement_zh": "不能敬其身，就是傷其親；傷其親，就是傷其本。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -564,14 +564,32 @@
        {
         "segment_id": "liji.27.008",
         "role": "original",
-        "quote": "不能敬其身，是傷其親；傷其親，是傷其本；傷其本，枝從而亡。"
+        "quote": "不能敬其身，是傷其親；傷其親，是傷其本；"
        }
       ],
-      "note_zh": "本與枝的比喻；「是傷其親」是定性，不列為後果。"
+      "note_zh": "以「是」把不敬身等同於傷親、傷本，屬定性的理由，不列為後果。"
      }
     }
    ],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "本受傷，枝〔即自身〕也隨之而亡。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.27.008",
+        "role": "original",
+        "quote": "傷其本，枝從而亡。"
+       }
+      ],
+      "note_zh": "本枝是比喻，枝即上文「身也者，親之枝也」的自身；「亡」未具體化為死亡或報應。"
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "哀公；君子",
     "conditions_zh": null,
@@ -630,12 +648,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b119",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：把枝的說明與傷本的比喻分為兩筆理由；與 008.d 的差別是本筆談敬身居首的排序。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：傷本枝亡一句拆開，「是傷其親／是傷其本」的定性留為理由（relationship_role），「枝從而亡」移入後果（if_violated，比喻、interpretive）。"
     }
    }
   },
@@ -1422,25 +1440,7 @@
      }
     }
    ],
-   "claimed_consequences": [
-    {
-     "outcome_type": "character",
-     "direction": "unspecified",
-     "statement_zh": "所以孝子成就自身。",
-     "support": {
-      "status": "interpretive",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "liji.27.013",
-        "role": "original",
-        "quote": "是故孝子成身。"
-       }
-      ],
-      "note_zh": "這是以「是故」收束的結論句，讀為事親如事天的結果是解讀。"
-     }
-    }
-   ],
+   "claimed_consequences": [],
    "scope": {
     "addressees_zh": "哀公；仁人",
     "conditions_zh": null,
@@ -1461,7 +1461,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "原文未界定虔信或孝，只說仁人事親與事天相互比照；「事天」的內容原文未說。"
+    "原文未界定虔信或孝，只說仁人事親與事天相互比照；「事天」的內容原文未說。",
+    "段末「是故孝子成身」是承上文的結論句；27.011 以「不過乎物」解成身，此句與「孝子不過乎物」相呼應，原文未明說它是事親如事天的結果，故不列為後果。"
    ],
    "stances": [
     {
@@ -1492,12 +1493,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b119",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪 worship.devotion define，孝改 praise；理由與結論句標 interpretive；population 加 junzi。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：「是故孝子成身」由後果移入 known_issues_zh。"
     }
    }
   },

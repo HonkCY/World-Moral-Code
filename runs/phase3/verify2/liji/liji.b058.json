@@ -1,0 +1,209 @@
+{
+ "batch_id": "liji.b058",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b058.json",
+ "summary_zh": "整體忠實，多數主張只依原文，未見捏造。問題集中在 stance 方向（對「禮」標 prohibit/condemn）、一條反問句被當理由、一個後果混入成因，以及 003 段「春饗孤子、秋食耆老」未抽。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.11.001.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.001.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.001.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.001.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.002.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.004.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.005.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/stances",
+     "severity": "minor",
+     "problem_zh": "principle 只寫「孔子屢次發出歎聲」，沒有規範內容；stance praise 只在「歎＝讚歎」一讀成立（known_issues 已承認），標籤比文本強。",
+     "suggestion_zh": "可改以 interpretive 標示 praise，或不抽此筆而留在段落說明。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.005.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.008.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[2]",
+     "severity": "minor",
+     "problem_zh": "「而庭實私覿，何爲乎諸侯之庭？」是反問句，guide 4.1 明列反問句收束語不算理由。",
+     "suggestion_zh": "刪除此條，需要時寫入 known_issues_zh。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 方向：social.ritual_propriety 是「禮」本身，對它標 prohibit／condemn 字面上變成禁止或譴責禮；本主張的意思是「非禮」。",
+     "suggestion_zh": "改為 require（依禮而行）並以 claim_type 表達禁止，或改用較貼切的概念／proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.008.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "statement_zh 補了〔私自〕，原文「爲人臣者無外交」沒有此限定；補字把範圍縮小。",
+     "suggestion_zh": "去掉〔私自〕，或在 known_issues_zh 說明上下文指私覿。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.loyalty_ruler 標 prohibit，字面變成禁止忠君；本意是要求不貳君。",
+     "suggestion_zh": "改 require（忠君），claim_type 仍可為 action_prohibition。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.009.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 方向：social.ritual_propriety 是「禮」本身，對它標 prohibit／condemn 字面上變成禁止或譴責禮；本主張的意思是「非禮」。",
+     "suggestion_zh": "改為 require（依禮而行）並以 claim_type 表達禁止，或改用較貼切的概念／proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.009.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.009.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.009.d",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population",
+     "severity": "minor",
+     "problem_zh": "zh 為「君主、臣」，tags 只有 officials，漏 rulers。",
+     "suggestion_zh": "tags 加 rulers。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.009.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.010.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「天子微，諸侯僭；大夫強，諸侯脅」是僭禮的歷史成因／背景，不是僭禮的後果；只有「於此相貴以等…而天下之禮亂矣」可視為後果，且也與「相覿以貨、相賂以利」等行為混在一起。",
+     "suggestion_zh": "後果只保留「禮亂」，成因部分移到 known_issues_zh 或 assumptions。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 方向：social.ritual_propriety 是「禮」本身，對它標 prohibit／condemn 字面上變成禁止或譴責禮；本主張的意思是「非禮」。",
+     "suggestion_zh": "改為 require（依禮而行）並以 claim_type 表達禁止，或改用較貼切的概念／proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.010.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "population/scope",
+     "severity": "minor",
+     "problem_zh": "scope.addressees 為「大夫之家」，population.zh 卻是「諸侯、大夫」，兩者不一致；原文該句主詞是私家設公廟者。",
+     "suggestion_zh": "population 對齊 scope（大夫／私家）。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 方向：social.ritual_propriety 是「禮」本身，對它標 prohibit／condemn 字面上變成禁止或譴責禮；本主張的意思是「非禮」。",
+     "suggestion_zh": "改為 require（依禮而行）並以 claim_type 表達禁止，或改用較貼切的概念／proposed 概念。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.011.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.012.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「寓公不繼世」被寫成「爵位不由後代繼承」，「爵位」是補字且未加〔〕，原文只說不繼世（Legge: left no son who continued the title）。",
+     "suggestion_zh": "寫成「寓公不世襲〔其位〕」並用〔〕標補字。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.11.013.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.11.013.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "addressees_zh 填「君、臣」，但 support 為 undetermined、evidence 空，兩者互相矛盾；且全句是方位象徵說明。",
+     "suggestion_zh": "addressees 改 null，或補原文證據並維持 known_issues 的說明。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.11.003",
+   "what_zh": "春天饗孤子、秋天食耆老（養孤、養老）的禮制，與同段的樂制並列，可抽為關於優待孤子與老人的主張（family.elderly 或 justice.oppressed），目前被整段略過。",
+   "quote": "春饗孤子，秋食耆老，其義一也"
+  }
+ ],
+ "screening": []
+}

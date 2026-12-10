@@ -3093,7 +3093,11 @@
    "stances": [
     {
      "concept": "mind.anger",
-     "stance": "recommend"
+     "stance": "discourage"
+    },
+    {
+     "concept": "mind.ill_will",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -3118,12 +3122,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：刪除原文未直說的「以對治瞋恨」目的語；把怒氣返及自身的比喻由後果改列為理由。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：立場由 mind.anger recommend 改為 mind.anger／mind.ill_will discourage，方向是捨除忿怒與惡意（byāpāda）。"
     }
    }
   },
@@ -3205,8 +3209,8 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "mind.anger",
-     "stance": "recommend"
+     "concept": "mind.ill_will",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -3231,12 +3235,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：立場由 mind.anger recommend 改為 mind.ill_will discourage，本筆所說的效果是捨除惡意（byāpāda）。"
     }
    }
   },
@@ -5858,7 +5862,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "worship.devotion",
+     "concept": "proposed:對三寶的信解",
      "stance": "recommend"
     }
    ],
@@ -5877,6 +5881,14 @@
     "speaker_zh": "大寺派注釋者（atthakatha-anon）",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "對三寶的信解",
+     "domain": "knowledge",
+     "definition_zh": "對佛、法、僧三寶的信任與確信（okappaniya-saddhā、adhimokkha），在此作為去除疑惑的修習。",
+     "why_zh": "worship.devotion 的邊界排除勸人生信解、去疑；本段談的是信解而非皈依、禮拜，也不是正見。"
+    }
+   ],
    "tradition": "buddhism",
    "system": "theravada",
    "provenance": {
@@ -5884,12 +5896,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依 worship.devotion 的邊界說明，改用 proposed:對三寶的信解。"
     }
    }
   },
@@ -6524,7 +6536,7 @@
     "community": "ic-mahavihara-atthakatha"
    },
    "principle": {
-    "statement_zh": "對感官所緣欣喜、瞋怒、自負、執常、起疑、希求後有、執取戒禁、嫉妒或慳吝，分別生起相應的結；無明與諸結俱生。",
+    "statement_zh": "〔以眼門為例〕對進入眼門的可意所緣以欲樂品味、歡喜，生起欲貪結；對不可意所緣發怒，生起瞋恚結；自以為「除我之外無人能辨明此所緣」，生起慢結；執取「此色所緣是常、是恆」，生起見結；疑惑「此色所緣是眾生嗎？屬於眾生嗎？」，生起疑結；想「在成就的生存中，這確實容易得到」而希求後有，生起有貪結；想「將來受持這樣的戒禁也能得到」而受持戒禁，生起戒禁取結；嫉妒「但願別人得不到此色所緣」，生起嫉結；對他人吝惜自己得到的色所緣，生起慳結；隨這一切，由俱生的無知生起無明結。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
@@ -6541,18 +6553,31 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
-    "conditions_zh": null,
+    "conditions_zh": "以眼門所現的色所緣為例；耳與聲等其餘諸處依同一方法理解。",
     "support": {
-     "status": "undetermined",
-     "layer": "primary_text",
-     "evidence": []
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.mn10.p25",
+       "role": "original",
+       "quote": "Cakkhudvāre tāva āpāthagataṃ iṭṭhārammaṇaṃ"
+      },
+      {
+       "segment_id": "pli-att.mn10.p25",
+       "role": "original",
+       "quote": "Sotañca pajānāti sadde cā tiādīsupi eseva nayo."
+      }
+     ]
     }
    },
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "注釋把十結的生起作為一個問題（Kathaṃ panetaṃ uppajjati）一併回答，屬修行者所應了知的教理說明；此處保留為一筆，但逐項寫明心態與所生之結的對應。"
+   ],
    "stances": [
     {
      "concept": "proposed:結縛的生起與斷除",
@@ -6589,12 +6614,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：原文說明作意或結縛的生起／斷除，非直接勸阻或勸修，改作描述性類型與界定立場。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：逐項寫明各種心態與所生之結的對應，補記以眼門為例的條件；不拆為十筆。"
     }
    }
   },
@@ -6702,7 +6727,7 @@
     "community": "ic-mahavihara-atthakatha"
    },
    "principle": {
-    "statement_zh": "辨觀內外處的生滅時，色處依色蘊、意處依識蘊、法處依其餘諸蘊的方式理解；不把出世間法納入。",
+    "statement_zh": "辨觀處的生滅時，眼等色法諸處的生滅依色蘊所說的方式引出；非色諸處中，意處依識蘊、法處依其餘諸蘊的方式引出；不把出世間法納入。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
@@ -6730,7 +6755,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "「rūpāyatanassa」在此與「arūpāyatanesu」相對，並以「avijjāsamudayā cakkhusamudayo」為例，故讀作眼等色法諸處，而非專指可見對象的色處。"
+   ],
    "stances": [
     {
      "concept": "proposed:觀禪修習",
@@ -6767,12 +6794,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：把「色處」改為「眼等色法諸處」；內外處與自他的配置另立 clm.pli-att.mn10.p25.g。"
     }
    }
   },
@@ -8952,12 +8979,17 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "比丘（省思中以「比丘」自稱）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
-     "layer": "primary_text",
-     "evidence": []
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p27.atthakatha-anon.3",
+       "quote": "Ayameva te bhikkhu kālo vīriyakaraṇāyāti"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -8973,9 +9005,9 @@
    ],
    "population": {
     "tags": [
-     "adherents"
+     "bhikkhus"
     ],
-    "zh": "修行者"
+    "zh": "比丘"
    },
    "strength": {
     "level": "unspecified",
@@ -8993,12 +9025,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：改為呈現原文自我告誡的內容，不把假想對話者寫成外加義務。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依原文的呼格「bhikkhu」記錄對象為比丘。"
     }
    }
   },
@@ -9297,9 +9329,9 @@
    ],
    "population": {
     "tags": [
-     "adherents"
+     "bhikkhus"
     ],
-    "zh": "修行者"
+    "zh": "受施食等資具供養的比丘"
    },
    "strength": {
     "level": "unspecified",
@@ -9317,12 +9349,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：將施主期待大果標為內省對話中的敘述背景，而非角色關係理由。"
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：population 改為比丘，與 scope 一致。"
     }
    }
   },
@@ -9476,12 +9508,17 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "在導師教法中出家的人",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
-     "layer": "primary_text",
-     "evidence": []
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.1",
+       "quote": "yuttaṃ nu te evarūpassa satthuno sāsane ‘pabbajitvā kusītena bhavitu"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -9497,9 +9534,9 @@
    ],
    "population": {
     "tags": [
-     "adherents"
+     "monastics"
     ],
-    "zh": "修行者"
+    "zh": "出家者"
    },
    "strength": {
     "level": "unspecified",
@@ -9517,12 +9554,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：依「sāsane pabbajitvā」記錄對象為出家者。"
     }
    }
   },
@@ -9587,19 +9624,31 @@
     }
    ],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "出家修行者（依「勝者之子」及上下文推知）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
-     "layer": "primary_text",
-     "evidence": []
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.2",
+       "quote": "tvaṃ idāni na lāmakajātiko"
+      },
+      {
+       "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.2",
+       "quote": "tayā nāma evarūpena jinaputtena hutvā na yuttaṃ kusītena viharitu"
+      }
+     ],
+     "note_zh": "原句未明說出家；依「idāni」「jinaputta」及前一項省思的「sāsane pabbajitvā」推知。"
     }
    },
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "「淨飯王與摩訶摩耶之孫、羅睺羅之弟」是以佛陀家系比喻出家者作為勝者之子的新身分，不是指實際出身；不宜推廣為一切信徒的身分。"
+   ],
    "stances": [
     {
      "concept": "self.diligence",
@@ -9608,9 +9657,9 @@
    ],
    "population": {
     "tags": [
-     "adherents"
+     "monastics"
     ],
-    "zh": "修行者"
+    "zh": "出家者"
    },
    "strength": {
     "level": "unspecified",
@@ -9628,12 +9677,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補記此省思的對象為出家者（推知），並說明家系是比喻。"
     }
    }
   },
@@ -10207,7 +10256,7 @@
     "pli-att.mn10.p28"
    ],
    "claim_type": "recommendation",
-   "title_zh": "隨念法僧功德以生喜",
+   "title_zh": "隨念法德以生喜",
    "reading": {
     "basis": "commentary_work",
     "interpretation_ids": [
@@ -10217,11 +10266,15 @@
     "community": "ic-mahavihara-atthakatha"
    },
    "principle": {
-    "statement_zh": "隨念法與僧的功德。",
+    "statement_zh": "隨念法的功德。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
      "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.4",
+       "quote": "buddhānussati dhammasaṅghasīlacāgadevatānussati"
+      },
       {
        "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.3",
        "quote": "Dhammasaṅghaguṇe anussarantassāpi"
@@ -10275,7 +10328,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "注釋以「Dhammasaṅghaguṇe anussarantassāpi」一句合說法、僧隨念；依「十一法」的計數兩者是分別的項目，故分為兩筆（僧隨念見 clm.pli-att.mn10.p28.r）。"
+   ],
    "stances": [
     {
      "concept": "proposed:隨念修習",
@@ -10312,12 +10367,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：法隨念與僧隨念在十一法中分別計數，拆為兩筆；本筆只留法隨念。"
     }
    }
   },
@@ -11375,7 +11430,7 @@
     "pli-att.mn10.p29"
    ],
    "claim_type": "recommendation",
-   "title_zh": "選擇適宜氣候與姿勢",
+   "title_zh": "選擇適宜氣候以生輕安",
    "reading": {
     "basis": "commentary_work",
     "interpretation_ids": [
@@ -11385,11 +11440,19 @@
     "community": "ic-mahavihara-atthakatha"
    },
    "principle": {
-    "statement_zh": "選取適宜的氣候與行住坐臥姿勢，避開不適宜者。",
+    "statement_zh": "在寒、熱等氣候中，避開對自己不適宜的氣候，取用適宜的氣候。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
      "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.7",
+       "quote": "utusukhasevanatā"
+      },
+      {
+       "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.1",
+       "quote": "sītuṇhesu utūsu ṭhānādīsu iriyāpathesu sappāyaṃ utuṃ ca iriyāpathaṃ ca sevantassāpi passaddhi uppajjati."
+      },
       {
        "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.1",
        "quote": "Yassa sabhāgavisabhāgatā atthi, tasseva visabhāge utuiriyāpathe vajjetvā sabhāge sevantassāpi uppajjati."
@@ -11457,7 +11520,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "注釋合說氣候與姿勢；兩者在「七法」中分別計數，故分為兩筆（姿勢見 clm.pli-att.mn10.p29.w）。"
+   ],
    "stances": [
     {
      "concept": "proposed:輕安修習",
@@ -11494,12 +11559,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：適宜氣候與適宜姿勢在七法中分別計數，拆為兩筆；兩筆都保留大士型人物的限定。"
     }
    }
   },
@@ -12846,7 +12911,7 @@
     "community": "ic-mahavihara-atthakatha"
    },
    "principle": {
-    "statement_zh": "心依正行而不沉、不躁、不乏滋味，於所緣平順而行止的道路時，不再致力於提振、調伏或鼓舞，如馭者對平順而行的馬。",
+    "statement_zh": "心依正行而不沉、不躁、不乏滋味，於所緣平衡運作、進入止的修習路徑時，不再致力於提振、調伏或鼓舞，如馭者對平穩前行的馬。",
     "support": {
      "status": "interpretive",
      "layer": "tradition_commentary",
@@ -12941,12 +13006,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "pli-att-mn.b016",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：改寫「samathavīthipaṭipanna」的中文，使其清楚。"
     }
    }
   },
@@ -13788,8 +13853,369 @@
      "notes_zh": ""
     }
    }
+  },
+  {
+   "id": "clm.pli-att.mn10.p25.g",
+   "segment_ids": [
+    "pli-att.mn10.p25"
+   ],
+   "claim_type": "recommendation",
+   "title_zh": "以內外處交替觀自他",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [
+     "int.pli-att.mn10.p25.atthakatha-anon.7"
+    ],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "藉由辨觀內處（眼等）觀察自己的諸法，藉由辨觀外處（色等）觀察他人的諸法，或時而觀自己、時而觀他人。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "segment_id": "pli-att.mn10.p25",
+       "role": "original",
+       "quote": "evaṃ ajjhattikāyatanapariggahaṇena attano vā dhammesu, bāhirāyatanapariggahaṇena parassa vā dhammesu, kālena vā attano, kālena vā parassa dhammesu dhammānupassī viharati."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "以外處對應「他人的」諸法，是注釋者對經文「內、外」的配置。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:觀禪修習",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": "修行者"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "大寺派注釋者（atthakatha-anon）",
+    "mode": "commentary"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "觀禪修習",
+     "domain": "mind",
+     "definition_zh": "觀察名色、五蘊等之實相與無常、苦、無我。",
+     "why_zh": "觀禪的辨觀不等於正念，也不僅是正見信念。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-mn.b016",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：補入處觀的內外配置（原 p25.f 未保留），與五蘊的 p25.b 平行。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.mn10.p28.r",
+   "segment_ids": [
+    "pli-att.mn10.p28"
+   ],
+   "claim_type": "recommendation",
+   "title_zh": "隨念僧德以生喜",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [
+     "int.pli-att.mn10.p28.atthakatha-anon.3",
+     "int.pli-att.mn10.p28.atthakatha-anon.4"
+    ],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "隨念僧的功德。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.4",
+       "quote": "buddhānussati dhammasaṅghasīlacāgadevatānussati"
+      },
+      {
+       "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.3",
+       "quote": "Dhammasaṅghaguṇe anussarantassāpi"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "psychological",
+     "direction": "if_followed",
+     "statement_zh": "喜覺支生起。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.4",
+        "quote": "Apica ekādasa dhammā pītisambojjhaṅgassa uppādāya saṃvattanti"
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "liberation_salvation",
+     "direction": "if_followed",
+     "statement_zh": "如此生起的喜覺支，由阿羅漢道達到修習圓滿。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.pli-att.mn10.p28.atthakatha-anon.3",
+        "quote": "Evaṃ uppannassa panassa arahattamaggena bhāvanāpāripūrī hotīti pajānāti."
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "注釋以「Dhammasaṅghaguṇe anussarantassāpi」一句合說法、僧隨念；依「十一法」的計數兩者是分別的項目，故分為兩筆（法隨念見 clm.pli-att.mn10.p28.i）。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:隨念修習",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": "修行者"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "大寺派注釋者（atthakatha-anon）",
+    "mode": "commentary"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "隨念修習",
+     "domain": "mind",
+     "definition_zh": "隨念佛、法、僧、戒、施、天或寂止以培育修行因素。",
+     "why_zh": "隨念各種功德的具體業處，不宜一律當作禮拜。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-mn.b016",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：由 p28.i 拆出的僧隨念。"
+    }
+   }
+  },
+  {
+   "id": "clm.pli-att.mn10.p29.w",
+   "segment_ids": [
+    "pli-att.mn10.p29"
+   ],
+   "claim_type": "recommendation",
+   "title_zh": "選擇適宜姿勢以生輕安",
+   "reading": {
+    "basis": "commentary_work",
+    "interpretation_ids": [
+     "int.pli-att.mn10.p29.atthakatha-anon.1",
+     "int.pli-att.mn10.p29.atthakatha-anon.7"
+    ],
+    "community": "ic-mahavihara-atthakatha"
+   },
+   "principle": {
+    "statement_zh": "在站、坐等行住坐臥姿勢中，避開對自己不適宜的姿勢，取用適宜的姿勢。",
+    "support": {
+     "status": "interpretive",
+     "layer": "tradition_commentary",
+     "evidence": [
+      {
+       "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.7",
+       "quote": "iriyāpathasukhasevanatā"
+      },
+      {
+       "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.1",
+       "quote": "sītuṇhesu utūsu ṭhānādīsu iriyāpathesu sappāyaṃ utuṃ ca iriyāpathaṃ ca sevantassāpi passaddhi uppajjati."
+      },
+      {
+       "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.1",
+       "quote": "Yassa sabhāgavisabhāgatā atthi, tasseva visabhāge utuiriyāpathe vajjetvā sabhāge sevantassāpi uppajjati."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "psychological",
+     "direction": "if_followed",
+     "statement_zh": "輕安生起。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.7",
+        "quote": "Apica satta dhammā passaddhisambojjhaṅgassa uppādāya saṃvattanti"
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "liberation_salvation",
+     "direction": "if_followed",
+     "statement_zh": "如此生起的輕安覺支，由阿羅漢道達到修習圓滿。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.1",
+        "quote": "Evaṃ uppannassa panassa arahattamaggena bhāvanāpāripūrī hotīti pajānāti."
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [
+    {
+     "statement_zh": "此指有適宜與不適宜之別者，不是指能耐受一切氣候與姿勢的大士型人物。",
+     "support": {
+      "status": "interpretive",
+      "layer": "tradition_commentary",
+      "evidence": [
+       {
+        "interpretation_id": "int.pli-att.mn10.p29.atthakatha-anon.1",
+        "quote": "Yo pana mahāpurisajātiko sabbautuiriyāpathakkhamova hoti, na taṃ sandhāyetaṃ vuttaṃ."
+       }
+      ]
+     }
+    }
+   ],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "注釋合說氣候與姿勢；兩者在「七法」中分別計數，故分為兩筆（氣候見 clm.pli-att.mn10.p29.b）。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:輕安修習",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": "修行者"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "大寺派注釋者（atthakatha-anon）",
+    "mode": "commentary"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "輕安修習",
+     "domain": "mind",
+     "definition_zh": "身心輕安及其覺支的修習。",
+     "why_zh": "輕安是具體禪修因素，不只是一般心安。"
+    }
+   ],
+   "tradition": "buddhism",
+   "system": "theravada",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "pli-att-mn.b016",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-opus-5-5",
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：由 p29.b 拆出的適宜姿勢。"
+    }
+   }
   }
  ],
  "notes_zh": "依巴利注釋抽取；修習方法與其效果的因果式說明，按修行指引理解為建議，並非普遍戒條。引經佐證不另抽經文主張；故事只在注釋明確用作教導時隨該教導記錄。",
- "revised_by": "gpt-6"
+ "revised_by": "claude-opus-5-5"
 }

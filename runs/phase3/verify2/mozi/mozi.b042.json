@@ -1,0 +1,228 @@
+{
+ "batch_id": "mozi.b042",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/mozi/mozi.b042.json",
+ "summary_zh": "整批大致忠實，引文與歸屬多半正確，未見捏造後果。主要問題是 mozi.49.07.a：「用人」的讀法來自梅貽寶英譯，原文「魯人因說而用之」「以來首從服」主詞、賓語不明，卻被當成原文層的任用人才規範。其餘多為概念選擇次優（如 06.b 的 relationships.judging discourage、09.a 的 relationships.teachers condemn、08.a 的 governance.officials）、反問句被標成 explicit，以及 01.a/b 把全段前例掛成單項建議的理由。未發現漏抽的重要主張，篩選無誤。",
+ "claims": [
+  {
+   "claim_id": "clm.mozi.49.01.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "三代聖王「說忠行義」得天下、暴王失天下的前例，原文是回答「可救乎」時的整體鋪陳，並未用來支持「尊天事鬼」這一項。整句理由掛在單項建議上，會讓讀者以為文本以此論證事鬼。note 雖已說明，但 kind 與位置仍易誤導。",
+     "suggestion_zh": "移到整組勸告共同的背景說明（known_issues_zh），或只在 note 中保留；若保留為理由，statement 明寫「對整組勸告的總背景」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "worship.devotion 是對神、佛、三寶的虔信、皈依；「尊天事鬼」是尊敬天、事奉鬼神，更接近祭祀、敬事。概念偏弱但可接受。",
+     "suggestion_zh": "可改 worship.sacrifice 或維持現狀；若維持，勿作更強解讀。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.01.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "同 01.a：前例並非針對「愛利百姓」單獨提出。",
+     "suggestion_zh": "同 01.a，移為整組背景。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.benevolent_rule 指養民、輕刑、薄斂等施政措施；「愛利百姓」是對百姓的愛與利，用 relationships.benevolence 更貼近字面。",
+     "suggestion_zh": "改為 relationships.benevolence recommend，必要時保留 governance.benevolent_rule。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.01.c",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.49.02.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "吳王、智伯的故事是過去事例與其結局（諸侯報仇、百姓不為用、國虛身戮），性質上較接近 appeal_to_consequence 或 exemplar，不是 tradition_precedent；且與 claimed_consequences 的內容性質重疊。",
+     "suggestion_zh": "kind 改為 appeal_to_consequence（或 exemplar）。"
+    },
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「過必反於國」是對攻伐者的警告，direction 標 unspecified 不夠精確；原文「過」是過失、禍患均可，statement 譯為「禍患」略有解讀。",
+     "suggestion_zh": "direction 改 if_violated；statement 改為「攻伐之過必回到攻伐者之國」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.03.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.49.04.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[0]",
+     "severity": "minor",
+     "problem_zh": "「天誅亓不至乎？」是反問句；statement 已寫「以反問指出」，但 support.status 標 explicit，與規範把反問句當作非字面斷言的處理不一致。",
+     "suggestion_zh": "status 改 interpretive，note 保留說明。"
+    },
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "原則只寫「勸止攻鄭」與「以助天誅為由攻鄭是悖謬的」，沒有涵蓋墨子論證的核心：以「天兼有天下如君有四境」類比，大國攻小國、奪財殺人本身就是該被懲罰的行為。讀者可能只看到對「託辭」的批評，看不到對攻伐本身的否定。",
+     "suggestion_zh": "在 principle 補一句（以原文類比為據）：攻伐鄰國、殺人取財，如境內大都攻小都，當受罰。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.04.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把批評焦點放在「銘刻誇耀」上。原文的論證是：諸侯攻鄰國、殺人取貨財還刻銘誇耀，與賤人攻鄰家、殺人取物並記之同樣不可，魯陽文君因此承認「天下之所謂可者，未必然也」。被質疑的核心是把攻掠視為可行（可傳後世），不單是誇耀行為。",
+     "suggestion_zh": "principle 改寫為：諸侯攻鄰國、殺人取財，若可寫入銘文傳於子孫，則同樣的事由賤人所為時也應被視為可以；以此指出世俗所謂可者未必正確。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.05.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "meta.moral_knowledge 在清單中指「如何知道善惡」，而本段是批評世俗君子判斷失當，用 condemn 並不貼切。property.theft、war.just_cause 的 condemn 是由類比推出（「竊一犬一彘則謂之不仁」是世俗的說法，墨子沒有自己直述竊國為不義），但 principle 和 interpretation_status 都標為直接。",
+     "suggestion_zh": "去掉 meta.moral_knowledge；property.theft 與 war.just_cause 保留的話，將 interpretation_status 改 reasonable_interpretation，或在 known_issues_zh 註明「對竊國的否定由類比推出」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.06.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.49.06.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.judging discourage 容易被讀成「墨子勸人不要論斷他人」。原文反問的意思是：不行仁義便沒有立場非議夷人，並不反對以仁義為準的非議。方向與重點偏了。",
+     "suggestion_zh": "改用 meta.moral_knowledge（以仁義為判斷根據）或 proposed:非議的資格；若保留 relationships.judging，則 principle 與 scope 須明寫「只針對不行仁義者」。claim_type 也宜改為較中性的類型（如 other）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.07.a",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "major",
+     "problem_zh": "「任用〔作誄者〕」的讀法出自梅貽寶英譯（“employ the writer”“like making the wild cat pull a carriage”）。原文「魯人因說而用之」中「之」的所指不明，可能是誄辭（因喜悅其辭而採用），「是猶以來首從服也」更是難解之句；原文並無「任用人才」的字面。卻以 primary_text 層、interpretive 標示，且未附譯文證據，把譯者的讀法當成原文主張，並放進 governance.officials。",
+     "suggestion_zh": "改為層級 translation，並把 interpretation_status 改 contested；或撤回此筆，把「誄者，道死人之志也」與因悅而用的批評寫成不確定讀法，不放 governance.officials 立場。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「是猶以來首從服也」是比喻原文的重述，意思不明，不能構成可讀的理由（規範 4.1 第 2 類）。",
+     "suggestion_zh": "刪除，或移入 known_issues_zh 說明句意不明。"
+    },
+    {
+     "field": "scope",
+     "severity": "minor",
+     "problem_zh": "population 寫 rulers「用人者」，原文並未談到用人者；對象是魯君與魯人。",
+     "suggestion_zh": "population 改為與原文一致的說法（魯君／魯人），或隨主張重寫。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.07.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.49.08.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「或所爲賞與爲是也」原文是二選一的疑問（為賞、或為是），justification 只寫「或許是為求賞而作」，漏掉另一半。",
+     "suggestion_zh": "改為「這些行為可能是為了得賞，也可能是出於認為正當，單憑表現不能判定」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "governance.officials 指選賢與官吏；本段談立太子且要求合觀志（意圖）與功（效果），較貼近 mind.intention 或 meta.duty_vs_consequence。",
+     "suggestion_zh": "改用 meta.duty_vs_consequence 或 mind.intention（必要時保留 governance.officials）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.09.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "relationships.teachers condemn 容易被讀成譴責師生關係或尊師。被批評的是父親在交易完成後的慍怒（前後不一），概念不貼切。",
+     "suggestion_zh": "改用 mind.anger condemn 或 self.integrity；若無合適概念可用 proposed:。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.10.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.mozi.49.11.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「應向天下講說、教導義」的「應」來自反問句「何故弗言也？」，是對吳慮的詰問；explicit 標示偏強，且 population 寫成泛稱「能向天下言義、教義者」，推廣程度大於原文。",
+     "suggestion_zh": "principle 的「應」部分標 interpretive，並在 known_issues_zh 註明為對吳慮的反問、推廣程度未定。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.mozi.49.10.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "「雙方以此為義的內容」略超出原文：原文是墨子設問、吳慮答「有」，墨子本人並未在此段直述這是義的定義（known_issues 已承認）。",
+     "suggestion_zh": "principle 改為「吳慮同意，其所說的義包括有力為人勞動、有財分給人」。"
+    },
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "此筆是界定義的內容，stance 用 praise 不如 define；且 define 規定只用於原文說明某德是什麼，此處由應答而來，宜低調處理。",
+     "suggestion_zh": "改用 define，或維持 praise 並說明來自吳慮的應允。"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "screening": []
+}

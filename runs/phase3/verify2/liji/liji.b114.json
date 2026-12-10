@@ -1,0 +1,133 @@
+{
+ "batch_id": "liji.b114",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b114.json",
+ "summary_zh": "整體忠實，引文與原文相符，未見捏造或方向錯誤。問題集中在祭統第10段把描述性句式寫成義務（010.a/b）、少數理由與後果歸類不準（009.c、010.c）及014.a的小矛盾；另有一處小遺漏與一處篩選偏嚴。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.25.007.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.008.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.008.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.009.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.009.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.009.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「則民夫人待於下流，知惠之必將至也」是上有大澤時發生的情況（後果），不是為何應施惠的理由；且原則混入「古之君子曰」的引語，speaker_zh 卻為 null。",
+     "suggestion_zh": "將該句移到 claimed_consequences，並在 speech_act 或 known_issues_zh 註明部分為引述古之君子。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.010.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "「外則教之以尊其君長」是描述君子教化的內容，原文無「應」的命令語氣；寫成 action_obligation/require 與「應教人」偏強。",
+     "suggestion_zh": "改為 ideal_or_exhortation 或 virtue_or_character，中文改為「君子的教化，在外是教人尊敬君長」；knowledge.teaching 的 require 宜放寬。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.010.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claim_type",
+     "severity": "minor",
+     "problem_zh": "同 010.a：「內則教之以孝於其親」為描述性句式，被寫成義務。",
+     "suggestion_zh": "同 010.a 調整類型與立場強度。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.010.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences",
+     "severity": "minor",
+     "problem_zh": "「明君在上則諸臣服從」是以明君在上為條件，並非「盡其道、端其義」的後果；且主詞「明君」為補字，原則本身內容很薄。",
+     "suggestion_zh": "把這兩句降為 known_issues_zh 或改述為上文的並列描述；另可考慮把「崇事宗廟社稷，則子孫順孝」獨立成一筆（見 missing）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.010.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.010.e",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.013.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.25.014.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle/known_issues_zh",
+     "severity": "minor",
+     "problem_zh": "principle 直接寫「祭者（即尸的父親）」，但 known_issues_zh 又說「子行」不限親生兒子，兩者矛盾；原文只說「於祭者子行」「父北面」。",
+     "suggestion_zh": "principle 改為「充當尸者是祭者的子輩；父北面事之」，不加「即尸的父親」。"
+    },
+    {
+     "field": "justifications[0]",
+     "severity": "minor",
+     "problem_zh": "「此父子之倫也」是定性標籤，不是理由，不宜與「所以明子事父之道也」併成一條理由。",
+     "suggestion_zh": "理由只留「所以明子事父之道」。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.25.011.a",
+   "verdict": "ok",
+   "issues": []
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.25.010",
+   "what_zh": "崇敬事奉宗廟社稷，則子孫順孝：祭祀的行為與其宣稱後果，可另立一筆（推崇祭祀、後果子孫順孝）。",
+   "quote": "崇事宗廟社稷，則子孫順孝。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "liji.25.012",
+   "problem_zh": "標為 no，但本段是祭祀儀節（鋪筵設同几、詔祝於室出於祊）並說明其用意，與 013、014 同為禮儀規定，依規範第2節禮儀屬規範性內容，宜標 partial（可不抽）。"
+  }
+ ]
+}

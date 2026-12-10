@@ -1,0 +1,112 @@
+{
+ "batch_id": "liji.b084",
+ "verifier_model": "claude-sonnet-5-5",
+ "date": "2026-12-10",
+ "target": "runs/phase3/revise/liji/liji.b084.json",
+ "summary_zh": "整體忠實，引文與原文相符，無捏造的理由或後果。問題集中在少數 stance 過度、007.a/007.b 後果重複、006.c 混入君子一句，以及漏掉禽獸／衆庶／君子的層級。",
+ "claims": [
+  {
+   "claim_id": "clm.liji.19.002.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "speech_act",
+     "severity": "minor",
+     "problem_zh": "mode 標 narrative_example，但本句是論述中對先王行事的陳述，且 stance 為 governance.ruler_virtue praise，原文並未讚美；『慎』僅是描述先王所為。",
+     "suggestion_zh": "mode 改 direct_teaching 或維持並於 known_issues 說明；praise 的依據是讀法，已標 interpretive 尚可。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.19.002.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.004.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.005.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.006.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "stance 用 knowledge.learning recommend，但原文是『審聲以知音……而治道備矣』的陳述句，known_issues 自承沒有勸告語氣；knowledge.learning 又非本句直接談的『學習』。",
+     "suggestion_zh": "改為較中性的概念或 proposed:知樂以知政，stance 用 define／praise；claim_type 不宜為 ideal_or_exhortation。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.19.006.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.006.c",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "principle",
+     "severity": "minor",
+     "problem_zh": "把『唯君子爲能知樂』混入『禮樂皆得謂之有德』一筆；兩者主題不同（君子的能力 vs 有德的界定）。",
+     "suggestion_zh": "君子能知樂另立一筆（與禽獸／衆庶的層級合併，見 missing）。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.19.006.d",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.007.a",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "claimed_consequences[1]",
+     "severity": "minor",
+     "problem_zh": "第二筆後果（強凌弱、疾病不養等）與 clm.liji.19.007.b 的 principle 完全重複；且 direction 全標 unspecified，其實是『好惡無節』的 if_violated 後果。",
+     "suggestion_zh": "保留一處；direction 改 if_violated。"
+    }
+   ]
+  },
+  {
+   "claim_id": "clm.liji.19.008.a",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.008.b",
+   "verdict": "ok",
+   "issues": []
+  },
+  {
+   "claim_id": "clm.liji.19.007.b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "stances",
+     "severity": "minor",
+     "problem_zh": "『此大亂之道也』是對現象的總評，原文未直接譴責行為；三個 stance（justice.oppressed、life.harm_injury、generosity.care_sick）偏多，且 generosity.care_sick 是『疾病不養』的失敗，condemn 對象不明。",
+     "suggestion_zh": "減為 1–2 個，或改 proposed:大亂之道；與 007.a 後果去重。"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "liji.19.006",
+   "what_zh": "依知聲、知音、知樂的程度區分禽獸、衆庶、君子，唯君子能知樂（價值排序與貶抑）；另『知樂則幾於禮矣』未抽。",
+   "quote": "知聲而不知音者，禽獸是也。知音而不知樂者，衆庶是也。唯君子爲能知樂。"
+  }
+ ],
+ "screening": []
+}

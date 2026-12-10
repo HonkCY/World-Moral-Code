@@ -1739,7 +1739,7 @@
    "stances": [
     {
      "concept": "property.wealth_use",
-     "stance": "recommend"
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1764,12 +1764,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "proverbs.b006",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：標題改為描述性，不用命令語氣。"
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：21:20 是智者與愚者的對照、沒有勸告，立場由 recommend 改為 praise。"
     }
    }
   },
@@ -4383,6 +4383,10 @@
     {
      "concept": "property.theft",
      "stance": "prohibit"
+    },
+    {
+     "concept": "proposed:欺壓弱勢",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -4400,6 +4404,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "欺壓弱勢",
+     "domain": "justice",
+     "definition_zh": "利用貧窮、困苦者的弱勢壓制或剝削他們。",
+     "why_zh": "原文直接禁止或批評欺壓，並未另要求主動為他人伸張正義。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -4407,12 +4419,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "proverbs.b006",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原文「因他貧窮」（כִּי דַל־הוּא）點明對象是弱者，補上本批用於欺壓弱勢的概念（與 23:10 一致）。"
     }
    }
   },
@@ -4712,6 +4724,10 @@
     {
      "concept": "proposed:債務作保",
      "stance": "prohibit"
+    },
+    {
+     "concept": "property.debt",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -4744,12 +4760,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "proverbs.b006",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原文談「債務」（מַשָּׁאוֹת）與「償還」（לְשַׁלֵּם），補上 property.debt；保留 proposed:債務作保，因作保與本人借貸不同。"
     }
    }
   },
@@ -6401,12 +6417,21 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "直接禁止加入這些人的行列，並非禁止一切飲酒或食肉。"
+    "直接禁止列在這些人當中，並非禁止一切飲酒或食肉。",
+    "אַל־תְּהִי בְ־ 可讀為不要與他們為伍，也可讀為不要成為其中一員；23:21 以酗酒者與貪食者自身的貧窮為理由。"
    ],
    "stances": [
     {
      "concept": "community.association",
      "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.alcohol",
+     "stance": "discourage"
+    },
+    {
+     "concept": "consumption.moderation",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -6431,12 +6456,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "proverbs.b006",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：原文字面談酗酒（סֹבְאֵי־יָיִן）與貪食肉（זֹלֲלֵי בָשָׂר），補上 consumption.alcohol discourage 與 consumption.moderation recommend（與本批 21:17、23:1–3 的處理一致）。"
     }
    }
   },
@@ -6826,24 +6851,30 @@
     "proverbs.23.15-28"
    ],
    "claim_type": "ideal_or_exhortation",
-   "title_zh": "使父母歡喜",
+   "title_zh": "願父母因你歡喜",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "要讓父親、母親歡喜，讓生你的母親快樂。",
+    "statement_zh": "願你的父親母親歡喜，願生你的〔母親〕快樂；在上下文中是勸「我兒」以自己的行事使父母歡喜。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "proverbs.23.15-28",
        "role": "original",
        "quote": "יִֽשְׂמַח־אָבִ֥יךָ וְאִמֶּ֑ךָ וְ֝תָגֵ֗ל יֽוֹלַדְתֶּֽךָ׃"
+      },
+      {
+       "segment_id": "proverbs.23.15-28",
+       "role": "original",
+       "quote": "גול יגול אֲבִ֣י צַדִּ֑יק יולד חָ֝כָ֗ם וישמח־בּֽוֹ׃"
       }
-     ]
+     ],
+     "note_zh": "23:25 是第三人稱祈願式，字面是願父母歡喜；讀為對兒子的勸勉，依 23:24（義人、智慧之子使父親喜樂）與 23:22–26 的上下文。"
     }
    },
    "justifications": [],
@@ -6865,9 +6896,11 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "23:25 字面是祈願句（願父母歡喜），不是對兒子的直接命令；勸勉的讀法由上下文推得。"
+   ],
    "stances": [
     {
      "concept": "family.filial_piety",
@@ -6896,12 +6929,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "proverbs.b006",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：保留祈願語氣，原則改為 interpretive，詮釋狀態改為 reasonable_interpretation。"
     }
    }
   },
@@ -6943,8 +6976,8 @@
    },
    "justifications": [
     {
-     "kind": "analogy",
-     "statement_zh": "妓女如深坑，外女如窄井；她像搶奪者埋伏，使人間背信者增加。",
+     "kind": "appeal_to_consequence",
+     "statement_zh": "因為妓女如深坑，外女如窄井；她像搶奪者埋伏，使人間背信者增加。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -6959,7 +6992,8 @@
         "role": "original",
         "quote": "אַף־הִ֭יא כְּחֶ֣תֶף תֶּֽאֱרֹ֑ב וּ֝בוֹגְדִ֗ים בְּאָדָ֥ם תּוֹסִֽף׃"
        }
-      ]
+      ],
+      "note_zh": "以 כִּי 連接，作為前節勸勉的理由；深坑、窄井、埋伏的比喻指出危險，不是類比論證。"
      }
     }
    ],
@@ -7022,12 +7056,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "proverbs.b006",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
      "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "date": "2026-12-10",
+     "notes_zh": "修訂（第二輪）：理由類型由 analogy 改為 appeal_to_consequence。"
     }
    }
   },

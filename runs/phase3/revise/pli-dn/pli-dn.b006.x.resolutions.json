@@ -1,0 +1,43 @@
+{
+ "batch_id": "pli-dn.b006",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "base": "runs/phase3/revise/pli-dn/pli-dn.b006.r1.json",
+ "findings": "runs/phase3/xverify/pli-dn/pli-dn.b006.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.pli.dn4.p02.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：原文的結論是「應由我們去拜見」，功德只是拜見的理由，沒有要人效法瞿曇，不合 self.exemplar 的邊界。已刪除 self.exemplar／praise，保留 social.deference 與 community.association。"
+  },
+  {
+   "claim_id": "clm.pli.dn4.p02.a",
+   "issue": 1,
+   "action": "fixed",
+   "note_zh": "成立：dn4:6.27「瞿曇住處的村鎮，非人不侵擾人」另列為一項理由（kind other，interpretive，note 說明 pe 省略收束語，且原文沒說拜見者會受保護）。同時把敬重一項補齊：名聲傳揚（6.21）、頻婆娑羅、波斯匿、沸伽羅娑羅的恭敬（6.33–6.35）、天人淨信（6.26）。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "pli.dn4.p03",
+   "action": "added",
+   "claim_id": "clm.pli.dn4.p03.b",
+   "note_zh": "成立：第一輪把這句移出種德的主張，只是為了分開說話者，並沒有決定不立主張。它的說話者（婆羅門們）、對象（有信的善男子）和條件（遠在百由旬外）都和 p02.a 不同，所以另立一筆建議（recommendation，narrative_character_speech）。p02.a 的 known_issues_zh 已改為指向新主張。"
+  },
+  {
+   "segment_id": "pli.dn4.p07",
+   "action": "added",
+   "claim_id": "clm.pli.dn4.p07.d",
+   "note_zh": "成立：「自今日起終身皈依」是有明確期間的個人承諾，合於 voluntary_commitment。對象只限種德本人，標 narrative_character_speech，known_issues_zh 註明不可推廣為所有人的皈依義務。立場用 worship.devotion require，指他給自己立下的承諾。"
+  }
+ ],
+ "screening": [
+  {
+   "segment_id": "pli.dn4.p07",
+   "action": "fixed",
+   "note_zh": "成立：note_zh 改為皈依立為種德個人的自願承諾；供養與代禮請求仍是敘事背景。p03 的 note_zh 也同步補上婆羅門們的話。批次層級的 notes_zh 還留著「皈依……未立主張」的舊說法：apply-patch 不處理這個欄位，所以沒有改。"
+  }
+ ],
+ "removed_claims": []
+}
