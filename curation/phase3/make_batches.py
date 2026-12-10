@@ -79,7 +79,14 @@ def phase1_segments() -> set[str]:
     return out
 
 
+# works with a Chinese translation whose source text is alphabetic: batch them by the alphabetic budget
+# (added 2026-12-10 for riyad-salihin: ar + en + zh-Hans gave one hadith per batch under the CJK budget)
+ALPHA_SOURCE = {"riyad-salihin"}
+
+
 def is_cjk(work: dict) -> bool:
+    if work.get("id") in ALPHA_SOURCE:
+        return False
     return any(lang in CJK_LANGS for lang in work.get("languages", []))
 
 

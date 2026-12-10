@@ -51,6 +51,8 @@ def _load_light(work_ids: set[str]):
     idir = DATA / "interpretations"
     for p in sorted(idir.glob("*.json")) if idir.exists() else []:
         for it in load_json(p)["interpretations"]:
+            if p.name.startswith("p3-"):  # merged phase-3 record: it came from some batch, re-checked when that batch is
+                it = {**it, "_p3": True}
             interps[it["id"]] = it
     claims = {}
     for wid in work_ids | {"analects", "mencius", "matthew"}:
@@ -186,7 +188,9 @@ def check_batch(doc: dict, batch_file: dict | None = None, strict: bool = True) 
         iid = it.get("id", f"#{i}")
         if iid in batch_ints:
             E(f"{iid}: duplicate interpretation id")
-        if iid in kb.interpretations and kb.interpretations[iid].get("_batch") != doc["batch_id"]:
+        old = kb.interpretations.get(iid)
+        same_batch = old is not None and old.get("_p3") and set(old.get("segment_ids") or []) <= set(seg_ids)
+        if old is not None and old.get("_batch") != doc["batch_id"] and not same_batch:
             E(f"{iid}: interpretation id already exists in the knowledge base")
         batch_ints[iid] = it
         ent = kb.registry.get(it.get("interpreter", ""))
