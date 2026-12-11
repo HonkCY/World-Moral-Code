@@ -1,0 +1,120 @@
+{
+  "batch_id": "haggai.b001",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/haggai/haggai.b001.json",
+  "summary_zh": "已逐條核對十二筆主張，並檢查六段的規範內容與篩選；建殿、省察、勸勇及潔淨律例的中文轉述大致忠實，未發現需另增的重要主張。兩筆立場把對不潔或不歸向神的責備編成對潔淨或虔信的譴責，屬方向錯誤；另有五筆概念或對象欄位的精確度問題。",
+  "claims": [
+    {
+      "claim_id": "clm.haggai.01.01-06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances / concept_proposals",
+          "severity": "minor",
+          "problem_zh": "原文「וְהַבַּ֥יִת הַזֶּ֖ה חָרֵֽב׃」所責備的是任殿荒廢，立場卻以正面的「建造與修復聖殿」搭配 condemn。提案定義雖也涵蓋對荒廢的評價，但把相反的行為合在同一概念，會使這筆立場與要求建殿的立場難以直接比較。",
+          "suggestion_zh": "保留責備的原則與 condemn，另提明確指向「忽略聖殿建造與修復」的概念，避免同一正面行動概念承擔相反對象。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.haggai.01.01-06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.haggai.01.07-11.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.haggai.01.07-11.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.haggai.02.01-09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.haggai.02.01-09.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.haggai.02.10-19.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh / population.zh",
+          "severity": "minor",
+          "problem_zh": "「祭司就哈該所提情況作出的律法判定」描述判定的性質，不是受話者或規則適用的人。原文是祭司回答哈該，所設情況則是有人以衣襟包聖肉並接觸食物。",
+          "suggestion_zh": "scope.addressees_zh 寫明哈該是答覆的受話者，或未確定規則受眾時填 null；population.zh 改寫為本律例所涉的人，不以「律法判定」充當人口描述。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.haggai.02.10-19.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh / population.zh",
+          "severity": "minor",
+          "problem_zh": "「祭司就哈該所提情況作出的律法判定」不是人群；它也未區分答覆的受話者哈該與律例所涉的因死屍而不潔者。",
+          "suggestion_zh": "受話者與規則所涉的人分別表述；population.zh 可寫「本律例所涉、因死屍而不潔的人」，不要填判定的描述。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.haggai.02.10-19.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "原文「וַאֲשֶׁ֥ר יַקְרִ֛יבוּ שָׁ֖ם טָמֵ֥א הֽוּא׃」把所獻之物判為不潔；受到負面評價的是百姓及供物的不潔。worship.purity 的概念是「宗教潔淨」，直接搭配 condemn，會將結構化立場編成對潔淨的譴責，與中文主張及原文的評價對象相反。",
+          "suggestion_zh": "以指向「宗教不潔」的 proposed 概念搭配 condemn，並提供相應 concept_proposals；不要為維持現有正面概念而補出原文未直接提出的潔淨命令。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.haggai.02.10-19.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "minor",
+          "problem_zh": "本段命令留意建殿日期、收成短少、擊打與祝福；沒有直接要求反省自身過失。self.self_examination 的邊界是「反省、內省自己的過失」，不能僅因這裡也有「留心」的命令便與 1:5、1:7 對自己道路的省察等同。",
+          "suggestion_zh": "保留留意建殿前後境況的原則，改用貼近「留心回顧境況」的 proposed 概念；中文也可用「留意、回顧」，減少把觀察處境寫成內省過失的歧義。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.haggai.02.10-19.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "原文「וְאֵין־אֶתְכֶ֥ם אֵלַ֖י」在此讀法中所責備的是仍不歸向神；worship.devotion 卻指向虔信與皈依。將這個正面對象標成 condemn，編碼成譴責虔信或歸依，顛倒了主張的評價方向。",
+          "suggestion_zh": "保留對「不歸向神」的責備，使用明確指向此負面態度的 proposed 概念搭配 condemn；不要把它改寫為原文未直接制定的普遍皈依義務。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.haggai.01.07-11.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances / concept_proposals",
+          "severity": "minor",
+          "problem_zh": "原文「יַ֗עַן בֵּיתִי֙ אֲשֶׁר־ה֣וּא חָרֵ֔ב וְאַתֶּ֥ם רָצִ֖ים אִ֥ישׁ לְבֵיתֽוֹ׃」責備的是任殿荒廢而各顧己屋。現以「建造與修復聖殿」搭配 condemn；提案定義雖納入荒廢的評價，概念名稱與被譴責的行為仍相反，立場有歧義。",
+          "suggestion_zh": "與 clm.haggai.01.01-06.a 一併改用指向「忽略聖殿建造與修復」的概念並保留 condemn，讓它與建殿要求的正面立場清楚區分。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

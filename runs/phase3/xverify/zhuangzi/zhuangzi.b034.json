@@ -1,0 +1,66 @@
+{
+  "batch_id": "zhuangzi.b034",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/zhuangzi/zhuangzi.b034.json",
+  "summary_zh": "七筆主張中，五筆可接受，一筆有分類上的小問題，一筆把「非本意」進一步標成免責，超出注文。三段篩選均可接受；郭象以聖法護持暴君、使其戮賢施毒來解釋聖法之害的讀法尚未收錄。",
+  "claims": [
+    {
+      "claim_id": "clm.zhuangzi.10.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.10.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.10.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.10.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.10.03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.10.03.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type; stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "主張轉述的是「雖愈於亡聖，故未若都亡之無害也」的明確高下比較：保留聖人優於獨廢聖人，而仍不及眾知與聖知都亡。現標 ideal_or_exhortation／recommend，沒有準確呈現這筆主張本身的比較形式；轉述內容則可接受。",
+          "suggestion_zh": "此筆宜改為 value_ranking，立場用 rank，保留目前對「都亡」範圍的 interpretive 標記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.10.03.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0].stance; known_issues_zh",
+          "severity": "major",
+          "problem_zh": "注文「聖人生非以起大盜而大盜起。此自然相生，又至之勢也」區分本意與實際發生的結果，並未宣告聖人不負責任，更沒有提出某項規範的豁免。現以 exempt 表示「把聖人從大盜之起的責任中豁免」，又稱其責任歸屬不同，把非故意改成了免責判斷；同段郭象仍說「有聖之害雖多」，不足以支持這個較強結論。principle 對非本意與自然相生的轉述本身可保留。",
+          "suggestion_zh": "刪除 exempt 及責任豁免的斷言。可把這段作為「聖人生而大盜起」的注釋歸因說明，附於相關主張並保留注釋來源；若要獨立抽成責任主張，須有超出「非本意」之外的文本依據。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "zhuangzi.10.03",
+      "what_zh": "漏收郭象對聖法之害的另一注釋讀法：聖法使暴亂之君能憑君主威勢殺戮賢人而無人敢抗，並保有君位、施放毒害。這為原文四賢被戮增加了聖法護持暴君的因果理由，不只是重述四賢的遭遇；依注釋新增理由須另立讀法的規範，應以郭象的聖法危害評價另立注釋主張，將戮賢保位作理由或後果，不能混入原文主張。",
+      "quote": "言暴亂之君，亦得據君人之威以戮賢人而莫之敢亢者，皆聖法之由也。向無聖法，則桀紂焉得守斯位而放其毒，使天下側目哉。"
+    }
+  ],
+  "screening": []
+}

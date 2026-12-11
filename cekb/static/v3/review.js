@@ -55,7 +55,7 @@
     xs.slice(0, 200).forEach(function (x) {
       var r = x[1], mr = mine[r[0]];
       list.appendChild(h("article.rv-item" + (mr ? ".rv-done" : ""),
-        h("h3", h("a", { href: WMC.root + "claim/" + r[0] + ".html", text: r[2] })),
+        h("h3", h("a", { href: WMC.claimHref(r[0]), text: r[2] })),
         h("p.tiny.muted", (META.works[r[1]] || [r[1]])[0] + " · " + r[9] + " · " + (META.verdicts[r[8]] || r[8])),
         h("p.small", r[3]),
         mr ? h("p.small.pf-ok", "你的判斷：" + (DEC[mr.decision] || mr.decision) + (mr.note ? "——" + mr.note : "")) : null));

@@ -1,0 +1,58 @@
+{
+  "batch_id": "zhuangzi.b088",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/zhuangzi/zhuangzi.b088.json",
+  "summary_zh": "四筆主張大致保留了原文的對話對象、嗜欲兩端皆病的語境及原文與郭象注的層次，未見明確的重要漏抽，partial 篩選合理。a、b 將原則中已完整陳述的後果重列；c 對「何遜」的轉述仍有未處理的不確定性，define 標籤也不合規範的限定。",
+  "claims": [
+    {
+      "claim_id": "clm.zhuangzi.24.01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則已完整陳述「若充盈嗜欲、增長好惡，性命之情就會生病」，後果欄只是同一句的重複。原文「君將盈嗜欲，長好惡，則性命之情病矣」確有條件與結果，但抽取規範 4.1 明確排除把原則已說完的內容再次當作後果列出。",
+          "suggestion_zh": "保留目前忠於原文的條件式原則，將 claimed_consequences 清空；性命之情的釋義如有必要，移至 known_issues_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.24.01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則已完整陳述「若排斥嗜欲、拘束好惡，耳目就會生病」，後果欄再次重述相同內容。這不是捏造後果，但不符合抽取規範 4.1 對重複原則的限制。",
+          "suggestion_zh": "保留目前的條件式原則，將 claimed_consequences 清空。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.24.01.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「夫真人之言何遜哉？」被確定轉述為「真人之言並不遜色」，但注文未交代比較對象，known_issues_zh 也承認「何遜」的確切所指不確定。合於所好的主要讀法有「唯物所好之可也」支持，但前半句的確定轉述與自列的不確定性尚未協調。",
+          "suggestion_zh": "原則聚焦於「唯物所好之可也」所支持的言語準則；「何遜」保留原詞並註明未定，或為這一片語明列有保留的讀法，避免把「不遜色」當成已確定的釋義。"
+        },
+        {
+          "field": "stances[0].stance",
+          "severity": "minor",
+          "problem_zh": "define 依規範限定於界定某德或某義務是什麼。本筆說的是「唯物所好之可也」所表達的言語可行標準，並未界定一項德目或義務；不能只因概念名稱是「真人言語順適所好」就使用 define。",
+          "suggestion_zh": "若保留此筆作為言語準則的規範性讀法，可用 recommend 表達順適所好的建議，並相應採用 recommendation 類型；維持 interpretive 及規範意涵薄弱的註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.24.01.d",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

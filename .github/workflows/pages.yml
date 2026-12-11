@@ -1,0 +1,49 @@
+# Build the static site from the data in this repository and publish it on GitHub Pages.
+# Claim pages are packed into gzip shards (WMC_CLAIM_SHARDS) so the site stays well under the 1 GB Pages limit.
+name: Publish site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "cekb/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build site (claim pages in shards)
+        env:
+          WMC_CLAIM_SHARDS: "512"
+        run: python3 -m cekb site
+      - name: Size check (GitHub Pages limit is 1 GB)
+        run: du -sh --apparent-size site && test $(du -s --apparent-size --block-size=1M site | cut -f1) -lt 950
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

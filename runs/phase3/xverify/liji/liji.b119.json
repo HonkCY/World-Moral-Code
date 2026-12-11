@@ -1,0 +1,115 @@
+{
+  "batch_id": "liji.b119",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/liji/liji.b119.json",
+  "summary_zh": "逐條核對全部十四筆主張及七段原文，主要原則、對話歸屬與篩選均可成立，未發現須判為 major 的意思或方向錯誤。四筆有補詞的證據狀態、概念對應或對象標籤等小問題；第十三段「孝子成身」雖在備註提及，仍未納入主張要素，構成一處小型覆蓋缺口。",
+  "claims": [
+    {
+      "claim_id": "clm.liji.27.008.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.008.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.008.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0].support.status",
+          "severity": "minor",
+          "problem_zh": "原文為「妻也者，親之主也」，理由卻補作「親〔祭祀〕之主」並標 explicit。「祭祀」是對「親之主」的具體解讀，與 known_issues_zh 所說保留原稱、不補儀式職掌也不一致；方括號不能代替證據狀態的區分。",
+          "suggestion_zh": "刪去〔祭祀〕，保留「妻是親之主」；若保留此解讀，將該理由標為 interpretive 並說明原文未直接寫出祭祀。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.27.008.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.008.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.008.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.009.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.010.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "問答明確界定「成親」及「成其親之名」，並未直接界定「孝」；目前 family.filial_piety + define 將成親的定義索引成孝的定義。known_issues_zh 已承認只是近似對應，但沒有消除結構化標籤的偏差。",
+          "suggestion_zh": "以 proposed:成親 搭配 define，精確對應成就其親之名；不要把此一定義直接標成對孝的界定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.27.010.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.011.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.012.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "concept_proposals[0].definition_zh",
+          "severity": "minor",
+          "problem_zh": "提案定義把「不已、長久、無為而物成等」一併寫成君子珍重的價值；原文只有「貴其不已」直接連結「貴」，其後幾句只說「是天道也」。這比本筆原則及 known_issues_zh 所採取的保守讀法更廣。",
+          "suggestion_zh": "將提案定義收窄為「君子珍重天道之不已」；其他天道特徵保留為描述，不在概念定義中一併判為所貴。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.27.013.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population.tags",
+          "severity": "minor",
+          "problem_zh": "原文分別說「仁人不過乎物，孝子不過乎物」，但 population.tags 只有 children，只覆蓋孝子的身分，未覆蓋作為仁人的一般修養者；population.zh 已列出兩者，與標籤不完全相符。",
+          "suggestion_zh": "補入可涵蓋仁人／有志修身者的 junzi 標籤，並保留 children；若分拆兩類對象，分別設定其 population。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.27.013.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.27.008.g",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "liji.27.013",
+      "what_zh": "段末明確以「是故孝子成身」收束孝子與成身的關係，目前僅見於 013.b 的 known_issues_zh，013.a 的原則也沒有包含此一結論。可將「因此孝子成身」及其引文補入 013.a 的原則，保留它與「不過乎物」的呼應；不必另立重複主張，也不必斷言它專由事親如事天所造成。",
+      "quote": "是故孝子成身。"
+    }
+  ],
+  "screening": []
+}

@@ -177,6 +177,18 @@
     {
      "concept": "governance.loyalty_ruler",
      "stance": "require"
+    },
+    {
+     "concept": "courage.bravery",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "require"
     }
    ],
    "population": {
@@ -262,6 +274,10 @@
     {
      "concept": "governance.officials",
      "stance": "condemn"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -310,7 +326,7 @@
    "principle": {
     "statement_zh": "君主使臣辦事，不論合自己心意與否，都慎重考慮而遵從，事情完成後退下；這是為臣的厚道。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -318,7 +334,8 @@
        "role": "original",
        "quote": "故君使其臣，得志則慎慮而從之，否則孰慮而從之，終事而退，臣之厚也。"
       }
-     ]
+     ],
+     "note_zh": "「得志」的主語有兩讀（臣合其心意／君得其志），原則暫採前者。"
     }
    },
    "justifications": [],
@@ -340,15 +357,23 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "「得志」暫讀為合臣的心意（同 Legge），亦可讀為君得其志；「退」指事畢而退，不擴寫為辭去官職。",
+    "「得志」有兩讀：一讀為合臣自己的心意（同 Legge，原則暫採），「否則」即不合臣意；一讀為君得其志，「否則」即君未得志。兩讀下臣都是慎慮而從，但條件不同。「退」指事畢而退，不擴寫為辭去官職。",
     "段末引《易》「不事王侯，高尚其事」，原文未說明它與上文的關係（且其意與事君相反），不列為理由。"
    ],
    "stances": [
     {
      "concept": "governance.loyalty_ruler",
+     "stance": "praise"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "praise"
+    },
+    {
+     "concept": "work.professional_duty",
      "stance": "praise"
     }
    ],
@@ -374,12 +399,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b129",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪去引《易》的理由，改記於已知問題。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「得志」兩讀改變條件，標 contested。"
     }
    }
   },
@@ -436,6 +461,10 @@
    "stances": [
     {
      "concept": "self.integrity",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
      "stance": "require"
     }
    ],
@@ -634,6 +663,14 @@
     {
      "concept": "self.integrity",
      "stance": "require"
+    },
+    {
+     "concept": "generosity.giving",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "require"
     }
    ],
    "population": {
@@ -729,11 +766,10 @@
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
-   "alternatives": [
-    "clm.liji.32.048.b"
-   ],
+   "alternatives": [],
    "known_issues_zh": [
-    "「已怨」暫讀為停止或拒絕給予所招致的怨；「諾責」讀為許諾而未兌現的責備。"
+    "「已怨」暫讀為停止或拒絕給予所招致的怨；「諾責」讀為許諾而未兌現的責備。",
+    "上句「口惠而實不至，怨菑及其身」另見 clm.liji.32.048.b；兩筆是同段相承的不同命題，不是互斥讀法。"
    ],
    "stances": [
     {
@@ -763,12 +799,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b129",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：口惠不實的後果改為本條的理由（是故），其譴責另立 048.b。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：048.b 不是另一讀法，移除 alternatives 互連。"
     }
    }
   },
@@ -785,7 +821,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "君子不以臉色〔表現〕親近人。內情疏遠而外貌親近，在小人身上，那就是穿牆越垣的盜賊吧？",
+    "statement_zh": "君子不以臉色〔裝作〕親近人。內情疏遠而外貌親近，在小人身上，那就是穿牆越垣的盜賊吧？",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -820,12 +856,16 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「不以色親人」依下句「情疏而貌親」理解為不以臉色裝出親近；Legge 譯為不「只」以臉色親近人（merely），原文無「只」字。"
+    "「不以色親人」原文無限定語；依下句「情疏而貌親」理解為不以臉色裝作親近，〔裝作〕為補字。Legge 譯為不「只」以臉色親近人（merely），原文無「只」字。"
    ],
    "stances": [
     {
      "concept": "self.integrity",
      "stance": "praise"
+    },
+    {
+     "concept": "speech.deception",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -853,9 +893,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：去掉增字「只」，Legge 讀法記於已知問題；同一概念只留一個立場方向。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補字改為〔裝作〕，使首句不致讀成反對以表情表達親近。"
     }
    }
   },
@@ -1038,7 +1078,7 @@
    "principle": {
     "statement_zh": "三代明王事奉天地神明，無不用卜筮，不敢以自己的私〔意〕輕慢地事奉上帝；因此不犯日月，不違卜筮。",
     "support": {
-     "status": "explicit",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1046,7 +1086,8 @@
        "role": "original",
        "quote": "昔三代明王，皆事天地之神明，無非卜筮之用，不敢以其私褻事上帝。是故不犯日月，不違卜筮。"
       }
-     ]
+     ],
+     "note_zh": "事神明用卜筮、不犯日月、不違卜筮為原文明說；有爭議的只是「以其私褻事上帝」的句讀。"
     }
    },
    "justifications": [],
@@ -1068,15 +1109,19 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
     "述三代明王的行事作為典範，不增寫為所有人的普遍命令；同段的具體卜筮規定另見 051.b–d。",
-    "「不敢以其私褻事上帝」暫讀為不以私〔意〕輕慢地事奉上帝（Legge 譯 private judgment）；句法亦可讀為不以私下輕慢之事事奉上帝。"
+    "「不敢以其私褻事上帝」有兩種句讀：一讀「以其私／褻事上帝」，不以自己的私〔意〕輕慢地事奉上帝（Legge 譯 private judgment，原則暫採）；一讀「以其私褻／事上帝」，不以私下輕慢之事事奉上帝。兩讀都說事上帝不敢輕慢，所戒的對象不同（私意／私褻之事）。"
    ],
    "stances": [
     {
      "concept": "worship.divination",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "praise"
     }
    ],
@@ -1105,9 +1150,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「褻」改譯輕慢，〔意〕標補字，另一句讀記於已知問題。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「私褻」句讀有兩讀，不能標 explicit／direct_textual_claim。"
     }
    }
   },
@@ -1144,7 +1189,7 @@
      "direction": "if_followed",
      "statement_zh": "不受鬼神之害。",
      "support": {
-      "status": "interpretive",
+      "status": "contested",
       "layer": "primary_text",
       "evidence": [
        {
@@ -1152,7 +1197,8 @@
         "role": "original",
         "quote": "是以無害乎鬼神"
        }
-      ]
+      ],
+      "note_zh": "暫讀為不受鬼神之害（同 Legge）；另一讀為對鬼神無所冒犯。"
      }
     },
     {
@@ -1183,10 +1229,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "主語省略，〔祭祀〕為補字；「齊盛」保留原稱。原則只述所備之物，其效果見後果欄。「無害乎鬼神」暫作不受鬼神之害，亦可讀為不冒犯鬼神。",
+    "主語省略，〔祭祀〕為補字；「齊盛」保留原稱。原則只述所備之物，其效果見後果欄。「無害乎鬼神」有兩讀：不受鬼神之害（Legge，後果欄暫採），或對鬼神無所冒犯、傷害；前者說的是祭祀者的遭遇，後者說的是對鬼神的行為。",
     "本段另起「子曰」，原文無時態與主語；Legge 補作過去式（they sacrificed），承上段三代明王讀為對前人祭祀的描述，此處不採為定讀。"
    ],
    "stances": [
@@ -1218,9 +1264,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原則不再重述後果；說話方式維持 direct_teaching，承上段的讀法記於已知問題。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「無害乎鬼神」兩讀，標 contested。"
     }
    }
   },
@@ -1300,6 +1346,10 @@
     {
      "concept": "mind.contentment",
      "stance": "praise"
+    },
+    {
+     "concept": "social.deference",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1346,7 +1396,7 @@
    "principle": {
     "statement_zh": "大人之器〔卜筮之具〕應有威嚴、受敬重。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1376,14 +1426,19 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "「器」依後文卜筮語境理解為卜筮之具，原句未明列器物；「威敬」可讀為描述（有威嚴而可敬），Legge 讀為須敬畏。"
+    "「器」依後文卜筮語境理解為卜筮之具，原句未明列器物。",
+    "「威敬」有兩讀：一為要求，須對其敬畏（Legge：must be held in awe and reverence，原則暫採）；一為描述，其器有威嚴而可敬，不含要求。立場 recommend 只合前一讀。"
    ],
    "stances": [
     {
      "concept": "worship.divination",
+     "stance": "recommend"
+    },
+    {
+     "concept": "worship.divine_name",
      "stance": "recommend"
     }
    ],
@@ -1409,12 +1464,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b129",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：概念由 worship.divine_name 改為 worship.divination，立場改 recommend。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「威敬」描述讀法與要求讀法並存，標 contested。"
     }
    }
   },
@@ -1617,7 +1672,7 @@
    "principle": {
     "statement_zh": "〔諸侯〕卜擇居處的寢室。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1634,7 +1689,7 @@
     "addressees_zh": "〔諸侯〕",
     "conditions_zh": "可能限於不在本國時（承上句「非其國不以筮」）",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1652,7 +1707,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
     "「卜宅寢室」主語省略，暫承上句讀為諸侯（亦可泛指大人）；屬卜筮禮制的描述。",
@@ -1689,9 +1744,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：補記此句可能限於不在本國時的條件。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：主語與適用條件各有兩讀，標 contested。"
     }
    }
   },
@@ -1710,7 +1765,7 @@
    "principle": {
     "statement_zh": "天子不卜〔居處〕，處〔於〕大廟。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1740,11 +1795,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "依「天子不卜，處大廟」斷句（同 Legge）；所卜之事省略，承前文宅寢室理解；屬禮制描述，非禁令。",
-    "原文未明說兩句的因果；Legge 讀為因常處大廟而不卜。亦可作一句讀：不為居處於大廟而卜。"
+    "斷句有兩讀：一讀「天子不卜，處大廟」（同 Legge，原則暫採），所卜之事省略，承前文宅寢室理解，居大廟是另述的事實；Legge 更讀為因常處大廟而不卜，原文未明說因果。一讀作一句「天子不卜處大廟」，即不為居處於大廟一事而卜，只限制占卜的事項。屬禮制描述，非禁令。"
    ],
    "stances": [
     {
@@ -1777,9 +1831,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：去掉補入的因果連接〔因其〕，因果讀法記於已知問題。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：兩種斷句的規範內容不同，標 contested。"
     }
    }
   },
@@ -1857,6 +1911,10 @@
     },
     {
      "concept": "worship.divination",
+     "stance": "praise"
+    },
+    {
+     "concept": "social.deference",
      "stance": "praise"
     }
    ],
@@ -2172,7 +2230,7 @@
    "principle": {
     "statement_zh": "君子不單憑言辭來論定一個人；天下有道時，行為繁茂如枝葉，天下無道時，言辭繁茂如枝葉。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2202,10 +2260,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "「不以辭盡人」依 Legge 讀為不以言辭論定人；亦可讀為不以言辭盡待人之道（不以空言代替實際待人）。「故」所連接的有道／無道兩句與本句的關係需解讀。"
+    "「不以辭盡人」有兩讀：一讀為不單憑言辭論定人（Legge，原則暫採；relationships.judging 只合此讀）；一讀為不以言辭盡待人之道，即不以空言代替實際待人（與下文三例相應）。「故」所連接的有道／無道兩句與本句的關係需解讀。"
    ],
    "stances": [
     {
@@ -2235,12 +2293,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b129",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補抽驗證者指出的遺漏。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「不以辭盡人」判人與待人兩讀對象不同，標 contested。"
     }
    }
   },
@@ -2301,15 +2359,14 @@
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
-   "alternatives": [
-    "clm.liji.32.048.a"
-   ],
+   "alternatives": [],
    "known_issues_zh": [
-    "原文只陳述後果，勸阻之意由後果推出；段末引《衛風・氓》「信誓旦旦…」與背棄誓言相應。"
+    "原文只陳述後果，勸阻之意由後果推出；段末引《衛風・氓》「信誓旦旦…」與背棄誓言相應。",
+    "下句「是故君子與其有諾責也，寧有已怨」另見 clm.liji.32.048.a。"
    ],
    "stances": [
     {
-     "concept": "speech.promises",
+     "concept": "proposed:口惠而實不至",
      "stance": "discourage"
     }
    ],
@@ -2326,6 +2383,14 @@
     "speaker_zh": "孔子",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "口惠而實不至",
+     "domain": "speech",
+     "definition_zh": "口頭許人好處或恩惠而實際不兌現。",
+     "why_zh": "speech.promises 是履行承諾的正面概念，配 discourage 會變成勸阻守諾；「口惠」也不限於正式的承諾，self.integrity 同為正面概念。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -2336,13 +2401,13 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原則去掉補入的評價〔是可責的〕，立場改 discourage。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：speech.promises 是正面的守諾概念，配 discourage 方向相反；改用提案概念。048.a 不是另一讀法，移除 alternatives。"
     }
    }
   }
  ],
  "notes_zh": "僅據本批原文抽取；三代明王及后稷的事例保留描述或稱許的層次。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

@@ -429,6 +429,10 @@
     {
      "concept": "worship.sacrifice",
      "stance": "require"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "require"
     }
    ],
    "population": {
@@ -731,6 +735,10 @@
     {
      "concept": "proposed:王命供應聖殿物資",
      "stance": "require"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "require"
     }
    ],
    "population": {
@@ -785,7 +793,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "一切須按神的律法，勤勉為至高神辦理。",
+    "statement_zh": "其他之物也要充足〔供給〕（καὶ ἄλλα ἐκ πλήθους）；一切須按神的律法，勤勉為至高神辦理。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -851,11 +859,16 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是敘事中對當時特定對象的敕令，不據此推為所有人的普遍義務。"
+    "這是敘事中對當時特定對象的敕令，不據此推為所有人的普遍義務。",
+    "「καὶ ἄλλα ἐκ πλήθους」承接 8:19–20 的供應清單，未列出品項；英譯在此作「鹽不限量」並置於 8:20，依希臘文不補。"
    ],
    "stances": [
     {
      "concept": "proposed:遵行神的命令與旨意",
+     "stance": "require"
+    },
+    {
+     "concept": "self.diligence",
      "stance": "require"
     }
    ],
@@ -892,9 +905,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：population 的對象說法與 scope 一致，改為未明指的辦事者。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則補上 8:21 開頭「其他之物充足」的供應內容，不補原文未列的品項。"
     }
    }
   },
@@ -1059,6 +1072,10 @@
     {
      "concept": "justice.courts",
      "stance": "require"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1197,7 +1214,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "凡違反神的律法及王法的人，須切實懲處，可處死、施以懲罰、罰款或拘禁。",
+    "statement_zh": "凡違反神的律法及王法的人，將受切實懲處（ἐπιμελῶς κολασθήσονται）：或處死，或受刑罰，或罰款，或拘禁。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1218,7 +1235,7 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "違反神的律法及王法的人",
+    "addressees_zh": "受罰對象：違反神的律法及王法的人（執行者未明指）",
     "conditions_zh": "違法時",
     "support": {
      "status": "explicit",
@@ -1243,11 +1260,20 @@
    "alternatives": [],
    "known_issues_zh": [
     "這是敘事中對當時特定對象的敕令，不據此推為所有人的普遍義務。",
-    "各種刑罰的分配條件未說明；不把所列刑罰拆為數條獨立義務。"
+    "各種刑罰的分配條件未說明；不把所列刑罰拆為數條獨立義務。",
+    "原文是被動式「將受懲處」，沒有指明由誰執行；scope 與 population 所列是受罰對象，不是負執行義務的人。"
    ],
    "stances": [
     {
      "concept": "justice.punishment",
+     "stance": "require"
+    },
+    {
+     "concept": "justice.capital_punishment",
+     "stance": "permit"
+    },
+    {
+     "concept": "governance.obedience_state",
      "stance": "require"
     }
    ],
@@ -1255,7 +1281,7 @@
     "tags": [
      "adherents"
     ],
-    "zh": "違反神的律法及王法的人"
+    "zh": "違反神的律法及王法的人（受罰對象）"
    },
    "strength": {
     "level": "strong",
@@ -1273,12 +1299,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-esdras.b002",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則依被動式改為「將受懲處」，並標明所列對象是受罰者。"
     }
    }
   },
@@ -1633,11 +1659,11 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
     "保留禱告中的集體認罪及其對歷史苦難的歸因；不把撕衣、拔髮、禁食或跪拜的敘事轉成規則。",
-    "這是以斯拉在禱告中的認罪，文本未要求他人照做；立場依其在敘事中的典範地位標為 praise。"
+    "原文直接陳述的是「我們」與祖先的罪及其災禍（8:75–77），沒有直接讚揚認罪，也未要求他人照做；repair.confession 的 praise 是把以斯拉的認罪讀作敘事典範的解讀。"
    ],
    "stances": [
     {
@@ -1657,8 +1683,8 @@
     "note_zh": null
    },
    "speech_act": {
-    "speaker_zh": "以斯拉（Ἔσδρας）",
-    "mode": "prayer_hymn"
+    "speaker_zh": "以斯拉（Ἔσδρας）的禱告（敘事所記）",
+    "mode": "narrative_example"
    },
    "tradition": "christianity",
    "system": "christianity",
@@ -1670,9 +1696,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：禱告只敘述認罪，立場由 require 改為 praise。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：praise 出自對敘事典範的解讀，狀態改為 reasonable_interpretation，mode 改為 narrative_example。"
     }
    }
   },
@@ -1776,6 +1802,10 @@
     },
     {
      "concept": "community.outsiders",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "family.parental_duties",
      "stance": "prohibit"
     }
    ],
@@ -1907,6 +1937,10 @@
     {
      "concept": "community.outsiders",
      "stance": "prohibit"
+    },
+    {
+     "concept": "war.peacemaking",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -2017,6 +2051,14 @@
     },
     {
      "concept": "community.outsiders",
+     "stance": "recommend"
+    },
+    {
+     "concept": "speech.oaths",
+     "stance": "recommend"
+    },
+    {
+     "concept": "sexuality.divorce",
      "stance": "recommend"
     }
    ],
@@ -2136,6 +2178,10 @@
    "stances": [
     {
      "concept": "community.religious_community",
+     "stance": "require"
+    },
+    {
+     "concept": "justice.punishment",
      "stance": "require"
     }
    ],
@@ -2513,6 +2559,10 @@
     {
      "concept": "community.outsiders",
      "stance": "require"
+    },
+    {
+     "concept": "sexuality.divorce",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2632,6 +2682,10 @@
     {
      "concept": "justice.courts",
      "stance": "recommend"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2746,6 +2800,10 @@
     {
      "concept": "worship.holy_days",
      "stance": "recommend"
+    },
+    {
+     "concept": "consumption.sugar_salt_fat",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2858,6 +2916,14 @@
    "stances": [
     {
      "concept": "generosity.poor",
+     "stance": "require"
+    },
+    {
+     "concept": "generosity.giving",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.holy_days",
      "stance": "require"
     }
    ],
@@ -3038,7 +3104,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "被查出的祭司承諾遣離妻子，並為自己的過失（ἄγνοια）獻公羊，作為贖償（ἐξιλασμός）。",
+    "statement_zh": "被查出的祭司〔9:19 所列耶書亞（Ἰησοῦς）子孫及其弟兄中的四人〕承諾遣離妻子，並為自己的過失（ἄγνοια）獻公羊，作為贖償（ἐξιλασμός）。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -3054,7 +3120,7 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "被查出娶外族妻子的祭司",
+    "addressees_zh": "9:19 所列被查出娶外族妻子的祭司：耶書亞（Ἰησοῦς）子孫及其弟兄中的四人",
     "conditions_zh": "就其過錯處理外族妻子時",
     "support": {
      "status": "explicit",
@@ -3064,6 +3130,11 @@
        "segment_id": "1-esdras.09.14-25",
        "role": "original",
        "quote": "Καὶ εὑρέθησαν τῶν ἱερέων οἱ ἐπισυναχθέντες ἀλλογενεῖς γυναῖκας ἔχοντες,"
+      },
+      {
+       "segment_id": "1-esdras.09.14-25",
+       "role": "original",
+       "quote": "ἐκ τῶν υἱῶν Ἰησοῦ τοῦ Ἰωσεδὲκ, καὶ τῶν ἀδελφῶν αὐτοῦ, Μαθήλας, καὶ Ἐλεάζαρος, καὶ Ἰώριβος, καὶ Ἰωαδάνος."
       },
       {
        "segment_id": "1-esdras.09.14-25",
@@ -3078,7 +3149,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "此為敘事所記特定祭司的承諾與做法，不推為一般婚姻或贖罪規則。"
+    "此為敘事所記特定祭司的承諾與做法，不推為一般婚姻或贖罪規則。",
+    "9:20 的「他們」緊接 9:19 的四名祭司；9:21 起另列的其他家系祭司是否也在內，原文沒有說明，這裡依最近的指代。"
    ],
    "stances": [
     {
@@ -3088,6 +3160,14 @@
     {
      "concept": "community.outsiders",
      "stance": "require"
+    },
+    {
+     "concept": "sexuality.divorce",
+     "stance": "require"
+    },
+    {
+     "concept": "repair.atonement",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3095,7 +3175,7 @@
      "clergy",
      "husbands"
     ],
-    "zh": "被查出娶外族妻子的祭司"
+    "zh": "9:19 所列被查出娶外族妻子的祭司：耶書亞（Ἰησοῦς）子孫及其弟兄中的四人"
    },
    "strength": {
     "level": "unspecified",
@@ -3116,9 +3196,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「贖罪祭」改為原文的「獻公羊作贖償」，並補上外族妻子分離的概念。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：對象依最近的指代限為 9:19 所列四名祭司。"
     }
    }
   },
@@ -3239,8 +3319,113 @@
      "notes_zh": "修訂：依第二輪驗證補入 8:52 尋求主與主扶持相連的宣稱；本段篩選註記原已列此點。"
     }
    }
+  },
+  {
+   "id": "clm.1-esdras.08.82-96.f",
+   "segment_ids": [
+    "1-esdras.08.82-96"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "承認遭遇出於自己的罪",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "以斯拉在禱告中承認，「我們」所遭遇的一切，都是因為自己的惡行與大罪。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "1-esdras.08.82-96",
+       "role": "original",
+       "quote": "Καὶ τὰ συμβαίνοντα πάντα ἡμῖν γίνεται διὰ τὰ ἔργα ἡμῶν τὰ πονηρὰ, καὶ τὰς μεγάλας ἁμαρτίας ἡμῶν·"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "worldly_harm",
+     "direction": "unspecified",
+     "statement_zh": "「我們」所遭遇的一切，是因自己的惡行與大罪而來。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-esdras.08.82-96",
+        "role": "original",
+        "quote": "Καὶ τὰ συμβαίνοντα πάντα ἡμῖν γίνεται διὰ τὰ ἔργα ἡμῶν τὰ πονηρὰ, καὶ τὰς μεγάλας ἁμαρτίας ἡμῶν·"
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "以斯拉所說的「我們」",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "1-esdras.08.82-96",
+       "role": "original",
+       "quote": "Καὶ τὰ συμβαίνοντα πάντα ἡμῖν γίνεται διὰ τὰ ἔργα ἡμῶν τὰ πονηρὰ, καὶ τὰς μεγάλας ἁμαρτίας ἡμῶν·"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是禱告中的集體自述與歷史歸因，承接 8:75–77（見 clm.1-esdras.08.71-81.a）；原文沒有要求他人照做，praise 是把認罪讀作敘事典範的解讀。",
+    "所說的惡行與大罪是泛指，不限於同段的通婚；不另立為義務。"
+   ],
+   "stances": [
+    {
+     "concept": "repair.confession",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": "以斯拉所說的「我們」"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "以斯拉（Ἔσδρας）的禱告（敘事所記）",
+    "mode": "narrative_example"
+   },
+   "tradition": "christianity",
+   "system": "christianity",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "1-esdras.b002",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補記 8:86 把遭遇歸因於惡行與大罪的集體自述；本段篩選註記列有罪行後果，原先沒有主張承載。"
+    }
+   }
   }
  ],
  "notes_zh": "依希臘原文抽取。人物敕令與處置方案保留其特定對象及情境，不另作普遍化。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

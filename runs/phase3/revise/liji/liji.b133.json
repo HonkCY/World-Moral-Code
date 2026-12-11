@@ -242,6 +242,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "family.kin_priority",
+     "stance": "require"
     }
    ],
    "population": {
@@ -591,6 +595,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
     }
    ],
    "population": {
@@ -625,7 +633,8 @@
   {
    "id": "clm.liji.34.003.b",
    "segment_ids": [
-    "liji.34.003"
+    "liji.34.003",
+    "liji.34.004"
    ],
    "claim_type": "action_obligation",
    "title_zh": "奔喪者拜送喪賓",
@@ -665,14 +674,39 @@
      ]
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "奔喪者若不是主人，則由主人替他拜賓、送賓。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.34.004",
+        "role": "original",
+        "quote": "奔喪者非主人，則主人爲之拜賓送賓。"
+       }
+      ]
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "非主人者由主人代行拜送，另見 clm.liji.34.004.a。"
+   ],
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
      "stance": "require"
     }
    ],
@@ -696,12 +730,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b133",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：拆出眾主人、兄弟出門就次為 003.d。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：把下一段「奔喪者非主人，則主人爲之拜賓送賓」列為本筆例外，並互指 004.a。"
     }
    }
   },
@@ -759,6 +793,10 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
      "stance": "require"
     }
    ],
@@ -842,6 +880,14 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
+    },
+    {
+     "concept": "social.roles",
      "stance": "require"
     }
    ],
@@ -938,6 +984,14 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1020,6 +1074,10 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
      "stance": "require"
     }
    ],
@@ -1114,6 +1172,14 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1201,6 +1267,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1268,18 +1338,24 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "奔喪者與相者",
+    "addressees_zh": "奔喪者（依段末對照，當為奔父喪者）與相者",
     "conditions_zh": "不及殯，先到墓前行禮時",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "liji.34.007",
        "role": "original",
        "quote": "奔喪者不及殯，先之墓，北面坐，哭盡哀。"
+      },
+      {
+       "segment_id": "liji.34.007",
+       "role": "original",
+       "quote": "爲母所以異於父者，壹括髮，其餘免以終事，他如奔父之禮。"
       }
-     ]
+     ],
+     "note_zh": "主文未明言所奔為父喪；依段末「爲母所以異於父者……他如奔父之禮」推得。母喪的差異見 clm.liji.34.007.d，原文未指明母喪的一次括髮是哪一次。"
     }
    },
    "exceptions": [],
@@ -1293,11 +1369,19 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
     "tags": [],
-    "zh": "奔喪者與相者"
+    "zh": "奔喪者（當為奔父喪者）與相者"
    },
    "strength": {
     "level": "unspecified",
@@ -1318,9 +1402,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：known_issues 註明母喪只括髮一次的差異並互指 007.d。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：scope 依段末對照限定為奔父喪（推定），母喪例外仍只掛在 007.d。"
     }
    }
   },
@@ -1380,6 +1464,10 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "social.gender_roles",
      "stance": "require"
     }
    ],
@@ -1441,10 +1529,10 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "奔喪者、主人、兄弟與相者",
+    "addressees_zh": "奔喪者（依段末對照，當為奔父喪者）、主人、兄弟與相者",
     "conditions_zh": "不及殯，墓禮畢返家時",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1456,8 +1544,14 @@
        "segment_id": "liji.34.007",
        "role": "original",
        "quote": "遂冠，歸入門左，北面，哭盡哀，括髮袒，成踊。"
+      },
+      {
+       "segment_id": "liji.34.007",
+       "role": "original",
+       "quote": "爲母所以異於父者，壹括髮，其餘免以終事，他如奔父之禮。"
       }
-     ]
+     ],
+     "note_zh": "主文未明言所奔為父喪；依段末「爲母所以異於父者……他如奔父之禮」推得。母喪的差異見 clm.liji.34.007.d，原文未指明母喪的一次括髮是哪一次。"
     }
    },
    "exceptions": [],
@@ -1471,11 +1565,19 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
     "tags": [],
-    "zh": "奔喪者、主人、兄弟與相者"
+    "zh": "奔喪者（當為奔父喪者）、主人、兄弟與相者"
    },
    "strength": {
     "level": "unspecified",
@@ -1496,9 +1598,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：known_issues 註明母喪只括髮一次的差異並互指 007.d。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：scope 依段末對照限定為奔父喪（推定），母喪例外仍只掛在 007.d。"
     }
    }
   },
@@ -1660,6 +1762,14 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1747,6 +1857,14 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
      "stance": "require"
     }
    ],
@@ -1919,6 +2037,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1952,5 +2074,5 @@
   }
  ],
  "notes_zh": "以「奔喪之禮」統攝本批儀節，按完整程序及不同角色義務抽取；不另補儀節的理由或後果。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

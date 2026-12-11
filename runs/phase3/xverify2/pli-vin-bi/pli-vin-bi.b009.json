@@ -1,0 +1,55 @@
+{
+  "batch_id": "pli-vin-bi.b009",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/pli-vin-bi/pli-vin-bi.b009.json",
+  "summary_zh": "已逐筆核對六筆主張及全部二十一段巴利原文；戒條、犯緣、罪級與不犯條款均有涵蓋，未發現重大意思錯誤或漏抽的規範內容。兩筆主張的概念標籤仍可改善：第十八戒的毀謗標籤只適合部分讀法，第二十戒宜採直接對應自我傷害的概念。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bi.pc15.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc16.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc17.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc18.origin.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "主張已把「paraṁ ujjhāpeyya」標為 contested，並列「使他人起嫌責」與「嫌責、貶斥他人」兩種讀法，卻仍統一標為 speech.slander。原則中的一般嫌責不必然是毀謗或背後說人壞話；概念清單也明確排除一般批評。緣起的「ahaṁ kirāyye, ayyaṁ na sakkaccaṁ upaṭṭhemi, na kira me ayyā cīvaraṁ dassatī」支持誤解後的抱怨內容，但不能使毀謗標籤同時適用於兩種讀法。known_issues_zh 已承認這個限制，結構化標籤仍未反映。",
+          "suggestion_zh": "採用不預先裁定言語方向的 proposed: 概念，例如「基於誤解而引發嫌責」，並補 concept_proposals；若要保留 speech.slander，應把主張明確限於支持此概念的讀法，另在 alternatives 或註記保留其他讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc19.origin.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bi.pc20.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "「attānaṁ vadhitvā vadhitvā rodeyya」直接涉及捶打自己，現標籤 health.body_care（愛惜、保養身體）較間接。概念清單已有 life.suicide「自殺與自我傷害」，其中自我傷害正對應此處行為；文本本身沒有提出保養身體或健康方面的理由。",
+          "suggestion_zh": "將 health.body_care 改為 life.suicide，保留 prohibit，按該概念的「自我傷害」部分理解，不加入自殺意圖；monastic.deportment 可保留。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

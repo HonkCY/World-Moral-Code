@@ -1,0 +1,78 @@
+{
+  "batch_id": "pli-vin-bu.b003",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/pli-vin-bu/pli-vin-bu.b003.json",
+  "summary_zh": "逐筆核對八筆主張及六段巴利原文，戒條、再受具足戒的裁定與捨戒語釋均有涵蓋，未發現重大錯誤或漏抽的重要規範。三筆有輕微問題，涉及理由與評語的區分、原則以外的概念標記、明確禁令的強度及德目清單的合併。",
+  "claims": [
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.rule.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[0]",
+          "severity": "minor",
+          "problem_zh": "本項開頭的「ananucchavikaṁ ... akappiyaṁ akaraṇīyaṁ」是對行為的否定評語與禁止，隨後「Kathañhi nāma ... brahmacariyaṁ carituṁ」也是責問未能終身持梵行，主要是在重申所違背的規範。整項列作理由，混入了抽取規範要求與理由分開的定性及責備。",
+          "suggestion_zh": "將否定評語及責問移入 known_issues_zh，或僅保留可清楚表述為出家角色要求的理由；後一處理若包含推論，應標 interpretive。"
+        },
+        {
+          "field": "stances[1]",
+          "severity": "minor",
+          "problem_zh": "本筆 principle 直接規定的是「methunaṁ dhammaṁ paṭiseveyya」的行淫及其波羅夷身分，沒有把欲念本身列為犯戒行為。「sexuality.desire / condemn」取自理由中的離貪、捨欲教導，超出本筆原則本身直接談到的概念範圍。",
+          "suggestion_zh": "本筆只保留 sexuality.chastity / require；離貪與捨欲的文字可繼續作制戒理由，不以本條戒的立場標記欲念本身。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength.level",
+          "severity": "minor",
+          "problem_zh": "「so āgato na upasampādetabbo」直接規定回來時不得為其授具足戒，是明確約束；目前因未列違犯罪名而標 unspecified，忽略了句中的禁令強度。抽取規範的 strong 包含明確約束，並不要求另外列出罪名。",
+          "suggestion_zh": "將 level 改為 strong，native_label 維持 null，保留未說明違者罪名的註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "原文分列「subharatāya suposatāya appicchassa santuṭṭhassa」，本筆將易養、易滿、少欲、知足連同各自反面的呵責合為一筆。易於供養與少欲知足並非完全同一德目，目前單用 mind.contentment / praise 也無法呈現前兩項；這是清單拆分與概念涵蓋的小問題，中文內容本身有原文支持。",
+          "suggestion_zh": "至少將易養、易滿的一組與少欲、知足的一組分開；各筆只收同一規範原則及其相反惡德，分別選用直接對應的概念，必要時提出新概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.pli.vin.bu.pj01.origin-p05.e",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

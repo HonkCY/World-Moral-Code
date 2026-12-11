@@ -110,6 +110,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "require"
     }
    ],
    "population": {
@@ -224,9 +228,9 @@
     "zh": "生者"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依據為原文「生者必無久喪」的「必」及「此聖王之法也」；原文未載違反的罪名或處罰。"
    },
    "speech_act": {
     "speaker_zh": "墨子",
@@ -239,12 +243,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b021",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：依原文「必無久喪」將強度由 unspecified 改為 strong。"
     }
    }
   },
@@ -347,6 +351,10 @@
     {
      "concept": "death.mourning",
      "stance": "condemn"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -439,6 +447,14 @@
     {
      "concept": "meta.duty_vs_consequence",
      "stance": "require"
+    },
+    {
+     "concept": "death.funeral",
+     "stance": "recommend"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -448,9 +464,9 @@
     "zh": "為人謀者"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依據為原文「爲人謀者，不可不勸也」；這項約束只在所列假設條件成立時適用，墨子並不認為該條件成立。"
    },
    "speech_act": {
     "speaker_zh": "墨子",
@@ -463,12 +479,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b021",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：以 meta.duty_vs_consequence 表達依實效決定是否勸行的判準，移除厚葬久喪的 recommend 及不合邊界的 speech.admonish。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：依原文「不可不勸」將強度由 unspecified 改為 strong，並註明只在假設條件內成立。"
     }
    }
   },
@@ -547,7 +563,7 @@
    ],
    "claimed_consequences": [
     {
-     "statement_zh": "用厚葬久喪求國家富、人民多、刑政治，反而得到貧、寡、亂。",
+     "statement_zh": "若未加勸阻而實行厚葬久喪，用它求國家富、人民多、刑政治，反而得到貧、寡、亂。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -560,10 +576,10 @@
       ]
      },
      "outcome_type": "social_political",
-     "direction": "if_followed"
+     "direction": "if_violated"
     },
     {
-     "statement_zh": "以此求上帝鬼神賜福，反而得禍。",
+     "statement_zh": "若未加勸阻而實行厚葬久喪，以此求上帝鬼神賜福，反而得禍。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -576,7 +592,7 @@
       ]
      },
      "outcome_type": "divine_punishment",
-     "direction": "if_followed"
+     "direction": "if_violated"
     }
    ],
    "scope": {
@@ -603,7 +619,9 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "兩項後果在原文中是實行厚葬久喪的結果；本筆原則是勸阻，所以標為 if_violated，指未加勸阻而厚葬久喪照行的情形，原文沒有說為人謀者本人因不勸阻而受禍。"
+   ],
    "stances": [
     {
      "concept": "death.funeral",
@@ -616,6 +634,10 @@
     {
      "concept": "speech.admonish",
      "stance": "require"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -625,9 +647,9 @@
     "zh": "為人謀者"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依據為原文「爲人謀者，不可不沮也」；在所列條件內適用。"
    },
    "speech_act": {
     "speaker_zh": "墨子",
@@ -640,12 +662,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b021",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：原則只保留條件式勸阻；實際貧寡亂留在後果；聖王與暴君的對照改標 tradition_precedent，不能止戰移作無效的理由。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：兩項後果是實行厚葬久喪的結果，不是遵行勸阻義務的結果，方向由 if_followed 改為 if_violated，並在敘述中寫明條件；依「不可不沮」將強度改為 strong。"
     }
    }
   },
@@ -737,6 +759,18 @@
    "stances": [
     {
      "concept": "social.custom",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "condemn"
+    },
+    {
+     "concept": "family.elderly",
+     "stance": "condemn"
+    },
+    {
+     "concept": "meta.moral_knowledge",
      "stance": "condemn"
     }
    ],
@@ -860,6 +894,14 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "require"
+    },
+    {
+     "concept": "self.mean",
      "stance": "require"
     }
    ],
@@ -1040,6 +1082,10 @@
     {
      "concept": "family.filial_piety",
      "stance": "require"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1143,6 +1189,14 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "governance.benevolent_rule",
+     "stance": "require"
+    },
+    {
+     "concept": "knowledge.inquiry",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1153,9 +1207,9 @@
     "zh": "天下之士君子"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依據只限原文「當若節喪之爲政，而不可不察者此也」的「不可不察」；原文未載不行節喪之政的處罰。"
    },
    "speech_act": {
     "speaker_zh": "墨子",
@@ -1171,13 +1225,13 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：death.mourning require 會被讀成要求守喪，方向與節喪相反，改為 death.funeral require。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：依原文「不可不察」將強度由 unspecified 改為 strong，並限定依據。"
     }
    }
   }
  ],
  "notes_zh": "",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

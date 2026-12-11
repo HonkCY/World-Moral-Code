@@ -26,7 +26,7 @@
     "virtue_description",
     "rule"
    ],
-   "note_zh": "勸阻無恆、不授爵於惡德及斥「純而祭祀」為不敬；《易》「恆其德偵」的身分別吉凶占辭不另立主張。"
+   "note_zh": "勸阻無恆、不授爵於惡德、斥「純而祭祀」為不敬、警告事煩則亂；《易》「恆其德偵」的身分別吉凶占辭不另立主張。"
   }
  ],
  "interpretations": [],
@@ -204,7 +204,7 @@
        "quote": "不恆其德，或承之羞。"
       }
      ],
-     "note_zh": "原文沒有直接下命令；「勸阻無恆」是從引言與推論讀出的評價。"
+     "note_zh": "原文沒有直接下命令；「無恆受負面評價、宜持守其德」是從引言與推論讀出的評價。"
     }
    },
    "justifications": [],
@@ -246,7 +246,7 @@
    "stances": [
     {
      "concept": "self.integrity",
-     "stance": "discourage"
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -272,9 +272,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「古之遺言與？」改以疑問語氣轉述，刪去結尾評語（評價性讀法已見 support.note_zh）。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正——受負面評價的是無恆，self.integrity 是正向概念，discourage 改為 recommend（解讀性）。"
     }
    }
   },
@@ -424,7 +424,7 @@
    "alternatives": [],
    "known_issues_zh": [
     "「純」的確切含義未定；Legge 譯作 merely by sacrifices，此外也可能有其他讀法，不在此補定。",
-    "下接的「事煩則亂，事神則難」與「純而祭祀」的關係未明（Legge 譯為事煩生亂、以此事神則生難），不列為此種祭祀方式的後果。"
+    "下接的「事煩則亂，事神則難」與「純而祭祀」的關係未明，不列為此種祭祀方式的後果；該句另見 clm.liji.33.024.d。"
    ],
    "stances": [
     {
@@ -452,16 +452,105 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b132",
      "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：known_issues 指向新增的 024.d。"
+    }
+   }
+  },
+  {
+   "id": "clm.liji.33.024.d",
+   "segment_ids": [
+    "liji.33.024"
+   ],
+   "claim_type": "other",
+   "title_zh": "事煩則亂",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "《兌命》說：事情煩多就會亂，事奉神明就難。",
+    "support": {
+     "status": "contested",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.33.024",
+       "role": "original",
+       "quote": "事煩則亂，事神則難。"
+      }
+     ],
+     "note_zh": "「事煩則亂」是原文的條件式警告；「事」指祭祀之事還是一般事務、「事神則難」與前句是並列還是承接，原文都未明。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "contested",
+   "alternatives": [],
+   "known_issues_zh": [
+    "緊接「純而祭祀，是爲不敬」之後，但原文沒有說它是那種祭祀方式的後果（Legge 譯為事煩生亂、以此事神則生難）；不據此推成神罰，也不補定「事」的範圍。",
+    "「亂」已是原則本身的內容，不另列為後果。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:事務煩瑣",
+     "stance": "discourage"
+    }
+   ],
+   "concept_proposals": [
+    {
+     "label_zh": "事務煩瑣",
+     "domain": "worship",
+     "definition_zh": "行事（含祭祀之事）繁多瑣碎；主張以簡為宜、以煩為致亂之由。",
+     "why_zh": "原文警告「事煩則亂」，清單中沒有談行事或儀節繁簡的概念；worship.sacrifice 談獻祭本身，self.mean 須明白談中道，皆不貼切。"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "孔子（引《兌命》）",
+    "mode": "direct_teaching"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b132",
+     "candidate_ids": [],
      "relation_to_candidates": "curator_added"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：原則加入 Legge 的讀法並標為爭議；移除「事煩則亂，事神則難」的後果，改寫進 known_issues_zh。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：跨模型驗證指出此警告只見於註記；另立一筆，標 contested，不與「純而祭祀」作因果連結。"
     }
    }
   }
  ],
  "notes_zh": "僅依原文抽取；未將經典引句拆成額外的一般命令。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

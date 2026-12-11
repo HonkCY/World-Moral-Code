@@ -248,6 +248,14 @@
     {
      "concept": "proposed:行在光中",
      "stance": "recommend"
+    },
+    {
+     "concept": "speech.lying",
+     "stance": "condemn"
+    },
+    {
+     "concept": "self.integrity",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -629,6 +637,14 @@
     {
      "concept": "proposed:遵守神的命令",
      "stance": "praise"
+    },
+    {
+     "concept": "speech.lying",
+     "stance": "condemn"
+    },
+    {
+     "concept": "self.integrity",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -721,6 +737,10 @@
    "stances": [
     {
      "concept": "self.exemplar",
+     "stance": "require"
+    },
+    {
+     "concept": "self.integrity",
      "stance": "require"
     }
    ],
@@ -887,6 +907,10 @@
     {
      "concept": "mind.ill_will",
      "stance": "condemn"
+    },
+    {
+     "concept": "self.integrity",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1004,6 +1028,14 @@
     {
      "concept": "proposed:愛世界與世俗欲望",
      "stance": "prohibit"
+    },
+    {
+     "concept": "mind.attachment",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "mind.pride",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1103,9 +1135,7 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [
-    "長存是此句對遵行神旨意之人的直接肯定，未另拆成同義的後果紀錄。"
-   ],
+   "known_issues_zh": [],
    "stances": [
     {
      "concept": "proposed:遵守神的命令",
@@ -1142,12 +1172,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：長存改列為遵行的後果。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：刪去與已列後果矛盾的過時註記。"
     }
    }
   },
@@ -1197,10 +1227,12 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "本段前文（2:19）說這些人「從我們中間出去」；概念取「背教與異端」，指否認耶穌是基督這件事，原文用語是「說謊者」「敵基督」。"
+   ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "community.apostasy",
      "stance": "condemn"
     }
    ],
@@ -1226,12 +1258,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：受譴責的是否認基督，不是正見；概念改為 community.apostasy。"
     }
    }
   },
@@ -1452,7 +1484,23 @@
      ]
     }
    },
-   "justifications": [],
+   "justifications": [
+    {
+     "kind": "appeal_to_authority",
+     "statement_zh": "恩膏在一切事上教導你們，是真實的，不是虛假；〔要〕照它所教導你們的，住在他裡面。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-john.02.26-29",
+        "role": "original",
+        "quote": "ἀλλʼ ὡς τὸ αὐτοῦ χρῖσμα διδάσκει ὑμᾶς περὶ πάντων, καὶ ἀληθές ἐστιν καὶ οὐκ ἔστιν ψεῦδος, καὶ καθὼς ἐδίδαξεν ὑμᾶς, μένετε ἐν αὐτῷ."
+       }
+      ]
+     }
+    }
+   ],
    "claimed_consequences": [
     {
      "outcome_type": "supernatural_status",
@@ -1490,7 +1538,10 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "2:27 的 μένετε 可讀為祈使（要住在他裡面）或直述（你們住在他裡面），ἐν αὐτῷ 也可指恩膏或指他；這裡把恩膏的教導當作 2:28 命令的依據，屬解讀。",
+    "2:27「不需要有人教導你們」只就恩膏的教導而說，本主張未把它擴張為禁止一切人的教導。"
+   ],
    "stances": [
     {
      "concept": "proposed:住在基督裡",
@@ -1530,9 +1581,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原文是祈使句，沒有表示分量的標記（如誡命、應當），強度改為 unspecified。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補記 2:27 的教導依據（照恩膏所教導的），標為解讀。"
     }
    }
   },
@@ -1694,6 +1745,10 @@
    "stances": [
     {
      "concept": "proposed:道德潔淨",
+     "stance": "praise"
+    },
+    {
+     "concept": "self.cultivation",
      "stance": "praise"
     }
    ],
@@ -1873,7 +1928,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "proposed:抵拒信仰迷惑",
+     "concept": "proposed:受人迷惑",
      "stance": "prohibit"
     }
    ],
@@ -1894,10 +1949,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "抵拒信仰迷惑",
+     "label_zh": "受人迷惑",
      "domain": "knowledge",
-     "definition_zh": "不讓他人引入關於信仰與行義的迷惑。",
-     "why_zh": "不同於一般求學或既成正確信念，直接對應不受迷惑的警告。"
+     "definition_zh": "被他人引入關於信仰與行義的迷惑、偏離。",
+     "why_zh": "不同於一般求學或既成的正確信念，直接對應不要受人迷惑的警告。"
     }
    ],
    "tradition": "christianity",
@@ -1910,9 +1965,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原文是祈使句，沒有表示分量的標記（如誡命、應當），強度改為 unspecified。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場 prohibit 與概念方向相反；概念改為受禁止的對象「受人迷惑」。"
     }
    }
   },
@@ -1922,7 +1977,7 @@
     "1-john.03.04-10"
    ],
    "claim_type": "virtue_or_character",
-   "title_zh": "行義者才是義人",
+   "title_zh": "行義的人是義的",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
@@ -1994,12 +2049,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：移除重疊的 3:10。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：標題去掉原文沒有的排他語氣「才」。"
     }
    }
   },
@@ -2049,7 +2104,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.benevolence",
+     "concept": "proposed:不愛",
      "stance": "condemn"
     }
    ],
@@ -2068,6 +2123,14 @@
     "speaker_zh": "約翰一書作者",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不愛",
+     "domain": "relationships",
+     "definition_zh": "對弟兄或他人沒有愛；文本只說「不愛」，不等同主動的怨恨。",
+     "why_zh": "仁愛與善意（relationships.benevolence）是正面概念，配譴責會變成譴責愛本身；怨恨與惡意（mind.ill_will）又比「不愛」強。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -2078,9 +2141,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「不出於神」是對人的負面定性，立場改為 condemn；3:10 前半「不行義」另立主張。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：受負面評價的是不愛弟兄，不是仁愛；概念改為「不愛」。"
     }
    }
   },
@@ -2131,6 +2194,10 @@
    "stances": [
     {
      "concept": "relationships.benevolence",
+     "stance": "require"
+    },
+    {
+     "concept": "community.religious_community",
      "stance": "require"
     }
    ],
@@ -2216,6 +2283,10 @@
    "stances": [
     {
      "concept": "proposed:面對世人恨惡",
+     "stance": "recommend"
+    },
+    {
+     "concept": "relationships.enemies",
      "stance": "recommend"
     }
    ],
@@ -2305,6 +2376,10 @@
    "stances": [
     {
      "concept": "mind.ill_will",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "condemn"
     }
    ],
@@ -2401,6 +2476,18 @@
     {
      "concept": "proposed:為弟兄捨命",
      "stance": "require"
+    },
+    {
+     "concept": "relationships.benevolence",
+     "stance": "require"
+    },
+    {
+     "concept": "self.exemplar",
+     "stance": "require"
+    },
+    {
+     "concept": "community.religious_community",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2494,8 +2581,20 @@
    ],
    "stances": [
     {
-     "concept": "relationships.compassion",
+     "concept": "proposed:對有需要者關閉憐憫",
      "stance": "condemn"
+    },
+    {
+     "concept": "generosity.poor",
+     "stance": "recommend"
+    },
+    {
+     "concept": "generosity.giving",
+     "stance": "recommend"
+    },
+    {
+     "concept": "community.religious_community",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2513,6 +2612,14 @@
     "speaker_zh": "約翰一書作者",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "對有需要者關閉憐憫",
+     "domain": "relationships",
+     "definition_zh": "有能力的人看見他人有需要，卻關閉憐憫之心、不予理會。",
+     "why_zh": "悲憫與同情（relationships.compassion）是正面概念，配譴責會變成譴責憐憫本身；原文也沒有明說施捨的行為。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -2520,12 +2627,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：反問整理為解讀性指引。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：受譴責的是關閉憐憫，不是憐憫；概念改為負面的「對有需要者關閉憐憫」。"
     }
    }
   },
@@ -2616,6 +2723,18 @@
     {
      "concept": "relationships.benevolence",
      "stance": "recommend"
+    },
+    {
+     "concept": "self.integrity",
+     "stance": "recommend"
+    },
+    {
+     "concept": "self.sincerity",
+     "stance": "recommend"
+    },
+    {
+     "concept": "community.religious_community",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2680,11 +2799,16 @@
     {
      "outcome_type": "supernatural_reward",
      "direction": "if_followed",
-     "statement_zh": "我們所求的從他領受，因我們遵守他的誡命、做他喜悅的事。",
+     "statement_zh": "〔心若不責備我們，我們向神坦然；〕我們所求的從他領受，因我們遵守他的誡命、做他喜悅的事。",
      "support": {
-      "status": "explicit",
+      "status": "interpretive",
       "layer": "primary_text",
       "evidence": [
+       {
+        "segment_id": "1-john.03.18-24",
+        "role": "original",
+        "quote": "ἀγαπητοί, ἐὰν ἡ καρδία μὴ καταγινώσκῃ ἡμῶν, παρρησίαν ἔχομεν πρὸς τὸν θεόν,"
+       },
        {
         "segment_id": "1-john.03.18-24",
         "role": "original",
@@ -2712,18 +2836,26 @@
    ],
    "scope": {
     "addressees_zh": null,
-    "conditions_zh": null,
+    "conditions_zh": "〔就祈求蒙應允而言〕心不責備我們的時候",
     "support": {
-     "status": "undetermined",
+     "status": "interpretive",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "1-john.03.18-24",
+       "role": "original",
+       "quote": "ἀγαπητοί, ἐὰν ἡ καρδία μὴ καταγινώσκῃ ἡμῶν, παρρησίαν ἔχομεν πρὸς τὸν θεόν,"
+      }
+     ]
     }
    },
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "3:22「我們所求的從他領受」以 καί 接在 3:21「心若不責備我們，我們向神坦然」之後；把 3:21 的條件讀為也管到 3:22，屬解讀。原文用「我們」敘述，不是對所有人無條件的保證。"
+   ],
    "stances": [
     {
      "concept": "proposed:遵守神的命令",
@@ -2760,12 +2892,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：不把心不責備混作守命適用條件。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：祈求蒙應允的後果補入 3:21 的條件與坦然語境，句法連結標為解讀。"
     }
    }
   },
@@ -2894,6 +3026,10 @@
     {
      "concept": "relationships.benevolence",
      "stance": "require"
+    },
+    {
+     "concept": "community.religious_community",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3006,6 +3142,14 @@
    "stances": [
     {
      "concept": "proposed:辨別諸靈",
+     "stance": "require"
+    },
+    {
+     "concept": "knowledge.right_view",
+     "stance": "require"
+    },
+    {
+     "concept": "knowledge.inquiry",
      "stance": "require"
     }
    ],
@@ -3241,6 +3385,10 @@
     {
      "concept": "relationships.benevolence",
      "stance": "require"
+    },
+    {
+     "concept": "community.religious_community",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3380,7 +3528,24 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "supernatural_status",
+     "direction": "if_followed",
+     "statement_zh": "這樣，愛在我們當中得以完全，使我們在審判的日子可以坦然；因為他怎樣，我們在這世上也怎樣。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-john.04.13-21",
+        "role": "original",
+        "quote": "ἐν τούτῳ τετελείωται ἡ ἀγάπη μεθʼ ἡμῶν, ἵνα παρρησίαν ἔχωμεν ἐν τῇ ἡμέρᾳ τῆς κρίσεως, ὅτι καθὼς ἐκεῖνός ἐστιν καὶ ἡμεῖς ἐσμεν ἐν τῷ κόσμῳ τούτῳ."
+       }
+      ]
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": null,
@@ -3394,7 +3559,9 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "4:17 的 ἐν τούτῳ（在此）可指前句的住在愛中，也可指後面的 ἵνα 子句；把審判日的坦然記為住在愛中的後果，屬解讀。"
+   ],
    "stances": [
     {
      "concept": "relationships.benevolence",
@@ -3426,9 +3593,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原有關於恐懼的說明屬 4:18，移到 d。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 4:17：愛得以完全，使人在審判的日子坦然，及其理由。"
     }
    }
   },
@@ -3478,6 +3645,21 @@
        }
       ]
      }
+    },
+    {
+     "kind": "other",
+     "statement_zh": "我們愛，因為他先愛了我們。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-john.04.13-21",
+        "role": "original",
+        "quote": "ἡμεῖς ἀγαπῶμεν, ὅτι αὐτὸς πρῶτος ἠγάπησεν ἡμᾶς."
+       }
+      ]
+     }
     }
    ],
    "claimed_consequences": [],
@@ -3501,12 +3683,24 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "4:19 希臘文沒有「他」作「愛」的受詞，不採所附英譯指定愛他的補充。"
+    "4:19 希臘文的「愛」沒有受詞，不採所附英譯指定愛他的補充；這句說明「我們愛」的緣由，原文沒有把它直接接到 4:21 的命令上。"
    ],
    "stances": [
     {
      "concept": "relationships.benevolence",
      "stance": "require"
+    },
+    {
+     "concept": "mind.ill_will",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.lying",
+     "stance": "condemn"
+    },
+    {
+     "concept": "self.integrity",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -3531,12 +3725,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：未指定愛的對象的 4:19 不作愛弟兄的理由。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 4:19 的理由：我們愛，因為他先愛了我們。"
     }
    }
   },
@@ -3675,7 +3869,7 @@
    ],
    "stances": [
     {
-     "concept": "proposed:避免犯罪",
+     "concept": "proposed:犯罪",
      "stance": "condemn"
     }
    ],
@@ -3696,10 +3890,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "避免犯罪",
+     "label_zh": "犯罪",
      "domain": "self",
-     "definition_zh": "一般性地避免罪及對犯罪的道德評價。",
-     "why_zh": "未指明某種罪，不能以個別行為或修身的概念替代。"
+     "definition_zh": "一般性的犯罪（ἁμαρτάνειν／ποιεῖν τὴν ἁμαρτίαν），未指明是哪一種罪。",
+     "why_zh": "未指明某種罪，不能以個別行為的概念替代；「避免犯罪」是正面概念，配譴責方向相反。"
     }
    ],
    "tradition": "christianity",
@@ -3712,9 +3906,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：註明與 1:8–10 的張力；概念提案改為與立場一致的「避免犯罪」。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：維持 condemn；概念由「避免犯罪」改為受譴責的「犯罪」。"
     }
    }
   },
@@ -3762,7 +3956,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "proposed:避免犯罪",
+     "concept": "proposed:犯罪",
      "stance": "condemn"
     }
    ],
@@ -3783,10 +3977,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "行義",
+     "label_zh": "犯罪",
      "domain": "self",
-     "definition_zh": "實行文本所稱的義，以此辨識人的公義及其與神的關係。",
-     "why_zh": "公正無私過於狹窄，原文也未明說修身的過程。"
+     "definition_zh": "一般性的犯罪（ἁμαρτάνειν／ποιεῖν τὴν ἁμαρτίαν），未指明是哪一種罪。",
+     "why_zh": "未指明某種罪，不能以個別行為的概念替代；「避免犯罪」是正面概念，配譴責方向相反。"
     }
    ],
    "tradition": "christianity",
@@ -3796,12 +3990,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂新增：從原先混合的主張拆出獨立分句。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念由「避免犯罪」改為受譴責的「犯罪」，並換掉誤掛的「行義」提案。"
     }
    }
   },
@@ -3957,14 +4151,7 @@
     "speaker_zh": "約翰一書作者",
     "mode": "direct_teaching"
    },
-   "concept_proposals": [
-    {
-     "label_zh": "行義",
-     "domain": "self",
-     "definition_zh": "實行文本所稱的義，以此辨識人的公義及其與神的關係。",
-     "why_zh": "公正無私過於狹窄，原文也未明說修身的過程。"
-    }
-   ],
+   "concept_proposals": [],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -3972,12 +4159,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂新增：從原先混合的主張拆出獨立分句。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：刪去與本筆無關的「行義」概念提案。"
     }
    }
   },
@@ -4108,7 +4295,7 @@
    ],
    "stances": [
     {
-     "concept": "proposed:行義",
+     "concept": "proposed:不行義",
      "stance": "condemn"
     }
    ],
@@ -4129,10 +4316,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "行義",
+     "label_zh": "不行義",
      "domain": "self",
-     "definition_zh": "實行文本所稱的義，以此辨識人的公義及其與神的關係。",
-     "why_zh": "公正無私過於狹窄，原文也未明說修身的過程。"
+     "definition_zh": "不實行文本所稱的義。",
+     "why_zh": "「行義」是正面概念，配譴責會變成譴責行義本身；原文評價的是不行義的人。"
     }
    ],
    "tradition": "christianity",
@@ -4142,12 +4329,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：第二輪驗證指出 3:10 漏抽「不行義」，依清單分拆原則另立一筆。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：受負面評價的是不行義；概念改為「不行義」。"
     }
    }
   },
@@ -4213,7 +4400,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.benevolence",
+     "concept": "proposed:不愛",
      "stance": "condemn"
     }
    ],
@@ -4232,6 +4419,14 @@
     "speaker_zh": "約翰一書作者",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不愛",
+     "domain": "relationships",
+     "definition_zh": "對弟兄或他人沒有愛；文本只說「不愛」，不等同主動的怨恨。",
+     "why_zh": "仁愛與善意（relationships.benevolence）是正面概念，配譴責會變成譴責愛本身；怨恨與惡意（mind.ill_will）又比「不愛」強。"
+    }
+   ],
    "tradition": "christianity",
    "system": "christianity",
    "provenance": {
@@ -4239,12 +4434,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-john.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：第二輪驗證指出 4:8 對不愛者的評價未抽出，補立一筆。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：受負面評價的是不愛，不是仁愛；概念改為「不愛」。"
     }
    }
   },
@@ -4336,5 +4531,5 @@
   }
  ],
  "notes_zh": "依希臘文抽取；「弟兄」保留書信共同體的稱呼，不逕指血親。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

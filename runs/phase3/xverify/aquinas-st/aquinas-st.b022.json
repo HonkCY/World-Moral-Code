@@ -1,0 +1,104 @@
+{
+  "batch_id": "aquinas-st.b022",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/aquinas-st/aquinas-st.b022.json",
+  "summary_zh": "逐筆核對 13 筆主張及全部 8 個段落：9 筆無問題，3 筆有強度標籤的小問題，1 筆的推論性許可範圍過廣。其餘原則、理由、後果與例外大致忠實；未發現另漏的重要規範主張，兩段引言的篩選亦適當。",
+  "claims": [
+    {
+      "claim_id": "clm.aquinas-st.2-2.q075.a01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q075.a02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q075.a02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q075.a02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a01.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "原文以「then evil speaking will be unlawful in both ways」明確約束為惡本身而命令或願人受害的詛咒。unspecified 及「本節只說不合法」的說明忽略了抽取規範將「明確約束」列為 strong 的依據；沒有死罪分級不等於沒有約束強度。",
+          "suggestion_zh": "將 level 改為 strong，說明依據是明確的不合法判斷；native_label 可維持 null，不必從第 3 節補入死罪分級。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength.level",
+          "severity": "minor",
+          "problem_zh": "原文「His nature indeed is good and is from God nor is it lawful to curse it」直接禁止詛咒魔鬼出於神的本性。此處具有明確約束，依規範不宜標成表示沒有分量線索的 unspecified。",
+          "suggestion_zh": "改為 strong，以明確禁止為依據；不必據此推定死罪或其他原文未給的罪級。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a02.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "原文將兩種詛咒分別判為「a sin of blasphemy」及「consequently unlawful」，已給出明確的禁止性約束。level = unspecified 及「未給輕重分級」的說明，把沒有具體罪級與沒有約束強度混為一談。",
+          "suggestion_zh": "level 改為 strong，保留兩種情形的不同定性；說明原文未給具體輕重罪級，但明確判定兩者不合法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q075.a02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.aquinas-st.2-2.q076.a02.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh / scope.conditions_zh",
+          "severity": "major",
+          "problem_zh": "「〔這樣的詛咒是被容許的〕」連同 scope，把供人所需、象徵或時地等關係本身寫成足以使詛咒合法的條件。第 2 節「good and evil are said to happen to irrational creatures in relation to the rational creature」是在說明無理性物如何間接涉及善惡，再舉正當事例，不能由此推出凡針對其與人的關係而發的詛咒都被容許。同批第 1 節已區分「commands or desires another's evil, as evil」是不合法，只有「under the aspect of good」才合法；現有許可未保留這項限制，可能把藉詛咒物品來惡意加害人的情形也納入。以括號及 reasonable_interpretation 標出推論，仍不足以限制這項過廣的許可。",
+          "suggestion_zh": "將結論限於本文所舉的正當事例，或明確補上仍須以正義或有益之善為目的的條件，並把第 1 節納入 segment_ids 與相應證據。不要把與人的三種關係當成獨立而充分的合法化條件。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

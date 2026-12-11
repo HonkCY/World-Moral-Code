@@ -66,9 +66,10 @@
    "normative": "partial",
    "kinds": [
     "narrative",
-    "virtue_description"
+    "virtue_description",
+    "consequence_story"
    ],
-   "note_zh": "亞哈拜巴力與製作亞舍拉受到負面評價；重建耶利哥一事未另作普遍禁令。"
+   "note_zh": "亞哈拜巴力與製作亞舍拉受到負面評價；希伊勒重建耶利哥喪子記為應驗神言的後果敘事，不作普遍禁令。"
   },
   {
    "segment_id": "1-kings.17.01-07",
@@ -947,12 +948,10 @@
      ]
     }
    },
-   "justifications": [],
-   "claimed_consequences": [
+   "justifications": [
     {
-     "outcome_type": "supernatural_reward",
-     "direction": "if_followed",
-     "statement_zh": "以利亞宣告耶和華的應許：直到耶和華降雨之日，罈中的麵粉不會用盡，瓶中的油不會缺少。",
+     "kind": "other",
+     "statement_zh": "以利亞以耶和華的話作為這項勸告的根據：直到耶和華降雨之日，罈中的麵粉不會用盡，瓶中的油不會缺少。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -968,6 +967,30 @@
         "quote": "גֶּ֖שֶׁם עַל־פְּנֵ֥י הָאֲדָמָֽה׃"
        }
       ]
+     }
+    }
+   ],
+   "claimed_consequences": [
+    {
+     "outcome_type": "supernatural_reward",
+     "direction": "if_followed",
+     "statement_zh": "敘事記述寡婦照以利亞的話做了之後，她、以利亞和她的家吃了許多日子，罈中的麵粉沒有用盡，瓶中的油也沒有缺少，正如耶和華藉以利亞所說的話。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-kings.17.08-16",
+        "role": "original",
+        "quote": "וַתֵּ֥לֶךְ וַתַּעֲשֶׂ֖ה כִּדְבַ֣ר אֵלִיָּ֑הוּ וַתֹּ֧אכַל הוא־והיא וּבֵיתָ֖הּ יָמִֽים׃"
+       },
+       {
+        "segment_id": "1-kings.17.08-16",
+        "role": "original",
+        "quote": "כַּ֤ד הַקֶּ֨מַח֙ לֹ֣א כָלָ֔תָה וְצַפַּ֥חַת הַשֶּׁ֖מֶן לֹ֣א חָסֵ֑ר כִּדְבַ֣ר יְהוָ֔ה אֲשֶׁ֥ר דִּבֶּ֖ר בְּיַ֥ד אֵלִיָּֽהוּ׃"
+       }
+      ],
+      "note_zh": "原文把照做與供應不缺前後相接，沒有用條件句說供應是照做的賞報。"
      }
     }
    ],
@@ -1001,11 +1024,20 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是饑荒中向一位寡婦提出的勸告及特定應許，不推出所有人都應優先供養先知的通則。"
+    "這是饑荒中向一位寡婦提出的勸告及特定應許，不推出所有人都應優先供養先知的通則。",
+    "17:14 的神諭由 כִּי 引入，是「不要害怕、先為我做餅」的根據；神諭本身沒有「若先供餅才得供應」的條件，故列為理由而非條件性賞報。"
    ],
    "stances": [
     {
      "concept": "generosity.supporting_religious",
+     "stance": "require"
+    },
+    {
+     "concept": "mind.fear",
+     "stance": "discourage"
+    },
+    {
+     "concept": "generosity.hospitality",
      "stance": "require"
     }
    ],
@@ -1031,12 +1063,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-kings.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改列為對特定寡婦的敘事性指令，立場僅記錄該受限命令，不作一般供養建議。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：17:14 的神諭改列為勸告的理由；後果改引 17:15–16 的敘事並標為詮釋。"
     }
    }
   },
@@ -1101,6 +1133,10 @@
     },
     {
      "concept": "life.saving_life",
+     "stance": "praise"
+    },
+    {
+     "concept": "generosity.supporting_religious",
      "stance": "praise"
     }
    ],
@@ -1202,11 +1238,15 @@
    ],
    "stances": [
     {
-     "concept": "proposed:遵從神的命令",
+     "concept": "proposed:違背神的命令",
      "stance": "condemn"
     },
     {
      "concept": "worship.idolatry",
+     "stance": "condemn"
+    },
+    {
+     "concept": "community.apostasy",
      "stance": "condemn"
     }
    ],
@@ -1227,10 +1267,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "遵從神的命令",
+     "label_zh": "違背神的命令",
      "domain": "worship",
-     "definition_zh": "聽從或違背神所發命令的規範地位。",
-     "why_zh": "虔信與敬拜不等於遵從特定神命。"
+     "definition_zh": "離棄、不聽從神所發的命令。",
+     "why_zh": "清單沒有專指違背神命的概念；虔信與敬拜不等於遵從特定神命。"
     }
    ],
    "tradition": "judaism",
@@ -1240,12 +1280,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-kings.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場概念改為「違背神的命令」，使 condemn 的方向與原文責備離棄命令一致。"
     }
    }
   },
@@ -1492,6 +1532,10 @@
     {
      "concept": "proposed:毀壞耶和華的祭壇",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.divine_name",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1669,6 +1713,10 @@
     {
      "concept": "worship.one_god",
      "stance": "praise"
+    },
+    {
+     "concept": "worship.idolatry",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2115,8 +2163,12 @@
    ],
    "stances": [
     {
-     "concept": "proposed:遵從神的命令",
+     "concept": "proposed:違背神的命令",
      "stance": "condemn"
+    },
+    {
+     "concept": "life.harm_injury",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2134,10 +2186,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "遵從神的命令",
+     "label_zh": "違背神的命令",
      "domain": "worship",
-     "definition_zh": "聽從或違背神所發命令的規範地位。",
-     "why_zh": "虔信與敬拜不等於遵從特定神命。"
+     "definition_zh": "離棄、不聽從神所發的命令。",
+     "why_zh": "清單沒有專指違背神命的概念；虔信與敬拜不等於遵從特定神命。"
     }
    ],
    "tradition": "judaism",
@@ -2147,12 +2199,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-kings.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：說明獅子之死是先知門徒奉耶和華之言的宣告及敘事應驗，標為詮釋讀法。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場概念改為「違背神的命令」，使 condemn 的方向與原文責備不聽從一致。"
     }
    }
   },
@@ -2246,6 +2298,10 @@
    "stances": [
     {
      "concept": "proposed:違背神命的滅絕令",
+     "stance": "condemn"
+    },
+    {
+     "concept": "war.conduct",
      "stance": "condemn"
     }
    ],
@@ -2387,8 +2443,124 @@
      "notes_zh": "修訂：補入長老與百姓對亞哈拒絕敵方追加索求的情境性建議。"
     }
    }
+  },
+  {
+   "id": "clm.1-kings.16.29-34.b",
+   "segment_ids": [
+    "1-kings.16.29-34"
+   ],
+   "claim_type": "other",
+   "title_zh": "希伊勒重建耶利哥喪子",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "敘事記述伯特利人希伊勒（Ḥiʾel）在亞哈的日子重建耶利哥（Yeriḥo）：立根基時「以」長子亞比蘭，安門時「以」幼子西割，正如耶和華藉嫩的兒子約書亞所說的話。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "1-kings.16.29-34",
+       "role": "original",
+       "quote": "בְּיָמָ֞יו בָּנָ֥ה חִיאֵ֛ל בֵּ֥ית הָאֱלִ֖י אֶת־יְרִיחֹ֑ה בַּאֲבִירָ֨ם בְּכֹר֜וֹ יִסְּדָ֗הּ ובשגיב צְעִירוֹ֙ הִצִּ֣יב דְּלָתֶ֔יהָ"
+      },
+      {
+       "segment_id": "1-kings.16.29-34",
+       "role": "original",
+       "quote": "כִּדְבַ֣ר יְהוָ֔ה אֲשֶׁ֣ר דִּבֶּ֔ר בְּיַ֖ד יְהוֹשֻׁ֥עַ בִּן־נֽוּן׃"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated",
+     "statement_zh": "重建耶利哥的人在立根基時失去長子、安門時失去幼子，應驗耶和華藉約書亞所說的話。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-kings.16.29-34",
+        "role": "original",
+        "quote": "בְּיָמָ֞יו בָּנָ֥ה חִיאֵ֛ל בֵּ֥ית הָאֱלִ֖י אֶת־יְרִיחֹ֑ה בַּאֲבִירָ֨ם בְּכֹר֜וֹ יִסְּדָ֗הּ ובשגיב צְעִירוֹ֙ הִצִּ֣יב דְּלָתֶ֔יהָ"
+       },
+       {
+        "segment_id": "1-kings.16.29-34",
+        "role": "original",
+        "quote": "כִּדְבַ֣ר יְהוָ֔ה אֲשֶׁ֣ר דִּבֶּ֔ר בְּיַ֖ד יְהוֹשֻׁ֥עַ בִּן־נֽוּן׃"
+       }
+      ],
+      "note_zh": "原文只用介詞 בְּ（בַּאֲבִירָם、ובשגיב），把它讀作喪失兩子並視為神言所定的代價，是解讀。"
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "原文措辭壓縮：בַּאֲבִירָם בְּכֹרוֹ 字面是「以他的長子亞比蘭」，通常讀作以喪子為代價；本段沒有說兩子如何死。",
+    "約書亞所說的話不在本批段落內；本句只記一人的事及神言應驗，沒有提出普遍的建城禁令，敘事也沒有直接評價希伊勒。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:重建耶利哥",
+     "stance": "discourage"
+    }
+   ],
+   "concept_proposals": [
+    {
+     "label_zh": "重建耶利哥",
+     "domain": "worship",
+     "definition_zh": "重建耶利哥城一事的規範地位（經文連於耶和華藉約書亞所說的話）。",
+     "why_zh": "清單沒有對應違反神所宣告之禁制而建城的概念。"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "伯特利人希伊勒"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "narrative_example"
+   },
+   "tradition": "judaism",
+   "system": "judaism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "1-kings.b003",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 16:34 的後果敘事，全部標為詮釋，不推出普遍禁令。"
+    }
+   }
   }
  ],
  "notes_zh": "依希伯來原文抽取。人物言論保留說話者及當時語境，不把敘事中的臨時指示與行為直接改作普遍律法。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

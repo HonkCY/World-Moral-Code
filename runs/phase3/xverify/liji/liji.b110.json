@@ -1,0 +1,65 @@
+{
+  "batch_id": "liji.b110",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/liji/liji.b110.json",
+  "summary_zh": "八筆主張的核心意思、來源層級與理由後果均有原文依據，未見重大錯誤。兩筆有適用對象標籤或對話對象欄位的小問題；五段篩選合理，未發現需另立主張的重要規範內容遺漏。",
+  "claims": [
+    {
+      "claim_id": "clm.liji.24.032.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.24.033.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.24.034.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population.tags",
+          "severity": "minor",
+          "problem_zh": "標籤只有 rulers，但本筆主張及 scope 同時涵蓋夫人、世婦。原文「夫人繅，三盆手，遂布于三宫夫人、世婦之吉者使繅」明列女性行動者，僅標統治者會漏掉這部分適用對象。",
+          "suggestion_zh": "保留 rulers，增列 women 或其他適切的既有對象標籤，使標籤與 population.zh、scope 及原文一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.24.035.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.24.035.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.24.035.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.24.036.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.24.036.p01.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh / scope.support",
+          "severity": "minor",
+          "problem_zh": "原文「公明儀問於曾子曰：『夫子可以爲孝乎？』曾子曰」已提供明確的答話對象，但 scope.addressees_zh 仍為 null，support 也標 undetermined。known_issues_zh 雖記錄此對話背景，結構欄位仍未依規約記錄問者。",
+          "suggestion_zh": "將 addressees_zh 記為公明儀，附上問答原文作 explicit 支持；保留本句是對孝的一般界定之說明，不必把孝的適用者限於公明儀。"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

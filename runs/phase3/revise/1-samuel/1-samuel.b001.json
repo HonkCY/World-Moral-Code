@@ -498,7 +498,7 @@
    "segment_ids": [
     "1-samuel.02.01-10"
    ],
-   "claim_type": "virtue_or_character",
+   "claim_type": "action_prohibition",
    "title_zh": "不要口出驕傲之言",
    "reading": {
     "basis": "primary_text",
@@ -551,12 +551,13 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "本行保留的Ketiv為ולא；「行為被衡量」的讀法涉及異讀，故不據此增添理由。"
+    "本行保留的Ketiv為ולא；「行為被衡量」的讀法涉及異讀，故不據此增添理由。",
+    "否定命令出現在哈拿的禱歌中，對象未指明；強度依文本不另加重。"
    ],
    "stances": [
     {
      "concept": "mind.pride",
-     "stance": "discourage"
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -579,12 +580,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：減輕禁止語氣，並調整理由類型。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：אַל־תַּרְבּוּ תְדַבְּרוּ 是否定命令句，類型與立場改為禁止。"
     }
    }
   },
@@ -878,7 +879,7 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "祭司的少年僕役",
+    "addressees_zh": "這些少年（הַנְּעָרִים）",
     "conditions_zh": "藐視耶和華的祭物時",
     "support": {
      "status": "explicit",
@@ -907,29 +908,42 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "抽取敘事者2:17的譴責；2:13–14所述取肉慣例不另轉成規定。"
+    "抽取敘事者2:17的譴責；2:13–14所述取肉慣例不另轉成規定。",
+    "2:17「這些少年」的指涉原文未明說：上文先提以利的兒子（2:12），再述祭司僕役取肉（2:13–16）；本筆不限定為其中一方。"
    ],
    "stances": [
     {
-     "concept": "worship.sacrifice",
+     "concept": "proposed:藐視或侵奪祭物",
+     "stance": "condemn"
+    },
+    {
+     "concept": "property.theft",
      "stance": "condemn"
     }
    ],
    "population": {
     "tags": [
-     "servants_slaves"
+     "youth"
     ],
-    "zh": "祭司的少年僕役"
+    "zh": "這些少年（הַנְּעָרִים）"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依原文「罪……極大」（חַטַּאת … גְּדוֹלָה מְאֹד）。"
    },
    "speech_act": {
     "speaker_zh": "敘事者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "藐視或侵奪祭物",
+     "domain": "worship",
+     "definition_zh": "輕蔑、踐踏或強取獻給神的祭物。",
+     "why_zh": "worship.sacrifice 配 condemn 會讀成譴責獻祭本身；原文譴責的是對祭物的藐視與侵奪。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -937,12 +951,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：以敘事者對祭物的譴責為原則，刪除偷盜對應並校正強度。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為譴責藐視祭物；對象改回原文的「這些少年」；強度依「罪極大」標 strong。"
     }
    }
   },
@@ -1045,6 +1059,10 @@
    "stances": [
     {
      "concept": "proposed:與會幕服事婦女同寢",
+     "stance": "condemn"
+    },
+    {
+     "concept": "sexuality.misconduct",
      "stance": "condemn"
     }
    ],
@@ -1167,7 +1185,7 @@
    ],
    "stances": [
     {
-     "concept": "worship.sacrifice",
+     "concept": "proposed:藐視或侵奪祭物",
      "stance": "condemn"
     }
    ],
@@ -1186,6 +1204,14 @@
     "speaker_zh": "耶和華（由神人轉述）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "藐視或侵奪祭物",
+     "domain": "worship",
+     "definition_zh": "輕蔑、踐踏或強取獻給神的祭物。",
+     "why_zh": "worship.sacrifice 配 condemn 會讀成譴責獻祭本身；原文譴責的是對祭物的藐視與侵奪。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1193,12 +1219,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為譴責踐踏、侵奪祭物，不再標成譴責獻祭。"
     }
    }
   },
@@ -1254,8 +1280,12 @@
    ],
    "stances": [
     {
-     "concept": "worship.devotion",
+     "concept": "proposed:尊子過於神",
      "stance": "condemn"
+    },
+    {
+     "concept": "family.kin_priority",
+     "stance": "rank"
     }
    ],
    "population": {
@@ -1274,6 +1304,14 @@
     "speaker_zh": "耶和華（由神人轉述）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "尊子過於神",
+     "domain": "worship",
+     "definition_zh": "把對兒子的尊重放在對神的尊重之上。",
+     "why_zh": "worship.devotion 配 condemn 會讀成譴責虔信；原文責備的是相反的優先次序。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1284,9 +1322,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂（第二輪）：2:29 是責問，標題由命令語氣改為責備。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為譴責「尊子過於神」，不再標成譴責虔信。"
     }
    }
   },
@@ -1588,7 +1626,7 @@
    ],
    "stances": [
     {
-     "concept": "family.parental_duties",
+     "concept": "proposed:知子作惡而不制止",
      "stance": "condemn"
     }
    ],
@@ -1608,6 +1646,14 @@
     "speaker_zh": "耶和華",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "知子作惡而不制止",
+     "domain": "family",
+     "definition_zh": "父親知道兒子的惡行卻不加制止。",
+     "why_zh": "family.parental_duties 配 condemn 會讀成譴責父母盡責；原文責備的是失職。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1615,12 +1661,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為譴責「知子作惡而不制止」，不再標成譴責親職責任。"
     }
    }
   },
@@ -1629,7 +1675,7 @@
    "segment_ids": [
     "1-samuel.03.11-18"
    ],
-   "claim_type": "other",
+   "claim_type": "action_obligation",
    "title_zh": "不可隱瞞所聽的神諭",
    "reading": {
     "basis": "primary_text",
@@ -1678,6 +1724,10 @@
     {
      "concept": "proposed:特定情境的神諭披露",
      "stance": "require"
+    },
+    {
+     "concept": "speech.secrets",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1687,9 +1737,9 @@
     "zh": "撒母耳（Šəmuʾel）"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依以利所附的誓咒語（כֹּה יַעֲשֶׂה־לְּךָ אֱלֹהִים וְכֹה יוֹסִיף）；只限此次披露。"
    },
    "speech_act": {
     "speaker_zh": "以利",
@@ -1710,12 +1760,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：保留特定披露要求，移除把誓咒當普遍神罰的寫法。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：類型改為義務（要求披露）；強度依誓咒語標 strong。"
     }
    }
   },
@@ -1835,6 +1885,10 @@
     {
      "concept": "worship.sacrifice",
      "stance": "recommend"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -1881,7 +1935,7 @@
    "principle": {
     "statement_zh": "非利士祭司與占卜者反問：你們為何要像埃及人和法老（Parʿoh）那樣使自己的心剛硬？〔意在勸他們不要如此〕",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1927,7 +1981,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
     "人物以埃及先例提出勸告；不補入一般心理學的「固執」概念。",
@@ -1970,9 +2024,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂（第二輪）：principle 與標題保留反問語氣，不轉成直接的祈使句。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：勸阻之意由反問句推出，principle 與整筆改標為解讀。"
     }
    }
   },
@@ -2049,6 +2103,14 @@
     {
      "concept": "worship.idolatry",
      "stance": "prohibit"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.sincerity",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2144,7 +2206,15 @@
      "stance": "condemn"
     },
     {
-     "concept": "justice.fairness",
+     "concept": "proposed:歪曲審判",
+     "stance": "condemn"
+    },
+    {
+     "concept": "mind.greed",
+     "stance": "condemn"
+    },
+    {
+     "concept": "justice.courts",
      "stance": "condemn"
     }
    ],
@@ -2163,6 +2233,14 @@
     "speaker_zh": "敘事者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "歪曲審判",
+     "domain": "justice",
+     "definition_zh": "審判者偏離公正、枉法裁斷。",
+     "why_zh": "justice.fairness 配 condemn 會讀成譴責公正；原文 וַיַּטּוּ מִשְׁפָּט 說的是歪曲審判。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -2170,12 +2248,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：說明譴責是由敘事負面呈現所作的保守概括。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：第二個立場改為譴責歪曲審判，不再標成譴責公正。"
     }
    }
   },
@@ -2247,6 +2325,14 @@
    "stances": [
     {
      "concept": "proposed:請立君王",
+     "stance": "condemn"
+    },
+    {
+     "concept": "community.apostasy",
+     "stance": "condemn"
+    },
+    {
+     "concept": "worship.idolatry",
      "stance": "condemn"
     }
    ],
@@ -2497,6 +2583,18 @@
    "stances": [
     {
      "concept": "proposed:王政負擔",
+     "stance": "condemn"
+    },
+    {
+     "concept": "governance.taxation",
+     "stance": "condemn"
+    },
+    {
+     "concept": "justice.slavery",
+     "stance": "condemn"
+    },
+    {
+     "concept": "war.military_service",
      "stance": "condemn"
     }
    ],
@@ -3030,6 +3128,10 @@
     {
      "concept": "proposed:請立君王",
      "stance": "condemn"
+    },
+    {
+     "concept": "community.apostasy",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -3124,6 +3226,10 @@
    "stances": [
     {
      "concept": "proposed:輕蔑受膏領袖",
+     "stance": "condemn"
+    },
+    {
+     "concept": "relationships.respect",
      "stance": "condemn"
     }
    ],
@@ -3235,6 +3341,10 @@
     {
      "concept": "proposed:特定戰時動員",
      "stance": "require"
+    },
+    {
+     "concept": "war.military_service",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3244,9 +3354,9 @@
     "zh": "以色列境內收到召令的人"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依召令所附的制裁（כֹּה יֵעָשֶׂה לִבְקָרוֹ）；只限此次動員。"
    },
    "speech_act": {
     "speaker_zh": "掃羅",
@@ -3267,12 +3377,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：以特定動員概念取代一般兵役，校正對象。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：召令附有明示的制裁，強度改為 strong。"
     }
    }
   },
@@ -3281,7 +3391,7 @@
    "segment_ids": [
     "1-samuel.11.11-15"
    ],
-   "claim_type": "other",
+   "claim_type": "action_prohibition",
    "title_zh": "掃羅當日不處死反對者",
    "reading": {
     "basis": "primary_text",
@@ -3351,6 +3461,18 @@
     {
      "concept": "justice.capital_punishment",
      "stance": "prohibit"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "relationships.retaliation",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "justice.mercy",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3378,9 +3500,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂（第二輪）：原立場 justice.mercy permit 方向不符；依 לֹא־יוּמַת 改為 justice.capital_punishment prohibit，限於當日。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：לֹא־יוּמַת 是禁止句，類型改為禁止，與立場一致。"
     }
    }
   },
@@ -3641,7 +3763,7 @@
    "principle": {
     "statement_zh": "撒母耳以條件句勸勉：〔以色列人〕若敬畏耶和華、事奉他、聽從他的聲音、不違背他的命令，他們和治理他們的王就是跟從耶和華他們神的〔人〕。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -3698,7 +3820,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
     "12:14 是條件句，principle 保留條件形式；規範語氣由這個條件式勸勉與 12:15 的警告推出。原文沒有補上「凡事順利」的應許；12:15 依保留的希伯來文作「與你們的祖先」，不調和其指涉。"
@@ -3735,9 +3857,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂（第二輪）：principle 與標題改回條件式勸勉，不寫成無條件的「應」。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：規範語氣由條件句與 12:15 的警告推出，principle 與整筆改標為解讀。"
     }
    }
   },
@@ -3804,9 +3926,9 @@
     "zh": "以色列百姓"
    },
    "strength": {
-    "level": "unspecified",
+    "level": "strong",
     "native_label": null,
-    "note_zh": null
+    "note_zh": "依原文「你們的惡甚大」（רָעַתְכֶם רַבָּה）。"
    },
    "speech_act": {
     "speaker_zh": "撒母耳",
@@ -3827,12 +3949,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：將雷雨作為顯明罪過的記號留在既有註記，不列理由。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原文稱為「大惡」，強度改為 strong。"
     }
    }
   },
@@ -4131,6 +4253,10 @@
     {
      "concept": "worship.sincerity",
      "stance": "require"
+    },
+    {
+     "concept": "community.apostasy",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -4238,6 +4364,10 @@
    "stances": [
     {
      "concept": "proposed:追隨虛妄之物",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "community.apostasy",
      "stance": "prohibit"
     }
    ],
@@ -4645,7 +4775,7 @@
    ],
    "stances": [
     {
-     "concept": "worship.divine_name",
+     "concept": "proposed:觀看約櫃",
      "stance": "condemn"
     }
    ],
@@ -4662,6 +4792,14 @@
     "speaker_zh": "敘事者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "觀看約櫃",
+     "domain": "worship",
+     "definition_zh": "觀看（或往裡看）耶和華的約櫃。",
+     "why_zh": "worship.divine_name 配 condemn 會讀成譴責對神聖之物的敬畏；敘事連結到擊打的是觀看約櫃這個行為。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -4669,12 +4807,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂（第二輪）：補敘事者以 כִּי 明說的因果（觀看約櫃→遭擊打）；只記敘事後果，不作禁令，id 不沿用已刪除的 a。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念改為具體的「觀看約櫃」，避免讀成譴責敬畏。"
     }
    }
   },
@@ -4751,6 +4889,10 @@
     {
      "concept": "property.bribery",
      "stance": "condemn"
+    },
+    {
+     "concept": "property.theft",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -4786,5 +4928,5 @@
   }
  ],
  "notes_zh": "以希伯來原文為證據。人物的特定命令、誓願與勸告保留其情境，不推為普遍律法；敘事中的習俗及實行程序不另作規則。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

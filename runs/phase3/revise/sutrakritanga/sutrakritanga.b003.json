@@ -172,6 +172,22 @@
        }
       ]
      }
+    },
+    {
+     "outcome_type": "karmic_rebirth",
+     "direction": "if_violated",
+     "statement_zh": "作惡者在每一生所犯的罪，都使他必須為此而死。",
+     "support": {
+      "status": "interpretive",
+      "layer": "translation",
+      "evidence": [
+       {
+        "segment_id": "sutrakritanga.1.07.p01",
+        "role": "translation",
+        "quote": "Whatever sins the evildoer commits in every birth, for them he must die."
+       }
+      ]
+     }
     }
    ],
    "scope": {
@@ -193,7 +209,7 @@
    "stances": [
     {
      "concept": "life.nonviolence",
-     "stance": "condemn"
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -221,9 +237,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：principle 只留原則，損害自己的靈魂移入後果，苦報只留在 claimed_consequences。"
+     "notes_zh": "修訂：life.nonviolence 的立場由 condemn 改為 recommend（不應傷害是依後果推得，不用 require）；補上 1.7.3 的後果。"
     }
    }
   },
@@ -277,7 +293,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "life.nonviolence",
+     "concept": "proposed:殺害眾生",
      "stance": "condemn"
     }
    ],
@@ -296,6 +312,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -303,12 +327,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：life.nonviolence condemn 改為 proposed:殺害眾生 condemn。"
     }
    }
   },
@@ -394,10 +418,14 @@
    "stances": [
     {
      "concept": "life.nonviolence",
-     "stance": "prohibit"
+     "stance": "require"
     },
     {
      "concept": "proposed:生火禁制",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "life.killing_animals",
      "stance": "prohibit"
     }
    ],
@@ -434,9 +462,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：理由明說生火殺死眾生（含土、水、火中的生命），加上 life.nonviolence；保留 proposed:生火禁制 標示具體行為。"
+     "notes_zh": "修訂：立場方向更正：life.nonviolence 改為 require（原文以生火殺生為由禁止生火，肯定的是不害）；proposed:生火禁制 prohibit 指向被禁的行為，保留。"
     }
    }
   },
@@ -1625,6 +1653,10 @@
    "stances": [
     {
      "concept": "life.nonviolence",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:殺害眾生",
      "stance": "prohibit"
     }
    ],
@@ -1643,6 +1675,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -1650,12 +1690,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：「should abstain from violence」是對不害的要求，life.nonviolence 改為 require。另加 proposed:殺害眾生 prohibit 標出被禁的行為（與 action_prohibition 類型相應）。"
     }
    }
   },
@@ -1822,6 +1862,10 @@
     {
      "concept": "monastic.asceticism",
      "stance": "recommend"
+    },
+    {
+     "concept": "health.hygiene",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2081,6 +2125,10 @@
     {
      "concept": "monastic.food",
      "stance": "recommend"
+    },
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2263,6 +2311,10 @@
     {
      "concept": "monastic.alms",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.sincerity",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -2389,6 +2441,14 @@
     {
      "concept": "monastic.alms",
      "stance": "condemn"
+    },
+    {
+     "concept": "mind.pride",
+     "stance": "condemn"
+    },
+    {
+     "concept": "worship.sincerity",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -2472,7 +2532,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:邪見",
      "stance": "condemn"
     }
    ],
@@ -2491,6 +2551,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "邪見",
+     "domain": "knowledge",
+     "definition_zh": "錯誤的信念、見解或教說（含自以為覺悟、顛倒真假、信從他派之說），與 knowledge.right_view（正見）相對。",
+     "why_zh": "knowledge.right_view 是正面的正見，配 condemn／discourage 會讀成反對正見；清單沒有表示錯誤信念的概念。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -2498,12 +2566,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：knowledge.right_view condemn 改為 proposed:邪見 condemn。"
     }
    }
   },
@@ -2643,6 +2711,10 @@
    "stances": [
     {
      "concept": "worship.sincerity",
+     "stance": "require"
+    },
+    {
+     "concept": "social.reputation",
      "stance": "prohibit"
     }
    ],
@@ -2668,12 +2740,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：worship.sincerity 的定義就是「不以宗教行為求名」，prohibit 改為 require。"
     }
    }
   },
@@ -2813,11 +2885,11 @@
    "stances": [
     {
      "concept": "mind.attachment",
-     "stance": "recommend"
+     "stance": "discourage"
     },
     {
      "concept": "mind.greed",
-     "stance": "recommend"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2842,12 +2914,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.attachment、mind.greed 改為 discourage。"
     }
    }
   },
@@ -2924,6 +2996,10 @@
    "stances": [
     {
      "concept": "self.patience",
+     "stance": "recommend"
+    },
+    {
+     "concept": "relationships.enemies",
      "stance": "recommend"
     }
    ],
@@ -3557,6 +3633,10 @@
     {
      "concept": "proposed:止息造業",
      "stance": "define"
+    },
+    {
+     "concept": "self.diligence",
+     "stance": "define"
     }
    ],
    "population": {
@@ -3870,7 +3950,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "life.nonviolence",
+     "concept": "proposed:殺害眾生",
      "stance": "condemn"
     },
     {
@@ -3893,6 +3973,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -3900,12 +3988,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：life.nonviolence condemn 改為 proposed:殺害眾生 condemn。"
     }
    }
   },
@@ -3967,6 +4055,10 @@
    "stances": [
     {
      "concept": "justice.responsibility",
+     "stance": "condemn"
+    },
+    {
+     "concept": "mind.intention",
      "stance": "condemn"
     }
    ],
@@ -4071,7 +4163,7 @@
    "stances": [
     {
      "concept": "mind.attachment",
-     "stance": "praise"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -4096,12 +4188,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：去掉原文沒有的「應」，改為描述，立場維持 praise。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.attachment 改為 discourage。"
     }
    }
   },
@@ -4118,7 +4210,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "無家僧不論由直覺或教導明白法義，都應依正法精進並遠離罪行。",
+    "statement_zh": "無家僧不論由直覺或教導明白法義，都應依正法精進並遠離罪行；有德者為遙遠的目標〔即解脫〕而精進。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -4137,6 +4229,11 @@
        "segment_id": "sutrakritanga.1.08",
        "role": "translation",
        "quote": "A pious man should eat little, drink little, talk little; he should always exert himself, being calm, indifferent, a subduer (of his senses), and free from greed."
+      },
+      {
+       "segment_id": "sutrakritanga.1.08",
+       "role": "translation",
+       "quote": "The virtuous exert themselves with regard to the distant end (viz. Liberation)."
       }
      ]
     }
@@ -4167,7 +4264,9 @@
    "assumptions": [],
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "「(viz. Liberation)」是英譯的括號補語；經文只說精進的目標，沒有說精進必然達成。"
+   ],
    "stances": [
     {
      "concept": "self.diligence",
@@ -4179,6 +4278,10 @@
     },
     {
      "concept": "proposed:離惡",
+     "stance": "recommend"
+    },
+    {
+     "concept": "wellbeing.liberation",
      "stance": "recommend"
     }
    ],
@@ -4212,12 +4315,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補上 1.8.18 精進的目標（遙遠的目標，英譯補為解脫）。"
     }
    }
   },
@@ -4303,7 +4406,7 @@
    "stances": [
     {
      "concept": "mind.greed",
-     "stance": "recommend"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -4328,12 +4431,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.greed 改為 discourage。"
     }
    }
   },
@@ -4390,6 +4493,10 @@
    "stances": [
     {
      "concept": "death.attitude",
+     "stance": "recommend"
+    },
+    {
+     "concept": "knowledge.learning",
      "stance": "recommend"
     }
    ],
@@ -4677,7 +4784,7 @@
     },
     {
      "concept": "mind.attachment",
-     "stance": "recommend"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -4702,12 +4809,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.attachment 改為 discourage。"
     }
    }
   },
@@ -4762,6 +4869,10 @@
    "stances": [
     {
      "concept": "life.nonviolence",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:殺害眾生",
      "stance": "prohibit"
     }
    ],
@@ -4780,6 +4891,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -4787,12 +4906,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：「Do not kill living beings」是不害的要求，life.nonviolence 改為 require。另加 proposed:殺害眾生 prohibit 標出被禁的行為（與 action_prohibition 類型相應）。"
     }
    }
   },
@@ -5167,6 +5286,10 @@
     {
      "concept": "knowledge.right_view",
      "stance": "praise"
+    },
+    {
+     "concept": "self.diligence",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -5253,6 +5376,10 @@
    "stances": [
     {
      "concept": "worship.sincerity",
+     "stance": "require"
+    },
+    {
+     "concept": "social.reputation",
      "stance": "prohibit"
     }
    ],
@@ -5278,12 +5405,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：以〔〕標出譯者補語。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：worship.sincerity 的定義就是「不以宗教行為求名」，prohibit 改為 require。"
     }
    }
   },
@@ -5600,6 +5727,10 @@
     {
      "concept": "proposed:禪修",
      "stance": "recommend"
+    },
+    {
+     "concept": "wellbeing.liberation",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -5839,7 +5970,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "life.nonviolence",
+     "concept": "proposed:殺害眾生",
      "stance": "condemn"
     }
    ],
@@ -5858,6 +5989,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -5865,12 +6004,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：life.nonviolence condemn 改為 proposed:殺害眾生 condemn。"
     }
    }
   },
@@ -6031,6 +6170,14 @@
     {
      "concept": "monastic.asceticism",
      "stance": "recommend"
+    },
+    {
+     "concept": "monastic.possessions",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.attachment",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -6125,6 +6272,14 @@
    "stances": [
     {
      "concept": "life.nonviolence",
+     "stance": "require"
+    },
+    {
+     "concept": "nature.plants",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.intention",
      "stance": "require"
     }
    ],
@@ -6227,6 +6382,10 @@
     {
      "concept": "speech.lying",
      "stance": "prohibit"
+    },
+    {
+     "concept": "life.nonviolence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -6327,7 +6486,11 @@
    "stances": [
     {
      "concept": "sexuality.chastity",
-     "stance": "prohibit"
+     "stance": "require"
+    },
+    {
+     "concept": "life.nonviolence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -6352,12 +6515,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：戒除性交即要求梵行，sexuality.chastity prohibit 改為 require。"
     }
    }
   },
@@ -6434,6 +6597,10 @@
     {
      "concept": "monastic.possessions",
      "stance": "prohibit"
+    },
+    {
+     "concept": "life.nonviolence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -6535,6 +6702,10 @@
     {
      "concept": "property.theft",
      "stance": "prohibit"
+    },
+    {
+     "concept": "life.nonviolence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -7110,6 +7281,10 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
+     "stance": "require"
+    },
+    {
+     "concept": "health.hygiene",
      "stance": "prohibit"
     }
    ],
@@ -7138,9 +7313,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：原筆合併洗滌、洗浴、清潔牙齒三項，依清單拆分；本筆只留洗滌。"
+     "notes_zh": "修訂：立場方向更正：戒除洗滌屬苦行節制，monastic.asceticism prohibit 改為 require。"
     }
    }
   },
@@ -7237,14 +7412,14 @@
     "sutrakritanga.1.09"
    ],
    "claim_type": "action_prohibition",
-   "title_zh": "戒除塗眼藥",
+   "title_zh": "戒除塗眼",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "智者應戒除在眼部塗抹〔藥膏〕。",
+    "statement_zh": "智者應戒除塗抹眼部。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -7294,7 +7469,7 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -7319,12 +7494,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：monastic.asceticism 改為 require；刪去原文沒有的〔藥膏〕，標題同步改。"
     }
    }
   },
@@ -7477,7 +7652,7 @@
    "stances": [
     {
      "concept": "proposed:遵守行則",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -7510,12 +7685,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：1.9.17 的禁語與 1.9.32 的正向勸勉拆為 1.09.bb、1.09.bc。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：proposed:遵守行則 是正向命名的概念，prohibit 改為 require。"
     }
    }
   },
@@ -7580,7 +7755,7 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -7605,12 +7780,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：戒除香料、花鬘與塗粉屬苦行節制，monastic.asceticism prohibit 改為 require。"
     }
    }
   },
@@ -7755,6 +7930,10 @@
     {
      "concept": "monastic.alms",
      "stance": "prohibit"
+    },
+    {
+     "concept": "monastic.food",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -7841,6 +8020,10 @@
    "stances": [
     {
      "concept": "monastic.food",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.dietary_laws",
      "stance": "prohibit"
     }
    ],
@@ -8198,7 +8381,7 @@
    "stances": [
     {
      "concept": "proposed:戒除遊戲",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -8231,12 +8414,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：proposed:戒除遊戲 是正向命名的概念，prohibit 改為 require。"
     }
    }
   },
@@ -8291,6 +8474,10 @@
    "stances": [
     {
      "concept": "proposed:爭鬥口角",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "life.harm_injury",
      "stance": "prohibit"
     }
    ],
@@ -8649,6 +8836,10 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
+     "stance": "require"
+    },
+    {
+     "concept": "health.hygiene",
      "stance": "prohibit"
     }
    ],
@@ -8674,12 +8865,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：戒除漱口屬苦行節制，monastic.asceticism prohibit 改為 require。"
     }
    }
   },
@@ -8859,14 +9050,14 @@
     "sutrakritanga.1.09"
    ],
    "claim_type": "action_prohibition",
-   "title_zh": "不探消息憶舊樂",
+   "title_zh": "不探問消息",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "智者應戒除探問消息與回憶〔昔日遊樂〕。",
+    "statement_zh": "智者應戒除探問消息。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -8904,7 +9095,7 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -8929,12 +9120,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：拆分：本筆只留探問消息，回憶昔日遊樂另立 1.09.bl；monastic.asceticism 改為 require。"
     }
    }
   },
@@ -9198,6 +9389,14 @@
    "stances": [
     {
      "concept": "monastic.food",
+     "stance": "recommend"
+    },
+    {
+     "concept": "consumption.moderation",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.contentment",
      "stance": "recommend"
     }
    ],
@@ -9826,6 +10025,10 @@
     {
      "concept": "speech.harsh",
      "stance": "prohibit"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -10113,7 +10316,7 @@
    "stances": [
     {
      "concept": "proposed:戒除遊戲",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -10146,12 +10349,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：proposed:戒除遊戲 是正向命名的概念，prohibit 改為 require。"
     }
    }
   },
@@ -10206,7 +10409,7 @@
    "stances": [
     {
      "concept": "mind.greed",
-     "stance": "recommend"
+     "stance": "discourage"
     },
     {
      "concept": "self.diligence",
@@ -10235,12 +10438,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.greed 改為 discourage。"
     }
    }
   },
@@ -10309,6 +10512,14 @@
     },
     {
      "concept": "mind.anger",
+     "stance": "discourage"
+    },
+    {
+     "concept": "mind.equanimity",
+     "stance": "recommend"
+    },
+    {
+     "concept": "relationships.enemies",
      "stance": "recommend"
     }
    ],
@@ -10334,12 +10545,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.anger 改為 discourage。"
     }
    }
   },
@@ -10394,6 +10605,10 @@
    "stances": [
     {
      "concept": "monastic.teacher_pupil",
+     "stance": "require"
+    },
+    {
+     "concept": "relationships.teachers",
      "stance": "require"
     }
    ],
@@ -10678,7 +10893,7 @@
    "stances": [
     {
      "concept": "mind.attachment",
-     "stance": "recommend"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -10703,12 +10918,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：避免與 j、m 同段重複，本筆限於世俗虛妄。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.attachment 改為 discourage。"
     }
    }
   },
@@ -10829,7 +11044,15 @@
    "stances": [
     {
      "concept": "life.nonviolence",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:殺害眾生",
      "stance": "prohibit"
+    },
+    {
+     "concept": "justice.responsibility",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -10847,6 +11070,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -10857,9 +11088,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：補入 1.10.4「見一切眾生受苦」為不傷害的理由。"
+     "notes_zh": "修訂：立場方向更正：不使任何動靜眾生受害是不害的要求，life.nonviolence 改為 require。另加 proposed:殺害眾生 prohibit 標出被禁的行為（與 action_prohibition 類型相應）。"
     }
    }
   },
@@ -10999,6 +11230,10 @@
    "stances": [
     {
      "concept": "monastic.food",
+     "stance": "require"
+    },
+    {
+     "concept": "consumption.dietary_laws",
      "stance": "require"
     }
    ],
@@ -11350,6 +11585,14 @@
     {
      "concept": "monastic.opposite_sex",
      "stance": "recommend"
+    },
+    {
+     "concept": "sexuality.desire",
+     "stance": "discourage"
+    },
+    {
+     "concept": "mind.attachment",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -11440,6 +11683,14 @@
     },
     {
      "concept": "proposed:身心收攝",
+     "stance": "recommend"
+    },
+    {
+     "concept": "knowledge.wisdom",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.equanimity",
      "stance": "recommend"
     }
    ],
@@ -11645,6 +11896,10 @@
     {
      "concept": "relationships.impartiality",
      "stance": "require"
+    },
+    {
+     "concept": "life.harm_injury",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -11853,6 +12108,10 @@
    "stances": [
     {
      "concept": "monastic.food",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.dietary_laws",
      "stance": "prohibit"
     }
    ],
@@ -12077,6 +12336,14 @@
     {
      "concept": "monastic.asceticism",
      "stance": "recommend"
+    },
+    {
+     "concept": "monastic.possessions",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.attachment",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -12258,6 +12525,10 @@
    "stances": [
     {
      "concept": "life.nonviolence",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:殺害眾生",
      "stance": "prohibit"
     }
    ],
@@ -12276,6 +12547,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -12283,12 +12562,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：不說涉及殺生的話，方向是維護不害，life.nonviolence 改為 require。另加 proposed:殺害眾生 prohibit 標出被禁的行為（與 action_prohibition 類型相應）。"
     }
    }
   },
@@ -12708,7 +12987,7 @@
    "stances": [
     {
      "concept": "mind.anger",
-     "stance": "praise"
+     "stance": "discourage"
     },
     {
      "concept": "knowledge.right_view",
@@ -12737,12 +13016,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.anger 改為 discourage。"
     }
    }
   },
@@ -12797,6 +13076,10 @@
    "stances": [
     {
      "concept": "sexuality.chastity",
+     "stance": "require"
+    },
+    {
+     "concept": "monastic.opposite_sex",
      "stance": "prohibit"
     }
    ],
@@ -12822,12 +13105,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：戒除性交即要求梵行，sexuality.chastity prohibit 改為 require。"
     }
    }
   },
@@ -12882,6 +13165,10 @@
    "stances": [
     {
      "concept": "monastic.possessions",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "property.wealth_acquisition",
      "stance": "prohibit"
     }
    ],
@@ -13062,6 +13349,10 @@
    "stances": [
     {
      "concept": "self.patience",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.temperance",
      "stance": "recommend"
     }
    ],
@@ -13415,6 +13706,10 @@
     {
      "concept": "knowledge.teaching",
      "stance": "require"
+    },
+    {
+     "concept": "knowledge.right_view",
+     "stance": "require"
     }
    ],
    "population": {
@@ -13515,7 +13810,11 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "life.nonviolence",
+     "concept": "proposed:殺害眾生",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.harm_injury",
      "stance": "condemn"
     }
    ],
@@ -13534,6 +13833,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -13541,12 +13848,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：life.nonviolence condemn 改為 proposed:殺害眾生 condemn。"
     }
    }
   },
@@ -13717,6 +14024,10 @@
     {
      "concept": "proposed:離惡",
      "stance": "recommend"
+    },
+    {
+     "concept": "life.cruelty",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -13812,6 +14123,10 @@
     {
      "concept": "speech.lying",
      "stance": "prohibit"
+    },
+    {
+     "concept": "wellbeing.liberation",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -13896,7 +14211,7 @@
    "stances": [
     {
      "concept": "proposed:止息造業",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -13929,12 +14244,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：proposed:止息造業 是正向命名的概念，prohibit 改為 require。"
     }
    }
   },
@@ -13993,6 +14308,10 @@
     },
     {
      "concept": "mind.attachment",
+     "stance": "discourage"
+    },
+    {
+     "concept": "mind.temperance",
      "stance": "recommend"
     }
    ],
@@ -14018,12 +14337,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.attachment 改為 discourage。"
     }
    }
   },
@@ -14521,7 +14840,19 @@
    "stances": [
     {
      "concept": "life.nonviolence",
+     "stance": "require"
+    },
+    {
+     "concept": "proposed:殺害眾生",
      "stance": "prohibit"
+    },
+    {
+     "concept": "relationships.golden_rule",
+     "stance": "require"
+    },
+    {
+     "concept": "knowledge.wisdom",
+     "stance": "define"
     }
    ],
    "population": {
@@ -14539,6 +14870,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -14546,12 +14885,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：「not to kill anything」是不害的總原則，life.nonviolence 改為 require。另加 proposed:殺害眾生 prohibit 標出被禁的行為（與 action_prohibition 類型相應）。"
     }
    }
   },
@@ -14692,6 +15031,14 @@
     {
      "concept": "monastic.food",
      "stance": "prohibit"
+    },
+    {
+     "concept": "monastic.alms",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "life.nonviolence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -14776,6 +15123,10 @@
    "stances": [
     {
      "concept": "monastic.food",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.dietary_laws",
      "stance": "prohibit"
     }
    ],
@@ -14914,7 +15265,11 @@
    "stances": [
     {
      "concept": "speech.restraint",
-     "stance": "prohibit"
+     "stance": "require"
+    },
+    {
+     "concept": "life.saving_life",
+     "stance": "require"
     }
    ],
    "population": {
@@ -14939,12 +15294,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：不置評是言語克制的要求，speech.restraint prohibit 改為 require。"
     }
    }
   },
@@ -15045,6 +15400,10 @@
     {
      "concept": "speech.restraint",
      "stance": "recommend"
+    },
+    {
+     "concept": "justice.responsibility",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -15508,7 +15867,7 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:邪見",
      "stance": "condemn"
     }
    ],
@@ -15527,6 +15886,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "邪見",
+     "domain": "knowledge",
+     "definition_zh": "錯誤的信念、見解或教說（含自以為覺悟、顛倒真假、信從他派之說），與 knowledge.right_view（正見）相對。",
+     "why_zh": "knowledge.right_view 是正面的正見，配 condemn／discourage 會讀成反對正見；清單沒有表示錯誤信念的概念。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -15537,9 +15904,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：原筆合併 1.11.25 與 1.11.29–31，拆分；本筆只留自以為覺悟。"
+     "notes_zh": "修訂：立場方向更正：knowledge.right_view condemn 改為 proposed:邪見 condemn。"
     }
    }
   },
@@ -15594,6 +15961,14 @@
    "stances": [
     {
      "concept": "monastic.food",
+     "stance": "condemn"
+    },
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "condemn"
+    },
+    {
+     "concept": "monastic.alms",
      "stance": "condemn"
     }
    ],
@@ -15680,6 +16055,10 @@
     {
      "concept": "mind.sensual_pleasure",
      "stance": "condemn"
+    },
+    {
+     "concept": "mind.intention",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -15765,6 +16144,10 @@
     {
      "concept": "relationships.golden_rule",
      "stance": "require"
+    },
+    {
+     "concept": "mind.attachment",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -15866,7 +16249,7 @@
    "stances": [
     {
      "concept": "mind.pride",
-     "stance": "recommend"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -15891,12 +16274,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.pride 改為 discourage。"
     }
    }
   },
@@ -15970,7 +16353,7 @@
    "stances": [
     {
      "concept": "proposed:詭詐心",
-     "stance": "recommend"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -16003,12 +16386,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：概念由 speech.deception 改為 proposed:詭詐心。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：proposed:詭詐心 改為 discourage。"
     }
    }
   },
@@ -16063,6 +16446,10 @@
    "stances": [
     {
      "concept": "self.cultivation",
+     "stance": "praise"
+    },
+    {
+     "concept": "repair.correcting_faults",
      "stance": "praise"
     }
    ],
@@ -16148,10 +16535,18 @@
    "stances": [
     {
      "concept": "mind.anger",
-     "stance": "praise"
+     "stance": "discourage"
     },
     {
      "concept": "mind.pride",
+     "stance": "discourage"
+    },
+    {
+     "concept": "monastic.asceticism",
+     "stance": "praise"
+    },
+    {
+     "concept": "self.diligence",
      "stance": "praise"
     }
    ],
@@ -16177,12 +16572,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.anger、mind.pride 改為 discourage。"
     }
    }
   },
@@ -16266,6 +16661,10 @@
    "stances": [
     {
      "concept": "wellbeing.tranquility",
+     "stance": "praise"
+    },
+    {
+     "concept": "mind.equanimity",
      "stance": "praise"
     }
    ],
@@ -16352,6 +16751,10 @@
     {
      "concept": "monastic.alms",
      "stance": "require"
+    },
+    {
+     "concept": "death.attitude",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -16435,11 +16838,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "speech.restraint",
-     "stance": "condemn"
-    },
-    {
-     "concept": "knowledge.wisdom",
+     "concept": "proposed:邪見",
      "stance": "condemn"
     }
    ],
@@ -16458,6 +16857,14 @@
     "speaker_zh": null,
     "mode": "argument"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "邪見",
+     "domain": "knowledge",
+     "definition_zh": "錯誤的信念、見解或教說（含自以為覺悟、顛倒真假、信從他派之說），與 knowledge.right_view（正見）相對。",
+     "why_zh": "knowledge.right_view 是正面的正見，配 condemn／discourage 會讀成反對正見；清單沒有表示錯誤信念的概念。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -16465,12 +16872,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：speech.restraint、knowledge.wisdom 的 condemn 方向相反，改為 proposed:邪見 condemn。"
     }
    }
   },
@@ -16524,7 +16931,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:邪見",
      "stance": "condemn"
     }
    ],
@@ -16543,6 +16950,14 @@
     "speaker_zh": null,
     "mode": "argument"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "邪見",
+     "domain": "knowledge",
+     "definition_zh": "錯誤的信念、見解或教說（含自以為覺悟、顛倒真假、信從他派之說），與 knowledge.right_view（正見）相對。",
+     "why_zh": "knowledge.right_view 是正面的正見，配 condemn／discourage 會讀成反對正見；清單沒有表示錯誤信念的概念。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -16550,12 +16965,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：knowledge.right_view condemn 改為 proposed:邪見 condemn。"
     }
    }
   },
@@ -16626,7 +17041,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:邪見",
      "stance": "discourage"
     }
    ],
@@ -16645,6 +17060,14 @@
     "speaker_zh": null,
     "mode": "argument"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "邪見",
+     "domain": "knowledge",
+     "definition_zh": "錯誤的信念、見解或教說（含自以為覺悟、顛倒真假、信從他派之說），與 knowledge.right_view（正見）相對。",
+     "why_zh": "knowledge.right_view 是正面的正見，配 condemn／discourage 會讀成反對正見；清單沒有表示錯誤信念的概念。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -16652,12 +17075,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：knowledge.right_view discourage 改為 proposed:邪見 discourage。"
     }
    }
   },
@@ -16850,6 +17273,10 @@
    "stances": [
     {
      "concept": "mind.sensual_pleasure",
+     "stance": "discourage"
+    },
+    {
+     "concept": "sexuality.desire",
      "stance": "discourage"
     }
    ],
@@ -17045,7 +17472,7 @@
    "stances": [
     {
      "concept": "mind.greed",
-     "stance": "praise"
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -17070,12 +17497,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：mind.greed 改為 discourage。"
     }
    }
   },
@@ -17303,6 +17730,10 @@
     {
      "concept": "relationships.teachers",
      "stance": "require"
+    },
+    {
+     "concept": "knowledge.teaching",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -17349,7 +17780,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "知曉自我與世界、眾生去處、生死與未來存在、常與無常、地獄苦、業之流入與止息、苦與滅苦，且不執著感官對象、不求生死、自制而脫離輪迴者，有資格闡說作用論（Kriyâvâda）。",
+    "statement_zh": "知曉自我與世界、眾生去往何處與從何處不再返回、生死與未來存在、常與無常、地獄苦、業之流入與止息、苦與滅苦，且不執著感官對象、不求生死、自制而脫離輪迴者，有資格闡說作用論（Kriyâvâda）。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -17376,7 +17807,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "具備本段所列知識及修行條件者",
-    "conditions_zh": "具本段所列對世界、生命流轉與苦滅的知識，離感官執著、不求生死、自制並脫離輪迴。",
+    "conditions_zh": "具本段所列對世界、眾生去處與不再返回之處、生命流轉與苦滅的知識，離感官執著、不求生死、自制並脫離輪迴。",
     "support": {
      "status": "interpretive",
      "layer": "translation",
@@ -17410,6 +17841,14 @@
     {
      "concept": "knowledge.teaching",
      "stance": "permit"
+    },
+    {
+     "concept": "mind.attachment",
+     "stance": "discourage"
+    },
+    {
+     "concept": "death.attitude",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -17434,12 +17873,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補上 1.12.20「whence they will not return」。"
     }
    }
   },
@@ -17713,7 +18152,11 @@
    ],
    "stances": [
     {
-     "concept": "life.nonviolence",
+     "concept": "proposed:殺害眾生",
+     "stance": "condemn"
+    },
+    {
+     "concept": "knowledge.learning",
      "stance": "condemn"
     }
    ],
@@ -17732,6 +18175,14 @@
     "speaker_zh": null,
     "mode": "verse_maxim"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "殺害眾生",
+     "domain": "life",
+     "definition_zh": "殺害或傷害各類生命（含耆那教所說地、水、火、風、植物中的生命）的行為本身；用於經文譴責或警示殺生行為，而不是正面陳述不害原則的主張。",
+     "why_zh": "life.nonviolence 是正面的不害原則，配 condemn 會讀成譴責不害；life.killing_animals 又只限動物。"
+    }
+   ],
    "tradition": "jainism",
    "system": "jainism",
    "provenance": {
@@ -17739,12 +18190,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：補上驗證者指出遺漏的 1.8.4。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：life.nonviolence condemn 改為 proposed:殺害眾生 condemn。"
     }
    }
   },
@@ -17801,7 +18252,7 @@
    "stances": [
     {
      "concept": "proposed:遵守行則",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -17834,12 +18285,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：自 1.09.r 拆出。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：proposed:遵守行則 是正向命名的概念，prohibit 改為 require。"
     }
    }
   },
@@ -18093,6 +18544,10 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
+     "stance": "require"
+    },
+    {
+     "concept": "health.hygiene",
      "stance": "prohibit"
     }
    ],
@@ -18118,12 +18573,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：自 1.09.n 拆出（1.9.13 bathing）。"
+     "notes_zh": "修訂：立場方向更正：戒除洗浴屬苦行節制，monastic.asceticism prohibit 改為 require。"
     }
    }
   },
@@ -18178,6 +18633,10 @@
    "stances": [
     {
      "concept": "monastic.asceticism",
+     "stance": "require"
+    },
+    {
+     "concept": "health.hygiene",
      "stance": "prohibit"
     }
    ],
@@ -18203,12 +18662,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "sutrakritanga.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：自 1.09.n 拆出（1.9.13 cleansing of the teeth）。"
+     "notes_zh": "修訂：立場方向更正：戒除清潔牙齒屬苦行節制，monastic.asceticism prohibit 改為 require。"
     }
    }
   },
@@ -18435,6 +18894,10 @@
    "stances": [
     {
      "concept": "monastic.robes_dwelling",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "monastic.food",
      "stance": "prohibit"
     }
    ],
@@ -18812,7 +19275,11 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:邪見",
+     "stance": "condemn"
+    },
+    {
+     "concept": "community.apostasy",
      "stance": "condemn"
     }
    ],
@@ -18821,6 +19288,101 @@
      "renunciants"
     ],
     "zh": "心志薄弱者、不配的異道沙門"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "verse_maxim"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "邪見",
+     "domain": "knowledge",
+     "definition_zh": "錯誤的信念、見解或教說（含自以為覺悟、顛倒真假、信從他派之說），與 knowledge.right_view（正見）相對。",
+     "why_zh": "knowledge.right_view 是正面的正見，配 condemn／discourage 會讀成反對正見；清單沒有表示錯誤信念的概念。"
+    }
+   ],
+   "tradition": "jainism",
+   "system": "jainism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "sutrakritanga.b003",
+     "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向更正：knowledge.right_view condemn 改為 proposed:邪見 condemn。"
+    }
+   }
+  },
+  {
+   "id": "clm.sutrakritanga.1.09.bl",
+   "segment_ids": [
+    "sutrakritanga.1.09"
+   ],
+   "claim_type": "action_prohibition",
+   "title_zh": "不回憶昔日遊樂",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "智者應戒除回憶〔昔日遊樂〕。",
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "sutrakritanga.1.09",
+       "role": "translation",
+       "quote": "A stool or bed or a seat in a house, asking of news and recollection (of past sports): from all this a wise man should abstain."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "智者或修行者",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "sutrakritanga.1.09",
+       "role": "translation",
+       "quote": "A stool or bed or a seat in a house, asking of news and recollection (of past sports): from all this a wise man should abstain."
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「(of past sports)」是英譯的括號補語，原句只說 recollection。"
+   ],
+   "stances": [
+    {
+     "concept": "monastic.asceticism",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "renunciants"
+    ],
+    "zh": "智者或修行者"
    },
    "strength": {
     "level": "unspecified",
@@ -18841,13 +19403,202 @@
      "relation_to_candidates": "curator_added"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：自 1.11.p02.f 拆出（1.11.29–31）。"
+     "notes_zh": "修訂：由 1.09.ah 拆出（1.9.21 的 recollection）。"
+    }
+   }
+  },
+  {
+   "id": "clm.sutrakritanga.1.12.l",
+   "segment_ids": [
+    "sutrakritanga.1.12"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "學得真理者能救己救人",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "自己學得或從他人學得〔真理〕的人，能〔救〕自己與他人。",
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "sutrakritanga.1.12",
+       "role": "translation",
+       "quote": "Those who have learned (the truth) by themselves or from others, are able (to save) themselves and others."
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「(the truth)」「(to save)」是英譯的括號補語；經文說的是這種人的能力，沒有說凡學習都保證解脫。同頌後半的尊敬明法者見 1.12.j。"
+   ],
+   "stances": [
+    {
+     "concept": "knowledge.learning",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "all_people"
+    ],
+    "zh": "未明說"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "verse_maxim"
+   },
+   "tradition": "jainism",
+   "system": "jainism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "sutrakritanga.b003",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出 1.12.19 前半未保存；另立一筆描述性主張。"
+    }
+   }
+  },
+  {
+   "id": "clm.sutrakritanga.1.11.p01.h",
+   "segment_ids": [
+    "sutrakritanga.1.11.p01"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "聽取能渡輪迴的難行道",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "迦葉（Kâsyapa）所說的〔道〕極難行；說者依次講述自己所學的這條道，要人們聽取。",
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "sutrakritanga.1.11.p01",
+       "role": "translation",
+       "quote": "The very difficult (path) explained by the Kâsyapa, following which some men from this earth have formerly passed over. (the Samsâra) like traders over the ocean, pass over it (even now), and will pass over it in future; (this path which) I have learned, I shall explain in due order; men, listen to me!"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "liberation_salvation",
+     "direction": "if_followed",
+     "statement_zh": "依這條道而行，過去有人像商人渡海一樣渡過〔輪迴〕，現在有人渡過，將來也會有人渡過。",
+     "support": {
+      "status": "interpretive",
+      "layer": "translation",
+      "evidence": [
+       {
+        "segment_id": "sutrakritanga.1.11.p01",
+        "role": "translation",
+        "quote": "The very difficult (path) explained by the Kâsyapa, following which some men from this earth have formerly passed over. (the Samsâra) like traders over the ocean, pass over it (even now), and will pass over it in future; (this path which) I have learned, I shall explain in due order; men, listen to me!"
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "人們（men）",
+    "conditions_zh": null,
+    "support": {
+     "status": "interpretive",
+     "layer": "translation",
+     "evidence": [
+      {
+       "segment_id": "sutrakritanga.1.11.p01",
+       "role": "translation",
+       "quote": "The very difficult (path) explained by the Kâsyapa, following which some men from this earth have formerly passed over. (the Samsâra) like traders over the ocean, pass over it (even now), and will pass over it in future; (this path which) I have learned, I shall explain in due order; men, listen to me!"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「(path)」「(the Samsâra)」「(even now)」是英譯的括號補語。1.11.1–3 是問者的請求（其中也說正確入此道者渡過難渡的洪流），不當作普遍命令，只取 1.11.5–6 答者的話。"
+   ],
+   "stances": [
+    {
+     "concept": "wellbeing.liberation",
+     "stance": "recommend"
+    },
+    {
+     "concept": "knowledge.learning",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "all_people"
+    ],
+    "zh": "人們（men）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "direct_teaching"
+   },
+   "tradition": "jainism",
+   "system": "jainism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "sutrakritanga.b003",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出整條道的解脫效果未保存；依 1.11.5–6 答者的話另立一筆，後果照英譯敘述。"
     }
    }
   }
  ],
  "notes_zh": "本批僅有 Jacobi 英譯，所有主張依譯文轉述；未以譯者的訓詁、異讀或背景說明另立規範。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

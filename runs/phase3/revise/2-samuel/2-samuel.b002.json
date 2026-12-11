@@ -356,6 +356,10 @@
     {
      "concept": "property.restitution",
      "stance": "require"
+    },
+    {
+     "concept": "justice.punishment",
+     "stance": "require"
     }
    ],
    "population": {
@@ -471,6 +475,10 @@
    "stances": [
     {
      "concept": "life.killing_humans",
+     "stance": "condemn"
+    },
+    {
+     "concept": "sexuality.marriage",
      "stance": "condemn"
     }
    ],
@@ -595,6 +603,14 @@
    "stances": [
     {
      "concept": "proposed:奪取他人妻子",
+     "stance": "condemn"
+    },
+    {
+     "concept": "sexuality.marriage",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "condemn"
     }
    ],
@@ -725,6 +741,10 @@
     {
      "concept": "sexuality.misconduct",
      "stance": "prohibit"
+    },
+    {
+     "concept": "life.harm_injury",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -823,6 +843,10 @@
     {
      "concept": "proposed:性侵後驅逐受害者",
      "stance": "rank"
+    },
+    {
+     "concept": "sexuality.misconduct",
+     "stance": "rank"
     }
    ],
    "population": {
@@ -917,6 +941,14 @@
    "stances": [
     {
      "concept": "proposed:免於血仇的保護",
+     "stance": "exempt"
+    },
+    {
+     "concept": "life.saving_life",
+     "stance": "require"
+    },
+    {
+     "concept": "relationships.retaliation",
      "stance": "exempt"
     }
    ],
@@ -1047,6 +1079,10 @@
    "stances": [
     {
      "concept": "relationships.reconciliation",
+     "stance": "require"
+    },
+    {
+     "concept": "justice.mercy",
      "stance": "require"
     }
    ],
@@ -1246,7 +1282,15 @@
    ],
    "stances": [
     {
-     "concept": "proposed:不因咒罵殺人",
+     "concept": "proposed:因咒罵而殺人",
+     "stance": "discourage"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "discourage"
+    },
+    {
+     "concept": "relationships.retaliation",
      "stance": "discourage"
     }
    ],
@@ -1268,9 +1312,9 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "不因咒罵殺人",
+     "label_zh": "因咒罵而殺人",
      "domain": "life",
-     "definition_zh": "因他人咒罵而擬殺害對方時的克制。",
+     "definition_zh": "因他人咒罵自己或自己的主上而殺害對方的報復行為。",
      "why_zh": "大衛拒絕的是針對示每咒罵所提出的殺人建議，不足以構成一般殺人或報復規則。"
     }
    ],
@@ -1281,12 +1325,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-samuel.b002",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：以特定的「不因咒罵殺人」取代過寬的一般殺人與報復概念。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：自訂概念改以行為本身命名（因咒罵而殺人），配 discourage，消除概念名與立場的雙重否定。"
     }
    }
   },
@@ -1392,6 +1436,14 @@
     {
      "concept": "proposed:容忍咒罵",
      "stance": "require"
+    },
+    {
+     "concept": "speech.harsh",
+     "stance": "permit"
+    },
+    {
+     "concept": "relationships.enemies",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1492,6 +1544,10 @@
    "stances": [
     {
      "concept": "war.conduct",
+     "stance": "require"
+    },
+    {
+     "concept": "relationships.enemies",
      "stance": "require"
     }
    ],
@@ -1621,8 +1677,20 @@
    ],
    "stances": [
     {
-     "concept": "proposed:不傷害王子",
+     "concept": "proposed:對王子下手",
      "stance": "prohibit"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "war.conduct",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.obedience_state",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1642,10 +1710,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "不傷害王子",
+     "label_zh": "對王子下手",
      "domain": "life",
-     "definition_zh": "因王的命令而不對王子下手的特定禁令。",
-     "why_zh": "說話者拒絕傷害的是王的兒子押沙龍，不能擴為一般禁止殺人。"
+     "definition_zh": "違背王的保護命令而傷害或殺害王的兒子。",
+     "why_zh": "說話者拒絕傷害的是王的兒子押沙龍，根據是王的命令，不能擴為一般禁止殺人。"
     }
    ],
    "tradition": "judaism",
@@ -1658,9 +1726,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：把 18:13 列為第二個理由，並修正 known_issues 的說法。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：自訂概念改以行為本身命名（對王子下手），配 prohibit，消除概念名與立場的雙重否定。"
     }
    }
   },
@@ -1888,5 +1956,5 @@
   }
  ],
  "notes_zh": "人物的判斷、誓言與命令保留其特定對象及處境；不將軍事策略、情節指示或習俗敘述提升為普遍倫理規則。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

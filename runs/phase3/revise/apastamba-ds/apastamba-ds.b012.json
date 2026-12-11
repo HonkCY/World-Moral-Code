@@ -94,6 +94,10 @@
     {
      "concept": "property.restitution",
      "stance": "require"
+    },
+    {
+     "concept": "work.diligence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -188,6 +192,14 @@
    "stances": [
     {
      "concept": "justice.punishment",
+     "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "require"
+    },
+    {
+     "concept": "life.harm_injury",
      "stance": "require"
     }
    ],
@@ -322,17 +334,23 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "受託照管牲畜者〔依英譯〕，若所照管的牲畜死亡或遺失，應向畜主〔補還牲畜〕。",
+    "statement_zh": "〔依英譯：〕受託照管牲畜者，若所照管的牲畜死亡或遺失，應向畜主〔補還牲畜〕。",
     "support": {
-     "status": "contested",
-     "layer": "primary_text",
+     "status": "interpretive",
+     "layer": "translation",
      "evidence": [
       {
        "segment_id": "apastamba.2.28.01-13",
        "role": "original",
        "quote": "avarudhya paśūn māraṇe nāśane vā svāmibhyo- 'avasṛjet /"
+      },
+      {
+       "segment_id": "apastamba.2.28.01-13",
+       "role": "translation",
+       "quote": "If (a herdsman) who has taken cattle under his care, allows them to perish, or loses (them by theft, through his negligence), he shall replace them (or pay their value) to the owners."
       }
-     ]
+     ],
+     "note_zh": "受託照管者與「補還」是英譯的讀法；梵文字面見 known_issues。"
     }
    },
    "justifications": [],
@@ -357,7 +375,7 @@
    "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "avasṛjet 通常指釋放、交還；死亡或遺失時如何交還並不清楚。「補還」為依語境採取的讀法，未補入按價賠付、失竊或過失等條件。"
+    "梵文 avarudhya 字面為「拘留、圈禁之後」，avasṛjet 通常指釋放、交還；字面可讀作拘留牲畜後若牲畜死亡或遺失，應向畜主交還〔或交代〕，主語與交還的內容都不明確。本筆的受託牧人與「補還」依 Bühler 英譯，未補入其括號內的按價賠付、失竊或過失等條件。"
    ],
    "stances": [
     {
@@ -385,12 +403,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "apastamba-ds.b012",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：明示照管者身分依英譯補足，避免把 avarudhya 直接概括為拘管者。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則的受託照管與補還讀法出自英譯，support 改為 translation 層 interpretive 並引英譯；known_issues 補梵文字面。"
     }
    }
   },
@@ -457,6 +475,14 @@
    "stances": [
     {
      "concept": "property.lost_property",
+     "stance": "require"
+    },
+    {
+     "concept": "property.restitution",
+     "stance": "require"
+    },
+    {
+     "concept": "nature.animal_treatment",
      "stance": "require"
     }
    ],
@@ -629,12 +655,28 @@
      ]
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "生命有危險時故意取食物者，不受罰。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "apastamba.2.28.01-13",
+        "role": "original",
+        "quote": "adaṇḍyaḥ kāmakṛte tathā prāṇa.saṃśaye bhojanam ādadānaḥ /"
+       }
+      ],
+      "note_zh": "適用於所取為食物的情況；第十條所列物品中根、果、蔬菜可為食物。"
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "第十二條（見 clm.apastamba.2.28.01-13.i）的 kāmakṛte（故意所為）呼應本條的 viduṣaḥ（明知者），可能是對本條處罰的限制；但該條所取為食物（bhojana），與第十條列舉的物品不完全相同，兩者的關係不確定。"
+    "第十二條緊接本條，kāmakṛte（故意所為）呼應本條的 viduṣaḥ（明知者），故列為本條的例外；該條所取為食物（bhojana），與第十條列舉的物品只部分重疊，例外僅及於所取為食物者。同一條另立為 clm.apastamba.2.28.01-13.i。"
    ],
    "stances": [
     {
@@ -669,9 +711,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：加 property.theft 為主概念；known_issues 註明第十二條不罰條款可能限制本條。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：第十二條生命危險取食不罰列入 exceptions（限於食物），與 i 互指。"
     }
    }
   },
@@ -746,6 +788,10 @@
     {
      "concept": "justice.punishment",
      "stance": "require"
+    },
+    {
+     "concept": "justice.responsibility",
+     "stance": "define"
     }
    ],
    "population": {
@@ -926,6 +972,10 @@
     {
      "concept": "property.ownership",
      "stance": "permit"
+    },
+    {
+     "concept": "family.spouses",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -1024,6 +1074,10 @@
     {
      "concept": "proposed:經同意代為行事",
      "stance": "permit"
+    },
+    {
+     "concept": "property.ownership",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -1116,6 +1170,14 @@
    "stances": [
     {
      "concept": "justice.courts",
+     "stance": "require"
+    },
+    {
+     "concept": "knowledge.wisdom",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.officials",
      "stance": "require"
     }
    ],
@@ -1251,7 +1313,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "〔證人中的〕合格者應在吉日清晨、燃火與水旁、國王在場時，經雙方〔告誡〕並獲全體同意，如實回答所問。",
+    "statement_zh": "〔證人中的〕合格者應在吉日清晨、燃火與水旁、國王在場時，經涉及雙方的〔宣告或告誡〕程序（ubhayataḥ samākhyāpya）並獲全體同意，如實回答所問。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -1317,7 +1379,7 @@
    ],
    "scope": {
     "addressees_zh": "〔證人中的〕合格者（mukhya）",
-    "conditions_zh": "吉日清晨，燃火，水旁，國王在場，經雙方〔告誡〕且獲全體同意。",
+    "conditions_zh": "吉日清晨，燃火，水旁，國王在場，經涉及雙方的〔宣告或告誡〕程序且獲全體同意。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -1335,7 +1397,7 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「證人」依訴訟問答語境補出；ubhayataḥ samākhyāpya 的告誡程序不甚明確，未添入告誡者身分或具體話語。後果見下一段第九、十條。",
+    "「證人」依訴訟問答語境補出；ubhayataḥ samākhyāpya 字面為「於雙方〔方面〕使之宣告之後」，由誰宣告、宣告什麼原文未說；Bühler 英譯解為〔由法官〕告誡證人公平對待雙方。後果見下一段第九、十條。",
     "mukhya 字面為「主要者、首要者」；譯作「合格者」是依 Bühler 英譯 possessed of good qualities 的意譯。"
    ],
    "stances": [
@@ -1346,6 +1408,10 @@
     {
      "concept": "speech.false_witness",
      "stance": "prohibit"
+    },
+    {
+     "concept": "justice.courts",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1371,9 +1437,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：加 speech.false_witness（第八至九條對不實證言的處罰與地獄之報）；known_issues 註明 mukhya 的譯法依英譯。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「經雙方〔告誡〕」改為不指定施行者的程序描述，known_issues 補字面與英譯讀法。"
     }
    }
   },
@@ -1429,6 +1495,10 @@
     {
      "concept": "justice.punishment",
      "stance": "require"
+    },
+    {
+     "concept": "speech.false_witness",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1533,6 +1603,10 @@
     {
      "concept": "self.exemplar",
      "stance": "require"
+    },
+    {
+     "concept": "social.custom",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1611,6 +1685,10 @@
    "stances": [
     {
      "concept": "meta.moral_knowledge",
+     "stance": "recommend"
+    },
+    {
+     "concept": "knowledge.learning",
      "stance": "recommend"
     }
    ],
@@ -1691,11 +1769,15 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "本條的 kāmakṛte（故意所為）呼應第十一條的 viduṣaḥ（明知者），可能是對該條故意取物處罰的限制（見 clm.apastamba.2.28.01-13.g）；但本條所取為食物（bhojana），與第十條列舉的物品不完全相同，故另立一筆，兩者的關係不確定。"
+    "本條緊接第十一條，kāmakṛte（故意所為）呼應其 viduṣaḥ（明知者），是對故意取物處罰的豁免，已列入 clm.apastamba.2.28.01-13.g 的例外；因 bhojana（食物）不限於第十條列舉的物品，仍另立本筆。"
    ],
    "stances": [
     {
      "concept": "justice.punishment",
+     "stance": "exempt"
+    },
+    {
+     "concept": "property.theft",
      "stance": "exempt"
     }
    ],
@@ -1722,9 +1804,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：known_issues 改為說明本條與前兩條取物處罰的關係不確定，並與 g 互指。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：known_issues 改為說明本條即 g 的例外，因食物範圍較廣而保留獨立一筆。"
     }
    }
   },
@@ -1757,18 +1839,12 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "婦女與首陀羅",
+    "addressees_zh": null,
     "conditions_zh": null,
     "support": {
-     "status": "explicit",
+     "status": "undetermined",
      "layer": "primary_text",
-     "evidence": [
-      {
-       "segment_id": "apastamba.2.29.09-15",
-       "role": "original",
-       "quote": "sā niṣṭhā yā vidyā strīṣu śūdreṣu ca /"
-      }
-     ]
+     "evidence": []
     }
    },
    "exceptions": [],
@@ -1777,7 +1853,8 @@
    "alternatives": [],
    "known_issues_zh": [
     "此為對知識地位的評價，不由此推論各種姓或性別的一般地位。",
-    "原文只說「那是完成（niṣṭhā）」，沒有與其他知識比較高下；「一切學習」是 Bühler 英譯括號內的補足。"
+    "原文只說「那是完成（niṣṭhā）」，沒有與其他知識比較高下；「一切學習」是 Bühler 英譯括號內的補足。",
+    "婦女與首陀羅是本句所談知識的所在群體，不是被要求行事的對象，故 scope 與 population 留空。"
    ],
    "stances": [
     {
@@ -1786,11 +1863,8 @@
     }
    ],
    "population": {
-    "tags": [
-     "women",
-     "shudras"
-    ],
-    "zh": "婦女與首陀羅（strīṣu śūdreṣu）"
+    "tags": [],
+    "zh": null
    },
    "strength": {
     "level": "unspecified",
@@ -1811,9 +1885,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原文未比較高下，claim_type 由 value_ranking 改為 other、立場由 rank 改為 define；原則中的「一切學習」改以〔〕標出補足。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：婦女與首陀羅為談論對象而非適用對象，scope.addressees 與 population 清空；立場留待逐概念分析。"
     }
    }
   },
@@ -1904,5 +1978,5 @@
   }
  ],
  "notes_zh": "僅依本批梵文；省略成分以〔〕補足，歧義列於各主張。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

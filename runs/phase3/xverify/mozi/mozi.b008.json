@@ -1,0 +1,104 @@
+{
+  "batch_id": "mozi.b008",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/mozi/mozi.b008.json",
+  "summary_zh": "逐筆核對13筆主張並檢查7段原文，尚賢、擇能、慎刑、助人、分財、教人及賞罰失當的主要規範內容均已涵蓋，篩選無誤，未見漏掉獨立主張。發現1筆重大問題：「勸以教人」的有爭議讀法被固定為教學方式並標為直接明示；另有3筆輕微問題，涉及共同條件的保留、古語轉述及理由與後果的分類。",
+  "claims": [
+    {
+      "claim_id": "clm.mozi.10.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.04.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].statement_zh",
+          "severity": "minor",
+          "problem_zh": "轉述為「以尚賢（擇人）便能及於」略去了同句的共同條件「敬爲刑」。原文先說「能擇人而敬爲刑，堯舜禹湯文武之道可及也」，下句雖以尚賢總結，仍不宜用「便能」把擇人單獨寫成充分條件；support.note_zh 提到共同條件，但後果正文沒有保留。",
+          "suggestion_zh": "後果正文改為「能擇人並慎重施刑，便可及於堯舜禹湯文武之道」，另在註記保留作者以尚賢總結的說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mozi.10.04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.05.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh; principle.support.status; interpretation_status",
+          "severity": "major",
+          "problem_zh": "原文「有力者疾以助人，有財者勉以分人，有道者勸以教人」以平行句列出為賢之道；「勸」可讀為有道者勉力於教人。現文固定轉述成「以勸勉的方式教導他人」，將教導者的勉力讀成教學方式。known_issues_zh 已承認不同讀法，卻仍標 explicit 與 direct_textual_claim，會使讀者誤認原文直接指定了教學方法。",
+          "suggestion_zh": "不依譯文決定「勸」的意思。可用「有道者應勉力教導他人」並標 interpretive／reasonable_interpretation，說明平行句的讀法；若保留教學方式的讀法，須標 contested 並列出勉力教人的替代讀法。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mozi.10.05.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.06.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「其所賞者已無故矣」在「賞不當賢，罰不當暴」的語境，是受賞者沒有相應的功德或受賞依據；轉述為「使無故者受賞」保留了古語歧義，現代中文容易讀成沒有事故或無緣無故的人，未清楚交代賞罰失當的意思。",
+          "suggestion_zh": "將「使無故者受賞」改為「使沒有相應功德者受賞」或「賞賜沒有相應依據、受罰者並無罪」。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mozi.10.07.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "本筆原則是「不可不察」尚賢之說，後果卻是先王實際「得此推而上之」所帶來的天下和、庶民阜。後果正文保留先王及推舉的主語，沒有捏造史事，但 direction=if_followed 容易將考察學說與施行尚賢混為同一行為；這段史例對考察學說的勸勉主要起論證理由的作用。",
+          "suggestion_zh": "把這段移入 justifications，標為 exemplar 或 appeal_to_consequence，說明先王推舉賢者的成效支持考察尚賢之說；避免把實施尚賢的效果直接標作考察學說的後果。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mozi.10.05.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mozi.10.07.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

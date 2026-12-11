@@ -205,7 +205,7 @@
    ],
    "scope": {
     "addressees_zh": "欲以義名立於天下、以德來諸侯者",
-    "conditions_zh": "諸侯受不義、攻擊，或城郭、物資不足時",
+    "conditions_zh": "大國行不義、大國攻小國，或小國城郭不全、布粟乏絕、幣帛不足時",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -265,9 +265,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「小國之君說」與「天下之服可立而待」分列，後者標為解讀並註明其前提是義名與德。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：範圍條件改依原文逐項寫（大國之不義、大國攻小國、小國城郭與物資不足），不再寫成「諸侯受不義」；各項仍合為「先利天下諸侯」一筆。"
     }
    }
   },
@@ -434,12 +434,8 @@
    ],
    "stances": [
     {
-     "concept": "war.peacemaking",
-     "stance": "recommend"
-    },
-    {
-     "concept": "governance.benevolent_rule",
-     "stance": "recommend"
+     "concept": "war.just_cause",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -464,12 +460,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b019",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": "修訂：以止戰與治國對應立場，並收存不宜獨立立說的同段疑文。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 war.just_cause discourage（以治國代替攻伐，直接談攻伐）；刪去沒有字面依據的 war.peacemaking 與 governance.benevolent_rule。"
     }
    }
   },
@@ -877,7 +873,7 @@
    "justifications": [
     {
      "kind": "utility",
-     "statement_zh": "衣裳為禦寒暑，宮室為禦風寒暑雨，兵器為禦寇亂盜賊，舟車為通四方之利。",
+     "statement_zh": "衣裳為禦寒暑，宮室為禦風寒暑雨，兵器為禦寇亂盜賊（有寇亂盜賊時，有甲盾五兵者勝，無者不勝，所以聖人製作甲盾五兵），舟車為通四方之利。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -895,7 +891,7 @@
        {
         "segment_id": "mozi.20.02",
         "role": "original",
-        "quote": "其爲甲盾五兵何以爲？以圉寇亂盜賊"
+        "quote": "其爲甲盾五兵何以爲？以圉寇亂盜賊，若有寇亂盜賊，有甲盾五兵者勝，無者不勝，是故聖人作爲甲盾五兵。"
        },
        {
         "segment_id": "mozi.20.02",
@@ -950,6 +946,10 @@
     {
      "concept": "property.wealth_use",
      "stance": "require"
+    },
+    {
+     "concept": "life.self_defense",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -972,12 +972,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b019",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-28",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：兵器一項的理由補入「有甲盾五兵者勝，無者不勝」，只限於甲盾五兵與寇亂盜賊的情境；它說明為何製作兵器，歸在理由而非本原則的後果。"
     }
    }
   },
@@ -1051,6 +1051,14 @@
    "stances": [
     {
      "concept": "property.wealth_use",
+     "stance": "recommend"
+    },
+    {
+     "concept": "mind.temperance",
+     "stance": "recommend"
+    },
+    {
+     "concept": "governance.ruler_virtue",
      "stance": "recommend"
     }
    ],
@@ -1487,6 +1495,10 @@
     {
      "concept": "governance.benevolent_rule",
      "stance": "recommend"
+    },
+    {
+     "concept": "self.exemplar",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -1601,6 +1613,10 @@
    "stances": [
     {
      "concept": "governance.benevolent_rule",
+     "stance": "praise"
+    },
+    {
+     "concept": "governance.ruler_virtue",
      "stance": "praise"
     }
    ],
@@ -1885,6 +1901,14 @@
     },
     {
      "concept": "property.wealth_use",
+     "stance": "require"
+    },
+    {
+     "concept": "health.body_care",
+     "stance": "require"
+    },
+    {
+     "concept": "mind.temperance",
      "stance": "require"
     }
    ],
@@ -2232,6 +2256,14 @@
    "stances": [
     {
      "concept": "property.wealth_use",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.purity",
+     "stance": "require"
+    },
+    {
+     "concept": "sexuality.modesty",
      "stance": "require"
     }
    ],
@@ -2642,5 +2674,5 @@
   }
  ],
  "notes_zh": "",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

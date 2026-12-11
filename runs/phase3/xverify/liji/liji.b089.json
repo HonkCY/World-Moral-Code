@@ -1,0 +1,99 @@
+{
+  "batch_id": "liji.b089",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/liji/liji.b089.json",
+  "summary_zh": "現有十筆主張大體忠實，未發現主張本身的重大誤述；三筆有對話範圍、解讀標記或小幅內容遺漏。19.059 對武樂坐式及聲音的辨正具有特定樂舞合宜性的規範內容，全部篩為 no 造成兩項漏抽；應與 19.066 所保留的武樂合宜性評價採一致標準。",
+  "claims": [
+    {
+      "claim_id": "clm.liji.19.065.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.19.065.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.19.066.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh",
+          "severity": "minor",
+          "problem_zh": "本筆已在 known_issues_zh 說明這是孔子回答賓牟賈的特定問答，但 scope.addressees_zh 仍為 null。19.060「敢問遲之遲而又久，何也？」交代了問者；依抽取規範，對話答語應保留問者。",
+          "suggestion_zh": "將對話受答者記為賓牟賈，並引用 19.060 的問句；保留僅評價特定武樂表演的範圍。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.19.067.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.19.067.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[2].support.status",
+          "severity": "minor",
+          "problem_zh": "上一後果「久則〔如〕天，天則〔如〕神」已把比況讀法標為 interpretive，本項沿用同一「〔如〕天」「〔如〕神」讀法，卻標為 explicit。原文「天則不言而信，神則不怒而威」本身未補出比況詞；known_issues_zh 也承認這是一種讀法。",
+          "suggestion_zh": "將本項 support.status 改為 interpretive，與前項及已註明的比況讀法一致；原文引文可保留。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.19.068.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.19.069.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.19.070.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.liji.19.071.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle",
+          "severity": "minor",
+          "problem_zh": "071.a、071.b 分別保留禮之報與樂之反，卻都未保留結句「禮之報，樂之反，其義一也」所說二者意義相通的關係。分拆後，讀者看不到本段的共同結論。",
+          "suggestion_zh": "在本筆及 071.b 的說明或關聯中補入「禮之報與樂之反，其義相同」，引用結句；不必把同一結論重複另立兩筆主張，也不必臆補其共同意義的細節。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.liji.19.071.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "liji.19.059",
+      "what_zh": "賓牟賈否認所問「致右憲左」的坐式是《武》原有坐式，文本以此辨正特定樂舞的合宜形式。可保留為特定表演的糾正性評價，勿改寫成一切樂舞的普遍禁令；「致右憲左」具體動作若無把握宜保留原詞。",
+      "quote": "「武坐，致右憲左，何也？」對曰：「非武坐也。」"
+    },
+    {
+      "segment_id": "liji.19.059",
+      "what_zh": "賓牟賈否認「聲淫及商」是《武》之音，歸因於有司失傳，孔子表示認同。這是對特定武樂聲音及其傳承失誤的糾正性評價；「武王之志荒」只是假設性反證，不可另寫成武王實際志荒。",
+      "quote": "「聲淫及商，何也？」對曰：「非武音也。」子曰：「若非武音，則何音也？」對曰：「有司失其傳也。若非有司失其傳，則武王之志荒矣。」子曰：「唯。丘之聞諸萇弘，亦若吾子之言是也。」"
+    }
+  ],
+  "screening": [
+    {
+      "segment_id": "liji.19.059",
+      "severity": "major",
+      "problem_zh": "將全段標 no，理由是特定樂舞的歷史辨正而非倫理規範，範圍過窄。抽取規範包含禮儀規則及合宜性評價；「非武坐也」「非武音也」是對表演形式的否定與糾正，且孔子認同聲音失傳的判斷。既已抽出 19.066「武之遲久，不亦宜乎」對同一樂舞的合宜性評價，此處不應全部排除。建議改 partial，保留辨正內容的特定對象及對話歸屬。"
+    }
+  ]
+}

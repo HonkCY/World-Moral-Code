@@ -24,7 +24,7 @@
     var ul = h("ul");
     list.slice(0, 6).forEach(function (x) {
       var r = x[0], lab = (META.stances[x[1]] || [x[1]])[0];
-      ul.appendChild(h("li", h("span.b.st.P-" + pol(x[1]), lab), h("a", { href: WMC.root + "claim/" + r[0] + ".html", text: r[2] })));
+      ul.appendChild(h("li", h("span.b.st.P-" + pol(x[1]), lab), h("a", { href: WMC.claimHref(r[0]), text: r[2] })));
     });
     if (list.length > 6) ul.appendChild(h("li.small", h("a", { href: WMC.root + "concept/" + con + ".html", text: "另 " + (list.length - 6) + " 筆 →" })));
     return h("div.cmp-cell", ul);

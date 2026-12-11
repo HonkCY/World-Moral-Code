@@ -118,7 +118,7 @@ def _restates(a: str, b: str) -> bool:
     return o / len(big_a) >= 0.8 and o / max(len(big_b), 1) >= 0.6
 
 
-MAX_STANCES = 3
+MAX_STANCES = 4  # 3 in the extract guide; one more secondary concept allowed by the 2026-12-11 tag-completion pass
 
 
 def check_batch(doc: dict, batch_file: dict | None = None, strict: bool = True) -> tuple[list[str], list[str], dict]:

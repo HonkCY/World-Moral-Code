@@ -197,7 +197,7 @@
     "narrative",
     "dialogue"
    ],
-   "note_zh": "飢荒與刺殺威脅為主；以利沙對刺殺者的貶稱含譴責。"
+   "note_zh": "飢荒與王派人取以利沙首級的敘事；以利沙稱王為「殺人者之子」並囑長老關門，是貶稱與當次防備，不足以立為規範評價，未抽主張。"
   },
   {
    "segment_id": "2-kings.07.01-02",
@@ -783,6 +783,10 @@
     {
      "concept": "property.debt",
      "stance": "recommend"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -886,6 +890,10 @@
    "stances": [
     {
      "concept": "generosity.hospitality",
+     "stance": "recommend"
+    },
+    {
+     "concept": "generosity.supporting_religious",
      "stance": "recommend"
     }
    ],
@@ -995,6 +1003,10 @@
     {
      "concept": "relationships.compassion",
      "stance": "recommend"
+    },
+    {
+     "concept": "life.harm_injury",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1269,28 +1281,7 @@
      ]
     }
    },
-   "exceptions": [
-    {
-     "statement_zh": "〔乃縵自己提出的保留，未獲明確許可〕：主人進臨門（רמון）廟屈身敬拜、倚靠他的手時，他也隨著屈身，求耶和華在這事上赦免他；以利沙只回答「平安地去」。",
-     "support": {
-      "status": "interpretive",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "2-kings.05.08-19",
-        "role": "original",
-        "quote": "לַדָּבָ֣ר הַזֶּ֔ה יִסְלַ֥ח יְהוָ֖ה לְעַבְדֶּ֑ךָ בְּב֣וֹא אֲדֹנִ֣י בֵית־רִמּוֹן֩ לְהִשְׁתַּחֲוֺ֨ת שָׁ֜מָּה"
-       },
-       {
-        "segment_id": "2-kings.05.08-19",
-        "role": "original",
-        "quote": "וַיֹּ֥אמֶר ל֖וֹ לֵ֣ךְ לְשָׁל֑וֹם"
-       }
-      ],
-      "note_zh": "乃縵求赦免，表示他自己也視此為需要赦免的事；文本沒有給出對承諾的豁免。"
-     }
-    }
-   ],
+   "exceptions": [],
    "assumptions": [
     {
      "kind": "theological",
@@ -1311,12 +1302,20 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "乃縵自己請求在臨門（רמון）廟屈身時得赦免；以利沙答「平安地去」是否許可，文本未明說。"
+    "乃縵接著（5:18）請求耶和華赦免他陪主人進臨門（רמון）廟時隨著屈身；那是屈身而非獻祭，不是本承諾的例外。以利沙只答「平安地去」，是否許可，文本未明說。"
    ],
    "stances": [
     {
      "concept": "worship.one_god",
      "stance": "require"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "worship.idolatry",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1342,9 +1341,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：移除 worship.sacrifice（文本限定獻祭對象，不是要求獻祭）；臨門廟屈身明標為乃縵自提、未獲明確許可的保留。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：臨門廟屈身不是獻祭承諾的同一行為，也未獲豁免，自 exceptions 移到 known_issues。"
     }
    }
   },
@@ -1433,6 +1432,10 @@
     },
     {
      "concept": "speech.lying",
+     "stance": "condemn"
+    },
+    {
+     "concept": "property.fraud",
      "stance": "condemn"
     }
    ],
@@ -1645,6 +1648,14 @@
     },
     {
      "concept": "relationships.enemies",
+     "stance": "require"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "generosity.giving",
      "stance": "require"
     }
    ],
@@ -1943,6 +1954,10 @@
     },
     {
      "concept": "life.cruelty",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "condemn"
     }
    ],
@@ -2248,6 +2263,10 @@
     {
      "concept": "justice.punishment",
      "stance": "require"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2399,12 +2418,10 @@
      ]
     }
    },
-   "justifications": [],
-   "claimed_consequences": [
+   "justifications": [
     {
-     "outcome_type": "divine_punishment",
-     "direction": "unspecified",
-     "statement_zh": "耶和華宣告要在這塊田地上報應；耶戶用這話解釋把約蘭屍體拋在拿伯田地的命令。",
+     "kind": "divine_command",
+     "statement_zh": "耶戶援引耶和華的宣告「我必在這塊田地上報應你」，說拋屍是照耶和華的話。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -2412,12 +2429,18 @@
        {
         "segment_id": "2-kings.09.21-28",
         "role": "original",
-        "quote": "וְשִׁלַּמְתִּ֥י לְךָ֛ בַּחֶלְקָ֥ה הַזֹּ֖את נְאֻם־יְהוָ֑ה וְעַתָּ֗ה שָׂ֧א הַשְׁלִכֵ֛הוּ בַּחֶלְקָ֖ה כִּדְבַ֥ר יְהוָֽה׃"
+        "quote": "וְשִׁלַּמְתִּ֥י לְךָ֛ בַּחֶלְקָ֥ה הַזֹּ֖את נְאֻם־יְהוָ֑ה"
+       },
+       {
+        "segment_id": "2-kings.09.21-28",
+        "role": "original",
+        "quote": "כִּדְבַ֥ר יְהוָֽה׃"
        }
       ]
      }
     }
    ],
+   "claimed_consequences": [],
    "scope": {
     "addressees_zh": "必甲（בדקר）",
     "conditions_zh": null,
@@ -2449,6 +2472,10 @@
     {
      "concept": "justice.punishment",
      "stance": "require"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -2471,12 +2498,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-kings.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：此為對亞哈家的報應宣告，非違反規則的一般後果。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：報應宣告是耶戶為拋屍命令援引的依據，不是遵行命令的後果，移到 justifications。"
     }
    }
   },
@@ -2486,7 +2513,7 @@
     "2-kings.09.29-37"
    ],
    "claim_type": "recommendation",
-   "title_zh": "王女即使受咒也當埋葬",
+   "title_zh": "耶戶吩咐埋葬耶洗別",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
@@ -2556,6 +2583,10 @@
     {
      "concept": "death.funeral",
      "stance": "recommend"
+    },
+    {
+     "concept": "relationships.respect",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2578,12 +2609,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-kings.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：這是對耶洗別遺體的個案吩咐，不作普遍義務。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：標題改為個案表述。"
     }
    }
   },
@@ -2600,24 +2631,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "以利沙吩咐先知門徒不要派人去尋找他們的主人〔以利亞〕。",
-    "support": {
-     "status": "explicit",
-     "layer": "primary_text",
-     "evidence": [
-      {
-       "segment_id": "2-kings.02.11-22",
-       "role": "original",
-       "quote": "וַיֹּ֖אמֶר לֹ֥א תִשְׁלָֽחוּ׃"
-      }
-     ]
-    }
-   },
-   "justifications": [],
-   "claimed_consequences": [],
-   "scope": {
-    "addressees_zh": "耶利哥的先知門徒",
-    "conditions_zh": "他們提議派五十名勇士尋找被耶和華的靈帶走的主人時",
+    "statement_zh": "先知門徒提議派人去尋找以利亞〔他們對以利沙稱「你的主人」〕，以利沙說：不要派人去。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -2630,7 +2644,24 @@
       {
        "segment_id": "2-kings.02.11-22",
        "role": "original",
-       "quote": "וַיֹּ֖אמֶר לֹ֥א תִשְׁלָֽחוּ׃"
+       "quote": "וַיֹּ֖אמֶר לֹ֥א תִשְׁלָֽחוּ׃"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "耶利哥的先知門徒",
+    "conditions_zh": "門徒猜想耶和華的靈也許把以利亞提去、丟在某座山或某個谷裡，提議派五十名壯士去尋找時",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-kings.02.11-22",
+       "role": "original",
+       "quote": "יֵ֣לְכוּ נָא֮ וִיבַקְשׁ֣וּ אֶת־אֲדֹנֶיךָ֒ פֶּן־נְשָׂאוֹ֙ ר֣וּחַ יְהוָ֔ה וַיַּשְׁלִכֵ֨הוּ֙ בְּאַחַ֣ד הֶהָרִ֔ים"
       }
      ]
     }
@@ -2676,12 +2707,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-kings.b001",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂新增：補入以利沙對尋找以利亞的個案勸阻。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「你的主人」是門徒對以利沙說的；被靈帶走只是門徒的猜想，條件改為保留猜想語氣。"
     }
    }
   },
@@ -2691,16 +2722,16 @@
     "2-kings.03.13-20"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "擊敗摩押後毀壞其資源",
+   "title_zh": "神諭：毀壞摩押城邑與資源",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "耶和華命三王擊打摩押每座堅城和美城，砍倒每棵好樹，堵塞所有水泉，並用石頭毀壞一切好田地。",
+    "statement_zh": "以利沙傳達的耶和華神諭說：你們要擊打〔摩押〕每座堅城和美城，砍倒每棵好樹，堵塞所有水泉，用石頭毀壞一切好田地。這幾個動詞也可讀作預告（「你們將擊打……」）。",
     "support": {
-     "status": "explicit",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2708,7 +2739,8 @@
        "role": "original",
        "quote": "וְהִכִּיתֶ֞ם כָּל־עִ֤יר מִבְצָר֙ וְכָל־עִ֣יר מִבְח֔וֹר וְכָל־עֵ֥ץ טוֹב֙ תַּפִּ֔ילוּ וְכָל־מַעְיְנֵי־מַ֖יִם תִּסְתֹּ֑מוּ וְכֹל֙ הַחֶלְקָ֣ה הַטּוֹבָ֔ה תַּכְאִ֖בוּ בָּאֲבָנִֽים׃"
       }
-     ]
+     ],
+     "note_zh": "3:19 的動詞接在 3:17–18 得水、摩押交在手中的預告之後，可讀作命令，也可讀作戰事預告；與 3:16 明確指示挖溝的 עשה 不同。"
     }
    },
    "justifications": [],
@@ -2730,15 +2762,24 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
+    "另一種合理讀法：3:19 只是預告三王將如何得勝，並非要求這樣作戰；依此讀法本段沒有行為義務。本筆依命令讀法記錄，類型與立場都以此為前提。",
     "此為對摩押的特定戰事神諭，未推作一般戰爭規則。",
-    "神諭要求砍樹、堵泉、毀田；文本沒有評價對自然資源的破壞，故不標 nature.environment。war.conduct 的 require 指這道神諭所要求的作戰方式，不是戰爭中的限制。"
+    "文本沒有評價對自然資源的破壞，故不標 nature.environment。war.conduct 的 require 指（命令讀法下）神諭要求的作戰方式，不是戰爭中的限制。"
    ],
    "stances": [
     {
      "concept": "war.conduct",
+     "stance": "require"
+    },
+    {
+     "concept": "nature.plants",
+     "stance": "require"
+    },
+    {
+     "concept": "nature.environment",
      "stance": "require"
     }
    ],
@@ -2767,9 +2808,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：移除方向錯誤的 nature.environment condemn。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：3:19 可讀作命令或預告，改標 contested，原則句不再直書「耶和華命」。"
     }
    }
   },
@@ -2912,5 +2953,5 @@
   }
  ],
  "notes_zh": "僅據本批希伯來原文；個別勸告、誓言與神諭保留其敘事情境，不推成普遍規則。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

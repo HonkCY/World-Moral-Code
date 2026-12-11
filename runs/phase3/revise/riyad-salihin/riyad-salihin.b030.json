@@ -183,6 +183,10 @@
     {
      "concept": "property.wealth_use",
      "stance": "recommend"
+    },
+    {
+     "concept": "self.mean",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -636,6 +640,10 @@
     {
      "concept": "generosity.giving",
      "stance": "rank"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "rank"
     }
    ],
    "population": {
@@ -879,15 +887,16 @@
     "addressees_zh": null,
     "conditions_zh": "施予時〔依同句施捨語境〕。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "riyad.057.p01",
        "role": "original",
-       "quote": "وابدأ بمن تعول"
+       "quote": "اليد العليا خير من اليد السفلى، وابدأ بمن تعول، وخير الصدقة عن ظهر غنى"
       }
-     ]
+     ],
+     "note_zh": "「施予時」是依同句前後談施予之手與施捨的語境補足；「وابدأ بمن تعول」本身只說「先從你供養的人開始」。"
     }
    },
    "exceptions": [],
@@ -898,6 +907,10 @@
    "stances": [
     {
      "concept": "proposed:供養對象的優先",
+     "stance": "recommend"
+    },
+    {
+     "concept": "generosity.giving",
      "stance": "recommend"
     }
    ],
@@ -931,12 +944,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b030",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：scope 的「施予時」是語境補足，證據狀態由 explicit 改為 interpretive，並改引同句的施捨語境。"
     }
    }
   },
@@ -1088,6 +1101,10 @@
     {
      "concept": "proposed:克制向人求取",
      "stance": "recommend"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1558,6 +1575,10 @@
     {
      "concept": "proposed:克制向人求取",
      "stance": "prohibit"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1748,6 +1769,10 @@
     {
      "concept": "generosity.giving",
      "stance": "rank"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "rank"
     }
    ],
    "population": {
@@ -1835,6 +1860,10 @@
    "stances": [
     {
      "concept": "property.wealth_acquisition",
+     "stance": "condemn"
+    },
+    {
+     "concept": "mind.greed",
      "stance": "condemn"
     }
    ],
@@ -2048,6 +2077,10 @@
     {
      "concept": "worship.devotion",
      "stance": "recommend"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2146,6 +2179,10 @@
     {
      "concept": "proposed:克制向人求取",
      "stance": "recommend"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2237,7 +2274,7 @@
    },
    "exceptions": [
     {
-     "statement_zh": "承擔一筆負擔（ḥamāla）者可求取，直到取得所需款項，然後停止。",
+     "statement_zh": "承擔 ḥamāla 者〔段末瑙威的詞義說明：為調停爭鬥的雙方而自己承擔的款項〕可求取，直到取得該款項，然後停止。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -2247,7 +2284,8 @@
         "role": "original",
         "quote": "رجل تحمل حمالة، فحلت له المسألة حتى يصيبها، ثم يمسك."
        }
-      ]
+      ],
+      "note_zh": "聖訓原句只說「تحمل حمالة」；〔〕內的詞義出自同段末瑙威的說明「فيصلح إنسان بينهم على مال يتحمله ويلتزمه على نفسه」，不是聖訓原句。"
      }
     },
     {
@@ -2283,7 +2321,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "ḥamāla 的調停負擔背景由瑙威於同條後文訓釋；本筆不把訓釋另立為規範。"
+    "ḥamāla 不是泛指任何財務負擔：瑙威於同條後文訓釋為「أن يقع قتال ونحوه بين فريقين، فيصلح إنسان بينهم على مال يتحمله ويلتزمه على نفسه」（兩方爭鬥，有人為調停而自己承擔的款項）；本筆不把訓釋另立為規範。"
    ],
    "stances": [
     {
@@ -2316,9 +2354,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：strong 的依據是原文自己的用語「لا تحل」與「سحت」，補為 native_label。"
+     "notes_zh": "修訂：第一項例外的「承擔一筆負擔」過泛，改為保留 ḥamāla 並以〔〕註明瑙威的詞義說明（調停而承擔的款項），區分聖訓原句與詞義說明。"
     }
    }
   },
@@ -2457,6 +2495,18 @@
     {
      "concept": "property.wealth_acquisition",
      "stance": "permit"
+    },
+    {
+     "concept": "generosity.giving",
+     "stance": "permit"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "permit"
+    },
+    {
+     "concept": "mind.greed",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2522,7 +2572,7 @@
     "addressees_zh": "歐麥爾（ʿUmar）。",
     "conditions_zh": "前句條件以外的財物〔「其餘」所指範圍有兩種讀法，見 known_issues_zh〕。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2530,7 +2580,8 @@
        "role": "original",
        "quote": "وما لا، فلا تتبعه نفسك"
       }
-     ]
+     ],
+     "note_zh": "「وما لا」所指範圍有兩種合理讀法（見 known_issues_zh），故範圍標為 contested；原則只寫「其餘」，不偏向任一讀。"
     }
    },
    "exceptions": [],
@@ -2571,9 +2622,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：原先只採「未到來」一讀；原則改為涵蓋兩讀的「其餘」，兩讀寫進 known_issues_zh（原則不偏向任一讀，故維持 reasonable_interpretation）。"
+     "notes_zh": "修訂：歧義所在的 scope 證據狀態改為 contested，使結構化欄位呈現兩讀；原則轉述不偏向任一讀，interpretation_status 維持 reasonable_interpretation。"
     }
    }
   },
@@ -2609,7 +2660,7 @@
     "addressees_zh": null,
     "conditions_zh": "禮拜完成後〔所引經文出自〈聚禮章〉（al-Jumuʿa），指週五聚禮；依章名的整理者補充〕。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2618,7 +2669,7 @@
        "quote": "{فإذا قضيت الصلاة فانتشروا في الأرض وابتغوا من فضل الله} [الجمعة:10]"
       }
      ],
-     "note_zh": "「禮拜完成後」見原文；〔〕內的週五聚禮是整理者依章名補充。"
+     "note_zh": "「禮拜完成後」見原文（原則已以 explicit 引出）；〔〕內的週五聚禮是整理者依所引章名「الجمعة」補充，引文本身沒有寫出週五，故整體標為 interpretive。"
     }
    },
    "exceptions": [],
@@ -2659,9 +2710,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：條件補上〈聚禮章〉語境，標為整理者補充。"
+     "notes_zh": "修訂：scope 含整理者依章名補出的週五聚禮，證據狀態由 explicit 改為 interpretive。"
     }
    }
   },
@@ -2735,6 +2786,10 @@
    "stances": [
     {
      "concept": "work.livelihood",
+     "stance": "rank"
+    },
+    {
+     "concept": "property.wealth_acquisition",
      "stance": "rank"
     }
    ],
@@ -2833,6 +2888,10 @@
    "stances": [
     {
      "concept": "work.livelihood",
+     "stance": "rank"
+    },
+    {
+     "concept": "property.wealth_acquisition",
      "stance": "rank"
     }
    ],
@@ -2955,5 +3014,5 @@
   }
  ],
  "notes_zh": "依阿拉伯原文抽取；同段重複教導合併，個人盟誓保留其特定對象。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

@@ -5,6 +5,16 @@
   var doc = document, root = doc.documentElement;
   var WMC = window.WMC = window.WMC || {};
   WMC.root = (doc.body && doc.body.getAttribute("data-root")) || "";
+  /* claim links: one HTML file per claim, or (static hosting with a size limit) claim.html?id= + gzip shards */
+  WMC.claimShards = +((doc.body && doc.body.getAttribute("data-claim-shards")) || 0);
+  WMC.claimHref = function (id) {
+    return WMC.root + (WMC.claimShards ? "claim.html?id=" + encodeURIComponent(id) : "claim/" + id + ".html");
+  };
+  WMC.claimShard = function (id) {   /* FNV-1a over UTF-8, same as cekb/site3.py claim_shard() */
+    var b = new TextEncoder().encode(id), h = 0x811c9dc5;
+    for (var i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+    return h % WMC.claimShards;
+  };
 
   /* ------------------------------------------------------------ storage */
   WMC.store = {

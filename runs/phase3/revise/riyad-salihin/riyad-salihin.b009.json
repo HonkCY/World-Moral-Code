@@ -277,6 +277,10 @@
     {
      "concept": "worship.prayer",
      "stance": "require"
+    },
+    {
+     "concept": "worship.divine_name",
+     "stance": "require"
     }
    ],
    "population": {
@@ -599,17 +603,18 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "敵視真主的一位盟友（walī）者，將受到真主宣戰的警告。",
+    "statement_zh": "〔不可〕敵視真主的盟友（walī）。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "riyad.011.p01",
        "role": "original",
-       "quote": "من عادى لي وليا. فقد آذنته بالحرب."
+       "quote": "من عادى لي وليا"
       }
-     ]
+     ],
+     "note_zh": "原文是條件句式的警告，沒有禁令句；宣戰的警告列在後果。"
     }
    },
    "justifications": [],
@@ -642,7 +647,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [],
    "stances": [
@@ -681,12 +686,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b009",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則與後果原本引同一句、內容重複；原則只留被譴責的行為，宣戰留作後果。"
     }
    }
   },
@@ -1118,6 +1123,10 @@
     {
      "concept": "relationships.gratitude",
      "stance": "praise"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1298,6 +1307,10 @@
    "stances": [
     {
      "concept": "proposed:積極追求有益之事",
+     "stance": "recommend"
+    },
+    {
+     "concept": "self.diligence",
      "stance": "recommend"
     }
    ],
@@ -1645,7 +1658,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "本則另有「包圍」的異文；不將厭難之事擴寫為文本未列的修行或痛苦。"
+    "本則另有「包圍」的異文；不將厭難之事擴寫為文本未列的修行或痛苦。",
+    "編者瑙威在聖訓後說明：人與樂園（或火獄）之間隔著這道屏障，做了它所指的事就進入其中（أي: بينه وبينها هذا الحجاب، فإذا فعله دخلها）。這是編者按語，不列為聖訓原句的後果。"
    ],
    "stances": [
     {
@@ -1683,12 +1697,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b009",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：在 known_issues_zh 補記瑙威對屏障的按語（與 q 一致），不另立主張。"
     }
    }
   },
@@ -2036,6 +2050,14 @@
     {
      "concept": "worship.vows",
      "stance": "praise"
+    },
+    {
+     "concept": "speech.promises",
+     "stance": "praise"
+    },
+    {
+     "concept": "courage.martyrdom",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -2123,6 +2145,14 @@
    "stances": [
     {
      "concept": "proposed:譏貶施捨者",
+     "stance": "condemn"
+    },
+    {
+     "concept": "relationships.judging",
+     "stance": "condemn"
+    },
+    {
+     "concept": "relationships.respect",
      "stance": "condemn"
     }
    ],
@@ -2428,7 +2458,8 @@
    },
    "justifications": [
     {
-     "statement_zh": "除了真主供食、賜衣的人，其餘都飢餓、赤裸。",
+     "kind": "other",
+     "statement_zh": "除了真主供食的人，〔僕人〕都是飢餓的。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -2437,20 +2468,31 @@
         "segment_id": "riyad.011.p02",
         "role": "original",
         "quote": "يا عبادي كلكم جائع إلا من أطعمته"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "kind": "other",
+     "statement_zh": "除了真主賜衣的人，〔僕人〕都是赤裸的。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
        {
         "segment_id": "riyad.011.p02",
         "role": "original",
         "quote": "يا عبادي كلكم عار إلا من كسوته"
        }
       ]
-     },
-     "kind": "other"
+     }
     }
    ],
    "claimed_consequences": [
     {
-     "statement_zh": "真主將向求食、求衣的僕人供食、賜衣。",
+     "outcome_type": "worldly_benefit",
+     "direction": "if_followed",
+     "statement_zh": "向真主求食的，真主將供給食物。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -2459,16 +2501,25 @@
         "segment_id": "riyad.011.p02",
         "role": "original",
         "quote": "فاستطعموني أطعمكم"
-       },
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "worldly_benefit",
+     "direction": "if_followed",
+     "statement_zh": "向真主求衣的，真主將賜給衣服。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
        {
         "segment_id": "riyad.011.p02",
         "role": "original",
         "quote": "فاستكسوني أكسكم"
        }
       ]
-     },
-     "outcome_type": "worldly_benefit",
-     "direction": "if_followed"
+     }
     }
    ],
    "scope": {
@@ -2524,12 +2575,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b009",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：求食、求衣仍合為一筆（同一種向真主祈求生活所需的行為），理由與後果改為逐項配對。"
     }
    }
   },
@@ -2618,6 +2669,10 @@
     {
      "concept": "repair.repentance",
      "stance": "recommend"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2702,6 +2757,10 @@
    "stances": [
     {
      "concept": "relationships.gratitude",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.prayer",
      "stance": "require"
     }
    ],
@@ -3191,6 +3250,10 @@
     {
      "concept": "repair.repentance",
      "stance": "require"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3230,14 +3293,14 @@
     "riyad.011.p01"
    ],
    "claim_type": "ideal_or_exhortation",
-   "title_zh": "最後十夜徹夜奮力敬拜",
+   "title_zh": "「十夜」來到時徹夜奮力敬拜",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "最後十夜（瑙威說明是齋月的最後十夜）一到，先知便徹夜醒著〔敬拜〕、喚醒家人、加倍用力，並束緊腰布（شد المئزر）。",
+    "statement_zh": "「那十〔夜〕」（العشر）一到，先知便徹夜醒著〔敬拜〕、喚醒家人、加倍用力，並束緊腰布（شد المئزر）。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -3246,11 +3309,6 @@
        "segment_id": "riyad.011.p01",
        "role": "original",
        "quote": "كان رسول الله صلى الله عليه وسلم إذا دخل العشر أحيا الليل، وأيقظ أهله، وجد وشد المئزر"
-      },
-      {
-       "segment_id": "riyad.011.p01",
-       "role": "original",
-       "quote": "والمراد: العشر الأواخر من شهر رمضان"
       }
      ],
      "note_zh": "「敬拜」是依「أحيا الليل」（使夜晚有生氣）的慣用義補上；原文只敘述先知的做法。"
@@ -3260,7 +3318,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
-    "conditions_zh": "齋月最後十夜（依瑙威的說明）。",
+    "conditions_zh": "「那十〔夜〕」來到時（إذا دخل العشر）。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -3269,11 +3327,6 @@
        "segment_id": "riyad.011.p01",
        "role": "original",
        "quote": "إذا دخل العشر"
-      },
-      {
-       "segment_id": "riyad.011.p01",
-       "role": "original",
-       "quote": "والمراد: العشر الأواخر من شهر رمضان"
       }
      ]
     }
@@ -3284,6 +3337,7 @@
    "alternatives": [],
    "known_issues_zh": [
     "原文只敘述先知的做法，沒有命令他人照做；這裡依瑙威把它收在「奮力」（المجاهدة）章的編排讀作典範，不推廣成義務。",
+    "聖訓只說「العشر」（那十）；編者瑙威在聖訓後說明指齋月的最後十夜（والمراد: العشر الأواخر من شهر رمضان）。這是編者的按語，不是阿伊莎所傳的原句，所以不列為原則或條件的證據。",
     "「束緊腰布」瑙威列兩說：遠離妻子（كناية عن اعتزال النساء），或捲起衣襬專心敬拜。"
    ],
    "stances": [
@@ -3293,6 +3347,10 @@
     },
     {
      "concept": "self.diligence",
+     "stance": "recommend"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "recommend"
     }
    ],
@@ -3321,9 +3379,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：刪去原則開頭整理者加的「以先知為典範」，典範讀法只留在 known_issues_zh。"
+     "notes_zh": "修訂：瑙威對「十夜」的按語從原則與條件的證據移到 known_issues_zh，原則與條件只依聖訓原句。"
     }
    }
   },
@@ -3357,9 +3415,9 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "每個僕人（كل عبد）",
-    "conditions_zh": "生命末期（依章名；聖訓說的是死時的狀態）。",
+    "conditions_zh": null,
     "support": {
-     "status": "interpretive",
+     "status": "explicit",
      "layer": "primary_text",
      "evidence": [
       {
@@ -3417,9 +3475,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：原則改為聖訓實際所說的內容；勸勉讀法移入 known_issues_zh，刪去與原則重複的後果。"
+     "notes_zh": "修訂：刪去依章名填入的條件「生命末期」；章旨只留在 known_issues_zh。"
     }
    }
   },
@@ -3441,6 +3499,11 @@
      "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "riyad.011.p01",
+       "role": "original",
+       "quote": "فافتتح البقرة"
+      },
       {
        "segment_id": "riyad.011.p01",
        "role": "original",
@@ -3516,7 +3579,7 @@
     "note_zh": null
    },
    "speech_act": {
-    "speaker_zh": "胡宰法（Ḥudhayfa ibn al-Yamān，傳述者）",
+    "speaker_zh": "胡宰法（Ḥudhayfa ibn al-Yamān，傳述者）；第103則的引文為伊本·麥斯歐德（Ibn Masʿūd）所傳",
     "mode": "narrative_example"
    },
    "tradition": "islam",
@@ -3526,16 +3589,16 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b009",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：依第二輪驗證意見補抽第102則的典範敘事，第103則同類，併入本筆。"
+     "notes_zh": "修訂：補引「فافتتح البقرة」支持黃牛章；說話者補列第103則的傳述者伊本·麥斯歐德。"
     }
    }
   }
  ],
  "notes_zh": "依阿拉伯原文抽取；同段重複的同一規範合併。未對純粹敘事作義務性推廣。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

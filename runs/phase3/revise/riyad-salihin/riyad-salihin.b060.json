@@ -570,7 +570,7 @@
    ],
    "stances": [
     {
-     "concept": "speech.promises",
+     "concept": "proposed:背約",
      "stance": "condemn"
     }
    ],
@@ -589,6 +589,14 @@
     "speaker_zh": "穆罕默德（Muḥammad）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "背約",
+     "domain": "speech",
+     "definition_zh": "立下約定或承諾後加以背棄。",
+     "why_zh": "speech.promises 指履行承諾（正面）；原文譴責的是背約行為本身，搭配 condemn 會讀成譴責守諾。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -596,12 +604,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:背約 condemn，避免 speech.promises 加 condemn 被讀成譴責守諾。"
     }
    }
   },
@@ -1169,11 +1177,15 @@
    ],
    "stances": [
     {
-     "concept": "worship.scripture",
+     "concept": "proposed:棄置經典",
      "stance": "condemn"
     },
     {
-     "concept": "worship.prayer",
+     "concept": "proposed:怠忽主命禮拜",
+     "stance": "condemn"
+    },
+    {
+     "concept": "health.sleep",
      "stance": "condemn"
     }
    ],
@@ -1192,6 +1204,20 @@
     "speaker_zh": "夢中兩位同行者（由穆罕默德轉述）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "棄置經典",
+     "domain": "worship",
+     "definition_zh": "領受或學得經典後加以棄置，不誦讀也不依之而行。",
+     "why_zh": "worship.scripture 指誦讀與尊重經典（正面）；原文譴責的是棄置經典，搭配 condemn 方向相反。"
+    },
+    {
+     "label_zh": "怠忽主命禮拜",
+     "domain": "worship",
+     "definition_zh": "因睡眠或怠忽而錯過規定的禮拜。",
+     "why_zh": "worship.prayer 指祈禱與禮拜本身；原文譴責的是睡過主命禮拜，搭配 condemn 方向相反。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -1199,12 +1225,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：兩個立場改用 proposed 概念表示被譴責的行為（棄經、睡過主命禮拜），仍合為一筆。"
     }
    }
   },
@@ -1541,7 +1567,7 @@
    "justifications": [
     {
      "kind": "rational_principle",
-     "statement_zh": "言語是達成目的的手段〔，所以說謊是否被禁止，要看目的能否不靠說謊達成〕。",
+     "statement_zh": "言語是達成目的的手段。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -1613,12 +1639,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「言語是達成目的的手段」由 principle 移到 justifications；這是瑙威自己的直接陳述，狀態改為 direct_textual_claim。瑙威自撰的規範說明，依作品原文層記錄並標明說話者。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：理由只留瑙威原句「言語是達成目的的手段」，刪去〔〕內由整理者補出的推論。"
     }
    }
   },
@@ -1673,6 +1699,14 @@
    "stances": [
     {
      "concept": "speech.lying",
+     "stance": "require"
+    },
+    {
+     "concept": "life.saving_life",
+     "stance": "require"
+    },
+    {
+     "concept": "property.ownership",
      "stance": "require"
     }
    ],
@@ -1776,6 +1810,10 @@
     {
      "concept": "speech.deception",
      "stance": "recommend"
+    },
+    {
+     "concept": "speech.lying",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -1867,6 +1905,18 @@
    "stances": [
     {
      "concept": "speech.lying",
+     "stance": "permit"
+    },
+    {
+     "concept": "war.conduct",
+     "stance": "permit"
+    },
+    {
+     "concept": "relationships.reconciliation",
+     "stance": "permit"
+    },
+    {
+     "concept": "family.spouses",
      "stance": "permit"
     }
    ],
@@ -2032,7 +2082,11 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "speech.restraint",
+     "concept": "proposed:盡傳所聞",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.lying",
      "stance": "condemn"
     }
    ],
@@ -2051,6 +2105,14 @@
     "speaker_zh": "穆罕默德（Muḥammad）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "盡傳所聞",
+     "domain": "speech",
+     "definition_zh": "不加分辨，把聽來的一切都轉述給他人。",
+     "why_zh": "speech.restraint 指慎言（正面），搭配 condemn 方向相反；原文譴責的是盡傳所聞，並把它定性為說謊，但行為本身不是說自己認為不實的話。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -2058,12 +2120,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:盡傳所聞 condemn，避免 speech.restraint 加 condemn 被讀成譴責慎言。"
     }
    }
   },
@@ -2082,7 +2144,7 @@
    "principle": {
     "statement_zh": "傳述關於先知的話，而認為它是不實的，傳述者也屬說謊者之一。",
     "support": {
-     "status": "explicit",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2099,7 +2161,7 @@
     "addressees_zh": null,
     "conditions_zh": "傳述關於穆罕默德的話，而認為其為虛假時。",
     "support": {
-     "status": "explicit",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2112,10 +2174,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "يرى 的讀法可涉及傳述者認為其虛假，或該話被認為虛假；此處採前一讀法，不補入查證程序。"
+    "原文 يرى 未標元音，有兩種讀法：主動式（傳述者自己認為那話不實）與被動式（那話被認為不實）；本筆的原則與條件依前一讀法轉述，依後一讀法則條件是「該話被認為不實」而不限於傳述者本人的判斷。不補入查證程序。"
    ],
    "stances": [
     {
@@ -2145,12 +2207,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：يرى 的兩種讀法使原則與條件的轉述有歧異，相關 support 與 interpretation_status 改為 contested。"
     }
    }
   },
@@ -2292,6 +2354,10 @@
    "stances": [
     {
      "concept": "speech.deception",
+     "stance": "condemn"
+    },
+    {
+     "concept": "self.integrity",
      "stance": "condemn"
     }
    ],
@@ -2509,7 +2575,7 @@
    "principle": {
     "statement_zh": "〔經文所述的人〕不作虛假見證，這一特質受到肯定。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -2540,7 +2606,7 @@
    ],
    "stances": [
     {
-     "concept": "speech.false_witness",
+     "concept": "proposed:不作虛假見證",
      "stance": "praise"
     }
    ],
@@ -2559,6 +2625,14 @@
     "speaker_zh": "真主（所引《古蘭經》）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不作虛假見證",
+     "domain": "speech",
+     "definition_zh": "不作虛假的見證（或不參與虛妄之事）。",
+     "why_zh": "speech.false_witness 指作偽證；經文肯定的是不作虛假見證的人，搭配 praise 會讀成讚揚作偽證，而經文是描述句，也不宜直接標成對偽證的禁止。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -2566,12 +2640,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:不作虛假見證 praise；الزور 的讀法依章題選定，principle 的 support 改為 interpretive。"
     }
    }
   },
@@ -2716,7 +2790,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "family.filial_piety",
+     "concept": "proposed:忤逆父母",
      "stance": "condemn"
     }
    ],
@@ -2735,6 +2809,14 @@
     "speaker_zh": "穆罕默德（Muḥammad）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "忤逆父母",
+     "domain": "family",
+     "definition_zh": "忤逆、虧待父母（ʿuqūq al-wālidayn）。",
+     "why_zh": "family.filial_piety 指奉養與尊敬父母（正面）；原文把忤逆父母列為大罪，搭配 condemn 會讀成譴責孝親。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -2742,12 +2824,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b060",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:忤逆父母 condemn，避免 family.filial_piety 加 condemn 被讀成譴責孝親。"
     }
    }
   },
@@ -3179,5 +3261,5 @@
   }
  ],
  "notes_zh": "依阿拉伯文抽取；夢境中的刑罰按敘事所指行為記錄，不轉寫成未明言的普遍禁令。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

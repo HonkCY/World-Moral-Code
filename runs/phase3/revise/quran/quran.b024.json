@@ -375,6 +375,10 @@
     {
      "concept": "worship.one_god",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -463,6 +467,10 @@
     {
      "concept": "worship.prayer",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -499,7 +507,7 @@
    "segment_ids": [
     "quran.020.r01"
    ],
-   "claim_type": "action_prohibition",
+   "claim_type": "action_obligation",
    "title_zh": "不受否認末日者阻撓",
    "reading": {
     "basis": "primary_text",
@@ -591,7 +599,7 @@
    "stances": [
     {
      "concept": "knowledge.right_view",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -614,12 +622,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：補入 20:15 作為理由；立場 knowledge.right_view 與強度 strong 維持（見處理紀錄）。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向改為 require（守住對末日的信念），概念不變。"
     }
    }
   },
@@ -838,7 +846,7 @@
    "segment_ids": [
     "quran.020.r02"
    ],
-   "claim_type": "action_prohibition",
+   "claim_type": "action_obligation",
    "title_zh": "記念真主不可懈怠",
    "reading": {
     "basis": "primary_text",
@@ -884,7 +892,11 @@
    "stances": [
     {
      "concept": "worship.devotion",
-     "stance": "prohibit"
+     "stance": "require"
+    },
+    {
+     "concept": "self.diligence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -907,12 +919,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向改為 require（持續記念真主）。"
     }
    }
   },
@@ -1677,6 +1689,14 @@
     {
      "concept": "proposed:享用自然給養",
      "stance": "permit"
+    },
+    {
+     "concept": "nature.plants",
+     "stance": "permit"
+    },
+    {
+     "concept": "nature.animal_treatment",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -1878,7 +1898,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
     "20:69 是真主在對決場景中安慰穆薩的描述句，沒有命令或禁止的字眼；condemn 只依「巫師的詭計」（كَيْدُ سَـٰحِرٍ）的貶義定性與「巫師不會成功」（لَا يُفْلِحُ）的負面斷語，是對巫術的定性，不是明文禁令。",
@@ -1922,9 +1942,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂（第二輪）：後果方向改 unspecified；known_issues 註明這是定性而非明文禁令並列出另一讀法（interpretation_status 維持 reasonable_interpretation）；標題去掉「不得」。"
+     "notes_zh": "修訂：known_issues 已列出會改變適用範圍的另一讀法，interpretation_status 改 contested。"
     }
    }
   },
@@ -2039,6 +2059,10 @@
    "stances": [
     {
      "concept": "worship.devotion",
+     "stance": "rank"
+    },
+    {
+     "concept": "courage.persecution",
      "stance": "rank"
     }
    ],
@@ -2249,6 +2273,14 @@
    "stances": [
     {
      "concept": "proposed:信而行善",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
+    },
+    {
+     "concept": "self.cultivation",
      "stance": "praise"
     }
    ],
@@ -2548,6 +2580,10 @@
     {
      "concept": "consumption.dietary_laws",
      "stance": "permit"
+    },
+    {
+     "concept": "consumption.meat",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -2764,6 +2800,10 @@
     {
      "concept": "repair.repentance",
      "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -2853,7 +2893,7 @@
    ],
    "stances": [
     {
-     "concept": "speech.promises",
+     "concept": "proposed:違背期約",
      "stance": "condemn"
     }
    ],
@@ -2870,6 +2910,14 @@
     "speaker_zh": "穆薩（Mūsā，摩西）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "違背期約",
+     "domain": "speech",
+     "definition_zh": "不履行已定的約定或期約（mawʿid）。",
+     "why_zh": "speech.promises 指履行承諾（正面）；本句是對違約的責問，用負向概念配 condemn 才不致讀成譴責守約。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -2880,9 +2928,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂（第二輪）：由反問推出的「主的震怒」移出 claimed_consequences，改寫進 known_issues；「約定」改為「期約」。"
+     "notes_zh": "修訂：speech.promises 是正面概念（履行約定），配 condemn 方向相反；改用 proposed:違背期約。"
     }
    }
   },
@@ -3121,7 +3169,7 @@
     {
      "outcome_type": "communal_sanction",
      "direction": "if_violated",
-     "statement_zh": "他在現世要說「不可接觸」（lā misās）；有一個他無法逃避的期約；所崇拜之物將被焚毀並撒入海中。",
+     "statement_zh": "他在現世要說「不可接觸」（lā misās）；所崇拜之物將被焚毀並撒入海中。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -3129,9 +3177,31 @@
        {
         "segment_id": "quran.020.r05",
         "role": "original",
-        "quote": "قَالَ فَٱذْهَبْ فَإِنَّ لَكَ فِى ٱلْحَيَوٰةِ أَن تَقُولَ لَا مِسَاسَ ۖ وَإِنَّ لَكَ مَوْعِدًا لَّن تُخْلَفَهُۥ ۖ وَٱنظُرْ إِلَىٰٓ إِلَـٰهِكَ ٱلَّذِى ظَلْتَ عَلَيْهِ عَاكِفًا ۖ لَّنُحَرِّقَنَّهُۥ ثُمَّ لَنَنسِفَنَّهُۥ فِى ٱلْيَمِّ نَسْفًا"
+        "quote": "فَإِنَّ لَكَ فِى ٱلْحَيَوٰةِ أَن تَقُولَ لَا مِسَاسَ"
+       },
+       {
+        "segment_id": "quran.020.r05",
+        "role": "original",
+        "quote": "لَّنُحَرِّقَنَّهُۥ ثُمَّ لَنَنسِفَنَّهُۥ فِى ٱلْيَمِّ نَسْفًا"
        }
       ]
+     }
+    },
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "他另有一個無法逃避的期約（mawʿid）。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.020.r05",
+        "role": "original",
+        "quote": "وَإِنَّ لَكَ مَوْعِدًا لَّن تُخْلَفَهُۥ"
+       }
+      ],
+      "note_zh": "期約所指（時間、場合、執行者）原文未明，故類型列 other。"
      }
     }
    ],
@@ -3183,12 +3253,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：「約定」改為「無法逃避的期約」，對應 20:97 原文。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：後果分列：現世處置與毀像列 communal_sanction；所指未明的期約另列 other。"
     }
    }
   },
@@ -3336,27 +3406,35 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
-    "conditions_zh": "面對永生、自立的主之時",
+    "conditions_zh": "〔末日〕眾人面對永生、自立的主之時",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "quran.020.r06",
        "role": "original",
-       "quote": "وَعَنَتِ ٱلْوُجُوهُ لِلْحَىِّ ٱلْقَيُّومِ ۖ وَقَدْ خَابَ مَنْ حَمَلَ ظُلْمًا"
+       "quote": "وَعَنَتِ ٱلْوُجُوهُ لِلْحَىِّ ٱلْقَيُّومِ ۖ وَقَدْ خَابَ مَنْ حَمَلَ ظُلْمًا"
+      },
+      {
+       "segment_id": "quran.020.r06",
+       "role": "original",
+       "quote": "يَوْمَئِذٍ لَّا تَنفَعُ ٱلشَّفَـٰعَةُ"
       }
-     ]
+     ],
+     "note_zh": "20:108–111 以「那日」（يَوْمَئِذٍ）連續描述末日場景。"
     }
    },
    "exceptions": [],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "ẓulm（不義）在此未指明具體行為。"
+   ],
    "stances": [
     {
-     "concept": "justice.fairness",
+     "concept": "proposed:不義",
      "stance": "condemn"
     }
    ],
@@ -3373,6 +3451,14 @@
     "speaker_zh": "真主（安拉，Allah）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不義",
+     "domain": "justice",
+     "definition_zh": "行不義、背負不義（ẓulm）；原文未限定是對人不公、對己不義或對神的過犯。",
+     "why_zh": "清單只有正面的 justice.fairness；ẓulm 範圍較廣，不能以公正無私的反面硬套。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -3380,12 +3466,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：justice.fairness 是正面概念，配 condemn 方向相反；改用 proposed:不義，條件補明末日場景。"
     }
    }
   },
@@ -3402,9 +3488,9 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "有信仰而行善的人，不必害怕受到不義或減損。",
+    "statement_zh": "有信仰而行善的人，〔在那日〕不怕受到不義或減損。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -3412,36 +3498,53 @@
        "role": "original",
        "quote": "وَمَن يَعْمَلْ مِنَ ٱلصَّـٰلِحَـٰتِ وَهُوَ مُؤْمِنٌ فَلَا يَخَافُ ظُلْمًا وَلَا هَضْمًا"
       }
-     ]
+     ],
+     "note_zh": "時點依前文末日場景補出；فَلَا يَخَافُ 為直陳式。"
     }
    },
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "有信仰而行善的人",
-    "conditions_zh": null,
+    "conditions_zh": "〔末日〕眾人面對真主之時",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
        "segment_id": "quran.020.r06",
        "role": "original",
-       "quote": "وَمَن يَعْمَلْ مِنَ ٱلصَّـٰلِحَـٰتِ وَهُوَ مُؤْمِنٌ فَلَا يَخَافُ ظُلْمًا وَلَا هَضْمًا"
+       "quote": "وَمَن يَعْمَلْ مِنَ ٱلصَّـٰلِحَـٰتِ وَهُوَ مُؤْمِنٌ فَلَا يَخَافُ ظُلْمًا وَلَا هَضْمًا"
+      },
+      {
+       "segment_id": "quran.020.r06",
+       "role": "original",
+       "quote": "يَوْمَئِذٍ لَّا تَنفَعُ ٱلشَّفَـٰعَةُ"
+      },
+      {
+       "segment_id": "quran.020.r06",
+       "role": "original",
+       "quote": "وَعَنَتِ ٱلْوُجُوهُ لِلْحَىِّ ٱلْقَيُّومِ"
       }
-     ]
+     ],
+     "note_zh": "對象依 20:112 明文；時點依 20:108–111 的「那日」（يَوْمَئِذٍ）場景，20:112 本身沒有時間詞。"
     }
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "未把「減損」擴寫成原文未列的特定賞報數量。"
+    "未把「減損」擴寫成原文未列的特定賞報數量。",
+    "20:112 本身沒有時間詞；依上下文（20:108–111）讀為末日審判時的保證，不擴及現世。"
    ],
    "stances": [
     {
      "concept": "proposed:信而行善",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "praise"
     }
    ],
@@ -3473,12 +3576,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補明末日時點：20:112 承接 20:108–111 的末日場景，不是現世不受不公的保證；原文是直陳式，「不必害怕」改為「不怕」。"
     }
    }
   },
@@ -3619,6 +3722,10 @@
     {
      "concept": "knowledge.learning",
      "stance": "require"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3655,7 +3762,7 @@
    "segment_ids": [
     "quran.020.r07"
    ],
-   "claim_type": "action_prohibition",
+   "claim_type": "action_obligation",
    "title_zh": "不可讓敵人逐出樂園",
    "reading": {
     "basis": "primary_text",
@@ -3736,7 +3843,7 @@
    "stances": [
     {
      "concept": "proposed:防備魔鬼誘惑",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -3767,12 +3874,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念「防備魔鬼誘惑」是所要求的事，立場方向改為 require。"
     }
    }
   },
@@ -4148,7 +4255,7 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:逾越且不信主的跡象",
      "stance": "condemn"
     }
    ],
@@ -4165,6 +4272,14 @@
     "speaker_zh": "真主（安拉，Allah）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "逾越且不信主的跡象",
+     "domain": "knowledge",
+     "definition_zh": "逾越限度（asrafa）而且不相信主的跡象（āyāt）；原文兩者並列為受罰者的描述。",
+     "why_zh": "knowledge.right_view 指正確信念的要求（正面），配 condemn 會讀成譴責正信；原文的受罰條件是兩項並列。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -4172,12 +4287,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：knowledge.right_view 是正面概念，配 condemn 方向相反；改用保留複合條件的 proposed 概念。"
     }
    }
   },
@@ -4634,6 +4749,10 @@
     {
      "concept": "worship.prayer",
      "stance": "require"
+    },
+    {
+     "concept": "self.patience",
+     "stance": "require"
     }
    ],
    "population": {
@@ -4767,7 +4886,7 @@
    "principle": {
     "statement_zh": "穆薩帶真主的僕人夜行、在海中為他們開出乾路時，不必害怕被追上，也不必懼怕。",
     "support": {
-     "status": "explicit",
+     "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
       {
@@ -4834,16 +4953,116 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b024",
      "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原文為直陳式，「不必害怕」是解讀，principle 的 support 改 interpretive。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.020.r06.e",
+   "segment_ids": [
+    "quran.020.r06"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "阿丹忘約而無決心",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "〔真主〕先前曾囑約（ʿahd）阿丹（Ādam），他卻忘了；〔真主〕未見他有決心（ʿazm）。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.020.r06",
+       "role": "original",
+       "quote": "وَلَقَدْ عَهِدْنَآ إِلَىٰٓ ءَادَمَ مِن قَبْلُ فَنَسِىَ وَلَمْ نَجِدْ لَهُۥ عَزْمًا"
+      },
+      {
+       "segment_id": "quran.020.r06",
+       "role": "translation",
+       "quote": "but he forgot, and We found no constancy in him"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "阿丹",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.020.r06",
+       "role": "original",
+       "quote": "وَلَقَدْ عَهِدْنَآ إِلَىٰٓ ءَادَمَ مِن قَبْلُ فَنَسِىَ وَلَمْ نَجِدْ لَهُۥ عَزْمًا"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "contested",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是對阿丹的敘事評語，不是命令；discourage 只依「忘了」與「未見決心」的負面語氣，不推廣為普遍義務。",
+    "ʿazm 可讀為〔守約的〕堅定決心（則是指其缺失），也可讀為〔違約的〕蓄意（則是減輕其過）；原文未明，本筆依前者，譯文作 constancy。",
+    "所囑之約的內容本段未說明，不補。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:忘記神的囑約",
+     "stance": "discourage"
+    }
+   ],
+   "concept_proposals": [
+    {
+     "label_zh": "忘記神的囑約",
+     "domain": "worship",
+     "definition_zh": "忘記或未能堅守神先前所囑的約（ʿahd）。",
+     "why_zh": "speech.promises 指人與人之間履行承諾；這裡是神對人的囑約被遺忘，也不等同明知故犯的違逆神命。"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "阿丹"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（安拉，Allah）",
+    "mode": "narrative_example"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b024",
+     "candidate_ids": [],
      "relation_to_candidates": "curator_added"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂（第二輪）：依驗證者指出的遺漏補入 20:77 對穆薩的「不懼」保證，格式比照同批 r01.g、r03.f。"
+     "notes_zh": "修訂：依第三輪驗證意見補 20:115；與 r07.b（20:121 違逆）分屬不同段落與不同評語。"
     }
    }
   }
  ],
  "notes_zh": "只依本批阿拉伯文及所附英譯；敘事命令保留特定受話者，不補入後世教法。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

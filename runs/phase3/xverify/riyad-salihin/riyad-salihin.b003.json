@@ -1,0 +1,96 @@
+{
+  "batch_id": "riyad-salihin.b003",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/riyad-salihin/riyad-salihin.b003.json",
+  "summary_zh": "已對照本段阿拉伯原文逐筆檢查全部 12 筆主張；大部分轉述、敘事範圍、說話者及例外處理忠實。發現一筆新概念與立場組合使禁令方向顛倒，另一筆小漏了明示的榜樣理由；另有個人宗教經歷的價值排序與悔改施捨承諾未作為主張呈現。partial 篩選合理，敘事中的行旅習慣不足以直接改寫成普遍命令。",
+  "claims": [
+    {
+      "claim_id": "clm.riyad.002.p03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0].concept / stances[0].stance / concept_proposals[0]",
+          "severity": "major",
+          "problem_zh": "原文「ونهى رسول الله صلى الله عليه وسلم عن كلامنا」禁止的是與三人交談。新概念卻命名為「停止與受處分者交談」，且定義為暫停交談；對這個行為標 prohibit，字面上就成了禁止停止交談，與 principle 所述禁令方向相反。",
+          "suggestion_zh": "將概念改為「與受處分者交談」，定義也改為該交談行為，保留 prohibit；或者保留「停止與受處分者交談」的概念與定義，改用 require。同步更新 concept_proposals，使行為與方向一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.i",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.j",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.k",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.riyad.002.p03.l",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications",
+          "severity": "minor",
+          "problem_zh": "本筆涵蓋卡爾卜沒有改以謊言辯解的選擇，但 justifications 為空，漏了文本明示的榜樣理由。同族人勸他改口後，他得知另兩名義士也說了同樣的話，敘述「فذكروا لي رجلين صالحين قد شهدا بدرا فيهما أسوة」，繼而「فمضيت حين ذكروهما لي」；這不是純粹列出兩人的姓名。",
+          "suggestion_zh": "補入 kind=exemplar 的理由：卡爾卜把另外兩名同樣如實回答、曾參加拜德爾的義士視為榜樣，因而繼續原先的選擇。將其與堅持誠實之間的連結標為 interpretive，保留這是個人敘事的範圍。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "riyad.002.p03",
+      "what_zh": "卡爾卜對兩種宗教經歷的個人價值排序未抽出：他不願以參加拜德爾之戰的經歷交換在阿格巴之夜立約信奉伊斯蘭的經歷，即使拜德爾在人們中更有名。可抽為限於卡爾卜本人所述的 value_ranking；不要推廣成所有信徒必須採取的功德排序。",
+      "quote": "ولقد شهدت مع رسول الله صلى الله عليه وسلم ليلة العقبة حين تواثقنا على الإسلام، وما أحب أن لي بها مشهد بدر، وإن كانت بدر أذكر في الناس منها"
+    },
+    {
+      "segment_id": "riyad.002.p03",
+      "what_zh": "卡爾卜提出以施捨財產作為自己悔改一部分的個人承諾，目前只被放在 f 的 scope 當作勸留財產的背景，沒有作為原則呈現。這與先知勸他保留部分財產的主張有不同的說話者、行為方向與規範類型。可另抽 voluntary_commitment，並交代先知勸留部分及他決定保留海拜爾份額；不得寫成最終承諾捐出全部財產，或普遍的悔改捐產義務。",
+      "quote": "يا رسول الله إن من توبتي أن أنخلع من مالي صدقة إلى الله وإلى رسوله. فقال رسول الله صلى الله عليه وسلم:\"أمسك عليك بعض مالك فهو خير لك، \"فقلت إني أمسك سهمي الذي بخيبر."
+    }
+  ],
+  "screening": []
+}

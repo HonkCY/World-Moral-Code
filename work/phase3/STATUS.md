@@ -198,3 +198,23 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - The pilot analyses predate tonight's second-round revisions (claims added/renamed/retagged), so `merge_analysis.py` now
   rejects them (unclustered new claims, unknown ids); data/analysis is empty again. Raw pilot outputs stay in
   runs/phase3/analysis/. Rerun the pilot (≈ 2.5 %) after the concept-tag pass.
+
+## 2026-12-11 Codex tickets (×3), Fable round 3, concept-tag pass, GitHub Pages
+
+- Codex cross-verification (`xverify.py`, 120 parallel) of the 862 batches never checked by Codex (570 + the 292 new ones):
+  0 failures. Second Codex look at 1,226 already twice-reviewed batches started (`XVDIR=xverify2`, runs/phase3/xverify2,
+  ≈ 130 done; list work/phase3/xverify2_list.json). `xverify.py` now takes `XVDIR` / `XVSCRIPT`; `usage.sh` reads the
+  newest session (after a reset the old max-over-15-min kept the pre-reset figure).
+- Concept-tag completion pass (Codex, `codex/retag_one.sh` → runs/phase3/retag/<w>/<b>.json, checked by `retag_check.py`):
+  2,007 of 2,141 batches (134 left: work/phase3/retag_todo.json), ≈ 0.057 % Codex per batch. Applied with
+  `curation/phase3/apply_retag.py` (validates each addition against the current batch, backs up `<b>.pretag.json`,
+  re-checks, logs `<b>.applied.json`): 42,378 stances added, 59 skipped. `cekb/check3.py` MAX_STANCES 3 → 4.
+- Round 3 (`workflows/xrevise.js` now takes `round`, `model`, `verifyModel`; round 3 = base `<b>.r2.json`, writes
+  `<b>.y.patch.json` / `<b>.y.resolutions.json`, verify dir runs/phase3/verify3): Fable resolved the Codex findings on 641
+  of 862 batches; 221 left in work/phase3/xrevise3_todo.json. Fable counts toward the general weekly limit and may use at
+  most half of it ("You've hit your Fable limit" at ≈ 50 %); a Fable reset ticket reset the general weekly figure too.
+- `analyze.js` takes `model` / `checkModel`.
+- GitHub Pages: `cekb/site3.py` shard mode (`WMC_CLAIM_SHARDS=512`): claim pages are rendered with the same template into
+  data/claim-shards/<n>.json.gz (FNV-1a of the id, same function in assets/app3.js `WMC.claimShard`), shown by
+  claim.html?id=… (assets/claim-loader.js, DecompressionStream). Site 1.2 GB → ≈ 0.4 GB. `.github/workflows/pages.yml`
+  builds from the repository and deploys (fails above 950 MB). The local site keeps one file per claim.
