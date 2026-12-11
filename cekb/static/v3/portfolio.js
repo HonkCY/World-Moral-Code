@@ -173,7 +173,7 @@
     var card = h("article.pf-entry." + e.status, { id: e.id },
       h("h3", title(e)),
       h("div.pf-toolbar", h("label.small", "狀態 ", st), h("label.small", "優先順序 ", prio),
-        src.id ? h("a.small", { href: WMC.root + "claim/" + src.id + ".html", text: "出處：" + (src.system_zh || "") + "「" + src.title + "」" }) : h("span.small.muted", "自己寫的準則")),
+        src.id ? h("a.small", { href: WMC.claimHref(src.id), text: "出處：" + (src.system_zh || "") + "「" + src.title + "」" }) : h("span.small.muted", "自己寫的準則")),
       field("我的說法", wording, src.principle && src.principle !== e.wording ? "原文主張：" + src.principle : null),
       h("div.row.two-col", field("我認同的理由", h("div", reasons, ownReason)), field("我不接受的前提或後果", h("div", rej, rejNote))),
       h("div.row.two-col", field("適用情境", sit, sitHint || null), field("例外", exc, (src.exceptions || []).length ? "原文例外：" + src.exceptions.join("；") : null)),

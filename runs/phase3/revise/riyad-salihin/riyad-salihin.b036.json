@@ -63,9 +63,10 @@
     "dialogue",
     "praise_or_prayer",
     "narrative",
-    "exemplar_narrative"
+    "exemplar_narrative",
+    "virtue_description"
    ],
-   "note_zh": "有持守信仰與經典、敬拜獨一神的臨終承諾、家人教導及禮拜指令；715、716 送別時託付真主的祝禱依典範抽為建議；717 的祝禱讀出對敬畏的肯定。"
+   "note_zh": "有持守信仰與經典、敬拜獨一神的臨終承諾、家人教導及禮拜指令（喚禮與領拜分列）；713 傳述者對先知慈悲溫和的描述抽為德性描述；715、716 送別時託付真主的祝禱依典範抽為建議；717 的祝禱讀出對敬畏的肯定。"
   }
  ],
  "interpretations": [],
@@ -222,6 +223,10 @@
    "stances": [
     {
      "concept": "worship.prayer",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
      "stance": "require"
     }
    ],
@@ -422,6 +427,10 @@
     {
      "concept": "worship.pilgrimage",
      "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
@@ -508,11 +517,20 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "「女兒對你們較潔淨」是此一情境的替代勸說；本段未交代所提關係的具體方式，不補作婚姻或性行為規則。"
+    "「女兒對你們較潔淨」是此一情境的替代勸說；本段未交代所提關係的具體方式，不補作婚姻或性行為規則。",
+    "「敬畏真主」與「勿使我蒙羞」是同一句勸阻裡相連的兩個命令，前者在此作為後者的依託，不另立一筆；敬畏真主另以立場標出。"
    ],
    "stances": [
     {
      "concept": "proposed:羞辱或侵犯主人的客人",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "proposed:敬畏真主（taqwā）",
+     "stance": "require"
+    },
+    {
+     "concept": "relationships.respect",
      "stance": "prohibit"
     }
    ],
@@ -535,6 +553,12 @@
      "domain": "generosity",
      "definition_zh": "對別人家中的客人加以侵犯，或藉此使接待客人的主人蒙羞。",
      "why_zh": "generosity.hospitality 加 prohibit 會讀成「禁止款待」；羅得禁止的是族人在他的客人一事上使他蒙羞。"
+    },
+    {
+     "label_zh": "敬畏真主（taqwā）",
+     "domain": "worship",
+     "definition_zh": "對真主的敬畏與警醒，使人守其所命、避其所禁。",
+     "why_zh": "worship.devotion 是虔信、皈依與禮拜，不等於 taqwā；清單沒有對應概念。"
     }
    ],
    "tradition": "islam",
@@ -547,9 +571,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：立場由 generosity.hospitality prohibit（易讀成禁止款待）改為 proposed:羞辱或侵犯主人的客人 prohibit。"
+     "notes_zh": "修訂：補上有字面依據的立場 proposed:敬畏真主（taqwā）require；不拆成兩筆。"
     }
    }
   },
@@ -977,6 +1001,10 @@
     {
      "concept": "proposed:作客停留的界限",
      "stance": "prohibit"
+    },
+    {
+     "concept": "generosity.hospitality",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1283,6 +1311,10 @@
     {
      "concept": "proposed:報喜與道賀",
      "stance": "recommend"
+    },
+    {
+     "concept": "worship.one_god",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1339,7 +1371,7 @@
    "principle": {
     "statement_zh": "阿姆爾說，我們所預備的〔事物中〕最好的，是作證除真主外別無神明，穆罕默德是真主的使者。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1348,7 +1380,7 @@
        "quote": "إن أفضل ما نعد شهادة أن لا إله إلا الله، وأن محمدا رسول الله"
       }
      ],
-     "note_zh": "無母音的 نعد 可讀作 nuʿiddu（預備）或 naʿuddu（算作、看重）；此處取「預備」，與臨終語境及附帶英譯一致。"
+     "note_zh": "無母音的 نعد 可讀作 nuʿiddu（預備）或 naʿuddu（算作、看重），兩讀皆合理；此處轉述取「預備」，與臨終語境及附帶英譯一致。"
     }
    },
    "justifications": [],
@@ -1375,7 +1407,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
     "附帶中譯把 عمرو 寫作「歐麥爾」，此處依阿拉伯文作阿姆爾。",
@@ -1409,12 +1441,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b036",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：刪去原文沒有的「所能」，並註明 نعد 的兩種讀法。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：نعد 有兩種合理讀法，依規範把 principle 的支持狀態與 interpretation_status 改為 contested；另一讀法已列在 known_issues_zh。"
     }
    }
   },
@@ -1493,6 +1525,10 @@
    "stances": [
     {
      "concept": "mind.ill_will",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "condemn"
     }
    ],
@@ -1602,6 +1638,10 @@
    "stances": [
     {
      "concept": "worship.devotion",
+     "stance": "praise"
+    },
+    {
+     "concept": "repair.atonement",
      "stance": "praise"
     }
    ],
@@ -1713,6 +1753,10 @@
    "stances": [
     {
      "concept": "proposed:宗教遷徙",
+     "stance": "praise"
+    },
+    {
+     "concept": "repair.atonement",
      "stance": "praise"
     }
    ],
@@ -1832,6 +1876,10 @@
    "stances": [
     {
      "concept": "worship.pilgrimage",
+     "stance": "praise"
+    },
+    {
+     "concept": "repair.atonement",
      "stance": "praise"
     }
    ],
@@ -2039,6 +2087,10 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "death.mourning",
      "stance": "prohibit"
     }
    ],
@@ -2868,14 +2920,14 @@
     "riyad.096"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "禮拜時由一人喚禮長者領拜",
+   "title_zh": "禮拜時間到時由一人喚禮",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "禮拜時間到時，由青年中的一人喚禮，並由其中年齡最大者領拜。",
+    "statement_zh": "禮拜時間到時，由青年中的一人為大家喚禮。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -2883,7 +2935,7 @@
       {
        "segment_id": "riyad.096",
        "role": "original",
-       "quote": "فإذا حضرت الصلاة فليؤذن لكم أحدكم، وليؤمكم أكبركم"
+       "quote": "فإذا حضرت الصلاة فليؤذن لكم أحدكم"
       }
      ]
     }
@@ -2905,7 +2957,7 @@
       {
        "segment_id": "riyad.096",
        "role": "original",
-       "quote": "فإذا حضرت الصلاة فليؤذن لكم أحدكم، وليؤمكم أكبركم"
+       "quote": "فإذا حضرت الصلاة فليؤذن لكم أحدكم"
       }
      ]
     }
@@ -2915,11 +2967,15 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是對年齡相近的青年安排集體禮拜；不補其他選任領拜者的條件。"
+    "這是對這批年齡相近的青年安排集體禮拜；喚禮者原文只說「你們中的一人」，沒有其他條件。同句的領拜安排見 clm.riyad.096.m。"
    ],
    "stances": [
     {
      "concept": "worship.prayer",
+     "stance": "require"
+    },
+    {
+     "concept": "relationships.elders",
      "stance": "require"
     }
    ],
@@ -2945,12 +3001,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b036",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：喚禮與領拜的行為和人選條件不同，領拜拆到 clm.riyad.096.m。"
     }
    }
   },
@@ -3010,6 +3066,10 @@
    "stances": [
     {
      "concept": "worship.prayer",
+     "stance": "require"
+    },
+    {
+     "concept": "self.exemplar",
      "stance": "require"
     }
    ],
@@ -3324,6 +3384,10 @@
     {
      "concept": "worship.prayer",
      "stance": "recommend"
+    },
+    {
+     "concept": "self.exemplar",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -3509,6 +3573,10 @@
     {
      "concept": "worship.one_god",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3541,8 +3609,186 @@
      "notes_zh": "修訂：補抽第二輪驗證者指出的《古蘭經》2:133 兒子們對臨終之問的承諾。"
     }
    }
+  },
+  {
+   "id": "clm.riyad.096.m",
+   "segment_ids": [
+    "riyad.096"
+   ],
+   "claim_type": "action_obligation",
+   "title_zh": "由年齡最大者領拜",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "禮拜時間到時，由青年中年齡最大的一人帶領大家禮拜。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "riyad.096",
+       "role": "original",
+       "quote": "فإذا حضرت الصلاة فليؤذن لكم أحدكم، وليؤمكم أكبركم"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "來訪的、年齡相近的青年",
+    "conditions_zh": "禮拜時間到時",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "riyad.096",
+       "role": "original",
+       "quote": "ونحن شببة متقاربون"
+      },
+      {
+       "segment_id": "riyad.096",
+       "role": "original",
+       "quote": "فإذا حضرت الصلاة فليؤذن لكم أحدكم، وليؤمكم أكبركم"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是對這批年齡相近（متقاربون）的青年的安排；以年長為領拜條件是就他們而言，原文沒有提其他選任領拜者的條件，不補。同句的喚禮安排見 clm.riyad.096.g。"
+   ],
+   "stances": [
+    {
+     "concept": "worship.prayer",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "youth"
+    ],
+    "zh": "來訪的青年"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "穆罕默德（Muḥammad，依傳述）",
+    "mode": "direct_teaching"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "riyad-salihin.b036",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：自 clm.riyad.096.g 拆出；領拜的人選條件（年齡最大者）與喚禮（任何一人）不同。"
+    }
+   }
+  },
+  {
+   "id": "clm.riyad.096.n",
+   "segment_ids": [
+    "riyad.096"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "先知慈悲溫和，體察青年思家",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "馬立克·本·胡韋里斯（Mālik ibn al-Ḥuwayrith）說先知慈悲、溫和；他料想這些青年思念家人，就問起他們留在家裡的人。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "riyad.096",
+       "role": "original",
+       "quote": "وكان رسول الله صلى الله عليه وسلم رحيما رفيقا، فظن أنا قد اشتقنا أهلنا. فسألنا عمن تركنا من أهلنا"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": "一批年齡相近的青年在先知那裡住了二十夜時",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "riyad.096",
+       "role": "original",
+       "quote": "ونحن شببة متقاربون، فأقمنا عنده عشرين ليلة"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "原文是傳述者對先知品格的描述，沒有命令別人仿效；把它讀作對這種品格的肯定是解讀，不擴張為普遍命令。",
+    "瑙威註明此詞有兩種傳述：رفيقا（溫和）與 رقيقا（心軟）；此處依正文作「溫和」。"
+   ],
+   "stances": [
+    {
+     "concept": "relationships.compassion",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "先知（傳述者所描述的人物）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "馬立克·本·胡韋里斯（Mālik ibn al-Ḥuwayrith，傳述者）",
+    "mode": "narrative_example"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "riyad-salihin.b036",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補抽傳述者對先知品格的正面描述（德性描述），與返家、禮拜等指令不同。"
+    }
+   }
   }
  ],
  "notes_zh": "依阿拉伯原文抽取；情境指令保留敘事中的對象，不補後世法學條件。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

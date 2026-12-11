@@ -186,6 +186,18 @@
     {
      "concept": "sexuality.marriage",
      "stance": "praise"
+    },
+    {
+     "concept": "family.ancestors",
+     "stance": "praise"
+    },
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "praise"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -290,6 +302,10 @@
     {
      "concept": "social.ritual_propriety",
      "stance": "require"
+    },
+    {
+     "concept": "governance.law_vs_virtue",
+     "stance": "require"
     }
    ],
    "population": {
@@ -352,7 +368,7 @@
    "justifications": [
     {
      "kind": "relationship_role",
-     "statement_zh": "妻是親〔祭祀〕之主，怎敢不敬？",
+     "statement_zh": "妻是親之主，怎敢不敬？",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -393,6 +409,10 @@
     {
      "concept": "family.spouses",
      "stance": "recommend"
+    },
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -418,12 +438,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b119",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依三代明王之例轉述並標 narrative_example；敬子另立 008.g；刪 family.parental_duties。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：理由刪去補詞〔祭祀〕，只依原文寫「妻是親之主」，與 known_issues_zh 保留原稱的說明一致。"
     }
    }
   },
@@ -616,6 +636,10 @@
     {
      "concept": "proposed:敬身",
      "stance": "rank"
+    },
+    {
+     "concept": "family.filial_piety",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -729,6 +753,10 @@
    "stances": [
     {
      "concept": "governance.ruler_virtue",
+     "stance": "recommend"
+    },
+    {
+     "concept": "family.spouses",
      "stance": "recommend"
     }
    ],
@@ -870,6 +898,14 @@
     {
      "concept": "proposed:敬身",
      "stance": "define"
+    },
+    {
+     "concept": "speech.restraint",
+     "stance": "recommend"
+    },
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -966,6 +1002,10 @@
     {
      "concept": "family.filial_piety",
      "stance": "define"
+    },
+    {
+     "concept": "social.reputation",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1285,7 +1325,7 @@
     {
      "label_zh": "貴天道",
      "domain": "meta",
-     "definition_zh": "以天道（不已、長久、無為而物成等）為君子所珍重的價值。",
+     "definition_zh": "君子珍重天道之不已（運行不停）。",
      "why_zh": "本段只說君子貴天道之不已，未直接要求人勤勉，也不是接受命運；清單無對應概念。"
     }
    ],
@@ -1296,12 +1336,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b119",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：完整列出天道四項；類型改 ideal_or_exhortation、原則標 interpretive；簡化提案標籤。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念提案定義收窄為君子珍重天道之不已；其餘天道特徵只是描述。"
     }
    }
   },
@@ -1311,14 +1351,14 @@
     "liji.27.013"
    ],
    "claim_type": "virtue_or_character",
-   "title_zh": "仁孝皆不過乎物",
+   "title_zh": "仁孝皆不過乎物，孝子成身",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "仁人不過乎物，孝子也不過乎物。",
+    "statement_zh": "仁人不過乎物，孝子也不過乎物；因此孝子成身。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1327,6 +1367,11 @@
        "segment_id": "liji.27.013",
        "role": "original",
        "quote": "仁人不過乎物，孝子不過乎物。"
+      },
+      {
+       "segment_id": "liji.27.013",
+       "role": "original",
+       "quote": "是故孝子成身。"
       }
      ]
     }
@@ -1353,7 +1398,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "「不過乎物」與 27.011 成身的答語相同；原文沒有說明何事為過，也不是在界定仁或孝。"
+    "「不過乎物」與 27.011 成身的答語相同；原文沒有說明何事為過，也不是在界定仁或孝。",
+    "「是故孝子成身」在原文中接在「事親如事天」一句之後；此處與「孝子不過乎物」並列，是因 27.011 以「不過乎物」解成身，原文未明說它專由事親如事天而來（事親如事天見 013.b）。"
    ],
    "stances": [
     {
@@ -1367,6 +1413,7 @@
    ],
    "population": {
     "tags": [
+     "junzi",
      "children"
     ],
     "zh": "仁人、孝子"
@@ -1387,12 +1434,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b119",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：原則簡化為原文所說；立場由 define 改為 praise。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則補入段末結論「是故孝子成身」及其引文；population 補 junzi 以涵蓋仁人。"
     }
    }
   },
@@ -1467,6 +1514,10 @@
    "stances": [
     {
      "concept": "family.filial_piety",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "praise"
     }
    ],
@@ -1572,6 +1623,10 @@
     {
      "concept": "proposed:敬子",
      "stance": "recommend"
+    },
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "recommend"
     }
    ],
    "concept_proposals": [
@@ -1616,5 +1671,5 @@
   }
  ],
  "notes_zh": "依原文抽取；孔子的教導皆出自對哀公的答語，未將對話收束的個人感言推廣為通則。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

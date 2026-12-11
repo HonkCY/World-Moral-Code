@@ -1,0 +1,584 @@
+{
+  "batch_id": "quran.b028",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/quran/quran.b028.json",
+  "summary_zh": "85 筆主張的中文內容大致依原文保留語境，但多筆立場把對反面行為的譴責誤標為禁止或譴責正面德目，會使結構化結果方向顛倒。另有守護私處兩讀混併、進食許可範圍轉述及後果確定性問題；覆蓋仍漏掉三處規範評價或警告。逐段 yes／partial 篩選本身可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.quran.024.r01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r01.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r01.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r02.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "major",
+          "problem_zh": "speech.restraint 的意義是慎言、言必有據，卻標成 prohibit。24:15 譴責的是「وَتَقُولُونَ بِأَفْوَاهِكُم مَّا لَيْسَ لَكُم بِهِۦ عِلْمٌ」（說自己並無所知的話），24:17 告誡不再重犯；禁止慎言的標籤方向相反。",
+          "suggestion_zh": "保留 speech.slander prohibit；移除 speech.restraint prohibit，或另以準確描述「無知而傳言」的概念配 prohibit。若要正面整理慎言要求，須標示其解讀性。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r02.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r03.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "generosity.giving prohibit 表示禁止施予，與 principle 相反。24:22「وَلَا يَأْتَلِ … أَن يُؤْتُوٓا۟」在此主張採用的讀法是禁止起誓停止資助，而非禁止資助。",
+          "suggestion_zh": "保留針對這種誓言的 speech.oaths prohibit，移除 giving prohibit；需要第二概念時可提議「起誓斷絕資助」，配 prohibit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r03.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "major",
+          "problem_zh": "social.etiquette prohibit 把禮貌儀態標為禁止，但 24:27「وَتُسَلِّمُوا۟ عَلَىٰٓ أَهْلِهَا」要求向住戶問安。禁令限制的是未完成求允與問安便進屋，不能把問安本身的方向也設為 prohibit。",
+          "suggestion_zh": "問安所對應的 social.etiquette 改為 require；禁止未經允許入屋的方向留給準確描述該限制的概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances / interpretation_status",
+          "severity": "major",
+          "problem_zh": "known_issues_zh 明稱「守貞」與「遮蔽私處」是兩種讀法，卻在同一筆將 sexuality.chastity 與 sexuality.modesty 都標為 require，並用 reasonable_interpretation。24:30–31「وَيَحْفَظُوا۟ فُرُوجَهُمْ」「وَيَحْفَظْنَ فُرُوجَهُنَّ」的字面保留並不足以把兩個解讀直接合成並列義務。",
+          "suggestion_zh": "可保留字面原則並提議「守護私處」概念，把兩讀留在註記且標 contested；或各立一筆 contested 讀法，以 alternatives 互連，分別使用其概念。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r04.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / 拆分",
+          "severity": "minor",
+          "problem_zh": "本筆合併不顯裝飾、以頭巾覆胸襟、不可跺腳顯出隱藏裝飾三項可獨立遵守的要求；24:31 分別以「وَلَا يُبْدِينَ」「وَلْيَضْرِبْنَ」「وَلَا يَضْرِبْنَ」表達。內容大致忠實，但未依清單規則拆分。",
+          "suggestion_zh": "分成裝飾顯露限制、頭巾覆胸襟及跺腳顯飾限制；裝飾的兩類例外只歸入其限制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r04.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.i",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.j",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r04.k",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r05.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r05.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "24:39 主語是「وَٱلَّذِينَ كَفَرُوٓا۟」（不信者），主張也在負面評價不信者的作為；worship.devotion condemn 卻成為譴責虔信與皈依，方向相反。",
+          "suggestion_zh": "改用準確描述不信或不信者作為的概念配 condemn，不把對不信的負面評價記為對虔信的譴責。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r06.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[1]",
+          "severity": "major",
+          "problem_zh": "24:47「وَيَقُولُونَ ءَامَنَّا … ثُمَّ يَتَوَلَّىٰ فَرِيقٌ مِّنْهُم」責斥口稱服從卻背離的人。self.integrity 是言行一致、表裡如一，配 condemn 會把批評言行不一倒置成批評言行一致。",
+          "suggestion_zh": "刪除 self.integrity condemn，或提議「口稱信服而背離／選擇性服從」並配 condemn；不要用相反德目的譴責代替。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r07.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r07.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r07.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r07.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r07.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r07.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r07.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r08.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r08.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r08.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "major",
+          "problem_zh": "24:61 的「أَوْ مَا مَلَكْتُم مَّفَاتِحَهُۥٓ」限定為「你們掌有其鑰匙的〔房屋〕」。中文寫成「持有鑰匙者所管的房屋」，漏掉第二人稱所屬關係，使許可範圍變成泛指有持鑰匙者管理的房屋。",
+          "suggestion_zh": "改為「你們掌有其鑰匙的房屋」，維持許可與受話者掌有鑰匙之間的限定。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r08.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r09.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r09.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r09.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.024.r09.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "這筆採「使者召喚眾人」一讀。24:63「لَّا تَجْعَلُوا۟ دُعَآءَ ٱلرَّسُولِ … كَدُعَآءِ بَعْضِكُم بَعْضًا」禁止把兩者等同；但 proposed:對使者呼喚的尊重 配 prohibit，字面成為禁止尊重，與所採原則相反。",
+          "suggestion_zh": "可將概念明確改成「把使者的呼喚等同一般呼喚」並保留 prohibit，或使用準確描述所要求之區別對待的正面概念配 require；保留兩讀的互連。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.024.r09.e",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "這筆採「眾人呼喚使者」一讀。24:63「لَّا تَجْعَلُوا۟ دُعَآءَ ٱلرَّسُولِ … كَدُعَآءِ بَعْضِكُم بَعْضًا」禁止把兩者等同；但 proposed:對使者呼喚的尊重 配 prohibit，字面成為禁止尊重，與所採原則相反。",
+          "suggestion_zh": "可將概念明確改成「把使者的呼喚等同一般呼喚」並保留 prohibit，或使用準確描述所要求之區別對待的正面概念配 require；保留兩讀的互連。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r02.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r03.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r03.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r03.d",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "25:30「ٱتَّخَذُوا۟ هَـٰذَا ٱلْقُرْءَانَ مَهْجُورًا」控訴棄置《古蘭經》。worship.scripture 定義為誦讀與尊重經典，配 condemn 卻把對棄置的責斥編成對誦讀、尊重經典的譴責。",
+          "suggestion_zh": "改用「棄置／冷落經典」概念配 condemn；保留使者控訴的說話者與敘事語境。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r04.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r04.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "25:43「ٱتَّخَذَ إِلَـٰهَهُۥ هَوَىٰهُ」負面呈現以欲望為神。mind.temperance 是節制欲望，配 condemn 反成譴責節欲，與 principle 相反。",
+          "suggestion_zh": "改提議「以欲望為神／受欲望支配」並配 condemn；不要將譴責欲望支配直接編成譴責節制。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r05.a",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "此筆採 كُفُور 的「忘恩」讀法，原則譴責拒絕感恩；relationships.gratitude condemn 卻指向譴責感恩。25:50「فَأَبَىٰٓ أَكْثَرُ ٱلنَّاسِ إِلَّا كُفُورًا」並不譴責感恩。",
+          "suggestion_zh": "採忘恩讀法時改用「忘恩」概念配 condemn；採不信讀法時另用對應概念，並保留 contested。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claim_type / stances[0]",
+          "severity": "minor",
+          "problem_zh": "25:57 以「قُلْ」命令使者宣示「مَآ أَسْـَٔلُكُمْ عَلَيْهِ مِنْ أَجْرٍ」。principle 正確保留此命令，但 voluntary_commitment 沒有準確表達其受命宣示的性質；community.proselytizing define 也未精確標出不索報酬這項內容。",
+          "suggestion_zh": "類型改為受命宣示的 action_obligation，或以已說明的使者立場作適當類型；概念應明確指向傳達啟示不索取報酬，避免籠統 define。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r05.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.i",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "major",
+          "problem_zh": "25:60 負面呈現「أَنَسْجُدُ لِمَا تَأْمُرُنَا وَزَادَهُمْ نُفُورًا」的拒拜與厭離；worship.devotion condemn、worship.prayer condemn 卻直接譴責虔信與祈禱／禮拜，兩項方向都與拒拜受到批評的原則相反。",
+          "suggestion_zh": "改用「拒絕向至慈者叩拜」概念配 condemn；另筆 .j 已記述叩拜命令，無須把此筆的拒絕行為混同於禮拜本身。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.i",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "25:71「وَمَن تَابَ وَعَمِلَ صَـٰلِحًا فَإِنَّهُۥ يَتُوبُ إِلَى ٱللَّهِ مَتَابًا」肯定悔改且行善者確實轉向真主；中文「才是」比原句的肯定語氣多了一層排他限制。",
+          "suggestion_zh": "將後半改為「悔改並行善者，便是確實轉向真主」，避免額外暗示一個反向排除命題。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r06.j",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.p",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.k",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.l",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.m",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r06.n",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "principle 以「這些人」起句，未交代是前述至慈者的僕人；claimed_consequences 又幾乎逐字重述同一賞報。25:75 的「أُو۟لَـٰٓئِكَ」確實回指前述群體，本筆單獨閱讀時對象不清，且原則與後果欄重複。",
+          "suggestion_zh": "在原則明列「前述至慈者的僕人」與其堅忍所受讚許，將高處、祝安與永居集中放入後果欄，勿把報償再重複成第二份原則。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r06.o",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "claimed_consequences[0].support.status",
+          "severity": "major",
+          "problem_zh": "此筆的 principle 與 known_issues_zh 已承認 لِزَامًا 的指涉要解讀，並以〔懲罰〕補足；後果欄卻對同一補足標 explicit。25:77「فَقَدْ كَذَّبْتُمْ فَسَوْفَ يَكُونُ لِزَامًۢا」沒有直接寫出「懲罰」這個主詞，不能把已承認的讀法升為直接明示。",
+          "suggestion_zh": "後果的 support 改為 interpretive，保留括號與指涉說明，並使 outcome_type 的神罰歸類與該讀法一致。"
+        },
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "scope 正確寫「已否認的人」，據「فَقَدْ كَذَّبْتُمْ」確定；population 卻只有 adherents 且 zh 為 null，未保留這筆已明示的警告對象。",
+          "suggestion_zh": "population.zh 寫「已否認的受話者」；沒有合適標籤時用空 tags，避免把明示的否認者直接當成信徒。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.quran.025.r05.j",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.quran.025.r05.k",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "quran.024.r03",
+      "what_zh": "24:26 對污穢／良善者的配屬評價，以及「這些人」不受所說之事牽累、獲赦免與尊貴供給的宣告未記錄。可依語法保留其評價與賞報，將陰性複數所指標 contested；不必也不應改寫成婚配命令。",
+      "quote": "ٱلْخَبِيثَـٰتُ لِلْخَبِيثِينَ وَٱلْخَبِيثُونَ لِلْخَبِيثَـٰتِ ۖ وَٱلطَّيِّبَـٰتُ لِلطَّيِّبِينَ وَٱلطَّيِّبُونَ لِلطَّيِّبَـٰتِ ۚ أُو۟لَـٰٓئِكَ مُبَرَّءُونَ مِمَّا يَقُولُونَ ۖ لَهُم مَّغْفِرَةٌ وَرِزْقٌ كَرِيمٌ"
+    },
+    {
+      "segment_id": "quran.024.r07",
+      "what_zh": "24:57 告誡不可把不信者看成能在大地上逃脫〔真主〕的人，並以火獄作為其歸宿警告。現有 .e 只記此後不信者受譴責，未收錄本節的告誡與刑罰；可納入相應的不信警告，不能僅以末日說明為由略去。",
+      "quote": "لَا تَحْسَبَنَّ ٱلَّذِينَ كَفَرُوا۟ مُعْجِزِينَ فِى ٱلْأَرْضِ ۚ وَمَأْوَىٰهُمُ ٱلنَّارُ ۖ وَلَبِئْسَ ٱلْمَصِيرُ"
+    },
+    {
+      "segment_id": "quran.025.r03",
+      "what_zh": "25:22–23 對犯罪者的末日負面宣告，尤其所作成為飛散塵埃的後果未記錄。本段現有主張只收高傲、悔恨、交友與棄置經典；應保留這項針對犯罪者的行為評價與後果，避免擅自把它限定成只有驕傲或誤交朋友才會發生。",
+      "quote": "وَقَدِمْنَآ إِلَىٰ مَا عَمِلُوا۟ مِنْ عَمَلٍ فَجَعَلْنَـٰهُ هَبَآءً مَّنثُورًا"
+    }
+  ],
+  "screening": []
+}

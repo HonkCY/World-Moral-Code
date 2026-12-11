@@ -182,7 +182,7 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "王者及非王者",
+    "addressees_zh": "非王者",
     "conditions_zh": null,
     "support": {
      "status": "explicit",
@@ -209,9 +209,9 @@
    ],
    "population": {
     "tags": [
-     "rulers"
+     "all_people"
     ],
-    "zh": "王者及非王者"
+    "zh": "非王者"
    },
    "strength": {
     "level": "unspecified",
@@ -232,9 +232,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：只留「不王不禘」的禁止；王者禘祭的祭法拆為 16.001.d。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：對象改為非王者（all_people），禁止所限制的是不具王者身分的人。"
     }
    }
   },
@@ -470,6 +470,10 @@
     {
      "concept": "social.ritual_propriety",
      "stance": "define"
+    },
+    {
+     "concept": "family.ancestors",
+     "stance": "define"
     }
    ],
    "population": {
@@ -602,6 +606,10 @@
     },
     {
      "concept": "governance.officials",
+     "stance": "recommend"
+    },
+    {
+     "concept": "relationships.benevolence",
      "stance": "recommend"
     }
    ],
@@ -785,6 +793,10 @@
     {
      "concept": "social.gender_roles",
      "stance": "require"
+    },
+    {
+     "concept": "relationships.elders",
+     "stance": "require"
     }
    ],
    "population": {
@@ -955,6 +967,10 @@
     {
      "concept": "social.roles",
      "stance": "define"
+    },
+    {
+     "concept": "social.gender_roles",
+     "stance": "define"
     }
    ],
    "population": {
@@ -1039,6 +1055,10 @@
     {
      "concept": "social.roles",
      "stance": "define"
+    },
+    {
+     "concept": "social.gender_roles",
+     "stance": "define"
     }
    ],
    "population": {
@@ -1100,7 +1120,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
-    "conditions_zh": "同姓親屬相隔四世、五世、六世",
+    "conditions_zh": "四世、五世、六世（原文未明示世數的起算方式）",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -1118,11 +1138,16 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「六世親屬竭」限於此處服制語境，不能據此推出可以通婚。"
+    "「六世親屬竭」限於此處服制語境，不能據此推出可以通婚。",
+    "「四世」「五世」「六世」的起算方式本段未明示；譯文讀作自同一祖先起算的世數（generations removed from the same common ancestor）。"
    ],
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "define"
+    },
+    {
+     "concept": "family.kin_priority",
      "stance": "define"
     }
    ],
@@ -1146,12 +1171,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b077",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪去補字〔服制關係〕，保留「親屬竭」。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：條件刪去「相隔」，不把世次補成兩名親屬之間的代差。"
     }
    }
   },
@@ -1168,7 +1193,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "以姓相繫而不分別、以共食相聯而不分殊的〔族人〕，即使相隔百世也不通婚，這是周道。",
+    "statement_zh": "以姓相繫而不加分別，以共食相聯而不使分殊，即使到了百世也不通婚，這是周道。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1185,7 +1210,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "以姓相繫的同族之人（承上文「庶姓別於上」而言）",
-    "conditions_zh": "以姓相繫而不分別、以共食相聯而不分殊；雖相隔百世",
+    "conditions_zh": "即使到了百世",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -1198,7 +1223,7 @@
       {
        "segment_id": "liji.16.007",
        "role": "original",
-       "quote": "繫之以姓而弗别，綴之以食而弗殊，雖百世"
+       "quote": "雖百世而昏姻不通者，周道然也。"
       }
      ]
     }
@@ -1209,7 +1234,8 @@
    "alternatives": [],
    "known_issues_zh": [
     "原文以「周道然也」陳述為周代之道，不是直接的命令句；對象「同姓」是承上文的讀法。",
-    "「繫之以姓…綴之以食…」也可讀為不通婚的理由；因原則已含此語，這裡只作條件，不另列理由。"
+    "「繫之以姓…綴之以食…」說的是同族以姓、以共食維繫，可讀為不通婚的根據；不是另須實際共食才適用的門檻。因與原則同語，不另列理由。",
+    "「百世」指世代延續之久，原文未說明起算方式。"
    ],
    "stances": [
     {
@@ -1240,9 +1266,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：理由重述原則中的條件，移入 scope.conditions_zh。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：共姓、共食不再列為適用條件，條件只留「雖百世」；原則轉述不把它寫成限定語。"
     }
    }
   },
@@ -1293,6 +1319,18 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "define"
+    },
+    {
+     "concept": "family.kin_priority",
+     "stance": "define"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "define"
+    },
+    {
+     "concept": "relationships.elders",
      "stance": "define"
     }
    ],
@@ -1433,7 +1471,7 @@
    "justifications": [
     {
      "kind": "relationship_role",
-     "statement_zh": "〔族人與君的關係〕依位而定，不依親戚關係。",
+     "statement_zh": "因〔君與族人有〕位〔的分別〕，〔族人不能憑親戚關係戚君〕。",
      "support": {
       "status": "interpretive",
       "layer": "primary_text",
@@ -1450,7 +1488,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "君的族人",
-    "conditions_zh": "君合族時",
+    "conditions_zh": null,
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -1469,11 +1507,16 @@
    "alternatives": [],
    "known_issues_zh": [
     "「戚君」讀作以親戚身分親近君主；不補成求官、干政等特定行為。",
-    "譯文以合族之道為召集族人共食（assemble and feast），原文未明說其內容。"
+    "譯文以合族之道為召集族人共食（assemble and feast），原文未明說其內容。",
+    "「君有合族之道」是本句的論述背景，原文未把禁令限於君合族之時。"
    ],
    "stances": [
     {
      "concept": "social.hierarchy",
+     "stance": "require"
+    },
+    {
+     "concept": "family.kin_priority",
      "stance": "prohibit"
     }
    ],
@@ -1497,12 +1540,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b077",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：併入原 16.011.a 的「君有合族之道」，刪去補字〔而不顧其位〕。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：刪去「君合族時」的條件；social.hierarchy 改 require（維護位序）；理由縮為位序之別。"
     }
    }
   },
@@ -1939,6 +1982,10 @@
     {
      "concept": "family.ancestors",
      "stance": "define"
+    },
+    {
+     "concept": "social.deference",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2024,6 +2071,10 @@
     {
      "concept": "family.ancestors",
      "stance": "define"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2204,6 +2255,10 @@
    "stances": [
     {
      "concept": "social.roles",
+     "stance": "recommend"
+    },
+    {
+     "concept": "speech.restraint",
      "stance": "recommend"
     }
    ],
@@ -2411,5 +2466,5 @@
   }
  ],
  "notes_zh": "依中文原文抽取；敘事不推廣為普遍義務，服制與宗法的制度界定保留為界定性主張。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

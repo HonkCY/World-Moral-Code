@@ -1,0 +1,130 @@
+{
+  "batch_id": "zhuangzi.b040",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/zhuangzi/zhuangzi.b040.json",
+  "summary_zh": "已逐條核對17筆主張，並檢查兩段的規範內容與郭象注。兩筆概念立場的正負方向顛倒，另有對話對象未填及「不知所求」概念化過強的輕微問題；郭象關於任其自復以不離本的方法與後果尚未完整呈現。兩段均標為 yes，篩選無誤。",
+  "claims": [
+    {
+      "claim_id": "clm.zhuangzi.11.05.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "scope.addressees_zh",
+          "severity": "minor",
+          "problem_zh": "這段是鴻蒙回答雲將的求教；同筆 known_issues_zh 也已說明「鴻蒙對雲將的教導」，但 scope.addressees_zh 仍為 null，未保留已知的對話對象。",
+          "suggestion_zh": "將對話受教者填為「雲將」，並引包含雲將問話與鴻蒙答語的原文；繼續保留不直接推廣為普遍命令的說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.g",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "郭象說「知而不默，常自失也」，本筆原則也勸阻「知而不默」；但 concept_proposals 將「知而守默」定義為「知而保持默然，不以不默而自失」，再對此正面概念標 discourage，等於勸阻守默，方向相反。",
+          "suggestion_zh": "保留原則的負面措辭時，將概念改為「proposed:知而不默」並同步改寫概念定義，立場維持 discourage；不要對「知而守默」標 discourage。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.c",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "stances[0]",
+          "severity": "major",
+          "problem_zh": "本筆將「有大物者，不可以物；物而不物，故能物物」讀為不可使自身成為物；但「主物而不物」的概念定義是「處置、運用物而自身不成為物或不受物所用」，正是此讀法所肯定的狀態。對整個正面概念標 prohibit，會變成禁止主物而不物，與原則相反。",
+          "suggestion_zh": "保留 action_prohibition 與原則時，另用表示「主物者自身成物」的負面概念搭配 prohibit，並同步修改概念提案；保留現有 contested 狀態及不同讀法說明。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.f",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.g",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.h",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.06.i",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.11.05.h",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept / concept_proposals[0]",
+          "severity": "minor",
+          "problem_zh": "原文是「浮遊不知所求，猖狂不知所往」，原則也保留「不知」；概念卻命名為「無所求之遊」，並定義成「不懷所求、不定所往」，把不知道所求轉為沒有追求。這比本筆採用的原文轉述更強，且已超出其保留歧義的處理。",
+          "suggestion_zh": "改稱「不知所求所往之遊」等貼近原文的概念，定義保留「不知所求、不知所往」，不要直接斷言毫無追求。"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "zhuangzi.11.05",
+      "what_zh": "郭象以渾沌無知、任其自行復歸為終身不離本的方法。原文主張 c 僅把「各復其根而不知」列為形上學前提；注釋主張 f 雖談交付自然與自化，仍未呈現「任其自復」及「終身不離其本」這組方法與後果。宜於郭象注釋層補足，不混入原文層。",
+      "quote": "渾沌無知而任其自復，乃能終身不離其本也。"
+    }
+  ],
+  "screening": []
+}

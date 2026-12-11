@@ -397,6 +397,14 @@
     {
      "concept": "relationships.retaliation",
      "stance": "prohibit"
+    },
+    {
+     "concept": "justice.punishment",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "mind.ill_will",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -591,6 +599,10 @@
     {
      "concept": "proposed:在願善上效法神",
      "stance": "require"
+    },
+    {
+     "concept": "mind.intention",
+     "stance": "require"
     }
    ],
    "population": {
@@ -681,6 +693,10 @@
     },
     {
      "concept": "relationships.retaliation",
+     "stance": "praise"
+    },
+    {
+     "concept": "justice.punishment",
      "stance": "praise"
     }
    ],
@@ -795,6 +811,10 @@
     {
      "concept": "mind.anger",
      "stance": "condemn"
+    },
+    {
+     "concept": "justice.retribution",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -881,6 +901,10 @@
     {
      "concept": "mind.anger",
      "stance": "condemn"
+    },
+    {
+     "concept": "self.mean",
+     "stance": "require"
     }
    ],
    "population": {
@@ -979,7 +1003,7 @@
    },
    "exceptions": [
     {
-     "statement_zh": "若行動不完整，例如憤怒先於理性判斷，或所欲報復之事微不足道，則可能只是小罪（venial sin）。",
+     "statement_zh": "若行動不完整，則可能只是小罪（venial sin）：例如憤怒的運動先於理性判斷，或所欲施行的報復本身極輕微（如輕扯孩童的頭髮），以致即使付諸行動也不構成大罪。",
      "support": {
       "status": "interpretive",
       "layer": "translation",
@@ -998,6 +1022,11 @@
         "segment_id": "aquinas-st.2-2.q158.a03",
         "role": "translation",
         "quote": "as when one desires to be avenged in a trifling matter, which should be deemed of no account,"
+       },
+       {
+        "segment_id": "aquinas-st.2-2.q158.a03",
+        "role": "translation",
+        "quote": "so that even if one proceeded to action, it would not be a mortal sin, for instance by pulling a child slightly by the hair,"
        }
       ]
      }
@@ -1018,6 +1047,10 @@
     },
     {
      "concept": "mind.intention",
+     "stance": "condemn"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "condemn"
     }
    ],
@@ -1043,12 +1076,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b037",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：例外的第二項改為「所欲施行的報復本身極輕微」，避免讀成起因微小；補上「即使付諸行動也不構成大罪」的引文。"
     }
    }
   },
@@ -1319,6 +1352,10 @@
    "stances": [
     {
      "concept": "mind.anger",
+     "stance": "rank"
+    },
+    {
+     "concept": "wellbeing.pleasure",
      "stance": "rank"
     }
    ],
@@ -1768,6 +1805,10 @@
     {
      "concept": "mind.anger",
      "stance": "condemn"
+    },
+    {
+     "concept": "mind.intention",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1858,6 +1899,10 @@
    "stances": [
     {
      "concept": "relationships.retaliation",
+     "stance": "condemn"
+    },
+    {
+     "concept": "mind.intention",
      "stance": "condemn"
     }
    ],
@@ -2023,6 +2068,14 @@
    "stances": [
     {
      "concept": "proposed:褻瀆神",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.harsh",
+     "stance": "condemn"
+    },
+    {
+     "concept": "worship.divine_name",
      "stance": "condemn"
     }
    ],
@@ -2310,7 +2363,24 @@
      "kind": "utility"
     }
    ],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "character",
+     "direction": "if_violated",
+     "statement_zh": "〔作者引金口若望之言：〕不合理的忍耐是許多惡德的溫床，滋長怠忽，不但鼓動惡人，甚至鼓動善人作惡。",
+     "support": {
+      "status": "interpretive",
+      "layer": "translation",
+      "evidence": [
+       {
+        "segment_id": "aquinas-st.2-2.q158.a08",
+        "role": "translation",
+        "quote": "For unreasonable patience is the hotbed of many vices, it fosters negligence, and incites not only the wicked but even the good to do wrong."
+       }
+      ]
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": "應當發怒，並依理性判斷施行懲治時。",
@@ -2336,11 +2406,16 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "立場 require 只限於應當發怒、理性判斷要求懲治之時；本主張不是要求一切情況都發怒，而是譴責在這種時候欠缺憤怒。"
+    "立場 require 只限於應當發怒、理性判斷要求懲治之時；本主張不是要求一切情況都發怒，而是譴責在這種時候欠缺憤怒。",
+    "後果一項出自反面論證所引的金口若望（譯者註：實出自偽託金口若望的《瑪竇福音未完成註釋》）；作者在正文採納此語，並解釋其中的「憤怒」指依理性判斷施行懲治的意志運動，而非激情。"
    ],
    "stances": [
     {
      "concept": "mind.anger",
+     "stance": "require"
+    },
+    {
+     "concept": "justice.punishment",
      "stance": "require"
     }
    ],
@@ -2366,12 +2441,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "aquinas-st.b037",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-03",
-     "notes_zh": "修訂：立場由 mind.anger condemn 改為 require（限於應怒之時），避免讀成譴責憤怒。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補上作者所引金口若望之言宣稱的後果（不合理的忍耐滋長惡德與怠忽、鼓動人作惡），並註明出處與正文對「憤怒」的解釋。"
     }
    }
   },
@@ -2668,6 +2743,10 @@
     {
      "concept": "mind.anger",
      "stance": "condemn"
+    },
+    {
+     "concept": "mind.ill_will",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -2763,6 +2842,10 @@
     {
      "concept": "relationships.retaliation",
      "stance": "condemn"
+    },
+    {
+     "concept": "justice.punishment",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -2798,5 +2881,5 @@
   }
  ],
  "notes_zh": "僅依批次提供的英譯抽取阿奎那自己的結論；未附拉丁原文，支持均標為 translation／interpretive。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

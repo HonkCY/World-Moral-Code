@@ -1,0 +1,171 @@
+{
+  "batch_id": "nawawi40.b003",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/nawawi40/nawawi40.b003.json",
+  "summary_zh": "逐一核對本批十段原文與二十五筆主張，未發現使原意反轉、捏造理由或後果等重大錯誤。五筆有強度、概念對應、推論前提層級或拆分方面的輕微問題；未確認有遺漏的規範性主張，逐段篩選亦可接受。",
+  "claims": [
+    {
+      "claim_id": "clm.nawawi40.14.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.15.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.15.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.15.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.16.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.17.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength",
+          "severity": "minor",
+          "problem_zh": "原文「إن الله كتب الإحسان على كل شئ」以 كتب 表示安拉已規定此事，已有明確約束的文字線索。以「沒有給出教法上的等級」為由標 unspecified，混淆了強度與 native_label；規範不要求先有教法分類名才能判為 strong。",
+          "suggestion_zh": "strength.level 改為 strong，native_label 仍可為 null；不要補入原文沒有的教法分類。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.nawawi40.17.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.17.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.18.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.18.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "「وأتبع السيئة الحسنة تمحها」要求以善行接續惡行並抹去它，未限定善行須直接改正原先的過失。repair.correcting_faults（改過）容易把補償、抵消惡行的要求縮成改正該項過失。",
+          "suggestion_zh": "改用較貼近此處補贖功能的 repair.atonement，保留 require；不要增添停止某項惡行或直接修復原損害的條件。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.nawawi40.18.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.19.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.19.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "assumptions[0].support.layer",
+          "severity": "minor",
+          "problem_zh": "命定的敘述確實見於「واعلم أن الأمة لو اجتمعت」等引文，但 support.note_zh 自認把它連到祈求、求助主張是「整理者依上下文的讀法」。依抽取規範，整理者推論出的前提須標 curator；目前雖已標 interpretive，layer 仍為 primary_text。",
+          "suggestion_zh": "將此推論性前提的 support.layer 改為 curator，保留原文證據、interpretive 狀態及說明；不要改成原文明示的理由。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.nawawi40.19.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.19.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.20.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.20.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances",
+          "severity": "minor",
+          "problem_zh": "此爭議讀法把「إذا لم تستح فاصنع ما شئت」理解為允許做無可羞恥之事；羞恥是許可的判準，不是被允許的行為。self.shame 搭配 permit 會把許可方向掛到「知恥」本身，與 principle 的對象不合。",
+          "suggestion_zh": "保留 contested 與另一讀法的連結；為此條件性行為許可使用貼切的 proposed 概念，例如「無可羞恥之事的行為許可」，並補 concept_proposals。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.nawawi40.21.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "principle / claim splitting",
+          "severity": "minor",
+          "problem_zh": "「قل آمنت بالله، ثم استقم」含宣說信仰與其後持守端正兩項不同要求，目前合為一筆。兩者可各自陳述，原文的 ثم 給出先後關係，未說它們不可分；因此較不符合一筆一項行為或心態及獨立條目拆分的規定。",
+          "suggestion_zh": "分為宣說「我信仰安拉」與「其後持守端正」兩筆；各自使用對應概念，保留相同問者，並在第二筆保留原文的先後關係。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.nawawi40.22.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.23.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.23.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.23.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.23.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.23.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.nawawi40.23.f",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

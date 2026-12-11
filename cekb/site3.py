@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import gzip
 import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -274,8 +275,21 @@ def parallel_for_quote(sd: "SiteData", ev: dict) -> list[tuple[str, str, str]]:
 
 
 # ------------------------------------------------------------------- URLs
+# Shard mode (static hosting with a size limit, e.g. GitHub Pages): instead of one HTML file per claim, every claim page is
+# rendered with the same template, packed into CLAIM_SHARDS gzip JSON shards (data/claim-shards/<n>.json.gz) and shown by one
+# shell page, claim.html?id=<claim id>, which picks the shard by the FNV-1a hash of the id (same function in assets/app3.js).
+CLAIM_SHARDS = 0
+
+
+def claim_shard(cid: str) -> int:
+    h = 0x811C9DC5
+    for b in cid.encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h % CLAIM_SHARDS
+
+
 def claim_url(cid: str) -> str:
-    return f"claim/{cid}.html"
+    return f"claim.html?id={cid}" if CLAIM_SHARDS else f"claim/{cid}.html"
 
 
 def concept_url(cid: str) -> str:
@@ -454,7 +468,9 @@ def _js(obj) -> str:
 
 
 # ------------------------------------------------------------------- build
-def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None) -> int:
+def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None, shards: int = 0) -> int:
+    global CLAIM_SHARDS
+    CLAIM_SHARDS = shards
     kb = kb or load()
     sd = SiteData(kb)
     env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["html"]),
@@ -464,7 +480,7 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None) -> int:
         LAYER_PLAIN=LAYER_PLAIN, STATUS_PLAIN=STATUS_PLAIN, ISTATUS_PLAIN=ISTATUS_PLAIN, TYPE_ZH=TYPE_ZH,
         VERDICT_ZH=VERDICT_ZH, SPEECH_ZH=SPEECH_ZH, CONFLICT_ZH=CONFLICT_ZH, SKOS_ZH=SKOS_ZH, DIFF_ZH=DIFF_ZH,
         claim_url=claim_url, concept_url=concept_url, domain_url=domain_url, system_url=system_url,
-        work_url=work_url, conflict_url=conflict_url, topic_url=topic_url, short=short, is_cjk=is_cjk,
+        claim_shards=shards, work_url=work_url, conflict_url=conflict_url, topic_url=topic_url, short=short, is_cjk=is_cjk,
         claim_quotes=claim_quotes, derive_cn=cn.derive, commentary_blocks=commentary_blocks,
         svg_bars=svg_bars, svg_heat=svg_heat, tojson=_js,
         portfolio_payload=lambda c: portfolio_payload(sd, c),
@@ -515,8 +531,22 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None) -> int:
         for i, pg in enumerate(pages):
             page(pg["url"], "text.html", "systems", w=w, pg=pg,
                  prev=pages[i - 1] if i else None, next=pages[i + 1] if i + 1 < len(pages) else None)
-    for cid, c in sd.claims.items():
-        page(claim_url(cid), "claim.html", "", c=c)
+    if shards:
+        packs: dict[int, dict] = {}
+        tpl = env.get_template("claim.html")
+        for cid, c in sd.claims.items():
+            html = tpl.render(root="", nav="", here="claim.html", c=c)
+            title = html[html.index("<title>") + 7:html.index(" · World Moral Code</title>")]
+            body = html[html.index('<main id="main">') + 16:html.rindex("</main>")]
+            packs.setdefault(claim_shard(cid), {})[cid] = [title, body.strip()]
+        (out / "data" / "claim-shards").mkdir(parents=True, exist_ok=True)
+        for k, pack in packs.items():
+            (out / "data" / "claim-shards" / f"{k}.json.gz").write_bytes(
+                gzip.compress(json.dumps(pack, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0))
+        page("claim.html", "claim_shell.html", "")
+    else:
+        for cid, c in sd.claims.items():
+            page(claim_url(cid), "claim.html", "", c=c)
     page("domains.html", "domains.html", "domains")
     for did in sd.domains:
         page(domain_url(did), "domain.html", "domains", d=sd.domains[did])
@@ -540,6 +570,6 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None) -> int:
 
 
 def main() -> int:
-    n = build()
+    n = build(shards=int(os.environ.get("WMC_CLAIM_SHARDS", "0") or 0))
     print(f"wrote {n} pages to {SITE_OUT}")
     return 0

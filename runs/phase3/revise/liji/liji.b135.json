@@ -129,6 +129,10 @@
     {
      "concept": "death.mourning",
      "stance": "recommend"
+    },
+    {
+     "concept": "sexuality.modesty",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -321,7 +325,11 @@
    "stances": [
     {
      "concept": "family.filial_piety",
-     "stance": "define"
+     "stance": "praise"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -346,12 +354,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b135",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：去掉補出的「存」，語氣改為中性描述。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「孝子之志也」是定性肯定而非界定，立場改 praise。"
     }
    }
   },
@@ -560,12 +568,27 @@
      ]
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "禿者不著免：身有固疾，不能備足禮節。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.35.003",
+        "role": "original",
+        "quote": "然則秃者不免，傴者不袒，跛者不踊，非不悲也，身有錮疾，不可以備禮也。"
+       }
+      ]
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "本句是對「冠者不肉袒」之問的回答；冠者指已加冠的〔成年男子〕，非所有人。"
+    "本句是對「冠者不肉袒」之問的回答；所限制的是戴冠與肉袒並行，肉袒時以免代冠。"
    ],
    "stances": [
     {
@@ -598,9 +621,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：立場由 death.mourning prohibit 改為 social.etiquette prohibit；禁止的是喪中具體儀節（冠者肉袒），不是守喪本身。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：註記不再把冠者等同已行冠禮者；補入禿者不免的開緣。"
     }
    }
   },
@@ -647,22 +670,7 @@
      ]
     }
    },
-   "exceptions": [
-    {
-     "statement_zh": "禿者不著免，傴者不袒，跛者不踊；這些是因固疾不能備禮的情形。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "liji.35.003",
-        "role": "original",
-        "quote": "然則秃者不免，傴者不袒，跛者不踊，非不悲也，身有錮疾，不可以備禮也。"
-       }
-      ]
-     }
-    }
-   ],
+   "exceptions": [],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
@@ -671,6 +679,14 @@
     {
      "concept": "death.mourning",
      "stance": "define"
+    },
+    {
+     "concept": "death.funeral",
+     "stance": "rank"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "exempt"
     }
    ],
    "population": {
@@ -696,12 +712,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b135",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：原文非比較兩種價值，改為 virtue_or_character／define；原則補出固疾者；population 依原文對象。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：禿、傴、跛三例是「以哀為主」的說明而非其例外，exceptions 清空（原則已載）。"
     }
    }
   },
@@ -778,6 +794,10 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.roles",
      "stance": "require"
     }
    ],
@@ -884,7 +904,11 @@
    "stances": [
     {
      "concept": "family.filial_piety",
-     "stance": "define"
+     "stance": "praise"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -909,12 +933,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b135",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：原則補「禮義之經」；理由寫明是對禮義來源的說明。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「此孝子之志也」是定性肯定而非界定，立場改 praise。"
     }
    }
   },
@@ -991,6 +1015,10 @@
     {
      "concept": "social.etiquette",
      "stance": "prohibit"
+    },
+    {
+     "concept": "family.filial_piety",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1053,9 +1081,9 @@
    "justifications": [
     {
      "kind": "relationship_role",
-     "statement_zh": "避開尊者所處之地〔而不用杖〕。",
+     "statement_zh": "堂上是尊者所在之處，〔不用杖是〕對此敬避。",
      "support": {
-      "status": "explicit",
+      "status": "interpretive",
       "layer": "primary_text",
       "evidence": [
        {
@@ -1063,7 +1091,8 @@
         "role": "original",
         "quote": "辟尊者之處也。"
        }
-      ]
+      ],
+      "note_zh": "「辟」讀為敬避，是轉述的解讀。"
      }
     }
    ],
@@ -1097,6 +1126,10 @@
     {
      "concept": "social.etiquette",
      "stance": "prohibit"
+    },
+    {
+     "concept": "social.deference",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1124,9 +1157,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：立場由 death.mourning prohibit 改為 social.etiquette prohibit，與同段「堂上不趨」一致；禁止的是堂上持杖，不是守喪本身。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：理由改寫，避免把「辟」讀成離開堂上。"
     }
    }
   },
@@ -1396,6 +1429,10 @@
     {
      "concept": "death.mourning",
      "stance": "recommend"
+    },
+    {
+     "concept": "health.body_care",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -1488,6 +1525,10 @@
     {
      "concept": "death.mourning",
      "stance": "praise"
+    },
+    {
+     "concept": "social.gender_roles",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1521,8 +1562,406 @@
      "notes_zh": "修訂：第二輪驗證者指出遺漏；與 clm.liji.35.003.b 的「以哀為主」相承，但另述男女哀之至的表現。"
     }
    }
+  },
+  {
+   "id": "clm.liji.35.001.d",
+   "segment_ids": [
+    "liji.35.001"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "親始死徒跣扱衽而哭",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "父母剛去世時，〔喪親者〕「雞斯」、赤足，把衣襟下擺插入腰帶，交手而哭。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "親始死，雞斯徒跣，扱上衽，交手哭。"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "〔喪親者〕",
+    "conditions_zh": "父母剛去世時",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "親始死，雞斯徒跣，扱上衽，交手哭。"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "原文以敘述初喪行為的方式呈現，未用命令語氣；規範性來自禮書語境，強度未說明。",
+    "「雞斯」字義不明，Legge 譯作去冠而留笄與束髮之帛；此處照錄原字。"
+   ],
+   "stances": [
+    {
+     "concept": "death.mourning",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "children"
+    ],
+    "zh": "〔喪親者〕"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "direct_teaching"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b135",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出遺漏的初喪儀節；依禮書敘述整理，不作命令。"
+    }
+   }
+  },
+  {
+   "id": "clm.liji.35.001.e",
+   "segment_ids": [
+    "liji.35.001"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "袒踊哭泣盡哀而止",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "〔喪親者〕悲哀滿懷、氣盛，所以袒露而踊；哭泣辟踊，到哀情盡了才停。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "惻怛之心，痛疾之意，悲哀志懣氣盛，故袒而踊之，所以動體、安心、下氣也。"
+      },
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "故哭泣辟踊，盡哀而止矣。"
+      }
+     ]
+    }
+   },
+   "justifications": [
+    {
+     "kind": "emotion_sympathy",
+     "statement_zh": "袒而踊是用來活動身體、安定心神、平下氣息。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.35.001",
+        "role": "original",
+        "quote": "故袒而踊之，所以動體、安心、下氣也。"
+       }
+      ]
+     }
+    }
+   ],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "〔喪親者〕",
+    "conditions_zh": "親喪中移動遺體、抬舉棺柩及送葬反哭之時",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "動尸舉柩，哭踊無數。"
+      },
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "故哭泣辟踊，盡哀而止矣。"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "原文以敘述並解說哭踊之禮的方式呈現，未用命令語氣；強度未說明。婦人不袒的情形見 clm.liji.35.001.a。"
+   ],
+   "stances": [
+    {
+     "concept": "death.mourning",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "children"
+    ],
+    "zh": "〔喪親者〕"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "direct_teaching"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b135",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出遺漏的袒踊之禮及其用意、盡哀而止。"
+    }
+   }
+  },
+  {
+   "id": "clm.liji.35.001.f",
+   "segment_ids": [
+    "liji.35.001"
+   ],
+   "claim_type": "ideal_or_exhortation",
+   "title_zh": "祭於宗廟以鬼饗之",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "〔葬後〕在宗廟祭祀〔亡親〕，以待鬼之禮使其受享。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "祭之宗廟，以鬼饗之，徼幸復反也。"
+      }
+     ]
+    }
+   },
+   "justifications": [
+    {
+     "kind": "emotion_sympathy",
+     "statement_zh": "是僥倖地盼望〔亡親〕能夠回來。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.35.001",
+        "role": "original",
+        "quote": "徼幸復反也。"
+       }
+      ]
+     }
+    }
+   ],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "〔喪親者〕",
+    "conditions_zh": "〔送葬反哭之後〕",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.001",
+       "role": "original",
+       "quote": "祭之宗廟，以鬼饗之，徼幸復反也。"
+      }
+     ],
+     "note_zh": "時點依上下文（送葬、反哭之後）推定。"
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "原文以敘述方式呈現，未用命令語氣；強度未說明。"
+   ],
+   "stances": [
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "recommend"
+    }
+   ],
+   "population": {
+    "tags": [
+     "children"
+    ],
+    "zh": "〔喪親者〕"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "direct_teaching"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b135",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出遺漏的宗廟祭祀及其理由。"
+    }
+   }
+  },
+  {
+   "id": "clm.liji.35.004.b",
+   "segment_ids": [
+    "liji.35.004"
+   ],
+   "claim_type": "constitutive_rule",
+   "title_zh": "免為不冠者所服",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "免是不戴冠的人所服用的〔首服〕。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.004",
+       "role": "original",
+       "quote": "不冠者之所服也。"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "不冠者",
+    "conditions_zh": "〔喪中〕",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "liji.35.004",
+       "role": "original",
+       "quote": "免者以何爲也？"
+      },
+      {
+       "segment_id": "liji.35.004",
+       "role": "original",
+       "quote": "不冠者之所服也。"
+      }
+     ],
+     "note_zh": "喪中的條件依本篇語境。"
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "本句是對「免者以何爲也」的回答；其後所引童子之例見 clm.liji.35.004.a，肉袒時以免代冠見 clm.liji.35.003.a。"
+   ],
+   "stances": [
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "all_people"
+    ],
+    "zh": "不冠者"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": null,
+    "mode": "dialogue_answer"
+   },
+   "tradition": "confucianism",
+   "system": "confucianism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "liji.b135",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出遺漏的免之適用關係，不限於童子。"
+    }
+   }
   }
  ],
  "notes_zh": "僅依中文原文抽取；喪中情狀及器物解說不逕改作義務。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

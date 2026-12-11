@@ -576,6 +576,10 @@
     {
      "concept": "worship.idolatry",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.one_god",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -745,6 +749,10 @@
    "stances": [
     {
      "concept": "proposed:義人身分",
+     "stance": "praise"
+    },
+    {
+     "concept": "knowledge.wisdom",
      "stance": "praise"
     }
    ],
@@ -1263,6 +1271,10 @@
     {
      "concept": "proposed:服從先知",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1500,6 +1512,10 @@
     {
      "concept": "proposed:服從先知",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1694,6 +1710,10 @@
     {
      "concept": "proposed:服從先知",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1887,6 +1907,10 @@
    "stances": [
     {
      "concept": "proposed:服從先知",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "require"
     }
    ],
@@ -2098,6 +2122,10 @@
     {
      "concept": "proposed:服從先知",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2221,6 +2249,10 @@
    "stances": [
     {
      "concept": "proposed:不驅逐信士",
+     "stance": "recommend"
+    },
+    {
+     "concept": "relationships.impartiality",
      "stance": "recommend"
     }
    ],
@@ -2952,6 +2984,10 @@
     {
      "concept": "sexuality.same_sex",
      "stance": "condemn"
+    },
+    {
+     "concept": "sexuality.marital_relations",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -3057,6 +3093,10 @@
     {
      "concept": "property.fair_trade",
      "stance": "require"
+    },
+    {
+     "concept": "property.fraud",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -3139,6 +3179,14 @@
    "stances": [
     {
      "concept": "proposed:敗壞大地",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "property.fair_trade",
+     "stance": "require"
+    },
+    {
+     "concept": "property.fraud",
      "stance": "prohibit"
     }
    ],
@@ -3385,7 +3433,7 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:拒信啟示",
      "stance": "condemn"
     }
    ],
@@ -3402,6 +3450,14 @@
     "speaker_zh": "真主（Allāh）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拒信啟示",
+     "domain": "knowledge",
+     "definition_zh": "不信所降示的啟示之負面評價。",
+     "why_zh": "knowledge.right_view 是正面概念，配 condemn 會讀成譴責正確信念；原文責評的是不信。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -3412,9 +3468,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：註明本筆是對拒信者結局的陳述，以及 condemn 的字面依據。"
+     "notes_zh": "修訂：立場改用負面提議概念「拒信啟示」condemn，避免以正見概念承載其反面。"
     }
    }
   },
@@ -3423,7 +3479,7 @@
    "segment_ids": [
     "quran.026.r11"
    ],
-   "claim_type": "action_obligation",
+   "claim_type": "action_prohibition",
    "title_zh": "不得向別神祈求",
    "reading": {
     "basis": "primary_text",
@@ -3482,11 +3538,13 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "原文是呼求（tadʿu）真主之外的另一位神，沒有說到偶像；worship.idolatry 是清單中最近的概念，與本批對「為真主配上同等者」的處理一致。"
+   ],
    "stances": [
     {
-     "concept": "worship.one_god",
-     "stance": "require"
+     "concept": "worship.idolatry",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -3509,12 +3567,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原文是否定命令（lā tadʿu），類型改 action_prohibition，立場改為對被禁行為的 prohibit。"
     }
    }
   },
@@ -3569,6 +3627,10 @@
    "stances": [
     {
      "concept": "community.proselytizing",
+     "stance": "require"
+    },
+    {
+     "concept": "family.kin_priority",
      "stance": "require"
     }
    ],
@@ -4054,8 +4116,16 @@
    ],
    "stances": [
     {
-     "concept": "self.integrity",
+     "concept": "proposed:言行不一",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "exempt"
+    },
+    {
+     "concept": "relationships.retaliation",
+     "stance": "exempt"
     }
    ],
    "population": {
@@ -4071,6 +4141,14 @@
     "speaker_zh": "真主（Allāh）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "言行不一",
+     "domain": "self",
+     "definition_zh": "說自己不做的事、言語與行為不相符的負面評價。",
+     "why_zh": "self.integrity 是正面概念，配 condemn 方向相反；原文批評的是「說自己不做的事」。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -4078,12 +4156,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改用負面提議概念「言行不一」condemn。"
     }
    }
   },
@@ -4114,24 +4192,7 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [
-    {
-     "statement_zh": "他們將知道自己的歸宿；本句未具體說明歸宿內容。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "quran.026.r11",
-        "role": "original",
-        "quote": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَذَكَرُوا۟ ٱللَّهَ كَثِيرًا وَٱنتَصَرُوا۟ مِنۢ بَعْدِ مَا ظُلِمُوا۟ ۗ وَسَيَعْلَمُ ٱلَّذِينَ ظَلَمُوٓا۟ أَىَّ مُنقَلَبٍ يَنقَلِبُونَ"
-       }
-      ]
-     },
-     "outcome_type": "divine_punishment",
-     "direction": "unspecified"
-    }
-   ],
+   "claimed_consequences": [],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": null,
@@ -4145,7 +4206,9 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "原文只說他們將知道自己轉歸何處，沒有說明歸宿的內容；不另列後果。"
+   ],
    "stances": [
     {
      "concept": "proposed:作惡",
@@ -4180,12 +4243,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：刪去重述主張的後果（4.1 第 2 類）。"
     }
    }
   },
@@ -4269,6 +4332,14 @@
    "stances": [
     {
      "concept": "worship.prayer",
+     "stance": "praise"
+    },
+    {
+     "concept": "generosity.religious_dues",
+     "stance": "praise"
+    },
+    {
+     "concept": "knowledge.right_view",
      "stance": "praise"
     }
    ],
@@ -4354,6 +4425,14 @@
    "stances": [
     {
      "concept": "generosity.religious_dues",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "praise"
+    },
+    {
+     "concept": "knowledge.right_view",
      "stance": "praise"
     }
    ],
@@ -4456,6 +4535,14 @@
     {
      "concept": "knowledge.right_view",
      "stance": "praise"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "praise"
+    },
+    {
+     "concept": "generosity.religious_dues",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -4535,7 +4622,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "屬當時情境中的安慰；接續 11 節的例外句轉入作惡後改過者的赦免，不推為所有人永不應害怕。"
+    "屬當時情境中的安慰，不推為所有人永不應害怕。",
+    "緊接的 27:11「illā man ẓalama…」（除非／但行了不義、然後以善代惡的人）與「使者在我面前不害怕」如何連接，讀法未定：可讀為這句話的例外，也可讀為另起一句的轉折（「但是……」）。原文不足以決定，所以不列入 exceptions；該句的內容見 clm.quran.027.r01.e。"
    ],
    "stances": [
     {
@@ -4563,12 +4651,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：在 known_issues_zh 寫明 27:11 例外句的連接歧義。"
     }
    }
   },
@@ -4733,11 +4821,15 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:否認真主的跡象",
      "stance": "condemn"
     },
     {
      "concept": "mind.pride",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.lying",
      "stance": "condemn"
     }
    ],
@@ -4754,6 +4846,14 @@
     "speaker_zh": "真主（Allāh）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "否認真主的跡象",
+     "domain": "knowledge",
+     "definition_zh": "否認真主的跡象（āyāt）之負面評價。",
+     "why_zh": "knowledge.right_view 是正面概念，配 condemn 方向相反；原文責評的是否認跡象。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -4764,9 +4864,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：principle 只寫明知而因不義與高傲否認，「察看結局」移到 known_issues_zh；依 ʿuluww 加 mind.pride condemn。"
+     "notes_zh": "修訂：knowledge.right_view condemn 改為負面提議概念「否認真主的跡象」condemn；mind.pride condemn 保留。"
     }
    }
   },
@@ -4909,6 +5009,10 @@
     {
      "concept": "proposed:行善",
      "stance": "praise"
+    },
+    {
+     "concept": "relationships.gratitude",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -4961,7 +5065,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "戴勝鳥責評女王與族人在真主之外向太陽叩拜，而不向真主叩拜；並說是撒但美化了他們的作為，攔阻他們離開正道，以致他們得不到引導。",
+    "statement_zh": "戴勝鳥責評女王與族人在真主之外向太陽叩拜，而不向真主叩拜；並說是撒但美化了他們的作為，阻擋他們、使他們離開正道，以致他們得不到引導。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -5038,6 +5142,10 @@
     {
      "concept": "worship.idolatry",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.one_god",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -5063,9 +5171,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：撒但美化與攔阻是戴勝鳥對他們偏離的說明，不是叩拜太陽的後果；從 claimed_consequences 移入 principle，標題改為不含因果的說法。"
+     "notes_zh": "修訂：ṣaddahum ʿani s-sabīl 是把他們擋在正道之外，原轉述方向寫反，已改正。"
     }
    }
   },
@@ -5144,6 +5252,10 @@
     {
      "concept": "proposed:要求歸順",
      "stance": "require"
+    },
+    {
+     "concept": "mind.pride",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -5298,7 +5410,7 @@
    "principle": {
     "statement_zh": "經文說，女王在真主之外所敬拜的阻礙了她〔接受引導〕，因為她出自不信的民族。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -5306,7 +5418,8 @@
        "role": "original",
        "quote": "وَصَدَّهَا مَا كَانَت تَّعْبُدُ مِن دُونِ ٱللَّهِ ۖ إِنَّهَا كَانَتْ مِن قَوْمٍ كَـٰفِرِينَ"
       }
-     ]
+     ],
+     "note_zh": "ṣaddahā 的主詞有兩種讀法（見 known_issues_zh）；本筆轉述依第一種。"
     }
    },
    "justifications": [],
@@ -5328,7 +5441,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
     "「阻礙」的目標在本句省略，依前後文補為接受引導；女王其後的歸順不另改寫成普遍命令。",
@@ -5364,9 +5477,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：principle 改為「所拜之物阻礙她」，刪去因此變成重述的後果；註明 condemn 是依解讀。"
+     "notes_zh": "修訂：已列出兩種改變主詞與方向的讀法，interpretation_status 改 contested。"
     }
    }
   },
@@ -5523,6 +5636,10 @@
    "stances": [
     {
      "concept": "repair.repentance",
+     "stance": "recommend"
+    },
+    {
+     "concept": "worship.prayer",
      "stance": "recommend"
     }
    ],
@@ -6178,7 +6295,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "對主張真主另有同神者，應要求他們提出證據，若他們自認說的是真話。",
+    "statement_zh": "對主張真主另有同神者，〔先知奉命〕說：「拿出你們的證據來，如果你們是說實話的。」",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -6219,6 +6336,10 @@
     {
      "concept": "knowledge.inquiry",
      "stance": "require"
+    },
+    {
+     "concept": "speech.restraint",
+     "stance": "require"
     }
    ],
    "population": {
@@ -6241,12 +6362,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：刪去原文沒有的「自認」，照原話轉述。"
     }
    }
   },
@@ -6482,7 +6603,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.gratitude",
+     "concept": "proposed:忘恩",
      "stance": "condemn"
     }
    ],
@@ -6499,6 +6620,14 @@
     "speaker_zh": "真主（Allāh）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "忘恩",
+     "domain": "relationships",
+     "definition_zh": "受了恩惠而不感謝的負面評價。",
+     "why_zh": "relationships.gratitude 是正面概念，配 condemn 方向相反；原文責評的是不感謝。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -6506,12 +6635,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改用負面提議概念「忘恩」condemn。"
     }
    }
   },
@@ -6701,7 +6830,11 @@
    ],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:否認真主的跡象",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.restraint",
      "stance": "condemn"
     }
    ],
@@ -6718,6 +6851,14 @@
     "speaker_zh": "真主（Allāh）",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "否認真主的跡象",
+     "domain": "knowledge",
+     "definition_zh": "否認真主的跡象（āyāt）之負面評價。",
+     "why_zh": "knowledge.right_view 是正面概念，配 condemn 方向相反；原文責問的是未全面知曉便否認跡象。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -6725,12 +6866,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改用負面提議概念「否認真主的跡象」condemn。"
     }
    }
   },
@@ -7260,7 +7401,7 @@
        }
       ]
      },
-     "outcome_type": "liberation_salvation",
+     "outcome_type": "other",
      "direction": "if_followed"
     }
    ],
@@ -7306,12 +7447,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b029",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原文只說「為自己」，沒有說是救贖，後果類型改 other。"
     }
    }
   },
@@ -7526,11 +7667,11 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
     "祈願中的舉動，不是普遍命令；本段沒有說這祈求是否蒙應允，也不據此推為為不信的親人祈求的一般規則。",
-    "立場 praise 是整理者的暫定：本段只記易卜拉欣的祈求，沒有評價這個舉動；立場留待逐概念分析。"
+    "原文直接記載的是祈求本身；把它讀成受肯定的舉動（praise）是整理者的解讀，本段沒有評價這個舉動。"
    ],
    "stances": [
     {
@@ -7569,9 +7710,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：註明 praise 為暫定方向。"
+     "notes_zh": "修訂：祈求是直接記載，規範讀法是解讀，interpretation_status 改 reasonable_interpretation。"
     }
    }
   },
@@ -8155,15 +8296,15 @@
    "segment_ids": [
     "quran.027.r03"
    ],
-   "claim_type": "virtue_or_character",
-   "title_zh": "蘇萊曼拒受財物饋贈",
+   "claim_type": "value_ranking",
+   "title_zh": "真主所賜勝過財物饋贈",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "女王遣使送來禮物，蘇萊曼反問：「你們要拿財物來資助我嗎？」並說：反而是你們以自己的禮物為樂。",
+    "statement_zh": "女王遣使送來禮物，蘇萊曼反問：「你們要拿財物來資助我嗎？」並說：真主賜給我的，勝過祂賜給你們的；反而是你們以自己的禮物為樂。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -8171,38 +8312,27 @@
       {
        "segment_id": "quran.027.r03",
        "role": "original",
-       "quote": "وَإِنِّى مُرْسِلَةٌ إِلَيْهِم بِهَدِيَّةٍ"
+       "quote": "وَإِنِّى مُرْسِلَةٌ إِلَيْهِم بِهَدِيَّةٍ"
       },
       {
        "segment_id": "quran.027.r03",
        "role": "original",
-       "quote": "قَالَ أَتُمِدُّونَنِ بِمَالٍ"
+       "quote": "قَالَ أَتُمِدُّونَنِ بِمَالٍ"
       },
       {
        "segment_id": "quran.027.r03",
        "role": "original",
-       "quote": "بَلْ أَنتُم بِهَدِيَّتِكُمْ تَفْرَحُونَ"
+       "quote": "فَمَآ ءَاتَىٰنِۦَ ٱللَّهُ خَيْرٌ مِّمَّآ ءَاتَىٰكُم"
+      },
+      {
+       "segment_id": "quran.027.r03",
+       "role": "original",
+       "quote": "بَلْ أَنتُم بِهَدِيَّتِكُمْ تَفْرَحُونَ"
       }
      ]
     }
    },
-   "justifications": [
-    {
-     "statement_zh": "真主賜給蘇萊曼的，勝過賜給他們的。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "quran.027.r03",
-        "role": "original",
-        "quote": "فَمَآ ءَاتَىٰنِۦَ ٱللَّهُ خَيْرٌ مِّمَّآ ءَاتَىٰكُم"
-       }
-      ]
-     },
-     "kind": "other"
-    }
-   ],
+   "justifications": [],
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "女王的使者（及遣使的女王）",
@@ -8226,16 +8356,16 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "原文只稱 hadiyya（禮物），沒有說是賄賂；依 27:35，女王送禮是要看使者帶回什麼答覆。「真主所賜」的內容原文未明說。這是敘事人物的回應，不直接推為普遍規則。",
-    "立場 praise 是整理者的暫定：經文沒有評價蘇萊曼拒絕禮物這件事；立場留待逐概念分析。"
+    "原文只稱 hadiyya（禮物），沒有說是賄賂；依 27:35，女王送禮是要看使者帶回什麼答覆。「真主所賜」的內容原文未明說。",
+    "這是蘇萊曼在敘事中的比較之語。他不收禮物是敘事情境，經文沒有評價這個舉動，不據此推為拒收禮物的規則。"
    ],
    "stances": [
     {
-     "concept": "proposed:拒受財物饋贈",
-     "stance": "praise"
+     "concept": "proposed:真主所賜與財物饋贈的高下",
+     "stance": "rank"
     }
    ],
    "population": {
@@ -8253,10 +8383,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "拒受財物饋贈",
+     "label_zh": "真主所賜與財物饋贈的高下",
      "domain": "property",
-     "definition_zh": "拒絕他人以財物相贈或資助，認為神所賜的更好。",
-     "why_zh": "原文沒有說是賄賂（property.bribery），也不是談求財或用財的方式；現有概念無精確對應。"
+     "definition_zh": "把真主所賜與人所送的財物相比、論其高下。",
+     "why_zh": "原文是蘇萊曼的一句比較（khayr mimmā），清單沒有對應的概念；「真主所賜」內容未明，不套入既有概念。"
     }
    ],
    "tradition": "islam",
@@ -8269,9 +8399,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：註明 praise 為暫定方向。"
+     "notes_zh": "修訂：經文沒有讚揚拒禮，改以蘇萊曼明說的高下比較為主張（value_ranking／rank），拒禮只作情境。"
     }
    }
   },
@@ -8490,6 +8620,384 @@
      "notes_zh": "修訂：補抽第二輪驗證者指出的 26:146–149 反問。"
     }
    }
+  },
+  {
+   "id": "clm.quran.026.r05.h",
+   "segment_ids": [
+    "quran.026.r05"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "祈求在後世留下真實的名聲",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "易卜拉欣祈求主使他在後來的人中有「真實之舌」（lisān ṣidq）〔即真實的好名聲〕。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.026.r05",
+       "role": "original",
+       "quote": "وَٱجْعَل لِّى لِسَانَ صِدْقٍ فِى ٱلْـَٔاخِرِينَ"
+      }
+     ],
+     "note_zh": "lisān ṣidq 字面是「真實之舌」，依通行理解讀為後人對他的真實稱道；Pickthall 譯 a good report。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "易卜拉欣本人",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.026.r05",
+       "role": "original",
+       "quote": "وَٱجْعَل لِّى لِسَانَ صِدْقٍ فِى ٱلْـَٔاخِرِينَ"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "祈願中的理想，不是要人追求名譽的命令；praise 是由祈願讀出的方向，本段沒有另外的評價語。"
+   ],
+   "stances": [
+    {
+     "concept": "social.reputation",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "易卜拉欣本人"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "易卜拉欣（Ibrāhīm）",
+    "mode": "prayer_hymn"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b029",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補抽 26:84，與本段已抽的其他祈願同類。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.026.r05.i",
+   "segment_ids": [
+    "quran.026.r05"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "祈求成為恩澤樂園的繼承者",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "易卜拉欣祈求主使他成為恩澤樂園（jannat an-naʿīm）的繼承者之一。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.026.r05",
+       "role": "original",
+       "quote": "وَٱجْعَلْنِى مِن وَرَثَةِ جَنَّةِ ٱلنَّعِيمِ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "易卜拉欣本人",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.026.r05",
+       "role": "original",
+       "quote": "وَٱجْعَلْنِى مِن وَرَثَةِ جَنَّةِ ٱلنَّعِيمِ"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "祈願中所求的終極歸宿，不是命令；把它讀成所珍視的理想（praise）是整理者的解讀。"
+   ],
+   "stances": [
+    {
+     "concept": "wellbeing.liberation",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "易卜拉欣本人"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "易卜拉欣（Ibrāhīm）",
+    "mode": "prayer_hymn"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b029",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補抽 26:85，與本段已抽的其他祈願同類。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.026.r06.e",
+   "segment_ids": [
+    "quran.026.r06"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "否認使者受責（努哈的族人）",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "經文以努哈（Nūḥ）的族人為例，負面地敘述他們否認眾使者，並稱這段事蹟是一個跡象（āya）。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.026.r06",
+       "role": "original",
+       "quote": "كَذَّبَتْ قَوْمُ نُوحٍ ٱلْمُرْسَلِينَ"
+      },
+      {
+       "segment_id": "quran.026.r06",
+       "role": "original",
+       "quote": "إِنَّ فِى ذَٰلِكَ لَـَٔايَةً ۖ وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ"
+      }
+     ],
+     "note_zh": "原文是敘事，沒有責評的命令句；負面評價由敘事結局與「跡象」一語讀出。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "statement_zh": "真主在滿載的船中拯救了努哈和與他同在的人，隨後淹死了其餘的人。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.026.r06",
+        "role": "original",
+        "quote": "فَأَنجَيْنَـٰهُ وَمَن مَّعَهُۥ فِى ٱلْفُلْكِ ٱلْمَشْحُونِ ثُمَّ أَغْرَقْنَا بَعْدُ ٱلْبَاقِينَ"
+       }
+      ],
+      "note_zh": "敘事中的結局；接在努哈求主裁決、拯救的祈求（26:117–118）之後，以 fa-、thumma 依序敘述，原文沒有另用因果詞連回否認。"
+     },
+     "outcome_type": "divine_punishment",
+     "direction": "unspecified"
+    }
+   ],
+   "scope": {
+    "addressees_zh": "努哈的族人",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.026.r06",
+       "role": "original",
+       "quote": "كَذَّبَتْ قَوْمُ نُوحٍ ٱلْمُرْسَلِينَ"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "敘事事例，不是命令；後果只記這次敘事的結局，不推為所有拒信者必遭淹沒的規則。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:否認使者",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "努哈的族人"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（Allāh）",
+    "mode": "narrative_example"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "否認使者",
+     "domain": "community",
+     "definition_zh": "否認受遣使者及其宣告的負面評價。",
+     "why_zh": "沒有說是原有信徒背教，亦不只是籠統的正確信念。"
+    }
+   ],
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b029",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補抽努哈一段的敘事結局，處理同 026.r07.e、026.r10.e。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.027.r03.d",
+   "segment_ids": [
+    "quran.027.r03"
+   ],
+   "claim_type": "voluntary_commitment",
+   "title_zh": "女王認錯並歸順真主",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "女王說：我的主啊，我確已虧待了自己；我與蘇萊曼一同歸順真主——眾世界的主。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.027.r03",
+       "role": "original",
+       "quote": "قَالَتْ رَبِّ إِنِّى ظَلَمْتُ نَفْسِى وَأَسْلَمْتُ مَعَ سُلَيْمَـٰنَ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "女王本人",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.027.r03",
+       "role": "original",
+       "quote": "قَالَتْ رَبِّ إِنِّى ظَلَمْتُ نَفْسِى وَأَسْلَمْتُ مَعَ سُلَيْمَـٰنَ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是女王在敘事中的自我表明，不是對他人的命令；經文沒有另加評語，立場方向（praise）是依敘事以此作結而定的解讀。",
+    "「虧待了自己」（ẓalamtu nafsī）所指的過失原文未明說。"
+   ],
+   "stances": [
+    {
+     "concept": "repair.confession",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "女王本人"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "女王（依敘事）",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b029",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補抽 27:44 女王的認錯與歸順，保留說話者歸屬。"
+    }
+   }
   }
  ],
  "concept_proposals": [
@@ -8573,5 +9081,5 @@
   }
  ],
  "notes_zh": "僅依本批阿拉伯原文抽取；敘事中的特定命令保留其對象，未以後世法學補充規則。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

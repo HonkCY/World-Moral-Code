@@ -1,0 +1,93 @@
+{
+  "batch_id": "zhuangzi.b098",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/zhuangzi/zhuangzi.b098.json",
+  "summary_zh": "十一筆主張大致忠實，能區分原文、寓言中人物的話與郭象注，未見重大誤讀或捏造。三筆有後果重述原則、歧義狀態或概念範圍方面的輕微問題；另漏郭象對「大而闇」與「小而明」的對比評價，四段篩選無須更正。",
+  "claims": [
+    {
+      "claim_id": "clm.zhuangzi.26.01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.01.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.01.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.01.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "claimed_consequences[0]",
+          "severity": "minor",
+          "problem_zh": "原則已寫「應忘懷利害，以保有內在的和」，後果又寫「遺利則和，利害存懷則內在的和被焚」，只是將同一引文「眾人而遺利則和，若利害存懷，則其和焚也」重述一次。意思有文本依據，但不符合抽取規範第 4.1 節不把原則的重述另列為後果的要求。",
+          "suggestion_zh": "保留原則及其現有引文，刪除這筆重複的 claimed_consequences；或將原則縮為忘懷利害的勸勉，再保留保和與焚和為後果，避免兩欄重複。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.03.a",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "interpretation_status",
+          "severity": "minor",
+          "problem_zh": "原文「飾小說，以干縣令，其於大達，亦遠矣」中的「縣令」，紀錄本身列有官長與高名美譽兩種讀法，且聲明不取其一，卻只標 reasonable_interpretation。依規範，多種合理讀法尚未裁定應標 contested；現有註記已揭露歧義，因此屬狀態不一致，未造成單一路線的錯誤歸屬。",
+          "suggestion_zh": "將 interpretation_status 改為 contested；principle.support.status 也可改為 contested，以反映尚未判定「干求」的具體對象，並保留現有歧義註記。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.03.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "stances[0].concept",
+          "severity": "minor",
+          "problem_zh": "引文只說「未嘗聞任氏之風俗，其不可與經於世，亦遠矣」，主張亦保留「經世」且註明涵義未明；governance.officials 卻將它收窄成選官、官員職責或出仕條件。原文沒有明指官吏，這一概念比保留歧義的原則更具體。",
+          "suggestion_zh": "改用 proposed:經世的資格並補概念提案，保留對未聞任氏風俗者不適於經世的負面評價；不由標籤預先限定為官吏或出仕。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.03.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.26.04.b",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "zhuangzi.26.01",
+      "what_zh": "郭象對「大而闇」與「小而明」的對比評價未被收錄：前者多所牽累，後者能知分。這是對明與闇及知分的價值判斷，現有無心應物、忘形無矜與遺利保和三筆郭注主張均未涵蓋；宜另以郭象注釋讀法、interpretive 層級記錄，不擴寫成原文要求人追求規模小或身分低的命令。",
+      "quote": "大而闇則多累，小而明則知分。"
+    }
+  ],
+  "screening": []
+}

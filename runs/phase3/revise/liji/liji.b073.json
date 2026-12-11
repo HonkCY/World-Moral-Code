@@ -32,7 +32,7 @@
     "narrative",
     "exemplar_narrative"
    ],
-   "note_zh": "主要敘紂亂天下、周公相武王伐紂、攝政制禮作樂與致政成王；「是以…伐紂」隱含征伐的理由，「成王以周公爲有勳勞於天下」是對周公的正面評價，但都是敘事中的事由與評價，未提出可推廣的行為要求，不另抽主張。"
+   "note_zh": "主要敘紂亂天下、周公相武王伐紂、攝政制禮作樂與致政成王；「是以…伐紂」隱含征伐的理由，「成王以周公爲有勳勞於天下」是對周公的正面評價（已作為 clm.liji.14.003.a 的理由引用），但都是敘事中的事由與評價，本段不另抽主張。"
   },
   {
    "segment_id": "liji.14.003",
@@ -108,7 +108,8 @@
   {
    "id": "clm.liji.14.003.a",
    "segment_ids": [
-    "liji.14.003"
+    "liji.14.003",
+    "liji.14.002"
    ],
    "claim_type": "action_obligation",
    "title_zh": "魯公世祀周公用天子禮樂",
@@ -132,7 +133,29 @@
      "note_zh": "本句無主語；「成王」只見於上一段（liji.14.002）與本段 Legge 譯文（king Khang），不寫入主張。"
     }
    },
-   "justifications": [],
+   "justifications": [
+    {
+     "kind": "other",
+     "statement_zh": "成王認為周公對天下有勳勞；〔下文以「是以」接封周公於曲阜，並命魯公以天子禮樂祀周公。〕",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.14.002",
+        "role": "original",
+        "quote": "成王以周公爲有勳勞於天下。"
+       },
+       {
+        "segment_id": "liji.14.003",
+        "role": "original",
+        "quote": "是以封周公於曲阜地方七百里，革車千乘。命魯公世世祀周公以天子之禮樂。"
+       }
+      ],
+      "note_zh": "「是以」直接領起的是封邑一句；它是否也涵蓋其後「命魯公……」一句，需要解讀，故標 interpretive。"
+     }
+    }
+   ],
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "魯公及其後世",
@@ -162,6 +185,10 @@
     {
      "concept": "death.ancestor_rites",
      "stance": "require"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "require"
     }
    ],
    "population": {
@@ -186,12 +213,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b073",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪去補入的發令者，改為被動敘述；speech_act 改為 narrative_example。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入授予此特殊祭禮的敘事理由（周公有勳勞於天下），跨段引 liji.14.002，標 interpretive。"
     }
    }
   },
@@ -279,6 +306,14 @@
    "stances": [
     {
      "concept": "social.roles",
+     "stance": "praise"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.sacrifice",
      "stance": "praise"
     }
    ],
@@ -417,5 +452,5 @@
   }
  ],
  "notes_zh": "本批多為魯國特有禮制及歷史敘述；只就明示命令、附刑責的職分與有道之國的評價抽取，不將習俗概述轉成普遍義務。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

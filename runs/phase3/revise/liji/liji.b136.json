@@ -500,7 +500,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "三年之喪已練，又有期之喪且已葬，則繫原來的葛帶，戴期喪之絰，穿功衰；有大功之喪亦如此。",
+    "statement_zh": "三年之喪已練，又有期之喪且已葬，則繫原來的葛帶，戴期喪之絰，穿功衰；有大功之喪〔且已葬〕亦如此。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -517,7 +517,7 @@
    "claimed_consequences": [],
    "scope": {
     "addressees_zh": "三年之喪已練的服喪者",
-    "conditions_zh": "另遇期喪且已葬，或遇大功之喪",
+    "conditions_zh": "另遇期喪且已葬，或遇大功之喪〔且已葬〕",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -550,7 +550,8 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「功衰」保留原稱，不補定材質；「亦如之」表示相應兼服，不解作大功也戴期喪之絰。"
+    "「功衰」保留原稱，不補定材質；「亦如之」表示相應兼服，不解作大功也戴期喪之絰。",
+    "「有大功之喪，亦如之」承前句「既葬矣」的情境，〔且已葬〕為承前補字；譯文亦補作「(after the interment)」。"
    ],
    "stances": [
     {
@@ -578,12 +579,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b136",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：語氣貼近原文陳述句，狀態改 interpretive。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：大功情形補明承前「既葬」的條件。"
     }
    }
   },
@@ -1324,7 +1325,7 @@
    "principle": {
     "statement_zh": "君為夫人（妻）、大子、適婦〔之喪〕擔任主喪者。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -1359,10 +1360,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "「夫人妻」的斷讀不定：可讀為「夫人、妻」兩項，或指身為夫人的妻；譯文作「his wife」，此處從譯文讀為一人。"
+    "「夫人妻」的斷讀不定，有兩種合理讀法：讀為「夫人、妻」兩項，或指身為夫人的妻（一人）；譯文作「his wife」，此處原則從譯文讀為一人。兩讀會改變主喪對象的範圍，故標 contested；若讀為兩項，「妻」另指何人原文未說明，不補定。"
    ],
    "stances": [
     {
@@ -1392,12 +1393,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b136",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依譯文改寫為君擔任主喪者，概念改為喪禮。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「夫人妻」有兩種合理斷讀，狀態改 contested。"
     }
    }
   },
@@ -1452,6 +1453,10 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.hierarchy",
      "stance": "require"
     }
    ],
@@ -1529,17 +1534,36 @@
      ]
     }
    },
-   "exceptions": [],
+   "exceptions": [
+    {
+     "statement_zh": "近臣及僕、驂乘隨君服喪。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "liji.36.001.p04",
+        "role": "original",
+        "quote": "唯近臣及僕、驂乘從服"
+       }
+      ]
+     }
+    }
+   ],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "近臣及僕、驂乘從服另立一筆（p04.m）。"
+    "近臣及僕、驂乘從服列為本筆例外；其所服與君相同的正面規定另見 p04.m。"
    ],
    "stances": [
     {
      "concept": "death.mourning",
      "stance": "exempt"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1564,12 +1588,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b136",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：類型由 permission 改為 constitutive_rule；近臣從服另立主張。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補回原文緊接的「唯近臣及僕、驂乘從服」為例外；p04.m 的正面規定保留。"
     }
    }
   },
@@ -1798,12 +1822,13 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "原文未說是何種喪；譯文補作「being in mourning for his parents」，此處不採此限定。"
+    "原文未說是何種喪；譯文補作「being in mourning for his parents」，此處不採此限定。",
+    "類型仍為 action_prohibition（原文「無免絰」是禁止除去絰）；立場就 death.mourning 而言是要求維持喪服，故標 require。"
    ],
    "stances": [
     {
      "concept": "death.mourning",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -1826,12 +1851,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b136",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：註明譯文的父母之喪設定。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場方向改正，原文要求維持絰（守喪），不是禁止守喪。"
     }
    }
   },
@@ -2229,6 +2254,10 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "family.kin_priority",
+     "stance": "rank"
     }
    ],
    "population": {
@@ -2357,5 +2386,5 @@
   }
  ],
  "notes_zh": "依《服問》條文的規範語境抽取服喪制度；未據外部資料補定服等與禮儀細節。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

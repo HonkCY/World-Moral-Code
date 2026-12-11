@@ -341,6 +341,11 @@
        "segment_id": "2-chronicles.30.01-09",
        "role": "original",
        "quote": "וַיַּֽעֲמִ֣ידוּ דָבָ֗ר לְהַעֲבִ֨יר ק֤וֹל בְּכָל־יִשְׂרָאֵל֙ מִבְּאֵֽר־שֶׁ֣בַע וְעַד־דָּ֔ן לָב֞וֹא לַעֲשׂ֥וֹת פֶּ֛סַח לַיהוָ֥ה אֱלֹהֵֽי־יִשְׂרָאֵ֖ל בִּירוּשָׁלִָ֑ם כִּ֣י לֹ֥א לָרֹ֛ב עָשׂ֖וּ כַּכָּתֽוּב׃"
+      },
+      {
+       "segment_id": "2-chronicles.30.01-09",
+       "role": "original",
+       "quote": "כִּ֣י לֹ֧א יָכְל֛וּ לַעֲשֹׂת֖וֹ בָּעֵ֣ת הַהִ֑יא כִּ֤י הַכֹּהֲנִים֙ לֹֽא־הִתְקַדְּשׁ֣וּ לְמַדַּ֔י וְהָעָ֖ם לֹא־נֶאֶסְפ֥וּ לִֽירוּשָׁלִָֽם׃"
       }
      ]
     }
@@ -355,6 +360,10 @@
    "stances": [
     {
      "concept": "worship.holy_days",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.pilgrimage",
      "stance": "require"
     }
    ],
@@ -380,12 +389,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪除不貼切的朝聖概念，並將二月安排的敘事理由移入適用情況。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：scope 補引 30:3（祭司自潔不足、百姓未聚集）。"
     }
    }
   },
@@ -636,6 +645,10 @@
     {
      "concept": "social.roles",
      "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "require"
     }
    ],
    "population": {
@@ -816,6 +829,10 @@
    "stances": [
     {
      "concept": "worship.sacrifice",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.holy_days",
      "stance": "require"
     }
    ],
@@ -1155,6 +1172,10 @@
     {
      "concept": "courage.bravery",
      "stance": "recommend"
+    },
+    {
+     "concept": "mind.fear",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1246,6 +1267,10 @@
    "stances": [
     {
      "concept": "worship.divine_name",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.harsh",
      "stance": "condemn"
     }
    ],
@@ -1353,7 +1378,7 @@
      "stance": "condemn"
     },
     {
-     "concept": "relationships.gratitude",
+     "concept": "proposed:不報恩",
      "stance": "condemn"
     }
    ],
@@ -1372,6 +1397,14 @@
     "speaker_zh": "敘述者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不報恩",
+     "domain": "relationships",
+     "definition_zh": "受了恩惠卻不按所受的回報（relationships.gratitude 的反面行為）。",
+     "why_zh": "relationships.gratitude 是正面概念，配 condemn 會讀成譴責感恩；此處被責的是不回報。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1379,12 +1412,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：直接轉述敘述者對未報恩與心高氣傲的評價。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：感恩＋condemn 方向顛倒，改為 proposed:不報恩。"
     }
    }
   },
@@ -2028,6 +2061,10 @@
     {
      "concept": "repair.repentance",
      "stance": "praise"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -2207,6 +2244,10 @@
     {
      "concept": "worship.idolatry",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -2292,7 +2333,7 @@
    ],
    "stances": [
     {
-     "concept": "self.humility",
+     "concept": "proposed:拒絕在上主前降卑",
      "stance": "condemn"
     }
    ],
@@ -2311,6 +2352,14 @@
     "speaker_zh": "敘述者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拒絕在上主前降卑",
+     "domain": "self",
+     "definition_zh": "不肯在上主（或傳上主話的人）面前降卑自己（self.humility 的反面態度）。",
+     "why_zh": "self.humility 是正面概念，配 condemn 會讀成譴責謙遜；原文所責的是「不降卑」，又沒有用驕傲一詞，不宜套 mind.pride。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -2318,12 +2367,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：謙遜＋condemn 方向顛倒，改為負面行為的 proposed 概念。"
     }
    }
   },
@@ -2483,6 +2532,10 @@
     {
      "concept": "worship.idolatry",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.purity",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -2702,7 +2755,7 @@
    ],
    "stances": [
     {
-     "concept": "proposed:遵行上主誡命",
+     "concept": "proposed:不遵行上主誡命",
      "stance": "condemn"
     }
    ],
@@ -2723,10 +2776,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "遵行上主誡命",
+     "label_zh": "不遵行上主誡命",
      "domain": "worship",
-     "definition_zh": "謹守上主所命的律法、律例、典章與約。",
-     "why_zh": "現有虔信、誦讀經典的概念不直接表示遵行一切神命。"
+     "definition_zh": "沒有謹守上主的話、沒有照律法書所記的去行（proposed:遵行上主誡命 的反面）。",
+     "why_zh": "「遵行上主誡命」是正面概念，配 condemn 會讀成譴責遵行；此處被責的是不遵守。"
     }
    ],
    "tradition": "judaism",
@@ -2736,12 +2789,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：正面概念＋condemn 方向顛倒，改為 proposed:不遵行上主誡命。"
     }
    }
   },
@@ -2827,6 +2880,10 @@
     },
     {
      "concept": "community.apostasy",
+     "stance": "condemn"
+    },
+    {
+     "concept": "worship.sacrifice",
      "stance": "condemn"
     }
    ],
@@ -3038,6 +3095,14 @@
     {
      "concept": "proposed:遵行上主誡命",
      "stance": "require"
+    },
+    {
+     "concept": "worship.vows",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3138,6 +3203,14 @@
    "stances": [
     {
      "concept": "social.roles",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
      "stance": "require"
     }
    ],
@@ -3250,6 +3323,10 @@
     {
      "concept": "social.roles",
      "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3361,6 +3438,10 @@
     },
     {
      "concept": "worship.purity",
+     "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
      "stance": "require"
     }
    ],
@@ -3623,6 +3704,10 @@
     {
      "concept": "social.roles",
      "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3746,7 +3831,11 @@
    ],
    "stances": [
     {
-     "concept": "proposed:不阻擋神命的警告",
+     "concept": "proposed:阻擋被稱為出於神的行動",
+     "stance": "discourage"
+    },
+    {
+     "concept": "war.just_cause",
      "stance": "discourage"
     }
    ],
@@ -3767,10 +3856,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "不阻擋神命的警告",
+     "label_zh": "阻擋被稱為出於神的行動",
      "domain": "meta",
-     "definition_zh": "在具體事件中，警告某人不要阻擋被稱為出於神的行動。",
-     "why_zh": "文本是尼哥向約西亞的個別警告，非關於戰爭正當性的普遍原則。"
+     "definition_zh": "在具體事件中，阻擋或干預被說成出於神命的行動。",
+     "why_zh": "文本是尼哥向約西亞的個別警告，非關於戰爭正當性的普遍原則；概念名寫被勸阻的行為本身。"
     }
    ],
    "tradition": "judaism",
@@ -3780,12 +3869,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改為人物的具體警告並移除戰爭正當性概念。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：proposed 概念改名為被勸阻的行為。"
     }
    }
   },
@@ -4212,11 +4301,11 @@
    ],
    "stances": [
     {
-     "concept": "self.humility",
+     "concept": "proposed:拒絕在上主前降卑",
      "stance": "condemn"
     },
     {
-     "concept": "repair.repentance",
+     "concept": "proposed:頑梗不歸向上主",
      "stance": "condemn"
     }
    ],
@@ -4235,6 +4324,20 @@
     "speaker_zh": "敘述者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拒絕在上主前降卑",
+     "domain": "self",
+     "definition_zh": "不肯在上主（或傳上主話的人）面前降卑自己（self.humility 的反面態度）。",
+     "why_zh": "self.humility 是正面概念，配 condemn 會讀成譴責謙遜；原文所責的是「不降卑」，又沒有用驕傲一詞，不宜套 mind.pride。"
+    },
+    {
+     "label_zh": "頑梗不歸向上主",
+     "domain": "repair",
+     "definition_zh": "硬著頸項、硬著心，不肯回轉歸向上主（repair.repentance 的反面態度）。",
+     "why_zh": "repair.repentance 是正面概念，配 condemn 會讀成譴責悔改；此處被責的是拒絕回轉。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -4242,12 +4345,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：謙遜、悔改＋condemn 方向顛倒，改為兩個負面態度的 proposed 概念。"
     }
    }
   },
@@ -4266,7 +4369,7 @@
    "principle": {
     "statement_zh": "西底家反叛曾使他指著神起誓的尼布甲尼撒；本段以「又」把此事接在他行上主眼中看為惡的事之後。",
     "support": {
-     "status": "interpretive",
+     "status": "contested",
      "layer": "primary_text",
      "evidence": [
       {
@@ -4279,7 +4382,8 @@
        "role": "original",
        "quote": "וְ֠גַם בַּמֶּ֤לֶךְ נְבֽוּכַדְנֶאצַּר֙ מָרָ֔ד אֲשֶׁ֥ר הִשְׁבִּיע֖וֹ בֵּֽאלֹהִ֑ים"
       }
-     ]
+     ],
+     "note_zh": "反叛與曾被迫指神起誓是敘事明文；負面評價是否針對違誓有不同讀法（見 known_issues）。"
     }
    },
    "justifications": [],
@@ -4310,6 +4414,10 @@
     {
      "concept": "speech.oaths",
      "stance": "condemn"
+    },
+    {
+     "concept": "governance.loyalty_ruler",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -4337,9 +4445,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：狀態改為 contested，標題改為中性描述，並寫出兩種讀法。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：principle.support 改為 contested，與整筆狀態一致。"
     }
    }
   },
@@ -4395,7 +4503,11 @@
    ],
    "stances": [
     {
-     "concept": "worship.purity",
+     "concept": "proposed:污穢聖殿",
+     "stance": "condemn"
+    },
+    {
+     "concept": "worship.divine_name",
      "stance": "condemn"
     }
    ],
@@ -4415,6 +4527,14 @@
     "speaker_zh": "敘述者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "污穢聖殿",
+     "domain": "worship",
+     "definition_zh": "使已分別為聖的殿或聖所成為不潔（褻瀆聖所）。",
+     "why_zh": "worship.purity 是正面的潔淨要求，配 condemn 會讀成譴責潔淨；此處被責的是污穢聖殿的行為。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -4422,12 +4542,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：潔淨＋condemn 方向顛倒，改為 proposed:污穢聖殿。"
     }
    }
   },
@@ -4532,6 +4652,10 @@
    "stances": [
     {
      "concept": "proposed:對待上主使者及其話語",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.harsh",
      "stance": "condemn"
     }
    ],
@@ -4682,7 +4806,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "居魯士向其境內屬神百姓的人宣告：他的神上主與他同在，〔他〕可以上去。",
+    "statement_zh": "居魯士向其境內屬神百姓的人宣告：願他的神上主與他同在，讓他上去。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -4722,7 +4846,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "「上去」的目的地依前句建殿的耶路撒冷語境補足；上主同在是詔告中的祝願。"
+    "「上去」的目的地依前句建殿的耶路撒冷語境補足。「וְיָעַל」是祈願語氣的「讓他上去」，此處讀為王對起行的准許；也可讀為召請。"
    ],
    "stances": [
     {
@@ -4760,12 +4884,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：將居魯士的允許與祝願改為 permission／permit，不補作勸導。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則改為保留祝願與祈願語氣。"
     }
    }
   },
@@ -4821,12 +4945,17 @@
     }
    ],
    "scope": {
-    "addressees_zh": "希西家代禱所及、全心預備尋求上主卻未潔淨的人",
-    "conditions_zh": "本次逾越節未符合聖所潔淨要求時。",
+    "addressees_zh": "希西家",
+    "conditions_zh": "本次逾越節，有人全心預備尋求上主卻未按聖所潔淨；代禱是為這些人。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "2-chronicles.30.10-19",
+       "role": "original",
+       "quote": "כִּי֩ הִתְפַּלֵּ֨ל יְחִזְקִיָּ֤הוּ עֲלֵיהֶם֙ לֵאמֹ֔ר יְהוָ֥ה הַטּ֖וֹב יְכַפֵּ֥ר בְּעַֽד׃"
+      },
       {
        "segment_id": "2-chronicles.30.10-19",
        "role": "original",
@@ -4845,6 +4974,10 @@
    "stances": [
     {
      "concept": "worship.prayer",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "praise"
     }
    ],
@@ -4870,12 +5003,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補入希西家為未潔而全心尋求上主者代禱求赦的個案。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：addressees 改為代禱的希西家，被代禱的群體移入 conditions。"
     }
    }
   },
@@ -4901,6 +5034,11 @@
        "segment_id": "2-chronicles.34.01-07",
        "role": "original",
        "quote": "וּבִשְׁמוֹנֶ֨ה שָׁנִ֜ים לְמָלְכ֗וֹ וְהוּא֙ עוֹדֶ֣נּוּ נַ֔עַר הֵחֵ֕ל לִדְר֕וֹשׁ לֵאלֹהֵ֖י דָּוִ֣יד אָבִ֑יו"
+      },
+      {
+       "segment_id": "2-chronicles.34.01-07",
+       "role": "original",
+       "quote": "וַיַּ֥עַשׂ הַיָּשָׁ֖ר בְּעֵינֵ֣י יְהוָ֑ה וַיֵּ֗לֶךְ בְּדַרְכֵי֙ דָּוִ֣יד אָבִ֔יו וְלֹא־סָ֖ר יָמִ֥ין וּשְׂמֹֽאול׃"
       }
      ]
     }
@@ -4924,10 +5062,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "direct_textual_claim",
+   "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "本筆記錄人物行為，未將其推成人人均須於相同年齡尋求神的命令。"
+    "34:3 只記行為；讚許的意思是從 34:2 對約西亞的正面評價讀出。不推成人人均須於相同年齡尋求神的命令。"
    ],
    "stances": [
     {
@@ -4957,12 +5095,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補入約西亞少年時開始尋求神的人物評價。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補引 34:2，改為 reasonable_interpretation。"
     }
    }
   },
@@ -5019,6 +5157,10 @@
    "stances": [
     {
      "concept": "social.roles",
+     "stance": "require"
+    },
+    {
+     "concept": "work.professional_duty",
      "stance": "require"
     }
    ],
@@ -5122,6 +5264,10 @@
    "stances": [
     {
      "concept": "proposed:對待上主使者及其話語",
+     "stance": "condemn"
+    },
+    {
+     "concept": "war.just_cause",
      "stance": "condemn"
     }
    ],
@@ -5310,9 +5456,15 @@
     "addressees_zh": "瑪拿西",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.33.01-09",
+       "role": "original",
+       "quote": "וַיֶּ֣תַע מְנַשֶּׁ֔ה אֶת־יְהוּדָ֖ה וְיֹשְׁבֵ֣י יְרוּשָׁלִָ֑ם"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -5358,12 +5510,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "2-chronicles.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：依第二輪驗證補入 33:9 誘使百姓行惡的譴責。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：scope.support 補引 33:9。"
     }
    }
   },
@@ -5463,8 +5615,366 @@
      "notes_zh": "修訂：依第二輪驗證補入 30:11 降卑而來的敘事評價。"
     }
    }
+  },
+  {
+   "id": "clm.2-chronicles.31.11-21.b",
+   "segment_ids": [
+    "2-chronicles.31.11-21"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "忠實收存並分配聖物",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "敘述者說舉祭、什一和聖物被「忠實地」（בֶּאֱמוּנָה）送入〔庫房〕；在祭司各城的管理人也「忠實地」按班次分給弟兄，大的小的都一樣。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.31.11-21",
+       "role": "original",
+       "quote": "וַיָּבִ֨יאוּ אֶת־הַתְּרוּמָ֧ה וְהַֽמַּעֲשֵׂ֛ר וְהַקֳּדָשִׁ֖ים בֶּאֱמוּנָ֑ה"
+      },
+      {
+       "segment_id": "2-chronicles.31.11-21",
+       "role": "original",
+       "quote": "וְעַל־יָד֡וֹ עֵ֣דֶן וּ֠מִנְיָמִן וְיֵשׁ֨וּעַ וּֽשְׁמַֽעְיָ֜הוּ אֲמַרְיָ֧הוּ וּשְׁכַנְיָ֛הוּ בְּעָרֵ֥י הַכֹּהֲנִ֖ים בֶּאֱמוּנָ֑ה לָתֵ֤ת לַאֲחֵיהֶם֙ בְּמַחְלְק֔וֹת כַּגָּד֖וֹל כַּקָּטָֽן׃"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "收存與分配舉祭、什一和聖物的利未人與祭司",
+    "conditions_zh": "希西家時聖殿庫房的收存與祭司各城的分配。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.31.11-21",
+       "role": "original",
+       "quote": "וְעַל־יָד֡וֹ עֵ֣דֶן וּ֠מִנְיָמִן וְיֵשׁ֨וּעַ וּֽשְׁמַֽעְיָ֜הוּ אֲמַרְיָ֧הוּ וּשְׁכַנְיָ֛הוּ בְּעָרֵ֥י הַכֹּהֲנִ֖ים בֶּאֱמוּנָ֑ה לָתֵ֤ת לַאֲחֵיהֶם֙ בְּמַחְלְק֔וֹת כַּגָּד֖וֹל כַּקָּטָֽן׃"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「忠實」是敘事中的評語，正面評價由此讀出，不是命令。「大的小的」（כַּגָּדוֹל כַּקָּטָן）所指（年齡或地位）原文未說明。"
+   ],
+   "stances": [
+    {
+     "concept": "work.professional_duty",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "clergy"
+    ],
+    "zh": "管理並分配聖物的利未人與祭司"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "敘述者",
+    "mode": "narrative_example"
+   },
+   "tradition": "judaism",
+   "system": "judaism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "2-chronicles.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 31:12、15 以「忠實」形容聖物管理與分配的敘事評價。"
+    }
+   }
+  },
+  {
+   "id": "clm.2-chronicles.32.24-33.c",
+   "segment_ids": [
+    "2-chronicles.32.24-33"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "總評提到希西家的善行",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "敘述者在總結希西家其餘事蹟時，提到他的「善行」（חֲסָדָיו），說這些都寫在先知以賽亞的異象中。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.32.24-33",
+       "role": "original",
+       "quote": "וְיֶ֛תֶר דִּבְרֵ֥י יְחִזְקִיָּ֖הוּ וַחֲסָדָ֑יו הִנָּ֣ם כְּתוּבִ֗ים בַּחֲז֞וֹן יְשַֽׁעְיָ֤הוּ בֶן־אָמוֹץ֙ הַנָּבִ֔יא עַל־סֵ֥פֶר מַלְכֵי־יְהוּדָ֖ה וְיִשְׂרָאֵֽל׃"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "希西家",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.32.24-33",
+       "role": "original",
+       "quote": "וְיֶ֛תֶר דִּבְרֵ֥י יְחִזְקִיָּ֖הוּ וַחֲסָדָ֑יו"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "只有總括性的正面用詞，沒有交代善行的細目；חֲסָדִים 也可譯作虔敬或忠誠的作為。"
+   ],
+   "stances": [
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "rulers"
+    ],
+    "zh": "希西家"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "敘述者",
+    "mode": "narrative_example"
+   },
+   "tradition": "judaism",
+   "system": "judaism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "2-chronicles.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 32:32 的正面總評，比照 35:26 約西亞善行的處理。"
+    }
+   }
+  },
+  {
+   "id": "clm.2-chronicles.34.08-21.c",
+   "segment_ids": [
+    "2-chronicles.34.08-21"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "修殿的人忠實作工",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "敘述者說修理上主殿的人「忠實地」（בֶּאֱמוּנָה）作工。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.34.08-21",
+       "role": "original",
+       "quote": "וְהָאֲנָשִׁים֩ עֹשִׂ֨ים בֶּאֱמוּנָ֜ה בַּמְּלָאכָ֗ה"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "修理上主殿的工人",
+    "conditions_zh": "約西亞第十八年修殿、銀子交到作工的人手中時。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.34.08-21",
+       "role": "original",
+       "quote": "וְהָאֲנָשִׁים֩ עֹשִׂ֨ים בֶּאֱמוּנָ֜ה בַּמְּלָאכָ֗ה"
+      },
+      {
+       "segment_id": "2-chronicles.34.08-21",
+       "role": "original",
+       "quote": "וַֽיִּתְּנ֗וּ עַל־יַד֙ עֹשֵׂ֣ה הַמְּלָאכָ֔ה הַמֻּפְקָדִ֖ים בְּבֵ֣ית יְהוָ֑ה"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "「忠實」是敘事中的評語，正面評價由此讀出，不是命令；本段沒有提報酬或查帳的規定。"
+   ],
+   "stances": [
+    {
+     "concept": "work.professional_duty",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": "修殿的工人"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "敘述者",
+    "mode": "narrative_example"
+   },
+   "tradition": "judaism",
+   "system": "judaism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "2-chronicles.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 34:12 對修殿工人忠實作工的敘事評價。"
+    }
+   }
+  },
+  {
+   "id": "clm.2-chronicles.34.29-33.b",
+   "segment_ids": [
+    "2-chronicles.34.29-33"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "除去一切可憎之物",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "約西亞從以色列人各地除去的東西，被敘述者稱為「一切可憎之物」（הַתּוֹעֵבוֹת）；他又使在以色列的人都事奉上主他們的神。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.34.29-33",
+       "role": "original",
+       "quote": "וַיָּ֨סַר יֹֽאשִׁיָּ֜הוּ אֶת־כָּל־הַתּוֹעֵב֗וֹת מִֽכָּל־הָאֲרָצוֹת֮ אֲשֶׁ֣ר לִבְנֵ֣י יִשְׂרָאֵל֒ וַֽיַּעֲבֵ֗ד אֵ֤ת כָּל־הַנִּמְצָא֙ בְּיִשְׂרָאֵ֔ל לַעֲב֖וֹד אֶת־יְהוָ֣ה אֱלֹהֵיהֶ֑ם"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "約西亞",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "2-chronicles.34.29-33",
+       "role": "original",
+       "quote": "וַיָּ֨סַר יֹֽאשִׁיָּ֜הוּ אֶת־כָּל־הַתּוֹעֵב֗וֹת"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "本節沒有列出「可憎之物」是什麼；依 34:3–7（見 clm.2-chronicles.34.01-07.b）讀為偶像崇拜的器物與場所。這是對王的作為的敘事，不推為普遍的強制宗教政策。"
+   ],
+   "stances": [
+    {
+     "concept": "worship.idolatry",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [
+     "rulers"
+    ],
+    "zh": "約西亞"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "敘述者",
+    "mode": "narrative_example"
+   },
+   "tradition": "judaism",
+   "system": "judaism",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "2-chronicles.b004",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 34:33 把所除之物稱為可憎之物的負面評價，與同段立約主張不同。"
+    }
+   }
   }
  ],
  "notes_zh": "依希伯來原文抽取；人物命令限於敘事情境，敘事評價不升格為普遍義務。未將單純行事記錄或風俗另作命令。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

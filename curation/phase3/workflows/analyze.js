@@ -11,6 +11,9 @@ export const meta = {
 const REPO = '/run/media/honk/Data/SideProjects/world-moral-code'
 const DATE = (args && args.date) || '2026-11-19'
 const CONCEPTS = (args && args.concepts) || []
+const MODEL = args && args.model          // optional override, e.g. 'fable'
+const CMODEL = (args && (args.checkModel || args.model)) || 'sonnet'
+const mopt = m => (m ? { model: m } : {})
 const A = { type: 'object', properties: { concept: { type: 'string' }, clusters: { type: 'integer' }, conflicts: { type: 'integer' },
   systems: { type: 'integer' }, check: { type: 'string', enum: ['OK', 'FAIL'] } }, required: ['concept', 'clusters', 'conflicts', 'check'] }
 const V = { type: 'object', properties: { concept: { type: 'string' }, major: { type: 'integer' }, minor: { type: 'integer' }, written: { type: 'boolean' } },
@@ -29,7 +32,7 @@ Write ONE JSON file ${REPO}/${P(c).out} (create directories):
 Every claim with a stance on ${c} must be in at least one cluster. Cluster ids clu.${c}.01…; comparison id cmp.${c}; conflict ids conf.${c}.<short-slug>. Look for conflicts both across systems and within one system; type each one carefully (most opposite stances turn out to be contextual — different people or conditions). Evidence quotes: copy them from the claims' evidence (python3 -m cekb q --id <id> --fields quote).
 Run: python3 -m cekb check-concept ${P(c).out}  until OK.
 Return JSON: concept, clusters (count), conflicts (count), systems (count), check.`,
-  { label: `a:${c}`, phase: 'Analyze', schema: A })
+  { label: `a:${c}`, phase: 'Analyze', schema: A, ...mopt(MODEL) })
 
 const verify = (a, c) => (!a || a.check !== 'OK') ? null : agent(
 `You are an INDEPENDENT CHECKER for World Moral Code (phase 3). Date: ${DATE}. Repository: ${REPO} — cd there first.
@@ -37,7 +40,7 @@ Read ${REPO}/prompts/v3/analysis-guide.md (rules) and the analysis ${REPO}/${P(c
 Look for: positions that misstate what a tradition's claims say; agreements that hide real differences; "complementary" without positive evidence; conflicts that are mistyped (especially "logical" where population/conditions differ) or invented; missed conflicts; clusters that lump different norms; cannot_claim items that are missing or wrong; non-neutral wording.
 Write findings to ${REPO}/${P(c).ver}: {"concept": "${c}", "checker_model": "<your model id>", "summary_zh": "...", "issues": [{"where": "comparison.positions[theravada] | clusters[clu...] | conflicts[conf...] | ...", "severity": "major|minor", "problem_zh": "...", "suggestion_zh": "..."}]}.
 Return JSON: concept, major, minor, written.`,
-  { label: `v:${c}`, phase: 'Check', schema: V, model: 'sonnet' })
+  { label: `v:${c}`, phase: 'Check', schema: V, model: CMODEL })
 
 const revise = (v, c) => {
   if (!v || !v.written) return null
@@ -48,7 +51,7 @@ Read ${REPO}/prompts/v3/analysis-guide.md, the analysis ${REPO}/${P(c).out} (do 
 Resolve every finding against the claims (python3 -m cekb q ...): fix it if right, reject with a reason if wrong. Write the full revised analysis to ${REPO}/${P(c).rev} (same format, add "revised_by": "<your model id>" and "resolutions": [{"issue": <index>, "action": "fixed|rejected|partly_fixed", "note_zh": "..."}]).
 Run: python3 -m cekb check-concept ${P(c).rev} until OK.
 Return JSON: concept, fixed, rejected, check.`,
-    { label: `r:${c}`, phase: 'Revise', schema: R })
+    { label: `r:${c}`, phase: 'Revise', schema: R, ...mopt(MODEL) })
 }
 
 const res = await pipeline(CONCEPTS, c => analyze(c), (a, c) => verify(a, c), (v, c) => revise(v, c))

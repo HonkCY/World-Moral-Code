@@ -81,7 +81,7 @@
     "normative_teaching",
     "rule"
    ],
-   "note_zh": "服從、誓言、使者責任、信仰行善的應許及禮拜天課；末日逃刑說明不另立行為規則。"
+   "note_zh": "服從、誓言、使者責任、信仰行善的應許、禮拜天課，以及對不信者下場的警告。"
   },
   {
    "segment_id": "quran.024.r08",
@@ -240,6 +240,14 @@
     {
      "concept": "sexuality.misconduct",
      "stance": "condemn"
+    },
+    {
+     "concept": "justice.courts",
+     "stance": "require"
+    },
+    {
+     "concept": "justice.mercy",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -457,6 +465,10 @@
     {
      "concept": "speech.false_witness",
      "stance": "condemn"
+    },
+    {
+     "concept": "repair.repentance",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -626,6 +638,10 @@
     {
      "concept": "speech.oaths",
      "stance": "define"
+    },
+    {
+     "concept": "justice.punishment",
+     "stance": "exempt"
     }
    ],
    "population": {
@@ -857,7 +873,7 @@
     },
     {
      "concept": "speech.restraint",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -885,9 +901,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：規範只取 24:17 的告誡，24:15–16 改寫為斥責，並精簡引文。"
+     "notes_zh": "修訂：speech.restraint 由 prohibit 改 require（經文斥責說自己無所知的話，要求的是言必有據）。"
     }
    }
   },
@@ -943,6 +959,10 @@
     {
      "concept": "relationships.judging",
      "stance": "recommend"
+    },
+    {
+     "concept": "speech.slander",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1041,6 +1061,10 @@
     },
     {
      "concept": "speech.false_witness",
+     "stance": "condemn"
+    },
+    {
+     "concept": "speech.lying",
      "stance": "condemn"
     }
    ],
@@ -1377,15 +1401,21 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "禁止的是起誓停止資助，不是資助本身；generosity.giving 標 recommend，表示經文的方向是繼續給予，原文沒有另下「必須給」的命令。"
+   ],
    "stances": [
-    {
-     "concept": "generosity.giving",
-     "stance": "prohibit"
-    },
     {
      "concept": "speech.oaths",
      "stance": "prohibit"
+    },
+    {
+     "concept": "generosity.giving",
+     "stance": "recommend"
+    },
+    {
+     "concept": "generosity.poor",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1411,12 +1441,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：generosity.giving prohibit 方向相反，改 recommend；speech.oaths prohibit 保留。"
     }
    }
   },
@@ -1667,7 +1697,7 @@
    "segment_ids": [
     "quran.024.r04"
    ],
-   "claim_type": "action_prohibition",
+   "claim_type": "action_obligation",
    "title_zh": "進他人住宅須先獲允",
    "reading": {
     "basis": "primary_text",
@@ -1756,11 +1786,11 @@
    "stances": [
     {
      "concept": "proposed:入屋與私密許可",
-     "stance": "prohibit"
+     "stance": "require"
     },
     {
      "concept": "social.etiquette",
-     "stance": "prohibit"
+     "stance": "require"
     }
    ],
    "population": {
@@ -1796,9 +1826,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：補上 24:27「那對你們更好，以期你們記取」為理由，並把屬於 24:28 返回命令的引文移出。"
+     "notes_zh": "修訂：兩個立場由 prohibit 改 require（要求的是求允與問安；與 .b、024.r08.a 的用法一致），類型隨之改 action_obligation。"
     }
    }
   },
@@ -1869,6 +1899,10 @@
    "stances": [
     {
      "concept": "proposed:入屋與私密許可",
+     "stance": "require"
+    },
+    {
+     "concept": "social.etiquette",
      "stance": "require"
     }
    ],
@@ -2111,10 +2145,10 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
-    "「守護私處」（يَحْفَظُوا۟ فُرُوجَهُمْ）可讀作守貞（不行不正當的性行為），也可讀作遮蔽私處不讓人看見；Pickthall 譯作 be modest。本主張保留字面，兩種讀法都列入立場。"
+    "「守護私處」（يَحْفَظُوا۟ فُرُوجَهُمْ）可讀作守貞（不行不正當的性行為），也可讀作遮蔽私處不讓人看見；Pickthall 譯作 be modest。本主張只保留字面；兩個立場各對應一種讀法，不表示原文並列兩項義務。"
    ],
    "stances": [
     {
@@ -2150,12 +2184,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：principle 回到字面「守護私處」，註明守貞／遮蔽兩讀，狀態改為 reasonable_interpretation，並加 sexuality.modesty。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：兩讀並存，狀態改 contested；立場各對應一種讀法，已在 known_issues 說明。"
     }
    }
   },
@@ -2165,14 +2199,14 @@
     "quran.024.r04"
    ],
    "claim_type": "action_obligation",
-   "title_zh": "信女遮飾與衣著規範",
+   "title_zh": "信女不顯露裝飾",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "信女不可顯露裝飾，除自然顯露的部分；應以頭巾覆住胸襟。不得向列定對象之外的人展示裝飾，也不可跺腳使隱藏的裝飾被人知悉。",
+    "statement_zh": "信女不可顯露裝飾，除自然顯露的部分；不得向列定對象之外的人展示裝飾，也不可跺腳使隱藏的裝飾被人知悉。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -2185,32 +2219,12 @@
       {
        "segment_id": "quran.024.r04",
        "role": "original",
-       "quote": "وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
        "quote": "وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ"
       },
       {
        "segment_id": "quran.024.r04",
        "role": "original",
-       "quote": "بُعُولَتِهِنَّ أَوْ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ أَخَوَٰتِهِنَّ أَوْ نِسَآئِهِنَّ أَوْ مَا مَلَكَتْ أَيْمَـٰنُهُنَّ أَوِ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
        "quote": "وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ"
       }
      ]
     }
@@ -2227,37 +2241,7 @@
       {
        "segment_id": "quran.024.r04",
        "role": "original",
-       "quote": "وَقُل لِّلْمُؤْمِنَـٰتِ يَغْضُضْنَ مِنْ أَبْصَـٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "بُعُولَتِهِنَّ أَوْ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ أَخَوَٰتِهِنَّ أَوْ نِسَآئِهِنَّ أَوْ مَا مَلَكَتْ أَيْمَـٰنُهُنَّ أَوِ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ"
-      },
-      {
-       "segment_id": "quran.024.r04",
-       "role": "original",
-       "quote": "وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ"
+       "quote": "وَقُل لِّلْمُؤْمِنَـٰتِ"
       }
      ]
     }
@@ -2272,16 +2256,6 @@
        {
         "segment_id": "quran.024.r04",
         "role": "original",
-        "quote": "وَقُل لِّلْمُؤْمِنَـٰتِ يَغْضُضْنَ مِنْ أَبْصَـٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا"
-       },
-       {
-        "segment_id": "quran.024.r04",
-        "role": "original",
-        "quote": "وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ"
-       },
-       {
-        "segment_id": "quran.024.r04",
-        "role": "original",
         "quote": "وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ"
        },
        {
@@ -2293,16 +2267,6 @@
         "segment_id": "quran.024.r04",
         "role": "original",
         "quote": "ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ"
-       },
-       {
-        "segment_id": "quran.024.r04",
-        "role": "original",
-        "quote": "وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ"
-       },
-       {
-        "segment_id": "quran.024.r04",
-        "role": "original",
-        "quote": "وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ"
        }
       ]
      }
@@ -2312,11 +2276,20 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "「自然顯露的部分」未列具體部位；「自己的婦女」及「所擁有者」依字面保留，不補後世細則。"
+    "「自然顯露的部分」未列具體部位；「自己的婦女」及「所擁有者」依字面保留，不補後世細則。",
+    "跺腳一句的目的是不讓隱藏的裝飾被人知悉，屬同一項不顯露裝飾的規範，不另立；以頭巾覆胸襟另見 clm.quran.024.r04.l。"
    ],
    "stances": [
     {
      "concept": "sexuality.modesty",
+     "stance": "require"
+    },
+    {
+     "concept": "sexuality.chastity",
+     "stance": "require"
+    },
+    {
+     "concept": "repair.repentance",
      "stance": "require"
     }
    ],
@@ -2343,12 +2316,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：頭巾覆胸襟拆為 .l；本筆只留不顯露裝飾（含跺腳一句），證據各歸其位。"
     }
    }
   },
@@ -2883,6 +2856,18 @@
     {
      "concept": "proposed:強迫賣淫",
      "stance": "prohibit"
+    },
+    {
+     "concept": "sexuality.misconduct",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "justice.slavery",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "property.wealth_acquisition",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -2978,6 +2963,10 @@
    "stances": [
     {
      "concept": "worship.divine_name",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.prayer",
      "stance": "praise"
     }
    ],
@@ -3250,15 +3239,13 @@
    ],
    "stances": [
     {
-     "concept": "worship.devotion",
+     "concept": "proposed:不信",
      "stance": "condemn"
     }
    ],
    "population": {
-    "tags": [
-     "adherents"
-    ],
-    "zh": null
+    "tags": [],
+    "zh": "不信者（ٱلَّذِينَ كَفَرُوا۟）"
    },
    "strength": {
     "level": "unspecified",
@@ -3269,6 +3256,14 @@
     "speaker_zh": "真主（安拉，ٱللَّه）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "不信",
+     "domain": "worship",
+     "definition_zh": "不信（kufr）：拒絕信仰真主及其啟示的狀態，以及經文對不信者及其作為的負面評價",
+     "why_zh": "經文評價的是不信者（ٱلَّذِينَ كَفَرُوا۟），不是虔信本身；worship.devotion 配 condemn 方向相反。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -3276,12 +3271,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：worship.devotion condemn 方向相反，改 proposed:不信 condemn；population 改寫為經文所指的不信者。"
     }
    }
   },
@@ -3389,7 +3384,7 @@
      "stance": "condemn"
     },
     {
-     "concept": "self.integrity",
+     "concept": "proposed:口稱信服而背離",
      "stance": "condemn"
     }
    ],
@@ -3408,6 +3403,14 @@
     "speaker_zh": "真主（安拉，ٱللَّه）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "口稱信服而背離",
+     "domain": "self",
+     "definition_zh": "口頭宣稱信仰與服從，行為上卻背離或只在有利時順從",
+     "why_zh": "經文責備的是言行不一；self.integrity 是正面德目，配 condemn 方向相反。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -3415,12 +3418,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：self.integrity condemn 方向相反，改 proposed:口稱信服而背離 condemn。"
     }
    }
   },
@@ -3644,6 +3647,10 @@
     {
      "concept": "worship.devotion",
      "stance": "require"
+    },
+    {
+     "concept": "community.proselytizing",
+     "stance": "define"
     }
    ],
    "population": {
@@ -4644,7 +4651,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "盲人、跛者、病人及你們，在自己、父母、兄弟姊妹、伯叔姑舅姨、持有鑰匙者所管的房屋或朋友家進食，沒有罪；一同吃或分開吃都沒有罪。",
+    "statement_zh": "盲人、跛者、病人及你們，在自己、父母、兄弟姊妹、伯叔姑舅姨、你們掌有其鑰匙的〔房屋〕或朋友家進食，沒有罪；一同吃或分開吃都沒有罪。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -4735,6 +4742,10 @@
     {
      "concept": "proposed:家屋進食許可",
      "stance": "permit"
+    },
+    {
+     "concept": "social.etiquette",
+     "stance": "require"
     }
    ],
    "population": {
@@ -4768,12 +4779,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：مَا مَلَكْتُم مَّفَاتِحَهُ 是第二人稱，改為「你們掌有其鑰匙的」。"
     }
    }
   },
@@ -5007,6 +5018,10 @@
     },
     {
      "concept": "proposed:服從真主與使者",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.prayer",
      "stance": "require"
     }
    ],
@@ -5293,7 +5308,7 @@
    ],
    "stances": [
     {
-     "concept": "proposed:對使者呼喚的尊重",
+     "concept": "proposed:把使者的呼喚等同一般呼喚",
      "stance": "prohibit"
     }
    ],
@@ -5314,10 +5329,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "對使者呼喚的尊重",
+     "label_zh": "把使者的呼喚等同一般呼喚",
      "domain": "community",
-     "definition_zh": "使者的呼喚或向使者呼喚有別於普通互相呼喚",
-     "why_zh": "一般尊重概念不適合聖者與宗教權威的特殊呼喚規則。"
+     "definition_zh": "把使者的召喚（或對使者的呼喚）當作與眾人彼此之間的呼喚一樣",
+     "why_zh": "原概念名是正面的「尊重」，配 prohibit 方向相反；改以被禁止的行為命名。"
     }
    ],
    "tradition": "islam",
@@ -5327,12 +5342,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念改以被禁止的行為命名，prohibit 不變。"
     }
    }
   },
@@ -5384,7 +5399,7 @@
    ],
    "stances": [
     {
-     "concept": "proposed:對使者呼喚的尊重",
+     "concept": "proposed:把使者的呼喚等同一般呼喚",
      "stance": "prohibit"
     }
    ],
@@ -5405,10 +5420,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "對使者呼喚的尊重",
+     "label_zh": "把使者的呼喚等同一般呼喚",
      "domain": "community",
-     "definition_zh": "使者的呼喚或向使者呼喚有別於普通互相呼喚",
-     "why_zh": "一般尊重概念不適合聖者與宗教權威的特殊呼喚規則。"
+     "definition_zh": "把使者的召喚（或對使者的呼喚）當作與眾人彼此之間的呼喚一樣",
+     "why_zh": "原概念名是正面的「尊重」，配 prohibit 方向相反；改以被禁止的行為命名。"
     }
    ],
    "tradition": "islam",
@@ -5418,12 +5433,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念改以被禁止的行為命名，prohibit 不變。"
     }
    }
   },
@@ -6219,7 +6234,29 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "statement_zh": "他們見到天使之日，犯罪者（ٱلْمُجْرِمِينَ）得不到任何喜訊；真主將把他們所做的化為飛散的塵埃。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.025.r03",
+        "role": "original",
+        "quote": "يَوْمَ يَرَوْنَ ٱلْمَلَـٰٓئِكَةَ لَا بُشْرَىٰ يَوْمَئِذٍ لِّلْمُجْرِمِينَ"
+       },
+       {
+        "segment_id": "quran.025.r03",
+        "role": "original",
+        "quote": "وَقَدِمْنَآ إِلَىٰ مَا عَمِلُوا۟ مِنْ عَمَلٍ فَجَعَلْنَـٰهُ هَبَآءً مَّنثُورًا"
+       }
+      ]
+     },
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated"
+    }
+   ],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": null,
@@ -6234,7 +6271,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "譴責的是這段特定言論與態度，不擴張為禁止一切提問。"
+    "譴責的是這段特定言論與態度，不擴張為禁止一切提問。",
+    "25:22–23 的「他們」承接 25:21 不盼與真主相會的人，經文稱之為「犯罪者」；這項後果針對這群人，原文沒有說它只因高傲一項而來。"
    ],
    "stances": [
     {
@@ -6264,12 +6302,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補上 25:22–23 的後果（驗證者指為遺漏），依規範歸入本筆而不另立主張。"
     }
    }
   },
@@ -6503,7 +6541,7 @@
    ],
    "stances": [
     {
-     "concept": "worship.scripture",
+     "concept": "proposed:棄置經典",
      "stance": "condemn"
     }
    ],
@@ -6522,6 +6560,14 @@
     "speaker_zh": "使者（經文所引）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "棄置經典",
+     "domain": "worship",
+     "definition_zh": "把經典棄置不顧、冷落（مَهْجُور）",
+     "why_zh": "worship.scripture 是誦讀與尊重經典，配 condemn 方向相反。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -6529,12 +6575,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：worship.scripture condemn 方向相反，改 proposed:棄置經典 condemn。"
     }
    }
   },
@@ -6864,7 +6910,7 @@
    ],
    "stances": [
     {
-     "concept": "mind.temperance",
+     "concept": "proposed:以欲望為神",
      "stance": "condemn"
     }
    ],
@@ -6883,6 +6929,14 @@
     "speaker_zh": "真主（安拉，ٱللَّه）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "以欲望為神",
+     "domain": "mind",
+     "definition_zh": "讓自己的欲望（هَوَىٰ）居於神的位置、受其支配",
+     "why_zh": "mind.temperance 是節制欲望，配 condemn 方向相反。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -6893,9 +6947,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：principle 分開 25:43 與 25:44 的指涉，並在 known_issues 註明。"
+     "notes_zh": "修訂：mind.temperance condemn 方向相反，改 proposed:以欲望為神 condemn。"
     }
    }
   },
@@ -6946,7 +7000,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.gratitude",
+     "concept": "proposed:忘恩",
      "stance": "condemn"
     }
    ],
@@ -6965,6 +7019,14 @@
     "speaker_zh": "真主（安拉，ٱللَّه）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "忘恩",
+     "domain": "relationships",
+     "definition_zh": "受恩而不知感謝、拒絕承認恩惠",
+     "why_zh": "relationships.gratitude 是感恩，配 condemn 方向相反；本筆依 كُفُور 的忘恩一讀。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -6972,12 +7034,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：註明 kufūr 的「忘恩／不信」兩讀，狀態改 contested。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：relationships.gratitude condemn 方向相反，改 proposed:忘恩 condemn；兩讀仍標 contested。"
     }
    }
   },
@@ -7260,7 +7322,7 @@
    "segment_ids": [
     "quran.025.r05"
    ],
-   "claim_type": "voluntary_commitment",
+   "claim_type": "constitutive_rule",
    "title_zh": "使者宣示不求報酬",
    "reading": {
     "basis": "primary_text",
@@ -7333,12 +7395,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：原文沒有讚許語，praise 改為 define（說明使者傳達的方式不求報酬）。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：類型由 voluntary_commitment 改 constitutive_rule（受命宣示的使者立場，與 .k、024.r07.d 一致）；立場留待逐概念分析。"
     }
    }
   },
@@ -7671,11 +7733,7 @@
    ],
    "stances": [
     {
-     "concept": "worship.devotion",
-     "stance": "condemn"
-    },
-    {
-     "concept": "worship.prayer",
+     "concept": "proposed:拒絕叩拜",
      "stance": "condemn"
     }
    ],
@@ -7694,6 +7752,14 @@
     "speaker_zh": "真主（安拉，ٱللَّه）",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拒絕叩拜",
+     "domain": "worship",
+     "definition_zh": "被召喚向真主叩拜時質疑、拒絕並更加厭離",
+     "why_zh": "worship.devotion／worship.prayer 是正面概念，配 condemn 方向相反；叩拜的命令本身見 clm.quran.025.r05.j。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -7701,12 +7767,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：兩個方向相反的立場改為 proposed:拒絕叩拜 condemn。"
     }
    }
   },
@@ -8247,6 +8313,14 @@
     {
      "concept": "worship.idolatry",
      "stance": "prohibit"
+    },
+    {
+     "concept": "repair.repentance",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -8384,6 +8458,14 @@
     {
      "concept": "life.killing_humans",
      "stance": "prohibit"
+    },
+    {
+     "concept": "repair.repentance",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -8507,6 +8589,14 @@
     {
      "concept": "sexuality.misconduct",
      "stance": "prohibit"
+    },
+    {
+     "concept": "repair.repentance",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -8553,7 +8643,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "悔改、信仰且行善者，真主將把其惡行換成善行；悔改並行善者，才是確實轉向真主。",
+    "statement_zh": "悔改、信仰且行善者，真主將把其惡行換成善行；悔改並行善者，便是確實轉向真主。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -8622,6 +8712,10 @@
     {
      "concept": "proposed:行善",
      "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -8654,12 +8748,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「才是」多出排他意味，改「便是」。"
     }
    }
   },
@@ -9115,7 +9209,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "這些人因堅忍而獲賜高處，在其中受到問候與祝安，永遠居住。",
+    "statement_zh": "前述至慈者的僕人（عِبَادُ ٱلرَّحْمَـٰنِ，25:63 起所述）因其堅忍而得報償。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -9123,17 +9217,12 @@
       {
        "segment_id": "quran.025.r06",
        "role": "original",
-       "quote": "أُو۟لَـٰٓئِكَ يُجْزَوْنَ ٱلْغُرْفَةَ بِمَا صَبَرُوا۟ وَيُلَقَّوْنَ فِيهَا تَحِيَّةً وَسَلَـٰمًا"
+       "quote": "وَعِبَادُ ٱلرَّحْمَـٰنِ"
       },
       {
        "segment_id": "quran.025.r06",
        "role": "original",
-       "quote": "خَـٰلِدِينَ فِيهَا"
-      },
-      {
-       "segment_id": "quran.025.r06",
-       "role": "original",
-       "quote": "حَسُنَتْ مُسْتَقَرًّا وَمُقَامًا"
+       "quote": "أُو۟لَـٰٓئِكَ يُجْزَوْنَ ٱلْغُرْفَةَ بِمَا صَبَرُوا۟"
       }
      ]
     }
@@ -9141,7 +9230,7 @@
    "justifications": [],
    "claimed_consequences": [
     {
-     "statement_zh": "他們因堅忍而獲高處，受到問候與祝安，永居於美好居處。",
+     "statement_zh": "他們獲賜高處（ٱلْغُرْفَة），在其中受到問候與祝安，永居其中；那是美好的居處。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -9209,12 +9298,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：principle 寫明所指對象與堅忍，報償細節只留在後果欄。"
     }
    }
   },
@@ -9254,7 +9343,7 @@
     {
      "statement_zh": "否認之後，〔懲罰〕將不可擺脫。",
      "support": {
-      "status": "explicit",
+      "status": "interpretive",
       "layer": "primary_text",
       "evidence": [
        {
@@ -9262,7 +9351,8 @@
         "role": "original",
         "quote": "فَقَدْ كَذَّبْتُمْ فَسَوْفَ يَكُونُ لِزَامًۢا"
        }
-      ]
+      ],
+      "note_zh": "لِزَامًا 的主詞原文未寫出，「懲罰」是補足的讀法。"
      },
      "outcome_type": "divine_punishment",
      "direction": "if_violated"
@@ -9304,10 +9394,8 @@
     }
    ],
    "population": {
-    "tags": [
-     "adherents"
-    ],
-    "zh": null
+    "tags": [],
+    "zh": "已否認的受話者"
    },
    "strength": {
     "level": "unspecified",
@@ -9333,12 +9421,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：類型由 ideal_or_exhortation 改為 virtue_or_character，移除 worship.prayer／devotion recommend，改為譴責否認，並補上 duʿāʾ 的另一讀。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：後果的 support 改 interpretive（「懲罰」為補足）；population 改為已否認的受話者。"
     }
    }
   },
@@ -9537,8 +9625,327 @@
      "notes_zh": "修訂：依驗證意見補上 25:56 對使者使命的界定。"
     }
    }
+  },
+  {
+   "id": "clm.quran.024.r04.l",
+   "segment_ids": [
+    "quran.024.r04"
+   ],
+   "claim_type": "action_obligation",
+   "title_zh": "信女以頭巾覆胸襟",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "信女應以頭巾（خُمُر）覆住胸襟（جُيُوب）。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.024.r04",
+       "role": "original",
+       "quote": "وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "信女",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.024.r04",
+       "role": "original",
+       "quote": "وَقُل لِّلْمُؤْمِنَـٰتِ"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "خُمُر（頭巾）與 جُيُوب（衣領開口、胸襟）依字面保留，不補遮蓋範圍的後世細則。"
+   ],
+   "stances": [
+    {
+     "concept": "sexuality.modesty",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents",
+     "women"
+    ],
+    "zh": "信女"
+   },
+   "strength": {
+    "level": "strong",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（安拉，ٱللَّه）",
+    "mode": "direct_teaching"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b028",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：自 clm.quran.024.r04.e 拆出的獨立衣著要求。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.024.r03.e",
+   "segment_ids": [
+    "quran.024.r03"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "良善者與所說之事無關",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "污穢的〔女人，或：言行〕歸於污穢的男人，污穢的男人歸於污穢的〔女人，或：言行〕；良善的〔女人，或：言行〕歸於良善的男人，良善的男人歸於良善的〔女人，或：言行〕。這些人與人們所說的事無關，他們將得赦免與尊貴的給養。",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.024.r03",
+       "role": "original",
+       "quote": "ٱلْخَبِيثَـٰتُ لِلْخَبِيثِينَ وَٱلْخَبِيثُونَ لِلْخَبِيثَـٰتِ"
+      },
+      {
+       "segment_id": "quran.024.r03",
+       "role": "original",
+       "quote": "وَٱلطَّيِّبَـٰتُ لِلطَّيِّبِينَ وَٱلطَّيِّبُونَ لِلطَّيِّبَـٰتِ"
+      },
+      {
+       "segment_id": "quran.024.r03",
+       "role": "original",
+       "quote": "أُو۟لَـٰٓئِكَ مُبَرَّءُونَ مِمَّا يَقُولُونَ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "statement_zh": "他們將得赦免與尊貴的給養。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.024.r03",
+        "role": "original",
+        "quote": "لَهُم مَّغْفِرَةٌ وَرِزْقٌ كَرِيمٌ"
+       }
+      ]
+     },
+     "outcome_type": "supernatural_reward",
+     "direction": "unspecified"
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "contested",
+   "alternatives": [],
+   "known_issues_zh": [
+    "陰性複數 ٱلْخَبِيثَـٰتُ／ٱلطَّيِّبَـٰتُ 可指女人，也可指言語或行為；Pickthall 取「女人」。本主張只記評價與賞報，不改寫為婚配命令。",
+    "「這些人」（أُو۟لَـٰٓئِكَ）依語序指良善者；承接前文，可理解為受誣衊的人，但原文沒有點名。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:良善與污穢的品性",
+     "stance": "praise"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（安拉，ٱللَّه）",
+    "mode": "direct_teaching"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "良善與污穢的品性",
+     "domain": "meta",
+     "definition_zh": "以良善（ṭayyib）與污穢（khabīth）區分人或其言行並加以褒貶的一般評價",
+     "why_zh": "經文沒有指明具體德目；不硬套婚配或毀謗的概念。"
+    }
+   ],
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b028",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出 24:26 的評價與賞報未記錄，補為一筆，標 contested。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.024.r07.h",
+   "segment_ids": [
+    "quran.024.r07"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "不信者逃不脫，歸宿是火",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "絕不要以為不信者能在大地上逃脫〔真主〕；他們的歸宿是火，那歸宿真惡劣。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.024.r07",
+       "role": "original",
+       "quote": "لَا تَحْسَبَنَّ ٱلَّذِينَ كَفَرُوا۟ مُعْجِزِينَ فِى ٱلْأَرْضِ"
+      },
+      {
+       "segment_id": "quran.024.r07",
+       "role": "original",
+       "quote": "وَمَأْوَىٰهُمُ ٱلنَّارُ"
+      },
+      {
+       "segment_id": "quran.024.r07",
+       "role": "original",
+       "quote": "وَلَبِئْسَ ٱلْمَصِيرُ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "statement_zh": "不信者的歸宿是火。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.024.r07",
+        "role": "original",
+        "quote": "وَمَأْوَىٰهُمُ ٱلنَّارُ"
+       }
+      ]
+     },
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated"
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "لَا تَحْسَبَنَّ 是對受話者（單數，通常理解為使者）的告誡，內容是對不信者下場的宣告；不據此另立對他人的行為規則。「逃脫」的對象原文省略，〔真主〕為補足。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:不信",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "不信者（ٱلَّذِينَ كَفَرُوا۟）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（安拉，ٱللَّه）",
+    "mode": "direct_teaching"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "不信",
+     "domain": "worship",
+     "definition_zh": "不信（kufr）：拒絕信仰真主及其啟示的狀態，以及經文對不信者及其作為的負面評價",
+     "why_zh": "經文評價的是不信者（ٱلَّذِينَ كَفَرُوا۟），不是虔信本身；worship.devotion 配 condemn 方向相反。"
+    }
+   ],
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b028",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：驗證者指出 24:57 的警告未記錄，比照 clm.quran.025.r02.a 補為一筆。"
+    }
+   }
   }
  ],
  "notes_zh": "僅依本批阿拉伯原文；敘事中的警戒與人物言論保留其語境，不補入後世法學。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

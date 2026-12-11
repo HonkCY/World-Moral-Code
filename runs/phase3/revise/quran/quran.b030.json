@@ -154,6 +154,10 @@
     {
      "concept": "life.killing_humans",
      "stance": "condemn"
+    },
+    {
+     "concept": "mind.pride",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1631,6 +1635,10 @@
     {
      "concept": "generosity.giving",
      "stance": "praise"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1724,6 +1732,10 @@
     },
     {
      "concept": "community.association",
+     "stance": "praise"
+    },
+    {
+     "concept": "speech.gentle",
      "stance": "praise"
     }
    ],
@@ -2931,7 +2943,8 @@
        "role": "original",
        "quote": "وَقَالَ ٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ وَيْلَكُمْ ثَوَابُ ٱللَّهِ خَيْرٌ لِّمَنْ ءَامَنَ وَعَمِلَ صَـٰلِحًا وَلَا يُلَقَّىٰهَآ إِلَّا ٱلصَّـٰبِرُونَ"
       }
-     ]
+     ],
+     "note_zh": "前半（真主的賞報更好）是原文直接所說；句末代詞 هَا 的所指有兩種讀法（賞報、或這番話），未定。"
     }
    },
    "justifications": [],
@@ -2958,7 +2971,7 @@
    },
    "exceptions": [],
    "assumptions": [],
-   "interpretation_status": "reasonable_interpretation",
+   "interpretation_status": "contested",
    "alternatives": [],
    "known_issues_zh": [
     "「得到它」（يُلَقَّىٰهَآ）的代詞所指原文未明，可能是賞報，也可能是這番話；Pickthall 作 it。不把它當成忍耐必得賞報的保證。"
@@ -2970,6 +2983,10 @@
     },
     {
      "concept": "self.patience",
+     "stance": "praise"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "praise"
     }
    ],
@@ -2996,9 +3013,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂（第二輪）：原則保留「它」的兩可；依 ٱلصَّـٰبِرُونَ 補 self.patience praise。"
+     "notes_zh": "修訂：句末代詞有兩種合理讀法，依規範改標 contested；原則文字不變。"
     }
    }
   },
@@ -3071,6 +3088,10 @@
     {
      "concept": "proposed:敗壞大地",
      "stance": "discourage"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -3275,6 +3296,10 @@
     {
      "concept": "proposed:惡行",
      "stance": "condemn"
+    },
+    {
+     "concept": "justice.retribution",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3690,6 +3715,10 @@
     {
      "concept": "worship.one_god",
      "stance": "require"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -3748,7 +3777,30 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "不信者不會成功（لَا يُفْلِحُ）。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.028.r08",
+        "role": "original",
+        "quote": "وَيْكَأَنَّهُۥ لَا يُفْلِحُ ٱلْكَـٰفِرُونَ"
+       },
+       {
+        "segment_id": "quran.028.r08",
+        "role": "translation",
+        "quote": "the disbelievers never prosper."
+       }
+      ],
+      "note_zh": "「成功」（يُفْلِحُ）原文未說指現世或來世；這是先前羨慕者在蓋倫覆滅後說的話。"
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": null,
@@ -3799,12 +3851,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b030",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入「不會成功」的後果，與 r04.b 同型句的處理一致。"
     }
    }
   },
@@ -3906,8 +3958,231 @@
      "notes_zh": "修訂（第二輪）：原則不再寫「越分欺壓」，只轉述 بَغَىٰ，其他讀法留在 known_issues_zh。"
     }
    }
+  },
+  {
+   "id": "clm.quran.028.r05.c",
+   "segment_ids": [
+    "quran.028.r05"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "不義者不獲真主引導",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "不義（ẓulm）受到否定：真主不引導不義的人（ٱلْقَوْمَ ٱلظَّـٰلِمِينَ）。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.028.r05",
+       "role": "original",
+       "quote": "إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "other",
+     "direction": "if_violated",
+     "statement_zh": "不義的人得不到真主的引導。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.028.r05",
+        "role": "original",
+        "quote": "إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ"
+       },
+       {
+        "segment_id": "quran.028.r05",
+        "role": "translation",
+        "quote": "Lo! Allah guideth not wrongdoing folk."
+       }
+      ]
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": null,
+    "conditions_zh": null,
+    "support": {
+     "status": "undetermined",
+     "layer": "primary_text",
+     "evidence": []
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "本句緊接對無真主引導而隨欲者的譴責（見 r05.b）；原文沒有明說兩者是同一批人，「不義」的具體內容本句也未說。"
+   ],
+   "stances": [
+    {
+     "concept": "proposed:不義行為",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": null
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（ٱللَّه）",
+    "mode": "direct_teaching"
+   },
+   "concept_proposals": [
+    {
+     "label_zh": "不義行為",
+     "domain": "justice",
+     "definition_zh": "以ẓulm表達的一般性作惡或不義，未限於司法或分配不公。",
+     "why_zh": "原文的ظالمون範圍較一般公正概念寬，不能限縮為偏私。"
+    }
+   ],
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b030",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：28:50 末句是對不義者的獨立斷言，比照 r04.b 另立一筆，不併入隨欲的後果。"
+    }
+   }
+  },
+  {
+   "id": "clm.quran.028.r08.p",
+   "segment_ids": [
+    "quran.028.r08"
+   ],
+   "claim_type": "virtue_or_character",
+   "title_zh": "蓋倫自恃其知，終被地吞沒",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "蓋倫（قَـٰرُون）說自己得到這些〔財富〕只是憑自己所有的知識；經文以反問否定這種自恃：他難道不知道，真主已毀滅了在他之前力量更強、積聚更多的世代？",
+    "support": {
+     "status": "interpretive",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.028.r08",
+       "role": "original",
+       "quote": "قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلْمٍ عِندِىٓ"
+      },
+      {
+       "segment_id": "quran.028.r08",
+       "role": "original",
+       "quote": "أَوَلَمْ يَعْلَمْ أَنَّ ٱللَّهَ قَدْ أَهْلَكَ مِن قَبْلِهِۦ مِنَ ٱلْقُرُونِ مَنْ هُوَ أَشَدُّ مِنْهُ قُوَّةً وَأَكْثَرُ جَمْعًا"
+      }
+     ],
+     "note_zh": "否定的態度由反問句讀出，原文沒有直接的譴責語。"
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated",
+     "statement_zh": "真主使大地吞沒蓋倫和他的住宅；除真主外沒有任何一群人能援助他，他也不能自救。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.028.r08",
+        "role": "original",
+        "quote": "فَخَسَفْنَا بِهِۦ وَبِدَارِهِ ٱلْأَرْضَ فَمَا كَانَ لَهُۥ مِن فِئَةٍ يَنصُرُونَهُۥ مِن دُونِ ٱللَّهِ وَمَا كَانَ مِنَ ٱلْمُنتَصِرِينَ"
+       },
+       {
+        "segment_id": "quran.028.r08",
+        "role": "translation",
+        "quote": "So We caused the earth to swallow him and his dwelling-place."
+       }
+      ],
+      "note_zh": "事件本身是原文明說的；它與自恃的因果連結只由敘事順序與連接詞 فَ 讀出。"
+     }
+    }
+   ],
+   "scope": {
+    "addressees_zh": "蓋倫（قَـٰرُون）",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.028.r08",
+       "role": "original",
+       "quote": "قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلْمٍ عِندِىٓ"
+      }
+     ]
+    }
+   },
+   "exceptions": [],
+   "assumptions": [],
+   "interpretation_status": "reasonable_interpretation",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是對個別人物的敘事警示；原文沒有把地陷單獨歸因於自恃（同段另述他欺壓族人、盛裝出行，見 r08.o），也沒有說一切富人都會受罰。"
+   ],
+   "stances": [
+    {
+     "concept": "mind.pride",
+     "stance": "condemn"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "蓋倫（قَـٰرُون）"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（ٱللَّه）",
+    "mode": "narrative_example"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b030",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：28:78 的自恃與 28:81 的結局原先沒有任何主張記錄，新增一筆限於該人物的敘事警示。"
+    }
+   }
   }
  ],
  "notes_zh": "依阿拉伯文抽取；敘事中的個別行動不推成普遍義務。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

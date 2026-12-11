@@ -435,7 +435,7 @@
    "segment_ids": [
     "jinsilu.10.049"
    ],
-   "claim_type": "recommendation",
+   "claim_type": "action_prohibition",
    "title_zh": "下位者不與宰相任人",
    "reading": {
     "basis": "interpretation",
@@ -500,7 +500,11 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "social.roles",
+     "concept": "proposed:越分干預任人",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "governance.officials",
      "stance": "discourage"
     }
    ],
@@ -519,6 +523,14 @@
     "speaker_zh": "葉采",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "越分干預任人",
+     "domain": "governance",
+     "definition_zh": "不在其位的人參與具體的擇人任職（那是宰相等在位者的職分）。",
+     "why_zh": "葉采說擇人任職「非在下位者所可與」，所禁的是越分參與任人；social.roles 配負面立場會讀成勸阻名分本身。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -526,12 +538,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "jinsilu.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依驗證意見及原文調整。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：「非在下位者所可與」是以職分否定可參與，類型改為禁止；立場改為 proposed:越分干預任人 prohibit，不再用 discourage 配名分概念。"
     }
    }
   },
@@ -772,11 +784,11 @@
     "clm.jinsilu.10.050.d"
    ],
    "known_issues_zh": [
-    "「失己」是評價語，所指（自尊、操守或立身之分）注文未細說。立場概念留待逐概念分析。"
+    "「失己」是評價語，所指（自尊、操守或立身之分）注文未細說。"
    ],
    "stances": [
     {
-     "concept": "self.integrity",
+     "concept": "proposed:干求知遇",
      "stance": "condemn"
     }
    ],
@@ -795,6 +807,14 @@
     "speaker_zh": "葉采",
     "mode": "commentary"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "干求知遇",
+     "domain": "governance",
+     "definition_zh": "士人主動向在上位者求賞識、求薦舉。",
+     "why_zh": "葉采貶「求知者失己」，所貶的是求知這一行為；清單沒有對應概念，self.integrity 配 condemn 會讀成譴責操守。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -805,9 +825,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：principle 改為轉述葉采對求知者的評價。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:干求知遇 condemn，使譴責對象與「求知者失己」一致。"
     }
    }
   },
@@ -909,6 +929,14 @@
    "stances": [
     {
      "concept": "social.roles",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.officials",
+     "stance": "require"
+    },
+    {
+     "concept": "social.hierarchy",
      "stance": "require"
     }
    ],
@@ -1527,6 +1555,14 @@
     {
      "concept": "speech.admonish",
      "stance": "praise"
+    },
+    {
+     "concept": "speech.gentle",
+     "stance": "praise"
+    },
+    {
+     "concept": "relationships.respect",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1707,6 +1743,10 @@
     {
      "concept": "governance.benevolent_rule",
      "stance": "praise"
+    },
+    {
+     "concept": "relationships.compassion",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1796,6 +1836,10 @@
     {
      "concept": "relationships.judging",
      "stance": "discourage"
+    },
+    {
+     "concept": "knowledge.learning",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2272,6 +2316,10 @@
     {
      "concept": "governance.officials",
      "stance": "recommend"
+    },
+    {
+     "concept": "self.cultivation",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -2378,6 +2426,14 @@
     {
      "concept": "governance.law_vs_virtue",
      "stance": "recommend"
+    },
+    {
+     "concept": "self.cultivation",
+     "stance": "recommend"
+    },
+    {
+     "concept": "justice.punishment",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2466,12 +2522,13 @@
     "clm.jinsilu.10.060.b"
    ],
    "known_issues_zh": [
-    "「使人常在其前」句讀未盡明，故不以該句推出額外規範。"
+    "「使人常在其前」句讀未盡明，故不以該句推出額外規範。",
+    "原文是條件陳述（嘗為下方能使人），並非命令；立場 praise 只表示原文肯定這種經歷。"
    ],
    "stances": [
     {
-     "concept": "social.roles",
-     "stance": "define"
+     "concept": "proposed:為下的歷練",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -2489,6 +2546,14 @@
     "speaker_zh": "張載",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "為下的歷練",
+     "domain": "social",
+     "definition_zh": "親身居下位、事人的經驗，作為能夠使人、居上的條件。",
+     "why_zh": "原文說不能為下則未能使下、己嘗為之則能使人，是能力條件而非界定名分；social.roles define 不合 define 的限定。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -2496,12 +2561,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "jinsilu.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依驗證意見及原文調整。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場由 social.roles define 改為 proposed:為下的歷練 praise。"
     }
    }
   },
@@ -2765,6 +2830,10 @@
     {
      "concept": "courage.bravery",
      "stance": "praise"
+    },
+    {
+     "concept": "self.integrity",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -2880,6 +2949,14 @@
    "stances": [
     {
      "concept": "self.cultivation",
+     "stance": "recommend"
+    },
+    {
+     "concept": "self.diligence",
+     "stance": "recommend"
+    },
+    {
+     "concept": "courage.bravery",
      "stance": "recommend"
     }
    ],
@@ -3001,7 +3078,7 @@
    ],
    "stances": [
     {
-     "concept": "proposed:察微防患",
+     "concept": "proposed:忽察潛患",
      "stance": "discourage"
     }
    ],
@@ -3022,10 +3099,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "察微防患",
+     "label_zh": "忽察潛患",
      "domain": "governance",
-     "definition_zh": "治理中細察潛在的動向與隱患，不只憑眼前的順服而放心。",
-     "why_zh": "文本談政治人物對受制勢力動向的警覺，並非一般智慧的德性描述。"
+     "definition_zh": "只憑對方眼前的順服而放心，忽略其潛在的意圖與隱患。",
+     "why_zh": "原文批評李德裕「徒知其帖息威伏，而忽於志不忘逞」，所貶的是失察；用「察微防患」配 discourage 方向相反。"
     }
    ],
    "tradition": "confucianism",
@@ -3038,9 +3115,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：principle 去除與後果重複的「失其幾」，詮釋狀態改 direct_textual_claim。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:忽察潛患 discourage，使負面方向落在失察而非警覺。"
     }
    }
   },
@@ -3168,7 +3245,40 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "worldly_benefit",
+     "direction": "if_followed",
+     "statement_zh": "〔教小童〕把自己牽繫住，不〔隨意〕出入；這是第一項益處。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "jinsilu.10.064",
+        "role": "original",
+        "quote": "絆己不出入，一益也。"
+       }
+      ]
+     }
+    },
+    {
+     "outcome_type": "worldly_benefit",
+     "direction": "if_followed",
+     "statement_zh": "屢次教授別人，自己也明白了這些文義；這是第二項益處。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "jinsilu.10.064",
+        "role": "original",
+        "quote": "授人數數，己亦了此文義，二益也。"
+       }
+      ]
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": "教導小童的人",
     "conditions_zh": null,
@@ -3189,7 +3299,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "本文以四項益處說明教小童亦可取益；其中儀態與不敢惰另由相應主張處理，不重複列為後果。"
+    "原文列四項益處：第一、第二項列在本筆的後果；第三（正衣冠、尊瞻視）、第四（不敢惰）另由 064.b、064.c 處理，不重複。"
    ],
    "stances": [
     {
@@ -3219,12 +3329,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "jinsilu.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：依驗證意見及原文調整。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補回第一、第二益作為教童的後果（首輪刪去四項後這兩益已無處保存）。"
     }
    }
   },
@@ -3286,6 +3396,10 @@
    "stances": [
     {
      "concept": "social.etiquette",
+     "stance": "praise"
+    },
+    {
+     "concept": "knowledge.teaching",
      "stance": "praise"
     }
    ],
@@ -3378,6 +3492,10 @@
     {
      "concept": "self.diligence",
      "stance": "praise"
+    },
+    {
+     "concept": "work.professional_duty",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -3458,6 +3576,10 @@
    "stances": [
     {
      "concept": "social.roles",
+     "stance": "condemn"
+    },
+    {
+     "concept": "meta.duty_vs_consequence",
      "stance": "condemn"
     }
    ],
@@ -3542,11 +3664,11 @@
     "clm.jinsilu.10.060.b"
    ],
    "known_issues_zh": [
-    "「情」所指不明：可指所使之人的實情（葉采注「使人之際必不能盡其情」即如此讀），也可指自己的真情；「偽」所評的對象隨之不同。立場留待逐概念分析。"
+    "「情」所指不明：可指所使之人的實情（葉采注「使人之際必不能盡其情」即如此讀），也可指自己的真情；「偽」所評的對象隨之不同。"
    ],
    "stances": [
     {
-     "concept": "self.integrity",
+     "concept": "proposed:虛偽不實",
      "stance": "condemn"
     }
    ],
@@ -3565,6 +3687,14 @@
     "speaker_zh": "張載",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "虛偽不實",
+     "domain": "self",
+     "definition_zh": "原文所稱的「偽」：不盡其情而流於虛假；「情」指實情或真情，依讀法而異。",
+     "why_zh": "原文貶的是「不盡其情」之偽；清單只有正面的 self.sincerity、self.integrity，配 condemn 會讀成譴責操守或誠。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -3575,9 +3705,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：scope 補使人語境，指涉不明改標 contested。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:虛偽不實 condemn，保留「情」的歧義。"
     }
    }
   },
@@ -3613,7 +3743,25 @@
     }
    },
    "justifications": [],
-   "claimed_consequences": [],
+   "claimed_consequences": [
+    {
+     "outcome_type": "worldly_harm",
+     "direction": "if_violated",
+     "statement_zh": "意思齷齪，就無從做事。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "jinsilu.10.062",
+        "role": "original",
+        "quote": "意思齷齪，無由作事。"
+       }
+      ],
+      "note_zh": "原文緊接「不消則病常在」，依上下文讀作此病不消的結果；原文沒有連接詞。"
+     }
+    }
+   ],
    "scope": {
     "addressees_zh": null,
     "conditions_zh": null,
@@ -3627,10 +3775,20 @@
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
-   "known_issues_zh": [],
+   "known_issues_zh": [
+    "「齷齪」在此指器量局促狹小（與上文「心弘」相對），不是今義的骯髒；它與惰、羞縮之病的關係是依上下文連讀。"
+   ],
    "stances": [
     {
-     "concept": "self.diligence",
+     "concept": "proposed:怠惰",
+     "stance": "condemn"
+    },
+    {
+     "concept": "proposed:羞縮畏俗",
+     "stance": "condemn"
+    },
+    {
+     "concept": "courage.bravery",
      "stance": "condemn"
     }
    ],
@@ -3649,6 +3807,20 @@
     "speaker_zh": "張載",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "怠惰",
+     "domain": "self",
+     "definition_zh": "遇到難事就懈怠不為。",
+     "why_zh": "原文稱惰為「病」；清單只有正面的 self.diligence，配 condemn 會讀成譴責精進。"
+    },
+    {
+     "label_zh": "羞縮畏俗",
+     "domain": "self",
+     "definition_zh": "因所行與世俗不同、怕人非笑而羞怯退縮。",
+     "why_zh": "原文把「羞縮」與惰並列為病；清單沒有對應概念（self.shame 是正面的知恥，courage.bravery 是正面的勇）。"
+    }
+   ],
    "tradition": "confucianism",
    "system": "confucianism",
    "provenance": {
@@ -3656,12 +3828,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "jinsilu.b028",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：補入原文中遺漏的獨立主張。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為被貶的怠惰與羞縮（proposed）；補入「意思齷齪，無由作事」作為後果。"
     }
    }
   },
@@ -3905,5 +4077,5 @@
   }
  ],
  "notes_zh": "只據本批原文與葉采注抽取；未具名條目的說話者留空。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

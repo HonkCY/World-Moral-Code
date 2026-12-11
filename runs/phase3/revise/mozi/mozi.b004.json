@@ -206,6 +206,18 @@
     {
      "concept": "property.wealth_use",
      "stance": "require"
+    },
+    {
+     "concept": "sexuality.modesty",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.taxation",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -314,6 +326,22 @@
    ],
    "claimed_consequences": [
     {
+     "statement_zh": "人民衣食之財，家家足以應付旱澇凶饑。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "mozi.06.02",
+        "role": "original",
+        "quote": "故民衣食之財，家足以待旱水凶饑者，何也？得其所以自養之情，而不感於外也。"
+       }
+      ]
+     },
+     "outcome_type": "worldly_benefit",
+     "direction": "if_followed"
+    },
+    {
      "statement_zh": "人民儉而易治，君主用財節而易於供給；府庫充實可備意外，兵革不頓、士民不勞，可征不服而行霸王之業。",
      "support": {
       "status": "explicit",
@@ -370,6 +398,14 @@
     {
      "concept": "property.wealth_use",
      "stance": "require"
+    },
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "require"
+    },
+    {
+     "concept": "governance.taxation",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -394,12 +430,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：將自養、不感於外改列為理由，後果僅保留其後明言的治理與財用結果。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補列聖王之世家戶衣食之財足以備旱澇饑荒的後果。"
     }
    }
   },
@@ -510,6 +546,10 @@
     },
     {
      "concept": "consumption.waste",
+     "stance": "condemn"
+    },
+    {
+     "concept": "governance.taxation",
      "stance": "condemn"
     }
    ],
@@ -665,6 +705,14 @@
     {
      "concept": "property.wealth_use",
      "stance": "require"
+    },
+    {
+     "concept": "governance.taxation",
+     "stance": "condemn"
+    },
+    {
+     "concept": "governance.benevolent_rule",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -703,7 +751,7 @@
    "segment_ids": [
     "mozi.06.05"
    ],
-   "claim_type": "virtue_or_character",
+   "claim_type": "action_obligation",
    "title_zh": "君主蓄私應節制",
    "reading": {
     "basis": "primary_text",
@@ -822,6 +870,14 @@
     {
      "concept": "sexuality.polygamy",
      "stance": "discourage"
+    },
+    {
+     "concept": "governance.ruler_virtue",
+     "stance": "require"
+    },
+    {
+     "concept": "sexuality.marriage",
+     "stance": "recommend"
     }
    ],
    "population": {
@@ -846,12 +902,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：過度蓄私標為勸阻而非要求多偶；「蓄私」作宮中蓄女之解，改標詮釋性；類型改為德性／品格評價以配合 condemn 性立場。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：類型改回 action_obligation，與同篇「不可不節」各筆一致；立場仍為 discourage，蓄私讀法仍標詮釋性。"
     }
    }
   },
@@ -979,6 +1035,14 @@
     {
      "concept": "property.wealth_use",
      "stance": "require"
+    },
+    {
+     "concept": "consumption.moderation",
+     "stance": "require"
+    },
+    {
+     "concept": "sexuality.polygamy",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1055,12 +1119,17 @@
    ],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "程繁（問者）",
     "conditions_zh": "以音樂治理天下。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
      "evidence": [
+      {
+       "segment_id": "mozi.07.01",
+       "role": "original",
+       "quote": "程繁問於子墨子曰"
+      },
       {
        "segment_id": "mozi.07.01",
        "role": "original",
@@ -1074,7 +1143,8 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "墨子也明說堯舜以樂為禮樂，湯、武王、成王皆因先王之樂又自作樂；本筆只記其否定音樂作為治國手段的判斷，不把它讀為禁絕音樂。"
+    "墨子也明說堯舜以樂為禮樂，湯、武王、成王皆因先王之樂又自作樂；本筆只記其否定音樂作為治國手段的判斷，不把它讀為禁絕音樂。",
+    "本段是墨子答程繁之問；結論「樂非所以治天下」以一般判斷的形式說出，並不限於程繁一人。"
    ],
    "stances": [
     {
@@ -1110,12 +1180,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "mozi.b004",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改為文本對音樂治國功用的直接否定，不轉寫為命令。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：受話者填入問者程繁，推廣程度寫入 known_issues。"
     }
    }
   },
@@ -1132,7 +1202,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "墨子答程繁：聖王雖有音樂而很少，少到也等於沒有〔所以說「聖王無樂」〕。這是對聖王用樂情形的說明，不是命令。",
+    "statement_zh": "墨子答程繁：聖王雖有音樂而很少，少到也等於沒有〔所以說「聖王無樂」〕。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1153,12 +1223,18 @@
    "justifications": [],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": null,
+    "addressees_zh": "程繁（問者）",
     "conditions_zh": null,
     "support": {
-     "status": "undetermined",
+     "status": "explicit",
      "layer": "primary_text",
-     "evidence": []
+     "evidence": [
+      {
+       "segment_id": "mozi.07.02",
+       "role": "original",
+       "quote": "程繁曰：「子曰『聖王無樂』，此亦樂已，若之何其謂聖王無樂也？」子墨子曰"
+      }
+     ]
     }
    },
    "exceptions": [],
@@ -1167,6 +1243,7 @@
    "alternatives": [],
    "known_issues_zh": [
     "「聖王之命也多寡之」語意不易確定。原文只說「有樂而少，此亦無也」；Mei 譯作聖王意在減少過度，故本筆不把它轉寫成音樂應少的直接命令。",
+    "本筆記的是墨子對聖王用樂情形的說明，是否帶有命令性無法由原文判定；答語對程繁而發，適用條件原文未說。",
     "立場 discourage 只表示文本以聖王少樂為範、傾向使音樂減少，不是禁令。"
    ],
    "stances": [
@@ -1206,9 +1283,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：立場由 recommend 改為 discourage，原則改寫為聖王用樂極少的說明。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：原則只留墨子答語的轉述，「不是命令」的判讀移到 known_issues；受話者填入問者程繁。"
     }
    }
   },
@@ -1269,6 +1346,10 @@
     {
      "concept": "governance.taxation",
      "stance": "condemn"
+    },
+    {
+     "concept": "property.wealth_use",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1304,5 +1385,5 @@
   }
  ],
  "notes_zh": "",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

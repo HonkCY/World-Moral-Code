@@ -424,6 +424,14 @@
     {
      "concept": "relationships.loyalty",
      "stance": "require"
+    },
+    {
+     "concept": "relationships.benevolence",
+     "stance": "require"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -526,6 +534,10 @@
     {
      "concept": "relationships.loyalty",
      "stance": "require"
+    },
+    {
+     "concept": "life.saving_life",
+     "stance": "require"
     }
    ],
    "population": {
@@ -623,6 +635,10 @@
     {
      "concept": "relationships.loyalty",
      "stance": "require"
+    },
+    {
+     "concept": "relationships.benevolence",
+     "stance": "require"
     }
    ],
    "population": {
@@ -715,6 +731,14 @@
     {
      "concept": "justice.responsibility",
      "stance": "discourage"
+    },
+    {
+     "concept": "justice.capital_punishment",
+     "stance": "discourage"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -803,6 +827,14 @@
     {
      "concept": "worship.purity",
      "stance": "require"
+    },
+    {
+     "concept": "sexuality.chastity",
+     "stance": "require"
+    },
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -893,7 +925,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.loyalty",
+     "concept": "governance.loyalty_ruler",
      "stance": "praise"
     }
    ],
@@ -919,12 +951,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改為原文對大衛忠信的評價，並校正概念。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：依邊界說明，君臣之忠改用 governance.loyalty_ruler。"
     }
    }
   },
@@ -1065,7 +1097,7 @@
    "justifications": [],
    "claimed_consequences": [
     {
-     "statement_zh": "耶和華應許將非利士人交在大衛手中。",
+     "statement_zh": "耶和華應許將非利士人交在大衛手中〔這次出戰的勝利保證〕。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -1077,7 +1109,7 @@
        }
       ]
      },
-     "outcome_type": "supernatural_reward",
+     "outcome_type": "worldly_benefit",
      "direction": "if_followed"
     }
    ],
@@ -1112,6 +1144,10 @@
     {
      "concept": "life.saving_life",
      "stance": "require"
+    },
+    {
+     "concept": "war.just_cause",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1136,12 +1172,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：保留針對救援基伊拉的神命，移除過度推廣的戰爭概念並校正強度。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：勝利應許的後果類型改為 worldly_benefit，不作道德賞報。"
     }
    }
   },
@@ -1224,6 +1260,10 @@
    "stances": [
     {
      "concept": "proposed:不可向耶和華受膏者下手",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "prohibit"
     }
    ],
@@ -1312,6 +1352,22 @@
       ]
      },
      "kind": "relationship_role"
+    },
+    {
+     "kind": "tradition_precedent",
+     "statement_zh": "大衛引古人的諺語「惡出於惡人」，隨即重申自己的手不加在掃羅身上。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-samuel.24.08-15",
+        "role": "original",
+        "quote": "כַּאֲשֶׁ֣ר יֹאמַ֗ר מְשַׁל֙ הַקַּדְמֹנִ֔י מֵרְשָׁעִ֖ים יֵ֣צֵא רֶ֑שַׁע וְיָדִ֖י לֹ֥א תִֽהְיֶה־בָּֽךְ׃"
+       }
+      ],
+      "note_zh": "原文以「正如古人的諺語所說」引出諺語並接上不下手的話；諺語如何支持不下手，原文沒有說明，列為理由是依上下文的解讀。"
+     }
     }
    ],
    "claimed_consequences": [],
@@ -1340,12 +1396,17 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "此為大衛對掃羅的個人承諾及祈求，不推為一般報復規則；古諺與不下手並列，未將其列為理由。"
+    "此為大衛對掃羅的個人承諾及祈求，不推為一般報復規則。",
+    "古諺「惡出於惡人」指向誰（大衛自己不行惡，或惡將出於掃羅）原文沒有說明；不據此寫成報應後果。"
    ],
    "stances": [
     {
      "concept": "relationships.retaliation",
      "stance": "discourage"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1370,12 +1431,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪除未明言因果連結的古諺理由。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：補入 24:13 所引古諺作為理由（interpretive）。"
     }
    }
   },
@@ -1443,6 +1504,10 @@
     {
      "concept": "relationships.enemies",
      "stance": "praise"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1540,6 +1605,14 @@
     {
      "concept": "proposed:保全仇敵後裔",
      "stance": "require"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "speech.oaths",
+     "stance": "require"
     }
    ],
    "population": {
@@ -1633,7 +1706,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.gratitude",
+     "concept": "proposed:以惡報善",
      "stance": "condemn"
     }
    ],
@@ -1652,6 +1725,14 @@
     "speaker_zh": "大衛（דוד）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "以惡報善",
+     "domain": "relationships",
+     "definition_zh": "受人善待或恩惠之後，反以惡意或惡行回報。",
+     "why_zh": "既有的 relationships.gratitude 是正面德目，配上 condemn 會讀成譴責感恩；原文譴責的是「以惡報善」這一行為。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1659,12 +1740,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:以惡報善／condemn，避免讀成譴責感恩。"
     }
    }
   },
@@ -1845,6 +1926,18 @@
     {
      "concept": "knowledge.wisdom",
      "stance": "praise"
+    },
+    {
+     "concept": "speech.admonish",
+     "stance": "praise"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "discourage"
+    },
+    {
+     "concept": "relationships.retaliation",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -1935,7 +2028,7 @@
    ],
    "stances": [
     {
-     "concept": "relationships.respect",
+     "concept": "proposed:羞辱他人",
      "stance": "condemn"
     }
    ],
@@ -1954,6 +2047,14 @@
     "speaker_zh": "大衛（דוד）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "羞辱他人",
+     "domain": "relationships",
+     "definition_zh": "以言語或行為使他人蒙受羞辱。",
+     "why_zh": "relationships.respect 是正面概念，配上 condemn 會讀成譴責尊重；原文只說「我所受的羞辱」，未說明是辱罵，故不用 speech.harsh。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -1961,12 +2062,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：改述為大衛對事件的解讀，移除無依據的惡口概念及假後果。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:羞辱他人／condemn，指明受譴責的是羞辱行為。"
     }
    }
   },
@@ -2044,6 +2145,10 @@
    "stances": [
     {
      "concept": "proposed:不可向耶和華受膏者下手",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "prohibit"
     }
    ],
@@ -2144,6 +2249,10 @@
    "stances": [
     {
      "concept": "proposed:不可向耶和華受膏者下手",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "life.killing_humans",
      "stance": "prohibit"
     }
    ],
@@ -2248,8 +2357,12 @@
    ],
    "stances": [
     {
-     "concept": "work.professional_duty",
+     "concept": "proposed:護衛失職",
      "stance": "condemn"
+    },
+    {
+     "concept": "life.saving_life",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2267,6 +2380,14 @@
     "speaker_zh": "大衛（דוד）",
     "mode": "narrative_character_speech"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "護衛失職",
+     "domain": "work",
+     "definition_zh": "負責看守、護衛主人或君王的人沒有盡到看守之責。",
+     "why_zh": "work.professional_duty 是正面概念，配上 condemn 會讀成譴責職責本身；原文責備的是沒有看守主人。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -2274,12 +2395,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：保留大衛的情境性責備，刪除義務化措辭並校正強度。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:護衛失職／condemn，指明受譴責的是失職。"
     }
    }
   },
@@ -2346,6 +2467,10 @@
    "stances": [
     {
      "concept": "life.killing_humans",
+     "stance": "discourage"
+    },
+    {
+     "concept": "justice.responsibility",
      "stance": "discourage"
     }
    ],
@@ -2529,6 +2654,10 @@
     {
      "concept": "proposed:公義與信實的神聖報答",
      "stance": "praise"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2618,6 +2747,23 @@
      },
      "outcome_type": "divine_punishment",
      "direction": "if_violated"
+    },
+    {
+     "outcome_type": "divine_punishment",
+     "direction": "if_violated",
+     "statement_zh": "撒母耳接著宣告：耶和華也要把以色列連同掃羅交在非利士人手中，明日掃羅和他的兒子們要與撒母耳在一處。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "1-samuel.28.15-25",
+        "role": "original",
+        "quote": "וְיִתֵּ֣ן יְ֠הוָה גַּ֣ם אֶת־יִשְׂרָאֵ֤ל עִמְּךָ֙ בְּיַד־פְּלִשְׁתִּ֔ים וּמָחָ֕ר אַתָּ֥ה וּבָנֶ֖יךָ עִמִּ֑י גַּ֚ם אֶת־מַחֲנֵ֣ה יִשְׂרָאֵ֔ל יִתֵּ֥ן יְהוָ֖ה בְּיַד־פְּלִשְׁתִּֽים׃"
+       }
+      ],
+      "note_zh": "28:18 以「所以」（עַל־כֵּן）把掃羅的遭遇連到違命，28:19 以「也」（גַּם）接續；把 28:19 讀為同一違命的後果是依篇章的解讀。"
+     }
     }
    ],
    "scope": {
@@ -2645,11 +2791,11 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "28:19「掃羅及其兒子明日與撒母耳同在」及以色列軍交在非利士人手中，是撒母耳的預告；不把它們另作違命的一般後果。"
+    "各項後果都是撒母耳對掃羅這次處境的宣告，不推為違命的一般報應定律。「與我在一處」通常理解為死亡，原文沒有明說。"
    ],
    "stances": [
     {
-     "concept": "proposed:服從神命",
+     "concept": "proposed:違逆神命",
      "stance": "condemn"
     }
    ],
@@ -2670,10 +2816,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "服從神命",
+     "label_zh": "違逆神命",
      "domain": "worship",
-     "definition_zh": "對聽從或違逆神所下命令的規範與評價。",
-     "why_zh": "聽從耶和華的聲音不等於禮拜、獻祭或皈依，故不套用既有虔信概念。"
+     "definition_zh": "不聽從、不執行神所下的命令。",
+     "why_zh": "聽從耶和華的聲音不等於禮拜、獻祭或皈依，故不套用既有虔信概念；概念以違逆為對象，配 condemn 方向才明確。"
     }
    ],
    "tradition": "judaism",
@@ -2683,12 +2829,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:gpt-6",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：校正強度，將不具因果形式的預告移出後果欄。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：概念改為 proposed:違逆神命；補入 28:19 宣告的戰敗與掃羅父子之死（限本次處境，interpretive）。"
     }
    }
   },
@@ -2737,8 +2883,8 @@
    ],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "亞比亞他",
-    "conditions_zh": "掃羅殺害亞比亞他的父家後。",
+    "addressees_zh": "大衛〔承諾者〕；承諾的對象是亞比亞他",
+    "conditions_zh": "掃羅殺害亞比亞他的父家、兩人同受追殺時。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -2756,20 +2902,24 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是大衛對亞比亞他的個人保護承諾。",
+    "這是大衛自己承擔的保護承諾，不是亞比亞他對大衛的義務。",
     "22:22 大衛承認自己當日知道以東人多益在場、必會告訴掃羅，並說「是我造成你父家眾人〔之死〕」（אָנֹכִי סַבֹּתִי בְּכָל־נֶפֶשׁ בֵּית אָבִיךָ）。原文沒有把這承認與保護承諾以理由連接，也沒有加以評價，故只在此說明，不另立主張，也不列為理由。"
    ],
    "stances": [
     {
-     "concept": "relationships.loyalty",
+     "concept": "life.saving_life",
      "stance": "require"
+    },
+    {
+     "concept": "mind.fear",
+     "stance": "discourage"
     }
    ],
    "population": {
     "tags": [
-     "clergy"
+     "men"
     ],
-    "zh": "亞比亞他"
+    "zh": "大衛"
    },
    "strength": {
     "level": "unspecified",
@@ -2790,9 +2940,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：補入 22:23 以 כִּי 帶出的理由（同一個追殺者）；22:22 的承認責任寫入 known_issues。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 life.saving_life／require，對象改為作出承諾的大衛。"
     }
    }
   },
@@ -2801,15 +2951,15 @@
    "segment_ids": [
     "1-samuel.26.15-25"
    ],
-   "claim_type": "virtue_or_character",
-   "title_zh": "掃羅承認犯錯並承諾不害大衛",
+   "claim_type": "voluntary_commitment",
+   "title_zh": "掃羅承諾不再加害大衛",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "掃羅承認自己犯了罪、行事愚妄且大錯，並對大衛說不再加害他。",
+    "statement_zh": "掃羅對大衛承諾不再加害他；他同時承認自己犯了罪、行事愚妄且大錯。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -2846,7 +2996,7 @@
    ],
    "claimed_consequences": [],
    "scope": {
-    "addressees_zh": "大衛",
+    "addressees_zh": "掃羅〔承諾者〕；承諾的對象是大衛",
     "conditions_zh": "大衛珍重掃羅性命而不向他下手後。",
     "support": {
      "status": "explicit",
@@ -2865,12 +3015,12 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是掃羅對大衛的認罪與個人承諾。"
+    "這是掃羅對大衛的個人承諾；「我犯了罪」等認錯的話是承諾的背景，原文沒有讚許悔改的語句。"
    ],
    "stances": [
     {
-     "concept": "repair.repentance",
-     "stance": "praise"
+     "concept": "life.harm_injury",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -2898,9 +3048,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：補入 26:21 不再加害的理由（大衛看掃羅的性命為寶貴）；立場留待逐概念分析。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：改為掃羅不再加害大衛的個人承諾；認罪只作背景，不標為讚許悔改。"
     }
    }
   },
@@ -2962,6 +3112,10 @@
    "stances": [
     {
      "concept": "relationships.loyalty",
+     "stance": "require"
+    },
+    {
+     "concept": "generosity.helping",
      "stance": "require"
     }
    ],
@@ -3060,8 +3214,12 @@
    ],
    "stances": [
     {
-     "concept": "governance.obedience_state",
-     "stance": "exempt"
+     "concept": "proposed:拒絕奉命殺害祭司",
+     "stance": "praise"
+    },
+    {
+     "concept": "life.killing_humans",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -3079,6 +3237,14 @@
     "speaker_zh": "敘述者",
     "mode": "narrative_example"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "拒絕奉命殺害祭司",
+     "domain": "governance",
+     "definition_zh": "臣僕不肯執行君王殺害祭司的命令。",
+     "why_zh": "原文只記臣僕不肯下手，沒有授權或免除服從的條款，不宜用 governance.obedience_state／exempt；讚許的方向是依敘事對照的解讀。"
+    }
+   ],
    "tradition": "judaism",
    "system": "judaism",
    "provenance": {
@@ -3086,16 +3252,16 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "1-samuel.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：依第二輪遺漏意見補入敘事典範，篩選說明同步修改。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場改為 proposed:拒絕奉命殺害祭司／praise；原文沒有豁免服從的條款。"
     }
    }
   }
  ],
  "notes_zh": "只以本批希伯來原文作證。人物的規範言語限於其敘事情境，不自行升格為普遍義務。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

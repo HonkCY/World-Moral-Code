@@ -1,0 +1,50 @@
+{
+  "batch_id": "mt-teshuvah.b005",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/mt-teshuvah/mt-teshuvah.b005.json",
+  "summary_zh": "五筆主張的原則、理由、適用對象與來源層級均與希伯來原文相符，未發現重大錯誤或漏抽的獨立規範。自由選擇的教義說明與行為要求區分合理，賞罰也未誤寫為接受信念所產生的後果；兩筆主張僅有原生分類名稱欄位的輕微問題。",
+  "claims": [
+    {
+      "claim_id": "clm.mt-teshuvah.05.02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mt-teshuvah.05.02.b",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength.native_label",
+          "severity": "minor",
+          "problem_zh": "引文「וּלְפִיכָךְ רָאוּי לוֹ לִבְכּוֹת וּלְקוֹנֵן」中的 רָאוּי 表示適宜、應當，是勸勉的措辭，並非文本給出的律法或規範強度分類名稱。將它填入 native_label 不符合抽取規範對此欄位的用途；moderate 的判斷本身可以保留。",
+          "suggestion_zh": "將 native_label 改為 null；如需保留強度依據，可在 strength.note_zh 註明原文以 רָאוּי 表達應當如此的勸勉。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mt-teshuvah.05.02.c",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength.native_label",
+          "severity": "minor",
+          "problem_zh": "引文「רָאוּי לָנוּ לַחֲזֹר בִּתְשׁוּבָה וְלַעֲזֹב רִשְׁעֵנוּ」以 רָאוּי 表示我們應當悔改，沒有把它當作傳統的規範分類名稱。此詞適合作為 moderate 的措辭依據，不宜填入 native_label。",
+          "suggestion_zh": "將 native_label 改為 null，必要時把 רָאוּי 及其勸勉語氣寫入 strength.note_zh。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.mt-teshuvah.05.04.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.mt-teshuvah.05.05.a",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [],
+  "screening": []
+}

@@ -1,0 +1,90 @@
+{
+ "batch_id": "quran.b024",
+ "model": "claude-fable-5-2",
+ "date": "2026-12-11",
+ "findings": "runs/phase3/xverify/quran/quran.b024.json",
+ "resolutions": [
+  {
+   "claim_id": "clm.quran.020.r01.e",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：清單的立場是對概念本身的態度，knowledge.right_view 配 prohibit 會讀成禁止正信。概念不變（前兩輪已定），立場改 require，claim_type 隨之改 action_obligation（守住對末日的信念）；原則文字不動。"
+  },
+  {
+   "claim_id": "clm.quran.020.r02.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：وَلَا تَنِيَا فِى ذِكْرِى 禁的是懈怠，不是記念。worship.devotion 立場改 require，claim_type 改 action_obligation；對象仍限穆薩與哈倫。"
+  },
+  {
+   "claim_id": "clm.quran.020.r03.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：known_issues 已列出「只保證此次對決必勝」的另一讀法，會改變 condemn 的適用範圍，interpretation_status 改 contested；另一讀法保留在 known_issues（未另立主張，故檢查器有 WARN）。"
+  },
+  {
+   "claim_id": "clm.quran.020.r04.e",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：前兩輪只確認「談的是約定」，沒有處理方向；speech.promises 定義為履行承諾，配 condemn 會讀成譴責守約。改用 proposed:違背期約（domain speech）配 condemn，不從責問反推 require。"
+  },
+  {
+   "claim_id": "clm.quran.020.r05.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：後果拆成兩筆——現世「不可接觸」與焚毀牛犢列 communal_sanction；所指未明的期約（مَوْعِدًا لَّن تُخْلَفَهُۥ）另列 other 並註明未明，不補執行者或場合。"
+  },
+  {
+   "claim_id": "clm.quran.020.r06.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：justice.fairness 是正面概念，且 ẓulm 範圍較廣。改用 proposed:不義（domain justice）配 condemn；scope 條件補明末日場景（依 20:108–111 的 يَوْمَئِذٍ），support 改 interpretive。"
+  },
+  {
+   "claim_id": "clm.quran.020.r06.b",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：20:112 承接 20:108–111 的末日場景。principle 補〔在那日〕並依直陳式改為「不怕」，scope.conditions_zh 補末日時點並引 يَوْمَئِذٍ 為據；因時點是依上下文補出，principle 與 scope 的 support 改 interpretive，interpretation_status 改 reasonable_interpretation。"
+  },
+  {
+   "claim_id": "clm.quran.020.r07.a",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：「防備魔鬼誘惑」是所要求的事，立場改 require，claim_type 改 action_obligation；仍限阿丹夫婦在樂園的情境。"
+  },
+  {
+   "claim_id": "clm.quran.020.r07.e",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：knowledge.right_view 配 condemn 方向相反。改用 proposed:逾越且不信主的跡象（domain knowledge）配 condemn，保留原文並列的兩項條件。"
+  },
+  {
+   "claim_id": "clm.quran.020.r04.g",
+   "issue": 0,
+   "action": "fixed",
+   "note_zh": "成立：لَّا تَخَـٰفُ 為直陳式，「不必害怕」屬解讀，principle.support.status 改 interpretive，其餘不動。"
+  }
+ ],
+ "missing": [
+  {
+   "segment_id": "quran.020.r05",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "20:92–93 是穆薩對哈倫的疑問句（「什麼阻止你…你違背我的命令嗎」），緊接著 20:94 哈倫提出辯解，經文沒有裁定哈倫是否有過。依抽取規範第 2 節，敘事中的人物問答不是規範，除非文本把它當作教導；這裡抽不出一個方向確定的原則，硬立一筆會把疑問讀成對哈倫的譴責或服從義務。"
+  },
+  {
+   "segment_id": "quran.020.r05",
+   "action": "rejected",
+   "claim_id": null,
+   "note_zh": "20:94「不要揪我的鬍鬚和頭」是哈倫在衝突當下的請求與自我辯解，屬敘事中的人物話語，沒有行為指引或價值評斷可抽；驗證者自己也指出不能改寫為團結義務。不另立主張。"
+  },
+  {
+   "segment_id": "quran.020.r06",
+   "action": "added",
+   "claim_id": "clm.quran.020.r06.e",
+   "note_zh": "成立且與 r07.b 不同段、不同評語：20:115 是真主對阿丹「忘了囑約、未見其決心」的評語。補為 virtue_or_character、narrative_example，對象限阿丹；立場 proposed:忘記神的囑約 discourage。ʿazm 有兩種讀法（守約的決心／違約的蓄意），標 contested 並寫入 known_issues；約的內容本段未說，不補。"
+  }
+ ],
+ "screening": [],
+ "removed_claims": []
+}

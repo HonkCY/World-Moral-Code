@@ -324,6 +324,14 @@
     {
      "concept": "speech.truthfulness",
      "stance": "require"
+    },
+    {
+     "concept": "speech.lying",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "repair.repentance",
+     "stance": "define"
     }
    ],
    "population": {
@@ -414,8 +422,12 @@
    ],
    "stances": [
     {
-     "concept": "proposed:停止與受處分者交談",
+     "concept": "proposed:與受處分者交談",
      "stance": "prohibit"
+    },
+    {
+     "concept": "community.religious_community",
+     "stance": "require"
     }
    ],
    "population": {
@@ -435,10 +447,10 @@
    },
    "concept_proposals": [
     {
-     "label_zh": "停止與受處分者交談",
+     "label_zh": "與受處分者交談",
      "domain": "community",
-     "definition_zh": "以共同體處分的方式暫停與指定對象交談。",
-     "why_zh": "本文要求特定的禁語處分，並非一般的擇友或親近善人。"
+     "definition_zh": "與共同體處分所指定的對象交談（處分期間）。",
+     "why_zh": "本文禁止的是與特定受處分者交談這個行為，並非一般的擇友或親近善人。"
     }
    ],
    "tradition": "islam",
@@ -448,12 +460,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b003",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：文本沒有給出分量，strength 由 strong 改為 unspecified。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：概念由「停止與受處分者交談」改為「與受處分者交談」，使 prohibit 的方向與原文的禁令一致。"
     }
    }
   },
@@ -536,6 +548,14 @@
     {
      "concept": "sexuality.marital_relations",
      "stance": "prohibit"
+    },
+    {
+     "concept": "family.spouses",
+     "stance": "permit"
+    },
+    {
+     "concept": "generosity.helping",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -622,6 +642,10 @@
     {
      "concept": "property.wealth_use",
      "stance": "recommend"
+    },
+    {
+     "concept": "generosity.giving",
+     "stance": "discourage"
     }
    ],
    "population": {
@@ -906,6 +930,10 @@
     {
      "concept": "speech.lying",
      "stance": "condemn"
+    },
+    {
+     "concept": "speech.oaths",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -1180,7 +1208,34 @@
      ]
     }
    },
-   "justifications": [],
+   "justifications": [
+    {
+     "kind": "exemplar",
+     "statement_zh": "同族人責備卡爾卜沒有像其他人一樣找藉口，他一度想回去推翻自己的話；得知另有兩人說了和他一樣的話，而且是參加過拜德爾（Badr）的義人，他說「這兩人可作榜樣」，於是照原來的做法繼續下去。",
+     "support": {
+      "status": "interpretive",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "riyad.002.p03",
+        "role": "original",
+        "quote": "حتى أردت أن أرجع إلى رسول الله صلى الله عليه وسلم فأكذب نفسي"
+       },
+       {
+        "segment_id": "riyad.002.p03",
+        "role": "original",
+        "quote": "فذكروا لي رجلين صالحين قد شهدا بدرا فيهما أسوة"
+       },
+       {
+        "segment_id": "riyad.002.p03",
+        "role": "original",
+        "quote": "فمضيت حين ذكروهما لي"
+       }
+      ],
+      "note_zh": "這是卡爾卜自述沒有改口的原因；原文只說「以他們為榜樣」而「繼續下去」，把它連到堅持說實話是解讀。"
+     }
+    }
+   ],
    "claimed_consequences": [
     {
      "outcome_type": "relational",
@@ -1260,6 +1315,14 @@
     {
      "concept": "speech.truthfulness",
      "stance": "praise"
+    },
+    {
+     "concept": "speech.lying",
+     "stance": "condemn"
+    },
+    {
+     "concept": "repair.confession",
+     "stance": "praise"
     }
    ],
    "population": {
@@ -1284,16 +1347,123 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "riyad-salihin.b003",
      "candidate_ids": [],
+     "relation_to_candidates": "edited"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：補入卡爾卜以另外兩位義人為榜樣、沒有改口的理由（exemplar，interpretive）。"
+    }
+   }
+  },
+  {
+   "id": "clm.riyad.002.p03.m",
+   "segment_ids": [
+    "riyad.002.p03"
+   ],
+   "claim_type": "voluntary_commitment",
+   "title_zh": "以施捨財產作悔改的一部分",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "卡爾卜向先知提出：作為自己悔改的一部分，要捨出財產，作為歸於真主及其使者的施捨。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "riyad.002.p03",
+       "role": "original",
+       "quote": "إن من توبتي أن أنخلع من مالي صدقة إلى الله وإلى رسوله"
+      }
+     ]
+    }
+   },
+   "justifications": [],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "卡爾卜本人",
+    "conditions_zh": "真主接受他的悔改之後，他坐在先知面前時",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "riyad.002.p03",
+       "role": "original",
+       "quote": "فلما جلست بين يديه قلت"
+      }
+     ]
+    }
+   },
+   "exceptions": [
+    {
+     "statement_zh": "先知勸他保留一部分財產後，他說保留自己在海拜爾（Khaybar）的份額。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "riyad.002.p03",
+        "role": "original",
+        "quote": "أمسك عليك بعض مالك فهو خير لك"
+       },
+       {
+        "segment_id": "riyad.002.p03",
+        "role": "original",
+        "quote": "إني أمسك سهمي الذي بخيبر"
+       }
+      ]
+     }
+    }
+   ],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是卡爾卜個人的提議，經先知勸告後已保留一部分（先知的勸告見 f）；不是捐出全部財產的最終承諾，也不擴為悔改者都有捐產的義務。"
+   ],
+   "stances": [
+    {
+     "concept": "generosity.giving",
+     "stance": "require"
+    }
+   ],
+   "population": {
+    "tags": [
+     "adherents"
+    ],
+    "zh": "卡爾卜本人"
+   },
+   "strength": {
+    "level": "unspecified",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "卡爾卜（Kaʿb ibn Mālik）",
+    "mode": "narrative_character_speech"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "riyad-salihin.b003",
+     "candidate_ids": [],
      "relation_to_candidates": "curator_added"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：依驗證意見補入先知「أما هذا فقد صدق」與卡爾卜「最大恩典」的自述；原屬 c 的說實話／說謊後果移入本筆。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：依驗證意見補入；與 c 的誠實承諾同一句式（إن من توبتي），說話者與方向都不同於 f。require 依 c 的做法，表示他加於自己的承諾。"
     }
    }
   }
  ],
  "notes_zh": "依阿拉伯原文抽取；批次所附中譯多處與原文出入，不據其增補規範。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

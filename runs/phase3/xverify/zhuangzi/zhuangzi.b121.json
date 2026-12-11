@@ -1,0 +1,116 @@
+{
+  "batch_id": "zhuangzi.b121",
+  "verifier_model": "gpt-6",
+  "date": "2026-12-11",
+  "target": "runs/phase3/revise/zhuangzi/zhuangzi.b121.json",
+  "summary_zh": "12 筆主張大體忠實區分《天下》論述者與郭象的讀法，也未將所引墨家教法直接轉作本書命令。1 筆仍把已承認語義未明的讀法標成原文直接陳述，另 3 筆有適用對象、措辭、強度或推論層次的小問題；兩段篩選為 yes 均合適，但郭象注還有兩處規範性評價未收錄。",
+  "claims": [
+    {
+      "claim_id": "clm.zhuangzi.33.05.p01.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p01.b",
+      "verdict": "major",
+      "issues": [
+        {
+          "field": "principle.support.status / interpretation_status",
+          "severity": "major",
+          "problem_zh": "原則把「已之大循」轉述為「〔自我〕節制也太甚」，卻將整體標為 explicit、direct_textual_claim。known_issues_zh 自承此語語義不明，這項轉述取自譯者讀法；原文「爲之太過」足以支持推行過度，不能因此把相鄰難句的特定解釋也當成原文直接陳述。括號只補出主語，沒有消除讀法的不確定性。",
+          "suggestion_zh": "刪去非必要的「〔自我〕節制也太甚」，保留原文明確的推行過度與苦儉批評；若保留難句的特定讀法，將相應支持改為 interpretive，並調整 interpretation_status。若只憑譯文採此讀法，應標 translation 層，不能只靠註記而維持 explicit。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p02.a",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p02.b",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p02.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p01.c",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p01.d",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "population",
+          "severity": "minor",
+          "problem_zh": "引文「先王則恣其羣異」與原則均以先王的治理方式為對象，但 population 標 all_people、zh 為 null，沒有保留這一明確對象。這會使按適用族群檢索的結果過寬。",
+          "suggestion_zh": "將 population 標為 rulers，zh 寫「先王」；如要推廣到所有人，另說明推廣依據。"
+        },
+        {
+          "field": "principle.statement_zh",
+          "severity": "minor",
+          "problem_zh": "「然後才使之同」增加先王主動使眾者同一的語氣。注文明說「恣其羣異，然後同焉皆得」，沒有明說另行施加同一化；前一句「欲令萬物皆同乎己」正是受批評的對照。",
+          "suggestion_zh": "改為「先王容任眾者的差異，然後眾者得以同而各有所得」，或保留「然後同焉」並註明「同」的讀法，避免補上主動使之同的意思。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p01.e",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p01.f",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "strength.level",
+          "severity": "minor",
+          "problem_zh": "注文明言「王者必合天下之懽心」，原則亦轉述為「必須」，claim_type 與 stance 分別標 action_obligation、require，卻把強度標為 unspecified。「必」已提供明確約束的文本線索。",
+          "suggestion_zh": "將 strength.level 改為 strong，note_zh 簡述依據是「王者必合」；native_label 可維持 null。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p02.d",
+      "verdict": "ok",
+      "issues": []
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p02.e",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "justifications[1].support.layer",
+          "severity": "minor",
+          "problem_zh": "此理由把「墨子徒見禹之形勞耳，未睹其性之適也」與「謂自苦為盡理之法」串成「因此誤解了這個典範」，support.note_zh 明認後半為整理者的連接推論，但整項仍標 tradition_commentary。讀法有依據，然而郭象原句與整理者補出的論證關係應在結構上分清。",
+          "suggestion_zh": "刪去方括號中的因果串接，只保留郭象對墨子未見「性之適」的批評；或把補出的連接另移入 known_issues_zh，不使它混在注釋者理由的支持層內。"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm.zhuangzi.33.05.p02.f",
+      "verdict": "ok",
+      "issues": []
+    }
+  ],
+  "missing": [
+    {
+      "segment_id": "zhuangzi.33.05.p02",
+      "what_zh": "郭象批評墨者各自固守所見，指出這樣會彼此不能相通，並導致墨家內部再分派。這是對認知與交往方式的負面評價及其後果，不只是派別名單；應另列郭象的注釋讀法，保留其針對墨者的語境，不擴寫為禁止一切分歧。",
+      "quote": "必其各守所見，則所在無通，故於墨之中又相與別也。"
+    },
+    {
+      "segment_id": "zhuangzi.33.05.p02",
+      "what_zh": "郭象在「才士也夫」的評語下明確限定墨子是有才而非有德。現有 p02.c 保留原文對才士的肯定，p02.f 收錄郭象愛重聖賢而不可教人的讀法，仍未記錄郭象這項才與德的區分；應補入郭象的評價紀錄，避免將其對墨子真好、不捨的肯定讀成德性認可。",
+      "quote": "非有德也。"
+    }
+  ],
+  "screening": []
+}

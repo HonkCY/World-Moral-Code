@@ -422,6 +422,14 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "worship.divination",
+     "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "require"
     }
    ],
    "population": {
@@ -506,6 +514,14 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.divination",
+     "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
      "stance": "require"
     }
    ],
@@ -592,6 +608,10 @@
     {
      "concept": "death.mourning",
      "stance": "prohibit"
+    },
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -673,7 +693,7 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "同段「父在，庶子爲妻，以杖即位可也」原文另作一句許可，已另立 clm.liji.15.045.d，不視為本句的例外。"
+    "本句原文未寫為誰之喪；同段末句「父在，庶子爲妻，以杖即位可也」另許庶子為妻之喪持杖就位，已立為 clm.liji.15.045.d。兩句的關係原文未明說，本句的適用範圍須與 045.d 合讀，不可讀作庶子在任何喪事一概不得持杖就位。"
    ],
    "stances": [
     {
@@ -703,12 +723,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b076",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：移除整理者歸併的例外，改立獨立許可主張。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：刪去「不視為例外」的斷言，known_issues 改為與 045.d 交互說明；結構維持第一輪的決定。"
     }
    }
   },
@@ -1121,11 +1141,20 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「遂以主其喪」的「以」原文未說明以何；Legge 讀作「可以接著主持其喪」（might go on to preside）。"
+    "「遂以主其喪」的「以」原文未說明以何；Legge 讀作「可以接著主持其喪」（might go on to preside）。",
+    "同段末句「養尊者必易服，養卑者否」以所侍者的尊卑區分是否改換喪服，已立為 clm.liji.15.047.c；首句「不喪服」的適用範圍須與該句合讀（侍奉卑者不必易服），兩句的關係原文未明說。"
    ],
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "generosity.care_sick",
+     "stance": "require"
+    },
+    {
+     "concept": "death.funeral",
      "stance": "require"
     }
    ],
@@ -1151,12 +1180,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b076",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：刪去「以此服」的補讀，拆出養尊／養卑一句為 047.c。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：known_issues 補上與同段末句（047.c）的交互說明；結構維持第一輪的決定。"
     }
    }
   },
@@ -1297,6 +1326,10 @@
     {
      "concept": "death.ancestor_rites",
      "stance": "permit"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "permit"
     }
    ],
    "population": {
@@ -1381,6 +1414,10 @@
    "stances": [
     {
      "concept": "death.ancestor_rites",
+     "stance": "require"
+    },
+    {
+     "concept": "death.funeral",
      "stance": "require"
     }
    ],
@@ -1486,6 +1523,10 @@
     {
      "concept": "death.funeral",
      "stance": "prohibit"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1571,6 +1612,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1989,7 +2034,7 @@
     "conditions_zh": "〔為諸侯服喪，依譯文〕",
     "support": {
      "status": "interpretive",
-     "layer": "primary_text",
+     "layer": "translation",
      "evidence": [
       {
        "segment_id": "liji.15.053",
@@ -2009,11 +2054,15 @@
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "原文只作「服斬」；「為諸侯之喪」出自 Legge 譯文（in mourning for him）。"
+    "原文只作「服斬」，未寫為誰之喪；「為諸侯之喪」出自 Legge 譯文（in mourning for him），故 scope 標為 translation 層。"
    ],
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.hierarchy",
      "stance": "require"
     }
    ],
@@ -2039,12 +2088,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b076",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：保留「服斬」，譯文補字移入 scope 並註明。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：scope 的條件出自譯文補語，support 層級改為 translation。"
     }
    }
   },
@@ -2282,6 +2331,14 @@
     {
      "concept": "death.ancestor_rites",
      "stance": "require"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "require"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2385,6 +2442,10 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "worship.sacrifice",
      "stance": "prohibit"
     }
    ],
@@ -2739,6 +2800,10 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2825,6 +2890,10 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
      "stance": "require"
     }
    ],
@@ -2913,6 +2982,10 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "death.funeral",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2959,7 +3032,7 @@
     "community": null
    },
    "principle": {
-    "statement_zh": "遠處安葬者，到返哭〔之前〕都戴冠，到郊外後才著免而返哭。",
+    "statement_zh": "遠處安葬者，返哭的歸途中都戴冠；到了郊外才改著免，然後返哭。",
     "support": {
      "status": "interpretive",
      "layer": "primary_text",
@@ -2994,11 +3067,15 @@
    "interpretation_status": "reasonable_interpretation",
    "alternatives": [],
    "known_issues_zh": [
-    "「比反哭者皆冠」語意較模糊；「比」讀為「及、到……之前」，Legge 讀作返回途中戴冠。"
+    "「比反哭者皆冠」語意較模糊；「比」讀為「及、到……之前」，即歸途中戴冠、抵郊後改著免，與 Legge 的讀法一致。"
    ],
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
      "stance": "require"
     }
    ],
@@ -3024,12 +3101,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "liji.b076",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-11-27",
-     "notes_zh": "修訂：降為 interpretive 並註明「比」的讀法。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂（第三輪）：轉述改以抵郊為冠、免的分界，次序與原文一致。"
     }
    }
   },
@@ -3084,6 +3161,14 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "social.hierarchy",
      "stance": "require"
     }
    ],
@@ -3172,6 +3257,10 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3258,6 +3347,10 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
      "stance": "require"
     }
    ],
@@ -3434,6 +3527,14 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.divination",
+     "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
      "stance": "require"
     }
    ],
@@ -3626,6 +3727,10 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "social.hierarchy",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3713,6 +3818,10 @@
     {
      "concept": "death.mourning",
      "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3797,6 +3906,10 @@
    "stances": [
     {
      "concept": "death.mourning",
+     "stance": "require"
+    },
+    {
+     "concept": "death.ancestor_rites",
      "stance": "require"
     }
    ],
@@ -3884,6 +3997,10 @@
    "stances": [
     {
      "concept": "death.funeral",
+     "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
      "stance": "require"
     }
    ],
@@ -3977,6 +4094,10 @@
     {
      "concept": "death.funeral",
      "stance": "require"
+    },
+    {
+     "concept": "death.mourning",
+     "stance": "require"
     }
    ],
    "population": {
@@ -4012,5 +4133,5 @@
   }
  ],
  "notes_zh": "本批為喪服與喪祭的條件式禮制規定；僅據中文原文抽取。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }

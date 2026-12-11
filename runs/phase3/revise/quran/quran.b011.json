@@ -218,6 +218,10 @@
     {
      "concept": "worship.sacrifice",
      "stance": "condemn"
+    },
+    {
+     "concept": "worship.idolatry",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -543,6 +547,14 @@
     {
      "concept": "speech.lying",
      "stance": "condemn"
+    },
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "condemn"
+    },
+    {
+     "concept": "social.gender_roles",
+     "stance": "condemn"
     }
    ],
    "population": {
@@ -632,6 +644,10 @@
    "stances": [
     {
      "concept": "consumption.dietary_laws",
+     "stance": "permit"
+    },
+    {
+     "concept": "consumption.meat",
      "stance": "permit"
     }
    ],
@@ -777,7 +793,7 @@
    },
    "justifications": [
     {
-     "statement_zh": "真主不喜愛過度耗用者。",
+     "statement_zh": "真主不喜愛過度者。",
      "support": {
       "status": "explicit",
       "layer": "primary_text",
@@ -789,7 +805,7 @@
        }
       ]
      },
-     "kind": "divine_command"
+     "kind": "other"
     }
    ],
    "claimed_consequences": [],
@@ -820,6 +836,10 @@
     {
      "concept": "consumption.waste",
      "stance": "prohibit"
+    },
+    {
+     "concept": "self.mean",
+     "stance": "require"
     }
    ],
    "population": {
@@ -845,9 +865,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：principle 去掉〔所述出產〕，scope 不再以食用與交付份額為條件，語境移入 known_issues_zh。"
+     "notes_zh": "修訂：「إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ」是真主的評價而非命令，理由類型由 divine_command 改 other；轉述去掉原文沒有的「耗用」。"
     }
    }
   },
@@ -1236,6 +1256,14 @@
     {
      "concept": "consumption.dietary_laws",
      "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.meat",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -1275,14 +1303,14 @@
     "quran.006.r18"
    ],
    "claim_type": "action_prohibition",
-   "title_zh": "對猶太人所定的食物禁令",
+   "title_zh": "對猶太人禁有爪動物",
    "reading": {
     "basis": "primary_text",
     "interpretation_ids": [],
     "community": null
    },
    "principle": {
-    "statement_zh": "對猶太人，真主曾禁止一切有爪的動物，以及牛羊的脂肪。",
+    "statement_zh": "對猶太人，真主曾禁止一切有爪的動物。",
     "support": {
      "status": "explicit",
      "layer": "primary_text",
@@ -1291,11 +1319,6 @@
        "segment_id": "quran.006.r18",
        "role": "original",
        "quote": "وَعَلَى ٱلَّذِينَ هَادُوا۟ حَرَّمْنَا كُلَّ ذِى ظُفُرٍ"
-      },
-      {
-       "segment_id": "quran.006.r18",
-       "role": "original",
-       "quote": "وَمِنَ ٱلْبَقَرِ وَٱلْغَنَمِ حَرَّمْنَا عَلَيْهِمْ شُحُومَهُمَآ"
       }
      ]
     }
@@ -1333,31 +1356,25 @@
      ]
     }
    },
-   "exceptions": [
-    {
-     "statement_zh": "牛羊背部所帶的、內臟上的、或混著骨頭的脂肪除外。",
-     "support": {
-      "status": "explicit",
-      "layer": "primary_text",
-      "evidence": [
-       {
-        "segment_id": "quran.006.r18",
-        "role": "original",
-        "quote": "إِلَّا مَا حَمَلَتْ ظُهُورُهُمَآ أَوِ ٱلْحَوَايَآ أَوْ مَا ٱخْتَلَطَ بِعَظْمٍ"
-       }
-      ]
-     }
-    }
-   ],
+   "exceptions": [],
    "assumptions": [],
    "interpretation_status": "direct_textual_claim",
    "alternatives": [],
    "known_issues_zh": [
-    "這是經文明確歸給真主的既有禁令，適用對象限於猶太人；「有爪」的物種範圍未另作生物學推定。"
+    "這是經文明確歸給真主的既有禁令，適用對象限於猶太人；「有爪」（ذِى ظُفُرٍ）的物種範圍未另作生物學推定。",
+    "同節另有對猶太人的牛羊脂肪禁令（clm.quran.006.r18.g）；「ذَٰلِكَ جَزَيْنَـٰهُم بِبَغْيِهِمْ」接在兩項禁令之後，作為共同理由寫進兩筆。"
    ],
    "stances": [
     {
      "concept": "consumption.dietary_laws",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.meat",
+     "stance": "prohibit"
+    },
+    {
+     "concept": "consumption.sugar_salt_fat",
      "stance": "prohibit"
     }
    ],
@@ -1381,12 +1398,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": "修訂：理由是「因他們越軌而給的報償」，不是神的命令本身，類型改 other。"
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：6:146 用兩個「حَرَّمْنَا」分述有爪動物與牛羊脂肪兩項禁令，且例外只屬於脂肪；依抽取規範第 3 節第 2、4 點拆開，本筆只留有爪動物，脂肪禁令另立 r18.g。"
     }
    }
   },
@@ -2006,7 +2023,7 @@
        }
       ]
      },
-     "kind": "divine_command"
+     "kind": "other"
     },
     {
      "statement_zh": "這是主所囑咐的。",
@@ -2078,9 +2095,9 @@
      "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
+     "by": "agent:claude-fable-5-2",
      "date": "2026-12-11",
-     "notes_zh": "修訂：conditions_zh 改為 null，「因貧困」只留在 principle 並於 known_issues_zh 說明是所舉動機。"
+     "notes_zh": "修訂：「نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ」是供給的保證、回應貧困動機，不是命令；理由類型改 other，與第二項「主所囑咐」（divine_command）區分。"
     }
    }
   },
@@ -2380,6 +2397,10 @@
     {
      "concept": "proposed:孤兒財產的處置",
      "stance": "prohibit"
+    },
+    {
+     "concept": "justice.oppressed",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2489,6 +2510,10 @@
     {
      "concept": "property.fair_trade",
      "stance": "require"
+    },
+    {
+     "concept": "justice.fairness",
+     "stance": "require"
     }
    ],
    "population": {
@@ -2588,6 +2613,14 @@
     {
      "concept": "justice.fairness",
      "stance": "require"
+    },
+    {
+     "concept": "relationships.impartiality",
+     "stance": "require"
+    },
+    {
+     "concept": "family.kin_priority",
+     "stance": "prohibit"
     }
    ],
    "population": {
@@ -2682,6 +2715,10 @@
    "stances": [
     {
      "concept": "proposed:履行與真主的約",
+     "stance": "require"
+    },
+    {
+     "concept": "speech.promises",
      "stance": "require"
     }
    ],
@@ -2919,6 +2956,10 @@
     {
      "concept": "proposed:宗教上的追隨",
      "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
+     "stance": "require"
     }
    ],
    "population": {
@@ -3115,7 +3156,7 @@
    "known_issues_zh": [],
    "stances": [
     {
-     "concept": "knowledge.right_view",
+     "concept": "proposed:否認並背離啟示",
      "stance": "condemn"
     }
    ],
@@ -3132,6 +3173,14 @@
     "speaker_zh": "真主（Allāh；經文話語）",
     "mode": "direct_teaching"
    },
+   "concept_proposals": [
+    {
+     "label_zh": "否認並背離啟示",
+     "domain": "knowledge",
+     "definition_zh": "把真主的跡象（āyāt）當作虛假而否認，並轉身背離它們。",
+     "why_zh": "knowledge.right_view 指正見與正確信念本身，配 condemn 會把譴責指向正見；經文譴責的是否認與背離這一行為，清單沒有直接對應的概念。"
+    }
+   ],
    "tradition": "islam",
    "system": "islam",
    "provenance": {
@@ -3139,12 +3188,12 @@
      "run_id": "phase3-extract-v1",
      "unit_id": "quran.b011",
      "candidate_ids": [],
-     "relation_to_candidates": "curator_added"
+     "relation_to_candidates": "edited"
     },
     "curation": {
-     "by": "agent:claude-opus-5-5",
-     "date": "2026-12-10",
-     "notes_zh": ""
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：立場由 knowledge.right_view／condemn 改為 proposed:否認並背離啟示／condemn，使譴責對象與 6:157「كَذَّبَ بِـَٔايَـٰتِ ٱللَّهِ وَصَدَفَ عَنْهَا」一致。"
     }
    }
   },
@@ -3529,6 +3578,10 @@
     {
      "concept": "proposed:惡行",
      "stance": "condemn"
+    },
+    {
+     "concept": "justice.retribution",
+     "stance": "define"
     }
    ],
    "population": {
@@ -3657,6 +3710,18 @@
    "stances": [
     {
      "concept": "worship.one_god",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.prayer",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.sacrifice",
+     "stance": "require"
+    },
+    {
+     "concept": "worship.devotion",
      "stance": "require"
     }
    ],
@@ -3864,8 +3929,131 @@
      "notes_zh": "修訂：依第二輪驗證補入 6:152「不使人負擔超過其能力」的獨立宣告。"
     }
    }
+  },
+  {
+   "id": "clm.quran.006.r18.g",
+   "segment_ids": [
+    "quran.006.r18"
+   ],
+   "claim_type": "action_prohibition",
+   "title_zh": "對猶太人禁牛羊脂肪",
+   "reading": {
+    "basis": "primary_text",
+    "interpretation_ids": [],
+    "community": null
+   },
+   "principle": {
+    "statement_zh": "對猶太人，真主曾禁止牛和羊的脂肪。",
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.006.r18",
+       "role": "original",
+       "quote": "وَمِنَ ٱلْبَقَرِ وَٱلْغَنَمِ حَرَّمْنَا عَلَيْهِمْ شُحُومَهُمَآ"
+      }
+     ]
+    }
+   },
+   "justifications": [
+    {
+     "statement_zh": "此限制被說成真主對他們越軌的報償。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.006.r18",
+        "role": "original",
+        "quote": "ذَٰلِكَ جَزَيْنَـٰهُم بِبَغْيِهِمْ"
+       }
+      ]
+     },
+     "kind": "other"
+    }
+   ],
+   "claimed_consequences": [],
+   "scope": {
+    "addressees_zh": "猶太人",
+    "conditions_zh": null,
+    "support": {
+     "status": "explicit",
+     "layer": "primary_text",
+     "evidence": [
+      {
+       "segment_id": "quran.006.r18",
+       "role": "original",
+       "quote": "وَعَلَى ٱلَّذِينَ هَادُوا۟"
+      },
+      {
+       "segment_id": "quran.006.r18",
+       "role": "original",
+       "quote": "حَرَّمْنَا عَلَيْهِمْ شُحُومَهُمَآ"
+      }
+     ]
+    }
+   },
+   "exceptions": [
+    {
+     "statement_zh": "牛羊背部所帶的、內臟上的、或混著骨頭的脂肪除外。",
+     "support": {
+      "status": "explicit",
+      "layer": "primary_text",
+      "evidence": [
+       {
+        "segment_id": "quran.006.r18",
+        "role": "original",
+        "quote": "إِلَّا مَا حَمَلَتْ ظُهُورُهُمَآ أَوِ ٱلْحَوَايَآ أَوْ مَا ٱخْتَلَطَ بِعَظْمٍ"
+       }
+      ]
+     }
+    }
+   ],
+   "assumptions": [],
+   "interpretation_status": "direct_textual_claim",
+   "alternatives": [],
+   "known_issues_zh": [
+    "這是經文明確歸給真主的既有禁令，適用對象限於猶太人；「عَلَيْهِمْ」承上句的「ٱلَّذِينَ هَادُوا۟」。",
+    "「ذَٰلِكَ جَزَيْنَـٰهُم بِبَغْيِهِمْ」接在同節兩項禁令之後，作為共同理由寫進兩筆（另見 clm.quran.006.r18.b）。",
+    "「ٱلْحَوَايَآ」（內臟）一詞所指的確切部位本節未說明。"
+   ],
+   "stances": [
+    {
+     "concept": "consumption.dietary_laws",
+     "stance": "prohibit"
+    }
+   ],
+   "population": {
+    "tags": [],
+    "zh": "猶太人"
+   },
+   "strength": {
+    "level": "strong",
+    "native_label": null,
+    "note_zh": null
+   },
+   "speech_act": {
+    "speaker_zh": "真主（Allāh；經文話語）",
+    "mode": "direct_teaching"
+   },
+   "tradition": "islam",
+   "system": "islam",
+   "provenance": {
+    "extraction": {
+     "run_id": "phase3-extract-v1",
+     "unit_id": "quran.b011",
+     "candidate_ids": [],
+     "relation_to_candidates": "curator_added"
+    },
+    "curation": {
+     "by": "agent:claude-fable-5-2",
+     "date": "2026-12-11",
+     "notes_zh": "修訂：由 r18.b 拆出。6:146 以另一個「حَرَّمْنَا」陳述牛羊脂肪的禁令，背部、內臟、混骨脂肪的例外只限制這一項。"
+    }
+   }
   }
  ],
  "notes_zh": "依本批阿拉伯文抽取；敘事中被譴責的習俗不作為經文認可的規定。未引入後世法學。",
- "revised_by": "claude-opus-5-5"
+ "revised_by": "claude-fable-5-2"
 }
