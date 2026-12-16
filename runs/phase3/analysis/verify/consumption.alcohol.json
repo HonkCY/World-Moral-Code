@@ -1,0 +1,163 @@
+{
+ "concept": "consumption.alcohol",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分群覆蓋完整（492 筆全數歸群、引用 id 皆存在），立場與衝突多數貼近原文，且大致守住『不判斷對錯』。主要問題：(1) total-ban-vs-moderate 把跨傳統、各對自身信徒的差異標成 logical；(2) 上座部『節制』主張被歸為容許有度飲酒（clu.12），與注釋把 saṃyama 解為戒除相反；(3) 『都要求不飲』『有職務者比一般人更不飲』兩項協議把印度教與不同規範過度合併，Manu 5.56 與 Manu 11.90 已顯示印度教並非一般性全禁；(4) 墨家、法家被寫成對酒有立場，主要證據不談酒；(5) zhuangzi-vs-gongguoge 為自設衝突；(6) 衛斯理禁烈酒被放進『不必然禁止』群、clu.03 label 與成員不符、clu.04 混雜不同規範；(7) 多個 contextual 衝突實為 no_conflict；cannot_claim 不足。",
+ "issues": [
+  {
+   "where": "conflicts[conf.consumption.alcohol.total-ban-vs-moderate]",
+   "severity": "major",
+   "problem_zh": "主型別標為 logical，但雙方對象並非相同：伊斯蘭、佛教五戒各自只對本傳統信徒立言；《論語》10.08.i 的對象是君子（junzi），《便西拉智訓》31.25 是 all_people。指南規定 logical 要求『相同條件下一方要求的正是另一方禁止的』，本條自己的 conditions_zh 也承認只有同時接受兩邊權威的人才衝突。resolution_zh 又寫『差異不能靠對象或情境拆開』，與實際主張的對象欄位不符。",
+   "suggestion_zh": "主型別改為 contextual 或 interpretive（跨傳統、各自適用於自身信徒），logical 只留在 alternative_types 並說明僅對同時受兩邊約束者成立；刪去『不能靠對象拆開』的說法，並註明儒家一側的對象是君子。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.12]",
+   "severity": "major",
+   "problem_zh": "『容許並節制地飲酒』（polarity positive）收入 clm.pli.kp5.s、clm.pli.snp2.4.q、clm.pli-att.an8.54.p02.b、clm.pli-att.kp5.p17.e 等上座部主張。這些主張的立場是 discourage／condemn：經文說『約束不飲致醉物』是吉祥，kp5.p17.e 明言『節制飲酒』是『遠離穀酒、花果酒』的別名，並列出飲酒的惡果。把它們歸為『容許有度飲酒』，等於把戒酒讀成容許節制，與注釋書的讀法相反。",
+   "suggestion_zh": "把這幾筆移到 clu.01（在家完全不飲）或 clu.09，不要放在 positive 的群；若保留，須在 note_zh 寫明注釋把 saṃyama 解為完全遠離。"
+  },
+  {
+   "where": "positions[theravada].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "寫『有主張只強調「節制飲酒」』，但同一傳統的注釋（clm.pli-att.kp5.p17.e）明說這個『節制』就是遠離致醉物，語料沒有顯示上座部有『允許節制地飲』的讀法；這句容易讓讀者以為上座部內部有容許飲酒的一派。",
+   "suggestion_zh": "改為：『部分經文用 saṃyama（節制）一詞，注釋書解為遠離穀酒、花果酒；語料中沒有明言允許有度飲酒的主張』。"
+  },
+  {
+   "where": "comparison.agreements[0]（total abstinence，same_norm_different_reasons）",
+   "severity": "major",
+   "problem_zh": "把印度教法典與佛教、伊斯蘭、錫克教並列為『都要求信徒遠離酒類，不限量』。印度教一側證據是 clm.apastamba.1.17.14-27.d（無對象欄位）；Manu 11.90 只禁三個再生族種姓；同一部 Manu 5.56（clm.manu.05.052-056.e）說『飲酒本身無罪』，本分析自己也立了 manu-innocent-vs-grave 衝突。把印度教說成對『信徒』一般性禁酒與自身證據矛盾。此外 kind 為 same_norm_different_reasons，但東亞大乘與錫克教主張都『未寫理由』，無從比較理由。",
+   "suggestion_zh": "印度教改以『對再生族／婆羅門禁（Manu 11.90、Gautama）、Manu 5.56 另有不同說法』處理，或自本條移出；kind 改 overlapping 並說明理由欄多為空。總結 summary_zh 中『印度教法典的一般信徒被要求不飲酒』同樣需要改。"
+  },
+  {
+   "where": "comparison.agreements[2]（職務者，kind=same_norm）",
+   "severity": "major",
+   "problem_zh": "聲稱猶太、基督教、印度教、佛教『祭司、聖職與君王等有職務者被要求比一般人更不飲酒』並標 same_norm。實際規範不同：利未記 10:8、以西結 44 是祭司『進入會幕／內院時』不可飲（限時段）；提前 3:2『不嗜酒』是品格資格；Manu 7.45 是國王避免沉醉的惡習；佛教 clm.pli.dn26.p02.i 是轉輪王對歸順諸王的教令『不應飲酒』，上座部對一般人本來就禁，並非『比一般人更嚴』。『比一般人更』的比較在多數證據中並無對照。",
+   "suggestion_zh": "kind 改 overlapping，陳述改為『多個傳統有針對祭司／聖職／君王的飲酒限制，但強度與形式不同（執勤時禁、不嗜、避免沉醉），不一定比一般人更嚴』；佛教一項移除或另述。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.04]",
+   "severity": "major",
+   "problem_zh": "同一群把規範內容不同的主張並列為 core：利未記10:8、以西結44（執勤時不可飲）、提前3:2／3:8、多1:7（不嗜酒、不沉溺）、Gautama（婆羅門常禁）、Manu 7（國王避免沉醉）、dn17／dn26／mn129（佛陀對所有人或諸王的一般教令）、Mozi（暴王縱欲例子，非規範）。『時段性禁止』『完全禁止』『不沉溺』被視為一種規範，也混入一般性佛教教令。",
+   "suggestion_zh": "拆成：職務執行時禁酒（祭司）、聖職者品格資格（不嗜酒）、統治者避免沉醉、身分上常禁（婆羅門）；佛教一般教令與 Mozi 反例改列他群或 peripheral。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.09]（clm.wesley-gr.04.f）",
+   "severity": "major",
+   "problem_zh": "衛斯理《總規》04.f『成員不得買賣或飲用烈酒』是明確禁止（僅極端必要例外），卻只被放入『譴責醉酒（不必然禁止飲用）』一群；它沒有出現在 clu.03（label 與 norm_zh 卻列了衛斯理）。結果 clu.09 的定義被它自己推翻，clu.03 的描述也找不到對應成員。",
+   "suggestion_zh": "把 wesley.04.f 歸入 clu.03（或另立『禁烈酒』群，註明只限 spirituous liquors 及例外），04.e（不可醉酒）留在 clu.09。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.03]",
+   "severity": "minor",
+   "problem_zh": "label／norm_zh 寫『伊斯蘭、錫克教、印度教法典、衛斯理、耆那教等』，實際成員沒有衛斯理或耆那教；且混入 Manu 9.227 的對『四大罪未贖者處刑』（j、k）和聖訓中毆打飲酒者的敘事（riyad.028.g 等）作為 variant，這些是刑罰／敘事，不是『遠離酒』的規範。clm.apastamba 1.17.14-27.d 無對象欄位，也被當作『對一般信徒』。",
+   "suggestion_zh": "校正 label 與實際成員；刑罰與敘事類主張移到 clu.11 或另立刑罰群（目前伊斯蘭刑罰在 clu.03、印度教刑罰在 clu.11，處理不一致）。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.10]",
+   "severity": "minor",
+   "problem_zh": "這一群是理由／後果，不是『規範內容』；指南規定分群依規範內容、理由後果另談。60 筆 core 橫跨佛教、印度教、伊斯蘭、耆那教、猶太，等於另一個維度，且與 clu.01、clu.03 的成員大量重複。",
+   "suggestion_zh": "改為在 comparison.differences 或各傳統立場的 reasons／consequences 中處理，或在 note_zh 明說此群屬輔助索引。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.20]",
+   "severity": "minor",
+   "problem_zh": "『節制飲食享用與節制之德（廣義）』收 28 筆 core，包含 Analects 10.08.j（市買之酒肉乾不吃，屬飲食禮）、廖凡、Hanfeizi、Mozi、Daodejing 等，酒只是附帶；與 clu.23、clu.24 的邊緣性質重疊。把『節制享樂』當成酒的規範並標 core，會讓這些傳統看起來有對酒的立場。",
+   "suggestion_zh": "主旨不在酒的主張改為 peripheral，或移入 clu.24。"
+  },
+  {
+   "where": "clusters[clu.consumption.alcohol.17]",
+   "severity": "minor",
+   "problem_zh": "把要求聖餐用酒（Westminster，require）、《禮記》各種鄉飲酒／祭祀儀節次序、安息日、拿細耳人期滿用酒混成一個『禮儀用酒』群，polarity 為 positive。《禮記》儀節多是『如何飲』而非是否可以飲，與基督教『領受者要喝』的義務是不同規範。",
+   "suggestion_zh": "聖餐（要求）與《禮記》儀節（程序）分群。"
+  },
+  {
+   "where": "comparison.positions[mohism] 與 positions[legalism]",
+   "severity": "major",
+   "problem_zh": "墨家立場寫『墨子譴責君王縱欲耽樂而廢政…酒只是縱欲之一項』並列 clm.mozi.32.09.a；該主張的 principle 是『修飾樂舞不合天鬼與民利』（談音樂），並沒有談酒。法家 hanfeizi.08.01.a 只說『去除過度享樂』，不談酒。mozi.36.03.b、37.03.a 是以暴王『沉溺酒樂』為反例，亦非對酒的規範。兩者在 position 中被寫成對酒有立場的傳統，並計入 summary 的傳統數。",
+   "suggestion_zh": "這兩家改為 peripheral，不列入立場分布，或在 position_zh 明說『語料中只有附帶提及，無獨立的飲酒規範』，並刪去 32.09 作為代表主張；summary 的傳統數與 cannot_claim 同步修正。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "stances 標 recommend，但 clm.zhuangzi.31.04.d 說的是『飲酒時以歡樂為主、不挑器具』，並未推薦飲酒；Daodejing 10.o 的 consequences 提到美酒腐傷肝肺，主旨是愛養魂魄。『recommend』容易被讀成鼓勵飲酒。",
+   "suggestion_zh": "stances 改 permit／discourage 並以『若飲，則重在真情與歡樂』表述；明說 Daodejing 一筆只是附帶。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.zhuangzi-vs-gongguoge]",
+   "severity": "major",
+   "problem_zh": "衝突是湊出來的：《莊子》談飲酒時的態度（真情、歡樂），《功過格》談齋日飲酒至醉與酒後入壇念善計過。兩邊不在同一問題，conditions_zh 自己也承認『不是同一個問題』，卻仍立為 contextual 衝突，並與 daojia／daojiao 兩個傳統配對。指南要求『不要把沒有談到當成衝突』。",
+   "suggestion_zh": "改為 no_conflict（或刪除）；說明兩者問題不同，不必比較。"
+  },
+  {
+   "where": "conflicts[mourning-ban-vs-sick-drink, nazirite-vs-drink-joyfully, eph-timothy-wine, king-no-wine-vs-give-wine, maimonides-noon-vs-meal, youth-ban-vs-junzi-unlimited, bhikkhu-ban-vs-medicinal-oil]",
+   "severity": "minor",
+   "problem_zh": "這七條的 resolution_zh 都寫『不構成衝突』，是同一文本或傳統內已寫明的條件或例外，但 type 標為 contextual。依指南，『看似衝突但檢查後不構成』應記為 no_conflict；全都標 contextual 會讓衝突清單膨脹，也混淆『有衝突但可化解』與『本來就沒有』。",
+   "suggestion_zh": "把例外已在原文內寫明者（箴言31、邁蒙尼德、居喪、拿細耳）改為 no_conflict，保留 contextual 給需要使用者自行判斷適用範圍的案例。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.manu-innocent-vs-grave].conditions_zh",
+   "severity": "minor",
+   "problem_zh": "寫『第 5 章是對一般人，第 11 章是對再生族』。clm.manu.05.052-056.e 與 clm.manu.11.050-063.o 的對象欄位皆為空，這個對象區分語料沒有；第 11 章的 11.90 才限於三再生族種姓。這一句是補出的內容。",
+   "suggestion_zh": "刪去對象區分，或僅引用 11.090-097.b 說明再生族限制；保留『madya 與 surā 是否同範圍需注釋，語料未收』。"
+  },
+  {
+   "where": "conflicts[conf.consumption.alcohol.eucharist-vs-intoxicant-ban]",
+   "severity": "minor",
+   "problem_zh": "錫克教一側 clm.srm.16.q 談日常使用大麻、鴉片、酒、菸草，沒有談儀式；把兩個傳統配成衝突，只因為有人可能同時接受兩者，而語料沒有此類雙重歸屬的討論；也沒有並列伊斯蘭、佛教等同樣禁酒的傳統，選擇性強。",
+   "suggestion_zh": "降為 interpretive／no_conflict，說明儀式用酒是否屬『使用』語料未答；或刪除。"
+  },
+  {
+   "where": "comparison.agreements[3]（居喪與齋戒，overlapping）",
+   "severity": "minor",
+   "problem_zh": "把道教（齋日）與猶太教（拿細耳）放入『居喪與齋戒時暫時不飲酒』。Gongguoge 04.d 的內容是『齋日飲酒至醉計過』，禁的是醉而非飲；拿細耳是誓願期間禁一切葡萄製品，與居喪／齋戒性質不同；儒家 Liji 22.031 是喪期禁酒肉。四者只在『限期』上相似。",
+   "suggestion_zh": "陳述改為『有若干傳統在特定期間限制飲酒（喪期、布薩日、誓願期、齋日），內容各異：有的全禁，有的只禁醉』。"
+  },
+  {
+   "where": "comparison.agreements[5]（醫療用酒，overlapping）與 clusters[clu.14]",
+   "severity": "minor",
+   "problem_zh": "把佛教律（煎油）列為『醫療或病弱時可用酒』，且在 clu.14 標 core。kd06.14.b 只允許煎油時加酒，kd06.14.c 禁止飲用酒過量的油，且只在酒色香味已不可辨時才可飲；這是藥油成分規定，不是病者可以飲酒。與猶太（老人有益）、提摩太（為胃少量用酒）、儒家（居喪有疾須飲）的規範不同。",
+   "suggestion_zh": "佛教項改 peripheral 或移出，並在 agreement 敘述加上『律藏只許作為藥油的成分，不許飲酒』。"
+  },
+  {
+   "where": "comparison.agreements[4]（不販賣酒，same_norm_different_reasons）",
+   "severity": "minor",
+   "problem_zh": "印度教一側 clm.apastamba.1.20.09-16.m 對象是婆羅門、且限於困厄時經商不得販售釀酒材料（kiṇva）；Manu 10.73 同為婆羅門因生計不足而經商。佛教一側是優婆塞不得販酒。對象與條件差別大，且印度教與東亞大乘主張都未寫理由，『different_reasons』無證據。",
+   "suggestion_zh": "kind 改 overlapping，註明印度教限婆羅門與困厄時經商。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "scope 寫『出家者與所有人』，stances 含 prohibit。禁止的證據（acaranga vow4.g、kalpa-samacari 05.a、acaranga 2.01.08.d）全部對出家者／無繫者；2.01.08.d 談的是接受陳舊或有生命滋生的食物（酒只是其中一項），並非禁酒。對『所有人』只有 sutrakritanga 1.7 與 uttaradhyayana 的貶斥。",
+   "suggestion_zh": "改為『對出家者有禁止；對一般人只有貶斥性的說法，語料無對在家者的明文戒律』，並移除 2.01.08.d 作代表。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "『出家與在家皆不得飲酒』：四分律兩條是比丘、比丘尼律；在家的 youposai 13.p02.am 只是『不樂飲酒』（國主）；Fanwang minor02 為輕垢罪，而 major05（販酒）為重罪、youposai 22 又說酒戒屬遮重不屬性重。這些強度差異未寫在 position 或 differences 中。四分律歸入 east-asian-mahayana 的分類依據也應說明。",
+   "suggestion_zh": "internal_variation_zh 補上『飲酒為輕垢／遮重，販酒為重戒』，並說明分類依據。"
+  },
+  {
+   "where": "comparison.positions[islam].scope_zh",
+   "severity": "minor",
+   "problem_zh": "寫『統治者執行法定刑』，但所收主張只有 riyad.028.g 與 266.f 的『先知命令毆打被帶來的飲酒者』敘事，沒有法定刑或統治者執行的規定。『法定刑』是補出的內容；internal_variation 也未提古蘭 2:219、4:43、5:90 三處語氣不同（罪大於益、醉時不得禮拜、遠離）。",
+   "suggestion_zh": "改為『聖訓敘事中有先知命令毆打飲酒者』；補上古蘭三段主張的差異，並說明是否有先後次序語料未收。"
+  },
+  {
+   "where": "conflicts（missed）",
+   "severity": "minor",
+   "problem_zh": "漏記：1）伊斯蘭內部古蘭 2:219（罪大於益）、4:43（醉時不得禮拜）、5:90（遠離）三筆語氣強度不同，應有 intra_tradition 或 interpretive 條目，並說明語料未收廢止／次序討論；2）東亞大乘 youposai.19.p02.h『不以酒施人』與《箴言》31:6『把烈酒給將亡的人』（clm.proverbs.31.01-09.c）規範方向相反且對象不同，可記為 contextual；3）上座部 pc51 的例外（不是酒、湯中煮過、精神失常者不犯）與在家學處的關係未處理。",
+   "suggestion_zh": "補上述條目，或在 notes_zh 說明未涵蓋。"
+  },
+  {
+   "where": "comparison.differences[0]（norm）",
+   "severity": "minor",
+   "problem_zh": "把『基督教衛斯理一派』與伊斯蘭、佛教並列為『要求不飲』。衛斯理 clm.wesley-gr.04.f 只禁烈酒（spirituous liquors）且有極端必要的例外，與伊斯蘭、佛教禁一切致醉酒不同。",
+   "suggestion_zh": "改寫為『衛斯理《總規》只禁烈酒，有例外』，不與全禁並列。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "不足。建議補：『上座部主張筆數最多（192／492）不代表上座部最重視此問題或最嚴』；『儒家《禮記》儀節多不代表儒家對酒的道德評價』（目前只寫在 notes_zh）；『印度教法典整體禁酒』（Manu 5.56 另說無罪）；『伊斯蘭只有 8 筆，不能推出完整教法分級』；『墨、法、道家對酒有獨立立場』；『佛教各部派、在家與出家規範相同』；『基督教各宗派立場一致（衛斯理、多瑪斯、西敏不同）』。",
+   "suggestion_zh": "將上述項目補入 cannot_claim。"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "concept": "life.killing_animals",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，各傳統 position 大多忠於主張；但有幾個實質問題：(1) 允許為食用／祭祀殺動物的 agreement 把印度教（僅限祭儀、同書勸止肉食）併入，誤述其立場；(2) cluster 15 一群吞下 219 筆，混合在家、出家、一般人與不同強度；cluster 26 為雜項桶；(3) 兩條《禮記》衝突其實是相容規定（應為 no_conflict），伊斯蘭受戒禁獵 vs 壁虎命令近乎自造；(4) summary 稱最大分歧是祭祀殺牲，卻漏列儒家／印度教／伊斯蘭 vs 道教／大乘／耆那／上座部的對照；(5) cannot_claim 未提語料量嚴重不均與印度教、猶太語料的限定。",
+ "issues": [
+  {
+   "where": "comparison.agreements[1]（允許為祭祀、待客或食用殺動物）",
+   "severity": "major",
+   "problem_zh": "把印度教與基督宗教、儒家、猶太並列為「皆有為食用殺動物的許可」不符主張。clm.manu.05.039-051.a 的內容是「只可在蜜供、祭祀、祖先與神明儀式中殺牲；其他場合不可」，是把許可限定在儀式；同書 05.039-051.f/.h 更勸戒肉食。這一條實際上是否定一般食用的限制。另外，把猶太《申命記》12 章的世俗宰牲食肉、儒家為養親、基督宗教（阿奎那）為人的用途這三種範圍不同的許可併成一個 same_norm，也過於整齊。",
+   "suggestion_zh": "把印度教移出這條，或改成『印度教僅在祭儀中許可，且同書勸止一般肉食』；拆成兩條：為食用的許可（基督宗教、猶太、儒家、伊斯蘭 riyad.051、quran.005.r13.b）與為祭祀的許可（儒家、印度教、猶太）。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.15]",
+   "severity": "major",
+   "problem_zh": "219 筆（上座部 208、耆那 8、大乘 3）併為一群『不殺生是基本戒與善行』，label 同時涵蓋『在家、出家與一般人』。指南要求依對象與嚴格程度分群（出家眾／在家眾／一般人是不同群）。此群混了出家戒、在家五戒、十善、耆那不害與一般性勸導，強度也從『不得』到『勸止』不等；單一群無法讓讀者看出差別，也讓上座部在頻率上壓過其他傳統。另有許多主張只是附帶列出殺生（與偷盜、邪淫等並列）。",
+   "suggestion_zh": "依對象與強度拆分：在家基本戒、一般人的善業／十善、耆那不害原則、僅附帶列舉者；core/variant/peripheral 標記也應反映這些差別。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.26]",
+   "severity": "minor",
+   "problem_zh": "57 筆『主要談其他事項、僅附帶涉及殺動物』的雜項群，混了猶太、伊斯蘭、耆那、墨家、基督宗教與上座部，不是一種規範，只是未分類桶；polarity 標 mixed 無意義。",
+   "suggestion_zh": "改為逐筆說明所屬的主要規範，或另設不計入立場分布的『附帶涉及』標記；不要當作內容群來讀。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.01]",
+   "severity": "minor",
+   "problem_zh": "peripheral 成員 clm.trent-cat.3.05.p01.d 是『不得殺人及協助殺人』（雖帶 permit:life.killing_animals 標記），其核心與動物無關，放進『為人的用途宰殺動物被允許』會讓基督宗教看起來有更多許可證據；clm.manu.05.039-051.a 的『其他場合不可』也被當作 variant 的許可，限制面被淡化。",
+   "suggestion_zh": "把 Trent 條移到 cluster 26 或註明其實談殺人；manu.05.039-051.a 改入『只在儀式許可』的另群或在 note_zh 說明限定。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.04]",
+   "severity": "minor",
+   "problem_zh": "把『牴人的牛要被石殺』、『盡滅亞瑪力及其所有』、『背教之城盡毀』、『折頸贖驢』、『紅母牛』併為一群，規範內容差別大：前者是對動物致人死的處置，次者是戰爭／herem 中連同牲畜滅絕，其餘是儀式；label 說『依法處死、毀滅或以儀式處置』過於寬。",
+   "suggestion_zh": "至少拆成『動物致死的處死』、『herem／毀滅中的牲畜』、『儀式性折頸與贖回』。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.22]",
+   "severity": "minor",
+   "problem_zh": "『殺生的後果與離殺生的利益』（75 筆）是後果敘述，不是一種規範；polarity 標 negative 但它與 15 群的規範重疊。指南要求理由、後果與規範分開談。",
+   "suggestion_zh": "標明為後果群，不要與規範群並列計數；或把後果放在各規範群的 consequences。"
+  },
+  {
+   "where": "clusters[clu.life.killing_animals.11 / .13]",
+   "severity": "minor",
+   "problem_zh": "cluster 11 把《摩奴法典》的職業描述（permit）與『困境仍避農耕』併為一群，polarity 混；cluster 13『殺壁虎』只有伊斯蘭 2 筆，label 說『受命殺壁虎，並說殺得越快善功越大』，其中 riyad.370.p08.d 是 recommend，與 p08.c 的 require 強度不同。",
+   "suggestion_zh": "cluster 13 的 note_zh 註明強度差；cluster 11 拆開描述性職業與勸誡。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.liji-sacrifice-month]",
+   "severity": "major",
+   "problem_zh": "並非衝突。兩條在不同月份（孟冬大割祠 vs 另一月祀不用犧牲），原文是月令的按月規定，作者自己的 resolution 也說『以月份區分即可化解』，卻標為 contextual 衝突並列在比較的 conflicts 裡；『祭祀一定要殺牲嗎？』這個問題並非原文所提。",
+   "suggestion_zh": "改為 no_conflict（或移出 conflicts），或改為儒家內部對『祭祀用牲』的條件記述。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.liji-hunt-vs-spring]",
+   "severity": "minor",
+   "problem_zh": "『無事不田曰不敬』與『春田不圍澤、不掩群』並不互相要求矛盾：前者是田獵的次數與用途，後者是方法限制，原文本身沒有提到衝突。標 contextual 把相容的規定當作衝突。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.ihram-vs-gecko]",
+   "severity": "minor",
+   "problem_zh": "此對衝突幾乎是編出來的：《古蘭》5 章禁的是受戒期間殺『獵物（ṣayd）』，聖訓命令殺的是壁虎，語料中沒有任何文本把壁虎當作獵物，也沒有說受戒期；『受戒期遇到壁虎』是作者假設的情境。類型 interpretive 可接受，但 status contested 與 description 暗示存在真實的張力。",
+   "suggestion_zh": "降為 no_conflict 或 interpretive 並明說『語料無證據顯示兩者相互涉及』；刪去 for_person_zh 的假設情境。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.gecko-vs-nonharm]",
+   "severity": "minor",
+   "problem_zh": "描述只寫『先知命令殺壁虎』，漏了該主張的理由（壁虎曾向易卜拉欣吹氣）；且《阿恰朗伽經》1.1.6 是智者不對動物作惡，兩者不是在回應同一問題。類型 contextual 可，但沒指出這是『特定動物的特定命令 vs 普遍不害』的規範層級差，標題『可否殺某些動物？』偏淡。",
+   "suggestion_zh": "補上理由；考慮標為 no_conflict 或強調層級不同。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_animals.sacrifice-judaism-theravada]",
+   "severity": "minor",
+   "problem_zh": "把 AN 4.39（佛陀對婆羅門）的主張與《利未記》配成一對，但《增支部》的對象是婆羅門祭祀，與其直接對應的是印度教（《摩奴法典》05.039-051.a 許可祭祀殺牲）而不是猶太；猶太配對跳過了更直接的印度教配對。alternative_types 的 logical 對照 conditions_zh 自己說『沒有同一群人被兩邊同時要求或禁止』並不合理，宜移除。",
+   "suggestion_zh": "新增 conf：hinduism（manu 祭祀許可）vs theravada（AN 4.39 與律藏譴責殺牲祭祀）；此條 alternative_types 去掉 logical。"
+  },
+  {
+   "where": "comparison.conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "summary 稱『最大的分歧在殺動物是被要求的祭祀行為，還是不善業』，卻只有猶太–上座部一對。漏掉：(1) 儒家（《禮記》要求祭祀宰牲）vs 道教／大乘（clm.youposai.08.w 殺羊祀天受貶；耆那 2.02.p04.g）；(2) 伊斯蘭 quran.108 獻祭要求 vs 耆那、上座部；(3) 猶太 pos146 食肉須依法宰殺 vs 耆那 2.06.p03（為食殺生有罪）。cluster 23 已有 23 筆『譴責殺生祭祀』可作依據。",
+   "suggestion_zh": "補上上述衝突，並依對象判斷類型（多為 contextual／interpretive，其中同一傳統內的版本分歧另標）。"
+  },
+  {
+   "where": "comparison.agreements（漏列）",
+   "severity": "minor",
+   "problem_zh": "沒有記錄『多個傳統都把宰殺特定牲畜列為儀式義務』（猶太、儒家《禮記》、伊斯蘭 quran.108、基督宗教 luke.22、印度教）這條 overlapping／same_norm 的異中之同，反而只在 differences 提到猶太與伊斯蘭；第三條 agreement 把道教（功過）與大乘（戒律）理由說成『偏向業報與慈悲』，與其自己 reasons 欄的『功過計算與勸善』不符。",
+   "suggestion_zh": "補一條儀式義務的 agreement；第三條 agreement 的 statement 刪去對道教的『業報與慈悲』暗示，並改以理由分列。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『儒家與耆那教都談到不傷幼獸或誤傷』：儒家確有護幼（liji.02.012），耆那是誤傷也積業（sutrakritanga.2.02.p01.e），兩者並不是同一規範，連成『共同點』沒有證據；另外全文沒有提醒語料中上座部占 429/647 筆、其他傳統遠少，『偏向反覆禁止』部分來自語料量。",
+   "suggestion_zh": "刪去此句或拆開；summary 末加一句語料分布提醒。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "漏掉語料中的飢荒時許可宰取水駱駝（riyad.051.p01.j，其實它被歸為 cluster 01 核心許可），position 只寫禁令與要求，且『理由：命令與獻祭』過粗略（受戒期主張有補償：贖罪、食濟貧或齋戒，已寫在 consequences；限制囚禁牲畜的理由語料未列）。『允許海中漁獵』沒說原文同節與受戒禁令並列。",
+   "suggestion_zh": "補入飢荒許可與 quran.005.r13.b 的並列；理由改為『語料未列』。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "internal_variation_zh 寫『對在家與出家的要求程度未必相同』，是推測，語料只顯示 renunciants 與 laity 各有條文（如 sutrakritanga.2.07.p02.b 在家戒傷可動生命），沒有說程度不同。同樣，Hinduism internal_variation『不同文本對祭祀、肉食與職業的態度不同』可，但其中『贖罪』一項針對殺牛，positions 未說明只限牛。",
+   "suggestion_zh": "把推測句改成『語料同時有出家與在家的條文，未收明確的程度比較』；印度教補『贖罪限於殺牛等特定種類』。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "stances 標 condemn:life.killing_animals，但 clm.mozi.19.02.a 的內容是攻伐無罪之國（殺天民、毀神位、殺犧牲）不利天鬼人，殺牲只是列舉的一項；position_zh 雖說『附帶』，stance 仍可能被讀成墨家反對殺動物。",
+   "suggestion_zh": "stance 改為 other 或註明『此處的殺犧牲是被列為戰爭損失的一項』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少重要限制：(1) 語料筆數高度不均（上座部 429 筆，基督宗教 5 筆、墨家 1 筆、伊斯蘭 12 筆），不能以筆數推論各傳統的重視程度；(2) 印度教語料以法典為主，不能說印度教整體允許或戒除肉食；(3) 猶太語料以托拉與 Sefer HaMitzvot 為主，不能代表後世拉比或現今做法；(4) 不能說耆那教對在家與出家的要求相同；(5) 不能說儒家與道教的『不殺』有業報理由。",
+   "suggestion_zh": "補上上述條目。"
+  },
+  {
+   "where": "clusters / comparison（用詞）",
+   "severity": "minor",
+   "problem_zh": "多處用語略有評價傾向或不精確：cluster 13 label 『殺得越快善功越大』是照主張，但 cluster 24『惡報敘事』、cluster 19『連蟲蟻小生物也不傷』的『連』帶強調；summary 『偏向反覆禁止或譴責』也有量感。其餘大致中性。",
+   "suggestion_zh": "改成較平實的措辭，如『也及於蟲蟻』、『有多筆禁止或譴責』。"
+  }
+ ]
+}
