@@ -65,10 +65,18 @@ def main(argv: list[str]) -> None:
                 if not backup.exists():
                     backup.write_bytes(rout.read_bytes())
                 rout.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        apf = prop.parent / f"{b}.applied.json"
         if not dry:
-            (prop.parent / f"{b}.applied.json").write_text(json.dumps(
+            rec_applied, rec_skipped = applied, skipped
+            if apf.exists():  # a re-run (e.g. after a later revision replaced the batch): keep the earlier record
+                prev = json.loads(apf.read_text())
+                key = lambda a: (a.get("claim_id"), a.get("concept"))
+                seen = {key(a) for a in prev.get("applied", [])}
+                rec_applied = prev.get("applied", []) + [a for a in applied if key(a) not in seen]
+                rec_skipped = [s for s in skipped if not (s["reason"] == "already tagged" and key(s) in seen)]
+            apf.write_text(json.dumps(
                 {"batch_id": b, "proposals": str(prop.relative_to(ROOT)), "target": str(rout.relative_to(ROOT)),
-                 "applied": applied, "skipped": skipped}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                 "applied": rec_applied, "skipped": rec_skipped}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         tot["applied"] += len(applied)
         tot["skipped"] += len(skipped)
     print(json.dumps(tot), "(dry run)" if dry else "")
