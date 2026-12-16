@@ -1,0 +1,193 @@
+{
+ "concept": "relationships.enemies",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整：470 筆主張全部入群、所引主張 id 皆存在、各傳統 position 大致忠於語料。主要問題有四：(1) 摘要與 differences 把猶太教、基督教、佛教的立場寫得過於整齊（『猶太教保留報復』『基督教與佛教完全不報復』），與自己的 position 與 cannot_claim 不一致；(2) agreements[0] 把伊斯蘭教（許可相稱報復）與僅限遁世者的印度教列為『同一規範』；(3) 漏了兩個重要衝突：古蘭經的許可報復對基督教／佛教／猶太教的不報復，以及猶太教內『命令對亞瑪力保留憎恨』對『不可懷恨』；(4) 幾個衝突類型與結論依語料外說法或過度解讀（儒家父仇對基督教應為 interpretive，古蘭經『許可＋忍耐更好』實為 no_conflict，道德經對了凡四訓並非衝突）。分群方面 cluster 02、18、05 混合了不同規範，cluster 22 納入方向相反的主張；斯多亞『無常』為語料外補入。措辭大致中性，個別處（『可靠說法』『完全』）需修正。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「多個傳統要求不以惡報惡」標為 same_norm_different_reasons 並列入伊斯蘭教與印度教，但：伊斯蘭教所引 clm.riyad.075.e 只是稱許先知個人行止（praise），同一比較的 positions 與 clm.quran.016.r16.e、clm.quran.042.r04.j 卻是『許可』相稱報復；印度教 clm.manu.06.045-049.i 只對遁世者（renunciants），同傳統另有王法嚴懲。大乘 clm.youposai.18.p01.ak 為稱許、基督教與猶太教為禁止／要求，強度與對象都不同。標成同一規範會掩蓋這些差異。",
+   "suggestion_zh": "改標 overlapping；把伊斯蘭教與印度教移到單獨的 agreement 或註明「僅限先知示範／僅限遁世者，且傳統內並有許可報復或制敵的主張」；statement 寫明強度（禁止／要求／稱許）不同。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「對敵人善待並給予具體幫助」標為 same_norm，但各項強度與對象不同：出埃及記與金口約翰為對仇敵牲畜的命令（require，且後者說明原是對猶太人的誡命）；箴言為給飲食；優婆塞戒經 27 為菩薩照料病中怨家（define／修慈）；維杜羅 33.055-061.j 是『救敵脫困勝過三事』的稱許（praise，all_people）、並非命令。",
+   "suggestion_zh": "改標 overlapping，或拆為『命令式（猶太教、基督教）』與『稱許／修慈式（大乘、印度教）』兩條，並說明維杜羅一句的語境未確認是否為善待敵人。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "摘要說「儒家、猶太教、伊斯蘭教與印度教則同時保留報復」，又說「猶太教與伊斯蘭教內部兼有報復許可與寬恕勸勉」。猶太教語料中沒有許可人自己報復的主張：求報復的是向神的祈禱（耶利米書、詩篇），邁蒙尼德與箴言則禁止自己報復（clm.mt-teshuvah.02.10.c、clm.proverbs.20.16-30.g）。這與同一檔 cannot_claim 第四條（不能從詩篇推出猶太教鼓勵報復）自相矛盾。",
+   "suggestion_zh": "改為「猶太教語料中有向神求報復的祈禱與對特定敵族（亞瑪力）的記念／抹除命令，但個人間報復受禁止」；只對伊斯蘭教（古蘭經許可相稱報復）與儒家（父仇）、印度教（王法）說『許可或要求報復／制敵』。"
+  },
+  {
+   "where": "comparison.differences[0]",
+   "severity": "major",
+   "problem_zh": "「是否允許或要求報復」一條把基督教、佛教寫成「完全不報復」，並把猶太教詩篇與伊斯蘭教的相稱報復並列為同一類。但：(1) 基督教語料含戰爭與制敵主張（clm.esther-greek.08.13.i、clm.sirach.46.01-12.a、clm.aquinas-st.2-2.q040.a03.c 等，本檔 cluster 18 與 position 自己承認）；(2) 詩篇與耶利米書是請神施報，不是人自己報復；(3) 儒家 liji.01.043.a 的對象是為人子者。『完全』與列舉方式把不同層次（人自己行動／向神祈求／國家用兵）混為一談。",
+   "suggestion_zh": "去掉「完全」；分三層寫：個人自己報復、向神求報、王法或戰爭中的制敵；各層列出有相應主張的傳統。"
+  },
+  {
+   "where": "comparison.differences[2]",
+   "severity": "minor",
+   "problem_zh": "reasons 一項寫「斯多亞以理性與無常」。斯多亞六筆主張的理由欄是 rational_principle（造成侮辱的是判斷、對方依其看法行事、他人不能傷害自己）；沒有任何一筆以『無常』為理由（Enchiridion 11 說的是『歸還』給予者）。『無常』是佛教語彙，屬補入語料外的說法。",
+   "suggestion_zh": "改為「斯多亞以判斷與看法、自己的選擇不受外物傷害為理由」。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "reasons／consequences 寫「把失去看成歸還」放在『對敵人』的後果；clm.enchiridion.11.a 談的是財物與親人的失去（田產被奪只是例），不是對加害者的回應，亦不是宣稱後果。另外 consequences 欄與 clm.enchiridion.20.a、42.a 的 rational_principle（對方受損的是自己）並未寫入。",
+   "suggestion_zh": "把 11.a 改放 internal_variation 或註明『對失去的態度，與敵人關係只有間接相關』；consequences 改寫語料實際宣稱的（誤導者自受其損、他人不能傷害自己）。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "position 只寫『記念並抹去亞瑪力』，漏掉語料中更強的主張：clm.sefer-hamitzvot.pos189.a（時時恨他、以言語使仇恨不消退）與 neg059.a（不得從心中除去對亞瑪力的憎恨），而這些與同傳統 clm.mt-teshuvah.02.10.d（受冒犯不可懷恨）、clm.proverbs.24.15-22.b 形成需要處理的張力，卻沒有任何 conflict 收錄。",
+   "suggestion_zh": "在 position 與 internal_variation 補寫『命令對特定敵族保持憎恨』；新增 conflict（建議 contextual，亦可標 interpretive：對象為亞瑪力後裔 vs 一般冒犯者），claims 納入 pos189.a、neg059.a、mt-teshuvah.02.10.d。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.amalek-vs-feed-enemy]",
+   "severity": "minor",
+   "problem_zh": "question_zh 問『記恨並消滅』，但所引三筆 claims 只有『抹去記念』（deuteronomy.25.17-19.b），沒有收入真正談『恨』的 pos189.a／neg059.a；且 status 標 settled，但 resolution 自己寫『各注釋如何處理亞瑪力語料另有主張，這裡不判斷』，不是已定論。",
+   "suggestion_zh": "加入 hatred 相關主張作證據，status 改 contested 或 provisional。"
+  },
+  {
+   "where": "conflicts[missing: islam-retaliation-vs-christian/theravada/judaism]",
+   "severity": "major",
+   "problem_zh": "本檔最核心的分歧（古蘭經 clm.quran.016.r16.e、quran.042.r04.j、quran.022.r08.b『許可相稱報復』對 clm.1-thessalonians.05.12-22.g、clm.mt-teshuvah.02.10.c、clm.pli-att.dhp.01.04.p01.a『不以惡報惡／不報復』）沒有任何跨傳統 conflict；伊斯蘭教的報復許可只出現在『古蘭經內部』一筆，而跨傳統的只選了儒家與印度教對基督教。",
+   "suggestion_zh": "新增跨傳統 conflict：類型應為 contextual（許可 vs 禁止，強度不同——許可並非要求，且古蘭經同節稱忍耐更好 rank），不是 logical；寫明只有同時接受兩者的人才需決定。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.confucian-vs-christian-revenge]",
+   "severity": "minor",
+   "problem_zh": "type 標 contextual、alternative 為 logical，但 resolution_zh 說衝突取決於『鄭注才有尋殺、原文只說弗與共戴天』，這是讀法問題，應為 interpretive。又 liji.01.043.a 的對象是『sons』、基督教為 adherents，conditions_zh 沒指出 liji.01.043.d（鄭注）與 liji.03.051.a（遇仇『不反兵而鬬』，是準備即刻動手）這兩筆更強的主張。",
+   "suggestion_zh": "type 改 interpretive，alternative 留 contextual；evidence 補 liji.01.043.d 或 03.051.a 以對照『尋殺』讀法。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.confucian-kin-revenge-vs-return-virtue]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說兩者『在自己父親被殺而自己受命報仇時直接相衝』，但 clm.analects.08.05.c 是曾子稱讚朋友被冒犯不計較（praise，非對殺親之仇），clm.liji.32.012.a 的『以德報怨』也沒有限定殺親；說它們『直接相衝』超出主張內容。同一段還說 claim liji.01.043.d 在 claims 中卻未列入 evidence。",
+   "suggestion_zh": "把衝突說成『親人之仇的專門規範 vs 一般受冒犯時的處理，是否互相限定語料未明』；type 改 contextual（或 interpretive），evidence 補 liji.01.043.d。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.imprecation-vs-nonretaliation-judaism]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 寫『可靠說法是：禁止的是自己報復與懷恨，向神求伸冤屬詩篇祈禱傳統』，這是整理者引入的一般性結論，不在所引主張中，且『可靠』一詞非中性；又 proverbs.24.15-22.b 禁止的是『歡喜』，與求神施報是否衝突才是問題所在，應寫成讀法差異。",
+   "suggestion_zh": "改寫為『多數主張把報復交給神（clm.proverbs.20.16-30.g、nahum.01.01-11.c）；是否因此不算違反不歡喜，語料未收注釋』，並刪去『可靠說法』。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.imprecation-vs-christian-no-vengeance-prayer]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 斷言金口約翰『不是對詩篇本身的評語』並說『基督教內有不同讀法（語料未收）』，兩者皆依語料外知識；clm.chrys-mt.h019.p11.c 的原文是禁止求神向仇敵報復（strong），詩篇 137 是稱許，雙方都談『求神施報』是否正當，這其實是相同條件下的相反要求，語境差異（受擄民族祈禱 vs 勸信徒）也是整理者的推定。",
+   "suggestion_zh": "type 保留 contextual 可，但 resolution 改為『語料中金口約翰未提詩篇，是否針對詩篇不明』；刪去『語料未收』的讀法斷言。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.islam-retaliation-vs-return-better]",
+   "severity": "minor",
+   "problem_zh": "同一節（16:126 條）既『許可相稱報復』又『忍耐更好』（clm.quran.016.r16.e/f），一個是許可、一個是比較排序，並非互相衝突；與 riyad.075.e（先知稱許）也一樣。標成 intra_tradition 的『衝突』且 settled，實為強度層次差異，宜歸 no_conflict 或 contextual（strength）。resolution 稱『傳統內部把它讀為強度層次』亦屬語料外說法。",
+   "suggestion_zh": "type 改 no_conflict，alternative 保留 contextual；resolution 只寫同一節以『許可＋更好』連接，不稱傳統讀法。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.hindu-statecraft-vs-forbearance]",
+   "severity": "minor",
+   "problem_zh": "status 為 settled、resolution 說對象『在文本內已分開』，但所引 clm.vidura.38.024-033.b 的 pop 為 all_people、並非僅限國王（只有 manu.07.022-035.d 標 rulers）；維杜羅一筆是否只對治國者，主張欄並未標明。",
+   "suggestion_zh": "status 改 provisional/contested，或在 conditions_zh 註明維杜羅一筆對象未標，只有摩奴一筆明確限於國王。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.aquinas-withhold-vs-chrysostom-kindness]",
+   "severity": "minor",
+   "problem_zh": "type 標 intra_tradition，但自己的 conditions 說兩者對象（公益之敵／絕罰者 vs 私人受害）不同，這是 contextual；阿奎那 q031.a02.c 還有『急迫需要仍須救助』的例外（exceptions 欄），描述未提，令兩者看來比實際更對立。",
+   "suggestion_zh": "type 改 contextual（alternative 留 intra_tradition），description 補述例外。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.silence-vs-respond-to-accusation]",
+   "severity": "minor",
+   "problem_zh": "description 說巴利注釋『需說明自己有戒』，但 clm.pli-att.snp4.3.p01.a 只說比丘『不應只因自認有戒而處處沉默』（沒有要求辯解的內容）；另一方愛比克泰德談的是別人轉述的閒話，且建議的是回以自嘲式答話，並非單純沉默。兩邊的對象與情境（僧團受誣、私人轉述）差異很大，是否構成衝突證據薄弱。",
+   "suggestion_zh": "把 type 標為 contextual 之外加上『證據薄弱』說明，或改 no_conflict；描述照原文改寫，不加入『說明自己有戒』。"
+  },
+  {
+   "where": "conflicts[conf.relationships.enemies.daodejing-return-virtue-vs-liaofan-indulgence]",
+   "severity": "minor",
+   "problem_zh": "『以德報怨一定好嗎』把道德經 63 章一般原則與了凡四訓一個個案（clm.liaofan.3.12.b，條件欄明言『對其他冒犯情境的適用未定』）對照，且了凡是以『善心行惡事』為例，並未批評『報怨以德』；將它當成對道家原則的挑戰，解讀過度。另外 clm.daodejing.63.h（王弼：大怨為天下所欲誅者，順天下之意）才是同傳統內與 63.c 有張力的主張，反而沒收入。",
+   "suggestion_zh": "type 改 no_conflict 或 contextual；若保留，改問『寬厚是否有限度』並納入 daodejing.63.h 作為道家內部對 63.c 的不同讀法。"
+  },
+  {
+   "where": "conflicts[missing: liaofan-vs-jainism-report-to-authority]",
+   "severity": "minor",
+   "problem_zh": "clm.liaofan.3.12.b（應送官責治）與 Jain 出家眾規範 clm.acaranga.2.05.02.n（遭搶不告官）處理相近情境（受害後是否訴諸官府），方向相反，未收錄；兩者對象（在家鄉紳／出家眾）不同，屬可記的 contextual。",
+   "suggestion_zh": "新增 contextual conflict，註明對象不同。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "position 把 clm.daodejing.63.h（王弼注：小怨不足報，大怨乃天下所欲誅，應順天下之意）與 63.c 並列為『報怨以德』，但 63.h 並不是以德報怨，甚至容許對大怨加誅；應是 internal_variation。",
+   "suggestion_zh": "在 internal_variation_zh 註明王弼注的讀法與正文不同。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫『梵智者與信眾』，但 clm.sukhmani.07.3.a 與 08.2.b 的 pop 欄皆空，只有『梵智者』一筆有主體；『信眾』無依據。consequences『消除敵意與自我』取自標題而非 principle（principle 只說親近聖者受讚許）。",
+   "suggestion_zh": "scope 改為『梵智者（另一筆未標對象）』；consequences 只寫標題所述並標註為標題用語。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position 只寫『嚴懲、制伏』與『忍受』兩層，漏掉語料中的第三類：以咒術／儀式對付敵人（clm.gautama.11.12-22.i、clm.brhadaranyaka.5.14.d 許可說『願某人不得所求』），以及兩筆『救敵、敵人求請也施予』（clm.vidura.33.055-061.j、33.094-104.m）。後者已被 agreements[2] 使用，但 position 並未呈現。",
+   "suggestion_zh": "補入 position_zh 與 internal_variation_zh。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.02]",
+   "severity": "minor",
+   "problem_zh": "84 筆的『忍受而不怒不瞋』混入不同規範：基督教『世界恨你們不必驚訝』（1-john.03.11-17.b）、受逼迫忍受（1 Cor 4）、僧侶受打不動心（Jain）、斯多亞重新評價（enchiridion.20.a 標 peripheral 卻 11.a 亦 peripheral）、儒家『犯而不校』、大乘持戒等，要求（行為不還擊／內心不起瞋／忍受苦難）與對象（出家眾／一般人）都不同，與 cluster 01、03、23 也有大量重疊。",
+   "suggestion_zh": "拆分：受迫害時忍受（含宗教逼迫）、受辱時內心不瞋、出家眾不動心等；cluster 內以 fit 標明差異，並在 note_zh 註明與 01、23 的分別。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.05]",
+   "severity": "minor",
+   "problem_zh": "『愛仇敵、善待並以善報惡』把基督教的愛（agapē／caritas，Aquinas 的愛德分析）、行為層面的『以善報惡』（古蘭 23:96、41:34、道德經 63、禮記 32.012）和大乘對怨者生善心混為一群，與 cluster 08（慈）、09（怨親平等）邊界重疊；本檔 cannot_claim 才說兩者不同，群本身卻合併。",
+   "suggestion_zh": "改為『以善回應惡（行為）』，把『愛仇敵』（情感／意願，基督教）另立或列為 variant 並於 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.17]",
+   "severity": "minor",
+   "problem_zh": "『求神報復、咒詛仇敵』polarity 標 mixed，且納入 job.31.29-40.b（不咒求仇敵喪命，立場相反）與 brhadaranyaka.5.14.d（印度教禮敬禱式中的許可咒願），後者是祭儀咒術，與以色列向神申冤的祈禱不同。",
+   "suggestion_zh": "把 job.31.29-40.b 改入 cluster 12 或另標 opposing；Hindu 祭儀咒願另列為與 cluster 18 的祭儀咒術同群。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.18]",
+   "severity": "minor",
+   "problem_zh": "『戰爭與制敵』混了：國王嚴罰（manu.07.022-035.d）、不放當殺之敵、備戰威懾（quran.008.r08.a）、追敵不氣餒、咒害儀式（gautama.11.12-22.i）、正義戰爭分析（aquinas q40）、以色列勇士頌（sirach.46.01-12.a）、利用毀約者使後人警醒（quran.008.r07.d）。規範內容（對象、手段）差異大，不是『同一規範』。",
+   "suggestion_zh": "拆成：王法刑罰、備戰威懾與戰場規範、咒術儀式、對戰爭正當性的分析等；也把 q40 ／ q71 分析性主張放入 cluster 24 類。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.22]",
+   "severity": "minor",
+   "problem_zh": "『把裁判與報應交給神或業』納入 clm.chrys-mt.h019.p11.c（禁止求神向仇敵報復）與 acts.07.54-60.a，前者與群的規範方向相反（不是交給神，而是連求神施報也禁），只標 peripheral 仍會誤導。",
+   "suggestion_zh": "把 h019.p11.c 移出此群，已在 cluster 01 即可；或在 note_zh 註明立場相反。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.27]",
+   "severity": "minor",
+   "problem_zh": "群標籤把兩種規範並在一起：『敵意應指向魔鬼或罪而非人』與『不恨親屬（限於阻礙近神之處）』，只有 3 筆卻兩個 norm；aquinas q26.a07.c、q25.a08.a 談的是對親屬的愛的位階，不是對敵人的態度。",
+   "suggestion_zh": "拆為兩群或把 aquinas 兩筆改入 cluster 24 並移出本群。"
+  },
+  {
+   "where": "clusters[clu.relationships.enemies.04 / comparison.positions[jainism]]",
+   "severity": "minor",
+   "problem_zh": "出家眾遭搶不依從、不告官（acaranga.2.03.03.h、2.05.02.n）談的是遇盜賊，語料中並未明言盜賊即『敵人』；放在 relationships.enemies 並寫入 position 的核心，可能把對盜賊的規定視為對敵人的規定。",
+   "suggestion_zh": "在 note_zh 註明『盜賊是否算敵人由整理者判讀』，position 內降為次要。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺少與本檔分歧直接相關的幾條：(1) 不能說基督教整體不報復／不用兵（語料含戰爭與制敵主張）；(2) 不能說伊斯蘭教要求報復（古蘭經為許可並稱忍耐更好）；(3) 不能把印度教『遁世者規範』當成整個傳統的立場；(4) 不能把出家眾遇盜的規定當成耆那教對敵人的一般立場；(5) 不能說基督教『愛仇敵』與古蘭經『不親附』是同一層面的對立。另外，Sikhism 只有 2 筆、斯多亞 6 筆，也不宜與他傳統並列比重。",
+   "suggestion_zh": "補入上述各條。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "『敵友一視同仁』納入上座部 clm.pli-att.dhp.01.12.p04.b（注釋說佛陀對加害者平等心，是對佛陀個人的描述）與大乘『怨親等心』、耆那出家眾、薄伽梵歌、錫克教，kind 標 overlapping 合理，但各自的內涵不同（修行者的平等 vs 菩薩的先救怨者 clm.youposai.11.p02.aj vs 聖者的視野）；大乘『先救怨者』是優先序，不是『一視同仁』，不宜併入。",
+   "suggestion_zh": "statement 補一句『大乘語料另含優先利益怨者，並非等同』，或把 youposai.11.p02.aj 移出。"
+  }
+ ]
+}

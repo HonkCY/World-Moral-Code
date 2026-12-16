@@ -1,0 +1,145 @@
+{
+ "concept": "self.integrity",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整：565 筆主張全部歸群、引用 id 都存在，14 個傳統都有立場，對法家控制手段與儒家注釋層次也有保留。主要問題有四：（1）伊斯蘭 clm.quran.011.r08.d 被誤讀為「獨處／背後」，並因此被列入「獨處也不作惡」協議，使伊斯蘭看似有慎獨主張；（2）「面對死亡、貧富、權勢」一條列出無證據的墨家，並把斯多亞「受嘲笑」與死亡威脅混為同一；（3）衝突 follow-teaching-not-conduct 實際上不是衝突（馬太 23 與《遺訓》、屈梭多模可並存），還混入上座部友誼主張，type 錯誤；另有數筆衝突（oath、pretend、speech）的雙方並非同一條件，描述自己也承認，型別偏強；（4）群 10、08、14、26、29、30、31 混入規範內容不同的主張（含把錫克教放入上座部群），部分大群（01、07、12）把不同層次的規範包在同一標題。此外遺漏猶太教內部「退避 vs 不退讓」等衝突，cannot_claim 缺少「筆數不等於重視程度」「各傳統並非都譴責偽善」等限制。",
+ "issues": [
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "把 clm.quran.011.r08.d 讀成「不背著人做所禁止的事」（獨處／背地不作惡）。該主張的原文與 principle 是舒阿卜說「我不想自己反去做我禁止你們做的事」，內容是「教人者自己也做到」（言教與身教一致），並無「無人看見」的意思；只有主張標題用了「不背著人」。",
+   "suggestion_zh": "改寫為「先知舒阿卜自述不想自己違反所禁止族人的事」；歸入「先自己做到」而非「獨處」。同時註明這是敘事人物的自述（narrative_character_speech），不是對一般信眾的命令。"
+  },
+  {
+   "where": "comparison.agreements[獨處、無人見時也不作惡]",
+   "severity": "major",
+   "problem_zh": "把伊斯蘭的 clm.quran.011.r08.d 當作「獨處也不作惡」的證據，並列為 same_norm_different_reasons，實際不屬同一規範，使伊斯蘭看似也有慎獨主張。另外，莊子 23.04 的主張是「顯處人誅、幽處鬼誅」，把理由放在人／鬼的誅責上，與儒家慎獨（誠其意）、上座部注釋（事後不悔）、斯多亞（保持品格）的差別只被粗略標為 different_reasons，未寫出各自理由。",
+   "suggestion_zh": "從該 agreement 移除伊斯蘭（claims 與 systems 同步），或改指《古蘭》/《利雅德》中真正涉及「真主監察、暗中」的主張（如 clm.riyad.000.a 的 murāqaba，若確屬此義）。並在 differences 的 reasons 中寫出各傳統理由。"
+  },
+  {
+   "where": "comparison.agreements[面對死亡、貧富、權勢仍不改所守]",
+   "severity": "major",
+   "problem_zh": "systems 列了 mohism，但 claims 裡沒有任何墨家主張，列出的證據全屬其他傳統，屬沒有證據的傳統被列入。同時混合了三種不同情境：面臨死亡（瑪加伯、禮記、覺音）、貧困（斯多亞《手冊》22.c 是被嘲笑時堅守哲學、並非死亡或貧富；摩奴 4.164 是為正法而困頓）、威脅利誘（維杜羅）。斯多亞 22.c 的條件是「從事哲學而受嘲笑時」，與死亡威脅相去甚遠。",
+   "suggestion_zh": "移除 mohism，或補上墨家主張（如 clm.mozi.46.06.a、clm.mozi.46.13.a）；把「死亡威脅」「貧困」「嘲笑」分成不同 agreement，或標 overlapping 並在 differences 的 scope 寫明斯多亞一項只涉及嘲笑。"
+  },
+  {
+   "where": "comparison.agreements[教人者須先自己做到]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，但納入的主張並非同一規範：大學 zhuan09.d 是「有諸己而後求諸人」，且給出的理由是在上者令與好相反則民不從（後果）；上座部注釋給的理由是免被譴責；維杜羅 33.030-039.s 是「自己有同樣過失而責人是愚」（責備他人的資格，並非教導）；古蘭 2:44 是「勸人行善而忘自己」受責問。理由與面向（教／求／責）不同卻被當成同一規範。",
+   "suggestion_zh": "改為 same_norm_different_reasons 或 overlapping；把「教人」與「責人」分開說明；各傳統的理由（人民不從、他人譴責、真主憎惡）寫入 differences。"
+  },
+  {
+   "where": "comparison.agreements[說而不行、口是心非、偽善是被譴責的]",
+   "severity": "minor",
+   "problem_zh": "這條 overlapping 把規範不同的主張並列：墨子 02.04.g 是「名譽不能虛假加在自己身上」（名實），斯多亞《手冊》49.a 是「實踐比解說可貴」（praise，非譴責偽善），法家 47.12.c 是君主以刑罰誅罰言行不合的臣子（控制手段而非譴責偽善）。「說而不行」（言行不符）、「口是心非」（口與心不符）、「偽善」（假冒虔敬）也是三件不同的事。",
+   "suggestion_zh": "把這條拆成「言行不符」與「口與心不符」兩條，或在 statement 內說明法家屬刑罰驗證（cannot_claim 已提但此處仍被計入），並把斯多亞、墨子一項降為 peripheral 或移出。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "position 的 require 立場來自 clm.srm.18.af（妻子在各境遇堅守對丈夫的忠貞），但 position_zh 與 scope 完全沒提，卻把此主張列入 claims；它是婚姻忠貞，與「言行一致」並不同義。position 的內容只涵蓋 sukhmani 兩筆。",
+   "suggestion_zh": "在 position 中如實說明含有婚姻忠貞一筆，或把 srm.18.af 移到 peripheral 並在 claims 之外註明；若不提，需從 claims 中移除。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "把 clm.avot.2.13.d 寫成「獨處也不作惡」，該主張原文字面是「不要在你自己面前是惡人」，主張自己註明「本主張讀作獨自、私下」，屬一種讀法；position 沒標讀法。另外 position 未涵蓋 clm.mt-deot.6.01.c（遠離惡俗、不得已獨居避世）與 clm.proverbs.25.21-28.d（義人不宜向惡人退讓，且為 contested 讀法）這兩筆立場相反的主張，internal_variation 也沒寫。",
+   "suggestion_zh": "在 position 中標明「獨處」是其中一種讀法；在 internal_variation 補寫：邁蒙尼德主張離開惡俗之地乃至隱居，箴言 25:26 主張不向惡人退讓（讀法有爭議）。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "「偽作另一種自我有罪」直接取自 clm.vidura.33.016-029.f，但該主張自己寫明「句法關係未能確定」，stance 標為 praise；position 以肯定語氣陳述，未保留不確定。",
+   "suggestion_zh": "position 補上「此句語法不明，僅暫作…」，或把它從 position 敘述中移除、只留 claims。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "position 說「重點在君臣驗證而非個人修養」，但所列 claims 之一 clm.hanfeizi.11.04.b（修士精潔自守）與 clm.hanfeizi.46.01.g（褒赴險殉誠、守節而死）是對個人操守的褒揚，position 沒有提及，也與「非個人修養」的說法矛盾；46.01.g 的語境是公善與利國耕戰。",
+   "suggestion_zh": "position 補寫這兩筆（並說明 46.01.g 以公善、耕戰之利為標準），或在 internal_variation 寫出韓非子內部有兩種用法：驗證臣下，與讚許殉節者。"
+  },
+  {
+   "where": "clusters[clu.self.integrity.10]",
+   "severity": "major",
+   "problem_zh": "「持戒者寧捨命也不犯戒（上座部）」混入不屬於該規範的主張：clm.srm.18.af（錫克教，妻子守忠貞）、clm.pli.mil5.4.8.a（阿摩羅拒絕通姦）、clm.pli-att.mn48.p05.c（那伽長老不受尼食）、clm.pli-att.mn6.p02.c（七種隨觀護戒）、clm.pli.an8.13.f（不隨他人放棄修學）、clm.pli.sn35.244.p02.b 等。它們多半標為 peripheral，但標題與 norm_zh 是「寧捨命不犯戒」，把錫克教放進「上座部」的群尤其不合。",
+   "suggestion_zh": "把 srm.18.af 與 mil5.4.8.a 移到 clu.26（忠貞），其餘與寧死無關者（mn48、mn6、an8.13.f、sn35.244、dn30）移到「堅持修學」或另立群；群 10 只留 core 的「不為活命違越學處」。"
+  },
+  {
+   "where": "clusters[clu.self.integrity.08]",
+   "severity": "minor",
+   "problem_zh": "標題限定「猶太教與基督教傳統」，卻收了 peripheral 的 clm.trent-cat.3.04.p05.c（應服從教會領袖，即使牧者品行惡劣）與 clm.1-john.02.01-06.b（守命是認識神的判準）。前者是服從，不涉及寧死不屈；後者是言行判準，與受迫害不相干。另外猶太教 Daniel 6 是禁令下照常禱告，並不都是「至死」。",
+   "suggestion_zh": "移出 trent-cat 與 1-john 兩筆，改歸入 clu.03/02 或另立「服從有缺陷的領袖」；群標題與 norm_zh 說明含有「面臨死亡威脅」與「禁令下違令」兩種強度。"
+  },
+  {
+   "where": "clusters[clu.self.integrity.14]",
+   "severity": "minor",
+   "problem_zh": "「不為任何利益行不義」混入多筆與此不符的 peripheral：clm.chuanxilu.2.149.b（不身體實踐是以身謗）、clm.liji.32.025.a（后稷欲行超過聲名）、clm.pli-att.dhp.22.06.a（無人知也不作惡，屬慎獨），也混了 clm.2-maccabees.06.24-31.a（不假裝改宗以求苟活，與群 08 重複）；core 中又把儒家「不受命作亂、不欺百姓」（不服從君命）與「縱得天下亦不為」放在同一群，兩者是不同規範。",
+   "suggestion_zh": "把拒絕服從君命作亂（liji 32.043、xunzi 07.03.h、xunzi 15.14.d、analects 11.23.b）與「不為得天下行不義」（孟子 2A.02、墨子 49.21、維杜羅）分成兩群，並把 peripheral 的不相關項移走。"
+  },
+  {
+   "where": "clusters[clu.self.integrity.26, 29, 30, 31]",
+   "severity": "minor",
+   "problem_zh": "這幾群所收的主張規範內容與「言行一致」距離遠，變成雜項群：26 是婚姻忠貞（僅兩筆，錫克教「妻子守忠貞」與上座部「阿摩羅拒絕通姦」要求不同、對象與內容也不同）；29 混了僧團取籌（kd14.10 a/b，屬僧團程序）、不與破戒者共住、自稱沙門者墮地獄、袈裟與外表等；30 是「對同梵行者公開私下皆行慈」（慈與同戒見，屬同修和合，與 self.integrity 的關聯是「人前人後一致」，標題沒說）；31 把奴僕真誠服事、論語「居處恭、執事敬」、陽明答羅欽順、朱注「遊必有方」放在同群。",
+   "suggestion_zh": "重新整理：29 拆出「僧團程序（取籌）」與「冒稱沙門者」；30 的標題加上「人前人後一致」，或標為 peripheral；31 把「居處恭執事敬」與「奴僕不只在人眼前服事」分開，將陽明答羅欽順與朱注遊必有方移到相關群或自成群並說明。"
+  },
+  {
+   "where": "clusters[clu.self.integrity.01, 07, 12]",
+   "severity": "minor",
+   "problem_zh": "三個大群各收 88、91、61 筆，跨傳統、跨情境，用同一個標題包住不同層次的規範：01 含「只說做得到的」「言而有信」「言行一致」的主張，07 含「窮通不改」、「見死不改」、「順逆不改」等（另有 23 筆 peripheral），12 含「不枉道事人」「出處以道」「離職合乎道」等。此外 07 與 08、10、11 幾乎重複（同樣的「死亡不屈」主張可能被多群收入）。",
+   "suggestion_zh": "可把 07 拆成「貧富威武」與「死亡不屈」，與群 08/10/11 有明確分工；01 可分成「言行一致」與「不輕諾」。"
+  },
+  {
+   "where": "conflicts[conf.self.integrity.follow-teaching-not-conduct]",
+   "severity": "major",
+   "problem_zh": "此衝突疑為虛構或錯型。《馬太福音》23:3 要人遵行法利賽人所教的、不效法其行為，並不否定「教師須實行所教」，同一章的其餘部分（23.27-28）正是斥責偽善；《十二使徒遺訓》與屈梭多模只說教師應先實行。兩者問題不同（教導內容的效力 vs 教師的資格），本身是 contextual/no_conflict，不是 intra_tradition 的矛盾。此外 claims 還放了上座部 clm.pli.snp2.3.a（只說不做的人不是朋友），內容是友誼而非教師資格；若 systems 含上座部，則「intra_tradition」型與內容矛盾。",
+   "suggestion_zh": "改 type 為 no_conflict 或 contextual（alternative_types 保留 interpretive），description 明說 Matthew 23 與 Didache、Chrysostom 兩者可並存；移除 snp2.3.a，或另列為上座部相近主張。resolution_zh 現說「基督宗教內部沒有明說調和」，但屈梭多模的註解本身就在論述二者並存，應重讀後再寫。"
+  },
+  {
+   "where": "conflicts[conf.self.integrity.leave-or-stay-in-bad-state]",
+   "severity": "minor",
+   "problem_zh": "type 標為 intra_tradition，但 claims 與 systems 同時含儒家（論語、荀子）與道家（莊子〈讓王〉），是跨傳統，並非同一傳統內部；description 又自承「情境不同就可能不衝突」（朱注自己已分危邦／亂邦、已仕／未仕），實質更像 contextual。",
+   "suggestion_zh": "type 改為 contextual，alternative_types 加 interpretive；若要保留儒家內部（守死 vs 潔身而去）與跨傳統（儒 vs 莊）兩層，建議分成兩筆。另有部分與 conf.self.integrity.clean-withdrawal-versus-engagement 重疊，宜合併或互相引用。"
+  },
+  {
+   "where": "conflicts[conf.self.integrity.speech-under-bad-government]",
+   "severity": "minor",
+   "problem_zh": "把上座部 clm.pli-att.mn108.b（阿難在婆羅門誤述佛陀時要糾正）與論語、荀子的「邦無道言孫」並列。阿難的情境是更正對方的錯誤陳述，並非政治危險下的言語；description 也承認「尚不清楚這兩類情境是否有重疊」，等於沒有真正的對立，卻列為衝突證據。",
+   "suggestion_zh": "把 mn108.b 移出，改為 related claim 或另述；衝突限於儒家內部（論語 14.04 言孫 vs 15.06 史魚如矢、荀子 13.03 vs 27.071），type 可用 intra_tradition。"
+  },
+  {
+   "where": "conflicts[conf.self.integrity.oath-versus-flexible-fidelity]",
+   "severity": "minor",
+   "problem_zh": "把朱熹對「不諒」的讀法（不擇是非而必於信）與瑪加伯「守法的神聖誓言」、上座部「不否認三寶」並列為衝突；description 自己說「兩者問的不是同一類承諾」。朱熹反對的是不分是非的「小信」，另兩者守的是信仰本身，沒有相同條件下的對立。同時 analects 15.36.a 本身是 contested（貞、諒含義讀法不一），不宜作衝突的一方。",
+   "suggestion_zh": "改為 no_conflict（或 translation_granularity／interpretive 並明說這是對「諒」的讀法問題），並寫明依朱熹讀法兩者可並存。"
+  },
+  {
+   "where": "conflicts[conf.self.integrity.pretend-to-survive]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual，但 description 與 conditions 都說「是否針對同一類行為仍需細看」，更像 interpretive 或 no_conflict。比較的是「行為上假裝改宗／吃祭肉」與「言語不說盡」，儒家主張根本沒有談假裝改宗，對立不成立。",
+   "suggestion_zh": "type 改為 no_conflict 或 interpretive；說明儒家主張並未涉及行為上的假裝，不可說成雙方對立。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉的衝突：（1）猶太教內部：邁蒙尼德 clm.mt-deot.6.01.c 要人離惡俗之地、甚至獨居避世，與箴言 clm.proverbs.25.21-28.d（義人不宜向惡人退讓，讀法 contested）及「潔身而去」的取向，是另一組「退避 vs 不退讓」；（2）墨家 clm.mozi.39.12.a 批評孔丘困時妄取、飽足時以偽飾自己，與儒家「窮通不改」的自我描述形成跨傳統評價差異，且 clm.mozi.46.13.a「離職合乎道，被視為狂亦無妨」與儒家「出處以義」的對照；（3）斯多亞 enchiridion.23.a（只需向自己顯得如此、不討好他人）與儒家名實相符群（clu.15）及孟子「不潔身以亂倫」的比較；（4）法家 hanfeizi.46.01.g 以殉節為公善之士，對照莊子〈讓王〉避去潔行，是「死守 vs 避世」的另一組。",
+   "suggestion_zh": "補寫 1 與 4（較有直接文本對立）；2、3 視其對立是否在相同條件下，標 interpretive 或 justification_only；並確認是否與現有的 clean-withdrawal 一筆合併。"
+  },
+  {
+   "where": "conflicts[conf.self.integrity.clean-withdrawal-versus-engagement]",
+   "severity": "minor",
+   "problem_zh": "type 為 interpretive、alternative 為 intra_tradition，實際是儒家內部（孟子 3B.10、3B.03、5A.07）與莊子（跨傳統）混合；且與 leave-or-stay 的主題重疊（潔身離去 vs 留任）。孟子 5A.07 的「歸潔其身」本是孟子轉述伊尹對伯夷等人的描述，不見得是孟子自己立場。",
+   "suggestion_zh": "拆為儒家內部一筆與儒家對莊子一筆，或與 leave-or-stay 合併；寫明 5A.07 是轉述。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條應有的限制：（1）不能把各傳統的「自我」「內外」視為同一（儒家的「慎獨／誠意」、基督宗教的「神前」、斯多亞的「主導部分」、上座部的戒與信是不同框架）；（2）不能用主張筆數（儒家 245、上座部 117）說明傳統對此概念重視程度，語料量受收錄選擇影響；（3）不能說各傳統都「譴責偽善」：道家、斯多亞、印度教多為褒揚（praise／recommend）而非譴責，錫克教／印度教語料很少；（4）不能把「受迫害至死」的猶太－基督宗教敘事與上座部「為活命不違學處」視為同一，前者的情境是外力強迫，後者是律制內的持守；（5）不能說伊斯蘭有「慎獨」主張（現列的 quran.011.r08.d 並非此義）。",
+   "suggestion_zh": "補上述各條；其中第（3）條要同時修改 summary_zh 的「幾乎所有傳統都譴責」一句，註明哪些傳統有明確的譴責主張。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「幾乎所有傳統都譴責『說而不行』與偽善」略強：道家（daojia）與斯多亞的主張都是 praise／recommend，印度教以 require／praise 為主，伊斯蘭也有 require；agreement 的第一條已列 12 個傳統但沒包含道家與印度教。此外「受迫害至死」寫作猶太－基督宗教敘事，但猶太教的 Daniel 3 與 6 並非死亡。",
+   "suggestion_zh": "改為「多數傳統有譴責或否定言行不符的主張，另有些傳統只以褒揚方式表達」；並區分猶太教的「患難中持守」與基督宗教的「受死」敘事。"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "concept": "generosity.poor",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構穩，多數看似相反的立場確實屬對象或情境差異，引文與主張 id 抽查正確。主要問題有五項：(1) 法家 37.04.b 明說『發倉賜貧窮是賞無功』，立場、cannot_claim 與兩筆法家衝突都沒有交代，並以整理者自創的『私人施惠 vs 公共備荒』區分消解，缺乏文本依據；(2) agreement『固定份額制度』把 didache（初熟之物給先知）與衛斯理班費（自願）當作基督教的固定濟貧份額，並不成立；(3) 大乘與猶太的『complementary』沒有正面證據；(4) anointing-vs-giving 是整理者組合出的衝突，Mark 14 本身並不反對濟貧；(5) 漏列受助者資格與施予限度這兩個跨傳統分歧。其餘為 cluster 混放（05、06、02、04）、數筆內部細則被列為衝突而應標 no_conflict、部分立場的理由或範圍寫得過寬（印度、墨家、上座部）與少數評價性措辭。",
+ "issues": [
+  {
+   "where": "comparison.positions[legalism] + cannot_claim[2] + comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "法家立場與 cannot_claim 把韓非子寫成「反對無功之賞，但肯定徵賦實倉救饑」，卻沒交代 clm.hanfeizi.37.04.b 明說「發囷倉而賜貧窮者，是賞無功也」、「此亂之本」，即直接把開倉賑貧窮列為應反對的無功之賞。50.11.c 只談「徵賦充實倉庫以救饑備軍」，與 37.04.b 的「發倉賜貧」並非同一件事，不能用前者抵銷後者。另外 37.04.b 的發言者是〈難二〉「或曰」論者，語料標示為論辯中的一方，不一定是韓非本人立場。",
+   "suggestion_zh": "立場中補寫 37.04.b 的內容與發言者身分（難二論者）；cannot_claim 改為「不能說韓非子（或《韓非子》各發言者）一致反對救濟：50.11.c 肯定徵賦實倉，但 37.04.b 把發倉賑貧明列為賞無功」，並避免用「仍被肯定」概括。"
+  },
+  {
+   "where": "conflicts[conf.generosity.poor.hanfei-internal-famine]",
+   "severity": "major",
+   "problem_zh": "此衝突只引 50.03.a 與 50.11.c，並提出「私人施惠 vs 公共備荒」的區分來消解。但 37.04.b 反對的正是君主發倉（公共）賑貧，這個區分被該主張反駁；50.03.a 的條件也明載「貧者無饑病禍罪」，本身不涉及饑荒。整理者的讀法缺乏語料支持且遺漏最關鍵的主張。",
+   "suggestion_zh": "把 37.04.b 加入 claims；resolution 改為「語料中 37.04.b 與 50.11.c 並陳，是否同屬一個立場無法確定（難二論者 vs 他篇）」；status 維持 contested，並註明整理者的區分沒有文本依據。"
+  },
+  {
+   "where": "conflicts[conf.generosity.poor.hanfei-vs-mencius]",
+   "severity": "minor",
+   "problem_zh": "claims 沒有包含 37.04.b，而它才是與孟子 1B.12（凶年倉廩實而不恤民）在同一條件（君主、饑荒/凶年、開倉）下最直接相對的主張；resolution 說「在饑荒賑災上未必相反」並不穩。類型標 contextual、alternative 為 logical，但在『凶年是否開倉賑民』這點上，對象（君主）與條件（民困時）其實重疊。",
+   "suggestion_zh": "加入 37.04.b 與 clm.mozi.37.02.d（若要擴充）；重新評估 type（至少把 logical 與 contextual 並列為候選，並說明只在「發倉賑貧」這一點上重疊），resolution 不應預設兩者不相反。"
+  },
+  {
+   "where": "comparison.agreements[3]（固定份額制度）",
+   "severity": "major",
+   "problem_zh": "陳述「猶太、伊斯蘭、基督教都有固定份額的制度（貧民什一、天課、初熟之物與自願濟貧款）」與引用主張不符：clm.didache.13.b 的初熟之物是給先知，主張文字沒有提到窮人；clm.wesley-gr.03.b 是班員『自願』捐給窮人的款項，不是固定份額。基督教語料中沒有與貧民什一、天課同型的規定份額，這項「相同」把基督教硬併入而掩蓋差異；cluster 02 也同樣把這兩條放進「規定份額」群。",
+   "suggestion_zh": "把 agreement 縮為猶太與伊斯蘭（貧民什一、天課、戰利品五分之一、祭肉），基督教改寫進 differences 或 cannot_claim（「語料未收基督教的固定份額濟貧制度；Didache 初熟之物是給先知、衛斯理班費是自願」）；cluster 02 把 didache.13.b 移出，wesley-gr.03.b 改為 variant。"
+  },
+  {
+   "where": "comparison.agreements[5]（大乘與猶太，kind=complementary）",
+   "severity": "major",
+   "problem_zh": "標為 complementary 但沒有任何正面證據顯示兩者可互補。《優婆塞戒經》「財少先貧窮後福田」是在『貧窮 vs 福田（功德對象）』之間排序；邁蒙尼德「親屬、家中、本城優先」是在窮人之間按親近度排序。兩者排序軸不同，這個語料並未顯示它們彼此補足，也未顯示衝突，只能說『都處理資源有限時的次序』。",
+   "suggestion_zh": "把 kind 改為 overlapping（或 same_question_different_answer），statement 改為「兩者都處理資源有限時的次序，但排序標準不同（需求/功德對象 vs 親近度），語料未顯示它們相互補充」。"
+  },
+  {
+   "where": "conflicts[conf.generosity.poor.anointing-vs-giving]",
+   "severity": "major",
+   "problem_zh": "這是整理者組合出來的衝突，語料中沒有人把 Mark 14 與 Luke 18 對立。Mark 14 的主張本身（clm.mark.14.03-09.a）含「你們什麼時候願意，都可以向他們行善」，不否定濟貧；其 stance 為 permit:generosity.poor，並非反對或限制。描述中的『衝突』只是同一傳統兩個場合的不同行為，且 conditions_zh 自己也說『沒有直接要求相反行為』。把它標為 contested 的衝突會誤導讀者。",
+   "suggestion_zh": "刪除此衝突，或改為 type=no_conflict / status=settled 並說明『不構成衝突，只是分別處理不同情境』；同時把 Mark 14 從 cluster 05（限度與優先次序）移出，或標為 peripheral。"
+  },
+  {
+   "where": "conflicts[conf.generosity.poor.all-vs-poor-first]",
+   "severity": "minor",
+   "problem_zh": "實際文本方向並不對立：Pali 注釋（snp1.7.p06.a）是曼荼弊童子只施婆羅門、排除貧苦者，大士勸他『應布施給一切人』，其重點恰好是『把貧者也納入』，與《優婆塞戒經》財少先貧窮的次序相容。此外兩者分屬上座部與大乘，兩個文本層次（注釋故事 vs 戒經）差距大，整理成『衝突』沒有正面證據。",
+   "suggestion_zh": "改 type 為 no_conflict（或 justification_only/contextual 並 status=settled），description 補寫 snp1.7 的情境（針對只施婆羅門、排除貧者），並修正 conditions_zh「談施予的普及性」。"
+  },
+  {
+   "where": "conflicts[hungry-vs-naked-vetting, poor-tithe-vs-ransom, gentile-poor-vs-kin-priority]",
+   "severity": "minor",
+   "problem_zh": "三筆的 resolution 都自述『同一章內已自行處理，沒有矛盾』或『不互相否定』，但 type 為 contextual、status 為 contested（或 settled），列入 conflicts 會讓讀者以為存在張力。它們是邁蒙尼德內部的細則區分，而非真正衝突。",
+   "suggestion_zh": "改 type 為 no_conflict，status 一律 settled；或移到 differences 內作為『同一傳統內部的分層規則』。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "『對貧乏求施者依學識與資格給予』把 Manu 11.001-010（clm.manu.11.001-010.a）泛化：該主張的受施者是『貧乏的婆羅門』求施者，屬供養宗教人士（generosity.supporting_religious）而非一般窮人。reasons_zh 欄寫『依對象的家屬、學識與品行判斷』是施予的標準，不是理由。Manu 08.410 要求婆羅門扶養困乏的剎帝利與吠舍（含種姓職分條件）未被寫進立場。",
+   "suggestion_zh": "scope_zh 明寫『多為對婆羅門受施者；一般窮人的語料有限』；reasons_zh 改為語料實際給出的理由（國王職責、婆羅門的憐憫與各自本業），並補 08.410。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『兼愛與利天下人』，但所列 claims 的 justification 是 divine_command（鬼神要求分財於貧，49.14.b）與 self_interest（士君子欲得富貴，10.05.b）、類比（49.14.c）；沒有主張明說以兼愛為理由。differences 的 reasons 項也完全沒提墨家。",
+   "suggestion_zh": "reasons_zh 改依 claims 所載（鬼神要求、為賢得富貴的利益考量），『兼愛』若要保留需附有主張證據，否則刪除；在 differences.reasons 補上墨家。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫『在家眾（長者、商人）與國王』，但 iti75.a 是佛陀對比丘說的；stances 含 require 但主要只有轉輪王經一條（對國王），其餘為 praise/recommend，position_zh 的『善行』寫法未說明大多是注釋與敘事，強度與上座部經典本身不同。",
+   "suggestion_zh": "scope 補『亦對比丘說』；明寫 require 僅見於轉輪王經對王者的教導，其餘為稱許；cannot_claim 加『上座部語料多為注釋與本生，不能視為與經文同層級』。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "『佛教與道教多為稱許』與語料不全相符：轉輪王經（dn26.p02.c）為 require，《梵網經》把慳吝不施、辱罵求乞者列為違戒（fanwang.major08.a，位於戒條），猶太也有 praise。強度二分法掩蓋同一傳統內的差異。",
+   "suggestion_zh": "改為『各傳統內部強度不一：猶太有消極誡命，阿奎那分義務與勸諭，梵網經列為戒條，功過格以計功方式勸勉』並逐一引用。"
+  },
+  {
+   "where": "comparison.agreements[2]（暗中施予）與 conflict secret-giving",
+   "severity": "minor",
+   "problem_zh": "agreement 標 same_norm，但主張顯示理由不同：古蘭 2:271 的暗施更好、並消除惡行（rank，帶後果），邁蒙尼德是『為誡命本身』（virtue_character）與聖殿秘密室的先例。conflict 的 description 自己也承認理由未必相同，兩處不一致。邁蒙尼德的排序是『次高層』，並非如古蘭那樣是公開 vs 暗中的二選一比較。",
+   "suggestion_zh": "kind 改 same_norm_different_reasons；內文說明排序基準不同（邁蒙尼德：雙方匿名的層次；古蘭：公開 vs 隱藏）。"
+  },
+  {
+   "where": "comparison.agreements[1]（統治者或社群的責任）",
+   "severity": "minor",
+   "problem_zh": "statement 把儒家、印度法典、猶太與轉輪王經併為『統治者或社群的責任』，但 systems 欄還列入 mohism 而文字沒提；且責任主體不同：國王（儒、印、轉輪王）、社群法院與基金（猶太）。kind=overlapping 尚可，但該標出主體差異。",
+   "suggestion_zh": "statement 把責任主體分開寫（君王 vs 社群機構），systems 與文字一致（補墨家或刪除）。"
+  },
+  {
+   "where": "comparison.agreements[0]（幾乎所有傳統要求或稱許給予）",
+   "severity": "minor",
+   "problem_zh": "kind=same_norm_different_reasons 把 require、recommend、praise 混成一條，且列入的九個傳統強度與受助者範圍差異很大（猶太為消極誡命，道教為功過格計分，印度依資格）。『把不給者視為失責』對儒家（積而能散）、道教（計過）可成立，但對印度、墨家（只說應分財）、上座部多數主張並無明說失責。",
+   "suggestion_zh": "statement 改為『要求或稱許給予』，去掉『視為失責』或限縮到有 condemn/計過/違戒主張的傳統（猶太、伊斯蘭、基督教、大乘梵網、道教功過格、儒家孟子）。"
+  },
+  {
+   "where": "clusters[clu.generosity.poor.05]",
+   "severity": "minor",
+   "problem_zh": "『限度與優先次序』群混放不同規範：施予額上限（阿奎那、五分之一）、補足欠缺而非使人富裕（猶太 07.03.a、aquinas 32.a10）、身分順位（祭司、利未人優先、學識優先，08.17-18）、性別順位、資助孤兒的免責（exempt）、對富人的豁免，甚至混入 clm.mark.14.03-09.a（膏抹耶穌，與限度無關）、aquinas q104.a03.d、q077.a04.c（經商利潤）。polarity=mixed 掩蓋這些是不同的規範。",
+   "suggestion_zh": "拆為至少三群：(a) 施予量的上限與補足欠缺，(b) 受助者的優先序（親屬、本城、贖俘、婦女、身分學識），(c) 對施予者／孤兒等的豁免；Mark 14 與 q104、q077 移出。"
+  },
+  {
+   "where": "clusters[clu.generosity.poor.06]",
+   "severity": "minor",
+   "problem_zh": "fit 標 core 的成員包含 2 Corinthians 8（以有餘補不足達均平，並明說目的不是使自己受壓，與『全捨』方向並不同）、Chrysostom h021.p02.b（約伯如代管財物）、h021.p05.i（連施捨最低要求都做不到）、Mahayana youposai.07.x（願施自己身體給飢者，是捨身而非捨財）。『全捨』與『共有財物』也是兩個不同規範。",
+   "suggestion_zh": "2 Cor 8、h021.p05.i、約伯移出或標 peripheral；youposai.07.x 改標 variant 並註明是捨身；把『全捨以從基督』與『共有財物（使徒行傳）』拆開。"
+  },
+  {
+   "where": "clusters[clu.generosity.poor.02]",
+   "severity": "minor",
+   "problem_zh": "『規定份額』群混合：天課（常規固定份額）、戰利品五分之一與 fay 的分配、遺產分配時給貧者、祭肉分給窮人、猶太貧民什一與田角，以及基督教的 didache 初熟之物（給先知）與衛斯理班費（自願）。這些的義務強度、歸屬單位與是否專屬窮人皆不同；quran.009.r08.a 的 permit 是列舉八類受領人，並非專為窮人。",
+   "suggestion_zh": "保留猶太貧民什一、天課；把戰利品/遺產/祭肉分配另成群或標 variant；didache.13.b、wesley-gr.03.b 移出。"
+  },
+  {
+   "where": "clusters[clu.generosity.poor.04]",
+   "severity": "minor",
+   "problem_zh": "『勸勉與讚許並有相應回報』把基督教的神報、佛教功德、道教計功、儒家稱許、墨家歸入一個群；群標籤的『相應回報』對儒家與墨家的部分成員並不成立（無回報主張），福報的種類（神的報償、功德、功分）不同卻合為一群。",
+   "suggestion_zh": "拆為『純粹稱許』與『附回報的勸勉』，回報另依類型（神賞、功德、計功）標註於 note_zh。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "internal_variation_zh 只列施予層次、親屬與本城優先、贖俘，但 07.x/08.17-18 的身分順位（祭司、利未人優先，無知識的大祭司不及有學識的 mamzer）、婦女與孤女優先、對孤兒不攤派、『富人不理會』等豁免都是語料中很獨特的內容，未被提及；『社群正義』一詞（differences.reasons）也沒有對應主張。",
+   "suggestion_zh": "internal_variation_zh 補上身分／學識順位與豁免；differences.reasons 改依 07.02.a 等實際理由寫。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項必要的限制：(1) 儒家與道家的許多主張來自朱熹、程子、河上公等後世注，並非經文本身（只在 notes 提到一次，未入 cannot_claim）；(2) 伊斯蘭 cluster 02 中的天課受領人包含非窮人（經辦者、聯絡其心者、債務人、旅人），不能把 zakat 全等同濟貧；(3) 猶太、基督教以『窮人』指的對象不同（猶太含異教窮人，基督教 Matt 25 的『最小的弟兄』在本讀法下指門徒）。",
+   "suggestion_zh": "補寫上述三項；現有的『受助者資格不同』可保留但應具體化。"
+  },
+  {
+   "where": "comparison.summary_zh（non-neutral 措辭）",
+   "severity": "minor",
+   "problem_zh": "『高度一致』、猶太『最詳盡的一組』、法家『與前述傳統相反』屬帶評價或過強的概括：十一個傳統『要求或稱許給予』是看 stance 標記，但道教、錫克、道家都只有少量主張或僅限後世注，一致程度不宜用『高度』；而『最詳盡』受語料收錄單位影響（summary 自己已承認筆數不代表重視）；『相反』把法家定為整體對立，與 cannot_claim 的限定也不一致。",
+   "suggestion_zh": "改為『多數收有此概念的傳統給予肯定』；猶太寫『法條細則最多』；法家改為『反對以仁義賞賜無功者，並把發倉賑貧歸為此類（37.04.b）；另有主張肯定徵賦實倉』。"
+  },
+  {
+   "where": "missed conflicts（comparison 之外）",
+   "severity": "minor",
+   "problem_zh": "differences 的 assumptions 已提到受助者資格不同（印度依學識與資格、猶太納入異教窮人、基督教限門徒、佛教『施一切人』），但沒有任何一筆 conflict 處理這個真正的歧見：Manu 11.001（依學識差等）、Mishneh Torah 08.17-18（身分與學識順位）與 Pali 注釋『布施給一切人』、Mishneh Torah 07.07.a（含異教窮人）在『誰有資格受助』上的做法不同，且對象與條件相同（皆為一般施予者面對求助者）。另外 Luke 18／Mark 10 的全捨與猶太 07.05.b、07.03.a 的上限（五分之一、補足欠缺）、阿奎那的餘裕限度，也是跨傳統的限度分歧，只在 differences 提及而未入 conflicts（目前只有基督教內部的 sell-all-vs-surplus）。",
+   "suggestion_zh": "新增跨傳統 conflict：(1) 受助者資格（依學識／種姓 vs 一切人 vs 僅信徒），type 應為 contextual 或 interpretive，視對象範圍；(2) 施予限度（全捨 vs 補足欠缺且上限五分之一），type=contextual，並註明各自對象（被邀請者 vs 一般義務人）。"
+  }
+ ]
+}

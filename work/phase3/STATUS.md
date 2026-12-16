@@ -236,6 +236,9 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   life.killing_humans 1,179, life.killing_animals 647, family.filial_piety 924. The stale 12/10 pilot analyses were moved to
   runs/phase3/analysis/pilot-2026-12-10/.
 - Per-concept analysis rerun on the final data (Sonnet analyse + Sonnet check + Sonnet revision, `analyze.js` with
-  model/checkModel "sonnet"): the five pilot concepts plus property.theft and speech.deception, 0 failures, all pass
-  check-concept; `merge_analysis.py`: 209 clusters, 7 comparisons, 103 typed conflicts, 0 problems. ≈ 2 % of the 5-hour
+  model/checkModel "sonnet"): the five pilot concepts plus property.theft, speech.deception, self.integrity,
+  generosity.poor, relationships.enemies, generosity.helping — 11 concepts, 0 failures, all pass check-concept. ≈ 2 % of the 5-hour
   window per concept on 5x (≈ 15–20 min each).
+  `merge_analysis.py`: clusters 329, comparisons 11, conflicts 159, terms 0, term comparisons 0, burden 0, topics 0; problems 0; check errors 0
+- Window ended the run at 5h 91 % / weekly 27 % (12:15). Next: the remaining 226 concepts (largest first need care —
+  worship.devotion 2,695, self.diligence 2,307 claims may be too large for one analysis agent), then topics/terms/overviews.

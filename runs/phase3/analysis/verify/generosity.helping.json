@@ -1,0 +1,121 @@
+{
+ "concept": "generosity.helping",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整：448 筆主張都已歸群，引用的主張 id 皆存在，13 個傳統都有 position，多數衝突用語審慎。主要問題有六：(1) 群 14、15 把立場相反或無關的主張（稱許助人、救助罪人、律藏師徒規則）併入限制類群；(2) 威敏斯特 Q117 原文有憐憫之工的除外，分析卻說『未明言』，因而建出安息日衝突；(3) 道家 position 與計功衝突以『不居功』立論，語料中只有『不積、不損己』，且漏掉郭象注的 discourage 立場；(4) 耆那信徒不供助異說者的主張（1.07.02.d）被忽略，致 cannot_claim 有誤；(5) dharma-aid 衝突標 justification_only 不合定義，judaism-help-wicked 是人為配對；(6) 漏掉猶太『不救誘惑者』、孟子『閉戶可也』與各傳統『有能力即須救』之間的跨傳統情境對照。其餘為 agreement kind、群內異質與 cannot_claim 不足的次要問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.generosity.helping.15]",
+   "severity": "major",
+   "problem_zh": "群標「出家者不介入世俗救援與勞務」，但成員混了三種不同的東西：耆那《阿迦蘭伽經》船上五條禁止答應請求（prohibit）；上座部律藏 kd18.12.p06.l（未問老師不替人作雜務，屬師徒關係規範）；以及 mn31.p01.e、mn128.p02.g，這兩筆立場是 praise:generosity.helping，內容是用手勢請人合力搬水瓶，是稱許協助而非限制。把稱許助人的主張放進「不介入」群，與群的規範相反。",
+   "suggestion_zh": "把 mn31／mn128 移到「僧團互助」群（clu.09），律藏 kd18.12 單獨標為師徒雜務規則或列為 peripheral；本群只留耆那船上禁止，並把標題改為「耆那僧人不答應船上的操作請求」，避免暗示上座部也有同樣的限制。"
+  },
+  {
+   "where": "clusters[clu.generosity.helping.14]",
+   "severity": "major",
+   "problem_zh": "群標「不助惡人、異說者或其惡行」，但 14 筆中有多筆並非限制助人：manu.11.075-089.f（為保護婆羅門財物抗爭可除罪，praise）、yogasutra.2.15.c（助人積法，助害積非法）、aquinas q032.a02.l（勸誡罪人使其離罪是憐憫的行為，praise）、aquinas q031.a02.b／q032.a09.b（救助罪人以維持本性，require／permit）。同時，猶太的『不救誘惑者／血債者／被擄者』、耆那的『不供助異說者』、便西拉『勿助罪人』也是對象與理由不同的規範，被合成一群。",
+   "suggestion_zh": "拆為：(a) 不助罪人／惡人／誘惑者（猶太、便西拉、阿奎那 q031.a02.c）；(b) 僧俗不供助異說者（耆那 1.07.01.a、1.07.02.d）；(c) 救助罪人但限於維持本性（阿奎那 b 類，屬 variant）。manu.11.075、yogasutra.2.15.c、aquinas q032.a02.l 移到他群或標 peripheral。"
+  },
+  {
+   "where": "conflicts[conf.generosity.helping.sabbath-rest-vs-doing-good]",
+   "severity": "major",
+   "problem_zh": "衝突說『威敏斯特此段未明言行善是否屬被停止的世俗職務，依所收段落無法判斷』。但 clm.westminster-lc.Q117.a 的 exceptions 欄已有原文「except so much of it as is to be taken up in works of necessity and mercy」（必需與憐憫的工作除外），且該主張的 generosity.helping 立場標為 exempt，sc.Q060 為 permit。分析對所收主張的陳述不符，並且因此把一個語料已有答案的問題當成待讀法的衝突。",
+   "suggestion_zh": "改寫 conditions／resolution：威敏斯特原文自帶憐憫之工的除外（雖然主張註明除外語位置是依文意推得），與馬太福音許可行善方向一致；類型改為 no_conflict（或 contextual，若要保留除外範圍的不確定），並引用 exceptions 的 quote 作為證據。"
+  },
+  {
+   "where": "comparison.positions[daojia] 及 clusters[clu.generosity.helping.18] 及 conflicts[conf.generosity.helping.merit-counting-vs-nonattachment]",
+   "severity": "major",
+   "problem_zh": "position_zh 寫『助人應出於自然而不居功』、reasons_zh 寫『不積、為人而己愈有』，且 conflict 與 cluster 18 以『不居功、不求功』為道家立場。所收主張中沒有『不居功』：daodejing.81.d 是『聖人不積，為人己愈有』，其 known_issues 明說『積』的對象未明說，不逕改成不積財或回報；zhuangzi.21.10.f 是『與人而不損於己』；daodejing.27.a 是『善救人而無棄人』。『不積』不等於『不居功／不計功』，此衝突的一方（反對計功）在證據中沒有。另外 zhuangzi.17.04.d（郭象注）立場是 discourage，位置敘述沒有交代；daodejing.27.a（不棄人）也沒有出現在 position。",
+   "suggestion_zh": "position 改為依主張原文：聖人救人而不棄人（27.a）、不積而為人與人（81.d）、為人而不損己（21.10.f）、對急難要即時可用的援助（26.02.a）；並單列郭象注『勿忘自為之功』為不同讀法。merit-counting 衝突改為 justification_only 或 no_conflict，說明《道德經》語料並無反對計功的句子；cluster 18 標題改為『不積而為人』。"
+  },
+  {
+   "where": "conflicts[conf.generosity.helping.jain-heretic-vs-enemy-aid] 及 cannot_claim[1] 及 positions[jainism]",
+   "severity": "major",
+   "problem_zh": "衝突的 conditions 說『耆那文本的受話者是僧眾』，cannot_claim 說『不能把耆那僧人的戒律當作一般耆那信徒的助人規範』。但語料另有 clm.acaranga.1.07.02.d『信徒不供助異說者』（pop=adherents，prohibit），在 cluster 14 內，即在家信徒也有同樣禁止。分析忽略它，使 cannot_claim 對這一點是錯的，也讓衝突的『僧眾 vs 信徒』區分不成立。jainism position 的 scope 寫『僧人與信徒』，卻只說僧人不協助操船、不供助異說者。",
+   "suggestion_zh": "在衝突與 position 中同時引 1.07.01.a（renunciants）與 1.07.02.d（adherents）；cannot_claim 改為『不能把耆那僧人操船相關的戒律（acaranga.2.03）當作一般信徒的規範；但不供助異說者在僧與信徒的主張中都有』。"
+  },
+  {
+   "where": "conflicts[conf.generosity.helping.dharma-aid-vs-material-aid]",
+   "severity": "major",
+   "problem_zh": "type 標為 justification_only，但 justification_only 的定義是『要求相近、理由不同』。此條三筆主張沒有要求相近：兩筆是 rank 法扶助／靈性施捨高於物質，一筆是濟貧內部使人自立最高，conditions_zh 也自承『三者沒有直接衝突、對象不同』。分類與內容不一致。（另：mt-matnot-aniyim.10.07.a 對象是『陷入窮困的以色列人』，而 an2.141 的對象是比丘，兩者被當作同一個問題比較。）",
+   "suggestion_zh": "改為 no_conflict 或 contextual，並註明排序的軸不同（法／物質 vs 濟貧方式的層次），受話者也不同（比丘、一般人、以色列同胞）。"
+  },
+  {
+   "where": "conflicts[conf.generosity.helping.judaism-help-wicked]",
+   "severity": "major",
+   "problem_zh": "三筆主張並不構成衝突：mt-deot.7.07.a 是不可因對方曾拒借而報復（對象是有個人恩怨的人）；2 Chronicles 19 是責備君王幫助惡人；Proverbs 28.17 是不要扶持背負血債的逃亡者。前者談的是個人恩怨，後兩者談的是對象為惡，三者回答的是不同問題；標題『不報復不助己者與幫助惡人受責』把它們說成互相拉扯，其實是分析者自己建出的對照。此外 2 Chronicles 的對象是 rulers，Proverbs 的 pop 是 all_people，也沒有處理。",
+   "suggestion_zh": "改為 no_conflict，並明寫『有怨』與『為惡』是兩個範疇、經文沒有交鋒；或把 mt-deot 移到敵人／有怨群的說明，不再與惡人限制配對。"
+  },
+  {
+   "where": "conflicts[]（漏列）",
+   "severity": "major",
+   "problem_zh": "漏了幾組實質的跨傳統張力：(1) 猶太 sefer-hamitzvot.neg019.a（不得救助處於死亡危險的誘惑者，prohibit）與 gautama.21.12-22.f、luke.10.29-37.a、chrys-mt.h015.p16.b 等『有能力就必須救』的要求，在『看見對方處於死亡危險』條件下對象身分不同（誘惑者 vs 一般人／敵人），是 contextual 而非 intra_tradition；目前只有猶太內部一條。(2) 孟子 4B.29.e（鄉鄰相鬥閉戶可也）與 gautama.21.12-22.f（有能力不救者負同罪）、chrys 的介入要求，是跨傳統的對象／關係分別，現有衝突只在孟子內部比較。(3) aquinas q026.a05.b（不必冒身體危險）與 gautama.21.12-22.f（有能力使弱者脫困而不救者負罪）也未比較。",
+   "suggestion_zh": "新增 contextual／interpretive 衝突各一條，並標明比較的條件（對象關係、是否有能力、是否冒險）。"
+  },
+  {
+   "where": "comparison.agreements[1]（敵人也應援助）",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但三筆的規範與強度不同：romans.12 是 recommend（飲食需要）、exodus.23 是 require（幫忙卸下恨己者驢上的重擔，主題是牲畜）、vidura.33.055-061.j 是 praise（救敵脫困勝過三事，pop=all_people）；也沒有各自的理由說明，無法稱為『理由不同』。",
+   "suggestion_zh": "改為 overlapping；statement 註明強度為建議／命令／稱許，且猶太例子是替恨己者的牲畜卸重。"
+  },
+  {
+   "where": "comparison.agreements[3]（靈性助益較高）",
+   "severity": "minor",
+   "problem_zh": "標 same_norm_different_reasons，但 an2.141-150.i 沒有給理由，且對象是比丘（說法對象），aquinas q032.a03.a 是對一般人；沒有證據兩者理由不同，也沒有說明對象差異。",
+   "suggestion_zh": "改為 overlapping，並註明對象與理由皆未在所收主張中說明。"
+  },
+  {
+   "where": "comparison.agreements[0]（見到遇難者應救）",
+   "severity": "minor",
+   "problem_zh": "systems 含儒家，但所引孟子 4B.29.d 是同室相鬥『被髮纓冠往救可也』（recommend／exempt 禮），其緊鄰的 4B.29.e 又說鄉鄰相鬥閉戶可也，並非一般的救急義務。psalms.082 的對象是審判者，youposai.19.p10.t 是救藏怖者善喻捕者。對象與強度都不同，歸為 overlapping 過寬。",
+   "suggestion_zh": "把孟子改為 variant 並附 4B.29.e；差異中補列受話者（審判者、有能力者、在家菩薩、同室之人）。"
+  },
+  {
+   "where": "comparison.differences[0]（scope）",
+   "severity": "minor",
+   "problem_zh": "把伊斯蘭 riyad.027.p02.d 列為『限於同信者』，但伊斯蘭 position 與 riyad.131.j 都說也援助受壓迫者（all），與此處矛盾；耆那 1.07.02.e 是『供助同信者』的要求，真正排除他者的是 1.07.01.a／02.d，而非 02.e。",
+   "suggestion_zh": "改為『耆那有明文不供助異說者；伊斯蘭有兄弟之責但同時有援助受壓迫者一般要求』，不要歸為限於同信者。"
+  },
+  {
+   "where": "conflicts[conf.generosity.helping.mencius-household-vs-neighbor]",
+   "severity": "minor",
+   "problem_zh": "type 標 intra_tradition，但 conditions_zh 自己說『同一段文本已自行劃分，並非同一對象的相反要求』，實質是 contextual。另外 4B.29.e 的 known_issues 記有朱注以此喻顏子的讀法，分析沒有保留這個不確定。",
+   "suggestion_zh": "type 改為 contextual；於 for_person 或 resolution 註記朱注的比喻讀法。"
+  },
+  {
+   "where": "conflicts[conf.generosity.helping.partiality-vs-universal]",
+   "severity": "minor",
+   "problem_zh": "一方 mozi.16.03.b 只說『以兼為準則』，沒有談助人先後；description 又引了不在 claims 的衛斯理。這是分析者把兼愛讀成『不容差等』，conditions_zh 已承認，但仍列為 contested 衝突。",
+   "suggestion_zh": "降為 interpretive 且 status 不要 contested，或改以 wesley-gr.05.a 與 aquinas q026.a06.c 配對，並把 Mozi 作為需讀法才相關的備註。"
+  },
+  {
+   "where": "clusters[clu.generosity.helping.13]",
+   "severity": "minor",
+   "problem_zh": "把『依關係親疏分先後』（aquinas q026.a06.c）與『不必四處尋找需要者』（aquinas q033.a02.g）放在同一群，是兩種不同規範：一個談對象的優先次序，一個談義務是否包含主動尋找。",
+   "suggestion_zh": "拆成『施惠依親疏、能力分先後』與『義務起於遇見，不須四處尋覓』兩群。"
+  },
+  {
+   "where": "clusters[clu.generosity.helping.05, 09, 03]",
+   "severity": "minor",
+   "problem_zh": "clu.05（同信者互助 67 筆）與 clu.09（僧團互助 50 筆）、clu.03（弱勢扶助 67 筆）成員高度重疊且各含多種對象（兄弟、同修、教團成員、被壓迫者），未能一眼看出誰是核心。",
+   "suggestion_zh": "clu.05 可依『信士兄弟之責』與『教團內互助』分，並檢查 clu.09 與 clu.05 的重複，必要時只保留其一核心。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position 的 scope 寫『在家眾與出家眾』，但摘要以利行、助朋友、辦同修事務為主，而『助同修』類（an10.17.f、mn31、mn128）全是 bhikkhus。律藏 kd18.12 的禁止（prohibit）也未交代。在家眾部分（dn31 對朋友五事、利行四攝事）與比丘部分的區別沒有寫在 internal_variation。",
+   "suggestion_zh": "在 internal_variation_zh 分列：在家（dn31 朋友五事、an8.24 利行）與出家（同梵行互助、律藏的限制）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項該有的限定：(1) 主張筆數懸殊（基督教 129 筆、立法家 1 筆、錫克 2 筆），不能由筆數推斷傳統重視程度，也不能由單一筆推傳統立場；(2) 不能把孟子『閉戶可也』當作儒家一般可不救鄰人；(3) 不能把阿奎那『不必冒身體危險』當作全基督教或不認可犧牲；(4) 不能說各傳統都有『不助惡人』的限制。",
+   "suggestion_zh": "補入以上幾項。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『共同點是要求或稱許救急、扶持弱者』對道家並不完全成立：zhuangzi.17.04.d 立場是 discourage。另 summary 說『多數看似相反的要求是適用對象或身分不同』，但本概念的衝突實際上大多是 intra_tradition 或解讀問題，與此說法不盡相符。",
+   "suggestion_zh": "改寫為『多數傳統稱許或要求救急；道家語料有一筆勸阻的立場；衝突多半在傳統內部或讀法』。"
+  }
+ ]
+}
