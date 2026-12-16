@@ -218,3 +218,20 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   data/claim-shards/<n>.json.gz (FNV-1a of the id, same function in assets/app3.js `WMC.claimShard`), shown by
   claim.html?id=… (assets/claim-loader.js, DecompressionStream). Site 1.2 GB → ≈ 0.4 GB. `.github/workflows/pages.yml`
   builds from the repository and deploys (fails above 950 MB). The local site keeps one file per claim.
+
+## 2026-12-16 Claude burn on Max 5x (Sonnet), rounds 2–3 and concept tags complete
+
+- The user is on Max 5x now. 01:12: seven workflows of Fable agents (~70 at once) took the 5-hour window from 3 % to 100 % in
+  about a minute (weekly 0 → 15 %); nearly every agent died on "You've hit your 5-hour limit". Kept what finished (round 3:
+  38 batches; round 2: 6; retag: 26 valid proposal files), restored the interrupted batches from their `.r2.json` / `.pretag.json`.
+  From now on burns use Sonnet in measured waves (`usage_guard` reads `five_hour`; scratchpad guard5.sh stops at a 5h limit).
+- 10:49–11:05, Sonnet, one 5-hour window (1 → 68 %, weekly 15 → 24 %): round 2 finished (last 12 batches; the second
+  review round now covers every batch), round 3 finished (183 batches; xrevise3_todo.json empty), concept-tag pass finished
+  (`workflows/retag.js`, the Claude counterpart of `codex/retag_one.sh`; 108 batches; retag_todo.json empty). 0 failures.
+  Rough 5h-window cost on 5x: Sonnet retag ≈ 0.1 %, Sonnet round-3 revision ≈ 0.25–0.4 % per batch; 5h 100 % ≈ 13 % weekly.
+- Round 2 rebuilds `<b>.json` from `<b>.r1.json`, which dropped tags added by the concept-tag pass; `apply_retag.py` re-adds
+  them (re-runs now keep the earlier `<b>.applied.json` record) — rerun it for a work after any revision that starts from an
+  older base.
+- Merged all 165 works (0 failures). Pilot concepts after the merge: consumption.alcohol 492 claims, speech.lying 881,
+  life.killing_humans 1,179, life.killing_animals 647, family.filial_piety 924. The stale 12/10 pilot analyses were moved to
+  runs/phase3/analysis/pilot-2026-12-10/.
