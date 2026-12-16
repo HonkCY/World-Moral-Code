@@ -235,3 +235,7 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Merged all 165 works (0 failures). Pilot concepts after the merge: consumption.alcohol 492 claims, speech.lying 881,
   life.killing_humans 1,179, life.killing_animals 647, family.filial_piety 924. The stale 12/10 pilot analyses were moved to
   runs/phase3/analysis/pilot-2026-12-10/.
+- Per-concept analysis rerun on the final data (Sonnet analyse + Sonnet check + Sonnet revision, `analyze.js` with
+  model/checkModel "sonnet"): the five pilot concepts plus property.theft and speech.deception, 0 failures, all pass
+  check-concept; `merge_analysis.py`: 209 clusters, 7 comparisons, 103 typed conflicts, 0 problems. ≈ 2 % of the 5-hour
+  window per concept on 5x (≈ 15–20 min each).

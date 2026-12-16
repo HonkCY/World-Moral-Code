@@ -1,0 +1,133 @@
+{
+ "concept": "property.theft",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構穩定、中性，多數衝突（急需 vs 一草不取、種姓罰則 vs 身分平等、基督教神命、儒家月令等）都以對象與條件分層，沒有把方向相反直接當邏輯衝突。主要問題有四：一、cluster 01 與 19 混入大量不符的主張（01 成為雜項群，19 把『限制』當『許可』），05、15 也有輕微混入；二、三處陳述超出主張內容，包括法家被寫成『重刑止盜』、聖物『加重』、出家戒律小物『都納入』並錯用四分律；三、上座部 snp1.3.p06.d（與竊賊無關的案件）被寫入摘要與差異表的『處置方式』，易誤導；四、cannot_claim 不足，也遺漏『如何止盜』差異。道教、道家、錫克教 position 有少量主張以外的外加理由。",
+ "issues": [
+  {
+   "where": "clusters[clu.property.theft.01]",
+   "severity": "major",
+   "problem_zh": "此群規範寫成「不得未經同意取走他人財物」，但成員混入大量不符的主張：Matthew 23.23-26（清潔杯盤內外）、Aquinas q078.a04.b（可善用他人罪行、向盜賊指出自己財物）、Genesis 31.25-35（拉班查神像）、Genesis 30.25-36（雅各約定工價）、1 Maccabees 15.32-41（西滿為持有祖產辯護）、Luther 小要理問答的省察清單、Manu 8.203-213.i（強求贈款視同竊取）、Vidura 38.001-007（賓客資格）、金史錄 08.009.a（治盜靠政教不靠嚴刑，屬處置而非禁令）、Zhuangzi 26.04.a（寓言反諷），另有約 50 筆上座部/天女事蹟的善行列舉（variant）。群太大，把一般禁令、定義、處置策略與敘事旁證混在一起，讀者會以為這些都是同一條禁令的證據。",
+   "suggestion_zh": "把明確的『不偷盜』禁令（core 且 stance 為 prohibit/condemn）留在 01；金史錄、Manu 8.203、Genesis 敘事、Matthew 23、Aquinas 78 等移到定義、處置、敘事或 peripheral 群；上座部大量『離不與取』善行列舉可另立『善行清單中的離不與取』群或標為 variant 不計入規範頻率。"
+  },
+  {
+   "where": "clusters[clu.property.theft.19]",
+   "severity": "major",
+   "problem_zh": "此群 polarity 為 positive、規範寫成『特定條件下取他人之物不算偷盜』，但納入與此相反或無關的主張：Aquinas q032.a07.a（贓物不可拿去施捨，須歸還，是限制而非許可）、q032.a08.a（受他人支配的財物須獲准才可施捨）、q062.a05.d（不得拿他人財物報恩）、pli-att.an1.150-169.a（律文『不犯』的一般稱謂）、pli-att.kkh.pj03.p02.f（讚死犯波羅夷，偷盜非主題）、Apastamba 2.14.11-20.e（妻子在夫不在時的贈與，只是界定是否算盜）。這些使『例外』群顯得比語料實際支持的更寬，也使 Christianity 的『例外』被誇大。",
+   "suggestion_zh": "把 Aquinas q032.a07/a08、q062.a05.d 移到 clu.15（施捨不可取自不義之財）或『歸還義務』群；an1.150-169.a 與 kkh.pj03 移到 peripheral；apastamba 2.14.11-20.e 放入定義與界限群。"
+  },
+  {
+   "where": "clusters[clu.property.theft.05]",
+   "severity": "minor",
+   "problem_zh": "『盜取聖物、神物、三寶物』納入 1 Samuel 2.11-21.a（輕蔑祭物，是不敬而非取物）、Malachi 1.01-14.b（獻上搶奪來或殘缺的牲畜，焦點是獻祭不合宜）、Baruch 6.01-11.d（偶像祭司取神像金銀，對象是假神）、Joshua 6.12-25.c（herem 禁物，不是偷盜聖物本身）。",
+   "suggestion_zh": "移除或標為 peripheral；Baruch 一筆因對象為偶像，不應與聖殿、三寶並列為『加重的偷盜』。"
+  },
+  {
+   "where": "comparison.agreements[4]（取用聖物視為加重）",
+   "severity": "major",
+   "problem_zh": "陳述說基督教、東亞大乘、印度教、猶太教與上座部『視為加重的偷盜』。實際只有特倫多（極嚴重的褻聖）與優婆塞戒經（重業）明說『重』；Manu 11.016-027.k 只說貪侵神財者是惡人、來世吃殘食，沒有與一般偷盜比較；Joshua 7.10-21.a 只說取禁物是犯罪；上座部 snp2.5.p01.c 只是取僧油的業報個案，未說比一般偷盜重。『加重』是整理者推論，缺正面證據；五種對象（聖殿、三寶、神物、herem 禁物、僧團物）也不是同一類。",
+   "suggestion_zh": "改為『都對取用神聖或僧團之物另行提出評價』，只在特倫多、優婆塞戒經處寫『明說較重』；其他傳統降為『另有針對聖物的條文，語料未比較輕重』，或改 kind 為 overlapping 並移除 theravada/judaism。"
+  },
+  {
+   "where": "comparison.agreements[5]（出家戒律傳統小物）",
+   "severity": "major",
+   "problem_zh": "陳述說上座部律藏、耆那教大誓、東亞大乘四分律與梵網經『都把小物（草梗、牙籤、一針一草）納入不與取』，但所列 clm.sifen-bhiksu.pj02.a 的內容是『以盜心取物，達王法可處殺縛驅逐的程度才犯波羅夷』，並無小物條款；上座部 clm.pli-att.mn54.p03.a 是注釋對『不與取』範圍的說法，而律藏本身（cluster 3）按物價分級，小物不是波羅夷。這條一致掩蓋了『小物也屬不與取』（範疇）與『小物是否構成最重罪』（門檻）的差異，same_norm 標記過強。",
+   "suggestion_zh": "移除 sifen-bhiksu.pj02.a 作為小物證據並補上四分律門檻差異；kind 改為 overlapping，說明耆那教大誓、梵網經與上座部注釋在『範圍』上相近，但罪責門檻不同。"
+  },
+  {
+   "where": "comparison.agreements[2]（統治者掠奪）",
+   "severity": "minor",
+   "problem_zh": "列為證據的上座部 clm.pli.mn129.p05.b 是轉輪王對前來迎請的屬國諸王教以『不可取未給予之物』的一般戒條，不是譴責統治者侵奪百姓；與其他四個傳統針對掌權者濫用權力的內容不同。",
+   "suggestion_zh": "從『單獨點名譴責』中移除上座部，或註明上座部只是把不與取列為君王教令。"
+  },
+  {
+   "where": "comparison.agreements[0]（一般禁令）",
+   "severity": "minor",
+   "problem_zh": "systems 列入 daojiao，但 claims 清單沒有任何道教主張；道教 ganying.30.a 譴責的是『橫取』，與『取未給予之物』的界定不完全相同。Sikhism 的 srm.16.w 也只是『不得偷盜』，沒有『未給予』的定義。",
+   "suggestion_zh": "補上道教主張 id，並註明各傳統對『取』的界定（未給予、非其有、橫取）不同；或將表述改為『禁止偷盜／不當取他人財物』。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "major",
+   "problem_zh": "position 說韓非子『把重罰當作防止輕罪的工具』、reasons 寫『以重刑嚇阻輕罪』，stances 為 prohibit。但唯一的主張 clm.hanfeizi.26.02.a 只寫『善守者以其所重禁其所輕，以其所難止其所易；明主守禁，使勇者不能犯、盜者不能取』，沒有提到刑罰、重罰或嚇阻。『重刑』是用一般知識補出的讀法，違反只據主張立論的規則；且這是防範策略，不是禁止偷盜的規範。",
+   "suggestion_zh": "改寫為：『語料僅一筆，談守禁的治術（以所重禁所輕，使盜者不能取），未直接說明偷盜是否不當或處罰方式』；reasons 寫『語料未收明確理由』；stances 改為 define 或 discourage，並在 cannot_claim 註明不能據此說法家主張重刑止盜。"
+  },
+  {
+   "where": "comparison.summary_zh / differences[form] / conflicts[conf.property.theft.penalty-form]",
+   "severity": "major",
+   "problem_zh": "上座部 clm.pli-att.snp1.3.p06.d 的案件是梵與王處置與王妃私通的大臣，王反對殺、打、縛、沒收財物（把沒收視為不與取），並不是處理竊賊。summary_zh 把『不以刑罰』列為偷盜的處置方式之一，differences.form 說上座部『有一篇記載國王拒絕以沒收或殺戮處罰犯者』，conflict 亦把它放為 side b 證據。雖然 conflict 的 conditions_zh 有說明，但摘要與差異欄會讓讀者誤以為上座部有對竊賊不用刑罰的立場。此主張的原意（國家沒收財物本身也算不與取）亦未被點出。",
+   "suggestion_zh": "summary_zh 與 differences.form 刪去『不以刑罰』或明確寫成『語料有一則與偷盜無關的案件，王因不願殺生與不與取而不處罰姦通者，不能當作對竊賊的處置』；penalty-form 衝突改為只含伊斯蘭、印度教、猶太教，上座部案例移到備註。"
+  },
+  {
+   "where": "conflicts[conf.property.theft.hindu-priest-vs-universal]",
+   "severity": "minor",
+   "problem_zh": "description 說摩奴『允許祭者在祭祀缺一項要素時取物』，並引 clm.manu.11.016-027.a 作 side a，但該主張講的是連續六餐未食者在第七餐可向不履行職責者取食，不是祭祀受阻。同一段落另有 11.011-015.b/c/d 才是祭者可取，被漏列。",
+   "suggestion_zh": "side a 改用 manu.11.011-015.a–d；11.016-027.a 另歸入『饑者許可』並與 necessity-vs-absolute 衝突說明。"
+  },
+  {
+   "where": "conflicts[conf.property.theft.war-spoils]",
+   "severity": "minor",
+   "problem_zh": "resolution 說『阿奎那與墨子都認為不義之戰的掠取不當』，但墨子所列主張（mozi.28.07.a、49.04.b）是對攻國取物整體批評，未見區分正義與不義之戰，這是整理者加上的讀法。另 sefer-hamitzvot.pos190.c 要求同時殺男丁、取財物與婦女，description 只寫『取其所有財物』，省略其他內容。",
+   "suggestion_zh": "墨子一側寫成『語料中對攻伐取物一概批評，未收到區分正義之戰的主張』，猶太教側寫出完整內容（含殺戮與婦女），避免淡化。"
+  },
+  {
+   "where": "conflicts[conf.property.theft.small-things]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說摩奴是『一般人與法律上的罪責』，但 clm.manu.08.337-351.b 只寫『取根果柴草不算偷竊（asteya）』，並未說明是法律層次；『法律／戒行』分層是整理者推論。alternative_types 掛 logical，但分析自己已把兩邊分層，logical 不適用。",
+   "suggestion_zh": "註明這是推論；alternative_types 去掉 logical，或改 contested 並記錄候選讀法。"
+  },
+  {
+   "where": "conflicts[conf.property.theft.self-defense-reading]",
+   "severity": "minor",
+   "problem_zh": "兩邊 evidence 使用同一句阿拉伯文引文，無法顯示命令式與准許式的差別；235.c 與 235.g 的 stance 同為 condemn，與其內容『拒絕交財並抵抗』不相稱。這其實是同一原文的兩個讀法，而不是兩個主張之間的衝突。",
+   "suggestion_zh": "改為 interpretive 備註，side b 補上能顯示『可以』的原文片段；或註明不計入跨主張衝突。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『功過與司過神明的記錄』，但列出的主張（ganying.30.a、19.g、19.e、gongguoge guo3.08.a–d）只涵蓋譴責與按錢數計過，沒有『司過神明』；consequences_zh 又寫『語料未收具體後果』，前後略不一致。",
+   "suggestion_zh": "把『司過神明』補上主張 id 或刪除；reasons 寫成『以功過計數記錄』。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "position 寫『不貴難得之貨使民不為盜』，但 clm.daodejing.03.b 只寫『治理者不特別推重難得的貨物』，『使民不為盜』是原文脈絡而非主張內容；reasons 的『貴難得之貨會引發盜心』同樣是外加。",
+   "suggestion_zh": "改寫為『主張只收到治理者不推重難得之貨，未直接寫明與盜的關係』，或補上含此關係的主張 id。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『不義之取使人一無所得』，但 sukhmani.05.5.b 只說『奪取他人財物，使雙手徒然』，沒有『不義』一詞。",
+   "suggestion_zh": "改為『奪取他人財物，使雙手徒然（語料未說明更多理由）』。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position 第一句把『極急需要時取物不算偷盜』寫成基督教的一般立場，但只有阿奎那一處（q066.a07.b）；特倫多、西敏未見此許可。",
+   "suggestion_zh": "改為『阿奎那主張極急需要時取物嚴格說不屬偷盜；其他收入的文本未見此許可』。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "position 說『許可之戰中另有取敵人財物的規定』，但 pos190.c 是要求（require）殺男丁並取財物與婦女，用語淡化。",
+   "suggestion_zh": "改為『許可之戰中，對方不和議時規條要求取其財物與婦女（並殺其成年男子）』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少數項必要限制：(1) 不能說上座部反對對竊賊用刑（snp1.3.p06.d 與竊賊無關）；(2) 法家、錫克教、道家只有一至數筆，不能代表整個傳統；(3) 『小物也算不與取』不等於各傳統罪責門檻相同；(4) 各傳統所謂『統治者掠奪』不是同一規範（轉輪王教令與先知譴責性質不同）；(5) 戰利品的看法不能直接比較。",
+   "suggestion_zh": "補上這幾項 cannot_claim。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "遺漏『如何止盜』的策略差異：金史錄 08.009.a（儒家，止盜靠修政教與生業、不崇尚嚴刑）與韓非子 26.02.a（以所重禁所輕）、伊斯蘭斷手、摩奴砍手置尖樁之間；penalty-form 衝突沒收儒家與法家。另基督教的歸還與補贖與猶太教倍數賠償（歸還 vs 懲罰性賠償）也未獨立成項。",
+   "suggestion_zh": "新增 conf.property.theft.how-to-stop（type 視證據而定），納入金史錄、韓非子及一個刑罰側；或擴充 penalty-form。"
+  },
+  {
+   "where": "clusters[clu.property.theft.15]",
+   "severity": "minor",
+   "problem_zh": "此群混入與標題不符的主張：Proverbs 30.07-09.b（祈求不貧不富）、John 12.01-08.b（猶大是賊）、Riyad 370.p08.e（肯定施捨給小偷可能有益）、Xunzi 20.03.c（亂世之徵）、Pli dn26.p04.f（貧窮引起偷盜的因果鏈）。其中 dn26 與 Riyad 370 的方向與『不得侵奪孤寡貧弱』不同。",
+   "suggestion_zh": "dn26、Xunzi 移到『後果與社會成因』群；Riyad 370 與 John 12 移到 peripheral；Proverbs 30.07 移除。"
+  }
+ ]
+}

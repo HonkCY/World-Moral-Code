@@ -1,0 +1,139 @@
+{
+ "concept": "speech.lying",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構完整：十三個傳統皆有 position、衝突多附條件說明且大多自我標示不確定，措辭大致中性。主要問題有三：(1) 兩組衝突（save-life-lie、jest-lying）標為 logical，但對象、強度、權威層級或情境並不相同（含轉述異說與一般性禁令被當作對該情境的回應），應降為 contextual／interpretive；(2) 例外群 clu.15 混入多筆與例外無關的主張（含巴利『只說真實』的禁止），clu.10、14 也有錯放；(3) 伊斯蘭『戰爭、夫妻寬許』原文未寫『說謊』，在 position 與 summary 中被直接當作說謊例外。另有缺漏衝突（被追問時沉默／含蓄語／說不知道的跨傳統對照）、部分傳統（斯多葛、墨、法）證據極少且間接、cannot_claim 偏少、positions 的 claims 與敘述對不上。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.lying.save-life-lie]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但四筆主張的情境並不相同：伊斯蘭是隱藏被追殺者或財物時被詢問，摩奴是法庭作證，阿奎那是泛論一切謊言，巴利注釋 clm.pli-att.snp3.3.p01.e 只是否定「妄語有時也該說」的見解，原文並未談到救命。把它列為「說真話會害死人」情境下的反方是把一般性禁令讀成對該情境的回應；conditions_zh 自己也承認這一點，與 logical 定義（相同條件下正面對立）不合。",
+   "suggestion_zh": "改為 contextual 或 interpretive；巴利一筆移出，或另列為「一般性禁令，未處理救命情境」。伊斯蘭與摩奴兩個作證／被詢問情境也宜分開寫，不必併成一組。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.jest-lying]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但喬達摩一筆是『eke（有些人）』轉述的異說，且與婚事、性交並列，並非作者規定；伊斯蘭 clm.riyad.073.k 是『放棄說謊者得稱許，即使在玩笑』，屬鼓勵語氣（strength 未標），不是禁令；特倫托為強語氣。四方的對象、強度、權威層級都不同，不能說『條件相同而方向相反』。",
+   "suggestion_zh": "改為 interpretive（或 intra_tradition 式的『轉述異說 vs 規範』），alternative 才列 logical；在 description 註明強度差（稱許／強禁）與喬達摩的轉述性質。"
+  },
+  {
+   "where": "comparison.agreements[2]（玩笑中也不說謊）",
+   "severity": "minor",
+   "problem_zh": "kind=same_norm，但巴利是對羅睺羅（monastics）的教誡，伊斯蘭是『放棄說謊者獲樂園之屋』的稱許，特倫托要理是明確定性為不相宜、strength strong。形式、強度、對象不同，標 same_norm 把差異藏起來；此外與 jest-lying 衝突把喬達摩列為對立，卻未在此處提及內部有反方。",
+   "suggestion_zh": "改為 overlapping，並於 statement 註明：巴利為對出家者的教誡、伊斯蘭為稱許語氣、基督教為強禁；註明印度教有轉述異說（見 jest-lying）。"
+  },
+  {
+   "where": "comparison.agreements[3]（以字面為真措辭）",
+   "severity": "minor",
+   "problem_zh": "把伊斯蘭 tawriya（已獲准說謊的情境下以含蓄語代替直接說謊，strength weak）與巴利 MN86（鴦掘摩因『故意妄語』而推辭，佛陀改寫措辭以維持真實的祈福語）並列為 overlapping。前者的前提是已有說謊許可，後者的前提是不可妄語；MN86 文本也沒有下『不可妄語』的命令（known_issues 已說明）。功能不同，相似只在措辭技巧。",
+   "suggestion_zh": "保留但說明前提不同；或降為 differences。statement 避免暗示兩者在處理同一困境。"
+  },
+  {
+   "where": "comparison.agreements[2]（作偽證與假誓）",
+   "severity": "minor",
+   "problem_zh": "claims 內含 clm.aquinas-st.2-2.q069.a01.a，該筆講的是被告被法官依法訊問時不得以謊言否認，不是偽證或假誓；kind=overlapping 但實質是『被告自辯說謊』，與證人偽證、立誓不實不同。",
+   "suggestion_zh": "換成阿奎那談偽誓的主張，或在 statement 區分『作證』『起誓』『被告否認』三種情境。"
+  },
+  {
+   "where": "comparison.positions[islam].position_zh 與 summary_zh",
+   "severity": "major",
+   "problem_zh": "position 寫成『戰爭、調解、夫妻彼此交談的寬許』並在 summary 列為說謊的例外。但 clm.riyad.031.l、.m 的原文沒有出現『說謊』一詞，只是對『人們所說的話』的寬許，且 031.l 的『戰爭』是『تعني（她指的是）』的轉述者解說；031.e 的『不算說謊者』是否等於允許說不實話，主張自己也標示原文未說。語料把它們讀為例外，但分析處未保留這個不確定性（只在 conflict 的 conditions_zh 提到）。",
+   "suggestion_zh": "在 position_zh、summary_zh 與 difference[norm] 中加『依整理者讀法／原文未明言說謊』；internal_variation_zh 只寫調解一項較直接，戰爭與夫妻兩項為間接讀法。"
+  },
+  {
+   "where": "comparison.differences[0]（是否有說謊例外）",
+   "severity": "minor",
+   "problem_zh": "將『伊斯蘭（調解、戰爭、夫妻、救命）與摩奴給出例外；阿奎那與巴利注釋拒絕』並列，但巴利注釋一筆是否定一個一般見解，並非針對這些例外；且伊斯蘭救命一筆是瑙威（後世注釋者）的論證，摩奴是正典法典，層級不同。另外猶太教邁蒙尼德『為了和平』也是例外，卻未列入此處而另放在 peace-exception。",
+   "suggestion_zh": "補入邁蒙尼德，註明各筆權威層級（聖訓／注釋者／法典／要理），巴利一筆改寫為『一般性拒絕例外見解』。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.15]",
+   "severity": "major",
+   "problem_zh": "『說謊的例外、許可與義務』群把不屬此規範的主張收為 core：巴利 clm.pli.an3.65.p02.a/b、an3.66.p02.a（無貪、無瞋是善）、an4.193.p02.j（不爭競是善）、sn8.5.a（善說四支）、snp3.3.d（只說真實，不說虛妄，prohibit，bhikkhus）、基督教 aquinas q110.a03.i（承諾在情況改變時不再約束），以及 clm.pli-att.dhp.26.01.a、mn5.p01.a（不成妄語的界定而非例外許可）。其中 snp3.3.d 是禁止，放進『許可』群會讓讀者誤以為巴利有例外。群內全標 core，也沒區分『許可（exempt）』『義務（require）』『經典界定為不構成妄語』三種不同規範。",
+   "suggestion_zh": "把非例外的主張移回 01/04/05；把群拆成：伊斯蘭三項寬許＋義務、摩奴作證致死義務、耆那出家眾對旅人答不知、巴利『世俗稱謂/未認受不構成妄語』（界定性），並對不同類型標 variant。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.10]",
+   "severity": "minor",
+   "problem_zh": "『把真理或啟示斥為虛假／否認神的跡象』混入與主題不符者：clm.revelation.21.05-08.c（惡行者的分是第二次死）、clm.quran.009.r13.h（清真寺圖謀分裂）、clm.quran.003.r17.j（口心不一）、clm.riyad.367.a（冒認他人為父），後兩者更適合 14（口是心非）或 08（虛稱身分）。",
+   "suggestion_zh": "重新歸類；群內標為 peripheral 或移出。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.14]",
+   "severity": "minor",
+   "problem_zh": "『口是心非與言行不一』群將 clm.quran.002.r02.d（戲弄信士）、clm.pli.an3.13.a（敗戒而自稱修行者）、pli.sn35.241.e（內腐的比丘）等與『自稱而不行』合併為 core；前者的規範是譏諷，不是言行不一；後兩者其實屬於 08（虛稱身分）。",
+   "suggestion_zh": "核對成員；將虛稱身分類移至 08，並在 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.speech.lying.01]",
+   "severity": "minor",
+   "problem_zh": "171 筆『一般禁止』群涵蓋佛教、伊斯蘭、基督教等，包含 strength 與語氣不同的譴責與禁止，且 core 無分層；『多數傳統』的一般禁令與 Aquinas『任何謊言皆罪』這類強主張被併為同一群。",
+   "suggestion_zh": "依強度（命令／譴責／描述後果）再分子群，或在 note_zh 說明其混合。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "stances 標 ['prohibit']，但 clm.enchiridion.52.a 的主旨是『實踐優先於論證』，說謊只出現在後果句：『我們說謊，卻熟知如何證明不應說謊』。這筆是對言行脫節的批評，不是對說謊的禁令。position_zh 的描述（『列為應實踐的理論之例』）大致正確，但 stances 與 agreements/summary 把斯多葛算入『絕大多數把說謊列為應避免』會高估。",
+   "suggestion_zh": "stances 改為 condemn（或註明 implicit），position_zh 明說『非直接規範，僅作為例示』；並在 cannot_claim 註記斯多葛只有兩筆且間接。"
+  },
+  {
+   "where": "comparison.positions[mohism] / [legalism]",
+   "severity": "minor",
+   "problem_zh": "墨家兩筆中 clm.mozi.37.04.a 的主旨是譴責有命說，與說謊關係間接；position 已說明『另一筆是有命說』，但仍列入 systems 並在 summary 稱『絕大多數…』。法家兩筆為『臣不誣能』，關係亦間接（position 已說明）。",
+   "suggestion_zh": "summary 說明十三個傳統中有四個（墨、法、斯多葛、錫克）僅二、三筆且部分間接，避免讀者以為各傳統同等有據。"
+  },
+  {
+   "where": "comparison.positions[christianity] 與 positions[theravada] 的 claims 與敘述不對應",
+   "severity": "minor",
+   "problem_zh": "christianity 敘述提到『使徒行傳對聖靈說謊受責』『火湖有分』『阿奎那對敵人不得說假話』『特倫托要理』，但 claims 清單裡沒有對應主張（不含 revelation、acts、q040.a03、trent-cat），反而放了 1-maccabees.11.41-53.a（敘事負面描寫不履行承諾）、wisdom.01.06-16.d。theravada 敘述說『比丘故意妄語犯波逸提，妄稱上人法犯波羅夷』，但 claims 主要是注釋，未含 clm.pli.vin.bu.pc01.origin.a 等律典主張。讀者無法依 claims 核對敘述。",
+   "suggestion_zh": "把敘述所依的主張補進 claims（最多 12 筆），並移除主旨不是說謊的主張。"
+  },
+  {
+   "where": "comparison.positions[hinduism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "寫『與殺婆羅門同罪的重罪』，所依 clm.vidura.40.001-007.c 屬《摩訶婆羅多·毗杜羅》，不在該 position 的 claims 內；『失去受施資格』等也未見列出對應主張。",
+   "suggestion_zh": "補列所依主張 id。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.islam-exceptions]",
+   "severity": "minor",
+   "problem_zh": "標 intra_tradition：同一傳統內禁令與寬許並存，但這實為禁令與有限豁免（contextual / 適用範圍），並非傳統內不同文本或社群的分歧；resolution_zh 也是以範圍化解。",
+   "suggestion_zh": "改為 contextual，alternative 才列 intra_tradition；並註明寬許項的原文未寫『說謊』。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.hindu-witness-exception]",
+   "severity": "minor",
+   "problem_zh": "同為《摩奴法典》8.78–87 與 8.103–108，一般規則與例外，type contextual 尚可，但 alternative 的 intra_tradition 沒有必要；evidence side 為 a/b，沒問題。status provisional 適當。",
+   "suggestion_zh": "可保留；將 alternative_types 清空，或在文中說明『一般規則與例外』。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.peace-exception]",
+   "severity": "minor",
+   "problem_zh": "標題為『猶太傳統中的例外』，claims 卻是邁蒙尼德與阿奎那；邁蒙尼德的『除非為了和平以及類似的事』所指的是『不改動、不增減所說的事實』，是否等於說謊本身原文並未說明（known_issues 指出譯者加了 worthy）。以『阿奎那任何謊言都是罪』作反方，將學者說話的準確性與一般說謊混為一談，近乎製造衝突。",
+   "suggestion_zh": "降為 interpretive 或 no_conflict（不同層面），並明說邁蒙尼德的例外是否涵蓋說假話原文未定。"
+  },
+  {
+   "where": "conflicts[conf.speech.lying.aquinas-grade]",
+   "severity": "minor",
+   "problem_zh": "type no_conflict，但 claims 都來自阿奎那且他的『任何謊言皆罪』與『罪責依目的輕重』本就不矛盾；這是在同一傳統內設立稻草人，且 status settled 過強。比較有價值的是此項與 Islam 義務說的對照（已在 save-life-lie）。",
+   "suggestion_zh": "保留為 no_conflict 但 status 改 provisional，或併入 save-life-lie 的 resolution。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "缺少幾組值得記錄的組合：(1) 巴利比丘學處 vs 巴利義疏『在家者別無辦法時照說日常妄語』已列為 theravada-lay-monastic；但未記『巴利 MN86 佛陀改寫措辭』與『阿奎那：不得以隱藏之外的假話救人』的對照；(2) 阿奎那 clm.aquinas-st.2-2.q069.a01.a『被告以謊言否認是大罪』與 伊斯蘭 261.b『為救人須說謊』（對『被依法詢問時』的處理）；(3) 猶太教 2 Kings 5.20-27 與 1 Kings 13 的敘事（以說謊者受罰／先知被騙）與『為和平例外』；(4) 耆那『說不知道』與伊斯蘭 tawriya、阿奎那『隱藏 vs 說假話』三者其實是同一技術性問題（說不知道算說謊嗎），目前只在 jain-ask-answer 單獨列耆那，未與其他傳統對照。",
+   "suggestion_zh": "補一組 interpretive『被追問而不想透露時，沉默／含蓄語／說不知道算不算說謊』，系統含 islam、jainism、christianity、theravada。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只有三條。缺少：『不能說語料中的伊斯蘭寬許原文直接寫了「可以說謊」（戰爭與夫妻項原文無此詞）』；『不能說巴利傳統對在家者容許說謊（義疏為描述性）』；『不能說耆那「說不知道」被該傳統視為說謊或視為允許（語料未說明）』；『不能說 Stoicism、Mohism、Legalism、Sikhism 有獨立的說謊規範（各僅 2–3 筆且間接）』；『不能說《喬達摩》接受婚事／玩笑中說謊（轉述他人異說）』。",
+   "suggestion_zh": "補入以上條目。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "摘要列『理由：業報與地獄、神的審判與魔鬼之父、法的衰減、德目（信）』，語氣把理由整齊分給各傳統，但耆那（不傷害）、伊斯蘭（偽信）已在 positions 提及卻未入摘要；『絕大多數把說謊列為應避免』依主張筆數統計，被巴利428筆主導，易誤導（notes_zh 與 cannot_claim 雖已提示量）。",
+   "suggestion_zh": "摘要補不傷害與偽信，並說明筆數主要反映語料多寡，不反映各傳統的重視。"
+  }
+ ]
+}

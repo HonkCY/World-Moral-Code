@@ -1,0 +1,199 @@
+{
+ "concept": "life.killing_humans",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整（13 傳統、32 群、15 衝突、主張都已歸群）。主要問題有：(1) 引用了與殺人無關的主張 clm.pli-att.mn135.p01.a（貪財生為狗）作為上座部代表及理由與後果證據；(2) 摘要說『所有傳統』共通不殺無辜、父母君上、子女、降者，與自身 agreements 只涵蓋 3–6 個傳統不符，且『佛教沒有要求殺人』與知識庫中上座部 require 主張、儒家 require 主張不符；(3) cluster 12 混入大量與殺子女無關的主張，22、24、16、30 也有成員錯置；(4) 衝突型別與自身內文不一致（blood-revenge 標 contextual 卻寫同條件下相反；riyad、hanfei 實為 no_conflict；theravada-ruler-vs-manu-king 以『兩邊都沒談』為由被列為需使用者取捨）；(5) agreements 中殺嬰一項被標 same_norm 過強，漏掉殺盜賊不算殺人的跨傳統對照；(6) cannot_claim 缺敘事≠規範、注釋讀法≠傳統、少量主張傳統不可代表等項。未發現 complementary 無證據使用，用詞大致中性。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada].claims; comparison.differences[reasons/consequences].claims",
+   "severity": "major",
+   "problem_zh": "引用的 clm.pli-att.mn135.p01.a 並非殺人主張：它的概念標記是 mind.greed，內容是都提耶因慳吝貪財投生為狗，與殺人無關。卻被放在上座部位置的代表主張，並作為「業報與慈悲」的理由證據、「墮惡趣、短命」的後果證據，連該群的引用也不在本概念查詢結果內。",
+   "suggestion_zh": "換成真正談殺生果報的上座部主張（如 clm.pli.mn41.p01.b 的惡趣後果、同概念中相應的短命或怖畏怨敵主張），並重新檢查 differences 其他 claims 是否都在本概念內。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "總結說「所有傳統共通的是無辜者、父母與君上、子女、降者不可殺」，但自己的 agreements 顯示這些各只涵蓋 3–6 個傳統（例如殺嬰是伊斯蘭、猶太教、基督教、錫克教；殺父母君上是 5 個；降者是 5 個），耆那教、道家、法家等多數並無這些主張。這是對「共通」的過度概括，並與 cannot_claim 第 1 條精神不符。",
+   "suggestion_zh": "改成「在不同傳統組合中分別見到這幾類限制」，並寫出各自涵蓋的傳統，不用「所有傳統」。"
+  },
+  {
+   "where": "comparison.summary_zh; differences[norm #2]",
+   "severity": "major",
+   "problem_zh": "說「佛教與墨子沒有要求殺人的情境」，但知識庫中上座部有兩筆 stance 為 require 的主張（clm.pli.vin.kd01.40.c 刑罰、clm.pli.vin.kd01.43.c 王宮對逃賊的殺令），位置的 stances 也列了 require，卻未在文字中交代。同時儒家也有多筆 require（《禮記》鄭注為父、兄弟、朋友報仇；荀子『格者不舍』），總結只點名猶太教、伊斯蘭與《歌》，漏掉儒家。",
+   "suggestion_zh": "把上座部的兩筆 require 說明為敘事或律典中的王命與刑罰（並非佛教教義要求），改寫為「教義層面的主張中沒有」之類的精確說法；補上儒家的報仇與軍制要求。"
+  },
+  {
+   "where": "comparison.differences[norm #1]",
+   "severity": "major",
+   "problem_zh": "「佛教與耆那教的不殺生戒對殺人幾乎沒有例外」與 cannot_claim 第 3 條（知識庫沒有收佛教專論自衛與戰爭的文本）互相緊張；知識庫沒收例外並不等於傳統沒有例外。同一句也與 differences[exceptions] 中上座部「無致死意圖為不犯」、clm.pli.vin.bu.pj03.cases-p05.c 的 exempt 以及 clm.youposai.21.e 的免罪情形並存。",
+   "suggestion_zh": "改為「知識庫所收的佛教與耆那教主張中，明列的例外較少（主要是無意圖與成罪要件），未收戰爭、自衛的專論」。"
+  },
+  {
+   "where": "comparison.agreements[0] (same_norm_different_reasons)",
+   "severity": "minor",
+   "problem_zh": "把 clm.pli.an10.211.p01.a 當作「殺害無辜受譴責」的上座部證據，但該主張講的是一般殺生（殘酷、手染血，為十不善之一），沒有以「無辜」為界；理由列「惡業果報」也不是無辜的特例。「無辜」的界定各異，此處以 same_norm 處理太快。",
+   "suggestion_zh": "改用上座部明確談無辜的主張（如 cluster 10 中的 dhp 注釋三筆），或把佛教移出並註明其規範是「一切殺生」而非「殺無辜」。"
+  },
+  {
+   "where": "comparison.agreements[3] (same_norm)",
+   "severity": "major",
+   "problem_zh": "殺嬰、殺女與以子女獻祭三種不同規範被當成「same_norm」：伊斯蘭 17:31 是因貧困殺子、猶太教《以西結書》16 是獻祭子女、《十二使徒遺訓》是墮胎與殺嬰、錫克教是殺女兒。對象與行為各異，最多是 overlapping；且 cluster 12 的 52 筆成員中混入大量與殺子女無關的主張。",
+   "suggestion_zh": "kind 改為 overlapping，並分開說明（貧困殺子／獻祭／墮胎／殺女）；見 cluster 12 的修正。"
+  },
+  {
+   "where": "comparison.agreements[4] (overlapping)",
+   "severity": "minor",
+   "problem_zh": "把「殺意與怒恨為殺人根源」與上座部「怨恨不能止息怨恨」及《創世記》49:5-7（雅各責備西緬與利未在怒中殺人）合在一起。前者談報復的循環，後者是敘事中的譴責，並不是追溯殺人的內在根源；只有基督教（恨弟兄等於殺人、制怒）真正在談根源。",
+   "suggestion_zh": "把上座部與猶太教的主張改列為「不報復／譴責怒中殺人」的相近主題，或降為 peripheral；statement 不要說三個傳統都把怒恨追溯為殺人根源。"
+  },
+  {
+   "where": "comparison.agreements[1] (overlapping)",
+   "severity": "minor",
+   "problem_zh": "「殺害父母與君上特別嚴重」把佛教的無間業、儒家弒君、猶太教殺兄弟（該隱）與不向受膏者下手（《撒母耳記上》26）、印度教殺婆羅門與親族並列。《創世記》4 是殺兄弟，《撒母耳記上》26 是大衛不殺掃羅的敘事，不等於『殺君特別嚴重』；印度教是殺婆羅門而不是殺父母君上。",
+   "suggestion_zh": "分成「殺父母（佛教、儒家）」「殺君（儒家、猶太教敘事）」「殺婆羅門與親族（印度教）」，明確標示各自的對象，不把它們說成同一種重罪。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "把《出埃及記》20:13 描述為「單句無條件禁令」，但同一分析在衝突 exodus-murder-vs-herem 指出 רצח 的範圍不明，位置也說猶太教有處決與盡滅；兩處自相矛盾。『十集增支部大量重複』屬形式而非強度，與 aspect 不符。",
+   "suggestion_zh": "改為「以單句誡命呈現，條件在他處規定」；重複公式移到 form。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "位置寫「對戰士、處決者也談到惡報」並列 consequences，卻沒有談上座部在 stances 中的 require（kd01.40.c、kd01.43.c）；scope 把『殺生』說成人命，但 cluster 02 的 331 筆多是對一切有情的殺生戒，位置文字沒標明 scope 只取人的部分。",
+   "suggestion_zh": "在 position 補一句：知識庫標為 require 的兩筆是律典敘事中的王命與刑罰；並註明大宗主張是對一切有情的殺生戒。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "position 寫「弒君、弒父是最嚴重的惡」，但所列代表主張中沒有直接支持這句的主張（均為孟子誅一夫、荀子、《禮記》等）；且『由合法掌刑者執行』來自孟子單句，『殺一無辜不為』被概括為傳統立場。",
+   "suggestion_zh": "補上直接談弒君弒父的主張 id，或刪去『最嚴重』的措辭。"
+  },
+  {
+   "where": "comparison.positions[daojia]; agreements",
+   "severity": "minor",
+   "problem_zh": "clm.zhuangzi.14.07.c（郭象注：殺盜合宜，不算殺人，stance exempt）與墨家 clm.mozi.45.15.b（殺盜不歸入殺人）、猶太教 clm.exodus.22.01-05.b（擊殺破門竊賊不負血罪）是一組很明顯的跨傳統相近主張，卻沒有出現在 agreements 或道家位置中；cluster 28 雖歸群，但比較層漏掉。",
+   "suggestion_zh": "在 agreements 補一條 overlapping：殺盜賊不算殺人／不負血罪（墨家、道家注釋、猶太教），並標明各自的適用條件不同（破門時、一般盜賊）。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.12]",
+   "severity": "major",
+   "problem_zh": "『不得殺嬰、殺子女與獻祭兒童』52 筆中，不少 core 成員與該規範無關：clm.gautama.20.01-09.a（棄絕父親）、clm.manu.09.227-237.f（對殺婦孺婆羅門者處死）、clm.jinsilu.06.016.a/b（乳婢，不為己子殺他人之子）、clm.mozi.28.07.a、clm.mozi.31.16.a、clm.pli-att.an1.258-267.p07.b（暗殺孩子之議）、clm.pli-att.dhp.04.03.p01.a、clm.pli.vin.bu.pc11.origin.a 等。把『殺孩童』、『殺自己子女』、『父母勸止』混為一群，使這群的傳統分布失真（上座部 4 筆、墨家 3 筆）。",
+   "suggestion_zh": "拆成「殺自己子女／獻祭」、「殺他人孩童（婦孺）受譴責」，並把與孩子無關的主張移到適當的群，核心成員只留明確談殺子女的主張。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.16]",
+   "severity": "minor",
+   "problem_zh": "『戰時對降者、老弱與非戰鬥者的限制』的上座部 6 筆，多為長生王子故事（不報仇、互相保命）與《彌蘭王問經》不殺披袈裟者、梵與王不殺不掠，並不是戰時對降者、老弱的限制，與群的規範不符，標為 core／variant 過高。",
+   "suggestion_zh": "把長生王子等放到 cluster 18（不報復），不殺披袈裟者放 13 或 peripheral。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.24]",
+   "severity": "minor",
+   "problem_zh": "『誅暴君不算弒君、不算殺人』的成員含 clm.liji.11.009.b（君殺強臣）、clm.mencius.1B.07.e（處死須國人皆曰可殺而後察之）、clm.mencius.2B.08.d（殺人者唯士師可殺）、clm.xunzi.08.01.c（周公誅兄），這些是君殺強臣或司法程序，不是誅暴君；這些主張同時已在 19、21 群。",
+   "suggestion_zh": "把司法程序類主張移出，24 群只留誅一夫、天吏、湯武不弒君；周公誅兄與君殺強臣另列或 peripheral。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.22]",
+   "severity": "minor",
+   "problem_zh": "『神命殲滅與對不信者的作戰』把猶太教的 ḥērem（對特定民族）、伊斯蘭對交戰者與多神者的作戰、《古蘭經》4:88-89 對轉身背離者、clm.riyad.080.g（處死爭奪領袖者）、clm.3-maccabees.07.10-23.a（處死背法同族）、以及 riyad.010.g／216.p01.i 這類『作戰至宣信即停』的 prohibit 主張放在同一群。對象、條件與要求強度都不同（滅族、交戰、宗教叛離、政治爭位）。",
+   "suggestion_zh": "至少拆成：特定民族盡滅、對交戰者的作戰（附停止條件）、處決叛教者與背離者；riyad.080.g 移到處決群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.30]",
+   "severity": "minor",
+   "problem_zh": "『寧死不殺：為活命也不殺人』混入 clm.pli-att.dhp.02.01.p17.a（拒絕殺雞，對象是動物而非人）、clm.sefer-hamitzvot.neg063.a（談受迫時寧死不褻瀆神名，殺人只是三項之一）、clm.pli.vin.kd10.02.p04.a（不報父仇）等，只有少數主張真正談為保性命也不殺人。",
+   "suggestion_zh": "移出殺雞、不報仇等；neg063 標為 peripheral 並註明其主題。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.02]",
+   "severity": "minor",
+   "problem_zh": "cluster 02 把上座部（331）、耆那教（20）、東亞大乘（7）合成『離殺生』一群。上座部多為對一切有情的殺生戒，耆那教在家信徒以『可動生命』為界、耆那教有不同的理由系統，成員 note_zh 沒有標出這些差別；相近不等於相同。",
+   "suggestion_zh": "至少在 members 的 note_zh 標出耆那教與一切有情的 scope，或另分耆那教群。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.05, 28, 06]",
+   "severity": "minor",
+   "problem_zh": "05（意圖、疏忽與意外）、06（報應）、28（重新界定殺人）都是跨很多規範的「雜燴群」，polarity 為 qualifier 或 negative：06 把業報、天禍、神審判、血債併為一群，28 把殺盜、奉權威、神命、無我執、受齋等不同機制併成一群（甚至含 clm.genesis.22.01-14.a、stance prohibit）。使用者看標籤無法知道群內各傳統規範的實際差別。",
+   "suggestion_zh": "按機制拆群：成罪要件／報應類型／例外類型各自成群，或在每個 member 的 note_zh 寫出機制。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.21]",
+   "severity": "minor",
+   "problem_zh": "『依法或奉命處決犯罪者、叛教者』納入上座部 clm.pli.vin.kd01.40.c（對度王家軍役者出家之人的處罰）與 kd01.43.c（針對逃賊的殺令）當作 require，與傳統主流不殺生的立場脈絡不同，需標明是律典敘事中的王命，否則會誤導成佛教要求處決。",
+   "suggestion_zh": "在 member note_zh 標明是王命敘事，並與 theravada position 一致。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.blood-revenge-vs-forgo-revenge]",
+   "severity": "major",
+   "problem_zh": "type 標為 contextual，但自己的 conditions_zh 與 resolution_zh 寫的是『相同條件下兩者要求相反，不能化解為情境差異』，與 contextual 的定義相反。同時這是鄭玄注（interpretation，對象為孝子）與律藏敘事（ideal_or_exhortation，對象為梵授王與長生王子）的比較：前者是詮釋讀法的要求，後者是敘事中的勸誡，是否算同一層級的規範並不明確。",
+   "suggestion_zh": "type 改為 interpretive（鄭玄讀法）或 logical 並註明限於鄭注讀法；alternative_types 補 interpretive；保留 contested。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.riyad-profession-of-faith]",
+   "severity": "minor",
+   "problem_zh": "type 為 interpretive，但 description 與 resolution 都寫『相互呼應多於相衝、並未相互否定』、for_person 為『無特別困境』，實質上是 no_conflict。把它當作衝突列出會誤導。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 可留 interpretive）。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.hanfei-private-vs-state-killing]",
+   "severity": "minor",
+   "problem_zh": "此項是同書中貶私劍與褒軍中斬首，for_person 寫『兩者在法家框架內不相衝突』，resolution 也化解，實質為 no_conflict；兩主張也不是針對同一對象的相反要求。",
+   "suggestion_zh": "type 改為 no_conflict，或移除。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.exodus-murder-vs-herem]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual，但 conditions 與 resolution 的核心是『רצח 涵蓋範圍不明、多數化解取決於讀法』，屬 interpretive；另外 resolution_zh 提到 pos188，但 claims 與 evidence 只含 pos187 外的一筆。",
+   "suggestion_zh": "改為 interpretive（alt: contextual, intra_tradition），claims 補入 pos187/pos188。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.buddhist-precept-vs-gita-war]",
+   "severity": "minor",
+   "problem_zh": "conflict 自己承認『知識庫沒有任何一方處理對方』『經文並未針對戰場情境另設例外』，按規範第 3 點與『不要把沒有談到當成衝突』應是 contextual 或 no_conflict；alternative_types 列 logical 沒有依據（對象與條件不同）。這筆也使摘要看起來像是佛教與印度教在殺人上正面衝突。",
+   "suggestion_zh": "移除 alternative_types 的 logical，說明這是對象不同的並置而非衝突。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.theravada-ruler-vs-manu-king]; notes_zh",
+   "severity": "major",
+   "problem_zh": "此項的 DN17 主張的受話者是『各方敵對諸王』，教導的是不要殺生；《摩奴》7:110-124 是國王如何處理國內阻撓者，兩者對象與條件不同，沒有直接要求相反。conflict 自己也承認『知識庫中兩邊都沒有處理對方』，卻在 notes_zh 中被列為兩件『真正需要使用者自行取捨』的衝突之一，並以 logical 為 alternative_types，這是把未談及當成衝突。",
+   "suggestion_zh": "type 維持 contextual 或 no_conflict，刪除 alternative logical；notes_zh 改為只有 blood-revenge 一筆是同條件下相反的指引，或說明此項為弱衝突。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.executing-thieves-karma-vs-licit]",
+   "severity": "minor",
+   "problem_zh": "這筆比較的是『業果評價』（上座部注釋敘事：劊子手投生無頭）與『合法性條件』（孟子、阿奎那），自己承認回答的不是同一問題，且 clm.pli-att.sn19.16.a 是過去世故事敘事，不是規範。實質為 no_conflict。",
+   "suggestion_zh": "type 改為 no_conflict，說明為不同層次，保留對照。"
+  },
+  {
+   "where": "conflicts[conf.life.killing_humans.self-defense-intent-aquinas-vs-rodef]",
+   "severity": "minor",
+   "problem_zh": "resolution 說兩者『結構近似（優先非致死手段、僅必要時致死）』；一個是自衛（阿奎那），一個是救他人（邁蒙尼德），對象不同。聲稱兩者在『蓄意』上可能衝突，缺乏文本支持（邁蒙尼德並未談意圖）。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive 並降低語氣，說明比較兩邊的對象不同。"
+  },
+  {
+   "where": "conflicts[missing]",
+   "severity": "minor",
+   "problem_zh": "漏掉的跨傳統對照：(1) 《韓非子》稱讚軍中斬首為勇，與《老子》31 戰勝以喪禮處之、墨子非攻、不殺降的主張，是同一書內外都有明顯的價值方向相反；(2) 荀子『格者不舍』（require）與荀子 15.16 不殺降者在同一傳統內的並存；(3) 猶太教血親報仇（民 35 的復仇者）與逃城、與《古蘭經》被害者親屬有追究權的並列；(4) 《古蘭經》作戰命令與耆那教、佛教的不殺戒只收了佛教—印度教一組，沒有伊斯蘭—佛教或猶太教—耆那教的對照，不一致。",
+   "suggestion_zh": "補 2–3 筆：韓非軍中斬首 vs 老子31／墨子非攻（contextual/interpretive）；荀子不舍格者 vs 不殺降者（intra_tradition）；血親追究在猶太教的逃城與復仇者並存（intra_tradition）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "漏掉幾條應列的限制：(1) 「佛教沒有要求殺人」不能說，因知識庫含上座部律典中的王命與刑罰（kd01.40/43）；(2) 次經敘事（1 瑪加伯、友弟德）、《申命記》盡滅命令與先知控訴多為敘事，不等於傳統把它當作規範，頻率與敘事稱許不是教義背書；(3) 鄭玄注等注釋讀法不等於儒家整體立場；(4) 錫克教僅 3 筆、道教勸善書僅 9 筆、基督教以經院神學與次經為主，不能代表該傳統（和平主義等未收）；(5) 道家與道教在此是兩個系統，不能合併。位置中雖有提到錫克教，但 cannot_claim 沒有。",
+   "suggestion_zh": "補上述至少 (1)(2)(3)(4) 四條。"
+  },
+  {
+   "where": "comparison.positions[judaism] / summary",
+   "severity": "minor",
+   "problem_zh": "summary 說『猶太教（盡滅命令）…有要求殺人的主張』並單列為與伊斯蘭、《歌》並列的『要求殺人的情境』，但盡滅命令在位置中被限定為特定民族與戰爭情境，同時前述 cannot_claim 才寫『主張數量不代表重要性』，措辭讓猶太教顯得是主要的『要求殺人』傳統；而 238 筆多為敘事與先知控訴。",
+   "suggestion_zh": "補一句『多數為敘事材料與條件式命令』，避免讀成各傳統正規教義的對比。"
+  },
+  {
+   "where": "clusters[clu.life.killing_humans.27]; wording",
+   "severity": "minor",
+   "problem_zh": "群標籤『稱頌或祈求對敵人、惡人的殺戮』中的『惡人』是原文的評價詞，卻以標籤口吻使用，非中性；另 cluster 14『暴政』、cluster 24『殘賊』同樣是原文評價。",
+   "suggestion_zh": "改為『稱頌或祈求對（文本所稱的）敵人與惡人的殺戮』，在標籤中保留引號或『文本所稱』。"
+  }
+ ]
+}

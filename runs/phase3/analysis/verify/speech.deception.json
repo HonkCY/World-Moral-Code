@@ -1,0 +1,121 @@
+{
+ "concept": "speech.deception",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體相當謹慎：多數傳統的 position 與所收主張大致相符，且有 cannot_claim 與 contested 標記。主要問題：(1) war-deception 衝突標為 logical 卻自述不明，應為 interpretive，且漏掉阿奎那與伊斯蘭、猶太教的對照；(2) 『戰爭用計』agreement 把立場不同者歸為共同點；(3) deception-to-save-life 引用的伊斯蘭主張並非救命情境，且屬說謊；(4) hanfei-persuasion 標 intra_tradition 卻混入猶太教主張；(5) 第 01 群 90 筆混合敘事評價、哀歌、惡行清單與禁令；(6) 數條 agreement 把規範內容不同的主張並列。其餘為措辭與但書補強。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.deception.war-deception]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但自述『分不清荀子是否也反對對敵單次用計』且狀態 contested。荀子 15.11 譴責的是『招近募選、隆詐、尚功利之兵』（傭徒式軍隊），15.05 是『仁者之兵高於權謀變詐』的排序，並非明確禁止對敵用詐；伊斯蘭一側只是一句泛稱『戰爭是計謀』。『條件相同』也過度：伊斯蘭主張的對象是 adherents，不是統治者。",
+   "suggestion_zh": "改標 interpretive（或 contextual），alternative_types 才放 logical；修改 conditions_zh，說明三方對象與強度不同（recommend / permit / rank、condemn）。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "缺少『阿奎那限於隱蔽、不許虛假』與《韓非子》『對敵用詐』、伊斯蘭『戰爭是計謀』之間的跨傳統差異。comparison.differences 與 agreements 都提到，但 war-deception 衝突的 claims 未收阿奎那 q071.a03.c，christianity-judith-ambush 又只放在基督宗教內部。另缺：伊斯蘭獲准說謊情境（riyad.261.c）與猶太教『連一句誘騙話也禁止』（mt-deot.2.06.c）之間的許可／禁止對比。",
+   "suggestion_zh": "把阿奎那 q071.a03.c 加入戰爭用詐衝突（標示為『允許隱蔽、不許虛假』的中間立場）；另立伊斯蘭許可性說謊與猶太教 gneivat daat 的 contextual／interpretive 衝突。"
+  },
+  {
+   "where": "comparison.agreements[戰爭或對敵時可用計謀…]",
+   "severity": "major",
+   "problem_zh": "同一條 agreement 把阿奎那（只許隱蔽、不許虛假）、伊斯蘭（泛稱戰爭用計）、法家（對敵用詐）歸為 overlapping『共同點』，但自己又寫出阿奎那與法家立場不同，並在 differences 中另列為分歧；這實際上把差異放進『一致』。",
+   "suggestion_zh": "改為只陳述『都有允許在戰事中隱藏或用計的主張』，並明講阿奎那的界線（不許虛假）使其與法家不屬同一規範，或移出 agreements 只留 differences。"
+  },
+  {
+   "where": "conflicts[conf.speech.deception.deception-to-save-life]",
+   "severity": "major",
+   "problem_zh": "第 b 側 clm.riyad.261.c 談的是『在獲准說謊的情境中以含蓄語較穩妥』，該主張的條件為『為正當目的而獲准說謊』，並非『為保命或救人』；而且屬直接說謊（依 cannot_claim 第 2 項應歸 speech.lying）。把它當作『為他人救命而作偽』與厄肋阿匝爾對比，超出主張所說。",
+   "suggestion_zh": "移除 riyad.261.c，或改述為『獲准說謊的情境（含和解、戰爭等，依所收主張）』並註明不限救命；問題改成『為自己保命而假裝』與『為他人或正當目的作偽』，只保留有明確救助情境的主張（如了凡四訓）。"
+  },
+  {
+   "where": "conflicts[conf.speech.deception.hanfei-persuasion-vs-flattery]",
+   "severity": "major",
+   "problem_zh": "type 標 intra_tradition，但 systems 同時含 legalism 與 judaism，side b 還放了猶太教 mt-deot.2.06.a；類型與內容不符。猶太教『不可慣於甜言誘哄』與韓非『佯不知以助對方自矜』是跨傳統、對象不同（一般人 vs 遊說者），並非同傳統內部；真正的傳統內張力是韓非 12.03.b 與 44.07.a（法家內部）。",
+   "suggestion_zh": "把猶太教主張移出，另立跨傳統的 contextual 條目，或將本條限縮為法家內部；type 與 systems 必須一致。"
+  },
+  {
+   "where": "conflicts[conf.speech.deception.manu-sting-vs-no-deceit]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說後者『出現在對敵作戰與對朋友的行事準則』，但 side b 的 manu.04.185-199.f 是譴責打著正法旗號的『貓式偽善者』（一般人、非統治者），並非對敵或對朋友的準則；與 07.099 的對象（國王）不同。",
+   "suggestion_zh": "分開處理：07.099（國王不用詭詐、識破敵詐）與 04.185（偽善者）；偽善者主張與偵查密探其實沒有衝突，不宜併入。"
+  },
+  {
+   "where": "conflicts[conf.speech.deception.witness-vs-accused]",
+   "severity": "minor",
+   "problem_zh": "狀態 settled 且寫『兩邊並不衝突』，既然自述不衝突，不宜作為衝突條目列出；而且 clm.aquinas q069.a02.g 與古蘭經 2:283 的差異（被告可保留 vs 證人須說）只是情境區分，是否『settled』是整理者的推論，未見兩傳統自己的處理。",
+   "suggestion_zh": "status 改 contested 或將條目移為 differences／情境說明；resolution 註明這是整理者的對照而非傳統的解法。"
+  },
+  {
+   "where": "comparison.agreements[交易中不得用假度量衡…]",
+   "severity": "minor",
+   "problem_zh": "『理由各異（神的審判、聖訓、邪命）』在所列主張中沒有依據：westminster Q142.f、riyad.271.n、amos 8 的主張都沒有寫理由。此外上座部 mn27.p03.x 是『比丘不以假秤欺人』（對象為出家人，屬戒條），與猶太教售糧者、伊斯蘭一般信徒的對象不同，kind 標 same_norm_different_reasons 過強；riyad.271.n 禁的是虛抬競價（najsh），與度量衡不同。",
+   "suggestion_zh": "kind 改為 overlapping，刪掉未見於主張的理由，註明上座部對象為比丘、各傳統對象與行為（度量衡／競價／缺陷）不同。"
+  },
+  {
+   "where": "comparison.agreements[譴責以巧言、甜言掩蓋惡意…]",
+   "severity": "minor",
+   "problem_zh": "列入 quran.002.r09.c，該主張是『對信士自稱相信、私下責問同伴』的兩面性（偽信），不是甜言掩蓋惡意；上座部 dn2.p08.j 是以詭詐巧言求利養的邪命（比丘不為），也不是掩蓋惡意。五者規範內容不同。",
+   "suggestion_zh": "把古蘭經與上座部拆出，另標『表裡不一』與『以巧言求利養』；甜言掩惡意僅留詩篇、集會書、陽明（chuanxilu 2.180.b 是迎合世俗）等。"
+  },
+  {
+   "where": "comparison.agreements[歪曲經典、假託神名或假預言…]",
+   "severity": "minor",
+   "problem_zh": "把 matthew.07.15（假先知偽裝、憑果子辨認）、jeremiah 28（假預言）、quran 2.r09.b（明知竄改神言）、sutrakritanga 1.14（不杜撰經義）歸為一條，但這是『冒充先知』『竄改經文』『杜撰教義』三種不同規範，且耆那教對象是出家者。",
+   "suggestion_zh": "拆成假預言／冒稱受命與歪曲經文兩條，或下調為『各傳統都有與教義真實相關的禁令，內容不同』。"
+  },
+  {
+   "where": "comparison.agreements[各傳統都有禁止或譴責欺詐…]",
+   "severity": "minor",
+   "problem_zh": "『13 個傳統都有』的說法由所列 12 筆主張支撐，但錫克教僅一筆、且為描寫生活方式的敘述（sukhmani.04.7.d），墨家 mozi.28.05.e 等對象為統治／天意；將其與戒條式禁止並列為同一『禁止』，會高估一致性。又 daodejing.19.j 的 stance 為 discourage（絕巧去詐偽），並非禁止。",
+   "suggestion_zh": "在陳述中區分 prohibit／condemn／discourage 與『描寫性貶抑』，註明錫克教只有一筆描述性主張。"
+  },
+  {
+   "where": "clusters[clu.speech.deception.01]",
+   "severity": "major",
+   "problem_zh": "90 筆『一般禁止』分群過於雜燴：含敘事評價（1 Macc 尼加諾爾、特黎豐，創世記 3 蛇受咒）、詩篇中描述惡人口舌詭詐的哀歌（psalms.010.01-11.d）、羅馬書 1:18-32 的惡行清單、約伯 31 的自清誓言、以及河上公注『返質無欺』（discourage）等，規範強度與文類不同，與 norm_zh 所述『不得以欺騙…使人誤信』並不一致。",
+   "suggestion_zh": "把敘事譴責、惡行清單／哀歌描述、明確禁令（prohibit，如 1-peter、leviticus、kp9）分開；至少將 genesis 3、1 Macc 敘事、詩篇哀歌標為 variant 或獨立分群。"
+  },
+  {
+   "where": "clusters[clu.speech.deception.29]",
+   "severity": "minor",
+   "problem_zh": "68 筆『邊緣相關』是收容桶，成員多為 peripheral，與其他群規範內容無關；notes 已說明是為了每筆有歸屬，但這使 cluster 數量無法反映規範數量。",
+   "suggestion_zh": "保留但在摘要與統計中排除；或將可歸入既有群者（如 pli 的幻／誑定義）併入 27。"
+  },
+  {
+   "where": "clusters[clu.speech.deception.15]",
+   "severity": "minor",
+   "problem_zh": "把孝養不使親見其勞（jinsilu）、佯愚避名位（daodejing 67.g，河上公注）、撒母耳託辭、濟貧託辭、含蓄語（riyad.261.c，屬獲准說謊情境）並為一個『為善意目的隱瞞』的正向規範；其中含蓄語涉及說謊、佯愚是注文的讚許，規範內容與強度各異（permit／praise／require）。",
+   "suggestion_zh": "把 riyad.261.c 移至允許說謊相關說明，將 jinsilu 孝養的 require 與其他 permit 分群，或把全群標為 mixed。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "position_zh 『道家所收主張主張絕巧去詐偽』重字；stance 含 praise，但只對應河上公注（解釋性文本）的『佯愚』，不應歸為老子／莊子本文立場；scope『一般人與統治者』未區分本文與注。",
+   "suggestion_zh": "改寫語句；註明 praise 僅來自河上公注，並說明本文只有 discourage／condemn。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "把『以詐回應詐』（vidura.37.001-007.p）與《摩奴》的偽裝偵查並列為印度教立場，容易被讀成印度教整體允許；該傳統在所收主張中另有 07.099『任何情況都不得詭詐』、vidura.36.022『願族中無人行詭詐』。position 已有 internal_variation，但 summary_zh 與 stances 把 permit／require 與禁止同列，未標示來源文本只有維杜羅一筆。",
+   "suggestion_zh": "在 position_zh 註明對等回應只見於維杜羅一筆、偽裝偵查限於司法與治安。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "stances 列 permit，但只對應 pli-att.mn109.p02.a『知者可如不知者提問』（註釋中的提問許可），並非允許欺騙；reasons_zh 提到『邪命』，在 position 內與心的雜染合述，未指出主要來自註釋。",
+   "suggestion_zh": "在 position_zh 說明 permit 僅指提問，並標示理由多見於註釋，而非經文本身。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項應有的但書：(1) 不能把佯愚（河上公注）、含蓄語、撒母耳託辭等當作各傳統『允許欺騙』的一般立場，因為多為個案或注文；(2) 法家同書亦譴責諂諛、表裡不一，不能說法家整體贊成詐術（position 已提，cannot_claim 未寫）；(3) 不能說阿奎那的『隱蔽≠虛假』界線為其他傳統所共有；(4) 上座部與耆那教的出家者戒條不能直接推及在家眾。",
+   "suggestion_zh": "補上述各項；並註明『理由』欄多為整理者依主張推得，部分傳統所收主張並未列明理由。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『猶太教與基督宗教多連到神的厭惡與審判』、『耆那教與印度教連到業與種姓』的概括未標明是『依所收主張』，且 differences 的 reasons 只引每傳統一兩筆（如耆那教 sutrakritanga.2.01.p06.e 僅『不再積集粗重之業』），支撐面薄；『上座部…以心的雜染』主要來自註釋與 mn7。",
+   "suggestion_zh": "加上『所收主張中』的限定與主張數量，或改成對各傳統的理由寫法保持描述性。"
+  }
+ ]
+}

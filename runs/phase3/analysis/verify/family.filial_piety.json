@@ -1,0 +1,151 @@
+{
+ "concept": "family.filial_piety",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體：位置描述大多貼近主張，能看出各傳統理由的差異，cannot_claim 的 4 項也正確。問題集中在四處。(1) 衝突：parents-vs-wife 把《非儒下》對儒者的批評與阿奎那硬湊，自己寫「無直接衝突」卻標 contextual（應為 no_conflict 或刪除）；teacher-vs-parent 標 justification_only，但「理由不同」沒有主張支持，且漏了摩奴法典內部「父親超過百位正師」與「傳經之父重於生身之父」相反的次序。(2) 漏掉的衝突：孝親與持戒（Cakkana 不殺兔救母，對照阿奎那 q031.a03.f 與傳習錄宰禽獸養親）、服從與婚姻（特倫托要理問答對照舜不告而娶）、上座部「以出家奉侍父母為最上」對照阿奎那禁止為修道遺棄父母，以及墨家對儒者喪禮親迎的批評。(3) 分群：clusters 是關鍵詞程序化初分，成員有誤歸（如 clu.03 混入「孝順」「婦順」「順從眾人」），clu.12、13、16 把方向或對象不同的規範併成一群，clu.02 與 clu.14 過於籠統。(4) 協議與位置：same_norm_different_reasons 一筆內容其實是理由相同，「毆打咒罵」一筆把不同行為與對象都標 same_norm，數個 position 有小幅過度或遺漏（墨家、大乘、法家、錫克教、斯多葛、基督教服從），且 summary 沒說明錫克教與斯多葛只各一筆。",
+ "issues": [
+  {
+   "where": "conflicts[conf.family.filial_piety.parents-vs-wife]",
+   "severity": "major",
+   "problem_zh": "此衝突是拼湊出來的。clm.mozi.39.02.b 出自《非儒下》，是墨家批評儒者（迎妻、為妻服喪三年）的論辯，原文並非一般性的「輕父母重妻子」教導；該主張的概念標記也已從 family.filial_piety condemn 改為 family.kin_priority rank。衝突把它與阿奎那「愛的兩個面向」並列，描述沒說靶子是儒者。resolution 自己寫「沒有直接衝突、可同時成立」，type 卻是 contextual，與 no_conflict 的定義矛盾。兩邊也不是在回答同一個問題。",
+   "suggestion_zh": "若保留，改為 no_conflict 並說明為何看似衝突；或刪除。另立一筆墨家對儒家（親迎禮、為妻服三年之喪與事親之序）的 interpretive／contextual 衝突，並註明 clm.mozi.39.02.a 與 39.02.b 的對象是儒者。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.teacher-vs-parent]",
+   "severity": "major",
+   "problem_zh": "type 為 justification_only，但「理由不同（所傳之法與再生）」沒有主張支持：clm.sefer-hamitzvot.pos209.c 只有「父親與師長，師長優先」，沒有任何理由，適用場合也未詳（known_issues 已說明）。描述也漏了同一段《摩奴法典》的 clm.manu.02.144-156.c：父親超過百位正師，母親超過千位父親，與 .d「傳經之父重於生身之父」在同一傳統內方向不同，這是 intra_tradition 的張力；clm.gautama.02.40-51.g 說母親最尊，這是另一種次序。「規範相近」因此過度簡化。clm.analects.01.02.a 沒有師親比較，放進 claims 只是湊數。",
+   "suggestion_zh": "改成 interpretive 或 intra_tradition（候選：猶太師優先於父；摩奴法典內部「正師／傳經之父」與「父親超過百位正師」並存），納入 manu.02.144-156.c 與 gautama.02.40-51.g，刪去儒家那筆，並刪掉原文沒有的「理由不同」。"
+  },
+  {
+   "where": "comparison.differences[aspect=norm]",
+   "severity": "minor",
+   "problem_zh": "「師長與父母誰優先」只列兩筆主張（猶太、摩奴），卻在句子裡加入儒家「孝之至莫大乎尊親」，claims 欄沒有對應儒家主張，也沒有任何儒家主張在比較師長與父母，讀者會以為儒家對此有立場。摩奴法典也不是單向的「師長重於父親」（見 manu.02.144-156.c）。",
+   "suggestion_zh": "刪去儒家那半句，或另附能支持的儒家主張（例如 clm.mencius.5A.04.a）並說明它不是師親比較；補入摩奴法典內部相反的次序。"
+  },
+  {
+   "where": "comparison.agreements[kind=same_norm_different_reasons, 報恩]",
+   "severity": "minor",
+   "problem_zh": "陳述的是「理由相同（感恩／報恩）」，kind 卻標 same_norm_different_reasons，內容與標籤互相矛盾。clm.quran.031.r02.c 是「要感謝真主、也要感謝父母」的命令，不是以報恩為理由的論證；阿奎那 q031.a03.e 說報恩是道德上的公平，不是正義債務，三者的報恩概念並不等同。",
+   "suggestion_zh": "改為 overlapping，並寫明報恩在上座部（念恩而奉養）、阿奎那（回報所受恩惠）、古蘭經（感謝）三處各自的意義；或只保留上座部與阿奎那並註記古蘭經僅為「感謝」命令。"
+  },
+  {
+   "where": "comparison.agreements[毆打、咒罵或辱罵父母]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，但成員內容不等：猶太與《馬可福音》是咒罵或毆打者處死；摩奴 clm.manu.08.266-277.g 是辱罵母、父、妻、兄弟、兒子、師長者罰一百，並非針對父母；上座部注釋是「賤民」的稱呼；古蘭 clm.quran.046.r02.g 是對父母說「呸」的反面範例，不是毆打或咒罵的禁令。基督教那筆是耶穌引用摩西的話。",
+   "suggestion_zh": "改為 overlapping，逐系寫出禁止的行為（打、咒、輕慢）與對象，不把「說呸」「辱罵一般親屬」併成同一規範。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "「事親的厚薄由利害而非親疏等差決定」缺乏主張支持：clm.mozi.44.47.a 說的是外在情勢（豐年或凶年）不改變事親之親；mozi.44.59.a 說厚親與行為相類而非相稱，都沒有講利害取代等差。「與天志相連」的依據 clm.mozi.27.05.a 說的是不報天，並非談父母。consequences_zh 裡的「以祭祀致孝」「不孝是天下失義」是行為或評價，不是宣稱後果。",
+   "suggestion_zh": "刪去「由利害而非親疏等差決定」，改用 clm.mozi.25.01.a（孝子為親謀富眾治）與 mozi.16.07.a 支持「孝為利親」；補上墨家對儒者親迎與喪禮的批評（mozi.39.02.a/b）作為與儒家的差異。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "代表主張 clm.hanfeizi.10.07.b（stance 標 condemn）是管仲評論人選：以開方十五年不歸見父母作為「不親君」的證據，亦即把不親父母視為不忠的徵兆，與 position「國家利益優先於孝」方向不同，卻被當作該立場的代表。clm.hanfeizi.51.01.g、51.02.b/c/m（子當事父、孝子不非親、不爭父家、賢子樂父）沒有被利用。",
+   "suggestion_zh": "換掉 10.07.b，補入 51.01.g 與 51.02.m；並在衝突中另記法家內部「不親父母即不能親君」與「人主之孝不可凌駕社稷」並存的張力。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.filial-vs-state-legalism]",
+   "severity": "minor",
+   "problem_zh": "clm.hanfeizi.51.02.f 說烈士「進則非君、退則非親」，是批評烈士兩頭都不盡責，並不是把孝放在國家之後，卻被當作法家主張國家優先的證據。三個傳統的情境不同（君主、士人、天子之父），type contextual 合理，但 alternative_types 的 logical 沒有說明。漏掉法家內部的 clm.hanfeizi.10.07.b（不親父母則不能親君）。",
+   "suggestion_zh": "把 51.02.f 改作旁證並註明其意涵；說明 logical 在何種條件下成立；補入 10.07.b 與 51.02.i（人生必養親）作為法家自身並不反孝的對照。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.monastic-leaving-parents]",
+   "severity": "minor",
+   "problem_zh": "標題「不禮拜、不顧養父母」中的「不顧養」沒有任何佛教主張支持；clm.fanwang.minor40.c 原文是不禮拜國王父母、不敬六親，涵蓋範圍比「禮拜父母」寬。resolution 說「各傳統都只限制特定的禮拜或離棄行為」，對大乘出家人的供養義務並無主張支撐。漏掉語料中直接相關的主張：clm.pli-att.kp5.p16.b 與 clm.pli-att.snp2.4.p08.k（以出家奉侍父母是最上的奉侍）、clm.pli.mn81.p02.a（陶師因奉養盲老父母而未出家）。",
+   "suggestion_zh": "標題改為「出家或入修會與對父母的義務」；補入上座部這三筆，並呈現上座部（出家可算最上奉侍，但須使父母生信持戒）與阿奎那（父母需供養時不可入會）的差異；resolution 對大乘部分註明語料只有不禮拜、不敬六親。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.theravada-bhikkhu-bhikkhuni-parents]",
+   "severity": "minor",
+   "problem_zh": "type 是 contextual，resolution 卻說歸為「同一傳統內不同文本的分歧候選」，與 alternative 的 intra_tradition 互相矛盾。兩邊行為不同（比丘探病、給衣布；比丘尼為俗人作務煮粥），在原文沒確認前，不應當作戒律規則的衝突。pc44.a 的條件是「無准許理由」，是否排除探視病親原文未說。",
+   "suggestion_zh": "主要 type 改為 intra_tradition 或 interpretive，status 維持 contested，並在 conditions 註明 pc44.a 的「無准許理由」尚待查證。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.god-vs-parents-christian]",
+   "severity": "minor",
+   "problem_zh": "description 與 resolution 都說兩者針對不同情形、不相互否定，type 卻是 contextual，實質是 no_conflict。配對也不貼切：阿奎那 q101.a04.a 與馬太 15 沒有互相限制；更相關的是 q101.a04.b（不可為修道遺棄需供養的父母）與馬太 15（不可以禮物之名推卸供養）。",
+   "suggestion_zh": "改為 no_conflict，或改為「對神的義務何時限制孝親」並以 q101.a04.a 與 q101.a04.b 為兩端。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.islam-vs-christian-misguiding-parents]",
+   "severity": "minor",
+   "problem_zh": "標題寫「父母信奉他教或引人犯罪」，但伊斯蘭一側只有 clm.riyad.040.p02.g（信多神的母親來訪，仍應接續）。語料中有更貼切的 clm.quran.031.r02.l（父母逼迫設伙伴時不服從，但仍在今世善待），未被引用，伊斯蘭 position 也沒提到不服從的限度。兩者的處境不同，把它標為 contextual 可以，但引文與標題不一致。",
+   "suggestion_zh": "補入 clm.quran.031.r02.l（及其前句 quran.031.r02.k），讓兩邊都是「父母要求犯罪」的情境；伊斯蘭 position 補上「不服從於設伙伴、仍善待」；標題改為「父母要求違背信仰時」。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉有明確語料的衝突或差異。(1) 孝親與持戒的優先：clm.pli-att.sn14.25.p03.e（Cakkana 為救母命而不殺兔）對照 clm.aquinas-st.2-2.q031.a03.f（極端急難捨子女而保父母）與 clm.chuanxilu.3.276.c（宰禽獸以養親），三者對「為父母的生命或奉養能否越過其他規範」的方向不同。(2) 順從與婚姻：clm.trent-cat.2.matrimony.p11.f（不可瞞著或違抗父母締婚）對照 clm.chuanxilu.2.139.c（舜不告而娶，求之良知）。(3) 順從的範圍：clm.enchiridion.30.b（忍受辱罵毆打）、clm.analects.04.18.b／liji.12.014.b（被杖打仍不怨）、clm.xunzi.29.01.a／b（從義不從父）。(4) 墨家對儒家喪葬與親迎之禮的批評（mozi.39.02）。",
+   "suggestion_zh": "至少新增 (1)(2)(4) 三筆，type 分別暫列 interpretive、contextual、interpretive，並說明各自條件；(3) 納入「順從與不從」的差異。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "位置只寫尊敬、奉養與對神優先，漏掉語料中的「服從」：clm.trent-cat.3.04.p04.c、3.04.p06.a（孝敬包括遵從並服從父母）、clm.sirach.03.01-09.c。clm.aquinas-st.2-2.q154.a09.a 是亂倫（親屬間非法性交），卻被當作孝的代表主張；q154 在此只是性規範的標記，不宜作代表。",
+   "suggestion_zh": "補上「服從」及其限度，並換掉 q154.a09.a。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "「殺父母為最重逆罪」比主張更強：clm.youposai.24.p02.g 只說殺父母或辟支佛屬十業道中的重業，「最重」與「逆罪」在該筆沒有，且「逆罪」須對照其他主張確認。「出家人規矩不禮拜父母」沒有一併寫出原文同時列了國王與六親。",
+   "suggestion_zh": "改為「殺父母屬重業」，並照原文寫「不向國王、父母禮拜，不敬六親」。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "internal_variation 寫「以持戒與信使父母安立為最上奉侍」，漏掉原文同時列出的「以出家奉侍」（clm.pli-att.kp5.p16.b、snp2.4.p08.k），這正是上座部與其他傳統在出家與孝上的關鍵差別。另 clm.pli-att.dn19.p02.b 與 an2.1-10.p09.a 只是附帶提到奉養父母，不宜列為代表。",
+   "suggestion_zh": "補入「以出家奉侍父母（需使其生信）」，換掉兩筆代表主張。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "位置沒呈現 clm.daodejing.18.e/g/h 的內容：孝慈之名生於六親不和或大道廢之後，天下太平時孝慈之名不顯。這是道家文本對孝的相對化，與「出於天性」並存，現在只被摘成「民復孝慈」。clm.daodejing.19.b 的 stance 標 praise，是主張標註的特例（命令是「絕仁棄義」，孝慈是後果），不能直接當作對孝的稱許。",
+   "suggestion_zh": "internal_variation 補上「孝慈之名以失和為前提」的讀法，並註明 19.b 的規範是絕仁棄義、孝慈出現在後果。"
+  },
+  {
+   "where": "conflicts[conf.family.filial_piety.daoist-vs-confucian-root]",
+   "severity": "minor",
+   "problem_zh": "resolution 的「與儒家要求孝出於真情可並存」沒有引用任何儒家主張支持；漏了 clm.daodejing.18.e/g/h（孝慈生於失和）與儒家內部對「孝弟為仁之本」的不同讀法 clm.analects.01.02.c（行仁之本，非仁之本）。",
+   "suggestion_zh": "補入 18.e/g/h 與 analects.01.02.c，並引用儒家「孝出於親愛與敬」的主張作為並存的依據，或改為只陳述兩種讀法而不做調和。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "寫「照料與忍讓之責」，漏掉原文的條件與強度：即使父親不好，仍要照料、事事讓他，並忍受他的辱罵與毆打（clm.enchiridion.30.b）。這是語料中對順從限度最嚴的一筆，被削弱成中性的「忍讓」。",
+   "suggestion_zh": "照原文寫出「父親不好也一樣；忍受辱罵與毆打」，並註明語料只有一筆。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "寫「夫妻彼此對待對方親屬的要求」，但 clm.srm.18.ad 的對象只有丈夫（addressees: husbands），要求丈夫尊重妻子的父母與親屬，沒有妻對夫家的一半。",
+   "suggestion_zh": "改為「丈夫應像尊重自己的父母一樣尊重妻子的父母與親屬」。"
+  },
+  {
+   "where": "comparison.summary_zh / 覆蓋度",
+   "severity": "minor",
+   "problem_zh": "summary 把 13 個傳統並列，但錫克教 1 筆、斯多葛 1 筆、法家 10 筆、道教 9 筆，且關於這兩個一筆傳統的 position 只能算「語料裡的一筆」，不能代表傳統立場。summary 沒有說明樣本的不均。",
+   "suggestion_zh": "在 summary 或 notes 註明筆數懸殊（儒家 537 筆，佔 924 筆的六成左右），並說明錫克教與斯多葛的位置只依單筆主張。"
+  },
+  {
+   "where": "clusters（整體）",
+   "severity": "major",
+   "problem_zh": "clusters 是依標題與立場關鍵詞程序化初分的，notes_zh 也承認未人工複核。每筆主張最多歸兩群，造成多處大量誤歸與把不同規範併在一起。(1) clu.12「優先次序」同時放入孝親優先於神與妻子、師長優先於父親、母親最尊、孝為百行之首、道家對孝的相對化、以及儒家日常儀節的敘述，方向互相衝突，規範內容並不相同；clu.13「例外與限度」併放出家（上座部許可、大乘豁免、阿奎那限制）、事神、不義之命、舉業、喪期、宰禽獸、代父朝覲，也未區分出家眾與在家眾；clu.16 把道家、墨家的概念相對化混為一群，且只收 14 筆。(2) clu.03「順從」混入非順從的主張：clm.fanwang.intro.p02.a（孝順是「孝」的合稱，不是服從）、clm.liji.24.048.a、clm.xiaojing.05.d、10.g（對上或對眾人順從，與父母無關）、clm.liji.44.005.b／44.006.a（婦順）。(3) clu.02 有 333 筆、clu.14 有 139 筆，是籠統的桶，無法顯示規範差異。(4) 墨家與道家對孝的概念框架沒有獨立成群，法家「人主之孝與社稷」只歸在 clu.12 與 clu.14。",
+   "suggestion_zh": "人工重分：clu.13 拆為「出家或修道者與父母」「事神優先」「不義或過錯時不從」，再把 clu.03 的錯誤成員移出並另立「順從與其限度」群；clu.12 拆為「孝親對神、師、君、妻的次序」「父母之間（父母誰先）」與「孝為百行之首」；clu.16 拆為「道家對孝慈之名的相對化」與「墨家兼愛框架中的孝」。clu.02 與 clu.14 依內容細分，必要時改標 peripheral。"
+  },
+  {
+   "where": "clusters（polarity 與 fit）",
+   "severity": "minor",
+   "problem_zh": "clu.12 的 polarity 標 mixed，clu.13 標 qualifier：把規範方向混在同一群裡，不符合「依規範內容分群」的要求。多個 core 成員其實是 peripheral，例如 clm.riyad.233.o（代父朝覲）、clm.chuanxilu.1.103.a（為親習舉業）、clm.zhuangzi.04.02.p01.b。",
+   "suggestion_zh": "完成人工分群後重判 fit，把只部分相關的改為 peripheral；mixed 群拆開使每群只含一種方向。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "目前只有 4 項。缺少與已見證據相關的限制：「法家反對孝」（clm.hanfeizi.51.01.g、51.02.i 要求事父、養親）；「佛教各傳統都讓出家人與父母斷絕關係」（上座部有探病與給衣布許可、以出家奉侍父母為最上）；「各傳統都要求無條件服從父母」（荀子從義不從父、古蘭經不服從設伙伴、孝經從令非孝）；「猶太與基督教的死刑條款表示現今實行」；「錫克教或斯多葛有完整的孝觀」（各只有一筆）；「儒家主張的孝文本筆數多等於其他傳統不重視孝」。",
+   "suggestion_zh": "新增上述幾項，並在「所有傳統都把孝視為最高德目」旁註明是依單一傳統（儒家 clm.xiaojing.09.a）不能推及其他。"
+  }
+ ]
+}
