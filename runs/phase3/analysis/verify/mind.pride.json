@@ -1,0 +1,121 @@
+{
+ "concept": "mind.pride",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分析大致忠於語料，沒有發現編造的主張 id，也沒有『logical』誤標；衝突誠實地多為 no_conflict／contextual。主要問題：(1) 分群有混合規範的問題，第 05 群把上座部的任何自比與一般的輕視他人混在一起，第 14 群把豁免、條件性取用與讚許混成一群；(2) 一致點 agreements[3] 以 same_norm 掩蓋對象差異，並用了不貼切的耆那教引文；(3) 八個衝突中數個其實不是衝突（應為 no_conflict），且漏掉斯多亞有條件肯認自豪這個核心議題；(4) summary 的全稱句與 cannot_claim 缺少概念不可等同的限制。其餘為小幅措辭與標記問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.mind.pride.14]",
+   "severity": "major",
+   "problem_zh": "第 14 群把三種性質不同的東西併成「mixed」：(1) 定義上劃出邊界、不算驕（荀子「剛強猛毅非驕暴」、阿奎那「未察覺的動念不重」）；(2) 對某種慢的條件性取用（上座部注釋 an4.159.c「應取用」，stance 為 recommend）；(3) 對克服慢者的讚許（sn22.76.c、莊子各足其性）。norm_zh 也同時涵蓋這三種，只有 6 筆卻混了豁免、許可與稱許。另外斯多亞《手冊》6「只有運用表象合乎自然時才可自豪」是有條件肯認自豪，卻沒有進這一群（也未列入任何地方的例外）。",
+   "suggestion_zh": "拆成「不算驕的界線」「條件性取用／肯認」「克服驕慢受稱許」三群或在 norm_zh 分別標明；把 clm.enchiridion.06.a 納入條件性肯認並在 differences.exceptions 與 positions[stoicism] 說明。"
+  },
+  {
+   "where": "clusters[clu.mind.pride.05]",
+   "severity": "major",
+   "problem_zh": "第 05 群的規範是「不把自己想成較優、相等或較劣而輕視、貶抑他人」，把兩種不同規範混在一起：上座部注釋把優、等、劣任何自比都算慢（心理煩惱）；基督教、儒家等多數是禁止輕視、辱罵他人（人際行為）。成員 137 筆中 108 筆是上座部，核心標準其實是上座部的三種比較，其他傳統只是 variant。衝突 conf.comparison-scope 已發現範圍不同，但群的規範句又把它抹平。",
+   "suggestion_zh": "norm_zh 拆成『不輕蔑、貶抑他人』與『連相等、較劣的自比也算慢（上座部）』兩群，或把後者併入第 09 群。"
+  },
+  {
+   "where": "clusters[clu.mind.pride.09]",
+   "severity": "minor",
+   "problem_zh": "第 09 群 257 筆全標 core，由上座部（約 229 筆）、大乘 19、印度教 9 組成；「九種慢、我慢隨眠、斷結證阿羅漢」是佛教教義術語，印度教《歌》的 ahaṅkāra 與之只是相近，卻以同群 core 呈現。耆那教、錫克教的我執類主張不在此群，群名「修行者」又偏向佛教。",
+   "suggestion_zh": "印度教與大乘成員標為 variant，並在 note_zh 說明這一群的詞彙以上座部注釋為準；或另立『我執／我慢作為解脫障礙』跨傳統群。"
+  },
+  {
+   "where": "clusters[clu.mind.pride.02]",
+   "severity": "minor",
+   "problem_zh": "第 02 群規範句「不可自誇」把禁止自誇與基督教「誇耀因主」（1 Cor 1.26-31.a 是許可轉向神的誇耀，而非單純禁止）當作同一個 core；道家的「不自伐、不自矜」（24 筆）與第 12 群『有成就不居功』幾乎重疊。",
+   "suggestion_zh": "1 Cor 1:31 與耶利米 9 的「因主誇耀」標為 variant 或移入條件性肯認；說明第 02 與第 12 群的分界。"
+  },
+  {
+   "where": "clusters[clu.mind.pride.01]",
+   "severity": "minor",
+   "problem_zh": "第 01 群是殘餘類（228 筆『沒落入其他群者』），note_zh 已承認，但它同時是最大的群，且包含基督教『監督不可是初信者』（1 Tim 3 clm.1-timothy.03.01-07.o，是對教職候選人的資格條件）這種規範內容不同的主張，不是一般性禁止。",
+   "suggestion_zh": "標示為 residual，並把此類資格條件、定義類主張移出或另歸。"
+  },
+  {
+   "where": "comparison.agreements[3] (出身學識不自高)",
+   "severity": "major",
+   "problem_zh": "statement 稱「在上座部、大乘、耆那教、印度教、基督教、伊斯蘭、猶太教與儒家都有明文」，kind 標 same_norm，但引用的證據中 clm.sutrakritanga.1.13.c 實際是『因自負知識而說謊者不能成就德行』（耆那教出家者，主軸是說謊），並不是不因出身學識自高輕人；大乘 youposai 與 kp9 注釋、耆那教針對出家者／菩薩，儒家 jinsilu.12.018 與伊斯蘭 quran.040.r09.b 針對 all_people，對象與強度不同。標為 same_norm 掩蓋了對象差異（differences.population 另列但沒有回頭修正此項）。",
+   "suggestion_zh": "把 kind 改為 overlapping，並更換耆那教代表主張（如 acaranga 1.02.03.a 不以家世自誇）；在 statement 中註明對象（出家者／一般人）。"
+  },
+  {
+   "where": "comparison.agreements[1] (財富權位不驕人)",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，statement 列出的理由有『天意、法、解脫、福分』，但『解脫』對應的傳統（上座部、耆那教）並不在 systems；引用的伊斯蘭 quran.028.r08.a 只是勸蓋倫不要因財富狂喜自滿，錫克教 sukhmani.12.2.a 是『有財富便驕傲受貶斥』，與『富不驕貧、貴不傲賤』（對他人的態度）並不完全同義；道家老子 9、13（富貴不宜驕）反而被漏掉。",
+   "suggestion_zh": "systems 補上 daojia，statement 區分『不因財富自滿』與『不以財富輕視窮人』，刪掉未對應的『解脫』。"
+  },
+  {
+   "where": "comparison.agreements[4] (我執與自我高舉)",
+   "severity": "minor",
+   "problem_zh": "statement 稱各傳統『都把自我高舉視為根本問題』，並說一神教『主要放在對神的關係上』。但伊斯蘭 riyad.072.d 把 kibr 定義為『拒斥真理並輕蔑他人』（重點在對人與真理），耆那教引文 acaranga.1.03.02.i 是列為激情之一，不是『解脫障礙』的核心；『根本問題』是整理者的概括，超出六筆引文所說。",
+   "suggestion_zh": "改為『這些傳統都把它放進與解脫或與神關係受阻的敘述中』，去掉『根本問題』，伊斯蘭歸入『拒斥真理與輕蔑他人』而非單純對神。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 說『希伯來聖經背景的篇章（馬加比、所羅門書）』：1 馬加比與所羅門智訓是次經／第二正典，並非希伯來聖經；此外位置只列阿奎那『死罪』，而證據 aquinas q162.a06.d 同時有『未察覺的動念不重』，在 stances 中雖有 exempt，但文字未提；保羅被刺使不至自高（2 Cor 12.f）與『愚妄地誇耀』（2 Cor 11.16-29）的自述在 position 中也沒有說明。",
+   "suggestion_zh": "改為『次經／第二正典篇章』；補一句動念與 exempt 的來源；說明保羅的誇耀屬被迫的對照說法。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫『以自期證果之慢捨舊慢（應取用但最後仍須捨）』：clm.pli-att.an4.159.c 的 exceptions 是『對這種應取用之慢的愛著（nikanti）仍須捨棄』，注釋也說它『雖屬不善卻應取用，不牽引結生』。『最後仍須捨』沒有指出捨的是對它的執著，容易被讀成這種慢本身要斷。stances 列『praise』但摘要中沒有找到稱讚慢的主張（只有 recommend）。",
+   "suggestion_zh": "改寫為『對這種慢的執著仍須捨棄』，並核對『praise』是否應移出。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "只收 3 筆，position 說『不因外在之物自豪，只有運用表象合乎自然時才可自豪』，卻把整體 stances 標成 discourage/prohibit，沒有反映 enchiridion.06.a 其實是『有條件地允許自豪』；summary_zh 的『所有收錄傳統都對驕慢採否定或勸阻』因此需要加註。",
+   "suggestion_zh": "stances 補上條件性許可（如 permit/recommend 的對應標記），summary_zh 改為『除斯多亞允許基於自己的善之自豪外』。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "stances 含 praise，但依據 clm.zhuangzi.01.02.b 的標記是 praise:mind.pride，內容其實是稱許『各足其性、不羨大』，並非稱讚驕傲；position_zh 的詮釋（郭象注取消高低比較）屬註疏立場，與老子『不自伐而有功』（含功利理由：不自伐才有功）併為一個 daojia 位置，內部差異只在 internal_variation 一句帶過。",
+   "suggestion_zh": "註明 praise 標記的對象是『不比較』而非驕傲；在 reasons_zh 區分老子的功利理由與莊子注的各足其性。"
+  },
+  {
+   "where": "conflicts[conf.mind.pride.boast-in-lord]",
+   "severity": "minor",
+   "problem_zh": "此條 systems 只有 christianity、claims 只有 1 Cor 1 與 1 Cor 5，但 description_zh 又提到耶利米 9（猶太教）；兩段針對的對象本來不同（因主誇耀 vs 對淫亂事件自誇），不構成真正的衝突，更接近 no_conflict；type 標 contextual 偏離。",
+   "suggestion_zh": "type 改 no_conflict（alternative interpretive）；耶利米 9 若要用就補進 claims 與 systems。"
+  },
+  {
+   "where": "conflicts[conf.mind.pride.aquinas-mortal-vs-unnoticed]",
+   "severity": "minor",
+   "problem_zh": "兩段同出阿奎那，是同一作品內的區分（經理性同意與否），type 應為 intra_tradition 或 no_conflict；現在 primary 為 contextual、intra_tradition 在 alternative，順序顛倒。a05 與 a06.d 屬同一框架內兩個層次，不是對立主張。",
+   "suggestion_zh": "primary 改為 intra_tradition（或 no_conflict）。"
+  },
+  {
+   "where": "conflicts[conf.mind.pride.direction-of-humility]",
+   "severity": "minor",
+   "problem_zh": "墨子『貴不傲賤』（規範，約束貴者）與摩奴對首陀羅品行的稱許（clm.manu.09.324-336.h，描述性稱許，且 pop 為 shudras、條件為非困境時）並不是同一議題上的對立，更接近『要求落在不同身分者』的差異。標 contextual 且在 conditions_zh 自己承認對象相反，等於承認不是衝突；同時沒有指出這一條規範只落在低位者身上這個階序不對稱。",
+   "suggestion_zh": "type 改為 no_conflict 或放入 differences.population；若保留，明說摩奴只要求低位者、墨子只要求高位者，兩者都不是對同一人的相反要求。"
+  },
+  {
+   "where": "conflicts[conf.mind.pride.wealth-and-pride-difficulty]",
+   "severity": "minor",
+   "problem_zh": "type 標 interpretive，但三者對富者驕傲的判斷（《論語》是難易比較、維杜羅是致慢之物、提摩太前書是勸誡）並沒有給出對立的規範，是 conditions_zh 自己說『三者都沒有鼓勵富者驕傲』；這是 no_conflict 或 justification_only 的描述。『若讀法把易當成寬容標準』是推測性的讀法。",
+   "suggestion_zh": "type 改為 no_conflict，刪除推測性讀法或標明是假設。"
+  },
+  {
+   "where": "conflicts (missing)",
+   "severity": "minor",
+   "problem_zh": "缺少一個值得標出的 contested：斯多亞《手冊》6『運用表象合乎自然時才可自豪』（有條件肯認自豪）對上基督教／猶太教『誇耀只因主』與儒家『學問為己不驕』，以及大乘/上座部把任何自比視為慢。這是『可以驕傲嗎』這個核心問題中唯一明確的許可，沒有進任何衝突或比較。",
+   "suggestion_zh": "新增 contested 或 no_conflict 條目，分析斯多亞條件性自豪與其他傳統的『誇耀轉向／斷慢』之差異。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條重要限制：(1) 不能把 māna、kibr、驕、haumai/ahaṅkāra、καυχάομαι/ὑπερηφανία 視為同一概念（相近不等於相同，規則第 4 條）；(2) 不能說『所有傳統都禁止驕傲』（斯多亞有條件肯認、上座部有應取用之慢）；(3) 斯多亞僅 3 筆、道教 6 筆，不能代表該傳統整體；(4) 摩奴對首陀羅的不自高是階序服事中的要求，不能當作一般的謙卑規範。",
+   "suggestion_zh": "補上以上限制；第 1 條亦可在 notes_zh 說明。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『所有收錄傳統都對驕慢採否定或勸阻立場』與語料有出入：斯多亞《手冊》6 有條件肯認自豪、上座部 an4.159.c 為 recommend、阿奎那有未察覺動念的 exempt。『幾乎沒有』雖已軟化，但前半句是全稱。另外『一神教把它說成對神的悖逆』未涵蓋伊斯蘭 riyad.072.d 的『輕蔑他人』與猶太教的『恃財恃智』等人際面向。",
+   "suggestion_zh": "改為『幾乎所有收錄傳統都…，少數例外為…』，並補上一神教的人際面向。"
+  }
+ ]
+}

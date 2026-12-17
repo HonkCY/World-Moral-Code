@@ -1,0 +1,115 @@
+{
+ "concept": "governance.ruler_virtue",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構完整，引文與 id 大多可核對；主要問題有三類：(1) 部分協議把不同規範合併，例如以身作則把印度、佛典的自制算進來，不說謊把『聽信謊言』算進來，舜禹 vs 王子搜視為行為相近；(2) 兩個衝突有問題（attire-frugality 近乎虛構，hao-wu 引入語料外理由），amaziah 不構成衝突；(3) 漏掉法家『嚴、無救赦』對寬刑慈惠、莊子『不任知』對智慧明辨、『惠／仁』對『勝於勞心施惠』等同一對象下的真實對立；另分群 11 把異質規範壓成一群，分群 05／06／16 混合多項規範。cannot_claim 需補充注疏層次與取樣比重。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0] (以身作則 same_norm_different_reasons)",
+   "severity": "major",
+   "problem_zh": "把印度與佛典納入「統治者自身端正，百姓才會隨之」並不被所列主張支持：clm.manu.07.036-044.f 只說國王日夜制御感官，clm.pli-att.dn26.p03.a 只說王者以十善法統攝自己的行動，兩者都沒有「百姓仿效／歸順」的內容。又陳述說「河上公注說人君正身而有國」，但所列 clm.daodejing.58.i 只是「人君宜端正自身」，『正身而有國』是 clm.daodejing.57.i。結果是把「自制」與「示範化民」兩種規範壓成一條，掩蓋了差異。",
+   "suggestion_zh": "把這條拆成兩條：(1) 以身作則、民隨之（儒家為主，道家河上公注 57.q、57.i，含上行下效的機制）；(2) 君主自制自律（印度、佛典注釋、儒道亦有），標明印度與佛典的主張未談百姓仿效。修正引用的主張 id 與陳述相符。"
+  },
+  {
+   "where": "comparison.agreements[4] (不說謊、守信，kind=same_norm)",
+   "severity": "major",
+   "problem_zh": "標為 same_norm 但各筆內容不同：伊斯蘭與印度是君主本人不說謊（clm.riyad.072.i、clm.vidura.35.032-038.a『不可為土地說謊』）；clm.proverbs.29.01-17.l 說的是統治者不宜『聽信』謊言（後果是侍從皆惡），並非君主不說謊；儒家 clm.analects.01.05.b 是『信』（守信於民）。把『說謊』『聽信謊言』『守信』合成同一規範，且判為完全相同。",
+   "suggestion_zh": "改為 overlapping，並分開寫：君主自己不欺騙（伊斯蘭、印度）、君主守信用於民（儒家）、君主不聽信謊言（箴言，後果機制也不同）。箴言那筆移出或另列。"
+  },
+  {
+   "where": "comparison.agreements[6] 與 conflicts[throne-value] (舜禹有天下而不與 vs 王子搜不以國傷生)",
+   "severity": "major",
+   "problem_zh": "稱兩者『稱許的行為相近』不成立：《論語》8.18 稱許的是舜禹『已經有天下』而不據為己有；《莊子》28.06 稱許的是王子搜逃避／不願為君、不以國傷生。前者是擔任君位而不自矜，後者是避開君位，行為並不相近，只是都不貪位。標為 same_norm_different_reasons 過度整合；throne-value 衝突又自己承認『是否應承擔君位』取向不同，兩處說法不一致。",
+   "suggestion_zh": "改為 overlapping／only partially：共同點只限『不以君位為己有或為樂』；明寫差異（持位而不與 vs 辭位避位）。把兩處合併成一個項目，不要一處說行為相近、一處說取向不同。"
+  },
+  {
+   "where": "comparison.agreements[3] (公正無私，overlapping)",
+   "severity": "minor",
+   "problem_zh": "把法家 clm.hanfeizi.25.09.a『明主之道忠法』當作君主公正的代表。該筆的 known_issues 明說『忠法』語義簡約且可有異解，並不談公正、不偏私；法家的『依法』與其他傳統以義、正直為本的公正，內容不同。",
+   "suggestion_zh": "法家改引明確談不偏私的主張，或在該條註明法家的『依法』是法制性的整齊劃一，與道德性公正不同；若找不到支持就移除法家。"
+  },
+  {
+   "where": "comparison.agreements[1] (儉約)",
+   "severity": "minor",
+   "problem_zh": "儉約協議的 systems 只列墨、道、儒、猶、法，漏掉分群 02 內已有的主張：印度（clm.apastamba.2.25.01-15.f 生活不超過師長臣僚、clm.vidura.38.024-033.a 分財與臣僕）、佛典（clm.pli.dn5.p07.c 以合法賦稅積財、拒收獻財）、基督教（clm.sirach.* ）。印度在 position 中也沒提儉約或分財。",
+   "suggestion_zh": "把印度、佛典（及基督教若確有）補進此協議並註明內容不同（分財、合法賦稅 vs 宮室衣服節用）；hinduism position 補一句分財與不優於師臣。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "major",
+   "problem_zh": "法家 position 只寫謹慎、儉約、去好惡、受諫與避亡徵，漏掉語料中法家對君主的另一項明確要求：clm.hanfeizi.39.05.a『君明而嚴，嚴在無救赦』。這使法家看起來只是儒道的縮小版，隱去它與慈惠、寬刑主張（分群 03、clm.daodejing.74.c）直接對立的一面。另外 reasons_zh『去好惡以免臣下利用』不見於 clm.hanfeizi.08.06.c，該筆自己的理由是『喜好會多事，憎惡會生怨』。",
+   "suggestion_zh": "補上『明而嚴、不予救赦』；把去好惡的理由改為該筆所寫（多事、生怨），『免被臣下利用』若要保留需有他筆支持並標出處。"
+  },
+  {
+   "where": "conflicts[hao-wu-vs-qu-xihao]",
+   "severity": "major",
+   "problem_zh": "conditions_zh 說『韓非的去好惡是為了不被臣下揣摩利用』，但被引的 clm.hanfeizi.08.06.c 的理由是『喜之則多事，惡之則生怨』，並無被臣下利用的內容，屬語料外補充。此外 side a 引的 clm.analects.12.19.b『子欲善而民善』談的是君主自己向善，並非談好惡，不宜作為『慎好惡』的證據；『兩傳統各自未回應對方』也是無依據的斷言。",
+   "suggestion_zh": "改用 08.06.c 實際寫的理由；把 analects.12.19.b 移除或改用 liji 其他筆；刪除『各自未回應』。類型維持 interpretive（慎表現 vs 去除）可，但要說明 Liji 的『慎』是審慎表現，並不要求沒有好惡。"
+  },
+  {
+   "where": "conflicts[attire-frugality]",
+   "severity": "major",
+   "problem_zh": "近乎虛構的衝突。clm.mozi.06.02.a 只談日常製衣以適體為足，沒有任何一句談祭服或禮儀場合；《論語》8.21 也沒有反對日用儉約。resolution_zh 自己說兩者『沒有直接駁斥對方』、日常儉約相同。『墨家的標準以實用為限、所以不許祭服華美』是從語料推出的，不是主張內容。",
+   "suggestion_zh": "移除此衝突，或改為 no_conflict／justification_only 並列入 agreements（日用儉約相同，一方另稱許祭服盡美，另一方語料未談祭服，列入 cannot_claim）。"
+  },
+  {
+   "where": "conflicts[kings-assessment-amaziah]",
+   "severity": "minor",
+   "problem_zh": "同一傳統內對同一君王的兩處評語（行正但不如大衛／不是全心）自身說明不相反，是編纂角度差異，不是 ruler_virtue 概念下的規範衝突，放進 conflicts 會讓人誤以為猶太史書內部矛盾。",
+   "suggestion_zh": "改為 differences（form 或 reasons）中的註記，或標成 no_conflict；不要作為衝突項。"
+  },
+  {
+   "where": "conflicts[punishment-severity] 與 conflicts[anger-war]",
+   "severity": "minor",
+   "problem_zh": "兩項都承認『不是直接相反』，且 Manu『既嚴厲又溫和』並未與河上公『寬刑』指向相反行為，屬配對偏弱。真正的對立在語料中另有：clm.hanfeizi.39.05.a（嚴、無救赦）對 clm.daodejing.74.c（寬刑）及分群 03 的惠民。anger-war 的 side b 是朱熹引張敬夫的注，作為孟子立場的證據層次偏低。",
+   "suggestion_zh": "把 punishment-severity 改為法家（無救赦）對道家河上公注（寬刑）／儒家惠民，Manu 作為『依事務兼用』的第三立場；anger-war 補上 Mencius 1B.03 原文，或註明此處是注家立場。"
+  },
+  {
+   "where": "conflicts（遺漏）：法家『嚴、無救赦』vs 慈惠寬刑",
+   "severity": "major",
+   "problem_zh": "漏列同一對象（君主）下方向相反的規範：clm.hanfeizi.39.05.a『嚴在不予救赦』對 clm.daodejing.74.c『寬刑罰』及分群 03 的寬仁慈惠（孟子等）。兩邊對象都是君主，差別在理由（保君權／民歸）與強度，是典型應分析的 contextual／value 衝突。",
+   "suggestion_zh": "新增衝突並標明理由差異（臣忠 vs 民心），列出 hanfeizi.39.05.a、daodejing.74.c、至少一筆孟子惠民主張；punishment-severity 可併入。"
+  },
+  {
+   "where": "conflicts（遺漏）：好知／不任知 vs 智慧明辨",
+   "severity": "major",
+   "problem_zh": "分群 09 要求君主智慧明辨（荀子、智慧書、clm.hanfeizi.48.06.h、Manu），而莊子 clm.zhuangzi.10.06.b／10.07.a／10.07.f 譴責在上者『好知』、要求『治天下不任知』，同一對象（君主）。此處兩邊『知』的意涵可能不同（機巧之知 vs 明辨），正適合列為 interpretive／contextual 衝突，現在完全沒提。同理 clm.zhuangzi.13.05.a『與天相合勝於勞心施惠』、07.01.a（仁不及泰氏）與墨家『為君必惠』（clm.mozi.16.08.b）、儒家惠民也有對立未列。",
+   "suggestion_zh": "新增『知』與『惠／仁』兩項衝突，並說明概念可能不同而標 contested。"
+  },
+  {
+   "where": "conflicts（遺漏）：佛典不用刀杖 vs 印度／法家刑杖",
+   "severity": "minor",
+   "problem_zh": "clm.pli.dn26.p01.c、dn26.p07.o 稱許轉輪王不用刑杖刀劍；clm.vidura.34.052-062.c、Manu 7.022-035 把施刑杖視為君主正當職責。對象同為君主，但佛典是理想敘事、印度是現實職責，可列為 contextual／genre。",
+   "suggestion_zh": "新增一項 contextual 衝突，或在 differences 的 form 中明寫此對照，並註明不可據此斷言兩者實際相反。"
+  },
+  {
+   "where": "clusters[clu.governance.ruler_virtue.11]",
+   "severity": "major",
+   "problem_zh": "把不同規範壓成一群：猶太史書『行神眼中正』是對個別君王的評語（非通則）、儒家天命／民心（clm.daxue.zhuan10.p01.h）、墨家天志鬼神、印度 clm.gautama.11.01-11.b『國王行善事』與 clm.vidura.35.059-067.e 剎帝利善行（原文並無敬神或神罰）。Hindu 兩筆歸入『敬神承天』缺乏依據；荀子 14.04.b『人主明其德則天下歸之』談的是民歸，不是敬神。",
+   "suggestion_zh": "把此群拆為：(1) 猶太史書對君王的神前評斷、(2) 墨家天志鬼神賞罰、(3) 儒家天命無常；Hindu 與荀子那幾筆改到分群 07／14／03。標題避免用『敬神』涵蓋天命。"
+  },
+  {
+   "where": "clusters[clu.governance.ruler_virtue.05] 與 [06]",
+   "severity": "minor",
+   "problem_zh": "05 同時含謙卑、承擔過失、納諫、親近賢者四種規範，且混入 clm.analects.08.21.c『禹宮室卑下』（屬儉約，應在 02）、clm.wisdom.06.*『聽取智慧教誨』（是向智慧學習，與向賢者／師長請益不同）。06 把無為、去欲、不爭、不以君位自重併為一群，clm.daodejing.13.i『愛身為民父母』更近於愛民（03）。分群 16 也把驕傲、暴虐、欺詐合併。",
+   "suggestion_zh": "05 至少拆成『自責承擔過失』與『虛心受諫、親賢』；06 拆『無為而治』與『不以君位為己』；移動 analects.08.21.c。若不拆，在 note_zh 註明該群包含多個子規範，不要用 norm_zh 當單一規範。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 說『依所收的七、八筆經外書與註解』，實際共有 16 筆；列出的 claims 也只有 10 筆。另 reasons_zh 把亞奎那 q058.a06『法律正義主要在君主』說成『指為君主尤需之德』，該筆是 define（結構性角色）而不是要求某德。",
+   "suggestion_zh": "改寫筆數為『16 筆』，補齊 claims 或說明取樣；亞奎那兩筆分開寫：一筆界定法律正義的位置，一筆要求酒德。"
+  },
+  {
+   "where": "comparison.positions[islam] 與 summary_zh",
+   "severity": "minor",
+   "problem_zh": "Islam reasons_zh『公正與誠實；對受託者負責』是規範內容而非主張給的理由，consequences_zh『公正領袖受讚』也近乎重述；語料實際的後果是 clm.riyad.046.b 的『列入蒙受真主蔭庇的人』與 044.p02.k『禮敬公正者屬尊崇真主』，宗教性理由被略去。summary_zh『多數傳統要求克己、儉約、公正』對基督教、伊斯蘭不成立（兩者語料無克己、儉約）。",
+   "suggestion_zh": "改用語料寫明的神前後果；summary 改為『多個傳統』或逐一指明哪些傳統涵蓋哪一項。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項必要的限制：(1) 不能說君主『正身』『自制』在各傳統指向相同（見 agreements[0]）；(2) 佛典材料多為註釋書（pli-att 20 筆）與轉輪王敘事，不能當作佛教整體或當時實際王政的要求；(3) 道家主張大量來自河上公、王弼、郭象的注，不能當作《老》《莊》原文立場；(4) 儒家 449 筆佔 57%，頻率不代表正當性（notes_zh 有提，但 cannot_claim 沒有）。",
+   "suggestion_zh": "補入上述四項。"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "concept": "speech.restraint",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上位置描述與主張大致相符，衝突多已降為 contextual／interpretive 並標 contested，未見明顯捏造的邏輯衝突。主要問題在分群與一致處：clu.16 與 clu.06 把不同規範混在一起；『與女性交談』的 agreement 誤把儒家公庭不談婦女（話題限制）當同類；數條 agreement 的 kind 標得過強（same_norm）而未明示對象差異。衝突方面，Manu 對毗杜羅的 type 與條件不一致，道家對佛陀一條缺少規範對規範的對應，且漏列猶太教『聽得進才說』與便西拉的張力。cannot_claim 可再補四項限定。",
+ "issues": [
+  {
+   "where": "comparison.agreements[對女性言語的限制]",
+   "severity": "major",
+   "problem_zh": "把儒家 clm.liji.02.007.d「公庭不言婦女」當作限制「與女性交談」的同類規範。該主張適用對象是官員，內容是在公庭上不談論婦女這個話題，不是限制與女性說話；猶太教（clm.avot.1.05.c 針對男性與妻子、clm.mt-deot.5.07.j 針對學者在市集）與印度教（clm.apastamba.1.03.15-33.b 針對梵行學生）才是限制與女性交談。三者的對象與情境也不同（妻子、學者、學生），卻放在同一句。",
+   "suggestion_zh": "移除儒家或改寫為「儒家只有公庭上不談論婦女的話題限制，與前三者規範的行為不同」；並註明三方的對象（男性／學者／學生）；kind 維持 overlapping 即可，並在 cannot_claim 補一條說明這些限制多針對特定身分的男性，且不同於 cluster 15 中對妻子或婦女自身的言語要求。"
+  },
+  {
+   "where": "clusters[clu.speech.restraint.06]",
+   "severity": "major",
+   "problem_zh": "「只說善言或有益之言，否則沉默」群混入方向相反或不同的主張：clm.manu.02.074-088.i「真實語勝於靜默」是把真實語排在沉默之上，與群名所述『沉默優於不當之言』不同；clm.exodus.14.01-14.a（站定看拯救）是信靠上帝而不出聲，clm.job.13.01-12.a 是虛假辯護不如沉默；clm.pli.dn29.p08.a、clm.pli.dn9.p06.a 是描述佛陀說法的目的，不是對說話者的規範；上座部「只說法、只說善語」並無『否則沉默』的選項。",
+   "suggestion_zh": "將 Manu 移到例外或另立「真實語與沉默的排序」小群；Exodus、Job 另歸「信靠中的靜默」或「虛偽之言不如不說」；上座部描述佛陀說法目的的兩筆改歸 18 或標為 variant；群的 norm_zh 註明標準因傳統而異（善／仁／有益／真實）。"
+  },
+  {
+   "where": "clusters[clu.speech.restraint.16]",
+   "severity": "major",
+   "problem_zh": "63 筆含多種不同規範的雜湊：飲食與就寢不言、居喪不言、公庭不談婦女與犬馬、聽法保持安靜、便溺止語、耆那僧不指認盜賊與不告知船漏、特倫托教理對牧者講解性事須謹慎、猶太教『不要隨眾稱陰謀』（isaiah.08）、伊斯蘭不向人提起惡夢等。有的是儀式或禮儀性的靜默，有的是話題限制，有的是不揭發的出家規範，有的是講解方式，彼此不是同一規範。",
+   "suggestion_zh": "拆成至少：進食／便溺／就寢時不言；居喪與祭祀的言語規範；公庭與官場的話題限制（可併入 14）；聽法與誦經時安靜；出家者對世俗事不評述不指認（可併入 17）；對敏感話題的措辭（性、惡夢等）。其餘無法歸類者放入 22。"
+  },
+  {
+   "where": "comparison.agreements[進食時不說話]",
+   "severity": "minor",
+   "problem_zh": "把印度教 clm.manu.03.231-242.j 當作與『進食不說話』相近，但該主張是婆羅門賓客在祭祖儀式中應默食，儀式脈絡不同於日常飲食禮儀或戒條；陳述中還列入猶太教（邁蒙尼德解手時不說話），但 systems 沒有猶太教，且自己承認是另一情境，不宜放進同一句 agreement。",
+   "suggestion_zh": "將印度教改述為「祭祖儀式中賓客默食」並標示儀式脈絡；刪除猶太教；kind 維持 overlapping。"
+  },
+  {
+   "where": "conflicts[conf.speech.restraint.dao-silent-vs-buddha-teaching]",
+   "severity": "minor",
+   "problem_zh": "兩側不構成對同一行為的規範：clm.pli.mn77.p04.c 是弟子推崇佛陀『知才說知』的描述（pop 為 teachers，不是要求說或不說的規範），《道德經》56 是『知者不言』的讚語；兩者的『言』不同（描述道 vs. 說法），衝突較接近依讀法才成立的張力，且文本自己已說明沒有互相引用。",
+   "suggestion_zh": "降為 interpretive 且只保留 interpretive（移除 contextual 為替代），或改列入 differences（assumptions）而非 conflict；至少在描述中註明佛陀一側是弟子對佛陀的稱述。"
+  },
+  {
+   "where": "conflicts[conf.speech.restraint.manu-truth-vs-silence]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual，但兩側（clm.manu.02.074-088.i、clm.vidura.36.005-012.m）都沒有不同的條件或對象，conditions_zh 只說「出自不同文本與文類」，並非情境差異；毗杜羅同時說真實語居第二，resolution 的『若要開口先要真實』是整理者的讀法，已註明，但 type 與其不一致。",
+   "suggestion_zh": "type 改為 interpretive（alternative 可保留 contextual 並說明候選讀法），或標 contested 並明說兩者在『沉默與真實語孰優』上是不同排序，缺乏文本內的條件化。"
+  },
+  {
+   "where": "conflicts[missed]",
+   "severity": "minor",
+   "problem_zh": "漏列一組情境性張力：猶太教 clm.mt-deot.5.07.f（話有益且會被聽從才說，否則沉默）與便西拉 clm.sirach.04.20-31.e（有助保全時不要緘默）在『說話是否取決於會不會被接受』上有差別；且已列的莊子對暴君一條與此高度重疊。另外 Manu 與 Islam「說善言否則沉默」之間的真實語／沉默排序也未討論。",
+   "suggestion_zh": "新增一筆 contextual/interpretive 衝突，或在莊子—便西拉那筆中加入 mt-deot.5.07.f 作為第三條主張。"
+  },
+  {
+   "where": "comparison.agreements[少說列為德行]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，但納入的 clm.gautama.02.01-13.w 是對學生『避免 vāda（暫讀為多言）』，原文詞義未定，且主張未說明理由，不適合作為『理由不同』的證據；耆那教、上座部、道家的『少言』分別針對出家眾、比丘與一般人，同樣被放進同一規範。",
+   "suggestion_zh": "改以 overlapping，並在文字中註明對象差異（出家眾／學生／一般人）；印度教改引 clm.vidura.34.073-083.a 或註明詞義未定。"
+  },
+  {
+   "where": "comparison.agreements[未被問不先開口，不插話]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm，但各傳統的對象不同：儒家為對尊長的禮、印度教為學生對師、耆那教與上座部律藏為出家眾對師長、猶太教與基督教為一般人，強度也不同（戒條 vs 勸勉）；伊斯蘭一條是年長者先發言，不等於『未被問不開口』。",
+   "suggestion_zh": "kind 改為 overlapping，並逐傳統標明對象與強度；伊斯蘭一項註明為『長者先發言』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項應有的限定：(1) 儒家禮書與印度教法經中大量情境性規定（居喪、祭祀、進食等）是禮儀或儀式規範，不能當作對一般人『慎言』的一般要求；(2) 與女性交談的限制針對特定身分，不能說明各傳統對女性言語的整體立場；(3) 『沉默優於』、『真實語優於沉默』、『善言否則沉默』不能互相等同；(4) 道家與上座部對『不言』的理由不同（至道不可言 vs. 問題性質而擱置），不能合併為同一觀點。",
+   "suggestion_zh": "補上述四項至 cannot_claim。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "『少言遊行被當作修行典範』的『典範』帶有評價；另 position 的『不服從多言者被逐』需確認是否僅為《烏塔拉紮亞納》比喻性的敘述。",
+   "suggestion_zh": "改為『將少言遊行描述為修行者的行止』等中性說法，並核對該主張的規範強度。"
+  },
+  {
+   "where": "clusters[clu.speech.restraint.15]",
+   "severity": "minor",
+   "problem_zh": "群內混合兩個方向：對男性（學生、學者、丈夫）限制與女性交談，與對女性本人（妻子、婦女）要求約束言語或沉靜（clm.sirach.26.13-29.b、clm.gautama.18.01-11.c、clm.manu.05.158-169.g、clm.manu.09.025-030.b）；規範對象、內容不同。",
+   "suggestion_zh": "拆為『男性與女性交談之限制』與『對妻子／婦女自身之言語要求』兩群，或至少以 fit 標示 variant 與說明。"
+  }
+ ]
+}

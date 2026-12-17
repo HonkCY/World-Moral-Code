@@ -1,0 +1,127 @@
+{
+ "concept": "property.wealth_use",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上傳統立場大多忠於所收主張，887 筆主張全部有歸入至少一群，引用 id 也存在。主要問題有三：(1) 大乘立場把「分四份」誤寫為含布施；(2) 喪葬衝突被標為 logical，並把孟子 1B.16（喪具隨貧富不算踰禮）當成厚葬證據，而儒家本身有稱家與家貧簡葬的條件；(3) 遺漏耆那在家者營作與蓄財受責 vs 佛教在家者四分（兩份經營）的分歧。另外 clu.01 把要求、勸諭、稱讚與施捨方式限制全部標為 core，分群過粗；多個協議（猶太與伊斯蘭限制全捐、同一基本所需協議）掩蓋了強度與對象的差異；少數衝突（dunya-share、equal-vs-graded、earth-treasure）型別或系統清單不精確。",
+ "issues": [
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "寫成「在家者財物應如法守護、分作四份並布施」。所引 clm.youposai.14.p03.o 的四份是：一份供養父母、自己、妻子眷屬，兩份如法販博（經營），一份積藏備用，四份之中沒有布施。布施見於另一筆 clm.youposai.22.p03.d（財物既自用亦應布施），兩者被併成同一個分配。",
+   "suggestion_zh": "把「分四份」與「也應布施」分開寫：四份為家用、經營、儲備；另有主張讚歎自用兼布施。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_use.09]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫「自用、經營、儲備、布施等」，但成員主張（優婆塞戒、DN31、AN8.54 的四分）內容是受用、事業、儲存，沒有布施一份。標籤使讀者以為四分含布施。",
+   "suggestion_zh": "把 norm_zh 改為「自用（或供養家人）、經營、儲備」，布施另歸 clu.01。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_use.01]",
+   "severity": "major",
+   "problem_zh": "165 筆全標 core，混入「要求」（1 Tim 6:17 富人要慷慨）、「勸告」、「稱讚」、「方式限制」（Aquinas 2-2.q032.a10.d 施捨須按受助者情況斟酌、a10.b 不宜超過所需）。norm_zh 自己寫「含勸勉、稱讚與要求」，等於把強度不同的規範放在同一群，下游的 same_norm 協議也因此成立過寬。",
+   "suggestion_zh": "至少依強度與對象拆成：對富人／一般人的施捨義務、勸諭或稱讚、出家眾互相分享、統治者以財養民；把「施捨的方式與分量」的主張（a10.b、a10.d）歸入 clu.03 或另立群，並用 variant 標示。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_use.12]",
+   "severity": "minor",
+   "problem_zh": "「指定用途的施物不得改用」收了 clm.gongguoge.guo2.06.a（道教：非理使用法信錢物，按錢計過）與 clm.aquinas-st.2-2.q062.a05.b（聖職買賣款須作善用）。前者是不合理使用信施，後者是不當所得的處理，都不是「施物依施主指定用途」；與 sifen 的 np20–23、fanwang 的規範並非同一規範。",
+   "suggestion_zh": "改標 peripheral 並加 note_zh，或移到 clu.10 或 clu.17。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_use.13]",
+   "severity": "minor",
+   "problem_zh": "「出家眾與僧團：不積蓄、只取所需、如法分配」收了 clm.sifen-bhiksuni.np20–23（施物不得改用）與 clm.gongguoge.gong4.11.a（對一般教徒的穿粗衣記功）。前者與 clu.12 重複且不談積蓄，後者的對象是 adherents 而非出家眾。這一群同時裝了不儲藏、只取所需、分配規則三種規範。",
+   "suggestion_zh": "拆成「不儲藏」「只取所需」「分配規則」，np20–23 只留在 clu.12，gong4.11 改入 clu.16 或 clu.04。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_use.21 / .22 / .23]",
+   "severity": "minor",
+   "problem_zh": "polarity 用了 \"qualifier\"，規範沒有定義這個值；clu.21 把婦女、僕役、子女的處分權限放在同一群，其中有的是限制（Manu 9.187 婦女不得私取積存），有的是賦權（巴利注釋：丈夫交付妻子權限、Manu 9.7 使妻子負責收支），方向相反。",
+   "suggestion_zh": "把限制與賦權分群，或標 variant 並寫明方向相反。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "summary 說通則是「節儉儲糧與保存財富以備危難」。Manu 4.1–14.f 是四種儲糧方式皆可，4.g 則排序為不為明日儲糧者更優，並非通則偏向儲糧；保存財富備急難只見於對國王的 Manu 7.211-216.c。對象被泛化為所有人。",
+   "suggestion_zh": "改為：婆羅門家主的儲糧有四種做法，其中少儲者被評為更優；國王則被要求保存財富備急難。"
+  },
+  {
+   "where": "comparison.agreements[judaism+islam 限制全部捐出]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭一方只有 clm.riyad.002.p03.f（先知對卡爾卜的個別勸告，recommend）和 riyad.001.p01.l（重病者不許施三分之二或一半，針對病人薩ʿ德）。猶太一方 clm.mt-deot.5.12.a 是對所有人的禁止，理由是成為眾人負擔。強度（禁止 vs 個案勸告）、對象（所有人 vs 特定的個人或病人）、理由都不同，卻標成 overlapping 而且寫成兩傳統都「限制」。",
+   "suggestion_zh": "改寫成：猶太文本有一般禁令；伊斯蘭文本有對個別人的勸告與病重者的限額，不能說兩者規範相同；補上強度與對象的差異。"
+  },
+  {
+   "where": "comparison.agreements[以財力供養家人 / 基本所需]",
+   "severity": "minor",
+   "problem_zh": "「飲食衣物只求基本所需；統治者的用度尤須節制」把兩個規範合成一條，並把斯多噶（學生）、墨家（統治者）、上座部、伊斯蘭、儒家放進同一個 overlapping，但各自的對象與理由不同。",
+   "suggestion_zh": "拆成「個人只取所需」與「統治者節用」，並在每一條標出各傳統的對象。"
+  },
+  {
+   "where": "comparison.agreements[kind=same_norm_different_reasons, 有餘應施予窮人]",
+   "severity": "minor",
+   "problem_zh": "列了 8 個傳統為 same_norm，但群內包含從義務到單純稱讚的強度差異，道家 daojia 與印度法典的主張有的是對統治者、有的是普遍準則，實際不是同一個規範。",
+   "suggestion_zh": "改為 overlapping，或分列各傳統的強度與對象，不要整組標 same_norm。"
+  },
+  {
+   "where": "conflicts[conf.property.wealth_use.funeral-lavish-vs-sparing]",
+   "severity": "major",
+   "problem_zh": "標成 logical，但自己的 conditions_zh 就寫明儒家文本有「稱家之有無」與「家貧可簡葬」的限制。clm.mencius.2B.07.a 是 rank，條件是「得之且有財時」，clm.mencius.1B.16.a 是 permit，內容是喪具厚薄隨貧富不算踰禮，並不是主張厚葬。因此說孟子「提到棺槨衣衾之美」並要求厚葬，是誤讀 1B.16。墨子的 25.08 是對所有人的 require，兩邊的強度（rank／permit vs require）與條件（有財 vs 無條件）並不對稱。",
+   "suggestion_zh": "改為 contextual（以富有且得之者為條件），alternative_types 列 logical 與 interpretive；只有「家有財」這個子情境才可能是 logical，要明說。描述中對 1B.16 的敘述要改為「依貧富而異，不算踰禮」，不要用它作為厚葬證據。"
+  },
+  {
+   "where": "conflicts[conf.property.wealth_use.give-all-vs-keep]",
+   "severity": "minor",
+   "problem_zh": "描述把 clm.riyad.002.p03.f 寫成「先知勸人留一部分財產」，原主張只針對卡爾卜（提出全部施捨作悔改時）；邁蒙尼德禁令的理由（因此成為眾人負擔）也沒有寫進去。主型別 interpretive 與 contextual 可能顛倒：馬可 10:17 是對特定富人，最主要的是對象不同。",
+   "suggestion_zh": "描述改成具體對象與條件；邁蒙尼德補上理由；主型別考慮 contextual，interpretive 放進 alternative_types。"
+  },
+  {
+   "where": "conflicts[conf.property.wealth_use.earth-treasure-vs-provision]",
+   "severity": "minor",
+   "problem_zh": "主型別 intra_tradition，但自己的說明是兩邊對象與目的不同（財寶作最終依靠 vs 父母供養子女），這更接近 contextual；而且 Wesley 的「成員不得在地上積蓄財寶」是教會規約，與 Aquinas、哥林多後書出自不同文本類型，不應只當同一內部讀法。",
+   "suggestion_zh": "主型別改 contextual，intra_tradition 放 alternative_types；注明引文層級（會社規約、經文、神學注釋）。"
+  },
+  {
+   "where": "conflicts[conf.property.wealth_use.equal-vs-graded]",
+   "severity": "minor",
+   "problem_zh": "哥林多後書 8:8-15（以有餘補不足）出自基督宗教，卻與墨子 vs 荀子（等差）放在同一衝突，系統清單含 christianity，但基督宗教這邊並沒有與等差對立的主張；實際只有墨家對儒家的對立。",
+   "suggestion_zh": "把 clm.2-corinthians.08.08-15.b 移出，或另列為與墨家同方向的支持；衝突限於墨子與荀子。"
+  },
+  {
+   "where": "conflicts[conf.property.wealth_use.dunya-share]",
+   "severity": "minor",
+   "problem_zh": "兩邊其實不是對立：古蘭經 28:77 是勸勿忘現世的份，耆那經與金口約翰是批評戀著奢華。連描述中也說「不一定針對基本享用」，標 interpretive 相當於創造一個衝突。可標 no_conflict，或說明為什麼只有某讀法會衝突。",
+   "suggestion_zh": "主型別改 no_conflict 或 contextual，並寫出「現世的份」若指享樂而非必需才構成衝突。"
+  },
+  {
+   "where": "comparison.conflicts（遺漏）",
+   "severity": "major",
+   "problem_zh": "漏了在家者經營與蓄財是否正當的分歧：耆那 clm.sutrakritanga.2.02.p06.g 把家居以錢幣經商、持有金銀穀物列為過惡生活，而上座部 DN31／AN8.54 與大乘優婆塞戒要求在家者把兩份用於經營（農商）並儲存一份。對象雖都是在家者，但價值取向相反，應記為衝突（contextual 或 interpretive，視耆那「過惡生活」的語境而定）。",
+   "suggestion_zh": "新增衝突：耆那在家者的營作與蓄財受責 vs 佛教在家者分四份、兩份經營；說明耆那另有「為享用立限」的在家者讚語（2.07.p02.a）。"
+  },
+  {
+   "where": "comparison.conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "未處理 Manu 4.g（少儲糧者更優）與 Manu 7.211 及上座部、儒家的儲備要求之間的關係；儲蓄的 clu.15 有 24 筆，但沒有 conflict 或 no_conflict 說明。",
+   "suggestion_zh": "補一筆 no_conflict 或 contextual：婆羅門家主的少儲 vs 國王儲備。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "position 只引 2 筆（enchiridion.33.h、39.a），語料另有 clm.enchiridion.31.c（依祖俗適度獻祭，不吝嗇、不超過能力），共 3 筆，分析中也沒有說明為何不納入。",
+   "suggestion_zh": "在 position 的 claims 或 scope_zh 補上 31.c，或說明排除理由。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺少幾項容易被誤讀的話：不能說各傳統的「分成四份」是同一種財務建議（佛教三份＋儲存 vs 其他）；不能說佛教整體鼓勵變賣財產（上座部在家者規範是正當得財與分配）；不能說統治者節用就是一般人的節儉；不能說伊斯蘭有普遍的捐出上限（目前只有病重者與個案勸告）。",
+   "suggestion_zh": "補上這些條目。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary 說「福音書與部分佛教文本鼓勵捨棄所有」。語料裡佛教文本的捨棄多是對出家者或個案，在家者部分卻是正當得財與分配；沒有指出對象，容易讀成佛教一般勸人捨棄。",
+   "suggestion_zh": "改寫為「福音書對特定富人有變賣之勸；佛教與耆那對出家者要求不儲藏、對在家者則規範得財與用財」。"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "concept": "meta.motivation",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構合理（16 群、15 項衝突，大多以 contextual／no_conflict 保守處理，沒有明顯把人口或條件不同硬標 logical）。主要問題：(1) 摘要把伊斯蘭寫成『同時肯定為上帝而行』，與其語料只有求賞相矛盾；(2) 上座部位置漏掉《清淨道論》『為福果＝中品、為自己解脫＝中品』的排序；(3) agreements[0] 把墨家『不為聲譽』當成『不求賞』；(4) charity-for-god-vs-for-the-person 以假設的排他性造出 logical 備選的衝突；(5) 數個分群混入方向相反或不相干的主張（cluster 16 的 hanfeizi.26.01.a 與 Wesley、cluster 12 的 Xunzi 與 hanfeizi.37.04.a、cluster 04 的 mencius.7B.33.h、cluster 11 的 an5.147.e）；(6) cannot_claim 缺少大乘、道家、耆那、印度教、伊斯蘭的樣本限制與筆數不等於重要性；(7) 衝突說明裡有未定義的括號數字，且 Mohist 46.06 的證據引文取自質疑者之口。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "位置寫「戒、布施的動機以出離、法、少欲知足、慈心為上」，但 clm.pli-vism.01.03.p02.c 把『為自己解脫』列為中品、『為一切眾生解脫的波羅蜜戒』才是上品；clm.pli-vism.01.03.p02.a 又把『為求福果』列為中品（非被斥）、『為名』列為下品。位置只摘取出離為上，漏掉《清淨道論》的三品排序，且與『為求福果＝中品』和『為生天＝繫縛』的張力未交代。",
+   "suggestion_zh": "改寫為：注釋與經典以『求有、渴愛』為下，《清淨道論》另依動機分三品（為名／為福果／為應做；渴愛／為自己解脫／為一切眾生解脫），並說明經文對『求生天』的負面判斷與《清淨道論》『福果＝中品』並列，不統稱『出離為上』。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "摘要說「基督教與伊斯蘭同時肯定為上帝而行與期待賞報」，但伊斯蘭的 7 筆主張全部是求回賜、赦罪、免火獄，沒有一筆說為真主自身而行；cannot_claim 自己也寫『語料未收伊斯蘭關於純粹動機的論述』。摘要與本文及 cannot_claim 自相矛盾，等於把基督教的結構套給伊斯蘭。",
+   "suggestion_zh": "把伊斯蘭拆開：『基督教同時肯定為上帝自身而愛與期待賞報；伊斯蘭語料只見肯定期待回賜』。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "同一筆『同規範、異理由』把墨家算進『不以利、賞或果報為目的』，引用的 clm.mozi.44.61.a 只說『愛人不為聲譽』，是不為名，不是不為賞或果報；墨家另有 35.05.j 設賞罰以勸賢，語料裡未見墨家個人層面主張不求賞。同時把猶太教（不以賞為條件）與佛教（不為生天）、儒家（不謀利）放在同一規範下，但猶太教內另有 2.01.c、2.16.c 與《悔改篇》10.5 容許賞罰，儒家『利』指私利功效，Gita 為『行動果報』，佛教為『生天』，對象並不等同。",
+   "suggestion_zh": "把墨家移出此項，或改為『不為聲譽』的另一項一致；此項限於儒、Gita、猶太〈先賢〉1.3／《悔改》10、佛教，並註明『利／賞／果報／生天』指涉不同，屬 overlapping 而非同一規範。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "『猶太、基督、儒家都承認動機有層次』的儒家證據 clm.liji.32.014.b 只是描述『行仁同功而異情』（安仁、利仁、畏罪者），沒有像《悔改篇》10.5 那樣把層次當教學階段，也沒有像阿奎那那樣把賞報當預備。三者『有層次』的性質不同（描述性分類／教學次序／神學預備），被歸為同一種『承認層次』。",
+   "suggestion_zh": "改寫成三種不同的層次說，或把儒家一項降為 relatedMatch 並註明只有描述。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "陳述末句『儒家與墨家以仁義或對象為指向』沒有附任何儒、墨主張 id（claims 只列基督教與猶太教），沒有證據支持；且 Mohist 44.30 只是定義，無法推為『指向對象而非神』。",
+   "suggestion_zh": "補上儒墨的證據 id，或刪去該句。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫『個人的動機不在討論之列』，但同一位置的 internal_variation 與 claims 又列 clm.hanfeizi.37.04.a（condemn，談行義的時機與動機）。『不在討論之列』與其自列主張矛盾；另外 37.04 的主角是君主，不是個人修養。",
+   "suggestion_zh": "改為『語料絕大多數談統治者如何運用誘因；僅 37.04 一筆涉及行義的時機與存心』。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "漏掉 clm.gita.02.42-46.a（貶斥以天界為最高、許諾享樂權勢果報的吠陀言辭論者）。這是與佛教『不為生天』最接近的一筆，也是與伊斯蘭、基督教『期待來世賞報』的對照材料，卻只出現在 claims 清單，沒進 position_zh、agreements 或衝突。",
+   "suggestion_zh": "在 position_zh 與 agreements 補上『不以天界之樂為目的』，並評估是否能補一筆與賞報傳統的衝突。"
+  },
+  {
+   "where": "comparison.positions[mohism] / cluster 16",
+   "severity": "minor",
+   "problem_zh": "clm.mozi.46.06.a 的 known_issues_zh 明載『人不見而助，鬼不見而富』是巫馬子的設問，不是墨子認定的前提；conflicts[mohism-reward-and-disinterest] 的證據 quote 正好摘巫馬子的嘲諷句，並寫成『46.6 稱無人相助、無鬼使富而仍為義是可貴』。把質疑者的話當成立場方的證據。",
+   "suggestion_zh": "evidence 改用『我貴其見我亦從事，不見我亦從事者』，並在說明裡標示『巫馬子設問，墨子以兩臣下之喻回答』。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.charity-for-god-vs-for-the-person]",
+   "severity": "major",
+   "problem_zh": "Trent 3.01.p01.d 與 3.04.p01.b 回答『愛鄰人的終極理由是否為上帝』，clm.mozi.44.30.a 只是《墨經》對『利人』的定義（語境未明，known_issues 還說後文『利富人』另有所為未明）。語料沒有兩邊互相排他的陳述，卻標 interpretive／alternative logical，並寫『若兩者都要求排他，則為邏輯對立』，是以假設的排他性製造衝突。且墨家主張沒有 scope，無法確認對象與條件。",
+   "suggestion_zh": "降為 no_conflict 或 contextual（不同問題：終極理由 vs 對象界定），移除 alternative_types 的 logical；說明語料沒有墨家排除神為理由的文字。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.legalist-incentive-vs-confucian-profit]",
+   "severity": "minor",
+   "problem_zh": "主要型別 contextual，卻把 logical 列為備選，並說『在君主是否應以利為說辭上可能邏輯相反』。Mencius 6B.04 的情境是宋牼遊說秦楚罷兵（說服者的說辭），Hanfei 則是制度設計，兩者問題不同；『君主對臣下的做法』並非 Mencius 該段的主題（6B.04.b 談臣子弟事君父兄懷仁義，可算對臣下的期待，但沒有談君主如何驅動臣下）。",
+   "suggestion_zh": "移除 logical 備選，改寫為不同層次（說辭／存心 vs 制度），並說明語料沒有儒家談君主以賞罰驅動臣下的主張。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.islam-reward-vs-others]",
+   "severity": "minor",
+   "problem_zh": "衝突項把伊斯蘭同時對上猶太與大乘兩邊，但實際上伊斯蘭對猶太〈先賢〉2.01.c、2.16.c 的『權衡賞罰』反而一致，只與《悔改》10.1 與大乘有差。同時說『沒有看到伊斯蘭文本把求賞與純粹動機對立』，卻仍以其為一方。另外沒有納入與上座部『為生天是繫縛』（核心經文）及《薄伽梵歌》2.47 的直接對照，而這兩者才是最直接的賞報／不為賞對立。",
+   "suggestion_zh": "拆成伊斯蘭 vs 上座部／大乘（求人天樂）與伊斯蘭 vs 猶太《悔改》10.1 兩項，或把 Gita 與上座部納入，並以『population／層次不同』判定型別。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.self-liberation-vs-all-beings]",
+   "severity": "minor",
+   "problem_zh": "自己的說明寫『不構成直接衝突，可以讀成兩個尺度』，status 卻設為 contested，型別 intra_tradition；理論上應屬 no_conflict 或 contextual。另外它漏了 Vism 01.03.p02.a 的另一組三品（名／福果／應做），與 p02.c 的三品是兩套排序，兩套如何並用沒有交代。",
+   "suggestion_zh": "型別改 no_conflict／contextual，status 與說明一致；補 p02.a 的對照。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.theravada-future-vs-no-heaven]",
+   "severity": "minor",
+   "problem_zh": "描述引用的『156』『4』『9』『17』『131』『132』『113』『115』等括號數字沒有定義，讀者無從對應到主張；多筆衝突的說明都有此問題（例如 judaism-reward-vs-disinterest、christian-reward-and-for-god、islam-reward-vs-others）。另外 clm.pli-att.an5.147.e（信業果而施）只是 define，王妃一筆是注釋裡的故事勸告，與比丘的繫縛主張之間的對立，是以『對象與行為分別』勉強解決，沒有說明這兩筆都是注釋而非經文。",
+   "suggestion_zh": "刪除不明的括號數字或改為主張 id；補一句『兩筆皆為注釋，非經文本身』。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.obedience-fear-vs-charity]",
+   "severity": "minor",
+   "problem_zh": "型別 no_conflict，但 conditions_zh 說『兩者都排斥單純的恐懼』——Romans 13 的原文是『不只因忿怒，也因良心』，沒有排斥忿怒（懼罰）為動機；resolution 又說『差別是對恐懼的容許程度』，與『沒有相反要求』矛盾。",
+   "suggestion_zh": "改為『Romans 13 把懼罰與良心並列，Aquinas 要求出於愛德而非奴僕式恐懼；是否容許懼罰為動機，兩者程度不同，語料沒有直接對話』，並改成 contextual 或 interpretive，而不是 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.meta.motivation.wesley-vs-voluntariness]",
+   "severity": "minor",
+   "problem_zh": "把 Wesley 5.f（condemn『除非心裡甘願否則不應行善』之說）與 Philemon、Trent 當成一組衝突，其實三者沒有直接對立，且 Philemon 的片段是 Greek 原文 b 句，引文未說『不出於勉強』（那是 c 句），證據 quote 與所稱 claim 不對應。",
+   "suggestion_zh": "以 clm.philemon.01.08-16.c 的引文為證據，或改標 no_conflict／contextual。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.16]",
+   "severity": "major",
+   "problem_zh": "Cluster 16『忘賞罰、無助無賞仍為善』把 clm.hanfeizi.26.01.a（賞應足以勸善）列為 peripheral，語意正好相反；也把 clm.wesley-gr.05.f（拒斥『心不甘願就不行善』）列為 variant，但那一筆與賞罰無關，是談感覺不足時仍行善。兩筆都不屬此規範。",
+   "suggestion_zh": "將 hanfeizi.26.01.a 移到 cluster 12 為 core，Wesley 5.f 另置於 cluster 03 附近或單獨一群（『不待心意甘願就行善』），從 cluster 16 刪除。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.12]",
+   "severity": "major",
+   "problem_zh": "Cluster 12 標示『國家以賞罰驅動人民與臣下』，卻把 clm.hanfeizi.37.04.a（condemn，行義不可擱置到失冠後）與 clm.xunzi.10.12.a（condemn 以垂事養譽）放進來。後者是儒家對統治者沽名的批評，與『治理者應設賞罰』方向相反，且與 cluster 06／15 重複；37.04 談行義時機，不是賞罰工具。同時墨家僅 35.05.j 一筆，標題『法家、墨家』被一筆撐起。",
+   "suggestion_zh": "移除 xunzi.10.12.a 與 hanfeizi.37.04.a，或另設『統治者為求名而行善的批評』群。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.11]",
+   "severity": "minor",
+   "problem_zh": "『為出離、解脫、法的目的而行』混了至少四個不同規範：以出離為所求（an5.147.d、sn12.3）、少欲知足為上（an5.181／190）、為敬法而受教（mn21）、為滅業而說法（耆那），以及 Vism 01.03.p02.a『為名＜為福果＜為應做』。另把 clm.pli-att.an5.147.e（相信業果而施，為未來生）放為 peripheral，其方向與『為出離』相反，已在 cluster 02 core，不宜重複。jain 的『說法唯為滅業』也被當成與上座部出離同類，缺乏對應的證據。",
+   "suggestion_zh": "拆為『以出離為所求』『不為資具』『為法而學』三群；an5.147.e 從 cluster 11 移出；耆那一筆另列或標為 variant 並註明對象是說法者。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.04]",
+   "severity": "minor",
+   "problem_zh": "clm.chuanxilu.2.134.d（初學者不以壽夭動搖為善之心）被列為 core，但它談的是不因壽命長短而動搖，不是『先以畏懼與求賞入門』。同群 peripheral 的 mencius.7B.33.h（朱熹：不為別的目的）方向還相反（不求利），不屬於『可先用賞罰入門』。",
+   "suggestion_zh": "chuanxilu.2.134.d 改為 variant 或移到 cluster 08；mencius.7B.33.h 從 cluster 04 刪除，改放 cluster 05。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.02]",
+   "severity": "minor",
+   "problem_zh": "Cluster 02 的 core 混合了『勸人以賞報為動機』（Chrys、Trent、Riyad 213／214）、『描述將得賞報』（Avot 2.16.c、Quran 37.r02.c）與『注釋中的故事勸告』（sn16.11、an5.147.e），來源種類與規範強度不同；note 又說『與第03、04、09群方向相反』，但第 04 群是階段說，不與之相反。",
+   "suggestion_zh": "按『勸人以賞為動機』與『描述賞報存在』分組，並修改 note，把 04 改為『相容的階段說』。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.13]",
+   "severity": "minor",
+   "problem_zh": "Cluster 13『敬畏、順服與避罰作為守法動機』涵蓋 Romans 13（強調良心）、Luther（為良心順服）、Exodus 20.18（敬畏使人不犯罪）、Pali sn1.33.f（畏他人非難，屬慚愧之類）與 Liji 12.016（念父母令名）等，主體不是同一規範：有的是因良心而順服，有的是因畏懼，有的是為孝。liji.12.016 又同時列在 cluster 14。note 提到『奧斯定式的愛德動機』，但語料中沒有奧古斯丁的主張，此詞沒有證據。",
+   "suggestion_zh": "拆出『良心而順服』一群；刪除『奧斯定』字樣（Aquinas 才是 cluster 03 的來源）；liji.12.016 只保留 cluster 14。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.01]",
+   "severity": "minor",
+   "problem_zh": "Cluster 01『為上帝（天）的緣故』的 claims 全部是基督教與猶太〈先賢篇〉，標題寫『上帝（天）』使讀者誤以為包含儒家的『天』；內含 clm.chrys-mt.h015.p14.c（敬畏神不應不如哲學家求名）與 aquinas 25.a06.d（法官出於愛德執行死刑），前者實為勸以哲學家求榮的熱忱類比，後者談執法者不出於憎恨，與『為上帝而行』不同。同群 aquinas q071.a04.c、q078.a01.g 為『尋求神的賞報』，與 cluster 02 重複。",
+   "suggestion_zh": "刪去『（天）』；peripheral／variant 中不吻合的兩筆改放他群；說明重複進 02 的成員。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.09]",
+   "severity": "minor",
+   "problem_zh": "Cluster 09 的 variant 中含 clm.jinsilu.07.028.b／c、clm.jinsilu.13.004.a（儒者對佛教的外部批評）。這是他者描述而非佛教對『不為生天』的自述，混入同群會使佛教的自我立場與儒者對佛教的看法被當成同一規範（衝突項雖提到，群內卻未標示）。Mahayana 的 youposai.20.p02.l、23.p01.l 談為畏貧、交易式求樂，屬不同動機。",
+   "suggestion_zh": "把儒家批評移到 cluster 15 一處即可；cluster 09 補註『外部批評已另列』。"
+  },
+  {
+   "where": "clusters[clu.meta.motivation.10]",
+   "severity": "minor",
+   "problem_zh": "Cluster 10 混入 aquinas 25.a06.d（為公益處死不可挽救者）與 clm.sutrakritanga.2.01.p06.u（說法唯為滅業，與利眾生不同），兩者都不是『利益眾生、悲憫』的主張；Mozi 44.30.a（利人是為其人）被列為 core，但它沒有『悲心』或『不求回報』的內容。",
+   "suggestion_zh": "將三筆降為 peripheral 或移除；Mozi 44.30.a 改 variant。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "cannot_claim 太少且有缺漏：(1) 沒有寫明『大乘只有《優婆塞戒經》8 筆，不能代表東亞大乘』；(2) 沒有寫明『道家只有郭象注 2 筆、耆那教只有 1 筆，不能代表其傳統』；(3) 沒有寫明『印度教僅有《薄伽梵歌》與《阿帕斯坦巴法經》，不能代表其他印度教文本』；(4) 沒有寫明『伊斯蘭語料只有聖訓選集與一筆古蘭經，未收《古蘭經》關於為真主而行（如純誠、ikhlāṣ）的更多論述』（其中部分雖寫在 position 的備註，沒進 cannot_claim）；(5) 沒有寫明『頻率不代表重要性：儒家 49 筆、基督教 40 筆多為單一注家或單一文本，不能據筆數推傳統重點』；(6) 沒有說明『法家的賞罰是統治技術，不能與其他傳統的個人動機直接比較』。",
+   "suggestion_zh": "補上 4–6 項上述限制；伊斯蘭那一項改成明確的『不能說伊斯蘭文本支持或反對純粹動機』。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫『行仁義不為利、名、功效』；但同一位置的 internal_variation 與衝突項已承認朱熹『君子並非不想要利，只是不可專以利為心』、《禮記》32.14 承認利仁者、12.016 要求念父母令名。position 開頭仍用強陳述『不為利、名、功效』，沒有標明只是主流一方，也沒有顯示傳統內有嚴格與寬鬆兩種標準。",
+   "suggestion_zh": "在 position_zh 補上『內部另有較寬的讀法（專以利為心才不可、念親名可、利仁者亦行仁）』。"
+  },
+  {
+   "where": "comparison.agreements / differences",
+   "severity": "minor",
+   "problem_zh": "differences 沒有包含『主要規範是否針對特定受眾』以外的差異：例如『動機的來源（外在賞罰／內在本心）』『所否定的是果報、名聲、生天還是私利』四種否定對象，各傳統所排除的對象不同（儒：利與名；Gita：行動果報；佛：生天與渴愛；猶太：賞與來世；墨：聲譽），摘要把它們都稱為『不求果報』，抹平了差異。",
+   "suggestion_zh": "在 differences 新增『被排除的對象不同』一項，並將 agreements[0] 的說明改為『各自排除不同對象』。"
+  }
+ ]
+}

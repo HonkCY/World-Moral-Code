@@ -1,0 +1,121 @@
+{
+ "concept": "self.exemplar",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上位置陳述大致忠於主張，多數衝突已誠實標為詮釋性或情境性，並有適當的 cannot_claim。主要問題四項：(1) 布薩日八戒 24 筆被標 core，與自己的外圍說明矛盾且把八種規範併成一群；(2) 亞伯拉罕一項被標 same_norm_different_reasons，實際是 require 對 praise、重點不同；(3) 阿帕斯坦巴一筆把『古人有光輝故違法無罪』誤述為資格限定，並標 settled；(4) summary 把墨家與孟子當作最大分歧，與自己的衝突分析『不是同一問題』矛盾。其餘為不構成衝突卻標 contextual、對單筆傳統的描述過度、分群中純描述理想人格者被視為 core、未納入的主張（Taittirīya 1.11.k、願求上限）、以及『偏執』等評價詞。主張 id 與分群覆蓋（641 筆皆入群、無不存在 id）檢查通過。",
+ "issues": [
+  {
+   "where": "clusters[clu.self.exemplar.38]",
+   "severity": "major",
+   "problem_zh": "「布薩日守八支戒」24 筆全標 core，但這些主張的規範內容是離殺、不與取、離性行為、離妄語、離酒、一食、離娛樂、離高廣床，主張原文（除 an9.18 兩筆明言「以此效法阿羅漢」外）並未談效法典範。這與 notes_zh 自述「布薩日八戒是外圍歸類」矛盾；而且八種不同規範被塞進一群，違反「依規範內容分群」。它也使上座部 core 筆數與位置的比重失真。",
+   "suggestion_zh": "除 clm.pli.an9.18.a/b 外改為 peripheral 並併入 clu.41（或拆成以『效法阿羅漢』為理由的子群）；不要以 core 呈現。"
+  },
+  {
+   "where": "comparison.agreements[2]（亞伯拉罕）",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但兩條主張並不是同一規範：《古蘭經》16:123 是 require（追隨易卜拉欣的宗教，專一歸向、不配主），《羅馬書》4 是 praise（亞伯拉罕未受割禮時因信稱義，信心腳蹤）。statement 自己也說『取其不同面向』，且主張中沒有各自的『理由』對照，只有被效法的特徵不同。此標記會讓讀者以為兩傳統給出同一命令、只是理由不同。",
+   "suggestion_zh": "改為 overlapping，並明寫：同一人物，一傳統為命令且重點在專一敬拜，另一傳統為稱許且重點在因信稱義與族群論證；強度也不同（require vs praise）。"
+  },
+  {
+   "where": "conflicts[conf.self.exemplar.apastamba-elders-vs-ancients]",
+   "severity": "major",
+   "problem_zh": "description 與 conditions 把 2.13.01-13.e 說成『古人中不合這些資格者的行為不可照做』，並結論『文本本身已以資格限定化解』、status 標 settled。但 2.13.e 的理由（justifications）是『古人因光輝（tejas）殊勝，其違法不招致罪過；後人沒有此殊勝而照做會沉淪』，並非以 2.29 的資格（受教、年長、自制、不貪）來限定；兩段也出自不同章節，文本沒有互相引用。這是把分析者的調和讀法說成文本自己的解法。",
+   "suggestion_zh": "把 resolution 改為：2.13 以『古人有光輝、後人無』為理由，與 2.29 的資格清單是兩個不同的限定機制，語料中未見二者被連結；status 改 provisional 或 contested；補寫古人違法『不招罪』這項主張內容。"
+  },
+  {
+   "where": "comparison.summary_zh 與 differences[population]",
+   "severity": "major",
+   "problem_zh": "summary 把『最大的分歧』定為儒家『人皆可為堯舜』對墨家『逐級向上、依身分階層而不同』。但墨子 11.02.f 是要百姓學習上一級（鄉長、國君、天子）的善言善行（主張自己的 known_issues 說：效法對象是善言善行，不是抽象理想人格），並不是說只有某些階層可成聖；孟子 6B.02 談成聖的可能性。分析者自己在 conf.mohist-tiered-vs-mencius 寫『並非同一個問題上的相反答案』，與 summary 把它當最大分歧互相矛盾。上座部『四眾各有典範』則是願求的標準（an2.130-140.a 並說超出此標準是錯誤願望），也不是同一軸。",
+   "suggestion_zh": "summary 改為指出兩條不同的軸（『誰能成為最高典範』與『向誰取法』），不要把墨家與孟子列為同一問題的兩端；另外可註明上座部有『願求上限』這一獨特內容。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "開頭『幾乎所有收錄的傳統都有以前賢為範本的主張』，但錫克教僅 1 筆（阿爾達斯禱詞稱許，原主張 known_issues 寫明不推廣為對信徒的命令）、東亞大乘僅 1 筆且與效法無直接關係（positions 自己承認），斯多葛僅《手冊》數條。此句掩蓋了語料幾乎空缺的事實。",
+   "suggestion_zh": "改為『收錄的傳統中，有實質材料的為……；錫克教、東亞大乘僅各一筆且關聯有限，不能據以說明其立場』。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] / positions[sikhism] / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "兩個單筆傳統被列為 positions，且 east-asian-mahayana 的 position 內容（勤護持戒）本身不是效法立場；cannot_claim 沒有一條說明『單筆傳統不代表其立場』。",
+   "suggestion_zh": "在 cannot_claim 新增：『不能由語料中僅有一筆的錫克教、東亞大乘推論這些傳統對效法的整體立場』；mahayana position 標示為『語料未收相關主張』。"
+  },
+  {
+   "where": "conflicts[conf.self.exemplar.apastamba-elders-vs-ancients / aquinas-imitate-god-vs-forgive / mohist-tiered-vs-mencius-everyone-can-be-yao]",
+   "severity": "minor",
+   "problem_zh": "三筆的 conditions/resolution 自己寫『並不衝突』『不構成直接衝突』『不構成邏輯衝突』，卻分別標 contextual、contextual、contextual（alt: justification_only）。依規範，檢查過但不構成的應標 no_conflict；其中墨家對孟子是兩者問的不同問題，屬分析者拼出的對照。",
+   "suggestion_zh": "型別改為 no_conflict（alternative_types 可留 contextual），或刪去墨家對孟子這筆。"
+  },
+  {
+   "where": "conflicts[conf.self.exemplar.daojiao-vs-daojia-imitating-worthy]",
+   "severity": "minor",
+   "problem_zh": "《功過格》『見賢不師為一過』（善書計過規則）與郭象注『慕效他人之長，仁已偽』是不同文類、不同傳統，且兩邊皆未互相回應；conditions 自己說對象與關切不同。標 contextual 並暗示是『見賢要不要師』的對立，是分析者合成的衝突。另郭象注是注釋者之說，並非《莊子》原文立場。",
+   "suggestion_zh": "降為 no_conflict 或 interpretive 並註明『只有在把「師」等同「仿效其所長」時才相衝』；或刪除。"
+  },
+  {
+   "where": "conflicts[conf.self.exemplar.zhuangzi-wangtai-vs-guoxiang]",
+   "severity": "minor",
+   "problem_zh": "conditions 稱王駘是『有德而不言之教者』，此描述不在所引 clm.zhuangzi.05.01.a 的主張文字中（主張只有仲尼稱其為聖人、將以為師；known_issues 還說這是寓言表態，不等於普遍義務）。",
+   "suggestion_zh": "改用主張原文的描述，並註明仲尼言論屬寓言人物之言。"
+  },
+  {
+   "where": "conflicts[conf.self.exemplar.mencius-boyi-xia-vs-sage-of-purity]",
+   "severity": "minor",
+   "problem_zh": "resolution/conditions 說『要效法的是孔子的全面，而非伯夷的偏執』，其依據（clm.mencius.5B.01.p02.e 朱熹注、clm.mencius.2A.02.p04.a 願學孔子）沒有列入 claims；而且『偏執』是評價詞，孟子原文只說『隘』、朱注說『偏於一』。引用的兩筆主張也看不出朱熹。",
+   "suggestion_zh": "把 5B.01.p02.e、2A.02.p04.a、2A.09.c 納入 claims 與 evidence；『偏執』改為『偏於一端／隘』。"
+  },
+  {
+   "where": "comparison.agreements[3]（典範有邊界）",
+   "severity": "minor",
+   "problem_zh": "把孟子（不學夷之隘，理由是偏於一端）、阿奎那（僅在『採某一種注解』時才不效法保羅的願望）、阿帕斯坦巴（古人違法，理由是古人有光輝而後人無）合為 overlapping『典範有邊界』，三者的限定理由與強度很不同，且阿奎那一條是條件式的注解。差異被『相近』吸收。另 Taittirīya 1.11.k『只效法教師的善行，不效法其他行為』是最直接的『選擇性效法』主張，沒被納入。",
+   "suggestion_zh": "拆成『以偏頗為由』『以資格／本分為由』『以條件讀法為由』三點，或在 statement 內寫明各自理由；加入 clm.taittiriya.1.11.k。"
+  },
+  {
+   "where": "comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "『儒家以成聖為學的目的』不是理由（clm.xunzi.01.03.c 沒有 justification，只有目的與『捨之為禽獸』的對比）；把目的與理由混在一起，違反『理由與後果分開』。同一條也把基督教『基督先作榜樣』（理由）與上座部『憶念先賢策勵』（功能）並列。",
+   "suggestion_zh": "儒家一項改寫為『目的（至聖人為止），主張未給進一步理由』，或改引 clm.xunzi.21.14.b 的 justification（聖王是盡倫盡制的至足者）。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『以哲人為範而不自稱哲學家』，後半（Ench. 46 不自稱哲學家）在 clu.30 被標為 peripheral，不是效法的理由；claims 中 enchiridion.15.b、46.a 也只是外圍。",
+   "suggestion_zh": "reasons_zh 改為『語料未給理由；僅有以蘇格拉底為準的勸告』。"
+  },
+  {
+   "where": "comparison.positions[christianity].scope_zh",
+   "severity": "minor",
+   "problem_zh": "scope 列『家僕、妻子』為效法的特定對象，但 clm.1-peter.03.01-07.a（妻子順服丈夫）在 clu.07 屬 peripheral，標題與內容皆為順服而非效法典範；1 Peter 2.18-25 的家僕段則確實以基督為範。",
+   "suggestion_zh": "scope 只列家僕（2.18-25）與有主張依據者；妻子一項移除或註明為外圍。"
+  },
+  {
+   "where": "clusters[clu.self.exemplar.11 / 12 / 24 / 13]",
+   "severity": "minor",
+   "problem_zh": "君子、大人、大丈夫的品格標準（34 筆 core）、聖人之德的界定（25 筆 core）、智穩者（2 筆 core）多半是 define／rank 型的理想人格描述（如《論語》16.10 九思），沒有要求『以某人為範本』，但被視為 core，與 notes_zh『外圍群才是只部分相關』的標準不一致；clu.13（63 筆）把舜、禹、周公、顏回、孔子、伯夷、伊尹等不同人物與不同行事併為一群，且伯夷在此被稱許、在 clu.15 被不取，群內未標明。",
+   "suggestion_zh": "把純描述理想人格者降為 variant／peripheral 或另列『理想人格的描述』群；clu.13 依人物或德目拆分，至少在 note_zh 註明伯夷在 clu.15 的對照。"
+  },
+  {
+   "where": "clusters[clu.self.exemplar.09]",
+   "severity": "minor",
+   "problem_zh": "61 筆 core 同時含孟子（性善、人皆可為堯舜）、荀子（積善成聖、聖人是積累而成）、王陽明／朱熹（去人欲存天理）等，成聖的根據不同（本性 vs 積累 vs 天理），position 的 internal_variation 有提到，但群層沒用 variant 標出。",
+   "suggestion_zh": "在 members 的 fit/note_zh 中區分三種進路，或拆成子群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：(1) 道家反對效法的材料全部來自郭象注（2 筆），不能說《莊子》原文或道家整體反對；(2) 上座部『願求上限』與儒家『至聖為止』不可視為同一種；(3) 單筆傳統不代表立場（見上）。",
+   "suggestion_zh": "補上這三條。"
+  },
+  {
+   "where": "comparison.summary_zh（中立性）",
+   "severity": "minor",
+   "problem_zh": "『道家則批評慕效他人』『效法是否有損自得（道家）』將郭象注的立場概稱為道家，且 clm.zhuangzi.14.02.j 的 known_issues 明說郭象並不否定堯舜之德，只是不把堯舜繫在心中；summary 的『批評』稍重。",
+   "suggestion_zh": "改為『郭象注（歸入道家）認為把前賢繫在心中或慕效其所長，則非自得』。"
+  },
+  {
+   "where": "comparison.conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "未見處理：上座部 an2.130-140.a『願求超出舍利弗、目犍連的標準是錯誤願望』（願求有上限）與儒家『學至聖人為止、人皆可為堯舜』（荀子 21.14.b、孟子 6B.02）之間的對照，這是兩傳統對『效法到什麼程度』（question_zh 的第三問）最直接的相異處，可記為 contextual（對象：比丘 vs 一般人）或 no_conflict。",
+   "suggestion_zh": "補一筆 contextual／no_conflict 並寫明對象差異。"
+  }
+ ]
+}

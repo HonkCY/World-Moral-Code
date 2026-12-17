@@ -1,0 +1,169 @@
+{
+ "concept": "life.harm_injury",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構完整，12 個傳統與主要議題（管教、刑罰、不還擊、自衛、種姓差等、意圖）都有涵蓋，引用的主張 id 抽查皆存在、方向大致正確。主要問題：(1) agreements 把補償或限制的主張當成『允許管教』的證據；(2) 伊斯蘭、漢傳佛教、道教的 positions 漏掉關鍵主張（伊斯蘭十歲因禮拜打孩子；優婆塞戒經；了凡四訓『利人時毆詈皆善』）；(3) status-dependent-punishment 把不同罪行當成衝突並掛 logical，其他多條 conflict 的 type 與自身 conditions 不符（應為 no_conflict 或 contextual）；(4) 漏掉戰爭與不還擊之間、印度教內部、伊斯蘭內部（教學與打孩子）的衝突；(5) 兩個過大的群（clu.06、clu.19）與以後果或文體而非規範內容分群（clu.18、clu.19）。cannot_claim 缺筆數懸殊與道墨法脈絡不同兩項。措辭大致中性，但把古蘭的『擊打』寫成『處置』偏緩。",
+ "issues": [
+  {
+   "where": "comparison.agreements[4] (對依附者的管教被允許但有節制)",
+   "severity": "major",
+   "problem_zh": "把 clm.exodus.21.26-27.a（打壞奴僕眼牙須釋放）、clm.riyad.282.e（無故打奴僕的補贖是釋放）當成「管教被允許」的證據，但兩者是對傷害的限制或補償，本身不是允許管教的主張；猶太與伊斯蘭在此一項並無『允許』的正面主張被引用，kind 標 overlapping 但內容其實混合了「允許」與「限制」。基督教 aquinas.q065.a02.f、印度教 manu.08.295-300.b 才是允許。",
+   "suggestion_zh": "拆成兩條：(1) 基督教、印度教、伊斯蘭（riyad.038.i 十歲因禮拜打孩子、quran.004 擊打妻）有許可且附限制；(2) 猶太、伊斯蘭對傷害奴僕設補償或限制。引用的主張須與陳述一一對應。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "立場摘要未提 clm.riyad.038.i（孩子十歲時應因禮拜而打，stance 為 require）等把體罰列為要求的主張，也未提 riyad.028.g/266.f（命人毆打飲酒者）。summary_zh 只說伊斯蘭對管教子女設有限度，與此主張不符；且把古蘭 4 章的『擊打』（原主張為「擊打她們」）寫成「處置」，措辭模糊了主張內容。",
+   "suggestion_zh": "在 position 與 summary 中明寫『擊打』，並加入子女（十歲禮拜）與飲酒者施打的主張；說明哪些主張是 require、哪些是 permit。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "只列四分律與梵網經，漏掉《優婆塞戒經》（youposai.13.p02.m 不打罵鞭撻僮僕、14.minor13.a 不為財命打罵他人、19.p02.k 布施不得打罵僕使等 6 筆）。scope_zh 因此寫成只有比丘、比丘尼與菩薩戒受持者，漏了在家菩薩對僕役的要求；漢傳在家規範其實是此傳統最直接的『不打人』主張。",
+   "suggestion_zh": "補入優婆塞戒經主張並把 scope 改為包含在家菩薩；agreements 中對依附者的條目也可加入此傳統（與印度教、伊斯蘭形成不同方向）。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "漏掉 clm.liaofan.3.08.b（利人時毆人、詈人皆善）與 gongguoge.guo1.13.b（鞭笞疲乏人畜為過）、ganying.26.i；後者是此傳統唯一涉及『毆打可為善』的主張，屬重要的例外面向，但 position 與 stances 都只呈現禁止與譴責。",
+   "suggestion_zh": "加入 liaofan 的『有益於人時可毆詈』並標示其為例外或標準，scope_zh 改為不只『一般人』。"
+  },
+  {
+   "where": "comparison.positions[theravada].scope_zh",
+   "severity": "minor",
+   "problem_zh": "寫「統治者不以刑杖統治」是把 clm.pli-att.snp1.3.p06.d（故事中梵與王拒絕施刑）概括成一般立場，但同概念下 pli 與 pli-att 主張也有刑罰依法執行（cluster 09、dn16 跋耆人古法）。與 conflict intra-theravada-punishment 呈現的內部分歧不一致。",
+   "suggestion_zh": "改成『文本中有國王拒絕施刑的敘述，也有依審查施以刑罰的記載』，或移入 internal_variation_zh。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「佛教、耆那教傾向不還擊與全面不傷」把佛教整體說成傾向全面不傷，而語料中 theravada 同時有刑罰、審查後處置與律藏分級判罪的主張；且『佛教』實際只對應南傳與漢傳。另外『福音書與佛教、耆那教傾向不還擊』與下句 cannot_claim 的『多為出家與修行規範』兩處對一般信眾與出家眾的範圍說法不一。",
+   "suggestion_zh": "把『佛教』改成具體傳統與文本層級（律藏出家規範、在家戒、注釋），並統一範圍說明。"
+  },
+  {
+   "where": "comparison.agreements[0] (same_norm_different_reasons)",
+   "severity": "minor",
+   "problem_zh": "引用 clm.pli.dhp179-196.f，其內容只是「不傷害（anūpaghāta）」一詞，沒有理由或對象，不能支持『理由為業報』；伊斯蘭的理由寫成『先知教導』，與同 agreement 所述『神的誡命與審判』不完全對應。",
+   "suggestion_zh": "改用有明確 justification 的南傳主張（如 ud5.1.a、dhp129-145.b），並按每個傳統各自標出理由。"
+  },
+  {
+   "where": "comparison.agreements[1] (毆打父母、師長、尊者)",
+   "severity": "minor",
+   "problem_zh": "列了四個傳統但 judaism 的 exodus.21.12-16.b 是死刑（強度遠高於其他），pli-att.snp1.7 是『賤民』的品格判定，aquinas 是『越禁之罪』，apastamba 是『不得加害教師』。以 overlapping 歸為同一條會掩蓋強度與對象（父母／教師）的差別。",
+   "suggestion_zh": "加一句各自強度（死刑、賤民身分、罪名、一般禁令）與對象差別，或把 differences 增列 strength。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少 strength 面向：同是『不得打人』，南傳律藏為輕罪（突吉羅、波逸提）、猶太為死刑、梵網經為重戒，沒有被比較；也缺少 form（律條、箴言、敘事、注釋）面向，而此概念有大量敘事與注釋主張。",
+   "suggestion_zh": "補一條 strength 與一條 form 的 difference。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺項：(1)不能說基督教整體反對體罰（德訓篇、阿奎那有允許）已涵蓋，但沒有寫『不能說猶太／伊斯蘭的法定鞭刑代表對一般毆打的接受』；(2)沒有寫『不能說印度教按種姓分等就是所有身體刑都不平等』；(3)沒有寫語料筆數嚴重不均（南傳 243、猶太 112 vs 法家 4、墨家 9），不能以立場筆數比較傳統；(4) 不能說『道家、法家、墨家的「不傷害」等於其他傳統的禁止毆打』（多為治亂論述）。",
+   "suggestion_zh": "補上以上限制，特別是筆數懸殊與道、墨、法的語境不同。"
+  },
+  {
+   "where": "comparison.positions[legalism] / positions[mohism] / positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "三者的主張多為對統治秩序與天下之亂的論述，而非對個人毆打的禁止。legalism 的『刑罰須禁暴』來自 hanfeizi.09.02.g、50.04.c，是主張私鬥不應受賞或不得免罪，並沒有『禁止毆打』的規範；清單也漏了 hanfeizi.36.10.b（臣不得擊君）。",
+   "suggestion_zh": "在 position_zh 說明這是國家秩序脈絡下對私鬥的處理，並引用 36.10.b。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.status-dependent-punishment]",
+   "severity": "major",
+   "problem_zh": "把伊斯蘭（竊盜刑罰不因身分）與印度教（傷人刑罰依種姓）當作衝突，但兩邊罪行不同（竊盜 vs 傷人），且伊斯蘭主張談的是執法公平、印度教談的是依加害人與被害人身分加減罰，並沒有同一問題上的相反要求。alternative_types 還寫 logical，但條件不同不應是 logical。",
+   "suggestion_zh": "改為 no_conflict 或 contextual 並移除 logical；若要保留，應找伊斯蘭文本中對傷人的身分差別規定作對照，否則只在 differences 中並置。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.universal-ahimsa-vs-maiming-penalty]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual 但 alternative_types 列 logical。manu.08.332-336.c 是對竊盜的斷肢，而 sutrakritanga 2.01.p05.g 的受話者是一般人與出家眾，並非對國王；若列 logical 不成立。resolution 與 conditions 也未說明耆那文本是否另有處理統治者的內容（語料未收）。",
+   "suggestion_zh": "移除 logical，並加上『語料未見耆那對統治者刑罰的明文』。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.retaliation-vs-nonretaliation]",
+   "severity": "minor",
+   "problem_zh": "type 判為 interpretive，但 conditions_zh 自己說明是審判刑罰 vs 個人回應，這是對象與情境不同，更應歸 contextual。且 leviticus.24.10-23.f 是判決層面規定，chrys-mt 是個人，matthew.26 是被捕情境，三筆並列使描述混雜。",
+   "suggestion_zh": "把 type 改為 contextual、alternative 改 interpretive；evidence 的 side 要明確分 judicial 與 personal。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.child-discipline-rod-vs-restraint]",
+   "severity": "minor",
+   "problem_zh": "description 寫《喬答摩法經》『要求教師以不加打擊方式教導』，漏掉主張 exceptions：無法時可用細繩或細竹條。這使對比看起來比實際更尖銳；而同概念的 manu.08.295-300.b 允許用繩或劈竹責打妻、子、奴僕，印度教內部其實有 intra_tradition 的張力沒被點出。",
+   "suggestion_zh": "補上 gautama 的例外，並新增或改寫為印度教內部（gautama 師對生徒 vs manu 家內責打）的 intra_tradition 條目。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.hadd-flogging-vs-condemned-whip] / [conf.life.harm_injury.no-striking-vs-court-flogging]",
+   "severity": "minor",
+   "problem_zh": "兩條的 conditions 都自己說明是不同情境（法定刑 vs 無理毆打），屬於『看似衝突、檢查後不構成』，應標 no_conflict 而不是 contextual。另外 riyad.292.b 原句只說『一群人持牛尾般的鞭子打人』，主張標 interpretive，並未說明是『無正當理由』；conditions 的這個判定是分析者加的，應標示為推測。",
+   "suggestion_zh": "改 type 為 no_conflict（或保留 contextual 並在 conditions 註明此為整理者推測）。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.wife-striking-permitted-vs-limited]",
+   "severity": "minor",
+   "problem_zh": "description 寫歐麥爾報告後的准許是『擔心妻子違逆時處置』，但 riyad.034.r 的原文是『婦女對丈夫大膽無忌』後准許，而與古蘭 4:34 是兩條不同主張，兩者被合併為同一情境。標題用『處置』而非主張所說的『擊打』，措辭偏緩。",
+   "suggestion_zh": "分開說明兩個條件，並在標題與描述中用『擊打』。"
+  },
+  {
+   "where": "conflicts[conf.life.harm_injury.slave-beating-permitted-vs-limited]",
+   "severity": "minor",
+   "problem_zh": "把基督教（德訓篇 permit）、猶太（出埃及記補償）、伊斯蘭（無故打奴僕）合為一條跨三傳統的『衝突』，但三者並未處理同一情境：一是惡僕、一是造成肢體損傷、一是無故。這更像 differences 而不是 conflict；systems 含三個傳統也容易讓人誤以為互相對立。",
+   "suggestion_zh": "改為 no_conflict 或 contextual 並明寫三者條件不重疊。"
+  },
+  {
+   "where": "conflicts (missing)",
+   "severity": "major",
+   "problem_zh": "漏列的衝突：(1) 梵網經 minor21『不得以打報打』、福音書不還擊 vs 摩奴／喬答摩（cluster 25）允許對敵使用武力或祈求敵人受害、阿奎那 q064.a07 自衛——cluster 12 與 25 之間無任何 conflict；(2) 猶太箴言 vs 喬答摩『教學不打』已有，但伊斯蘭 riyad.091.h（先知不呵斥、不毆打教學）與 riyad.038.i（十歲因禮拜打孩子）的 intra_tradition 張力未列；(3) 印度教內部 gautama.02.40-51.b（教師不用毆打）vs manu.08.295-300.b；(4) riyad.075.i（先知從不打婦女、僕役）vs riyad.034.r（准許打婦女）只在 wife 一條中部分提及，沒有 075.i。",
+   "suggestion_zh": "新增上述條目；其中 (1) 應判 contextual 或 interpretive 並標明對象（出家／在家、受害者／統治者）。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.06]",
+   "severity": "major",
+   "problem_zh": "73 筆、25 本書混為一群：父母、師長、婆羅門、先知、佛與聖者、客人被一個 norm 涵蓋，但內容差異很大（如 Exodus 對父母的死刑、佛與聖者為重業、先知／猶太的客人）。這是不同規範被合併，使 agreements 與 positions 難以對應，也導致讀者看不出『加害父母』與『加害聖者』是否同一條。",
+   "suggestion_zh": "拆成至少：父母／師長、婆羅門與尊者、佛與聖者、客人與貧者、先知與受膏者。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.19]",
+   "severity": "major",
+   "problem_zh": "48 筆、20 本書，把先知書、詩篇、智慧文學的『譴責暴力與欺壓』合併；許多只是敘述性譴責（如耶利米、以西結），與具體規範（對象、行為）不同。標籤以文體為準而不是以規範內容，違反分群規範（依規範內容分）。",
+   "suggestion_zh": "依對象與行為重分（欺壓弱者、流血、設計害人），敘事性譴責標為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.18]",
+   "severity": "minor",
+   "problem_zh": "依『後果』（業報、惡報）而非規範內容分群，與 guide 的『理由與後果分開談』相反；且只涵蓋南傳與耆那五本書，但同樣的『暴力反噬己身』也在詩篇、箴言（cluster 19 內）。",
+   "suggestion_zh": "改為標記為 consequences 層，或在 cluster 19 與 18 之間用 note_zh 交代同類後果。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.02] vs [clu.life.harm_injury.04]",
+   "severity": "minor",
+   "problem_zh": "clu.02『不傷一切生命』與 clu.04『出家人離傷殘綑綁』重疊嚴重（同為 pli、pli-att），且 clu.02 同時包含 youposai（漢傳在家菩薩）與 acaranga 等耆那，polarity 與對象（出家／在家／一切人）混在一起。",
+   "suggestion_zh": "以對象（出家／在家／一般）與嚴重度區分，或合併 clu.04 並用 fit 區分。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.07] / [clu.life.harm_injury.08]",
+   "severity": "minor",
+   "problem_zh": "clu.07『對妻子、僕役、子女的傷害須節制』與 clu.08『允許或勸說管教』polarity 一為 negative 一為 positive，但 clu.07 中有 gautama、manu、riyad 同時涵蓋許可與限制的主張，導致同一筆主張的方向不一致，例如 manu.08.295-300.b 放在哪一群沒有交代。",
+   "suggestion_zh": "明確以『許可』與『限制』分，並對兼具兩者的主張註明 fit=variant。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.25]",
+   "severity": "minor",
+   "problem_zh": "把 gautama、judith、manu 三者合併為『對敵人使用強力或祈求其受害』：judith 是敘事（女主角殺敵），gautama/manu 是法律規定的統治者權責，來源性質不同。polarity 全標 positive。",
+   "suggestion_zh": "拆為『戰爭中的規範』與『敘事中的讚許』，並標明此群與 cluster 12 的張力。"
+  },
+  {
+   "where": "clusters[clu.life.harm_injury.16] / [clu.life.harm_injury.17]",
+   "severity": "minor",
+   "problem_zh": "『暴力劫掠』與『強暴與強擄女子』本身分別是財產與性犯罪，與毆打傷害並不同；clu.17 只有 4 筆（2-samuel、aquinas），標為『強暴』而 notes 說明與 life.harm_injury 邊界依主張標記，但沒有提醒讀者這兩群不應被視為毆打規範的一部分。",
+   "suggestion_zh": "在 note_zh 註明這些群屬於鄰近概念，不併入 positions 摘要。"
+  },
+  {
+   "where": "comparison.notes / notes_zh",
+   "severity": "minor",
+   "problem_zh": "notes_zh 寫『部分主張標為 peripheral』，但 clusters 的 members 只用 core/variant/peripheral，沒有列出數量或舉例的 claim_id，檢查者無法驗證；另外『本概念共 695 筆』與 positions 所引 12 筆/傳統只佔少部分，沒有說明代表性怎麼挑。",
+   "suggestion_zh": "補上選取代表主張的標準（如各 cluster 的 core 優先）。"
+  }
+ ]
+}

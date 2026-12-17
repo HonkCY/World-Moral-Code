@@ -1,0 +1,145 @@
+{
+ "concept": "social.reputation",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上 positions 與 cannot_claim 大致貼近主張，衝突類型也大多謹慎；主要問題在：(1) 多個群以傳統命名、單一傳統成員，違反依規範內容分群，也使「出家者不求名」「為己之學」這類跨傳統同一規範被拆散；(2) 墨家 02.04.l 的正向主張被放進否定群當 core；(3)《莊子》〈盜跖〉滿苟得的論辯被當成《莊子》立場並據此造出 intra_tradition 衝突；(4) ruler-honors 衝突的類型與自己的條件說明互相矛盾；(5) 漏了儒家揚名顯親 vs 好名為病、墨家內部、基督教美名 vs 眾人稱好有禍等同傳統張力；另有數筆群成員歸類偏差、數筆衝突類型過重（應為 no_conflict）。未發現引用不存在的主張 id；447 筆都至少歸入一群。",
+ "issues": [
+  {
+   "where": "clusters[clu.social.reputation.02 / 04 / 05 / 19 / 20 / 21 / 22]",
+   "severity": "major",
+   "problem_zh": "多個群以傳統命名，且成員幾乎全是單一傳統（02 儒家 32/32、04 道家 33/33、19 上座部 62/62、20 耆那教 14/14、22 法家 10/10）。規範第 B 節要求依規範內容分群而非依傳統。結果是同一條規範被拆開：01（名須副實）與 02（儒家：好名是病）、04（道家忘名）、19（出家者不貪名利）、20（耆那出家者不求名）、16（一般人不追求尊榮）在規範內容上高度重疊，讀者看不出「出家者不求名」在佛教與耆那教是同一規範；agreements 又宣稱這些傳統有相同規範，與分群方式自相矛盾。",
+   "suggestion_zh": "改以規範內容命名與劃分，例如「出家者不求利養名聲」（上座部＋耆那教＋印度教苦行）、「為己之學／不為名而行」（儒＋道＋斯多亞＋猶太）、「君主以名譽賞罰治民」；傳統特有的理由或讀法放進 note_zh 或 variant。標籤不要出現傳統名。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.16] member clm.mozi.02.04.l",
+   "severity": "major",
+   "problem_zh": "這筆主張原文「思利尋焉，忘名忽焉，可以為士於天下者，未嘗有也」，stance 為 social.reputation:recommend，意思是輕忽名譽者不能成為士，即重視名譽。但它被放在 polarity 為 negative 的「不追求尊榮、地位與上座」群並列為 core，方向完全相反。墨家 position 也沒有提到這一條。",
+   "suggestion_zh": "移到 08（良好名聲有價值）或 11（維護自己名譽），fit 視情況；墨家 position 補一句「輕忽名譽者不能為士」，並讓墨家內部（02.04.l 重名 vs 46.13 為義不逐毀譽）列入衝突或差異。"
+  },
+  {
+   "where": "conflicts[conf.social.reputation.zhuangzi-name-for-trust] 與 comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.29.06.b 是〈盜跖〉中滿苟得對子張的反駁，主張「觀之名，計之利，而信真是也」，主張的已標註「此為滿苟得的反駁」。把它當作《莊子》自己的立場，寫成「《莊子》內部」的 intra_tradition 衝突，並在道家 position 說「少數文本承認……以名取信」，等於把對話中論敵的論點算成傳統立場。另一方 14.05.b 是老聃對孔子的寓言教導，兩者說話者與語境都不同。",
+   "suggestion_zh": "改為 interpretive 或 no_conflict，說明前者是寓言論辯中角色的論點、不能直接當作《莊子》立場；道家 position 的「以名取信」要刪或註明為對話角色之言。"
+  },
+  {
+   "where": "conflicts[conf.social.reputation.ruler-honors-vs-no-honoring-worthies]",
+   "severity": "major",
+   "problem_zh": "type 為 contextual，但 conditions_zh 寫「三者針對的都是統治者如何用名位引導人民，對象與情境相同」，與 contextual（對象或情境不同）互相矛盾；alternative 才是 logical。此外河上公注把「賢」限定為「世俗之賢，辯口明文，離道行權，去質為文」者，墨子要尊的是「德行厚、言談辯、道術博」的賢士，兩者的「賢」是否同一群沒有分析；韓非子是賞譽配合法與功，與墨子「以富貴敬譽招賢」也不同標準，三者被合併成一組。",
+   "suggestion_zh": "把 type 改為 interpretive（取決於「賢」指誰、以什麼為準），或 logical 並限定在「國君是否以爵祿稱譽招攬賢者」；拆成墨子 vs 河上公注一組，韓非子另放（法家反對稱譽無功者，與墨家賞賢是標準不同）。"
+  },
+  {
+   "where": "conflicts[]（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉同傳統內明顯張力：(1) 儒家《孝經》「揚名於後世，以顯父母，孝之終也」與《傳習錄》／《孟子》「好名是病、聲聞過情君子恥之」；現有衝突只拿《孝經》對《莊子》，卻沒有儒家自己的這一組，儘管儒家 position 的 internal_variation 自己寫「對名既警惕又重視」。(2) 墨家 02.04.l 輕名者不能為士 vs 46.13 為義不逐毀譽。(3) 基督教 Sirach 41「要顧惜名聲」、箴言美名勝財富 vs 路加 6:26「眾人稱好有禍了」、約翰 5:44，現在只有西敏 Q144 與約翰福音一組。",
+   "suggestion_zh": "補三組衝突：儒家揚名顯親 vs 好名為病（多半是 contextual／目的不同，但要寫出各自理由）；墨家內部；基督教美名 vs 眾人稱好的警告。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.13] members clm.1-maccabees.09.10-18.a、clm.4-maccabees.13.13-22.c；comparison.agreements 第 5 條",
+   "severity": "minor",
+   "problem_zh": "「孝：不辱親，並以令名榮顯父母」群與 agreements「不辱親、以名榮顯父母，在儒家與基督教文本中都有」把基督教的 1 馬加比 9（為同胞勇敢赴死，免使聲譽可指責）與 4 馬加比 13（勿使弟兄蒙羞）也當 core；這兩筆談的是同胞／弟兄，不是父母。只有《多俾亞傳》3 章（撒辣顧念父親之名）談父母。agreement 寫得像基督教有孝道名譽規範，證據實際只有一個敘事段落（praise 敘事，非規範）。",
+   "suggestion_zh": "將 1 馬加比與 4 馬加比移到 11（維護自己／群體名譽）或另立「不使同伴蒙羞」；agreement 的 systems 寫明基督教只有《多俾亞傳》敘事證據，或降為 overlapping 但在 note 說明不是誡命。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.20] member clm.sutrakritanga.1.02.3.l 與 .1.04.1.h",
+   "severity": "minor",
+   "problem_zh": "1.02.3.l 的 principle 是「視眾生如自己（愛惜生命、厭惡痛苦）」，與名譽無關，只因證據引文後段含 praise and honour 一句被標入；列為 core 不當。1.04.1.h「為保住名聲固執否認過失」是求名的一種後果，與「不為名行苦行」不同，也應是 variant。",
+   "suggestion_zh": "前者改 peripheral 並在 note 說明只有引文後半相關；後者改 variant。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.12] members clm.mt-matnot-aniyim.07.12.a",
+   "severity": "minor",
+   "problem_zh": "「孤兒免於攤派救濟款」主張本身沒有任何理由或名譽字眼（justifications 為空，stance 為 permit），被當作「避嫌、端莊以免招惡名」的 core，證據不足；同段 09.10.b（逐枚點算以避嫌疑）才是直接的。",
+   "suggestion_zh": "07.12.a 移出或標 peripheral，並在 note 註明資料裡沒有說明理由。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.17] members clm.manu.09.019-024.b、clm.liaofan.3.19.a",
+   "severity": "minor",
+   "problem_zh": "17「善行受稱讚、得好名是被肯定的」以 core 收入：摩奴 9.19 是女子因丈夫善德而獲尊榮（社會地位，非善行被稱讚）；了凡 3.19 是「扶助善人、替人辨誣分謗」，實質屬 10（維護他人名譽）。",
+   "suggestion_zh": "前者改 peripheral，後者移到 10。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.22] members clm.hanfeizi.49.17.a、clm.hanfeizi.55.04.a",
+   "severity": "minor",
+   "problem_zh": "22「不稱譽無功、不事耕戰、行仁義者」把「抑商工游食使名位卑」與「任數任法不任人言」列為 core，前者談社會地位安排，後者談治理方法，沒有稱譽或名譽內容。",
+   "suggestion_zh": "改 peripheral，或移出。"
+  },
+  {
+   "where": "clusters[clu.social.reputation.15] members clm.esther-greek.04.18-27.a、clm.chrys-mt.h015.p12.b",
+   "severity": "minor",
+   "problem_zh": "「只向主俯拜」（末爾德開拒絕向人下拜）與「神的榮耀高於人的榮耀」只是間接相關；金口「不可刻意求受辱罵」其實是勸人不要為賞報而求辱，與「為神受辱勝於尊榮」方向不同。皆被列 core。",
+   "suggestion_zh": "改 variant 或 peripheral，並在 note_zh 說明差別。"
+  },
+  {
+   "where": "comparison.positions[legalism] 與 clusters[clu.social.reputation.21]",
+   "severity": "minor",
+   "problem_zh": "position 稱法家談的是制度層面、不是個人修養，但 clm.hanfeizi.29.01.g「榮辱之責在乎己，而不在乎人」是個人層面的主張（且《韓非子》29 為「大體」篇的理想人物），被放進 21（賞譽配合法制）作 variant，也未在 position 提到。另 clm.hanfeizi.48.05.d 講君主本人兼有賢知之名與賞罰之實，不是對臣民的賞譽制度，也算 core 不夠準。",
+   "suggestion_zh": "position 的 internal_variation 補一句「也有一條談榮辱責任在己」，並調整 21 的成員。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "position 寫「丈夫應保護妻子的身體與尊嚴」，主張 clm.srm.18.ab 的原文用詞是 ਇੱਜ਼ਤ，principle 與引文翻成「名譽」，標題為「尊嚴」；又該筆主要 stance 是 family.spouses，被放在 10（維護他人名譽）core。用詞與歸群不一致，且「尊嚴」不等於「名譽」。",
+   "suggestion_zh": "統一用詞並註明 ਇੱਜ਼ਤ 兼有名譽、尊嚴之意；歸群改 variant。"
+  },
+  {
+   "where": "comparison.positions[hinduism] 與 conflicts[conf.social.reputation.hindu-fame-vs-honor-aversion]",
+   "severity": "minor",
+   "problem_zh": "衝突描述說《薄伽梵歌》是「說給武士身分的阿周那」，但 clm.gita.02.31-38.b 的 addressees 是「原本受尊重的人」，並未限定武士；position 的 scope 也寫「武士、婆羅門」。再者，惡名（akīrti）與被敬重（sammāna）不是同一事物的相反面，一個是怕壞名聲，一個是避免尊榮，不一定衝突；其餘印度教主張（維杜羅「高門求美名」、「王的尊崇光耀勝諸德」）沒有出現在 position。",
+   "suggestion_zh": "把武士身分寫成「脈絡（敘事對象）」而非主張範圍；衝突改為 no_conflict 或 contextual 並解釋兩個詞的差別；position 補維杜羅的重名聲條目。"
+  },
+  {
+   "where": "conflicts[conf.social.reputation.avot-good-name-vs-covet-honor]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual，但 description 的真正理由是用詞不同（šēm ṭōv 與 kāvōd），規範對象不同（得到的結果 vs 貪求的對象），這屬於 no_conflict（或 translation_granularity），不是情境／對象不同。",
+   "suggestion_zh": "改 no_conflict，alternative 放 translation_granularity。"
+  },
+  {
+   "where": "conflicts[conf.social.reputation.aquinas-name-vs-exposure]",
+   "severity": "minor",
+   "problem_zh": "type 為 intra_tradition，但內容只是同一文本內私下勸誡失敗後的次序（先私後公），並無兩個互相拉扯的要求；description 自己寫「同一傳統內不同情境的次序」。",
+   "suggestion_zh": "改為 no_conflict（alternative contextual），或移除。"
+  },
+  {
+   "where": "conflicts[conf.social.reputation.stoic-ignore-vs-defend-brother]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 列 logical，但自己的描述是「前者談自己的名聲，後者談他人的名聲」，是不同對象，並非 logical；兩者也屬不同傳統、沒有共同條件。這是 comparison.differences 與 cannot_claim 已處理的事，更接近 no_conflict。",
+   "suggestion_zh": "type 改 no_conflict，去掉 logical。"
+  },
+  {
+   "where": "conflicts[conf.social.reputation.analects-unknown-vs-posthumous-name]",
+   "severity": "minor",
+   "problem_zh": "type 為 intra_tradition，但說明已指出一個談在世時他人知不知己，一個談身後名是否相稱，並無衝突；而且 1.16 的原文沒有主語、對象未定，讀法（孔子自述或一般勸勉）沒寫。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，註明 1.16 主語未定。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "把「不為名聲、利養與榮耀而行」與斯多亞 enchiridion.48.d（有進展者不受褒貶左右）併成 same_norm_different_reasons。後者是對褒貶不動心，不是不求名，且斯多亞這裡沒有列出理由，無法列為『理由不同』。基督教、猶太教、儒家的『不求』也各有對象（不求人的榮耀、不貪尊榮、為己之學）。",
+   "suggestion_zh": "拆成「不求名」與「對毀譽不動心」兩條，後者再列 Stoic、Theravada、Daojia、Mohist。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "「名須與實相副，不取虛名」引用 clm.zhuangzi.14.05.b「名，公器也，不可多取」，這是節制取名，不是名實相副。又 same_norm_different_reasons 但沒有說明各傳統的理由。",
+   "suggestion_zh": "換成 zhuangzi 12.11.b 或 14.05.h 等屬名實的條目，或移除；補各傳統的理由。"
+  },
+  {
+   "where": "comparison.agreements[1] 與 positions",
+   "severity": "minor",
+   "problem_zh": "agreement「不得毀損他人名譽」只列基督教、伊斯蘭、猶太教，但 cluster 10 還有 Theravada（比丘不得為毀名而誣陷、譏嫌執事）、道教勸善書「勿毀他人名利」、錫克教，Theravada 與 daojiao 的 position 也已寫到相關內容；agreement 漏列，也沒說比丘戒是對僧團內部的規定。",
+   "suggestion_zh": "把 theravada、daojiao 補入 systems，並註明 Theravada 為戒律範圍。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少下列警告：(1) 不能說『揚名』與『好名』是同一件事（孝經的揚名是行道的結果，而非追求）；(2) 不能把法家的賞譽制度與個人求名視為同類；(3) 不能把不求名與不在乎他人名譽（維護他人名譽）視為同一規範的兩面；(4) 不能說佛教與耆那教不求名針對所有人（只針對出家者）。另，三條已寫，但沒有說明 Sikhism 只有兩條、Daojiao 五條，樣本太少。",
+   "suggestion_zh": "加入上述四條；在 notes 提醒小樣本傳統。"
+  },
+  {
+   "where": "notes_zh",
+   "severity": "minor",
+   "problem_zh": "notes_zh 寫「本概念共 446 筆主張」，查詢結果是 447 筆。",
+   "suggestion_zh": "改為 447，或說明排除了哪一筆。"
+  }
+ ]
+}

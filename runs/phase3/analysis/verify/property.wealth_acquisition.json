@@ -1,0 +1,91 @@
+{
+ "concept": "property.wealth_acquisition",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，引用的主張 id 皆存在，傳統內外的對象與條件分得大致清楚。主要問題：(1) 莊子盜跖篇的衝突把兩個對話角色的論點誤當同一說話者，道家立場也未註明是角色發言；(2) 古蘭經主張只有「允許買賣」，卻在立場理由與衝突描述補上「禁止利息」，超出語料；(3) strength 差異對儒家「大部分是勸阻」與計數不符；(4) 漏掉利息（Manu 對 Aquinas、Proverbs）與金口對各傳統經商的直接衝突，法家對商賈也未入衝突；(5) cluster 12 與 15 把對立規範合在 mixed 群內；(6) 若干 agreements 的 kind 偏強（same_norm、『沒有傳統主張可行』）。cannot_claim 可補利息與經商兩條。",
+ "issues": [
+  {
+   "where": "conflicts[conf.property.wealth_acquisition.zhuangzi-name-profit-trust-vs-no-chasing]; comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "衝突描述寫「同一段對話中同一位說話者的兩個論述」。但 clm.zhuangzi.29.06.b 的 speech_act 是 narrative_character_speech，說話者為滿苟得（為求名利辯護的論辯人物），clm.zhuangzi.29.08.a 的受話者為子張，且 known_issues 說「本筆是對話人物提出的教導，不視為全書無條件通行的命令」。兩筆不是同一人的前後矛盾，而是對話中對立角色的論點。daojia 立場段把「求名利以取信」與「不殉名利」當作傳統內「並存的說法」，也有同樣問題。",
+   "suggestion_zh": "改寫為「對話中兩位人物的相反論點」，類型改為 interpretive 或 no_conflict（以角色論辯、非傳統自身立場為由），並在 daojia 的 internal_variation_zh 註明 29.06.b 是滿苟得的反駁、不代表道家正面主張；cluster 02 中該筆已是 peripheral，可考慮移出或加註。"
+  },
+  {
+   "where": "comparison.positions[islam].reasons_zh; conflicts[conf.property.wealth_acquisition.aquinas-profit-vs-quran-trade].description_zh",
+   "severity": "major",
+   "problem_zh": "寫「真主允許買賣、禁止利息與不義之財」「古蘭經說真主允許買賣、禁止利息」。但 clm.quran.002.r38.b 只抽取「真主允許買賣」，known_issues 明說「只抽取對買賣本身的允許」，原文引文也只有 وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ。「禁止利息」不在該主張內，屬於以一般知識補出語料沒有的內容（違反規範第 1 條）。",
+   "suggestion_zh": "刪去「禁止利息」，或另引語料中確實收了古蘭經禁利息的主張；如果沒有，列入 cannot_claim 的「語料未收」。"
+  },
+  {
+   "where": "comparison.differences[aspect=strength]",
+   "severity": "major",
+   "problem_zh": "說「儒家與道家的大部分主張是勸阻（discourage）或排序，而不是禁令；伊斯蘭、猶太與基督教有較多明確的禁止和譴責」。依本概念的立場計數：儒家 146 筆中 prohibit 20＋condemn 32＝52 筆，discourage 39＋rank 24＝63 筆，並非「大部分」，且禁止／譴責類不少於勸阻；猶太 52 筆中 discourage 有 19 筆，是該傳統最多的單一立場，condemn 16、prohibit 7，與「較多禁止」不完全吻合。對儒家的概括不成立，對猶太的對比也有限。",
+   "suggestion_zh": "只保留成立的部分（道家 27 筆中 17 筆為勸阻），或改為附數字的描述（儒家：勸阻 39、排序 24、禁止 20、譴責 32），並說明筆數反映語料收錄量。"
+  },
+  {
+   "where": "comparison.agreements[0] (不義取財被多數傳統禁止或譴責)",
+   "severity": "minor",
+   "problem_zh": "陳述「沒有傳統在所收主張中主張這類取財可行」過強。語料中 clm.aquinas-st.2-2.q062.a05.c 允許保留賣淫報酬（若無欺詐），印度教、猶太教、伊斯蘭有許可戰利品、征服取財的主張（cluster 13），Manu 允許放貸取息。雖不一定屬於「不義手段」，但「暴力、壓榨」與「戰利品、征服取財」的界線沒有交代。另外該項把十個傳統放在 same_norm_different_reasons，卻未列出理由，只靠 differences 的 reasons 項補。",
+   "suggestion_zh": "改成「所收主張中沒有人主張欺詐、偷盜、壓榨窮人可取」，並註明戰利品、征服、特定收入（賣淫報酬、利息）在各傳統的評價不同，另見 cluster 13、15。"
+  },
+  {
+   "where": "comparison.agreements[3] (如法求得的財富用於奉養、布施；kind=same_norm)",
+   "severity": "minor",
+   "problem_zh": "把大乘「如法得財施為淨施」、上座部「如法所得奉養父母」與基督教金口「施捨須取自誠實勞動」並為 same_norm。三者並不同一：大乘談施的清淨，上座部談奉養父母家人與布施的用途，金口談施捨財物的來源，且金口一筆（clm.chrys-mt.h019.p06.a）沒有提奉養父母。",
+   "suggestion_zh": "改為 overlapping；或把基督教拆出，另述「施捨須來自正當勞動」與佛教「如法所得才是淨施」是同一方向但不是同一規範。"
+  },
+  {
+   "where": "comparison.agreements[2] (宗教職分不可換取利益)",
+   "severity": "minor",
+   "problem_zh": "道教證據用 clm.gongguoge.guo1.03.b，這筆是「對人施行厭禳（咒術）以取財記十過」，屬以咒術謀財，不是宗教人員把教義或職分換取利益；與古蘭經（啟示換薄利）、提摩太前書（虔敬為牟利手段）、沙門果經（比丘以詭詐求利）並列為「相近規範」有些勉強。",
+   "suggestion_zh": "道教改標為 peripheral，或註明「以咒術求財」是相鄰但不同的規範；若語料另有針對道士收費的主張可改引。"
+  },
+  {
+   "where": "comparison.agreements[4] (儒家與墨家都以義為取祿條件)",
+   "severity": "minor",
+   "problem_zh": "clm.mozi.46.13.b 的條件是「天下無道時仁士不處厚祿」（政治處境，且為 discourage），與《論語》4.5「不以其道得之不處」的條件（取得的方式）不同；陳述「不義之祿不受」把兩者說成相同。",
+   "suggestion_zh": "改寫為「兩者都有因無道而不居富貴／厚祿的說法，但條件一個是取得的方式，一個是天下或君主無道」，保持 overlapping。"
+  },
+  {
+   "where": "conflicts[conf.property.wealth_acquisition.aquinas-profit-vs-quran-trade]",
+   "severity": "minor",
+   "problem_zh": "阿奎那談的是「以利潤為最終目的的動機」，古蘭經只說買賣被允許（沒有談動機），兩者沒有針對同一問題，嚴格說是 no_conflict 或 interpretive 的弱例。而語料中對買賣本身最直接相反的一組是金口「做買賣、經商屬嚴禁」（clm.chrys-mt.h021.p04.c）對古蘭經「真主允許買賣」、對 Manu「吠舍依正法增財是要求」，沒有被列為跨傳統衝突。",
+   "suggestion_zh": "把阿奎那一組改類型為 no_conflict／interpretive 並說明問題不同；另補金口對伊斯蘭、金口對印度教（吠舍）的衝突，類型多半是 contextual 或 interpretive（金口原句未說明對象，見 christian-trade-forbidden-vs-moderate-profit）。"
+  },
+  {
+   "where": "conflicts (missed)",
+   "severity": "major",
+   "problem_zh": "漏掉「放貸取息」的跨傳統衝突。語料中 clm.manu.08.138-142.c（放貸者可依規定收息、不因求財而有罪）對 clm.aquinas-st.2-2.q078.a04.c（助放貸者取息成共犯）、clm.proverbs.28.05-16.e（不宜靠利息增財）、clm.chrys-mt.h015.p14.d（收息累積高利貸而不顧誡命），以及 cluster 15 內「譴責不義獲利與利滾利」。現有衝突只列 Manu 對比丘尼放貸（出家 vs 一般，等於是 contextual 的最弱版），沒有對上同為在家身分的基督教與猶太教主張。",
+   "suggestion_zh": "新增 conflict：Manu 8.138-142 對 Proverbs 28 與 Aquinas q078；類型 contextual 或 interpretive（對象與利息種類是否相同尚不清楚），並說明各傳統是否區分合理利息與高利貸。"
+  },
+  {
+   "where": "conflicts (missed)",
+   "severity": "minor",
+   "problem_zh": "漏掉法家對商賈的限制（clm.hanfeizi.49.17.c、49.18.a：商工蓄積待時為邦之蠹、不使商賈尊過耕戰）與印度教吠舍經商是職分、上座部讚許善於買賣（clm.pli-att.an3.20.a）、古蘭經允許買賣之間的差別。這比有些已列的小衝突更能呈現跨傳統對商業的態度，但只出現在 differences 的 norm 一項，且該項沒有提到法家。",
+   "suggestion_zh": "新增 contextual 衝突（法家是國家政策、針對統治者管理社會階層，其他是個人如何求財），或至少在 differences 的 norm 項補上法家。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_acquisition.12]",
+   "severity": "major",
+   "problem_zh": "cluster 12（42 筆，polarity mixed）把「做買賣、經商屬嚴禁」（金口）、「真主允許買賣」、「吠舍依正法盡力增財」、「首陀羅不得積財」、「勤勉滋養財富」、「戒慎交易中頻繁起誓」等放在一起，label 只說「條件」。其中至少有三種不同規範：(a) 經商本身是否可行（禁止／允許）、(b) 如何勤勉營生的讚許（上座部大宗）、(c) 種姓職分與積財限制。讀者無法從群標籤看出對立。上座部「不應以法做買賣」（prohibit）也未歸在 cluster 05（出家者不得經營買賣）而在此群。",
+   "suggestion_zh": "拆為「經商本身可行／不可行」「勤勉營生的讚許」「依身分的職業與積財限制」三群，並把上座部「不應以法做買賣」移到 cluster 05。"
+  },
+  {
+   "where": "clusters[clu.property.wealth_acquisition.15]; clu...13; clu...11",
+   "severity": "minor",
+   "problem_zh": "cluster 15（特定來源所得）把買賣聖職、賣淫報酬、售犬價金、占卜報酬、利息、禁運物、「像上金銀」等混在 mixed 一群，包括 Aquinas 允許保留賣淫報酬與聖訓禁止取得賣淫收入，這是同一問題的對立答案，卻未分出。cluster 13 把道家河上公「戒輕戰侵取貪財」（discourage）與戰利品許可放同一群；cluster 11 把乞求、受施與「無他途維生可受首陀羅物」放在一起但 cluster 02 也有後者（core），一筆分在兩種不同規範。",
+   "suggestion_zh": "cluster 15 依來源分（聖職買賣、賣淫報酬、利息、占卜、禁運物）；cluster 13 把道家一筆改為 peripheral 或另成「戒輕啟戰端」；「受首陀羅物」從 cluster 02 移到 cluster 11。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項本概念最容易被讀錯的限制：(1) 放貸取息：語料中印度教許可、基督教與猶太教多為勸阻或譴責，不能說各傳統對利息有一致評價；(2) 經商：不能說所有傳統允許或所有傳統反對，金口嚴禁、古蘭經與吠舍要求、比丘尼禁止並存。另外「儒家與上座部的筆數多不代表更有代表性」寫在 cannot_claim 很好，但未寫「語料未收」例如伊斯蘭對利息的主張。",
+   "suggestion_zh": "補上述兩條，並在 islam 位置的 internal_variation_zh 註明語料未收古蘭經對利息的主張（若確實如此）。"
+  },
+  {
+   "where": "comparison.positions[judaism]; positions[sikhism]/[stoicism]",
+   "severity": "minor",
+   "problem_zh": "猶太立場列 clm.avot.4.01.c（誰是富有的人？以自己的分為樂者），該筆是對「富有」的重新定義，立場文字說「後世勸不要為聚財而經商」並用這筆代表，兩者不完全對應（此筆沒有講經商）。summary 把「猶太智慧書」列為「正當財富被讚許」一類，但猶太 stances 中 praise 僅 3 筆，主流是 condemn 16、discourage 19。",
+   "suggestion_zh": "summary 的第一處分歧改為「讚許正當財富（上座部、大乘在家規範、儒家富而可求）」，猶太只以「積少成多」為例並註明數量很少；Pirkei Avot 的 claim 用 clm.mt-deot.3.02.b 或另一筆談經商者。"
+  }
+ ]
+}

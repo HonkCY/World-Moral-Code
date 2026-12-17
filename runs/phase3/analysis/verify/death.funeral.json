@@ -1,0 +1,151 @@
+{
+ "concept": "death.funeral",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整：719 筆主張皆已歸群、11 個傳統皆有立場，並在 notes 與 cannot_claim 中提醒儒家筆數占比。主要問題：(1) 幾項 agreement 的證據與陳述不符（印度教火葬亡妻被當成子女安葬父母；墳墓高度被當成反奢華；墨家一條被當成反人殉）；(2) 猶太立場把創世記敘事當成規範；(3) 兩個群（節制葬事、火化）混入方向相反或條件式的主張；(4) 厚薄衝突標 logical 但條件不同，火化衝突誤引《禮記》下葬時機一條；(5) 部分衝突類型的 alternative_types 與自身說明不一致，且漏列錫克與儒家之間的幾組對照。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0]（對親人遺體應安葬）",
+   "severity": "major",
+   "problem_zh": "把 clm.manu.05.158-169.h 當作印度教支持「子女安葬父母」：該主張實際是丈夫以祭火火葬先亡的妻子（對象 husbands），不是子女對父母。猶太的 clm.genesis.49.27-33.a 是雅各臨終吩咐眾子的敘事（父囑子），也不是一般規範；因此「印度教」與部分「猶太」支持不足。",
+   "suggestion_zh": "移除印度教（或改用語料中真正談子女／親屬安葬的印度教主張）；猶太改引邁蒙尼德等規範性條文，或註明為敘事；kind 也不宜標 same_norm_different_reasons 卻沒寫各自理由。"
+  },
+  {
+   "where": "comparison.agreements[4]（葬事不應奢華逾制、量力而為）",
+   "severity": "major",
+   "problem_zh": "把 clm.riyad.305.e（夷平高起的墳墓）與 clm.srm.19.q（火化地不建紀念物）當成「反奢華」的證據，這兩條講的是墳墓高度與紀念物，並未談花費。同時把墨家「足用為限、反對厚葬久喪」與儒家「稱家有無」、孟荀「不以薄為貴」歸為同一協議，與 differences[0] 及 conf.thick-vs-thrifty 自相矛盾。",
+   "suggestion_zh": "只留真正談用度節制的主張（墨、莊、孔子不許厚葬顏淵、稱家有無）；墳墓高度另成一項；墨與儒標明立場並不相同（墨：以利民為標準並反對久喪；儒：稱家且不薄）。"
+  },
+  {
+   "where": "comparison.agreements[3]（人殉與陪葬物受限）",
+   "severity": "minor",
+   "problem_zh": "引用 clm.mozi.25.09.a 作為墨家反人殉，但該主張只說「厚葬久喪非聖王之道」，沒有提到人殉或陪葬物；kind 標 overlapping 但墨家一側沒有證據。",
+   "suggestion_zh": "改為只列儒家（liji.04.030、mencius.1A.04 等），或找出墨家真正提及殉葬的主張；否則移除墨家。"
+  },
+  {
+   "where": "comparison.agreements[1]（對無依死者他人應收殮）",
+   "severity": "minor",
+   "problem_zh": "clm.2-samuel.02.01-07.a 是大衛稱許雅比基列人埋葬故主掃羅，不是無親屬或被棄置者；clm.liji.06.013.j 是月令中掩埋暴露骸骨的時令政令，對象是官府。五個傳統並列為 same_norm_different_reasons，但各自理由沒有寫出。",
+   "suggestion_zh": "把掃羅一條改為「埋葬故主」另列或移除；月令條註明為政令；補上各傳統的理由，否則 kind 改 overlapping。"
+  },
+  {
+   "where": "comparison.agreements[5]（沐浴、穿衣、祈禱）",
+   "severity": "minor",
+   "problem_zh": "同一項合併「沐浴裹殮」與「祈禱誦念」兩種規範；引用 clm.liji.22.025.a 實為浴尸時管人取水交接的細節，不支持「沐浴穿衣並祈禱」。",
+   "suggestion_zh": "拆成兩項，儒家一側換成直接談沐浴、飯含、襲殮的主張。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "「子孫應把父母葬於祖墳」來自創世記中雅各、約瑟的敘事（clm.genesis.47、49），語料沒有把它表述為一般規範；立場以規範語氣呈現，與邁蒙尼德的法典條文並列。",
+   "suggestion_zh": "改為「聖經敘事中有要求葬於祖墳的事例」，並在 internal_variation_zh 註明敘事與規範的差別；規範性立場以 pos231、deut 21、mt-matnot-aniyim 為準。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "「禁止號哭與火伴隨送葬」出自 clm.riyad.095.p02.g，內容是阿姆爾（ʿAmr）對自己身後喪事的囑咐，不是一般性禁令；立場以通則呈現。「要求平墳」只有 riyad.305.e 一條。",
+   "suggestion_zh": "改為「有傳述記載有人囑咐喪行不要有號哭者與火」，或註明為個案囑咐。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「11 個傳統中，幾乎都要求對死者的遺體予以妥善安葬」過度概括：東亞大乘（只禁止與要求講經資亡）、道家（不求厚葬）、墨家（限制葬事）、上座部（僅涉及佛與聖者）都沒有直接要求一般死者的安葬；與自己的 cannot_claim 不一致。",
+   "suggestion_zh": "改為「基督宗教、猶太、儒家、伊斯蘭、錫克、印度教皆有安置遺體與辦喪事的規定，其餘傳統主要談限制、供養或態度」。"
+  },
+  {
+   "where": "comparison.differences[1]（遺體處理方式）",
+   "severity": "minor",
+   "problem_zh": "「猶太、伊斯蘭、儒家為土葬或殯葬」引用的 clm.riyad.305.e（墳墓高度）與 clm.liji.05.029.h（庶人不封）都沒有說明土葬；猶太、伊斯蘭未引任何明確主張。",
+   "suggestion_zh": "改引明確提到埋葬與棺槨的主張，或註明這是由『安葬』『墳』等詞推出。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少數項：佛教戒律（比丘、比丘尼不得在佛塔旁焚埋）不能推及在家佛教徒或全部佛教；伊斯蘭一側只依《利雅德·薩里欣》，不能代表伊斯蘭法學；基督宗教一側含次經與聖經外典，不能代表所有教派；《禮記》程序不能代表孔子本人或所有儒者；「儒家與墨家對厚薄的分歧不等於孝與不孝之別」。",
+   "suggestion_zh": "補上這些 cannot_claim。"
+  },
+  {
+   "where": "clusters[clu.death.funeral.13]",
+   "severity": "major",
+   "problem_zh": "『喪葬應有節制：反對奢厚』混入 clm.mozi.25.02.a（有利則勸行厚葬久喪，require）與 clm.mozi.25.10.a（recommend），這兩條在條件成立時是推行厚葬，方向相反，卻列為 core。另有 mozi.16.05、16.04、48.19、39.01 等與葬事節制無關的主張列為 peripheral；孔子不許厚葬顏淵、liji 孔子定棺四寸椁五寸與墨家三寸棺同群，但前者依身分與家境，後者以利民為準。",
+   "suggestion_zh": "把墨家的條件式（若有利則勸行、無利則廢）拆為單獨一群，放 variant 並註明條件；移除無關的 peripheral；儒家稱家有無已有 clu.14，不要重複。"
+  },
+  {
+   "where": "clusters[clu.death.funeral.04]",
+   "severity": "major",
+   "problem_zh": "『遺體應火化』把 clm.manu.05.063-074.j（未滿二歲不火葬）列為 variant，內容是不火化，與群的規範相反；以祭火火葬亡妻（對象為丈夫）、佛陀吩咐比丘為婆醯迦火化並建塔（個案命令）當作一般的『遺體應火化』core。",
+   "suggestion_zh": "把『應火化』限於錫克教；印度教（亡妻、幼兒不火化）與上座部個案另成『特定對象的火葬規定』群，幼兒不火葬應歸 negative 群。"
+  },
+  {
+   "where": "clusters[clu.death.funeral.10]",
+   "severity": "minor",
+   "problem_zh": "『墳墓不封高、不立紀念物』將 clm.liji.03.090.a（依孔子之志築斧形墳，recommend）列為 variant，方向相反；儒家 05.029.h 只限庶人不封不樹，並暗示他級可封，對象不同；『易墓非古』與墳高無關。",
+   "suggestion_zh": "斧形墳改單獨處理或註明『有築墳之例』；庶人一條標為身分限定。"
+  },
+  {
+   "where": "clusters[clu.death.funeral.03]",
+   "severity": "minor",
+   "problem_zh": "『遺體應及時速葬』的 variant 含《禮記》士喪二日而殯、急葬急虞、日食停柩待明（停柩）以及利未記 10 把遺體抬出營外，這些不是速葬；日食停柩等甚至是延遲。與 conf.timing 內『儒家有長殯期』的描述互相矛盾。",
+   "suggestion_zh": "只留猶太與伊斯蘭的速葬條文；《禮記》的殯期另入殯斂群並註明；利未記條移出。"
+  },
+  {
+   "where": "clusters[clu.death.funeral.30]",
+   "severity": "minor",
+   "problem_zh": "『對特定身分者限制或不行喪儀』混合：伊斯蘭拒絕為不信者禮拜、印度教為被棄絕者行斷水儀式（這是以喪儀宣告斷絕）、荀子受刑罪人從簡、所羅門處死約押、迦南避難城、大祭司不隨靈柩、上座部阿難須說罪。有的是限制喪儀，有的是強制要求，有的與喪事無直接關係。",
+   "suggestion_zh": "至少拆成『不為特定死者行儀』『受刑者與罪人的喪葬降等』『神職與出家人的限制』三群，並把與喪葬關係薄弱的條文標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.death.funeral.07]",
+   "severity": "minor",
+   "problem_zh": "『祈禱、誦經、講經以資亡』把伊斯蘭殯禮禮拜與求情、錫克教以誦經取代儀式、大乘講經資亡（宣稱為亡者獲福）合在一起，三者對死者處境的前提不同（求赦免、僅哀悼與靈性自省、功德回向）。",
+   "suggestion_zh": "保留跨傳統群，但在各成員 note_zh 標明前提差別，或依『宣稱對亡者有益』與『無此宣稱』分群。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.thick-vs-thrifty]",
+   "severity": "major",
+   "problem_zh": "type 標 logical，但條件並不相同：墨家主張『若厚葬久喪有利則勸行、無利則廢』（25.02.a／25.10.a 為條件式），儒家亦允許家貧簡葬（liji.03.083.b）且孟子『不以薄為貴』與荀子『薄死』所批評的程度和墨家所指的『厚葬久喪』並不重疊；alternative_types 又標 justification_only，但這裡的規範方向相反，不是『要求相近、理由不同』。證據只引 25.02.b，沒有引同一條件下相反的 25.02.a。",
+   "suggestion_zh": "type 改 interpretive（或 contextual），alternative 寫 logical；說明只有在『墨家判定厚葬久喪無利、儒家判定薄葬為薄死』的讀法下才相反；證據補上墨家條件式主張。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.cremation]",
+   "severity": "major",
+   "problem_zh": "claims 列入 clm.liji.05.029.g（庶人下葬不因雨而停），該主張談的是下葬時機，不是土葬對火葬；description 說『為埋葬』是從無到有的推論。sk070 談的是佛塔旁地點而非火化本身。所列四條彼此並無『要火化 vs 不要火化』的直接對立，alternative_types 寫 logical 與自己的 conditions_zh（沒有同一對象下相反）互相矛盾。",
+   "suggestion_zh": "type 改 no_conflict（或 contextual，alt 不寫 logical），移除 liji.05.029.g；若要寫土葬 vs 火化，需有明確要求土葬的主張。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.follow-vs-bury]",
+   "severity": "minor",
+   "problem_zh": "主要衝突在基督宗教內部（《馬太》8:22／《路加》9 對《多俾亞傳》4 與天特教理），與《孟子》的並列較牽強：孟子沒有談『先跟從』。systems 含儒家只靠一條界定孝的主張。",
+   "suggestion_zh": "type 改 intra_tradition 為主（alt contextual），儒家只當對照；或另開一筆儒耶對照並說明基礎。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.unbelievers-repentant]",
+   "severity": "minor",
+   "problem_zh": "四條來自三個傳統、情境互不相同（不信者不行禮拜；悔改受刑者行殯禮；耶戶下令埋葬耶洗別；印度教對被棄絕者行斷水儀式——是執行儀式而非拒絕），並非同一問題的對立；真正有張力的是伊斯蘭內部（古蘭經 9 與 riyad.002）。",
+   "suggestion_zh": "改為伊斯蘭 intra_tradition（alt contextual）；其他三條移出或標 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.sikh-vs-hindu-rites]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 列 logical，但 conditions_zh 已說明對象不同；此外儒家的虞祭、祭祖與錫克教斥責祭祖的對照（differences[3] 已提到）沒有建為衝突。",
+   "suggestion_zh": "alt 改 interpretive 或不填；另增 confucianism 虞祭／祭祖 vs 錫克教斥責的 contextual 衝突。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.wailing]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭一側 riyad.095.p02.g 是個人遺囑（喪行勿伴隨號哭者），與《便西拉智訓》勸流淚一兩天並不針對同一行為（送葬行列中的號哭 vs 平日哀悼）；列為衝突證據偏弱，更像 no_conflict。",
+   "suggestion_zh": "type 改 no_conflict 或明確說明兩者不針對同一情境。"
+  },
+  {
+   "where": "conflicts[missing]",
+   "severity": "minor",
+   "problem_zh": "漏列幾組值得記錄的對照：(1) 錫克教 19.g 不拘火化日夜禁忌 vs 儒家卜日卜宅（clu.19）；(2) 錫克教斥責喪祭與祭祖 vs 儒家虞祭、祭祀；(3) 伊斯蘭速葬 vs 儒家長殯（已有 timing，但未納入錫克）；(4) 伊斯蘭夷平墳墓 vs 儒家築墳（tomb-markers 已寫，但 type justification_only 不貼切，應為 contextual 或 no_conflict）；(5) 墨家『節葬』與儒家內部（荀子）以外，道家 clm.zhuangzi 批評苦儉（clu.35）與墨家的衝突沒有單獨建立。",
+   "suggestion_zh": "補建 (1)(2)(5) 的 contextual／interpretive 衝突，並修正 tomb-markers 的類型。"
+  },
+  {
+   "where": "conflicts[conf.death.funeral.tomb-markers]",
+   "severity": "minor",
+   "problem_zh": "type 標 justification_only，但條文談的是做法（夷平、不建紀念物），並未涉及理由差異；儒家《禮記》築墳的先例反而是方向相反。",
+   "suggestion_zh": "type 改 contextual 或 no_conflict，alternative 寫 interpretive；說明庶人不封與他級可封的對象差異。"
+  }
+ ]
+}

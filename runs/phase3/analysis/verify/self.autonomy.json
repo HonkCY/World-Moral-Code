@@ -1,0 +1,97 @@
+{
+ "concept": "self.autonomy",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，365 筆主張都已歸群，id 皆存在，對女性自主（摩奴法論）與出家／在家區分處理得當。主要問題有三：一是協議 4（基督教、耆那教、印度教『不消滅激情』）把只有馬加比四書明說的立場補給另兩個傳統；二是 women-independence 衝突是由對象為男性的德訓篇與 puriso 條文拼出來的假衝突；三是群 12 把女性被管束、妻子／寡婦自制、夫妻同德、佛陀心順從四種不同規範放在同一標籤下。另有若干衝突類型標示、協議 kind 與 cannot_claim 的缺漏屬次要問題。",
+ "issues": [
+  {
+   "where": "comparison.agreements[3]（基督教/耆那教/印度教：以更高能力統御激情）",
+   "severity": "major",
+   "problem_zh": "「而不是消滅它們或只靠外力壓制」只有《馬加比四書》(clm.4-maccabees.03.01-11.a、01.01-12.c) 明說；clm.uttaradhyayana.15.k 只說比丘自我約束、制伏感官，clm.vidura.34.052-062.a 只說以御者駕馭馬喻制御感官，兩者都沒有「不消滅激情」，也沒有「以理性／意志／智」這種更高能力的說法。耆那教語料另有『勝伏激情』（sutrakritanga.1.02.2.p01.h）與滅業，傾向斷除而非共存。把三者並列為同一種統御模式，是用單一傳統的主張替另外兩者補了立場。",
+   "suggestion_zh": "刪除印度教與耆那教，或改為只列馬加比四書的單一傳統立場；若要保留，只陳述『都談制御感官，但是否消滅激情僅馬加比四書明說』，並降為 overlapping 的弱版本。"
+  },
+  {
+   "where": "conflicts[conf.self.autonomy.women-independence]",
+   "severity": "major",
+   "problem_zh": "此衝突基本上是造出來的。德訓篇 33:16-24 的對象是男性讀者：勿把支配自己的權柄交給兒子、妻子、兄弟、朋友，『妻子』在其中是被提防的對象，而不是自主的主體；《自說經》6.2 的 puriso 字面是『男人』。兩者都沒有主張女性應有自主，所以與《摩奴法論》9.1-6 對女性的規定並不處理同一組人，也不是『若擴及女性則衝突』這種可檢驗的情況（說明裡的擴及是整理者的推論，語料沒有）。類型標為 contextual 且把 logical 當備選也不恰當。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，需明說這是『整理者推論』且 sirach 33 的對象是男性。可改記為 cannot_claim：不能說德訓篇或自說經支持女性自主。"
+  },
+  {
+   "where": "conflicts[conf.self.autonomy.guidance-vs-self-reliance]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說《經集》2.13 『描述已成就者的狀態』、並提出『初學遵師、成就者不再依人』的階段讀法，但 clm.pli.snp2.13.p 的主張是對比丘的修行描述（pop=bhikkhus，提問是出家比丘如何正確遊行），沒有說已成就；階段說是語料外補充。此外雙方對象都是出家者，所謂 contextual（對象不同）不成立，較接近 interpretive。",
+   "suggestion_zh": "把類型改為 interpretive（contextual 作備選），並把階段讀法標明為可能讀法而非語料所述。"
+  },
+  {
+   "where": "conflicts[conf.self.autonomy.grace-vs-own-effort]",
+   "severity": "minor",
+   "problem_zh": "description 說『兩者都要求自制』，但 clm.galatians.05.22-26.l 的 stance 是 praise（節制為聖靈果子），並非要求；《法句經》157 的『自己是自己的依怙』談的是自力與自我守護，不一定是自制。兩者是否同一規範本身待確認，justification_only 預設規範相同。",
+   "suggestion_zh": "把描述改成『一個把節制歸為聖靈之果，一個主張自己是自己的依怙』，類型改為 interpretive 或加註規範是否相同尚不確定。"
+  },
+  {
+   "where": "conflicts[conf.self.autonomy.license-vs-will]",
+   "severity": "minor",
+   "problem_zh": "《士師記》21:25 是敘事結語（condemn 的讀法是整理者從語境推出），《薄伽梵歌》18.63 是對阿周那的許可；兩者一個是歷史敘事評價，一個是對特定對象的指示，並不在規範上對立。標為 interpretive 還算保守，但『被允許還是被批評』的問題設定暗示二選一。",
+   "suggestion_zh": "改為 no_conflict 並註明對象與文體不同，或在 question_zh 中避免二選一措辭。"
+  },
+  {
+   "where": "clusters[clu.self.autonomy.12]",
+   "severity": "major",
+   "problem_zh": "此群標籤『女性不得獨立』，但成員混入不同規範：manu.05.158-169.a/g（寡婦守貞自制、不背夫）談的是自制；clm.pli.an4.53.h 與 pli-att.an4.53.f 是夫妻同德、自制的定義，與女性不得自主無關；clm.pli-att.snp1.2.p04.b 是佛陀『我的心順從』對比妻子順從，談的是心受自己掌控。manu.09.007-018.c（女性自我防護才是良好防護）則與標籤方向相反，只能算 peripheral。",
+   "suggestion_zh": "拆為：(a) 女性須受父夫子管束（manu.05.146-151.a、09.001-006.a），(b) 妻子／寡婦的自制要求（manu.05.158-169.a/g），(c) 女性自我防護（manu.09.007-018.c，與 a 有內部張力）；an4.53 兩筆併入夫妻共同守戒或自制定義群，snp1.2.p04.b 留在群 09。"
+  },
+  {
+   "where": "clusters[clu.self.autonomy.01]",
+   "severity": "minor",
+   "problem_zh": "12 筆 core 中，clm.1-corinthians.06.12-20.b（不受任何事物支配）、clm.galatians.05.22-26.l（聖靈的果子）、clm.2-esdras.07.112-126.c（肯定自制者）、clm.sirach.21.01-14.o（守法者掌控思想）都不是『以虔敬理性統御激情』；norm_zh 與 label 專屬馬加比四書的虔敬理性。",
+   "suggestion_zh": "馬加比四書八筆自成『理性統御激情』群；1 Cor 6:12 移入群 06（不受支配）、Gal 5:22 與 2 Esdras 移入群 02/10，其餘標 variant。"
+  },
+  {
+   "where": "clusters[clu.self.autonomy.15]",
+   "severity": "minor",
+   "problem_zh": "把 manu.11.210-222（帕拉迦苦行、月行補贖）、manu.03.183-192.c（祖祭時參加者應自制）、manu.06.086-097.o（捨棄儀式後依子安居）、耆那教 sutrakritanga 1.02.1.h（思一切皆苦而忍耐）、1.05.2.f（自制而等待生命終結）放在『贖罪、苦行與儀式性自我約束』，後三者並非贖罪或儀式約束；成員全標 core。",
+   "suggestion_zh": "把 manu.03.183 與 manu.06.086.o 改 peripheral 或移出；耆那教兩筆改歸群 03/08。"
+  },
+  {
+   "where": "comparison.agreements[1]（自力、成敗在己）",
+   "severity": "minor",
+   "problem_zh": "clm.enchiridion.28.a 談『不要把心交給旁人使他一罵就亂』，clm.acaranga.1.03.03.i 談『以自己為友』，clm.avot.1.14.a 談『我不為自己誰為我』，與『行善與修行成敗在己』不是同一主張；五個傳統以 overlapping 一句帶過，掩蓋了『依怙／朋友／主動負責／不受他人情緒操控』的差別。",
+   "suggestion_zh": "拆成『自己是依怙／修行由己』（上座部、儒家為山）與『自己為己負責』（猶太教 avot），斯多葛 28 移到『不受他人支配』的協議，耆那教『以自己為友』單獨說明。"
+  },
+  {
+   "where": "comparison.agreements[0]（怒氣自制）",
+   "severity": "minor",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但各傳統條目並未陳述各自不同的理由（伊斯蘭的 reasons_zh 只是同義重複）；耆那教條目（賢者勝伏激情、無怒無慢）的對象為出家賢者，並非『稱為強者或智者』的明文。反而最直接的『自勝／克制才是強』證據 clm.avot.4.01.b、clm.hanfeizi.21.21.a 沒有列入。",
+   "suggestion_zh": "kind 改 same_norm 或 overlapping；加入 avot.4.01.b、hanfeizi.21.21.a（強者主題）；耆那教改為相近但對象不同。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "minor",
+   "problem_zh": "『多數傳統把自主建立在自制之上（不被欲望支配才是真自主）』在語料中沒有任何主張明說這個因果關係，是整理者的概括；與《薄伽梵歌》18.63 的對比也不成立，後者是教導完畢後的允許，並非與自制對立的自主概念。",
+   "suggestion_zh": "改寫成『若干傳統（如 4 Macc、Vidura）把不受欲望支配描述為自由的條件』並限定在有主張的傳統；或刪除。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 與 stances 含 permit，但內文沒有說明來源（clm.aquinas-st.2-2.q064.a05.c：人藉自由意志為自己的主人，可處理今生事務，但不含結束生命）；『生前勿交出自主權』與多筆強調順服、自制的主張並列，卻未說明範圍（Sirach 是對男性的家產／權力）。另 clm.chrys-mt.h062.p05.d（惡行出於選擇而非本性）屬意志與責任，只被當成附帶。",
+   "suggestion_zh": "在 position_zh 補一句阿奎那的自由意志自主權及其界限，並說明 Sirach 的對象。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "summary 把猶太教列在『行動選擇的責任』，但 position_zh 沒有描述任何此類主張；clm.mt-teshuvah.06.04.a（祈願保有悔改的選擇）與 clm.sefer-hamitzvot.neg283.a（審判者不得盲從他人、須自行推理）都在 claims 中卻未被敘述，後者正是最明確的『不盲從他人判斷』主張，也與耆那教『遵師命』形成可比較處。",
+   "suggestion_zh": "在 position_zh 補入審判者須自行判斷與悔改的選擇自由，並把 neg283 與 snp2.13／sutrakritanga.1.13 的對比列入 differences。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條重要限制：(1) 不能說各傳統的『自制』是同一種規範（出家戒律式的終身自制 vs 一般節制 vs 怒氣自制）；(2) 不能把斯多葛 prohairesis 或 Aquinas 自由意志直接等同其他傳統的『自主』；(3) 不能說《摩奴法論》『依己為樂』（4.150，對象欄位空白）涵蓋女性；(4) 不能說德訓篇、自說經支持女性自主。第四條『語料未收：猶太教、伊斯蘭以外對自由意志的系統性論述』措辭不通（應為各傳統的系統性自由意志論述），且猶太教、伊斯蘭有收錄的部分並非系統性論述。",
+   "suggestion_zh": "補上述四條，並改寫第四條為『語料未收：各傳統對自由意志／預定的系統性神學論述（猶太教、伊斯蘭、基督教等）』。"
+  },
+  {
+   "where": "comparison.positions[theravada / jainism]",
+   "severity": "minor",
+   "problem_zh": "兩者合計約六成主張，position_zh 只用一句概括；上座部的 vv（天宮事）多是女性天女守布薩的敘事讚許，屬於在家女眾善行，與『自主』關係薄弱，卻作為 11 群 25 筆 core，並稱『特別是女眾』；耆那教部分也混合出家戒律與一般戒行。",
+   "suggestion_zh": "在 position 中分出『出家自制』『在家守戒與布薩（天宮事的敘述性讚許）』『自力與不依他人』三層；群 11 的 vv 條目建議標 peripheral。"
+  }
+ ]
+}

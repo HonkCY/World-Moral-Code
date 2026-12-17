@@ -1,0 +1,181 @@
+{
+ "concept": "self.humility",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體沒有明顯編造主張 id，引文大多逐字，cannot_claim 方向正確，單筆傳統也標示了僅一筆。主要問題有四：(1) 分群過粗，第 01 群 119 筆混入定義、認識論上的知不知、審判資格等不同規範，第 06 群與第 13 群也把性質相異的條目放在一起，第 13 群的規範描述與斯多亞條目方向相反；(2) 部分衝突型別不準或衝突本身不成立：joy-vs-restrained-laughter 為把「歡慶」與「發笑」拼接，且標 intra_tradition 但實為跨傳統；confucian-boast-vs-modesty 型別與系統不一致；theravada-claim-vs-report 實質是 no_conflict；reward-vs-false-humility 標 justification_only 但只有單一傳統；(3) 漏掉邁蒙尼德自己 1.05/2.02/2.03 的內部張力，立場摘要把猶太教寫成單一「極端」，也漏掉跨傳統的動機與自我評價真實性等緊張；(4) agreements 中 same_norm 與 same_norm_different_reasons 標得過強，伊斯蘭 7.12 的患難懇求被當成「在神面前自卑」的共同主要形式。印度教首陀羅條目的敘述抹去身分階序脈絡。",
+ "issues": [
+  {
+   "where": "clusters[clu.self.humility.01]",
+   "severity": "major",
+   "problem_zh": "第 01 群有 119 筆（約佔 575 筆的五分之一），標籤是「承認自身有限與不足、不自視過高」，但成員混了多種不同規範：對「謙遜」的一般定義（阿奎那 q161 a01.a、a02.a）、認識論上的知不知（《老子》71 章及王弼、河上公注，講的是「知道自己不知道」）、不自列為義人（2 Esdras 8）、重罪者不應審判同等輕罪（阿奎那 q060 a02.d，是審判資格而非自我評價）、不以世智自欺（林前 3:18）、《薄伽梵歌》把謙遜列入「知識」德目、耆那教與佛教的離慢。標籤雖寫「一般性要求或定義」，實際成了收容桶，讀者看不出哪些是定義、哪些是自我評價、哪些是知識態度。",
+   "suggestion_zh": "拆成至少三群：(a) 對謙遜的定義與界說；(b) 承認自身認知與能力的限度（含《老子》71）；(c) 自我評價不高於他人。q060 a02.d 應移到「不以己過審判他人」類或自成一群並標為 peripheral。members 應填 fit，核心與邊緣要區分。"
+  },
+  {
+   "where": "clusters[clu.self.humility.06]",
+   "severity": "major",
+   "problem_zh": "第 06 群「在神或上天面前自卑、悔罪與謙卑祈求」跨越基督教、猶太教、伊斯蘭、錫克教、道教，72 筆成員中包含性質不同的條目：希伯來聖經諸王的自卑使災罰延緩（歷代志、列王紀）、古蘭經的「患難中謙卑懇求」、基督教的悔改禮儀（特倫特要理）、道教《了凡四訓》。這些有的是對神的態度，有的是危機中的求告技巧，有的是懺悔制度。道教條目所指的「神明、天」與一神教的神不是同類對象，放在同一群只因字面相近。",
+   "suggestion_zh": "依對象與功能分開：對唯一神的敬畏與服從、危機中的謙卑求告、悔罪儀式，另把道教「上天／神明」的條目移出或標 peripheral 並說明。"
+  },
+  {
+   "where": "clusters[clu.self.humility.13]",
+   "severity": "major",
+   "problem_zh": "第 13 群「謙遜的界限」把方向相反的條目放在一起：阿奎那反假謙遜與反否認己善、王陽明反對推讓良知、荀子豁免「言己之光美」（這是談說話是否算誇耀，不是謙遜的界限），但《手冊》33.k「受毀謗不自辯」與 13.a「忍受被視為愚鈍」其實是更進一步要求自抑，並非「不必自貶或不自辯」。norm_zh 寫「不必因此自貶或不自辯」，與斯多亞兩條的方向相反，會誤導讀者。",
+   "suggestion_zh": "重寫 norm_zh；把斯多亞兩條移到第 01 或第 09 群；荀子 03.05.c 獨立成「談自己好處不算誇耀」群或與荀子豁免相關群，只留阿奎那與王陽明在「界限」群。"
+  },
+  {
+   "where": "clusters[clu.self.humility.09]",
+   "severity": "minor",
+   "problem_zh": "第 09 群「少欲隱德、不炫耀己長」把《老子》22 章的處世之道、佛教注釋書的少欲、斯多亞的不炫示簡樸（《手冊》47、46）、耆那與錫克都放入，包括斯多亞 33.v「不到處提說自己不參與性事」。成員過雜；斯多亞「炫示」是知識庫自己提出的新概念 proposed:炫示，與謙遜只是部分重疊，未標為 peripheral。",
+   "suggestion_zh": "在成員中標 fit，斯多亞與《老子》少欲條目標 variant 或 peripheral。"
+  },
+  {
+   "where": "clusters[clu.self.humility.15]",
+   "severity": "minor",
+   "problem_zh": "第 15 群「順服長上與師、依規則行事」將《摩奴法論》9.324-336 首陀羅的升等品行、阿奎那把服從神視為謙遜、耆那修行規則放在一起。服從是否等於謙遜，各傳統說法不同，只有阿奎那明言謙遜首先是服從神；其他多是被標為謙遜的相關條目。",
+   "suggestion_zh": "標出哪些條目是傳統自己明言「服從即謙遜」，哪些是知識庫標註的相關條目，並降為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.self.humility.12]",
+   "severity": "minor",
+   "problem_zh": "第 12 群只有《禮記》5 筆，標籤「善歸於人、過歸於己」，這其實是禮儀上的言語格式（臣對君、子對親時的措辭），與內心評價自己是否低下是不同層次，群說明沒有點出。",
+   "suggestion_zh": "在 note_zh 說明這是禮的措辭規範，並與第 01 群的內在態度區分。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "立場寫「也有對首陀羅與師長的謙順要求」，但 clm.manu.09.324-336.h 的原文是首陀羅「以潔淨、服事較高身分者、言語溫和、不自高」而受肯定，限定非困境時，屬於對低階層者的品行稱許，且帶有身分階序；《摩奴》7.36-44 是國王向長者學習謙順。把這兩條與「師長」混成一句，抹去階序脈絡，也讓人讀成印度教普遍要求弱勢者謙順。consequences_zh「有德謙遜者不加害」只是描述有德者的性格（vidura 39.007-014.b），不是宣稱的後果；「謙遜能消除困乏」原文講的是「無以為生的困境」，被簡化。",
+   "suggestion_zh": "scope_zh 與位置說明改為：首陀羅的謙順是依身分階序列出的品行，國王的謙順是向長者學習。consequences 只保留 vidura 39.031-038.g 並如實寫「消除無以為生的困境」；「不加害」移到 position_zh 作為描述。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "立場寫「《密西拿妥拉》主張驕傲須走到謙卑的極端而不守中道」，只引 mt-deot 2.03.a，漏了同書 1.05.a（把極端謙卑者稱為虔敬者、居中而謙遜者稱為智者，兩者皆為合規標準）與 2.02.b（把卑辱當作「醫治」，直到回到中道、之後一生行於中道）。這三條在同一傳統內對謙遜該不該取中給出不同說法，內部差異被抹平，且 internal_variation_zh 呈現成單一立場。",
+   "suggestion_zh": "在 internal_variation_zh 並列 mt-deot 1.05.a、2.02.b 與 2.03.a，並新增一筆 intra_tradition 衝突（見 conflicts 缺漏）。"
+  },
+  {
+   "where": "comparison.positions[stoicism] 與 positions[east-asian-mahayana/legalism/mohism]",
+   "severity": "minor",
+   "problem_zh": "斯多亞立場把「不炫示學說、簡樸、不參與性事」整體算作謙遜，但這些條目是知識庫另提的 proposed:炫示 概念，與謙遜只部分重疊；consequences_zh「不被視為愚鈍之人也無妨」不是宣稱後果，是忍受別人看法的建議；「不參與性事」在 33.v 的真正主題是不到處宣稱此事。大乘、法家、墨家各僅一筆，立場只有一句話卻列入 14 傳統總結，容易讓人以為有可比較的立場。",
+   "suggestion_zh": "position_zh 應寫成「不向外炫示自己的修行與學說」；consequences 欄留空；單筆傳統在 summary 與 positions 備註「僅一筆，不能代表該傳統」。"
+  },
+  {
+   "where": "comparison.positions[sikhism] 與 positions[islam]",
+   "severity": "minor",
+   "problem_zh": "錫克教 scope_zh 寫「梵智者與修行者」，但 srm.04.i 是阿爾達斯禱詞，對象是信徒（adherents）；reasons_zh 「蒙恩而懷謙卑」在列出的主張中沒有直接對應。伊斯蘭 scope_zh 為「信士；先知命令；父母」，但 riyad.279.c 的命令是「謙遜，使人不互相欺壓、不互相誇耀」，未限定信士，與 conflicts 中「語料沒有穆斯林對非信士謙卑」的說法並存會造成誤讀。",
+   "suggestion_zh": "錫克教分開寫梵智者（蘇可曼尼）與一般信徒（禱詞）；伊斯蘭補充 riyad.279.c 的範圍不明。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "立場混入《老子》71 章「知不知為上」，這是認知上的知與不知，王弼注、河上公注讀法也各異（河上公讀成對「道」的知與言），與「謙下居後」的道德謙遜是不同規範；position_zh 一句帶過。另「莊子加入『下人不精則傷身』」所依的主張未列在 claims 內，無法核對。",
+   "suggestion_zh": "把 71 章單獨寫成認識論上的謙遜，並在 claims 補上莊子該條的 id 或刪除這句。"
+  },
+  {
+   "where": "comparison.summary_zh / differences[norm]",
+   "severity": "minor",
+   "problem_zh": "summary 說分歧在於「阿奎那、王陽明、荀子對假謙遜與自信的處理」，但荀子 03.05.c 是豁免「言己之光美」（講話是否算誇耀），不是假謙遜或自信。differences[norm] 同樣把荀子與阿奎那歸為「謙遜界限」，混了「自我評價」與「言語」兩個層次。",
+   "suggestion_zh": "改成：阿奎那與王陽明處理自我評價的真實性，荀子處理自述優點是否算誇耀，兩者分開寫。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，列六個傳統，但各筆內容並不相同：Luke 17 是「完成所命仍說自己是無用的僕人」，《論語》6.13 是孟之反殿後而不誇，《老子》22 是不自伐故有功，《先賢篇》2.8 是學識不自矜，《彌蘭陀問經》是比丘不誇，《維杜拉》是「不自誇」一句。理由欄也只有一句「不同」，沒有逐傳統指出理由。",
+   "suggestion_zh": "降為 overlapping，或分成「不自誇」與「視己功為本分」兩種；在 statement_zh 列出各傳統理由。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "major",
+   "problem_zh": "「在神或上天面前自卑，是基督教、猶太教、伊斯蘭共有的主要形式」所引 claims 之一 clm.quran.007.r12.c，內容是真主使城鎮居民遭受窮困與患難，是盼他們謙卑懇求，屬災難中的懇求，與 James 4（對神自卑、悔罪）、2 Chronicles 12（諸王自卑使怒轉離）是不同情境。說是「主要形式」缺乏統計依據，且稱「共有」。另外 Sikhism、Daoism 同群成員都未列入，卻未說明為何排除。",
+   "suggestion_zh": "改成「三個傳統都有在神面前謙卑懇求的條目」，並加註這是灾難與悔罪情境，不要說「主要形式」；把錫克教加入或說明排除理由。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "第二筆「位高者更謙下」標 same_norm，但各傳統的對象與動機不同：儒家與道家主要談君王與統治，基督教（Sirach 3）是任何人愈大愈謙，上座部（mn47 注釋）是僧團中有名望的比丘。理由與對象不同，不是 same_norm。",
+   "suggestion_zh": "改為 overlapping，並寫出各自的對象與理由。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「謙遜與易受教、肯向人學習相連：儒家與上座部尤為集中」，但上座部的易受教條目多半是注釋書對 kp5「謙卑」、「易受教（suvaca）」的詞語解釋，與儒家「不恥下問」（向地位低者學）的規範內容不同。系統列了道家但只有莊子 31.02 一筆。",
+   "suggestion_zh": "在 statement_zh 區分：儒家是向地位低者請教，上座部是接受教說與勸諫。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾個重要的「不能這樣說」：不能說各傳統所指的謙遜是同一回事（已有）；也不能說「謙遜總是向下比較」（《手冊》33.k、《老子》71 說的不是比較）；不能說基督教與猶太教對謙遜的極端程度相同（mt-deot 2.03 與阿奎那 q161 a04 不同）；不能說伊斯蘭條目限於信士（riyad.279.c 未限）；也不能從條目中「有功德回報」推論謙遜在該傳統只為了回報。",
+   "suggestion_zh": "補入這幾條。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.confucian-boast-vs-modesty]",
+   "severity": "major",
+   "problem_zh": "type 為 intra_tradition，但 systems 同時列 confucianism 與 daojia（《老子》22 章是道家），型別與系統不一致；而且 conditions_zh 說「只有在讀成不論場合一律不談自己好處時才衝突」，等於承認這不是實際衝突。荀子 03.05.c 的對象是君子，且明文標示為豁免，31.02 的「色不伐」說的是神色，不是言語；這一筆更像 contextual 或 no_conflict。",
+   "suggestion_zh": "改 type 為 contextual（alternative: interpretive），把《老子》22 章的跨傳統對照拆成另一筆或只寫在 description 內；系統只標 confucianism，或明講這是跨傳統比較。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.wangyangming-confidence-vs-no-self]",
+   "severity": "minor",
+   "problem_zh": "type 標 intra_tradition，但 conditions_zh 自己寫是對象不同（針對不敢承擔的人與針對自是自傲的人），第 207 條的 clm 還註明「限於承認自己胸中本有聖人這件事；不是一般地否定謙遜」。實質是 contextual，且 status 為 provisional。證據 side 配置：a 一筆、b 兩筆，沒問題，但 type 與 alternative_types 的主次建議對調。",
+   "suggestion_zh": "type 改為 contextual，alternative_types 加 intra_tradition。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.aquinas-truth-vs-viler-than-all]",
+   "severity": "minor",
+   "problem_zh": "把阿奎那 q109 a04（少表現不損真實）與 q162 a04.j/k（謙遜的等級：相信自己比眾人更卑、自認無用）對立，但 q162 a04 是引用聖本篤式的「謙遜十二級」，且 q162 a03 說謙遜依正理評價。這些是阿奎那引用並分析的等級，不是他自己的規範，解析時需區分「引述」與「主張」。resolution_zh 已提到部分，但 description 把它們寫成阿奎那的要求。",
+   "suggestion_zh": "在 description_zh 標明 q162 a04 的等級來自所引的謙遜階梯，並在 claims 中確認這兩筆是引述還是阿奎那自己的立場。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.reward-vs-false-humility]",
+   "severity": "major",
+   "problem_zh": "type 標 justification_only，但這是同一傳統（基督教）內「得升高的應許」與「為榮耀而裝謙遜是驕傲」兩種說法的緊張，並非「要求相近、理由不同」的跨傳統情況；systems 只有 christianity，更接近 interpretive 或 no_conflict。更重要的是，這個動機問題在知識庫其他傳統也有：《了凡四訓》「謙德受福」、《老子》「不自伐故有功」，這些都以後果為謙遜的理由，與阿奎那對動機的限制有差異，但分析只放在基督教內。",
+   "suggestion_zh": "type 改 interpretive（alternative: no_conflict）；另新增一筆跨傳統 justification_only／interpretive：以福報、功成為理由的謙遜（《了凡四訓》、《老子》、馬太福音）對照阿奎那的假謙遜判準。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.extreme-vs-mean]",
+   "severity": "major",
+   "problem_zh": "把邁蒙尼德與阿奎那對立，但漏了邁蒙尼德自己的內部張力：mt-deot 1.05.a 說居中而謙遜者是智者、走極端者是虔敬者（兩者皆為合格標準），2.02.b 說治療驕傲要用卑辱，直到「回到中道」，2.03.a 又說驕傲不可守中道。三條彼此需要調和，卻被簡化為「猶太教主張極端」。此外 type 為 interpretive 而 alternative_types 為 logical，但條件寫明「中」的對象不同，不應列 logical。",
+   "suggestion_zh": "新增一筆 intra_tradition 衝突（mt-deot 1.05.a／2.02.b／2.03.a）；本筆 alternative_types 改為 translation_granularity 或 contextual（「中」的對象不同）。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.theravada-claim-vs-report]",
+   "severity": "minor",
+   "problem_zh": "兩條都是注釋書，一條說聖者不宜自報「我具戒有德」，另一條說調停後應如實說明所用方法並不自誇、不毀他。這是兩種不同的行為（宣稱自己的品德 vs 報告所做的事務），本來就沒有相反要求，更像 no_conflict／contextual，列為 intra_tradition 有「發明衝突」的嫌疑；for_person_zh「依照注釋書的做法是只說做法與理由，不加上自我評價」是一種建議。",
+   "suggestion_zh": "type 改為 no_conflict 或 contextual；for_person_zh 改為只描述兩條各適用的場合，不給行為建議。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.joy-vs-restrained-laughter]",
+   "severity": "major",
+   "problem_zh": "type 標 intra_tradition，但 systems 是 christianity 與 judaism（跨傳統）；且衝突本身站不住：2 Samuel 6:16-23 的 claim 內容是大衛在米甲譏諷後辯護，說還願更加卑微、在自己眼中低下，主題是遭羞辱時仍接受卑微，不是「歡笑」；它並不要求或鼓勵放縱歡鬧，與阿奎那「不輕易發笑」沒有規範上的對立。這是把「歡慶」與「發笑」拼接出的衝突。",
+   "suggestion_zh": "刪除，或改為 no_conflict 並重寫 description（大衛的條目屬於遭羞辱而不辯，與阿奎那的節制言笑是不同問題）；不應標 intra_tradition。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.all-people-vs-believers]",
+   "severity": "minor",
+   "problem_zh": "結論說「語料中沒有穆斯林傳統對非信士謙卑的條目」，但 clm.riyad.279.c 的命令「應當謙遜，使人不互相欺壓，也不互相誇耀」並未限於信士，只是 scope 欄標 adherents，不應直接斷言範圍。另外 contextual 的標籤適當，但 evidence 只有兩筆，缺少 riyad.279.c。",
+   "suggestion_zh": "補入 riyad.279.c 並寫明其對象範圍不明；改寫為「條文對象不同，未見明確限於信士的 riyad.279」。"
+  },
+  {
+   "where": "conflicts[conf.self.humility.lowest-to-lead]",
+   "severity": "minor",
+   "problem_zh": "type 為 justification_only，alternative 為 no_conflict；系統是道家與基督教，理由確實不同。但 for_person_zh 寫「老子的因勢」，「因勢」不是《老子》66 章主張中的詞，也不是知識庫所錄理由（66 章的理由是水下百川而為百谷王）。",
+   "suggestion_zh": "for_person_zh 改為「老子以居下為領導的方式，馬可福音以服事為居首的條件」。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉的衝突或緊張：(1) 猶太教內部：邁蒙尼德對謙遜該取中（1.05.a、2.02.b）或走極端（2.03.a）；(2) 跨傳統：謙遜是否要求相信自己「比所有人低」，《蘇可曼尼》8.2.c 梵智者自認比所有人卑下、阿奎那的第六級、與荀子「言己之光美」、王陽明「不自信是埋沒」之間對自我評價真實性的不同要求（interpretive）；(3) 動機：以福報／功成為謙遜的理由（《了凡四訓》、《老子》、馬太 23）與阿奎那判為驕傲的「為榮耀裝謙卑」（見上）；(4) 身分階序：《摩奴》9.324 首陀羅謙順被稱許，與第 04 群「位愈高愈謙下」「基督徒居末」的方向（謙遜由誰承擔）值得標為 contextual。",
+   "suggestion_zh": "新增 conflict 條目並依型別填 alternative_types，status 設為 provisional 或 contested。"
+  },
+  {
+   "where": "comparison.conflicts / notes_zh",
+   "severity": "minor",
+   "problem_zh": "comparison.conflicts 列出九筆，其中至少三筆（theravada-claim-vs-report、joy-vs-restrained-laughter、lowest-to-lead）實質是 no_conflict 或理由差異，卻與真正的規範緊張並列，讓讀者以為謙遜領域衝突很多。notes_zh 說「由程式輔以人工檢查歸類；一筆主張只放在最主要的一群」，但第 01 群成員過多，顯示程式歸類的主要群太大。",
+   "suggestion_zh": "在 comparison.conflicts 以 type 分組或加註；notes_zh 補述第 01 群是預設落點，不代表規範相同。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 的「謙下者易得涅槃」與 consequences_zh「去慢有助證阿羅漢」是否有所列 claims 直接支持未能從 12 筆代表 claims 確認（mn47 注釋談名望與柔和，kp5 談吉祥）；internal_variation_zh 說「律藏與注釋書談及復缽」，不是謙遜的內容，而是僧團懲戒程序（與 mn113、kp5 分屬不同規範）。",
+   "suggestion_zh": "把後果欄限縮到有 claim id 的陳述；復缽那句要不是補 claim 就是刪除。"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "concept": "repair.correcting_faults",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整、引用大致可查，但有幾處需要修正：一是以上座部小房規定當作對受害者補償的證據；二是摘要把補贖歸給耆那教；三是大乘與錫克教的立場把律典處分或懲戒儀軌寫成一般改過；四是多個衝突（墨子對諫正、邁蒙尼德階段、強制與不傷人）實為不衝突卻標成衝突，同時漏了『公開發露』與『不搜求隱惡』的對照；五是群 04、22 把不同規範合併。各位置的 reasons_zh 為樣板句，未真正概括理由。",
+ "issues": [
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "major",
+   "problem_zh": "「對他人損害做外在補償」一條把上座部列為重疊，證據用 clm.pli.vin.bu.ss06.analysis-p07.a；該主張是不合規定的小房須送人或拆除重造，與對受害者的歸還、賠償無關，不能支持此項。伊斯蘭、猶太、基督的歸還規定可成立，上座部不成立。",
+   "suggestion_zh": "從該 agreement 移除上座部與此主張，或另找律典中對他人損害的賠償主張；否則改成只涵蓋伊斯蘭、猶太教、基督教，並標明上座部在本概念下未見對受害者賠償的主張。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "摘要稱「耆那教與印度教側重止罪與補贖」。耆那教位置所列主張只有止罪、捨罪、把握生命時機與受規勸不憤怒，並無補贖主張（自己的 internal_variation 也寫「沒有程序性規定」）；此句把印度教的補贖推到耆那教。",
+   "suggestion_zh": "改為「耆那教所收主張偏重止罪與不憤怒受規勸；印度教（法經）談補贖後除去根由與不再犯」。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "位置以四分律比丘尼戒的三諫條文為主，說成是「改過」的立場並列 require。這些條文（如 pc099 親近居士、ss10、ss12）處罰的是被勸諫後堅持不捨；主張本身並未規定改過的方式，且 pc099 的對象行為是親近居士，與改過的關係很遠。位置只有『輕犯亦悔』一筆真正談悔改（youposai.23），讀者會以為大乘教導以僧團懲處為主。",
+   "suggestion_zh": "位置改寫為：本概念下只收少量主張，律典部分是拒絕規勸的處分，優婆塞戒有輕犯亦懺悔不再犯；並說明語料未收大乘懺悔儀軌（若屬語料未收）。檢查 pc099 是否應列為 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「有過必須改且不再重犯」的 same_norm 把錫克教（僅為懲戒程序後的警慎）、印度教法經（補贖者不得再犯）、約翰福音（醫治後不要再犯）與儒家『過則勿憚改』合併。有的是對特定受處分者的要求，有的是一般道德，對象與條件不同，same_norm 偏強。",
+   "suggestion_zh": "改為 overlapping，或在 statement 內註明錫克教、印度教所收主張限於受懲戒／補贖者，僅有部分傳統是一般要求。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「受人規勸應歡迎」把上座部（monastics，依法勸告）、耆那教（monastics）與儒家、猶太教（一般人、僅『不可仍頑梗』）列為 same_norm。猶太教箴言是勸不可硬頸，強度與對象和『歡迎』不同；上座部與耆那教限於出家眾。",
+   "suggestion_zh": "降為 overlapping，並把猶太教的強度（不可頑梗，而非歡迎）與出家眾限定寫出。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "立場同時包含 permit、define、rank 等多種 stance 與僧團程序與經典省察，位置寫「在家眾部分見戒除十不善」，但概念下上座部在家眾主張在位置所列 claims 中沒有代表；且 reasons_zh 只寫「見其 reasons 欄」，各 position 的 reasons_zh 全部為此樣板，未實際概括理由，與 guide 要求「理由與後果分開談」不符。",
+   "suggestion_zh": "為各傳統寫出實際理由（如上座部：增長與護持未來；儒家：復於無過；道教：福禍），不要用樣板句；補一兩筆在家眾代表主張。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "『以祈禱作為改過的最後一步』來自 clm.srm.25.f，其條件是『懲戒程序結束時』的 ardās，是儀軌；位置寫成一般改過的最後一步，容易讓讀者以為是通則。",
+   "suggestion_zh": "改寫為「懲戒程序結束時須舉行祈禱，並於其後警慎防止再犯」。"
+  },
+  {
+   "where": "conflicts[conf.repair.correcting_faults.judging-vs-correcting]",
+   "severity": "minor",
+   "problem_zh": "四則主張對象不同（上座部限於比丘同伴犯戒，金口若望為一般信徒，功過格為算功），且上座部主張是『如何勸』的程序而非『不論斷』；把它們當作 contextual 衝突，實際上更接近『不衝突』（雅各書與金口若望也不互斥）。上座部先審察其人與「不要急於指責」和基督教『不論斷』也不同層次（指責 vs 論斷）。",
+   "suggestion_zh": "改為 no_conflict 或 translation_granularity，或在描述中明確指出上座部限定出家眾、且「指責（codanā）」不等於「論斷」。"
+  },
+  {
+   "where": "conflicts[conf.repair.correcting_faults.mozi-vs-remonstrance]",
+   "severity": "major",
+   "problem_zh": "墨子尚同『去自己的不善言行、學上位者善言』與孟子／孝經『臣諫君』並無可指出的衝突：前者講個人向上看齊，後者講糾正君上，語料也沒有顯示墨子禁止糾正上位。此衝突是由整理者引出的假設，屬「沒有談到」被當作衝突。",
+   "suggestion_zh": "改為 no_conflict（檢查過，不構成），或移除；若保留，需有墨子主張明言上位者不可被糾正的證據。"
+  },
+  {
+   "where": "conflicts[conf.repair.correcting_faults.moderation-vs-opposite-extreme]",
+   "severity": "minor",
+   "problem_zh": "三筆主張都是同一部著作（邁蒙尼德《品性律》）中的矯正階段與終點，描述中已承認「同一著作內並不矛盾」；這不是 intra_tradition 衝突。",
+   "suggestion_zh": "改為 no_conflict，或移除。"
+  },
+  {
+   "where": "conflicts[conf.repair.correcting_faults.depth-of-remorse]",
+   "severity": "minor",
+   "problem_zh": "朱熹注（讀『內自訟』）與王陽明語錄是對不同句子的詮釋，自己也寫「語料沒有顯示他們直接爭論」；邁蒙尼德列入後變成儒家對猶太教的對照，但三者並非談同一問題。標 interpretive 可接受，但證據的雙方較薄弱。",
+   "suggestion_zh": "降為 no_conflict 或明確寫成『重點不同』；claims 中 analects.05.26.b 是朱熹讀法，須標示為注釋者讀法。"
+  },
+  {
+   "where": "conflicts[missed]",
+   "severity": "major",
+   "problem_zh": "漏掉一個語料中看得到的衝突：公開發露／認罪（上座部發露、自恣；猶太教與天主教的口頭認罪）與王弼注《道德經》58『不搜求人的隱惡』、儒家與道教勸善書以自省為主，這是『是否須對他人說出過錯』的對立，目前只在 cannot_claim 與 differences 提到，沒有成為衝突條目。此外『受處分者改行』（出家眾處分）與『斷絕不改者』也沒有被連到刑罰性矯正與不傷人引導以外的衝突。",
+   "suggestion_zh": "新增一筆 contextual 或 interpretive 衝突：發露（對象為僧團、限出家眾）與不搜求隱惡（引導者態度）；說明對象與範圍不同，不要標 logical。"
+  },
+  {
+   "where": "conflicts[conf.repair.correcting_faults.coercion-vs-non-harming]",
+   "severity": "minor",
+   "problem_zh": "印度教法經（統治者對違規者）與王弼注（引導者）本就不同情境；描述已承認「語料沒有顯示兩者談同一情境」，宜標 no_conflict；標 contextual 暗示有實質對立。",
+   "suggestion_zh": "改為 no_conflict，或以 resolution 明示『情境不同，不構成衝突』。"
+  },
+  {
+   "where": "clusters[clu.repair.correcting_faults.04]",
+   "severity": "major",
+   "problem_zh": "把出家眾向僧團發露、自恣與向神認罪合為一群，label 與 norm 同時涵蓋『依制度向僧團』與『其他傳統向神認罪』，對象與規範內容（制度性程序 vs 向神的悔改）不同。",
+   "suggestion_zh": "分成『出家眾向僧團發露、自恣』與『向神或司鐸認罪』兩群。"
+  },
+  {
+   "where": "clusters[clu.repair.correcting_faults.22]",
+   "severity": "major",
+   "problem_zh": "將受處分比丘改行與世俗法的拘禁、屏逐等強制矯正合為一群；一個是僧團內自願依規改行並協助解除，另一個是國家強制，規範與權力關係不同。",
+   "suggestion_zh": "分成兩群，或把世俗強制成員改為 peripheral 並在 note 說明。"
+  },
+  {
+   "where": "clusters[clu.repair.correcting_faults.02]",
+   "severity": "minor",
+   "problem_zh": "有 89 筆成員，內容涵蓋『離棄惡行』『立志不再犯』『悔意』等，範圍過大，各傳統的悔改內涵（離罪歸神、止罪、懺悔）無法由群標籤看出。",
+   "suggestion_zh": "拆為『停止所犯』『決意不再犯』『悔意與認罪』數群，並以 variant 標示神學框架差異。"
+  },
+  {
+   "where": "clusters[clu.repair.correcting_faults.25]",
+   "severity": "minor",
+   "problem_zh": "『定義與界說』『polarity=mixed』混入格物、破戒、治罪等詞，並非同一規範，且 clu.26 的邊緣群也不談改過；這些屬 define 立場，不應與要求性的群混為一談，亦不宜算入立場分布。",
+   "suggestion_zh": "把定義類主張另立標記，或在 note 說明這群不代表規範；檢查 clu.26 成員是否應歸入其他群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 只列 3 項，缺少：不能說各傳統都要求賠償受害者（上座部、儒家、道教所收主張沒有）；不能把印度教『補贖』與基督教『告解與補贖』視為同一制度；不能說所有傳統都容許屢犯者再度回轉（儒家《禮記》有屏逐）；不能說錫克教或大乘在此概念上的立場是整體教導（語料很少）。",
+   "suggestion_zh": "補上這幾項。"
+  }
+ ]
+}

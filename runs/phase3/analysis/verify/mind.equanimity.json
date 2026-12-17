@@ -1,0 +1,85 @@
+{
+ "concept": "mind.equanimity",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體方向合理：衝突多數已標為 contextual、interpretive、no_conflict 或 justification_only，沒有出現把人群／條件不同的情形誤標為 logical，cannot_claim 也有核心的四條。主要問題：(1) 朱注／子文那筆不是衝突，且對朱注的讀法（不動必要而非充分）超出主張；(2) 群 01 與 fit 設定以上座部為基準，其他傳統全是 variant，標題用佛教術語；(3) 『受辱不報復』的 agreement 把慈心、不抵抗、自責併在一起，掩蓋差異；(4) 幾筆衝突（上座部覺支時機、距離 vs 慈心）其實是情境或對象不同、不構成衝突；(5) 群 14、17 把規範不同的主張併群，且有不貼題成員（Aquinas 謙遜、箴言節言）；(6) cannot_claim 缺少法家治術、儒家保留『樂』、耆那不抵抗限出家者等限定。",
+ "issues": [
+  {
+   "where": "conflicts[conf.mind.equanimity.zhu-xi-zi-wen]; comparison.positions[confucianism]; comparison.differences[norm]",
+   "severity": "major",
+   "problem_zh": "這筆不是衝突：兩個主張同屬儒家且是經文與朱注的前後關係，side a/b 立場一致，卻標 intra_tradition、status 設為 settled。另外把朱注讀成「不動是必要而非充分」「不動本身不足以成仁」超出主張：朱注與經文只說「未知其是否出於天理無私」，是對子文個案的存疑，並未提出平等心是仁的必要條件。",
+   "suggestion_zh": "改為 no_conflict（或移出 conflicts，只留在 differences）；status 不要用 settled。把 resolution 與 confucianism position 改為「朱注對子文的評斷：無喜慍只許為忠，是否合於理而無私未見，故不許仁」，刪去「必要而非充分」的推論。"
+  },
+  {
+   "where": "clusters[clu.mind.equanimity.01]",
+   "severity": "major",
+   "problem_zh": "標題用佛教術語「八世間法」，成員中上座部 88 筆標 core，莊子、儒家、基督教、耆那、印度教、錫克全標 variant。這等於把上座部當成基準、其他傳統當變體，是框架偏向；成員也與 02、11、12、16 大量重疊（莊子 15 筆與儒家 jinsilu 同時出現在 01 與專屬群）。",
+   "suggestion_zh": "標題改為中性描述（如「得失、毀譽、苦樂、窮通中心不隨之起伏」）；各傳統的 fit 依其自身群是否 core 重新評定，或在 notes 說明 variant 只表示與群標題用語的距離而非與核心教導的距離；整理與 11、12、16 重疊的成員。"
+  },
+  {
+   "where": "comparison.agreements[3] (受辱受打時不起瞋怒、不報復); clusters[clu.mind.equanimity.03]",
+   "severity": "major",
+   "problem_zh": "把上座部（MN21：心不變、以慈心相待）、耆那（出家者不抵抗、不申訴）、基督教（chrys-mt：一切試煉中不受擾亂）、道教勸善書（自責順受）併為「不起瞋怒、不報復」，掩蓋實質差異：耆那要求不抵抗與不報官，上座部要求慈心，勸善書偏向自責，耆那對象僅限出家者。cluster 03 的 norm 也把「不抵抗」寫成「有些文本」，但成員幾乎全是上座部，耆那不抵抗實際放在 13。",
+   "suggestion_zh": "agreement 只保留共同點（受辱時不起瞋）並明寫差異：不抵抗/不申訴（耆那，出家者）、慈心（上座部）、自責（勸善書）；或拆成兩條 agreements；kind 標 overlapping 並註明對象差異。cluster 03 的 norm 刪除「有些文本進一步要求不抵抗」。"
+  },
+  {
+   "where": "conflicts[conf.mind.equanimity.theravada-bojjhanga-timing]",
+   "severity": "minor",
+   "problem_zh": "同一經內依心的狀態分別說不宜／宜修，是經文自己的條件式教導，並非衝突；放在 conflicts 並標 contextual 會讓人誤以為是矛盾。另外 b 主張 title 只提「輕安定捨」，衝突標題只寫「捨覺支」，略去同組的輕安與定。",
+   "suggestion_zh": "改標 no_conflict，標題補上輕安、定、捨三者，或移到 clusters 19 的說明即可。"
+  },
+  {
+   "where": "conflicts[conf.mind.equanimity.theravada-distance-vs-metta]",
+   "severity": "minor",
+   "problem_zh": "AN3.27（對易怒者不親近，理由是自利：他可能辱罵我）與 MN21（被辱罵時以慈心相待）是不同對象、不同情境（選擇交往對象 vs 已被加害），並非同一問題的兩種答案；標 interpretive、status contested 過度，且 MN103 的主張被放在 side a 與 AN3.27 同側，而它說的是對無法勸改者不應輕視捨，與距離說並不相同。",
+   "suggestion_zh": "改標 contextual 或 no_conflict；status 用 provisional；MN103 可另列為補充證據；description 補上 AN3.27 的理由為自利。"
+  },
+  {
+   "where": "conflicts[conf.mind.equanimity.wuqing-vs-not-deadwood]",
+   "severity": "minor",
+   "problem_zh": "陽明主張引的是「靜定是常主於理，非槁木死灰」，談的是未發之中／動而未嘗動，並不直接在回答「不動心是否沒有情感」；resolution 又引「情順萬事而無情」卻沒有列入 claims/evidence，無法核對。",
+   "suggestion_zh": "補上該句的 claim id 與逐字證據，或刪去未列證據的引述；question_zh 改成與引文相符的問法。"
+  },
+  {
+   "where": "conflicts[conf.mind.equanimity.dispel-vs-no-force]",
+   "severity": "minor",
+   "problem_zh": "郭象注『先示有情，然後尋至理以遣之』與朱注『非實有憂懼而強排遣』、陽明評告子硬把捉，三者討論的對象不同（郭象注談至人如何處理有情；朱注談無憂懼本不需排遣；陽明談孟子與告子不動心），並無互相否定的方法主張；side b 的兩條彼此也不同層次。現有 interpretive 已保守，但仍有拼湊感。",
+   "suggestion_zh": "在 description 明寫三者各自的討論脈絡；考慮標為 no_conflict 或降低為 differences.assumptions 一項，不單獨成衝突。"
+  },
+  {
+   "where": "clusters[clu.mind.equanimity.14]",
+   "severity": "minor",
+   "problem_zh": "把基督教、伊斯蘭、錫克教、猶太教併為「有神或天命秩序」，內含不同規範：2 Esdras 是對喪子者的安慰，Aquinas 2-2 q161 a6 談的是向使己受苦者保持謙遜（屬謙遜），1 Cor 7 是『如同沒有』的末世態度，Proverbs 17 是節言沉著，成員並非都在談對得失不動；且「天命」（古蘭 57:22-23 先已記載）與「復活盼望」是不同依據。",
+   "suggestion_zh": "把 aquinas、proverbs 17 降為 peripheral 或移出；cluster norm 改寫為「在得失患難中因神而不為所擾」並在 notes 區分命定、盼望與倚靠。"
+  },
+  {
+   "where": "clusters[clu.mind.equanimity.17]",
+   "severity": "minor",
+   "problem_zh": "把優婆塞戒經（大乘在家菩薩戒）與了凡四訓、陰騭文（勸善書）併群，規範內容不同（忍辱、布施持戒心不動、自責順受、平等心），只因都是『在家／民間』被放在一起；第 17 群只有 15 筆，且 Daojiao position 自己已指出與莊子不同。",
+   "suggestion_zh": "拆成『菩薩忍辱與心不動』與『勸善書的順受自責』，或在 norm 中明寫兩者差異。"
+  },
+  {
+   "where": "comparison.positions[judaism]; comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "Judaism 只有兩筆：詩篇 112 是不懼惡消息、倚靠上主；箴言 17 是節言與『心靈沉著』（主要主題為言語克制）。summary 說 13 個傳統都有『稱許或要求在得失、毀譽、苦樂中不隨之起伏』，對這兩筆與法家（治術、只為不被臣下窺伺）並不貼切，高估了共同面。",
+   "suggestion_zh": "summary 改為『13 個傳統有與平等心相關的主張，其中部分只涉及保持沉著或治術上的不露喜惡』，並在 cannot_claim 註明猶太教與法家的筆數與主題。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項應有的限定：(1) 法家去喜惡是統治技術、動機是不被臣下操縱，不能與修養性平等心視為同類；(2) 儒家保留『樂』（顏子之樂）而上座部／耆那要求對樂也不起執，不能說都是『不為喜樂動』；(3) 耆那對暴力的不抵抗只針對出家者，不能推到在家眾；(4) 基督教教父註釋、伊斯蘭 1 筆、錫克教 5 筆只是語料中的片段，上座部『捨』既有慈悲喜並列的培養意義，不能等同冷漠；(5) 阿周那的平等心是在行動（作戰）中，與離棄行動的版本不同。",
+   "suggestion_zh": "在 cannot_claim 補上上述 4–5 條。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "Position 說『宣稱…或生梵天界』『佛陀自述即使劇烈苦受亦不奪其心』，但所列 14 個 claims 只有 442 筆中的一小部分，且 scope_zh 只寫『主要對比丘與聖弟子；少數說明男女皆應修習』，沒有交代語料裡 pli-att 的注釋定義（群 08、09）與經文的差異，所以『多從…理由』的概括代表性不足。",
+   "suggestion_zh": "在 position 或 internal_variation 中註明注釋（pli-att）對捨的定義與經文的區分，並把 claims 補入群 08/09 的代表性主張。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] / clusters[clu.mind.equanimity.20]",
+   "severity": "minor",
+   "problem_zh": "east-asian-mahayana 在知識庫有 11 筆，position 只引用優婆塞戒經；cluster 20『其他』收 75 筆（上座部為主）內容未說明，不具規範內容，等於未分群。",
+   "suggestion_zh": "補查另外 11 筆大乘主張是否有其他來源；cluster 20 在 notes 說明排除理由或重新分到適當群。"
+  }
+ ]
+}

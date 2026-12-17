@@ -1,0 +1,145 @@
+{
+ "concept": "community.association",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構合理，大部分傳統立場描述與所引主張相符，衝突多數標成 contextual／interpretive 也算保守，並且有每筆主張都歸群、無重複、無遺漏的好處。主要問題有四：(1) 錫克教 vs 古蘭經的「衝突」其實不成立（標題與主張都對不上）；(2) 佛教與儒家的 agreement 說儒家也有「無賢伴寧可獨行」，語料不支持，而且「理由不同」沒有依據；(3) 基督教同席衝突加了語料沒有的「教內／教外」區分，且證據引文是批評者之語；(4) cluster 11、13 過大，混入許多不屬於該規範的主張（乞食、居住、女性敗壞、與賊同行、伊斯蘭盟護類歸群不一致）。另外有漏列的 agreement（結盟限制、對違犯者斷絕往來）、漏列的衝突（佛教獨行 vs 善友、大乘憐愍例外）與不足的 cannot_claim。",
+ "issues": [
+  {
+   "where": "conflicts[conf.community.association.sikh-quran-outsiders]",
+   "severity": "major",
+   "problem_zh": "這筆「衝突」並不成立：錫克教規約（clm.srm.16.t）禁止與殺女者交往，古蘭經（clm.quran.004.r21.b）禁止以不信者為盟友，兩者要求的對象、行為與內容都不同，沒有任何一方要求另一方禁止的事。標題「聖伴與團契的選擇性 vs 盟友限制」也與所引主張不符（引的並非聖伴主張）。類型標為 contextual 仍暗示存在衝突。",
+   "suggestion_zh": "改標為 no_conflict（或移除）；若要保留，只寫成「兩傳統都限制與特定外部者往來，但劃界依據不同（行為 vs 信仰身分）」，並修正標題使其對應所引主張。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "major",
+   "problem_zh": "把佛教與儒家寫成 same_norm_different_reasons，並說兩者「都說無賢伴時寧可不與劣者為伴」。儒家 clm.analects.01.08.c 只是「無友不如己者」（不與不如己者交友），沒有「無賢友則寧可獨處」的條件句；「獨行」只出現在佛教（mn128、dhp 等，且 mn128 是對憍賞彌爭吵比丘的語境）。引用的 snp1.3.p01.d 對象是出家眾，且說的是「勝於己或相等」，儒家主張的是「不如己者不友」，兩者不完全等同。另外兩邊主張都未寫理由，「理由不同」缺乏語料根據。",
+   "suggestion_zh": "拆成較窄的陳述：兩者都以對方的品德或成就高低作為擇友門檻（kind 改為 overlapping），並明說獨行僅見於佛教、儒家未收同類主張；刪去「理由不同」或指出具體理由主張。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "第一條 agreement（kind=overlapping）列了 10 個傳統，但 claims 只列三筆（上座部、儒家、基督教），其餘傳統（印度教、錫克教、耆那教、道家、道教、大乘）沒有對應引用。且錫克教的主張是讚歎在聖伴中相聚、歌頌，與「選擇有德者」並非同一規範。",
+   "suggestion_zh": "每個列入 systems 的傳統都補一筆代表主張；錫克教改寫為相關但形式不同（團契性的親近），或從此條移出。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "漏列有正面證據的同異：（1）伊斯蘭（walī 不取不信者為盟友）、基督教（2 Cor 6:14 不同軛）、大乘戒條（不與未捨邪見者共事）在 cluster 03 本來就同方向，可作 overlapping／same_norm；（2）對墮落者／違犯者斷絕往來（cluster 04：印度教、基督教 2 Thess 3、律藏、錫克教）只寫在 differences 的 form 裡，沒有列為 agreement，也沒指出各自的處分程序與回歸條件。",
+   "suggestion_zh": "新增兩條 agreement，並各自註明對象差異（信士／教內弟兄／比丘）。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少對佛教「獨行」與錫克教「聖伴」的對照：佛教有一整群主張（cluster 08）主張無賢伴寧可獨行，錫克教則強調在團契中相聚為得救助緣，這是重要的形式差異，目前 differences 只有 norm／form／scope 三筆，且 scope 一條只是描述錫克教，未寫出對比。",
+   "suggestion_zh": "加一條 differences，並說明兩者不能直接說成衝突（對象與語境不同）。"
+  },
+  {
+   "where": "conflicts[conf.community.association.christianity-sinners-table]",
+   "severity": "major",
+   "problem_zh": "description 與 resolution 說福音書同席者「多半是教外或被視為罪人的人」，並以「教內弟兄 vs 教外罪人」為拆解依據。但所收主張（clm.mark.02.13-17.b、clm.luke.05.27-32.b）只說「稅吏和罪人」，沒有「教外」的說法；稅吏在福音書語境中是同族猶太人，這個「教內／教外」區分是整理者加入的，且與事實不太相符。evidence 的 b 側引文（Mark 2:16）是批評者的提問，不是耶穌的主張或行動本身，也不是主張所表達的規範。",
+   "suggestion_zh": "拿掉「教外」說法，改為「被視為罪人者」；resolution 只留對象（自稱弟兄而行惡者 vs 被視為罪人者）與目的（紀律 vs 呼召）的差別，並註明為整理者讀法。evidence 補上主張 principle 對應的原文（例如 οὐκ ἦλθον καλέσαι δικαίους…）。"
+  },
+  {
+   "where": "conflicts[conf.community.association.christianity-sinners-table].claims",
+   "severity": "minor",
+   "problem_zh": "claims 列出 clm.2-corinthians.06.14-18.a（不與不信者同軛），但同一筆其實是三方：教內行惡弟兄、不信者、被視為罪人者；2 Cor 6:14 的「同軛」主要談結盟／婚姻等深度結合，與「同席」不是同一件事，description 把兩者並列為同一組衝突，可能夸大。",
+   "suggestion_zh": "把 2 Cor 6:14 移到與 cluster 03 的對照，或在 description 說明它與同席的層次不同。"
+  },
+  {
+   "where": "conflicts[conf.community.association.jewish-christian-table]",
+   "severity": "minor",
+   "problem_zh": "這組是「邁蒙尼德的學者自律」與「福音書敘事」的對照，一邊是規範、一邊是敘事（並被用來說明使命），並非兩邊對同一對象下相反要求；類型 contextual 可接受，但沒有說明這是跨時代、跨語境的比較，也沒標 interpretive。Mark 2:16 引文同樣是批評者之語。",
+   "suggestion_zh": "補充 alternative_types=[no_conflict/interpretive]，並說明福音書並無「應與罪人同席」的一般規範，只是一次事例。"
+  },
+  {
+   "where": "conflicts[conf.community.association.islam-kin-vs-ally]",
+   "severity": "minor",
+   "problem_zh": "聖訓（riyad.040.p03.j）本身把「盟護」與「親族聯繫」分開，古蘭經 9:23 禁止以偏愛不信的親人為 awliyāʾ，這兩者根本不矛盾，較像 no_conflict（或 translation_granularity：walī 譯為盟友／庇護者），類型標 contextual 偏重。",
+   "suggestion_zh": "改為 no_conflict，alternative_types 放 contextual；在 conditions_zh 寫明 walī 的含意。"
+  },
+  {
+   "where": "conflicts[conf.community.association.hindu-confucian-cut-off]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 提到「法典另有補贖後歸家的規定（見 hinduism 相關主張）」，但沒有給主張 id，無法查證，且不在 claims 內。另外 type 標 contextual，alternative 標 justification_only，但雙方要求並不相近（一個是為墮落者行葬儀般的斷絕，一個是不斷絕有過者），justification_only 不合。Jinsilu 的主張是注釋（朱熹一系）而非經文本身，作為與摩奴法典的對手並不對等。",
+   "suggestion_zh": "補上補贖歸家的主張 id（或刪掉該句）；alternative_types 改為 no_conflict／interpretive；在 conditions 註明一邊是法典、一邊是注釋。"
+  },
+  {
+   "where": "conflicts[conf.community.association.buddha-compassion-exception]",
+   "severity": "minor",
+   "problem_zh": "side a 的證據引文只引了 an3.26 的第一句（Idha, bhikkhave… hīno hoti…），沒有包含關鍵的例外句 aññatra anuddayā aññatra anukampā；side b 的 mn128 偈是另一部經，與「悲憫除外」沒有直接關係。因此證據不足以支撐「悲憫除外化解矛盾」。",
+   "suggestion_zh": "side a 補上例外句引文，side b 改用同為不親近愚者的 mn128 並說明這是 intra_tradition 的並列，而不是例外。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉幾組有證據的衝突或張力：（1）佛教對「寧可獨行」（cluster 08）與「善友是梵行的全部」「親近善友助修道」（cluster 11/12）之間的張力，是同一傳統內的 intra_tradition 或 interpretive；（2）大乘 clm.youposai.11.p02.u「不親惡人仍憐愍」與同一文本的「不親惡友」，與上座部的悲憫例外同型，應與 buddha-compassion-exception 合併討論；（3）伊斯蘭 cluster 03 的不與不信者結盟，與古蘭經自身其他主張（如對和平相處者的善待）之間的區別在這裡完全沒處理，雖然可能語料有收；（4）印度教內：不往來未贖罪者（manu.11.044-049.d）與贖罪後回歸，只在一條衝突中側面提到。",
+   "suggestion_zh": "補上上述至少前兩組；其餘建議先查語料再決定。"
+  },
+  {
+   "where": "clusters[clu.community.association.13]",
+   "severity": "major",
+   "problem_zh": "cluster 13（180 筆「不應親近惡人、愚者與惡友」）混入許多不屬於此規範的主張：clm.gautama.02.27-39.h 的 stance 標為 prohibit，標題卻是「可向各種姓乞食」（容許，與群的規範相反）；clm.manu.09.007-018.d（女性敗壞的六項因素）、clm.manu.04.238-252.c（堅毅柔和者得天界）、clm.apastamba.1.28.12-21.e（殺害殊重對象者終身贖罪）、clm.manu.04.058-071.d/h（居住於何種村落或統治地域）、clm.sifen-bhiksu.pc067.a／clm.sifen-bhiksuni.pc051.a（與賊伴同行，應與上座部 pc66 同歸 cluster 01 或 05）、clm.youposai.14.p03.a（不遊五種場所，應入 cluster 05）。此外，伊斯蘭的不取不信者為盟友類（clm.quran.004.r12.b、060.r01.a、060.r02.b、003.r12.i、riyad.045.p01.f 只與信士為伴）與 cluster 03 的同類主張被拆到兩群，歸群不一致。這些都全標 core。",
+   "suggestion_zh": "逐筆審查 180 筆，將居住地、贖罪、描述性主張移出或標為 peripheral；把伊斯蘭盟護類統一放到 cluster 03；印度教資格／種姓類另立「依血統、資格、種姓劃界的往來限制」群。"
+  },
+  {
+   "where": "clusters[clu.community.association.11]",
+   "severity": "major",
+   "problem_zh": "cluster 11（424 筆）過度概括，把許多不同規範全塞在「應親近善人、智者與善友」之下，並多數標 core：clm.manu.02.177-185.y（學生每日乞食）、clm.gautama.09.61-74.d（選擇住處）、clm.quran.006.r14.b／037.r05.g／053.r02.b 等「離開、避開」類（其實是 negative，應在 cluster 13）、clm.riyad.045.p01.l／054.m（先知期盼訪客／探望）、clm.riyad.049.g（依外顯行為判斷人）、clm.riyad.255.a（無法制止時離席）、clm.quran.009.r12.c。同時上座部 256 筆未依對象（出家／在家）、對象類型（善友／師長／同修）細分，且與 cluster 09 親近師長有重疊（同一主張可能兩邊都適用，但分群說明沒有交代）。",
+   "suggestion_zh": "把 11 拆成：擇友的建議（一般）、親近同修同行者（出家眾）、離席／離開的行為規範等；移除居所、乞食、訪客等不相關者；說明與 cluster 09 的界線。"
+  },
+  {
+   "where": "clusters[clu.community.association.12]",
+   "severity": "minor",
+   "problem_zh": "cluster 12（讚歎／定義）混入不屬於的主張：clm.sukhmani.03.6.a（謙卑的人最為崇高）、clm.sukhmani.05.4.a（虛幻世物與恆常虔敬）、clm.quran.028.r06.e（避開無益言語）、clm.quran.058.r03.e（信士不親愛反抗者，應入 cluster 03）、clm.youposai.11.p02.u（不親惡人仍憐愍，與 cluster 10 的救治用意同型）、clm.vidura.33.062-072.i（人生六種幸福）。",
+   "suggestion_zh": "移出或標為 peripheral，並把 11.p02.u 歸到 cluster 10 或另立「憐愍例外」。"
+  },
+  {
+   "where": "clusters[clu.community.association.03]",
+   "severity": "minor",
+   "problem_zh": "cluster 03「不與不信者、外教者或持邪見者結盟共處」混了不同規範：clm.pli.mn76.p05.e／h 說的是不信某類導師（對導師的信任），不是交往；clm.quran.006.r15.d（警示與精靈結盟）、clm.quran.011.r04.g（努哈勸兒子）、clm.vidura.34.063-072.d（不與惡人結盟，無「不信者」意涵）也不貼合。律藏的「不與外道往來」（kp9、vism）屬出家眾紀律，與伊斯蘭對信士的盟護規範對象不同，混在 core。另外 kp9 與 cluster 05 的同類條文歸群也不一致。",
+   "suggestion_zh": "把導師信任類移出；以 variant／peripheral 標示出家眾紀律與在家盟護的差別；考慮拆成「信士不與不信者結盟」與「僧團不與持邪見者共事」兩群。"
+  },
+  {
+   "where": "clusters[clu.community.association.04]",
+   "severity": "minor",
+   "problem_zh": "cluster 04 含 25 筆印度教、8 筆基督教，另有儒家 3、伊斯蘭、猶太、錫克教各 1，把「為墮落者行斷絕儀式」（制度化）、「不與同坐」（日常）、「共同體處分」（開除）等不同強度全標同群，且沒有列出強度或對象差異（如種姓、教內弟兄、比丘）。",
+   "suggestion_zh": "加註各成員的強度與對象；考慮拆成「儀式性斷絕」與「不往來」。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「要親近善友…遠離愚者與惡友；無賢伴則寧可獨行」，scope 寫「在家與出家」，但 clm.pli.an3.26.a 的對象是 bhikkhus、clm.pli.snp1.3.p01.d 是 renunciants、clm.pli.mn128.p01.i 是憍賞彌爭吵的比丘；獨行偈的對象是否包含在家眾，語料未寫。reasons_zh 的「捨欲貪、清淨與解脫」未指明依據的主張 id。",
+   "suggestion_zh": "scope_zh 改為「多數主張對象為出家眾；少數（如 DN 31 注）對在家」並明說；reasons_zh 寫明主張 id。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position 把伊斯蘭歸為「不可捨信士而以不信者為盟護者」，但 internal_variation 用了「盟友與庇護關係（walī）」，stances 又列 praise、discourage；位置描述沒說明 walī 與一般社交往來不同，也沒指出 clm.quran.006 等「離席／離開」類（對象是妄議經文者，在場合上離開）與盟護是兩種規範。有導致讀者把它讀成泛化的「不與不信者往來」的風險。",
+   "suggestion_zh": "補一句說明 walī（盟護／庇護）的含義，並區分「不結盟」與「離開妄議場合」。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position 「對教會內作惡或不服從的弟兄，要退避、不同食、不接待」中的「不接待」來源是 2 John／2 Thess 類？claims 列表未見相關主張（列的是 1 Cor 5、2 Cor 6、Luke 5、1 Macc、Chrysostom、Aquinas、Matthew 24:45-51 等）。Matthew 24:45-51 與 1 Maccabees 2:61-70 看起來與交往規範不直接相關（需確認）；Aquinas 2-2 q25 a6 談愛，與此概念關聯尚需說明。",
+   "suggestion_zh": "核對 claims，移除不貼合者；「不接待」補上對應的主張 id。"
+  },
+  {
+   "where": "comparison.positions[daojiao | legalism | stoicism]",
+   "severity": "minor",
+   "problem_zh": "daojiao 的 stances 列了 condemn 與 recommend，position 卻只寫「親近善人」，未寫避開惡人；legalism 的 position「賢智之人不從姦臣」是描述性（praise），未說明是否為對交往的規範；stoicism 只有一筆（Enchiridion 33），position 寫「避開圈外及未修習者的宴會」，宜加「僅一筆」。",
+   "suggestion_zh": "補齊 daojiao 的「遠避惡人」；對單筆傳統標明為單筆且性質（描述性／規範）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 只有三條，缺少：（1）不能把錫克教的 sangat（聖伴團契）等同於佛教的 kalyāṇamitta 或僧團；（2）不能說所有傳統都主張「獨行勝於愚伴」（僅見上座部）；（3）不能把伊斯蘭 walī 的限制當成一般社交或親屬往來的禁令（聖訓明確保留親族聯繫）；（4）不能說對違犯者斷絕往來是各傳統的共同做法，也不能推定其回歸條件（語料只在部分傳統有收）；（5）不能說「近善遠惡」在宗教／非宗教傳統中都以道德品質為標準（伊斯蘭多以信仰身分，印度教以資格）。其中第三條與既有一條部分重疊。",
+   "suggestion_zh": "補上 2 至 4 條。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary 說「幾乎各傳統都有」，但 legalism、stoicism 只有一筆且是否屬於「親近善者」的規範並不明；同時說上座部「佔過半」（514/1021 約 50.3%）屬實。對「基督教與儒家同時有排斥與留機會的主張」描述準確，但漏了上座部也有悲憫例外、印度教有贖罪回歸。",
+   "suggestion_zh": "改為「十多個傳統中多數」，並把上座部／印度教的例外一併提及。"
+  }
+ ]
+}

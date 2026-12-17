@@ -1,0 +1,151 @@
+{
+ "concept": "speech.slander",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，立場多能找到對應主張，且已用 intra_tradition、contextual、no_conflict 等較保守的類型，沒有把方向相反直接標為 logical。主要問題有四：(1) 猶太教立場把『接受惡言者更甚』寫成『同樣有責』，與自己的衝突條目互相矛盾；(2) 把伊斯蘭教的背談與上座部的離間語標為同一規範的不同理由，隱藏了成立要件的差異，agreements 也多用 same_norm 過度概括；(3) clu.01 把 213 筆性質各異的主張併成一般禁令，包含描述性、敘事性與允許性條目；(4) 道家、墨家、法家的立場描述把寓言人物之言、與毀謗無關或只是禁稱頌的主張當成立場。另有數個衝突（阿奎那、覆護 vs. 揭露）更像 no_conflict，同時漏列儒家內部與大乘/上座部的對照，cannot_claim 也不夠完整。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "立場寫「接受惡言者與說者同樣有責」，但 clm.mt-deot.7.03.b 明說接受者「更甚於」說者，且同一分析的 conf.speech.slander.listener-responsibility 也寫「更重」，內部自相矛盾。另 7.03.b 的 known_issues 指出原文未明說是罪責或懲罰更重，position 與 conflict 都把它講成罪責。",
+   "suggestion_zh": "改為「接受惡言者的嚴重程度被說成比說者更甚（原文未明說是罪責或刑罰）」，並讓 position、conflict、agreements 的說法一致。"
+  },
+  {
+   "where": "comparison.agreements[4] / conflicts[conf.speech.slander.reasons-honour-vs-concord]",
+   "severity": "major",
+   "problem_zh": "把伊斯蘭教的背談（ghība，含屬實的貶抑，以名譽權為理由）與上座部的離間語（pisuṇā vācā，以破壞和合為成立要件）標成 same_norm_different_reasons / justification_only，等於預設兩邊規範相同。但兩者的要件不同：背談不以意圖離間為準，離間語以使人不和為準；與 conf.truth-defence 說「詞不同、界線不同」也互相牴觸。",
+   "suggestion_zh": "改為 overlapping（只有在『背後以言語損人』重疊），並在 differences 寫明成立要件不同；conflict 類型不要用 justification_only，或明寫只就重疊部分而言。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "以 same_norm 把 7 個傳統併成『禁止以言語傷害他人名譽』。成員其實規範不同：論語 17.24「君子惡稱人之惡」是不稱說他人之惡（連屬實也不說）；pli-att.mn139.b 是離間語；apastamba.1.23 是共通德行；猶太教與伊斯蘭教含屬實；ganying 07.i 是毀謗同學。同時 differences 又說界線不同，結論與 agreements 的 same_norm 互相緊張。",
+   "suggestion_zh": "降為 overlapping，並明寫各傳統的界定（誣妄、背後、屬實亦禁、離間）；或拆成『禁止虛假誣指』與『禁止背後貶抑』兩條。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "same_norm 把僧團戒條（上座部／四分律的無根誣謗波羅夷，對象是比丘、比丘尼）、摩奴法典對少女失貞的誣指（罰則）、申命記對妻子不貞的誣指、伊斯蘭教 qadhf 併為同一規範。對象（出家眾 vs 一般人）、被誣指的內容與後果都不同。",
+   "suggestion_zh": "改為 overlapping，寫明『誣指他人犯重罪／不貞』是共同面，並分列出家戒與一般人法規。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "『詆毀聖者、導師』群組列入基督宗教的 clm.aquinas-st.2-2.q033.a04.f，但該主張是下屬以傲慢態度斥責或說教會長上壞話，不是聖者或導師被詆毀；Sikhism 是詆毀 sādh 的果報，Hinduism 是學生對老師。同群理由與對象差別很大。",
+   "suggestion_zh": "基督宗教改用 trent-cat.3.08.p03.e（毀謗教義與教師）等較貼近的主張，或把基督宗教移出；註明印度教限於學生對師。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "position 寫「《莊子》中孔子被指當面稱譽而背後毀人」。依 clm.zhuangzi.29.04.p01.b，這是盜跖對孔丘引用的俗語『好面譽人者，亦好背而毀之』，本段並未記述孔丘稱譽盜跖或背後毀人，且 known_issues 明說是敘事人物的評語、不能視為作者的普遍命令。position 把寓言人物的指控講成事實。",
+   "suggestion_zh": "改為『收錄兩筆：一筆是盜跖引俗語，說喜當面稱譽者也喜背後毀人（敘事人物之言，不直接視為作者主張）；一筆是不喜談人惡的敘述』，並標註不足以代表道家立場。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "position 說墨子『認為亂出於正長運用不善』，但 clm.mozi.12.09.a 是回答天下仍亂之問，以五刑與言語為類比，其 known_issues 說不是獨立命令，與毀謗規範沒有直接關係。這筆實際上不能支持任何毀謗立場；真正有內容的只有 mozi.48.15.e（且是對儒者四政的辯論語境）。",
+   "suggestion_zh": "position 改寫為只依 48.15.e 並註明語境，12.09.a 標為『語料標記但內容偏離』，不要寫成一條立場。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "position 把『人臣不頌揚抗世之士』當作毀人與非議的片段，但 clm.hanfeizi.51.02.k 的原意是人臣不可稱道堯舜、湯武、烈士（是禁止稱頌，不是禁止毀謗）。同一主張還被放進 clu.11（向君上進讒）與 clu.09，歸類不當。",
+   "suggestion_zh": "position 註明這是標記但內容為禁稱頌；從 clu.11 移除 51.02.k，clu.09 改為 peripheral 並加 note_zh。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] / clusters[clu.01, clu.16]",
+   "severity": "minor",
+   "problem_zh": "四分律 pc068（比丘三諫後仍堅持『行婬欲不障道』是佛說）被放入 clu.01 core『不得毀謗、背後說人壞話』，pc023（說比丘為飲食教尼）放入 clu.16；兩者的規範內容分別是堅持邪說與以言語貶低教授者，與毀謗的關係需加註。position 的 claims 也混用毀謗與離間，卻只用『誣謗』一詞概括。",
+   "suggestion_zh": "把 pc068 移為 peripheral 或移出，並在 note_zh 說明；position 區分『誣謗』『兩舌』『覆護他人過』三種內容。"
+  },
+  {
+   "where": "clusters[clu.speech.slander.01]",
+   "severity": "major",
+   "problem_zh": "最大的群（213 筆、202 筆 core、涵蓋約 55 個書目）把性質差異很大的主張全部併成『不得毀謗、背後說人壞話』：2 Maccabees 的敘事譴責、提摩太後書的末世惡德清單、莊子寓言的俗語、薄伽梵歌的神性資質、阿奎那的『可出於愛德控告上級』（clm.aquinas-st.2-2.q068.a01.c，性質是允許，同時又在 clu.08）、僧團戒條等。這樣的群使『一般禁令』幾乎涵蓋所有傳統，違反『依規範內容、對象、多嚴』分群的規範，也會誇大一致性。",
+   "suggestion_zh": "拆分：禁止虛假誣指、背後貶抑（含真實）、敘事性譴責（2 Maccabees）、德行清單與描述性主張；把 q068.a01.c 從 clu.01 移出；描述性或敘事性主張改為 variant／peripheral。"
+  },
+  {
+   "where": "clusters[clu.speech.slander.03 / clu.15]",
+   "severity": "minor",
+   "problem_zh": "clu.03（聖者、導師、佛）與 clu.15（先知、使者、啟示）都包含 sukhmani 8 筆、japji、ganying 等，且 clu.15 有 9 筆 peripheral；兩群的界線不清，Sikhism 的詆毀聖者同時出現在兩群。clu.03 也把 Analects、Xunzi 等一般尊長的主張併入。",
+   "suggestion_zh": "明定兩群分別對象（凡人聖者／導師 vs. 先知與啟示），Sikhism 只歸入一群，其餘用 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.speech.slander.07]",
+   "severity": "minor",
+   "problem_zh": "clu.07『真實但有害的貶抑言語仍受限制』23 筆全部是 variant、沒有 core，卻作為比較結論（猶太教與伊斯蘭教屬實亦禁）的依據；Analects 17.24、pli-att 與 Zhuangzi 是否明言『屬實』未逐筆確認，群標籤可能過強。",
+   "suggestion_zh": "把確有『即使屬實』文字的（mt-deot.7.02.b、riyad.254.p02.j 等）設為 core，其餘改標 peripheral，並註明依據。"
+  },
+  {
+   "where": "clusters[clu.speech.slander.05 / clu.04]",
+   "severity": "minor",
+   "problem_zh": "clu.05『一般人不說離間語』納入阿奎那、箴言、傳道書（Sirach）、莊子，這些多半沒有『離間語』的定義，是一般禁止搬弄是非或離間朋友；與上座部的 pisuṇā vācā 規範（四種語惡之一，附果報）不是同一群。",
+   "suggestion_zh": "保留上座部／其注釋為 core，其他傳統標為 variant 並寫差別。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position 寫『向國王進讒言被視為重罪』並列入摩奴法典 11.50-63.t；但該主張 known_issues 指出 paiśuna 的譯文是『告發〔罪行〕』，是否為進讒或告密有疑義，conflict.informing-ruler 也標為 contested。position 與 clu.11 都直接寫成『進讒』，未保留這個不確定性。",
+   "suggestion_zh": "在 position 與 clu.11 的 note_zh 註明讀法不確定，Gautama 21 與 Vidura 40 的條目另列為較明確的支持。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "internal_variation 寫瑙威列出『六七類』例外，用語含糊，且 position 的 stances 同時列 permit 與 prohibit 卻沒有說明 permit 受『只為只能藉此達到的正當宗教目的』限制（riyad.256.b、256.g 的條件）。",
+   "suggestion_zh": "寫成明確的類數（依主張實際列出的數目），並在 scope_zh 或 position 內補上例外的條件。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "position 說『出家者為主』，但 clm.uttaradhyayana.05.t（貶斥誹謗）的對象標為 all_people，acaranga.1.06.04.i 也未限出家者；position 寫『言語八過中包含毀謗相關者』，但 clm.uttaradhyayana.24.c 的標題只說避免言語八過，是否明列毀謗未在 position 中被支持。",
+   "suggestion_zh": "改為『對象含出家者與一般人』，並註明八過中是否含毀謗須回到原文確認，否則不寫。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "position 只描述『詆毀聖者』，而 clm.japji.18.f（毀謗使自己負重）與 sukhmani 的主張其實也含一般毀謗；範圍被縮窄。",
+   "suggestion_zh": "加入 japji.18.f 並註明範圍不僅限聖者。"
+  },
+  {
+   "where": "conflicts[conf.speech.slander.truth-defence]",
+   "severity": "minor",
+   "problem_zh": "類型標為 interpretive，但 conditions_zh 自己說『只在說話目的與場合相同時才構成對立』、荀子墨子是不同情境，較接近 contextual／translation_granularity（詞義不同：惡言、背談、毀疵、毀）。此外 xunzi.03.05.b 與 mozi.48.15.e 是對君子或儒者的描述／辯論，不是對『屬實貶抑是否算毀謗』的直接規範，把它們和猶太教、伊斯蘭教並列為正反雙方有過度對比之嫌。",
+   "suggestion_zh": "主類型改為 contextual 或 translation_granularity，並在 description 註明荀子與墨子的條文是定義與辯論語境。"
+  },
+  {
+   "where": "conflicts[conf.speech.slander.conceal-vs-disclose-faults]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual 但 alternative 寫 logical，且 conditions 說前者是個人德行描述、後者是任職者義務，兩邊對象與情境都不同，不應有 logical 候選；另外兩者都沒有互相回應，與其稱衝突，更接近 no_conflict 或 contextual。",
+   "suggestion_zh": "移除 logical 候選；若 youposai 的條文並未針對任職者失職，則改為 no_conflict 並說明前提。"
+  },
+  {
+   "where": "conflicts[conf.speech.slander.aquinas-accuse-superior]",
+   "severity": "minor",
+   "problem_zh": "與 conf.listener-responsibility 同樣是單一傳統內部的『非衝突』，描述為 contextual 且 resolution 寫『並無直接矛盾』，卻仍列為衝突；q033.a04.f 是傲慢斥責或說壞話，q068.a01.c 是依程序控告，並非同一行為，不應算 conflict。",
+   "suggestion_zh": "改為 no_conflict，並把它放在 cluster 08 的例外說明處。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "遺漏的對照：(1) 儒家內部，《論語》17.24『君子惡稱人之惡』（連所說屬實的過失也不稱）與《荀子》03.05『舉人之過，非毀疵』；(2) 上座部注釋『時機合宜可批評』與東亞大乘優婆塞戒經『不宣說他人過失、覆護罪過』，兩者對象與目的不同，未被列出；(3) 猶太教 mt-deot.5.07.d『學者絕不說人的不是』與其他傳統的例外條款。",
+   "suggestion_zh": "補上 (1) intra_tradition 或 interpretive，(2) contextual，並註明以上母題的分群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾個必要的『不能說』：(1) 不能說上座部的筆數（220）代表其比重或立場較強（只放在 notes_zh，沒放在 cannot_claim）；(2) 不能說兩舌／離間語＝毀謗或背談（nuance 只有概括的第二條）；(3) 不能把僧團戒條的規範套用於在家眾；(4) 不能由『語料中沒有聽者責任』推出某傳統反對聽者責任；(5) 道家、法家、墨家只有 2–3 筆，不能據此代表整個傳統。",
+   "suggestion_zh": "補上以上各條。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "『阿奎那把毀謗排在通姦與偷竊之間』與『邁蒙尼德把惡言之罪比作三大罪』並列為嚴重程度差別，但 mt-deot.7.03.a 的 known_issues 指出『三罪今世受罰、來世無分』只是比較基準，原文未直接說惡言者來世無分，而 differences 又另說猶太教『沒有來世份額』（來自 mt-teshuvah.03.06.m），兩處不應混為同一條。",
+   "suggestion_zh": "分開寫：惡言『相當於三大罪總和』（7.03.a）與『被列入無來世份額者』（teshuvah 3.6.m）是兩條獨立的主張，並照 known_issues 保留限定。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "摘要說『所有收錄的傳統都把毀謗、誣衊或離間的言語列為應避免或應譴責』，但道家（兩筆，寓言俗語）與墨家（兩筆，其中一筆與毀謗無關）的支持很弱，用『所有』偏強；摘要又以『分量與理由』概括各傳統，卻把基督宗教的理由只寫成『名譽與愛德』，漏掉兄弟之愛、毀謗出於內心之惡等。",
+   "suggestion_zh": "改為『收錄的主張中，各傳統都有譴責毀謗的條目（道家與墨家僅有零星條目）』，並使理由的描述與 position 一致。"
+  }
+ ]
+}

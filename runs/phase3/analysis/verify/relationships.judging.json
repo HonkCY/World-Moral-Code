@@ -1,0 +1,181 @@
+{
+ "concept": "relationships.judging",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "檢查了 relationships.judging 的 14 群、13 個傳統立場、4 條 agreements、9 筆 conflicts 與 3 條 cannot_claim。309 筆主張都已歸群且 id 皆存在，沒有 logical 衝突被誤標。主要問題：(1) 群 01 把『不要論斷』混入了誤標的論語 15.33.a、上座部的描述性偈頌與僅限比丘的 snp4.14，並含 colossians 這類「別讓人論斷你」的主張，讓『一般禁止論斷』被誇大；群 02、07、08、12、14 也有不同規範被混合。(2) agreements 把 overlapping 標成 same_norm，且把歐麥爾『只依外顯』與『審察後判斷』併為同一規範，與 conflicts 內部不一致。(3) 道家被概括為『取消是非褒貶』，與同書的察人段落及條件式主張不符；斯多噶理由與上座部註釋限定是補出來的。(4) 上座部內部 conflict 把『比丘』與『一般』對立，但兩邊的 addressee 都是比丘。(5) 錫克教與法家的立場與論斷關聯薄弱，宜放入 cannot_claim。(6) 缺少印度教 gita 與外顯判斷、道家內部張力這類衝突，以及『顛倒褒貶』『聖者不可責』的跨傳統 agreements。",
+ "issues": [
+  {
+   "where": "clusters[clu.relationships.judging.01].members[clm.analects.15.33.a]",
+   "severity": "major",
+   "problem_zh": "此筆是《論語》15.33「君子不可小知而可大受」，講的是觀人之法或任用，不是「不要論斷、定罪、責難他人」。它的 stance 標成 prohibit 可能是標註誤差，卻被列為該群 core，混入「禁止論斷」的規範。",
+   "suggestion_zh": "移出本群，改入 05（觀人）或自成一群並說明；同時標示此筆讀法有爭議（known_issues 已寫「小知」讀法不一）。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.01]",
+   "severity": "major",
+   "problem_zh": "此群把多種不同規範合併為「不要論斷」，並在 note 寫「多為一般性禁止，不細分條件」。實際上：上座部 snp4.14.ab 只針對比丘、且是答「修行之道」的偈頌；sn35.240.e 是描述已寂滅比丘的偈頌（known_issues 明說「不作戒條」）；羅馬書 14 章談飲食與日子之爭；馬太與路加是對一般人的命令。把這些都當 core 會讓「所有傳統都有一條不要論斷」的印象過強。",
+   "suggestion_zh": "拆成至少三群或加 fit 說明：(a) 對一般人的不得論斷／定罪（馬太、路加、雅各）；(b) 比丘不指責（snp4.14、thag10.6）；(c) 描述已寂滅者不責難的偈頌（sn35.240.e，降為 peripheral 並註明非命令）。把 colossians 02.16-19 的 a、b（別讓人論斷你）移出，因為它規範的是被論斷者的回應，不是論斷者；luke 13.01-05（勿據災難斷定罪更重）與 sirach 11.28（人死前勿稱有福）是另一類，可併入 07 或自成一群。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.02] / clu.07",
+   "severity": "minor",
+   "problem_zh": "02（47 筆）把「先檢視自己再責人」「自己有同樣過失者不應責人」「多責己少責人」併成一群，三者要求不同：第一種是先後次序，第二種是資格條件（有同過者不可責），第三種是責任分配的比例（可責人，但要輕）。07（57 筆）則把「不因一事一過」「不因外貌」「不因少數人而概括一群」「不苛求完備」併在一起，是最大的雜湊群。",
+   "suggestion_zh": "02 與 07 各拆成 2 至 3 群，標籤要能看出差別；至少在 members 的 note_zh 標出每筆屬哪個子規範。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.12]",
+   "severity": "minor",
+   "problem_zh": "此群的標籤是「審理與公斷的態度」，但成員含 mozi.45.05.a「自己有的不非議別人、自己沒有的不要求別人」，這是日常評斷的一致性原則，不是審案；job.06.24-30.e 是約伯要求朋友重新審視他，並非審判者的態度；avot.1.06.c 標為 variant 但它是日常一般評斷。群內只有 avot.1.08.b/c 真正是法庭情境。",
+   "suggestion_zh": "把 mozi.45.05.a 移到 02（自他一致）；avot.1.06.c 歸 06；job 那筆自成一群或放 peripheral。群標籤改成「審案者對雙方的態度（猶太教）」，這群實質只有 2 筆。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.11]",
+   "severity": "minor",
+   "problem_zh": "「共同體內外審判分工」含 3 筆，其中 chrys-mt.h023.p01.a 只說「不要論斷不是一概不許糾正」，不涉及內外分工，標為 variant 尚可，但群標籤「內部要審、外部交給神」只有哥林多前書 5 章支持，卻 polarity 標 mixed，並未說明這是單一文本群。",
+   "suggestion_zh": "在 note_zh 標明此群只有一個文本來源；chrysostom 那筆可移到另一群「糾正不等於論斷」。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.08]",
+   "severity": "minor",
+   "problem_zh": "「不責難聖者、師長、長輩與特定尊者」混了：漏盡者／阿羅漢（上座部）、國王與教師（印度教）、師長（猶太教弟子不可猜疑）、大夫與君（朱熹注）、父母（孟子李氏注）、聖經人物的話（Aquinas q110.a03.d 講的是不要把聖經典範人物當說謊者）。對象與理由（聖者地位、尊卑關係、典範權威）差別很大；analects.01.11.a（三年無改於父之道）與 03.21.a（既往不咎）幾乎不是這個規範，卻列 core。",
+   "suggestion_zh": "分成「對已證果者」「對尊長／官長／父母」「對經典典範人物」；analects.01.11.a、03.21.a 移出或降為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.14]",
+   "severity": "minor",
+   "problem_zh": "群標籤是「論人是非本身是薄德或無益」，但成員有 trent-cat.3.05.p07.b（仇恨是重罪）、pli.dn8.p01.a（佛陀否認一概譴責苦行者）、analects.07.28.a、luke.13.01-05.a 等，與標籤的關係薄弱；分群 note 完全為空。cluster 04 的 westminster-lc.Q145.v（不可過高過低評人己）與 riyad.360.b（稱讚須保留判斷）也與「顛倒褒貶」只是鬆散相關。",
+   "suggestion_zh": "把這些 peripheral 成員逐筆加 note_zh 說明部分相關之處，或移出。"
+  },
+  {
+   "where": "clusters[clu.relationships.judging.03/04]",
+   "severity": "minor",
+   "problem_zh": "03 與 04 是上座部大量重複主張的「審察後褒貶」及其反面，群內多筆文字完全相同（an10.89.p01.d、an10.89.p02.b、sn6.9.b、sn6.10.c 為同一偈）。這會讓「肯定審察後如實褒貶」看起來有 37 筆、「顛倒褒貶是過失」有 15 筆支持，實際是同一組經文的重複出現。",
+   "suggestion_zh": "在群 note_zh 說明重複來源，或在比較摘要中不要以筆數表示強度；另外 notes_zh 已提到這點，宜寫進 cluster 的 note_zh。"
+  },
+  {
+   "where": "comparison.agreements[0] (kind=same_norm, 先省己再責人)",
+   "severity": "major",
+   "problem_zh": "把基督教、儒家、上座部、印度教列為 same_norm，但各筆內容不同：羅馬書 2 章是「論斷別人卻做同樣的事就是定自己的罪」，論語 15.14 是「厚責己而薄責人則遠怨」（比例，不是資格條件），dhp235-255.q 是「易見他人過失而難見己過／專看別人過失則諸漏增長」（對傾向的批評），vidura 是「自己有同樣過失卻以此責人極愚蠢」。這些最多是 overlapping。比較內部也自相矛盾：conflicts 的 reasons-self-first 把儒家與基督教稱為「規範相近、理由不同」，但此處卻是 same_norm。",
+   "suggestion_zh": "kind 改為 overlapping，statement_zh 改寫成只有「責人時自己的過失是考量」這個交集，並寫出各自差異（資格條件／比例／習性）。"
+  },
+  {
+   "where": "comparison.agreements[2] (kind=same_norm_different_reasons, 論斷須先審察)",
+   "severity": "major",
+   "problem_zh": "此條把上座部 an4.3.a、論語 5.09.b、歐麥爾 riyad.049.g 併為同一規範，但三筆要求不同：an4.3.a 是「審察後褒貶才正當」，論語 5.09.b 是「聽其言而觀其行」的態度轉變，riyad.049.g 是「只依外顯行為判斷人，外顯為惡者不信任」。statement 還寫了各傳統的「理由」（長期共住、聽言觀行、外顯行為），但這些是方法，不是理由，且 riyad.049.g 並未說「不憑一時一事」。更重要的是歐麥爾這筆與猶太教 avot.1.06.c 在 conflicts 裡被列為張力，此處卻當作同意。",
+   "suggestion_zh": "降為 overlapping，只留「判斷前要有依據」這個交集；歐麥爾那筆移出或單獨說明它主張「只依外顯」。刪去「理由不同」的措辭，或找出實際的 justification 再寫。"
+  },
+  {
+   "where": "comparison.agreements[3] (不以己見或宗派自讚毀他)",
+   "severity": "minor",
+   "problem_zh": "claims 中 stoicism enchiridion.33.c 是「不以責備、稱讚或比較談論他人」（談論人，非宗派之爭）；quran.083.r01.e 是譴責罪人嘲笑信徒並說信徒迷誤，不是自讚毀他；zhuangzi.02.07.g 是不執己是以非人。三者與「宗派／見解」的關係不一，列為 overlapping 過寬。同時，群 09（45 筆）的標籤「不因見解、宗派或修行方式而自讚毀他」與此一致，但 stoicism 與 quran.083 未必在該群。",
+   "suggestion_zh": "縮小到確實談見解或宗派的筆（上座部 snp4.12.a、耆那教 sutrakritanga 2.06），其他列為鬆散相關，或拆成「不以己是非人」與「不嘲笑他人」兩條。"
+  },
+  {
+   "where": "comparison.agreements[1] (往好處解釋，含 hinduism clm.gita.09.30-34.a)",
+   "severity": "minor",
+   "problem_zh": "gita.09.30-34.a 是「即使行為極惡，只要專一敬奉黑天就應視為善人」，條件是虔敬，不是一般的善意解讀。把它與猶太教「往有利一面評斷每個人」、阿奎那「無明顯跡象則視為善」並列為 overlapping，會讓印度教看起來有一般善意推定的傳統。",
+   "suggestion_zh": "移除 gita 那筆，或在 statement 加註「印度教這筆只針對專一虔敬者」，並把印度教從 systems 去掉。"
+  },
+  {
+   "where": "comparison.agreements（缺漏）",
+   "severity": "minor",
+   "problem_zh": "沒有一條 agreement 處理「顛倒褒貶或輕信他人褒貶是過失」（上座部 an5.141.c、孟子呂氏注、荀子、Westminster Q144.i 都有），這是 cluster 04 跨傳統最明顯的交集；也沒有「聖者／師長不得責難」的跨傳統條目（cluster 08 跨上座部、印度教、猶太教、基督教、儒家）。",
+   "suggestion_zh": "補上這兩條 agreements，kind 視證據選 overlapping，並注明各自對象不同。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "立場寫「親近聖者可消除敵意與自我」，但該主張 principle 只說「親近聖者受到讚許」，也沒有 stance 說論斷；這筆是 AI 以標題標成 discourage:relationships.judging，與論斷的關聯很弱。把 sikhism 列在比較的 systems 與 positions，會讓讀者以為錫克教有論斷教導。",
+   "suggestion_zh": "移出 positions，改寫進 cannot_claim：「所收錫克教僅一筆且與論斷關聯薄弱，不能說錫克教對論斷有立場」。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫「褒貶屬外物評價，不關己之能事（依 Enchiridion 語境）」。所引的 enchiridion.33.c、45.a、48.b 主張都沒有 justification，這個理由是整理者用對斯多噶的一般知識補的，違反分析規範第 1 條。",
+   "suggestion_zh": "改成「（所收主張未寫明理由）」。"
+  },
+  {
+   "where": "comparison.positions[daojia] 與 summary_zh",
+   "severity": "major",
+   "problem_zh": "summary_zh 說「道家則傾向取消是非褒貶」，position 說「堯桀、伯夷盜跖可兩忘」。但 zhuangzi.08.03.b 有明確條件（所比較者同樣殘生損性時），zhuangzi.06.03.b 與 11.01.c 只談「忘堯桀」，且同一傳統在 17.03、32.07.a（以九徵察人）、33.06.j 同時有具體的察人方法與不苛察的要求。這是把一條有條件的主張擴成傳統立場；internal_variation_zh 雖有提到，但 summary 與 conflicts 未反映。",
+   "suggestion_zh": "summary_zh 改為「道家有多筆主張讓是非褒貶相對化，也有以九徵察人與不苛察的主張」；position_zh 去掉「伯夷盜跖可兩忘」的普遍化寫法，保留條件。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "internal_variation_zh 寫「註釋有時把前者限定於聖者或特定情境」，但所列的 claims 中沒有這樣的註釋主張；sn35.240.e 與 thag10.6.g 是描述已寂滅者的偈頌（known_issues 明寫『不作戒條』），position 卻把「不責難任何人」寫成大宗規範（『不衡量、不責難、不顛倒褒貶』）。",
+   "suggestion_zh": "把「不責難任何人」說明為偈頌對理想者的描述與比丘的 snp4.14，不寫成對所有人的規範；刪去無依據的註釋說法。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "position 寫「君主考察臣下」，但 hanfeizi.20.35.e 的 population 是「修身者、治鄉治邦莅天下者」，內容是「以身觀身、以家觀家」的同類相觀，考察的是息耗（增益與損耗），不是臣下的品行；只有 29.01.c（人主不吹毛求疵）屬君主。此條與論斷概念的相關度也有限。",
+   "suggestion_zh": "改寫為兩句分別對應兩筆，並註明 20.35.e 的主題是同類相觀，與評價人的關係需讀者自行判斷。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "stances 列了 permit、condemn、require、prohibit、discourage 共五種，但 claims 的 10 筆中，大部分並非對應這些 stance，且 position 內把 Westminster 的 Q144／Q145 與 Aquinas、Chrysostom、聖經混在一起（不同讀法社群）。reasons_zh 的「時候未到由主審判」出自 1 哥林多 4:5，但該筆（clm.1-corinthians.04.01-05.c）不在 claims 中。",
+   "suggestion_zh": "補列 1-corinthians.04.01-05.c 與 aquinas q060.a02.g；位置中註明各筆來自聖經本文或後世註釋與教理。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「幾乎所有傳統都對輕率、惡意、自義的論斷設限」把 13 個傳統都算進去，但錫克教、法家、斯多噶、墨家各只有 1 至 5 筆，其中法家與錫克教並無對應的設限；「儒家以『觀人』與『責己厚責人薄』把論斷轉為審慎與自省」中的「轉為」是詮釋性說法，語料沒有這樣的主張。",
+   "suggestion_zh": "改為「所收語料中多數傳統有這類限制」，並說明法家與錫克教不在此列；去掉「轉為」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只有三條，缺少：(1) 不能說各傳統的『不要論斷』指的是同一件事（已有）以外，還應有「不能說所有傳統都有一條禁止論斷的命令，上座部 sn35.240.e 是描述而非命令」；(2) 不能說錫克教、法家有論斷立場；(3) 不能說『往好處想』是通則，印度教的只對虔敬者；(4) 不能說上座部『審察後褒貶』的對象是一般人，an4.3、an5.236 的對象都是比丘。",
+   "suggestion_zh": "補上這幾條。"
+  },
+  {
+   "where": "conflicts[conf.relationships.judging.christianity-judge-inside]",
+   "severity": "minor",
+   "problem_zh": "type 標為 contextual，但 resolution_zh 明說「各讀法的區分線不同，故列為多讀法」，屈梭多模也只是調和讀法；這是 interpretive（也屬 intra_tradition），不是適用對象不同。conditions_zh 說的「對象不同」是讀法的一種，不是文本明說。",
+   "suggestion_zh": "type 改為 interpretive，alternative_types 保留 contextual 與 intra_tradition。"
+  },
+  {
+   "where": "conflicts[conf.relationships.judging.theravada-no-blame-vs-examined-blame]",
+   "severity": "major",
+   "problem_zh": "conditions_zh 寫「前者針對比丘修行之道，後者談一般的褒貶判斷」並說「有些註釋限定於聖者」。但 an5.236.a 的 addressee 是住寺比丘，an4.3.a 的 addressee 是比丘眾，兩者都對比丘；所謂『一般』並無依據。另外沒有所收主張把 snp4.14 限定於聖者。標為 intra_tradition 沒錯，但 resolution 的「對象與層次」化解在語料中並無支持。",
+   "suggestion_zh": "改寫 conditions_zh：兩邊都針對比丘，差別在 snp4.14 是 upavāda（指責／非難，known_issues 說可能指誹謗）而 an4.3 是審察後如實說；刪去「註釋限定於聖者」，並把 resolution_zh 改為「語料未明說如何化解」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.judging.theravada-measure-persons]",
+   "severity": "minor",
+   "problem_zh": "an10.75 是「不要衡量人物高下」，an4.3 是「審察後褒貶」。前者是人整體高下，後者是具體言行，描述合理，但 resolution 寫「可由整體高下與具體行為區分化解」是整理者推論，語料並沒有這個區分；與上一筆（snp4.14 vs an5.236）同為上座部內，建議合併或寫明這是整理者的區分。",
+   "suggestion_zh": "在 resolution_zh 加註「此區分為整理者推論」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.judging.stoic-vs-examined-evaluation]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 自承「是否也針對日常談話並不明確」，resolution 也說「尚無法判定是否同層面」，這說明證據不足以標 contextual；應標 interpretive 或 no_conflict。且斯多噶 33.c 的對象是 students，an4.3 對象是比丘，對象也不同，卻未寫在條件中。",
+   "suggestion_zh": "type 改為 interpretive（alternative: contextual），在 conditions_zh 補上雙方對象。"
+  },
+  {
+   "where": "conflicts[conf.relationships.judging.presume-good-vs-caution]",
+   "severity": "minor",
+   "problem_zh": "type 標 contextual，alternative 為 no_conflict。兩筆實際並無明顯衝突：Maimonides 未談危險情形，Aquinas 只是加限定；『未談』不是衝突（規範第 D 節）。此外阿奎那主張選了 q070.a03.b（討論作證的條目），而更直接的是 q060.a04.a（疑義應從善解人）。",
+   "suggestion_zh": "type 改 no_conflict（alternative: interpretive），claims 與證據改用 q060.a04.a 或兩者並列。"
+  },
+  {
+   "where": "conflicts[conf.relationships.judging.favour-vs-outward-behavior]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 寫「若談是否定罪，則可能一致（皆不探內心）」，但 Avot 並沒有說『不探內心』，這是補出來的。真正的張力是信任：歐麥爾說外顯為惡者不信任，猶太教要求往有利一面衡量，且 mt-teshuvah 04.04.e 把猜疑清白者視為罪。",
+   "suggestion_zh": "改寫 resolution_zh 並刪去「皆不探內心」；在 claims 補上 mt-teshuvah.04.04.e，使 Avot 一側有更直接的對照。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "缺少以下可記的衝突或張力：(1) gita.09.30-34.a（行為極惡的專一虔敬者應視為善人）與 riyad.049.g（外顯為惡者不信任）、1 哥林多 5 章（審判內部），這是依什麼判斷一個人的真實對立，可能是 interpretive 或 contextual；(2) 道家 zhuangzi.32.07.a（以九徵察人）與 zhuangzi.08.03.b／06.03.b（取消褒貶）同一書內的張力，position 已承認但 conflicts 未記；(3) 儒家 analects.15.27.a／mencius.4B.30.h 已記，但 mencius.7B.32.c 與 analects.04.03.a 的內部差異（仁者能惡人 vs 不要責人過重）未記；(4) 耆那教 sutrakritanga.2.06.p01.e（批評學說但不責難持說者）與伊斯蘭 quran.002.r14.a／quran.083.r01.e（批評互斥他教的斷言）可作為『批評見解 vs 批評個人』的對照，目前只當成 agreement。",
+   "suggestion_zh": "補上至少 (1) 與 (2)，type 分別標 interpretive 與 intra_tradition，並在 conditions_zh 寫明各自的限定。"
+  },
+  {
+   "where": "conflicts（型別分布）",
+   "severity": "minor",
+   "problem_zh": "9 筆中 7 筆為 contextual／interpretive／intra_tradition，沒有 logical，這個選擇合理（沒有發現相同條件下直接對立）。但 no_conflict 與 justification_only 各 1 筆，其中 confucian-crowd-opinion 的描述把孟子與孔子視為 intra_tradition 的 alternative，卻標 settled，與其他全為 contested 不一致，證據只有兩筆且孟子那筆是朱注或孟子的做法而非明文原則。",
+   "suggestion_zh": "confucian-crowd-opinion 的 status 改為 provisional，或補上證據引文後再保留 settled。"
+  }
+ ]
+}

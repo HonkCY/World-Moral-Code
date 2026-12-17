@@ -1,0 +1,151 @@
+{
+ "concept": "relationships.teachers",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體引用的主張 id 都存在，634 筆全數歸群，傳統筆數與註記相符。主要問題：(1) 漏掉《摩奴法典》2.145 的父高於師，使「教師高於或等於父母」的描述不完整；(2) 聚類 04、16 把不同規範併在同一群且全標 core；(3) 一組『同規範不同理由』的協議其實是四種不同的說法；(4) 「師喪列入服制」與所收主張的『無服』相反；(5) 梵網經輕戒 22 被誤讀為教師義務；(6) 當仁不讓於師被當成審察教師；(7) 多筆衝突類型應為 no_conflict（無衝突）卻標 contextual、justification_only 或 intra_tradition，真正的跨傳統衝突很少。",
+ "issues": [
+  {
+   "where": "conflicts[conf.relationships.teachers.teacher-vs-parent] / comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "漏掉印度教內部的師父排序分歧：clm.manu.02.144-156.c 說「父親超過百位正師，母親超過千位父親」（父母高於師），而 clm.manu.02.144-156.d 與 clm.apastamba.1.01.01-17.f 把教師（授吠陀者）放在生身父母之上。positions[hinduism] 與 agreements 只寫「教師地位等同或高於父母」，沒有交代 Manu 自己有相反的排序；該 c 筆只出現在聚類 04，沒進衝突。",
+   "suggestion_zh": "新增 intra_tradition（或 interpretive）衝突：Manu 2.145 與 2.146 的排序，注明 d 的「傳經之父」是否指 ācārya 要細讀；在 positions[hinduism].internal_variation_zh 與 cannot_claim 補一句「印度教語料內部對師父先後並不一致」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.teacher-vs-parent]",
+   "severity": "minor",
+   "problem_zh": "類型標為 contextual，但自述「不一定構成直接衝突」，且基督教 trent-cat 並未對師與父親排序（只說「尤其親生父親」，教師只是被稱為父者之一），不能與猶太教、印度教的「師先於父」配成一組衝突。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，把問題寫成「不同傳統對師父先後給出不同排序或沒有排序」，基督教那筆只作對照註記。"
+  },
+  {
+   "where": "comparison.agreements[2]（same_norm_different_reasons: hinduism, theravada, confucianism）",
+   "severity": "major",
+   "problem_zh": "四筆主張的規範並不相同：apastamba.1.01.01-17.f 是把教師排在父母之上的排序；pli-att.an3.24.b 是供養禮拜仍報不盡師恩；pli.sn43.1.c 是導師出於悲憫為弟子說法（導師的動機，不是對弟子的要求）；xunzi.02.04.j 是治氣養心「莫要得師」（得師的重要性）。聲稱「規範相近但理由不同」把四種不同的說法併成同一規範。",
+   "suggestion_zh": "改為 overlapping，或拆成「師的恩情／不可報」「為何要有老師」兩條，各列真正相近的主張；刪掉 sn43.1.c（導師動機）或改放在「師長責任」。"
+  },
+  {
+   "where": "comparison.summary_zh ; clusters[clu.relationships.teachers.12] 標籤「心喪、服制」",
+   "severity": "major",
+   "problem_zh": "summary 說儒家「把師喪列入服制」，但 clm.liji.03.048.a 明說「喪夫子若喪父而無服」、鄭玄注（03.048.b）開頭是「無喪師之禮」並說不為衰（不穿喪服），只加麻、心喪；liji.03.002.l 也只說心喪三年。所收主張與「列入服制」相反。",
+   "suggestion_zh": "改為「為師心喪三年，不穿正式喪服（無服）；鄭注讀為弔服加麻」，聚類標籤去掉「服制」或改成「心喪與有無服」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.go-to-teach]",
+   "severity": "major",
+   "problem_zh": "誤讀 clm.fanwang.minor22.a：該筆是新學菩薩不得憍慢、不向有德法師請教（學生方的義務），不是教師不得拒絕求學者。description 寫成「梵網經輕戒說不得憍慢拒絕求法」，把學生的義務當成教師的義務，與 apastamba.1.14.01-11.c（教師不得拒絕求學者）並列為同一面向。",
+   "suggestion_zh": "移除 fanwang.minor22.a，改成 liji.01.005.j（師不往教）對 apastamba.1.14.01-11.c（來求不拒）；類型應是 no_conflict（兩者同時成立）而非 contextual。"
+  },
+  {
+   "where": "clusters[clu.relationships.teachers.04]",
+   "severity": "major",
+   "problem_zh": "群內把不同規範併在「師與父母並列或居先」：didache.04.a（尊敬傳道者如主）、galatians.06.06-10.a（與教導者分享好東西）、luther-sc.duties.02.b（長老配加倍敬奉）、sukhmani.09.4.d（向四種姓施教）都沒有把師與父母並列或排序；另外含「恩情難報」（pli-att an3.24.b、mn142）、「師徒如父子」、「排序」（manu 2.145、pos209.c，方向還相反）。41 筆全標 core。",
+   "suggestion_zh": "拆成：(a) 師與父母並列或排序（標明方向）；(b) 師恩難報；(c) 供養父母師長（優婆塞戒）；基督教四筆、sukhmani.09.4.d 移到「尊敬／供養教導者」或標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.relationships.teachers.16]",
+   "severity": "major",
+   "problem_zh": "36 筆合為「審察教師與獨立判斷」，實際混了至少五種規範：選擇／不信不當導師（MN76、MN95）；不效法其過（Manu 2.199、Taittiriya、DN1 注）；教師的立場（mencius.7A.43 教師不答有挾而問者、apastamba.1.08.17-30.i 教師責正學徒，方向反轉）；道家對師資關係的議論（daodejing.27 注、zhuangzi）；儒家「當仁不讓」。多數標 core，讀者看不出差別。",
+   "suggestion_zh": "分成「慎擇導師、不盲信」「不效法師之過」「私下指正教師」「道家師資互為」；教師對學生的責正移到「師長責任」群；mencius.7A.43 移出。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.defer-or-examine] ; comparison.positions[confucianism]",
+   "severity": "major",
+   "problem_zh": "把 analects.15.35.a「當仁不讓於師」（朱注：以仁為己任，不須謙讓；善名則當遜）說成「允許保留自己的判斷／審察教師」，與 MN70 的「不討價還價」配成服從與審察的對立。該句談的是行仁時不必讓老師，並沒有說可以不同意老師的學說；朱注 b 還說善名應讓。MN70 也只說不以「對我們是否如此」為條件，並未禁止審察（MN76、MN95 反而教人審察）。",
+   "suggestion_zh": "把 15.35 標為 interpretive 或移出衝突；只留 jinsilu.03.002.a（與師說不合須再思索）作為儒家的審察例；positions[confucianism] 與 exceptions 的說明同步改成「行仁不讓師」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.mn76-vs-mn70]",
+   "severity": "minor",
+   "problem_zh": "resolution 說 MN70 針對佛陀、MN76 針對外道導師。MN70.p04.b 的原文是「即使是重財利的導師也不該如此討價還價，何況如來」，涵蓋兩類導師；MN76 的主張也沒有寫「外道」。以對象區分並不是主張本身的說法。",
+   "suggestion_zh": "改寫：MN70 問的是弟子能否以條件決定遵不遵教；MN76 問的是什麼樣的導師不值得跟隨；兩者問題不同，並說明「外道」是整理者補的語境。"
+  },
+  {
+   "where": "comparison.agreements[0]（same_norm，六個傳統）",
+   "severity": "minor",
+   "problem_zh": "「起身、不頂撞、聽教誨」是三種不同規範，各傳統只支持其中一部分：liji.01.024.i（等先生問完再答）、apastamba.1.02.16-28.d（言語不得頂撞）、uttaradhyayana.01.p01.t（被召起身回應）、pos209.e（不得爭吵）、dn31.p03.e（起迎、侍候、聽從）、fanwang.minor22.a（不憍慢、肯請教）。對象也不同（梵行學生、出家弟子、新學菩薩）。",
+   "suggestion_zh": "kind 改為 overlapping，statement 寫「各傳統都有以言行表示恭敬的規定，具體內容不同」，並列出各傳統做的事。"
+  },
+  {
+   "where": "comparison.agreements[1]（overlapping，含 christianity）",
+   "severity": "minor",
+   "problem_zh": "trent-cat.3.04.p03.c 只是把教師列入「可稱為父者」並說尤其親生父親，並沒有說教師等於或高於父母；列在「地位等同或高於父母」下會讓基督教看起來支持此說，與自己的 cannot_claim 也不一致。",
+   "suggestion_zh": "把基督教改成單獨一句「把教師納入『父』類敬重，但尤重親生父親」。"
+  },
+  {
+   "where": "comparison.agreements[3]（overlapping，師長責任）",
+   "severity": "minor",
+   "problem_zh": "mil4.5.o 的適用條件是「對行止正當的弟子」，被略去；avot.4.12.a（珍視學生榮譽）、apastamba.1.08.01-16.c（不覬求學徒財物）、教完整教導是三種不同責任，歸為一句「師長也有責任」過於概括。",
+   "suggestion_zh": "分列三項責任並保留 mil4.5.o 的條件；或改成 overlapping 但在 statement 中點明差別。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.friend-or-reverence]",
+   "severity": "minor",
+   "problem_zh": "兩筆主張是同一傳統、同一對象（佛陀），一談對導師說法的態度，一談稱呼方式，原本就不衝突；標 contextual 並列 translation_granularity 不貼切。",
+   "suggestion_zh": "改為 no_conflict，並說明是態度與稱呼兩個層次。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.point-out-teacher-faults]",
+   "severity": "minor",
+   "problem_zh": "把「私下 vs 公開」當成化解依據，但猶太教 pos209.f 只說不可埋怨，chrys-mt 只說不憑未獲承認的理由論斷，兩筆都沒有談公開或私下；apastamba.1.04.15-29.j 是指出教師違規，與「埋怨」「論斷」不是同一動作。另漏了 uttaradhyayana.01.p02.l（不宣揚師長過失）這個可對照的主張。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，說明「私下告知」「不埋怨」「不論斷」動作不同，並補入 uttaradhyayana.01.p02.l。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.obey-until-graduation]",
+   "severity": "minor",
+   "problem_zh": "apastamba.2.10.09-16.e 的語境是補贖（受補贖指示者違反師長的教令，由師長送交國王），不是一般學生的服從；conflict 把它當成學生違師命的處罰，與結業者「不受師命」並列，會讓人誤以為學生不從師命就被送官。",
+   "suggestion_zh": "在 description 與 conditions_zh 註明該筆的補贖語境，或移出此衝突。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.who-may-teach]",
+   "severity": "minor",
+   "problem_zh": "兩筆是同一規則（以婆羅門為師、困厄時可從他人學）的不同條文，兩者並沒有互相要求相反的事；類型標 intra_tradition 但自述「原文未說是否同一例外」，實為 no_conflict。",
+   "suggestion_zh": "改為 no_conflict，或刪除。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.surrender-or-examine]",
+   "severity": "minor",
+   "problem_zh": "標 justification_only，但這個類型是「要求相近、理由不同」；此處是 sukhmani（讚歎全然接受古魯心意的僕人）與 MN95（在對比丘生信前先考察），談的是不同問題（已有信賴的態度 vs 信賴前的審察），且 MN95 的對象是在家人對比丘，不是弟子對師。",
+   "suggestion_zh": "改為 no_conflict，並註明 MN95 對象不是師徒關係。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.imitate-the-teacher]",
+   "severity": "minor",
+   "problem_zh": "把 pli-att.dn1.p05.a（敘事中老師貶謗三寶，弟子不必事事仿效）與 Manu 的「不可模仿師的步態言語」放在同一衝突，兩者問題不同（跟隨有過失的師 vs 不可嘲仿師的外在動作）；apastamba.2.05.01-10.g 的對象是家主，不是學生，也沒說明。",
+   "suggestion_zh": "把 DN1 注移出；保留 Apastamba 2.5（家主）與 Manu 2.199（學生），並標明對象不同，應為 contextual。"
+  },
+  {
+   "where": "conflicts[conf.relationships.teachers.mourning-for-teacher]",
+   "severity": "minor",
+   "problem_zh": "description 未交代鄭注第一句「無喪師之禮」，使讀者以為當時有明確的師喪制度，只是細節有爭議。",
+   "suggestion_zh": "補寫鄭注「無喪師之禮」。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「各傳統都把恭敬並接受師長的教導列為學習與修行的條件」過於概括：道家所收主張（daodejing.27）談善人與不善人互為師資，並無恭敬的要求；基督教也包含「不照他們所做的做」（matthew.23）這種有條件的聽從。",
+   "suggestion_zh": "改為「多數傳統」，並把道家的師資互為與基督教的有條件聽從分開說。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "positions 的 claims 列了 matthew.23.01-12.a（照所說的做、不照所做的做），但立場敘述沒有提它，使基督教看起來只有尊敬教師；該筆實際是有條件的聽從，與本概念「審察教師」相關。",
+   "suggestion_zh": "在 position_zh 與 internal_variation_zh 補上。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "以「必須／不得」對「讚歎」說明強度，但多數主張的 strength 標為 unspecified，這其實是 stance 標籤的差異，不是原文強度；且上座部也有 require（dn31.p03.e、vin.kd01.34.a）。",
+   "suggestion_zh": "改寫為「依整理後的立場標籤」，或刪除此項。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺：(1) 不能說「印度教一致把教師放在父母之上」（Manu 2.145 相反）；(2) 不能把印度教 ācārya、上座部 satthā、錫克教 guru、猶太教 rav 等同；第三條只提到導師與一般學問之師。",
+   "suggestion_zh": "補上這兩項。"
+  },
+  {
+   "where": "clusters[clu.relationships.teachers.15]",
+   "severity": "minor",
+   "problem_zh": "含 mencius.3A.04.p04.b（以夏變夷，不可變於夷）為 core，這是對「背師改學他人」的論辯，不是服從的界限；與 3A.04.p04.a 分在不同群。",
+   "suggestion_zh": "移到聚類 05 的邊緣，或標 peripheral。"
+  }
+ ]
+}

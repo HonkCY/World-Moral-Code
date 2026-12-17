@@ -1,0 +1,157 @@
+{
+ "concept": "consumption.dietary_laws",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整（784 筆全數歸群、衝突多數正確標為 contextual／intra_tradition）。主要問題集中在 agreements：三條缺乏證據支持或與引文不符（印度教與基督教的『潔淨與人』類比、『性命危急開許』含上座部疾病開許與伊斯蘭海獸、『居喪不吃肉』的儒家證據其實是弔唁日），豬肉 same_norm 掩蓋基督教內部分歧；衝突方面 birth-death-pollution-sikh-vs-hindu 被標為 logical 但對象不同，應為 contextual；部分 contextual／justification_only 其實是 no_conflict；可能漏列 1-2 組 interpretive 衝突。另有位置的重複 claim id、cannot_claim 自相矛盾與缺項、大型 cluster（14、25、30）混合不同規範。",
+ "issues": [
+  {
+   "where": "comparison.agreements[食物的潔淨不只是物質問題…hinduism+christianity]",
+   "severity": "major",
+   "problem_zh": "此條把印度教「依施食者身分決定可否食」（clm.apastamba.1.18.12-22.h 只是『不得食醫者之食』）與基督教哥林多前書 8 章（clm.1-corinthians.08.07-13.a，談的是不要使自由成為軟弱者的絆腳石、傷害良心）並列為「食物潔淨與人的品行身分相關」。哥林多前書該筆是良心與愛心的考量，不是食物潔淨；同系列的 1 Tim 4、Mark 7 還說食物本身不使人不潔，方向反而相反。這是沒有正面證據支持的類比。",
+   "suggestion_zh": "刪除此條，或改寫為『兩傳統都把人際因素納入進食判斷，但一個是施食者的身分／污染，一個是旁人的良心，性質不同』，並從 agreements 移到 differences。"
+  },
+  {
+   "where": "comparison.agreements[性命危急時，部分傳統開許吃通常禁止之物 hinduism+islam+theravada]",
+   "severity": "major",
+   "problem_zh": "引用的上座部 clm.pli.vin.kd06.10.b 是『比丘患非人所致之病時可食生肉、飲生血』，是醫療／病症開許，不是『性命危急』；伊斯蘭 clm.riyad.056.p04.b 是不得已的隊員食用岸邊死海獸，使者並稱之為真主給的給養（與 islam-carrion-vs-sea-animals 衝突條自己指出海中動物適用另一規則），也不是典型的『危急開許禁物』。三筆的條件（生命危急／特定疾病／不得已）不同卻被寫成同一類。",
+   "suggestion_zh": "拆成『生命危急（摩奴法典）』『疾病開許（上座部）』『不得已的例子（聖訓）』並寫出各自條件，或把 kind 降為 overlapping 並明說條件不同；補上伊斯蘭語料是否有直接的 ḍarūra 條文，若無則寫『語料未收』。"
+  },
+  {
+   "where": "comparison.agreements[居喪期間不吃肉（印度教守喪者與儒家居喪者）]",
+   "severity": "major",
+   "problem_zh": "儒家證據 clm.liji.04.006.d 實際是『行弔之日（去弔唁他人的那一天）不飲酒食肉』，對象是弔唁者，不是居喪者；印度教 clm.manu.05.063-074.r 是死亡不潔期（三日）內守喪者不食肉。陳述『儒家居喪者』與引文不符；儒家真正的居喪飲食條文在 cluster 19 的 liji.22/analects 17.21 等，應換用。",
+   "suggestion_zh": "改引 clm.liji.22.029.a 或 clm.analects.17.21.b 等居喪本人的條文；或把陳述改為『弔唁日／守喪日不食肉』並註明對象與期間不同（一日、三日、三年）。"
+  },
+  {
+   "where": "comparison.agreements[豬肉被明確禁止或視為禁食之物, kind=same_norm]",
+   "severity": "major",
+   "problem_zh": "把猶太教、伊斯蘭與基督教三者標成 same_norm。基督教的證據只有 clm.2-maccabees.07.01-12.a（敘述者稱王所逼食的豬肉為『不合法的』），是猶太殉道敘事，且語料中基督教還有 Mark 7、1 Tim 4、Rom 14 等『食物潔淨』文本；cannot_claim 與 conflict 條自己也承認基督教內部分歧。此處的 same_norm 掩蓋了基督教並無一貫的豬肉禁令，且 Maccabees 文本的『誰』是遵行妥拉的猶太人。",
+   "suggestion_zh": "把 same_norm 限於猶太教與伊斯蘭；基督教改寫為『deuterocanon 敘事中的猶太人視豬肉為不合法，新約書信另有相反讀法』，kind 用 overlapping，或另列。"
+  },
+  {
+   "where": "comparison.agreements[血被列為不可吃 / 自死、被撕裂或勒死之物 kind=same_norm]",
+   "severity": "minor",
+   "problem_zh": "三傳統對象不同：猶太教對以色列人與寄居者、伊斯蘭對信士、使徒行傳只對安提阿等地的外邦信徒（Aquinas q154 還說並非因其本身不合法而是因猶太人厭惡）。同一 same_norm 掩蓋了對象與依據差異（基督教內部另有 Mark 7 等自由立場）。",
+   "suggestion_zh": "保留共同內容，但在 statement 中加註對象，並指出基督教此項只在使徒會議層次，kind 改 overlapping 或在 differences 補一條。"
+  },
+  {
+   "where": "comparison.agreements[齋戒日或齋期不吃肉 christianity+daojiao+confucianism]",
+   "severity": "minor",
+   "problem_zh": "儒家證據 clm.analects.10.07.d 是朱熹對『齊必變食』的後世注釋（『不飲酒、不茹葷』），論語原文只說變食；且『葷』在該注中多指辛菜而非肉。與基督教（Aquinas 所有齋期禁肉）及道教（齋日食肉計十過）並列為『不吃肉』，把後世讀法與原文混在一起。",
+   "suggestion_zh": "註明儒家一筆為朱熹注讀，原文只有『變食』；或把儒家移出此條、改為 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[蒜或五辛被列為出家者或修行者不應食用]",
+   "severity": "minor",
+   "problem_zh": "納入的耆那 clm.sutrakritanga.1.07.p01.k 是評價式語句（食蒜者轉入另一狀態而非圓滿），強度為 discourage；印度教 clm.gautama.17.27-38.d 未標對象（非出家者）。statement 說『出家者或修行者不應食用』，與這兩筆的對象與力度不全相符。",
+   "suggestion_zh": "分成『出家／修行者的明文禁止（上座部、東亞大乘、道教）』與『一般性或評價式（印度教法經、耆那）』兩層。"
+  },
+  {
+   "where": "comparison.agreements[隔宿、貯存或變質的食物不吃] 與 clusters[clu.consumption.dietary_laws.16]",
+   "severity": "minor",
+   "problem_zh": "Analects 10.08.b 是『腐敗變味的飯魚肉不吃』（衛生／品質），四分律 pc038 與上座部 pc38 是『殘宿食／貯存食』（戒條，即使未腐也犯），Gautama 17.14-26.c 是『久放之物不可食（蔬菜、肉、蜜除外）』。三種規範內容（變質、貯存、久放）被併成一條與一群，且 Gautama 例外清單與上座部『飢荒開許、豐年撤回』（theravada-withdrawn-permission）有關而未連結。",
+   "suggestion_zh": "把 cluster 16 拆為『已腐壞不吃』與『隔宿／貯存不吃』，agreement 改述各自的範圍。"
+  },
+  {
+   "where": "comparison.agreements[先祭獻或先獻首份，才可食用 judaism+confucianism+hinduism]",
+   "severity": "minor",
+   "problem_zh": "三者對象不同（以色列人、天子、無標註對象），儒家 clm.liji.06.106.a 是天子嘗新前薦寢廟的禮制（require 祖先祭祀），猶太與印度教是『不可吃未獻之物』的禁令，且猶太教是在獻『初收祭物』之後才可吃新穀，並非一般食物。",
+   "suggestion_zh": "保留 overlapping，但在 statement 補上對象與形式（禁令 vs 禮制）。"
+  },
+  {
+   "where": "comparison.agreements[不接受專為自己宰殺或準備的食物 theravada+jainism] 對照 conflicts[self-prepared-food-jain-theravada]",
+   "severity": "minor",
+   "problem_zh": "衝突條型別為 justification_only（『要求相近、理由不同』），但條文並沒有寫出兩邊各自的理由，上座部該主張未寫理由、耆那只在部分主張提到不傷生命；justification_only 缺乏理由證據。agreements 同題標 overlapping，兩處型別不一致。",
+   "suggestion_zh": "改為 no_conflict（alternative: justification_only），description 說明『上座部寫為肉與魚，耆那泛指食物；理由語料未收』；或補理由證據。"
+  },
+  {
+   "where": "conflicts[birth-death-pollution-sikh-vs-hindu]",
+   "severity": "major",
+   "problem_zh": "type 標為 logical，但條文自己寫『各自針對自己的信徒』：錫克教《行為準則》針對錫克教徒、Apastamba 針對再生族／該傳統信徒，並非同一人在同一條件下被要求相反的事；且 clm.apastamba.1.16.14-23.d 說的是『家族有人死亡未滿十日、產婦未起身時不在該處進食』，clm.srm.17.e 說的是『不得因孩子出生而相信食物有 sūtak 不潔』，一條是行為規範、一條是否定信念。",
+   "suggestion_zh": "改為 contextual，alternative 補 interpretive；並說明錫克教文本是對『不潔之說』的否定，語料中沒有證據顯示直接針對印度教。"
+  },
+  {
+   "where": "conflicts[sikh-kuttha-vs-halal]",
+   "severity": "minor",
+   "problem_zh": "Sikh『已受洗者不得吃穆斯林方式製備的肉』與《古蘭經》『須提念真主之名』並不要求同一人做相反的事，更像是 no_conflict 或 contextual；alternative 的 logical 沒有依據，且 Qur'an 6.14.h 與 5.1.n 都是對穆斯林的規範。",
+   "suggestion_zh": "改為 no_conflict（alternative: contextual），去掉 logical；或說明為何仍列為衝突（例如對共食者的實際困境）。"
+  },
+  {
+   "where": "conflicts[leaven-thanksgiving-deadlines]",
+   "severity": "minor",
+   "problem_zh": "id 與標題不符（id 提到 leaven，標題與內容是祭肉食用期限）；這是同一傳統內不同祭物的規定，更接近 no_conflict，而不是 contextual 的『衝突』。",
+   "suggestion_zh": "改 id 或標題以對應內容；type 改 no_conflict，說明兩種祭物各有期限。"
+  },
+  {
+   "where": "conflicts[garlic-strength-and-scope]",
+   "severity": "minor",
+   "problem_zh": "此條涵蓋五個傳統（上座部、東亞大乘、道教等）的蒜規定，標為 contextual，實質是『強度與範圍不同』而非兩條互相衝突的要求；沒有任何一方要求吃蒜。",
+   "suggestion_zh": "改為 no_conflict（alternative: contextual），或改在 differences[strength] 描述；若保留則 description 明說沒有一方要求食用。"
+  },
+  {
+   "where": "conflicts[people-of-book-vs-gentile-wine] 與 [pork-torah-qur-an-vs-christian-freedom]",
+   "severity": "minor",
+   "problem_zh": "兩條的 alternative_types 含 logical，但條件欄已說明對象不同（穆斯林食用有經人的食物 vs 猶太人對外邦人酒的禁令），logical 的要件（相同條件下相反要求）不成立；列為備選易誤導。",
+   "suggestion_zh": "移除 logical，改為 interpretive 或僅留 contextual。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "可能缺少以下比對：(1) 伊斯蘭 clm.quran.005 與 004 的『不得自行禁真主所許之物』與 1 Tim 4 的『譴責命人禁絕食物』，對照耆那、上座部、印度教學生與林居者的節制規定（interpretive：誰在『禁』、禁的是誰）；(2) 印度教依施食者身分拒食（Apastamba 1.18-1.19）與上座部／耆那出家者乞食時接受施食的規定；(3) 猶太教『禁用外邦人酒』與哥林多前書 10:27 對不信者宴請的『不必追問』（共食，cluster 13 有但無衝突條）。",
+   "suggestion_zh": "評估是否補 interpretive 或 contextual 衝突；若判斷不構成，補一條 no_conflict 說明已檢查。"
+  },
+  {
+   "where": "comparison.positions[judaism|islam|hinduism|confucianism] claims",
+   "severity": "minor",
+   "problem_zh": "positions[].claims 有重複 id：islam 的 clm.quran.002.r21.g 出現 3 次、christianity 的 clm.1-corinthians.08.07-13.a 2 次、hinduism 的 clm.apastamba.1.16.14-23.b 2 次、confucianism 的 clm.analects.10.08.b 2 次；使有效代表筆數少於顯示，也擠掉可放更具代表性的主張（例如伊斯蘭只剩約 9 筆不同的主張，缺 ḥalāl/ṭayyib 肯定句與『不得增禁』之外的細則）。",
+   "suggestion_zh": "去重並補上其他代表主張。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "文中『亞奎那有一筆以猶太人厭惡解釋使徒禁令』對應的是 clm.aquinas-st.2-2.q154.a02.p03.f，但 positions[christianity].claims 放的是 q147.a08.a（齋期禁肉），該主張並不支持這句話；同時，位置描述沒有點出《瑪加伯書》是以猶太人為主角、在基督教語料中來自次經／聖典外傳。",
+   "suggestion_zh": "把 q154.a02.p03.f 放進 claims；internal_variation_zh 註明瑪加伯書的來源與接受度。"
+  },
+  {
+   "where": "comparison.positions[sikhism].stances",
+   "severity": "minor",
+   "problem_zh": "position_zh 描述『要求不拒絕親家飯食』與『否定出生污染』，但 stances 只有 prohibit；『姻親互相接受飲食款待』（clm.srm.18.an 標示 require:generosity.hospitality）實為要求接受，應含 require／permit。",
+   "suggestion_zh": "stances 補 require（或 permit）。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana|daojiao]",
+   "severity": "minor",
+   "problem_zh": "東亞大乘一筆《梵網經》只說五辛，其餘為《四分律》（比丘戒本，實際屬部派律而非大乘獨有）；位置描述沒有說明這點，讀者可能把四分律條文當作大乘特有的立場。道教 position 的『食禁肉』與『齋日食肉』兩筆，語料並未說明何謂『禁肉』，應避免讀成具體肉類清單。",
+   "suggestion_zh": "在 position 或 notes 註明《四分律》是漢傳比丘戒本；『禁肉』保持原文用語並說明語料未定義。"
+  },
+  {
+   "where": "clusters[clu.consumption.dietary_laws.30]",
+   "severity": "minor",
+   "problem_zh": "同一群 33 筆同時包含『比丘可吃三淨肉（許可）』『特定動物肉不可吃（禁止）』『專為己殺之肉不可吃』『疾病時可食生肉飲生血（kd06.10.b）』等不同要求，標為 qualifier；許可與禁止放在同一群，讀者難以從標籤看出規範。",
+   "suggestion_zh": "拆成：三淨肉許可、特定動物肉禁止（人、象、馬、狗…）、專為己殺之肉不受、疾病時的開許。"
+  },
+  {
+   "where": "clusters[clu.consumption.dietary_laws.14 / .25 / .26 / .22]",
+   "severity": "minor",
+   "problem_zh": "幾個大群把不同規範並在一起：cluster 14（84 筆，mixed）把『某些施食者的食物不可吃』『任何人的食物皆可吃』『錫克教姻親要接受』放在同群；cluster 25（47 筆）把印度教補贖、道教《功過格》計過、耆那等合併為『誤食禁物的不淨與補贖』，兩者的形式（補贖 vs 計點）不同；cluster 26『食物潔淨與自制是德行』幾乎是主題標籤而非規範。",
+   "suggestion_zh": "cluster 14 拆成『不接受某類施食者的食物』與『任何施食者皆可接受』；cluster 25 拆為『補贖』與『計過』；cluster 26 重新評估是否留作 peripheral。"
+  },
+  {
+   "where": "clusters[clu.consumption.dietary_laws.04]",
+   "severity": "minor",
+   "problem_zh": "『依標誌區分潔淨與不潔動物（以色列的食物法）』收 47 筆並含基督教 Maccabees 殉道敘事（fit=variant）；殉道、拒食與動物標誌分類是不同規範，cluster 05（寧死不吃）已另立，造成重複歸入。",
+   "suggestion_zh": "把殉道與贊許類移出 cluster 04，只留『依標誌分潔淨不潔』的條文。"
+  },
+  {
+   "where": "comparison.cannot_claim[0] 及整體",
+   "severity": "minor",
+   "problem_zh": "第 1 條『不能說所有宗教都有食物禁忌，語料中儒家多為禮制而非食物禁忌』與自身內容矛盾：cluster 16、18 有《論語．鄉黨》不食腐壞、烹調失當等禁止類條文，且正確的限制應是『語料中沒有哪一條在 10 傳統都成立』；另缺：(a) 不能說『血與自死物在基督教普遍被禁』（只限使徒會議對外邦信徒，Aquinas 說非本身不合法）；(b) 不能說猶太教與伊斯蘭禁豬的理由相同（語料多未寫理由）；(c) 不能說『所有出家傳統都禁蒜』（耆那只是評價）；(d) 不能把耆那的『不受含生命的食物』等同於素食或不殺生之外的其他規範；(e) 不能說『危急時可食禁物是共通原則』（高塔摩法經與瑪加伯書立場相反）。",
+   "suggestion_zh": "改寫第 1 條並補上 (a)-(e)。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『最大的同點是血、自死物、豬肉、蒜與隔宿食物在多個傳統中被列為不吃』過度概括：血／自死物／豬肉只在猶太教與伊斯蘭一致，基督教僅有使徒會議與次經敘事；蒜在不同傳統強度與對象差異大；隔宿一項是三種不同規範。與本文 agreements 的註記也不一致。",
+   "suggestion_zh": "改為『猶太教與伊斯蘭在血、自死物、豬肉上一致；蒜與貯存食物在部分出家者與修行者規範中重疊，但對象與強度不同』。"
+  }
+ ]
+}

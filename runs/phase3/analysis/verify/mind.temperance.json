@@ -1,0 +1,97 @@
+{
+ "concept": "mind.temperance",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上主張引用的 id 都存在、615 筆主張皆已歸群，各傳統立場多與主張相符，分歧（節度 vs 斷除、出家者 vs 在家者）也抓得準。主要問題有三點：一、第10、11群依傳統而非規範內容分群，且第11群混入無關主張；第05群把飲食知量、儀式性齋戒與極端苦行併為一群，使飲食協議顯得比實際一致；二、衝突『阿奎那 vs 耆那出家苦行』缺乏共同條件，應為 no_conflict，另有幾筆（位階比較）實為 no_conflict；三、遺漏荀子對道家去欲、孟子寡欲的批評對照，並有若干小問題（伊斯蘭 riyad.006.g 不相關、斯多葛漏 10.a、錫克教單筆被列 same_norm、cannot_claim 偏少）。",
+ "issues": [
+  {
+   "where": "clusters[clu.mind.temperance.10, clu.mind.temperance.11]",
+   "severity": "major",
+   "problem_zh": "第10群「儒家」與第11群「道家、法家、墨家」是依傳統而非依規範內容分群，違反分析規範「依規範內容分、不依傳統分」。第11群也混入並非少私寡欲的主張：clm.mozi.35.06.a（不以命掩飾過失，主旨是反命定）、clm.hanfeizi.19.06.c（臣下公義在潔身無私）、clm.hanfeizi.37.13.d（不以私害事、男耕女織）。同時儒家的寡欲、道家的去欲、理學的無欲其實與第03、04、09群的『斷除或節度』是同一條規範軸線，被傳統標籤切開後，讀者看不出跨傳統的對應。",
+   "suggestion_zh": "拆掉以學派命名的群，改以規範內容命名（例如「寡欲而不求根除」「去欲至無欲」「以理或道節度欲望」），讓儒、道、法、佛、基督教成員跨群並列；把 mozi.35.06.a、hanfeizi.19.06.c、37.13.d 移到第12群或標為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.mind.temperance.05]",
+   "severity": "major",
+   "problem_zh": "第05群（96筆）把不同的規範併在一起：飲食『知量、維持身體為度』（上座部、猶太教、墨家）、教會齋期與一日一餐、禁肉（阿奎那 q147.a08、特倫托要理）、伊斯蘭齋戒的賞報、耆那長期禁食。這些分別是『量的節度』、『定期或儀式性的禁食』與『極端苦行』，要求的強度、對象與理由都不同。比較中的協議（飲食知量 same_norm_different_reasons）因此顯得比實際更一致。",
+   "suggestion_zh": "至少拆成「飲食知量、不貪味」「定期或儀式性齋戒」「出家者的長期禁食與苦行」三群，並把比較的飲食協議限縮在第一群。"
+  },
+  {
+   "where": "conflicts[conf.mind.temperance.necessary-pleasure-vs-ascetic-fasting]",
+   "severity": "major",
+   "problem_zh": "此衝突是人為湊出來的。阿奎那 q142.a01.a 反對的是『拒絕快樂到不做保存生命所必需之事』，而且同一主張的例外明說為悔罪、默觀、職責而節欲值得讚許；耆那兩筆（acaranga 1.08.04.d、1.07.08.b）只說大雄長期禁食是典範、行乞者病時應重新進食。語料並未說明大雄的禁食達到『不做生命必需之事』，所以兩邊沒有一個共同的主題條件可以相撞。標為 contextual（alternative interpretive）暗示有一條需要化解的衝突。描述中把阿奎那的例外寫成「悔罪或默觀」雖有原文支持（該主張的 exceptions），但並未列入這個衝突的 evidence。",
+   "suggestion_zh": "改為 no_conflict，或降為提示性條目，明說『兩邊各自都保留生命所需的例外，語料不足以判定大雄的禁食是否越過阿奎那所說的界線』；若保留為衝突，至少補上 acaranga 與 aquinas 例外的原文證據，並把 q142.a01.a 的例外引文納入 evidence。"
+  },
+  {
+   "where": "conflicts[conf.mind.temperance.virtue-ranking-aquinas-vs-nourish-mind]",
+   "severity": "minor",
+   "problem_zh": "阿奎那在德性清單中排序，孟子在養心方法中排序，屈梭多模拿克制欲望與戰功比，三者比較的對象並不相同，描述也承認『不構成直接矛盾』，卻仍記為 interpretive + translation_granularity 的衝突。屬於 no_conflict。另外把屈梭多模（針對修道者）與阿奎那放在同一組，也忽略兩者對象不同。",
+   "suggestion_zh": "型別改為 no_conflict；移除 translation_granularity（這裡沒有譯文切分問題）。"
+  },
+  {
+   "where": "conflicts[conf.mind.temperance.not-eradicate-vs-abandon-desire]",
+   "severity": "minor",
+   "problem_zh": "三筆分別對一般信徒（4瑪加伯）與修行者（薄伽梵歌、長部義注），差異主要是對象與目標，居於 contextual；目前主型別為 interpretive，把 contextual 放在 alternative。另外 4瑪加伯（系統標在 christianity）是猶太教次經，標籤未註明。",
+   "suggestion_zh": "主型別改為 contextual，interpretive 作備選；在 notes 註明 4瑪加伯 在語料中歸入 christianity。"
+  },
+  {
+   "where": "conflicts[conf.mind.temperance.remove-vs-regulate-desire-confucian]",
+   "severity": "minor",
+   "problem_zh": "證據缺少 jinsilu.05.002.b（葉采：寡欲與無欲異指，孟子所指的欲不能全無），這筆正是解決方案所需，且顯示理學內部已有人處理此張力。此外 Xunzi 22.14.b 批評的是『等人寡欲而後治』，該批評的對象也包含孟子的寡欲主張，卻未被指出：孟子 7B.35 與荀子 22.14.b 之間也有儒家內部的張力。",
+   "suggestion_zh": "把 jinsilu.05.002.b 納入 evidence 與 resolution_zh；視需要另立孟子寡欲與荀子批評寡欲的條目（intra_tradition，interpretive）。"
+  },
+  {
+   "where": "conflicts[missed: daojia 去欲 vs xunzi 22.14.b / 22.15.a]",
+   "severity": "minor",
+   "problem_zh": "漏掉跨傳統的對照：道家主張去欲（河上公、郭象注），荀子明確批評『待去欲而言治』並主張欲不可去。比較摘要的差異（節制 vs 斷除）已提到荀子與道家，但沒有對應的衝突條目，只在儒家內部處理。另外上座部『不求兩個極端』或耆那的長期禁食在語料中未見直接對照，不應補出。",
+   "suggestion_zh": "加一筆 xunzi 22.15.a/22.14.b 與 zhuangzi 或 daodejing『去欲』主張的 interpretive 條目，並註明荀子批評的對象是否為道家，需查原文。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.006.g（先知祈求安拉的指引）與節制欲望沒有直接關係，主張內容只是祈求指引，卻被算入伊斯蘭的 5 筆並歸到第15、16群；『約束自身欲望者的歸宿是樂園』等描述則有 quran.079.r02.b 的支持。",
+   "suggestion_zh": "把 riyad.006.g 移出此概念或標為 peripheral；在 position 中說明伊斯蘭實際相關的只有 4 筆。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "position 只寫『暫停欲求、如赴宴、衡量享樂、死亡在眼前』，漏掉最直接談到節制的 enchiridion.10.a（面對美貌運用自制）；而 enchiridion.02.b（暫時撤去欲求）、21.a（以死亡為念）談的是欲求與恐懼的管理，與『節制感官欲望』是否同一條規範並不清楚，卻被放在同一概念下。",
+   "suggestion_zh": "在 position 加入 10.a，並在 scope_zh 或 notes 說明 02.b、21.a 只是邊緣相關。"
+  },
+  {
+   "where": "comparison.agreements[same_norm: theravada, hinduism, jainism, sikhism]",
+   "severity": "minor",
+   "problem_zh": "錫克教只有 clm.sukhmani.09.1.j 一筆，且說的是『不染者制伏感官、遠離五種過失』，與上座部『守護根門』逐項修習的規範是否同一，語料不足以斷定；列為 same_norm 強度偏高。",
+   "suggestion_zh": "改為 overlapping，並在文字中註明錫克教僅一筆；其餘三者可保留 same_norm 但註明對象主要是出家者或修行者。"
+  },
+  {
+   "where": "comparison.agreements[overlapping: 把克制自己看成勇]",
+   "severity": "minor",
+   "problem_zh": "耆那教的『戰勝自身與內在敵人』與儒家的『剛是不屈於欲』在語料中是否屬於同一類比喻需要逐筆確認；且此處把 4瑪加伯 或猶太教『勇者克服傾向』與基督教修道者並列，三者對象不同（一般人、修道者）未標出。",
+   "suggestion_zh": "在 statement 中補上對象差異（猶太教為一般人，屈梭多模為修道者），並確認儒家與耆那所引主張。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "『放縱欲樂的人被稱為糟粕』用語帶評價，若為原文用詞應加引號標明並說明出處；整體摘要中以『糟粕』直接表述，讀者可能誤以為是整理者的評語。",
+   "suggestion_zh": "加引號並註明為經文用詞，或改寫成『經文以貶義詞稱放縱欲樂者』。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "summary 與 position 都把理學概括為『至無欲』，但 jinsilu.05.002.b（葉采）說耳目口鼻四肢之欲不能全無、只是不宜過度，即理學注釋者內部本身就對『無欲』有節度化的讀法；internal_variation 只寫『荀子 vs 理學』，把傳統內部的差異寫得過於二分。",
+   "suggestion_zh": "在 internal_variation_zh 補上葉采的讀法，並把『至無欲』限定為近思錄 5.002.a 的字面。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 只有三條，缺少幾個容易被讀者誤取的說法：不能說上座部或耆那的『斷除欲貪』等於根除所有欲念（歌與義注的『離欲』可能指不貪著）；不能說墨家、法家的節欲與道德德性同類（語料中的理由多是實用與治國）；不能說比較頻率（上座部 176 筆）等於傳統對節制的重視；不能說基督教內部只有一種立場（4瑪加伯、阿奎那、特倫托要理的克苦各有不同）。",
+   "suggestion_zh": "補上這些條目。"
+  },
+  {
+   "where": "comparison.summary_zh / clusters[clu.mind.temperance.16]",
+   "severity": "minor",
+   "problem_zh": "第16群『讚揚自制者與典範人物』149 筆全為 core，是以 stance=praise 而非規範內容分群，混入各種與具體規範無關的稱讚（例如伊斯蘭祈求指引、阿奎那排序）。同時第01、02、17群也偏向以主張類型分群。",
+   "suggestion_zh": "把 praise 類主張改歸入各自針對的規範群，第16群只留下確實無法歸類者，並降為 peripheral。"
+  }
+ ]
+}

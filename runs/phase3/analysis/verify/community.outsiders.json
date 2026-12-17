@@ -1,0 +1,121 @@
+{
+ "concept": "community.outsiders",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分析大致忠實：290 筆都已歸群、引用 id 皆存在，多數衝突正確標為 contextual 並寫明條件，未見把方向相反直接當 logical 的情形。主要問題在分群：clu.14、clu.15 把規範內容不同的主張（供養優先 vs 立王須同胞；夷夏高下 vs 何陋之有／分類稱呼）合併，clu.17、22 也混合不同對象與動機。比較層面，agreements 的『公平、誠實或保護』與『通婚不同理由』證據偏弱或對象不同，被寫得過強；印度教理由與伊斯蘭、基督教立場有少量失真或遺漏。衝突型別有兩處偏誤（moab-vs-edom、matthew-vs-acts），並遺漏伊斯蘭問候規範的張力。cannot_claim 可再補。無 complementary 濫用。",
+ "issues": [
+  {
+   "where": "clusters[clu.community.outsiders.15]",
+   "severity": "major",
+   "problem_zh": "此群標為「以文明、教義或身分區分內外高下」，卻收了 clm.analects.09.13.a（君子居之，何陋之有，主張否認夷地為陋）當 variant，方向與群的規範相反；clm.manu.10.041-046.e（四種姓之外的部族皆稱達休）只是分類稱呼，未必含高下評價；跨儒家夷夏之辨、佛教（dn16）與印度教分類，規範內容不同。",
+   "suggestion_zh": "把 analects.09.13.a 移出或獨立成「不以地域貶低外人」群（或改 peripheral 並註明立場相反）；manu.10.041 改 peripheral 並說明只是分類；必要時拆成「文化／文明高下」與「身分分類」兩群。"
+  },
+  {
+   "where": "clusters[clu.community.outsiders.14]",
+   "severity": "major",
+   "problem_zh": "群標為「供養與資源優先給本團體或自己人」，卻把佛教注釋的供養優先（在家者先供養本教團）與申命記 17 的立王須立同胞、Baruch 等混為一群；一為布施對象排序，一為政治職位／族群歸屬，規範內容不同。clm.hanfeizi.27.06.a（勸阻憎本民愛他國之民）以 variant 入群，是君主對本國民的態度，與供養優先不同。",
+   "suggestion_zh": "拆成「供養優先本教團」與「職位／統治者須出自本族」兩群；hanfeizi 改 peripheral 或另列。"
+  },
+  {
+   "where": "clusters[clu.community.outsiders.17]",
+   "severity": "minor",
+   "problem_zh": "群 norm 混合三件事：外人不受教內紀律、不與作惡弟兄同食（clm.1-corinthians.05.09-13.a，針對內部人）、信徒爭端在內部裁決（06.01-08.a）。『不與作惡的內部人同食』其實是對內部人的規範，不是對外人的態度。",
+   "suggestion_zh": "拆成「外人由神判斷、不受教內紀律」與「對內部作惡者的隔離／內部裁決」，後者標為與外人概念的邊界關係。"
+  },
+  {
+   "where": "clusters[clu.community.outsiders.22]",
+   "severity": "minor",
+   "problem_zh": "把 Sikh 限教徒唱誦／侍經／講經、大乘梵網戒不向未受戒惡人說大戒（原文有利養動機）、馬太 10 這次差遣只往以色列家、阿奎那相關主張放同一群且都標 core；對象限制的原因與性質（儀式資格、利養動機、一次性差遣）不同。",
+   "suggestion_zh": "fanwang.minor42.a 與 matthew.10 至少改 variant 並在 note_zh 寫出條件差異（利養、這次差遣）。"
+  },
+  {
+   "where": "clusters[clu.community.outsiders.02 / 04]",
+   "severity": "minor",
+   "problem_zh": "clu.02 把『不立約、不求和』與『驅逐、盡毀』同群、clu.04 把『對不信者強硬』（riyad.269.b 稱許剛強）與『戰至納貢』同群，強度與行動類型差很大，且多帶情境條件。",
+   "suggestion_zh": "在 member note 或再分群標示強度（不結盟／不憐憫／盡毀）並保留各主張的情境條件。"
+  },
+  {
+   "where": "comparison.agreements[2]（伊斯蘭、猶太、基督教『公平、誠實或保護』）",
+   "severity": "minor",
+   "problem_zh": "claims 內 clm.1-corinthians.10.31-33.b 是『不使任何群體跌倒』，不是公平誠實或保護；clm.quran.060.r02.a 是 permission（不禁止善待非敵人）而非要求；mt-deot.2.06.c 是禁止欺瞞，三者重疊面很窄，語句『都有主張要求』過強。",
+   "suggestion_zh": "改寫為較窄的重疊（如『都有不欺瞞或不歧視外人的主張，但強度與條件不同』）並換掉 corinthians.10.31 或說明只在『不傷害外人』層面相近。"
+  },
+  {
+   "where": "comparison.agreements[0]（通婚 same_norm_different_reasons）",
+   "severity": "minor",
+   "problem_zh": "古蘭 2:221 針對男子娶未信女子，錫克 srm.18.b 是父母須將女兒嫁錫克教徒，以斯拉針對已有的外族妻；對象與方向不同，且 srm.18.b 在知識庫中無記載理由，卻被當成『理由不同』的一方。",
+   "suggestion_zh": "kind 改為 overlapping，並在 statement 說明對象（男子／女兒／已婚者）不同，錫克一項標『理由語料未收』。conf.community.outsiders.marriage-reasons 同理。"
+  },
+  {
+   "where": "comparison.agreements[3]（伊斯蘭、上座部『較好方式辯論』）",
+   "severity": "minor",
+   "problem_zh": "clm.pli.mn13.p01.a 是向外道遊行者以味、患、出離反問，是特定對談策略，未說『較好的方式』；與古蘭 29:46『以最好的方式辯論』只是形式相近。",
+   "suggestion_zh": "降為弱重疊並註明形式不同，或刪除。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『潔淨與秩序』，但 clm.manu.07.147-152.b 的理由是防洩密（含女人、動物等），並非針對異教者的潔淨；scope 亦未註明該主張的『蔑戾車』只是議政排除對象之一。manu.10.041 是分類而非立場。",
+   "suggestion_zh": "改為依主張分列理由（潔淨／防洩密），並說明該傳統『外人』指蔑戾車、非雅利安、異端等不同類別，主張少不可概括。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "摘要未提 riyad.138 組（勿先向猶太人基督徒問候、路遇使走窄處、回應其問候），但這些是已收錄的具體規範，且與 quran.043.r07.e『道平安』並存；consequences_zh『不信者將受懲罰』未列依據主張。",
+   "suggestion_zh": "補入問候與路遇主張，並在 consequences 附代表主張 id。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh『對外部人由神審判』是規範性主張（clm.1-corinthians.05.09-13.c 外部由神判斷），不是後果；也未反映知識庫中的阿奎那、金口等注釋層。",
+   "suggestion_zh": "移到 position_zh 或 internal_variation_zh，並註明注釋層次。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "摘要未提基督教、印度教、法家，也未點出各傳統『外人』範圍不同這一最大前提（只在 notes_zh 提）。",
+   "suggestion_zh": "補一句各傳統外人類別（外族／外教／異端／未受戒者）不同，並提及基督教內外人紀律與接納並存。"
+  },
+  {
+   "where": "conflicts[conf.community.outsiders.judaism-moab-vs-edom]",
+   "severity": "minor",
+   "problem_zh": "type 主型為 intra_tradition，但 description／conditions 寫明是同一章（申 23）對不同族群的不同待遇，即適用對象不同，應為 contextual（或 no_conflict）；也不是傳統內部分歧。",
+   "suggestion_zh": "type 改 contextual，alternative_types 去掉或改 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.community.outsiders.christianity-matthew-vs-acts]",
+   "severity": "minor",
+   "problem_zh": "馬太 10 為『這次差遣』的限制、使徒行傳為後來情境，兩者並無相反要求，較像時序／情境差異而非衝突；claims 中 acts.15.12-21.a 是否對應『轉向外邦人』不明。",
+   "suggestion_zh": "type 改 no_conflict（或明說為 contextual 的歷時差異），不要暗示教義轉變。"
+  },
+  {
+   "where": "conflicts[conf.community.outsiders.judaism-no-mercy-vs-feed-poor]",
+   "severity": "minor",
+   "problem_zh": "兩側出自 Sefer HaMitzvot 與 Mishneh Torah（同為邁蒙尼德但不同著作），對象（偶像崇拜者／異教窮人）是否同一類未定，卻列為 contextual；更接近 interpretive。",
+   "suggestion_zh": "改為 interpretive（alt: contextual），注明對象重疊與否取決於『偶像崇拜者』與『異教窮人』是否同指。"
+  },
+  {
+   "where": "conflicts[conf.community.outsiders.judaism-cheat-vs-interest]",
+   "severity": "minor",
+   "problem_zh": "以 no_conflict 處理合理，但 claims 內 pos200（僱工工資）不是衝突的一側，且 deut.23.17-20.c（stance 標 permit）是對弟兄禁取息；真正的對照是 pos198（要求向偶像崇拜者取息）與 mt-deot.2.06.c，標題『不可欺瞞…與索取利息』易讀成兩者在同一行為上對立。",
+   "suggestion_zh": "claims 精簡為 mt-deot.2.06.c、pos198.a、deut.23.17-20.c，並於 description 說明這是對外人的差別待遇（取息）而非欺瞞，不是衝突。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "未記錄：伊斯蘭 riyad.138.a/b（勿先問候、路遇使走窄處）與 quran.043.r07.e（寬容並道平安）、riyad.138.c（回應問候）、060:8（善待公正）之間的張力，應至少標 contextual／interpretive；猶太教申 23 對亞捫、摩押永久禁入與以賽亞 56 歸附者蒙接納也未直接對照（welcome-vs-exclude 未含 deut.23.01-08.c）。",
+   "suggestion_zh": "新增上述衝突或 no_conflict 記錄。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：『佛教／耆那教整體不供養或不幫助外道』（戒條限出家者，在家者另論）；『儒家主張夷狄低劣』（含何陋之有）；『錫克教排斥外人』（參拜平等、儀式角色限教徒）；『印度教、法家的立場可由單筆主張代表』（主張少）；『伊斯蘭與猶太教的作戰／盡毀主張可直接類比』（對象與條件不同）。",
+   "suggestion_zh": "補上述項目。"
+  },
+  {
+   "where": "notes_zh",
+   "severity": "minor",
+   "problem_zh": "notes_zh 寫『每筆至少歸入一群』，經檢查 290 筆確實都有歸群，無誤；但多數群不分傳統而聚合時，部分 core 標示過寬（見 clu.14、15、22）。",
+   "suggestion_zh": "依上述群的修正調整 fit 標示。"
+  }
+ ]
+}

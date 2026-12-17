@@ -1,0 +1,145 @@
+{
+ "concept": "mind.contentment",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上，引用的主張 id 都存在，十三個傳統的主要立場大致沒有誤述，沒有未標示就取用語料外知識的情況，對善法不知足與知足之樂排序這兩個真正的反向主張也已處理。主要問題有四點：一，第一條共識列了沒有支持主張的傳統（錫克教、儒家），第三條把三種不同內容的出家者規範標為同一規範（same_norm）；二，differences 的 scope 一條與道家位置及 cluster 09 矛盾，且 1 Cor 7:21 的但書沒有反映；三，cluster 09 把對神的安排不抱怨、各足其性、各盡其職併成一群；四，九條衝突多半不是衝突，其中數條 type 與 resolution 自相矛盾（resolution 寫『並存』或『不構成衝突』卻標 contextual、intra_tradition 或 interpretive），並漏了知足之樂排序在 dhp、Vidura 與 Sirach 之間的對照。另有數個 cluster 含 concept 標註可疑的成員，以及若干 position 的理由與後果欄位並非語料所述。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "第一條共識的 systems 列了 8 個傳統（含 sikhism、confucianism），但 claims 只有 6 筆，分屬 theravada、daojia、christianity、hinduism、islam、judaism；錫克教與儒家沒有任何支持主張。另外 6 筆各說不同的事：Vidura 說知足是「最高所得」、Avot 說富者是「以自己的分為樂者」、Riyad 說富足在「內心自足」、1 Tim 說「虔敬加知足」，統稱為「對現有所得感到足夠」過於平整。",
+   "suggestion_zh": "把 sikhism、confucianism 的支持主張補上（例如 clm.sukhmani.12.5.a、clm.analects.06.09.a），補不出來就從 systems 移除；statement 改成較窄的說法，並註明各傳統是用財富、所得、分、內心足夠等不同框架說的。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "major",
+   "problem_zh": "標為 same_norm，但三個傳統的內容不同：上座部的知足是「對所得（精粗）都安於所得」，並含隨力、隨宜（可換取合身資具、讓出精好資具），本分析自己的 clu.04 也說「知足不是絕對的少」；耆那 clm.uttaradhyayana.35.j 要求住墓地、空屋、樹下等處；東亞大乘 clm.sifen-bhiksu.qifo.h 是飲食知止足，同一組 np07 是接受過量衣料的戒條。「簡省知足」把這三種規範壓成同一條。",
+   "suggestion_zh": "kind 改為 overlapping，statement 改成「三者都把出家者的衣食住處與知足連在一起，但標準不同（安於所得／住處簡陋／受取有量）」，並在 differences 加一條說明上座部知足不等於減到最少。"
+  },
+  {
+   "where": "comparison.differences[aspect=scope]",
+   "severity": "major",
+   "problem_zh": "說「基督教與儒家包括身分、職位的知足，其他多限於資具與欲望」，與本分析其他部分矛盾：道家位置自己寫了「各安其分、知止」，cluster 09 裡道家（《莊子》與郭象注）成員最多（約 16 筆）；猶太教有「以自己的分為樂」。此外 clm.1-corinthians.07.17-24.c 的 scope 證據引文同一句還有「若能得自由，寧可利用」（εἰ καὶ δύνασαι ἐλεύθερος γενέσθαι, μᾶλλον χρῆσαι），所以不宜直接當作「安於身分」的基督教立場；上座部也有 clm.pli-att.an1.61-70.p01.c（貪他所得是不滿己得）涉及比較他人所得。",
+   "suggestion_zh": "scope 改為：道家（安其性分）、儒家（素其位）、基督教（處境、奴隸、軍餉）都收了身分或處境的知足，但理由各異；並在基督教一側註明 1 Cor 7:21 的但書；刪去「其他多限於資具與欲望」。"
+  },
+  {
+   "where": "clusters[clu.mind.contentment.09]",
+   "severity": "major",
+   "problem_zh": "把不同的規範併成一群：(a) 基督教 Westminster Q105/Q147、Trent「對神的安排不抱怨、對自己的處境知足」；(b) 荀子 04.07、傳習錄 2.142.c 的「各盡其職、不以職位崇卑為輕重」，是角色分工，不是對現狀感到足夠；(c) 郭象《莊子》注「各足其性、大小逍遙相同」，是不比較、不排高下；(d) Aquinas 2-2 q61 是分配正義，受分配者滿意只是附帶。(a)(c) 的規範（接受處境）與理由（神的安排 vs 物性自足）不同，(b)(d) 與知足關係薄弱。",
+   "suggestion_zh": "拆成「對處境／神的安排不抱怨」「各足其性、不相羨」「各盡其職」三群；Aquinas q61 與 xunzi.04.07.f/g 改標 peripheral 或移出；1 Cor 7:17-24 在 note 中說明同段有「能自由則寧可利用」。"
+  },
+  {
+   "where": "conflicts[conf.mind.contentment.laozi-customs-vs-monastic]",
+   "severity": "minor",
+   "problem_zh": "type=contextual，但 resolution_zh 寫「不構成衝突」，實際是 no_conflict；三條主張一說人民甘食美服、一說出家者用衣只求遮羞、一說少量乞食，對象不同，並沒有規範衝突，等於把沒有衝突的項目列成衝突。",
+   "suggestion_zh": "type 改 no_conflict（或移出 conflicts 改放 differences）；《老子》80 章的 clm.daodejing.80.e 與出家者規範的差別已在 population 差異中涵蓋。"
+  },
+  {
+   "where": "conflicts[conf.mind.contentment.measure-not-quantity]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 自己承認兩條主張談的是不同問題（評判他人 vs 自己的極限），type 卻是 intra_tradition，resolution 又說兩者可並存，並無衝突。clm.pli-vism.01.08.p03.a（不暗示、不示意的極端損減行）與 clm.pli-att.mn27.p09.b 沒有互相對立。真正值得標示的張力其實是：極端損減行（Vism）與隨力、隨宜知足（容許為病弱換取合適資具，clm.pli-att.dn2.p24.c）、以及 clm.pli-att.an1.188-197.p13.b 提到「過度削減所成的自我折磨」。",
+   "suggestion_zh": "type 改 no_conflict；另立一條 contextual，用 clm.pli-vism.01.08.p03.a 對 clm.pli-att.dn2.p24.c／clm.pli-att.an1.188-197.p13.b，條件寫「為病弱／為極端行持」。"
+  },
+  {
+   "where": "conflicts[conf.mind.contentment.sirach-treasure-vs-contentment]",
+   "severity": "minor",
+   "problem_zh": "type=intra_tradition，但 description 與 conditions 都承認 40 章只是比較句、沒有說不要知足；claims 又混入 1 Tim（不同作品、不同傳統脈絡，且便西拉智訓在基督教內外的正典地位不同）。status 標 contested，resolution_zh 卻寫「標為暫定」，兩者不一致。",
+   "suggestion_zh": "type 改 interpretive 或 no_conflict；status 與說明一致；claims 只留 sirach 29.21-28.b 與 40.18-30.a，1 Tim 另列為對照。"
+  },
+  {
+   "where": "conflicts[conf.mind.contentment.good-dharma-vs-resources] / [jain-total-vs-limited]",
+   "severity": "minor",
+   "problem_zh": "兩條 resolution 都寫「並存／不互相排斥」，type 卻是 contextual，alternative_types 還列 no_conflict；對象（善法 vs 資具；全戒 vs 有限戒）不同，並非規範衝突。clm.pli.dn33.p02.j 與 clm.pli.dn33.p19.g 同屬 dn33 的不同十法組，這點描述正確，但「衝突」一詞過重。",
+   "suggestion_zh": "改 type 為 no_conflict（善法不知足屬『對象不同』），jain 一條改為 no_conflict 或 intra_tradition 的層次差異說明；若保留 contextual，要寫出實際會相衝的條件。"
+  },
+  {
+   "where": "conflicts[conf.mind.contentment.provision-vs-desirelessness]",
+   "severity": "minor",
+   "problem_zh": "type=interpretive 不貼切：三者是不同的因果策略（養民使足／自己無欲而民自樸／聖人在上民少欲），屬 justification_only 或 contextual。description 說《老子》57 章「聖人無欲使民自樸」，但所引 clm.daodejing.57.f 的主張只有「聖人無欲」，「民自樸」出自 57.h（王弼注），未列入 claims；Han Feizi 20.20 是描述聖人治下人民少欲的狀態，不是要求。",
+   "suggestion_zh": "type 改 justification_only／contextual；claims 補 clm.daodejing.57.h；區分正文與注釋。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "clu.21 內「知足被排在財寶之下」（Sirach 40）與「知足是最上財富」（clm.pli.dhp197-208.g、Vidura 40）是直接對照，卻只有 contentment-is-wealth 判為 no_conflict，Sirach 一條卻獨立成 intra_tradition，兩者沒有互相對照；differences[norm] 也只提 Yoga 與 Sirach，漏了 dhp 這類把知足排在最上的主張。",
+   "suggestion_zh": "在 contentment-is-wealth 或 differences[norm] 補一句：Dhp/Vidura 把知足排在財富之上，Sirach 40 把財寶排在知足勞作之上，比較基準不同（內在富足 vs 實際財物），尚不能判為衝突。"
+  },
+  {
+   "where": "clusters[clu.mind.contentment.21]",
+   "severity": "minor",
+   "problem_zh": "混合了兩種不同規範：(a) 知足與其他善物的排序（Sirach、Yoga 注、dhp 最上財富、an5.181/190 少欲知足為最上動機）；(b) 知足內部三種的排序（隨宜最上，pli-att.an1.61-70.p02.h、mn24.p04.f）。polarity=mixed 掩蓋了這個區別。",
+   "suggestion_zh": "拆為兩群。"
+  },
+  {
+   "where": "clusters[clu.mind.contentment.16]",
+   "severity": "minor",
+   "problem_zh": "label 與 polarity 為「貶斥貪求與不知足」，成員卻含正面主張：Vidura 33.016、33.030（不求不可得之物、不做事卻求所得是愚蠢，與知足無直接關係）、34.063（惡人欠缺的德性）、Han Feizi 21.05.a（知足才算足）；clm.acaranga.1.02.06.d 只有英譯「The hero does not tolerate discontent」，無範圍，語境多半是對出家生活的不滿，與「不知足於所得」未必同義（現被標為 peripheral）。",
+   "suggestion_zh": "移出或標 variant：vidura.33.016/33.030、acaranga.1.02.06.d；在 note 中說明 acaranga 該句語義待查。"
+  },
+  {
+   "where": "clusters[clu.mind.contentment.07]",
+   "severity": "minor",
+   "problem_zh": "成員含與寡欲無關的主張：clm.hanfeizi.10.07.b（管仲推薦隰朋）、clm.chuanxilu.1.049.a（不必先排仙佛）、clm.analects.01.10.b（朱熹：學者當潛心勉學夫子德容）、clm.xunzi.07.05.g；這些多半是 concept 標註錯誤，不應當作寡欲的變體。",
+   "suggestion_zh": "從 cluster 移出，並另記為「標註可疑，待回查」。"
+  },
+  {
+   "where": "clusters[clu.mind.contentment.13]",
+   "severity": "minor",
+   "problem_zh": "把三種規範放在一起：君主自己儉約（河上公 80.i、Vidura 38.024，後者其實是君主分財與臣僕）、君主使民富足而知足（荀子 18.28.a）、君主使民無知無欲（《老子》3 章，clm.daodejing.03.t）。最後一種是塑造人民欲望，與前兩種對『治理者與民』的關係不同。",
+   "suggestion_zh": "分為『君主自身節儉』與『治理者如何使民知足』兩群；vidura.38.024 改 peripheral。"
+  },
+  {
+   "where": "clusters[clu.mind.contentment.14]",
+   "severity": "minor",
+   "problem_zh": "「知足於自己的妻子」全是性倫理（不邪淫），詞面是 tuṭṭho，但規範內容與資財知足不同；放在同一概念下，讀者容易誤以為上座部的知足包括『性方面的滿足』並可與他傳統比較。",
+   "suggestion_zh": "保留獨立 cluster，但在 note 與 cannot_claim 說明它與資具知足只是用詞相同。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh「富者是以自己的分為樂者」是 Avot 的定義，不是理由；consequences_zh 只寫「少」，沒有意義（語料裡沒有這類後果主張）；scope 寫「一般人」，但 clm.mt-deot.2.07.b 的對象是 adherents（且要求減少營生以研讀妥拉）；clm.ecclesiastes.06.01-12.b 的「然而這仍是虛空」未反映。",
+   "suggestion_zh": "reasons 寫為『語料未收明確理由』；consequences 改「—」；scope 寫明 Mishneh Torah 的條件；補述 Ecclesiastes 的保留。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 的「不彰顯德行」其實是少欲的界定（clm.pli-att.an1.61-70.p01.g），不是理由；『教法久住』有 clm.pli.an1.98-139.p02.c 與 pli-att.an1.316-332 支持，但 position 的 claims 沒有列出。position 也沒提在家者的知足（cluster 14 之外），只說「少數涉及在家者」。",
+   "suggestion_zh": "把理由與界定分開；claims 補 clm.pli.an1.98-139.p02.c；scope 補 clm.pli-att.dhp.15.06.c（在家者或出家者）。"
+  },
+  {
+   "where": "comparison.positions[stoicism]",
+   "severity": "minor",
+   "problem_zh": "『與保留所得相關的建議』不貼切：clm.enchiridion.25.c 是說未付代價就沒得到優遇者，不要認為自己吃虧（不羨慕、不怨憤），與知足只是相近。",
+   "suggestion_zh": "改為『只收一條關於不因未得他人所得而覺得吃虧的建議，與知足相近但不是同一件事』。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 只寫『君子、學者、士』，但 claims 列了 clm.xunzi.18.28.a（對象 rulers，是統治者使民知足），也有 householders（analects 13.08）；Confucian 位置的 claims 與 scope 不一致。",
+   "suggestion_zh": "scope 補『君主』並說明荀子 18.28 是治理者的任務，而非君子自己的要求。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『—』，但 clm.sukhmani.12.5.a 本身給了理由（追求財富無法滿足，沒有知足無人能飽足）；scope『修行者』只對應 clm.japji.28.a，clm.japji.16.b 是宇宙秩序的比喻。",
+   "suggestion_zh": "補上理由並分開兩種語境。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『13 個傳統中，讚許或勸勉知足與少欲是普遍的方向』過度概括：daojiao 只有一條『貪婪無厭』的譴責、stoicism 只有一條與知足相近的建議，不宜算作『讚許知足』的傳統；其他 5 個傳統少於 10 筆。",
+   "suggestion_zh": "改為『有實質語料的傳統（上座部、道家、儒家、耆那、印度教、基督教等）多讚許或勸勉；道教、斯多葛各只有一條，且不是直接的知足主張』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條必要的限制：(1) 不能由 daojiao、stoicism 各一條主張代表該傳統；(2) 不能把上座部三種知足（隨所得／力／宜）當成各傳統共有的結構；(3) 不能把『知足於妻』當成資具知足；(4) 不能把『基督教』的位置當成單一立場（內含羅馬公教教理、改革宗信條、屈梭多模、便西拉智訓等不同層次）；(5) 『語料中沒有收錄其他重要傳統（例如伊斯蘭的完整聖訓體系）』寫法含糊，實際上伊斯蘭有 8 筆，應改為『伊斯蘭僅收 Riyad al-Salihin 與一節《古蘭經》』。",
+   "suggestion_zh": "補上述 5 點，並改寫伊斯蘭一條。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "same_norm_different_reasons 沒有寫出各傳統的理由，只說『目的不同』；Han Feizi 20.20.a 是『聖人治下人民少欲』的描述（define），耆那 uttaradhyayana.02.p02.t 是出家者乞食時的要求，對象與強度都不同（require 出家者 vs 描述人民狀態），不宜併為同一規範。",
+   "suggestion_zh": "列出各傳統的理由與對象；Han Feizi 一條改標為描述性主張，或移到 differences。"
+  }
+ ]
+}

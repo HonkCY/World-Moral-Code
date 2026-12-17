@@ -1,0 +1,145 @@
+{
+ "concept": "health.hygiene",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上對象與條件意識良好、cannot_claim 大多合理，但有幾個明顯問題：(1) 三筆衝突型別過強，sick-bathing、jain-teeth-vs-islam-theravada 標 logical 但對象與強度不同（應為 contextual），nun-washing-depth 也過強；death-washing 與 nails-grooming 近乎製造的衝突；(2) 數個 agreements 用 same_norm 掩蓋差異，用餐手器皿一項所引禮記、阿帕斯坦巴與巴利並不相同，聖所不吐痰一項誤把巴利『整修地面吐痰』當作聖所，便溺一項把軍營掩埋、不入水、隱蔽處倒灰堆合為同一規範；(3) 分群 clu.02 把推崇潔齒與戒除潔齒放在同一群，clu.16 把 134 筆巴利侍奉細則與儒家事親混為一群；(4) 部分 position 漏列條件。已確認的問題多為型別與歸類，主張 id 與引用未見錯誤。",
+ "issues": [
+  {
+   "where": "conflicts[conf.health.hygiene.sick-bathing]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但雙方對象不同（摩奴針對二生者，巴利律針對比丘），且巴利律「病時」只是半月限制的例外（不犯），不是要求沐浴；摩奴 4.129 是禁止。描述自己也承認許可不等於要求、來自不同傳統不同身分。不符「相同條件下一方要求的正是另一方禁止的」。",
+   "suggestion_zh": "改為 contextual（alternative_types 可保留 logical 作為「同一人同時接受兩者」的情形），並在 title 與 conditions 寫明是不同身分、許可對禁止。"
+  },
+  {
+   "where": "conflicts[conf.health.hygiene.jain-teeth-vs-islam-theravada]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但三方對象不同：耆那與巴利律是各自的出家戒律，伊斯蘭是一般信徒；條文自己也說「沒有人需要同時遵守」。巴利律只是許可嚼齒木，並非要求；伊斯蘭是建議（riyad.215 不強令）。這是強度與對象不同，不是邏輯衝突。另外 title 把耆那（戒除）對「允許或推崇」混在一起。",
+   "suggestion_zh": "改為 contextual；把耆那出家者 vs 巴利律比丘（同為出家眾、不同戒律體系）與耆那出家者 vs 伊斯蘭一般信徒分開說明，並標示強度（戒除／許可／建議）。"
+  },
+  {
+   "where": "conflicts[conf.health.hygiene.nun-washing-depth]",
+   "severity": "minor",
+   "problem_zh": "型別主標 logical，但兩部律是不同傳統的戒律本，不會有人同時受持；差別可能只是「各一節／各兩節」的計量或譯法（pāḷi 的 dvaṅgulapabbaparamaṁ 與漢文「齊兩指各一節」的讀法），語料未說明，logical 的斷言過強。",
+   "suggestion_zh": "主標改為 interpretive 或 translation_granularity，logical 放入 alternative_types；描述中註明兩處原文的措辭差異。"
+  },
+  {
+   "where": "comparison.agreements[用餐時手與器皿須潔淨]",
+   "severity": "major",
+   "problem_zh": "聲稱 theravada、east-asian-mahayana、hinduism、confucianism 同為 same_norm，但所引主張內容不同：禮記 22.030 是守喪食粥時「盛」中取食不盥手、「篹」中取食才盥手（依食器區分，部分情況反而不洗）；阿帕斯坦巴 1.03.34-45.b 是學生飯後親洗食器，不是用餐時洗手；巴利與四分是不以沾食物的手接飲水杯（輕罪、與不恭敬相連）。四者要求的內容並不相同。",
+   "suggestion_zh": "降為 overlapping，並分開寫：巴利／四分（手不沾食物接飲器）、印度教（飯後洗器皿）、儒家（依食器與守喪情境決定是否盥手）；移除把禮記條文當作一般性要求的說法。"
+  },
+  {
+   "where": "comparison.agreements[聖所、佛塔或清真寺內不吐痰便溺]",
+   "severity": "major",
+   "problem_zh": "把 theravada 列入，但引用的 clm.pli.vin.kd16.20.d 是「比丘不得在整修過的地面吐痰」，並非聖所；與聖所無關。另外四分的是在佛塔下涕唾，伊斯蘭是清真寺內，兩者只有『特定敬重場所』的相近。",
+   "suggestion_zh": "將 theravada 移出此項（或改引確實談塔或僧堂的巴利主張），並把 kind 降為 overlapping、說明場所與強度不同。"
+  },
+  {
+   "where": "comparison.agreements[便溺應避開人與水源、道路…並掩埋或清理]",
+   "severity": "major",
+   "problem_zh": "以 same_norm 合併六個傳統，掩蓋差異：申命記是軍營外便溺並用掘具掩埋（理由是營地聖潔）；伊斯蘭 352.a 只是不在靜止水中小便；摩奴 4.150 是尿、洗腳水等在遠離住處處理；阿昌伽是出家者用便器到無人處並倒在灰堆（且顧及生物）；巴利、四分是不在水中便溺（對比丘的輕罪）。『掩埋』只有申命記，其餘未提；對象（軍人／一般信徒／出家者）也不同。",
+   "suggestion_zh": "改為 overlapping，並在 statement 中寫出各傳統實際要求（掩埋、遠離、不入水、隱蔽處），把對象與理由差異放入 differences。"
+  },
+  {
+   "where": "comparison.agreements[居喪期間不沐浴（儒家與印度教）]",
+   "severity": "minor",
+   "problem_zh": "same_norm 過強：禮記是小功以上喪服期間不沐浴（虞、附、練、祥時除外，且另有瘡瘍例外）；高塔摩 14.36-46.c 只說親喪不淨期間「不得擦洗」（mārjayīran），譯法是否等於『沐浴』，期間與範圍也不同。",
+   "suggestion_zh": "改為 overlapping，註明期間、例外與詞義差異。"
+  },
+  {
+   "where": "comparison.agreements[性交或不潔接觸後須以水洗身 same_norm_different_reasons]",
+   "severity": "minor",
+   "problem_zh": "標為『理由不同』，但阿帕斯坦巴 2.01.13-23.i 原條文沒有理由；只有利未記有『不潔至晚上』的後果。『理由不同』沒有正面證據。對象也不同（householders vs 以色列民眾）。",
+   "suggestion_zh": "改為 same_norm 並註明只有一方附理由，或標為 overlapping；理由差異移到 differences，並說明另一方語料未收理由。"
+  },
+  {
+   "where": "comparison.agreements[沐浴與潔淨與宗教儀式或資格相連 overlapping]",
+   "severity": "minor",
+   "problem_zh": "列入的 liji.13.008.c 是君子將赴公所前齊戒沐浴（面見君命），不是宗教儀式或聖所資格；聲稱『禮敬』與宗教資格相連依據不足。",
+   "suggestion_zh": "若保留儒家，改引齋戒祭祀相關條文（例如 analects 10.07.e 的齋戒必沐浴），或在 statement 中把『朝見』與『宗教資格』分開。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 只提『不使未信者生信』是比丘尼洗淨過度的緣由，但半月沐浴限制（pc57）與水中便溺（sk75）、不以污手接飲器（sk55）也都附同一理由（protecting_community），且 sk55、sk75 的條件是出於不恭敬；描述漏掉此條件與輕重（突吉羅與波逸提）。",
+   "suggestion_zh": "補寫上述理由的涵蓋範圍，並標明多條是『出於不恭敬』時才犯、強度為輕罪。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.074.r01.c『你的衣服要潔淨』的受話者是單數特定對象，且詞義（衣服或內在）有多種讀法，position 把它當作對一般信徒潔淨衣服的規範，並在衝突、agreements 中沿用，未註明詞義與對象的限制。",
+   "suggestion_zh": "在 scope_zh 或 internal_variation_zh 註明對象為本段單數受話者及詞義可有不同讀法。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "把邁蒙尼德『每七天入浴一次』寫成『學者的行為』，但 mt-deot.4.16.a 的適用對象是 all_people，且重點還包括不在近食時或飢餓時入浴；摘要中缺少這些條件。",
+   "suggestion_zh": "改為一般人的健康建議，並補上入浴時機條件。"
+  },
+  {
+   "where": "clusters[clu.health.hygiene.02]",
+   "severity": "major",
+   "problem_zh": "同一群把『要潔齒（伊斯蘭、巴利、儒家）』與『戒除潔齒（耆那、印度教學生）』放在一起（norm 寫『或相反』），並混入佛塔下嚼楊枝、如廁不得嚼齒木等周邊禁止；成員成了方向相反的規範，違反『依規範內容分群、要求相同或相近放同群』。",
+   "suggestion_zh": "拆成『推崇或許可潔齒（齒木、潔牙棒）』『出家者／學生戒除潔齒』『不得於特定場所嚼齒木』三群；或把戒除者併入 clu.03 並移除 02 中『相反』敘述。"
+  },
+  {
+   "where": "clusters[clu.health.hygiene.16]",
+   "severity": "major",
+   "problem_zh": "147 筆，其中 134 筆巴利律弟子侍奉老師、和尚的細則，混入儒家事親晨起整飾（liji、弟子規）、印度教服侍教師。內容包括備浴水、洗缽、洗衣、清掃、侍疾等不同要求，與對象（弟子對師／晚輩對親）也不同，一個群無法讓讀者看出差別。",
+   "suggestion_zh": "依要求內容與對象拆群：弟子為師長備浴與擦身、洗缽洗衣、清掃住處、晚輩為父母備盥洗與整飾，並把儒家親子與佛教師徒分開。"
+  },
+  {
+   "where": "clusters[clu.health.hygiene.07]",
+   "severity": "minor",
+   "problem_zh": "把接觸屍體、漏症、精液、經血、獸屍、狗及性交後的洗濯合為一群（35 筆，其中 18 筆為利未記），各情況的不潔期、是否洗衣或洗身、對象各不同；比較與衝突中也因此出現『接觸死亡』與『居喪』混談。",
+   "suggestion_zh": "依不潔來源分群（屍體與獸屍／生殖相關／疾病），或至少在 note_zh 註明各子類。"
+  },
+  {
+   "where": "clusters[clu.health.hygiene.10]",
+   "severity": "minor",
+   "problem_zh": "57 筆合併『遠離住處』『掩埋』『不污水草道路』『便後潔淨』等多種要求（核心 51 筆），與 agreements 中的 same_norm 一致地把差異抹平。",
+   "suggestion_zh": "拆為選址、掩埋、不污染水與草地、便後潔淨四群，或把非核心者標 variant。"
+  },
+  {
+   "where": "conflicts[conf.health.hygiene.death-washing]",
+   "severity": "minor",
+   "problem_zh": "title 把『接觸死亡後洗濯』與『居喪不沐浴』當作相對，但 description 自己承認情境不同（吃或搬運獸屍的潔淨、親喪期間的哀戚規定），沒有任何一方在相同情境作相反要求，而且獸屍不是『死亡』的人屍。屬於製造出的衝突，主型別 contextual 不如 no_conflict。",
+   "suggestion_zh": "改為 no_conflict（或移除）；title 避免用『接觸死亡』。"
+  },
+  {
+   "where": "conflicts[conf.health.hygiene.nails-grooming]",
+   "severity": "minor",
+   "problem_zh": "指甲鬚髮：禮記是去國者的哀戚儀節，摩奴與巴利律是一般整飾或許可（非要求），三條沒有相反的相同情境，等同製造衝突；同時沒有提到耆那出家者拔除或不整飾毛髮之類（語料有無需確認）。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，註明強度（不修／要求／許可）三者不同。"
+  },
+  {
+   "where": "conflicts[conf.health.hygiene.bath-frequency]",
+   "severity": "minor",
+   "problem_zh": "title 列出『每日一次』，但五條主張中沒有任何一條寫每日一次（高塔摩『勤於沐浴』、摩奴『三時』）；另外摩奴 upaspṛś 常指就水潔淨（漱口、觸水）而不一定是全身沐浴，譯文是否等同沐浴未說明。",
+   "suggestion_zh": "把 title 改為與主張一致（半月／每七天／勤於／三時），並註明 upaspṛś 的詞義限制。"
+  },
+  {
+   "where": "conflicts[conf.health.hygiene.ascetic-vs-householder-bathing]",
+   "severity": "minor",
+   "problem_zh": "title 與 description 說錫克教與印度教『要求勤於沐浴』，但 srm.04.a 只說黎明起身沐浴，不是『勤於』；claims 同時放了林居修行者（摩奴）與居家者（高塔摩），在標題上被稱作『居家』。與 lay-fast-day-vs-daily-bath 重複使用同一組高塔摩／錫克主張，兩筆內容重疊。",
+   "suggestion_zh": "修正 title 用語並合併或明確區分兩筆。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "未記印度教學生避免刷牙（gautama.02.01-13.y，已入 clu.02）與伊斯蘭、巴利律推崇潔齒的對照（只與耆那對比）；也未記耆那出家者不洗衣、不潔齒與巴利律『備浴洗缽洗衣』侍奉規範的對象差異，雖多為情境不同，但應至少以 contextual 或 no_conflict 記錄。",
+   "suggestion_zh": "補一筆潔齒的印度教學生對巴利／伊斯蘭的 contextual，並考慮記錄耆那苦行與巴利侍奉洗濯的 no_conflict。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項應註明的限制：不能說耆那出家者戒除潔齒適用於在家者；不能說利未記或印度教的洗濯是出於衛生（原文是儀式不潔）；不能把伊斯蘭潔牙棒『反覆推薦』當作義務；不能從語料量判斷各傳統重視程度（只寫在 differences scope）。",
+   "suggestion_zh": "補入上述 cannot_claim。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "『伊斯蘭、印度教居家者、錫克教推崇或要求』的陳述把三種不同強度併為一句，並以耆那出家者對比一般信徒，兩邊對象不同卻放在 norm 差異。",
+   "suggestion_zh": "改在 population 或 strength 中說明，norm 差異限於同對象相比。"
+  }
+ ]
+}

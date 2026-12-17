@@ -1,0 +1,133 @@
+{
+ "concept": "governance.officials",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，立場分布與 cannot_claim 大致誠實，也自行承認 CJK 語料偏儒家。主要問題：(1) 第一條 agreement 把有出身／種姓資格限制的猶太教與印度教併入『依才德』的共識；『不貪求官位』一條過度概括；(2) 伊斯蘭 position 忽略優素福請求職務與『不求官』聖訓的內部張力，反而新建伊斯蘭—法家的衝突（實為不同對象、近似 no_conflict）；(3) 缺少儒—道尚賢、儒—道出處、墨—印度教出身資格等衝突，與 summary 所稱『最大分歧』不一致；(4) clu.02 把反對尚賢的道家主張當作『舉薦賢才』的 variant，clu.07、14、18 混合不同機制或為雜燴群；(5) 數個衝突類型（contextual／logical／interpretive）可再校準。經抽查的主張 id 均存在，數字比例（儒690／法196／墨74）與語料一致。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「任官應看才德或功績，而非出身親疏」把印度教與猶太教列為同一規範，但同一份分析的 differences（scope）與 cannot_claim 自己指出猶太《誡命書》(neg362.a) 以母系血統限制任用、印度教 manu.08.008 要求委任婆羅門審案；這兩條與「不拘出身」正相反。伊斯蘭 riyad.370.p04.i 談的是把職事交給不適任者為失信，並未談出身。此條實質只有墨、儒、法（及道家各當其能）成立，其餘傳統被拉進來等於把差異藏在協議裡。",
+   "suggestion_zh": "把 judaism、hinduism、islam 移出此條，或把此條改為 overlapping 並明寫「猶太、印度教另有身分資格限制」；伊斯蘭另列為『不稱職任命是失信』的獨立一點。"
+  },
+  {
+   "where": "comparison.agreements[4]",
+   "severity": "major",
+   "problem_zh": "「不貪求官位……都不把求位視為正當」過度概括：analects.04.14.a『不患無位，患所以立』是勸人不憂無位、重自身立足，並非禁止求位；mozi.49.14.a 是居高位者讓賢，不是不求位；zhuangzi.17.11.a 是個人拒相位的寓言。四者規範內容各不相同，且語料中有相反證據（hanfeizi.12.03.e 屈辭求用不恥；quran.012.r07.e 優素福主動請求掌庫藏而被記為合理）。",
+   "suggestion_zh": "降為 overlapping 的較弱說法（例如『不把位置當成目的／可拒絕位』），逐項標明強度與對象，並加上伊斯蘭、法家的反向材料；或拆成『不憂無位』『讓位』『拒位』三點。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "position 把 quran.012.r07.e 概括為『以可信、善守、有知為受任理由』，省略該主張實際內容：優素福『請求』受命掌管庫藏並因此被王信任。這與同一 position 開頭『不求取統治職位、不任命求官者』（riyad.083.a、081.c）直接有張力，伊斯蘭內部差異欄卻只說『段落短』，未點出此張力。",
+   "suggestion_zh": "在 internal_variation_zh 指出《古蘭經》優素福請求職務與聖訓『不任命求官者』並存，並新增 intra_tradition 或 interpretive 衝突（條件：職務類型、請求者資格、動機）。"
+  },
+  {
+   "where": "conflicts[conf.governance.officials.islam-legalism-seeking-office]",
+   "severity": "major",
+   "problem_zh": "此衝突幾乎是自行建構：hanfeizi.12.03.e 說的是士人『屈辭求用』不可恥（stance exempt:self.shame），談的是羞恥感，不是『可否主動求官』；伊斯蘭主張針對統治職務與熱切求位者。description 與 resolution 自己也承認對象不同、兩邊互不回應。此類應記為 no_conflict 或直接移除，且 contextual 並不貼切。真正有對照價值的 Islam 內部（083.a/081.c vs quran.012.r07.e）反而漏掉。",
+   "suggestion_zh": "改為 no_conflict（寫明僅表面相近），或刪除；另建伊斯蘭內部的求職務衝突。"
+  },
+  {
+   "where": "conflicts[conf.governance.officials.mohism-daojia-shangxian]",
+   "severity": "minor",
+   "problem_zh": "類型定為 contextual，但 zhuangzi.23.01.p02.c（庚桑楚批評堯舜尊賢任知）與郭象 23.01.p02.e 並未限定在至德之世，針對現世治理；只有 12.14.c 有『至德之世』限定。因此至少有一對在現世條件下相反，適合 interpretive 或 logical 為主、contextual 為備選。",
+   "suggestion_zh": "把 type 改為 interpretive，alternative_types 含 logical；分開寫『至德之世』與『現世』兩條衝突線；並補上 daojia 內部『官各當其能、任官舉人各得其宜』（12.01.f、12.13.a）的對照。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "總結寫『賢者是否應被尚（墨家、儒家對道家部分文本與法家的保留）』，但只有墨—道衝突；儒家 analects.13.02.c、mencius 舉賢 與道家 zhuangzi.12.14.c / 24.12.c / 33.07.k 的對立、以及儒家—墨家（德 vs 能、世祿 vs 尚賢）沒有成對記錄。另外 daojia 出處（zhuangzi.28.16.a、28.17.f、17.10.a、32.10.a 不仕／辭聘）對儒家『有道則仕、治世不避任』、伊斯蘭『不求官』也沒有對照；mozi.08.05.a 不拘出身 vs manu.08.008 婆羅門資格（印度教）沒有進入 mohism-judaism-origin-qualification 衝突。",
+   "suggestion_zh": "新增 confucianism–daojia 尚賢、confucianism–daojia 出處、mohism–hinduism 出身資格三組衝突，並把印度教加入 origin-qualification 的 systems 與證據。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "statement 稱『分層的審判官與官長』，但只有猶太教（出埃及記 18、申命記 1）有分層；基督教 1-esdras.08.19-27.d 是以斯拉被命任命審判官（pop: clergy），印度教 manu.08.008 是國王不親審時委任博學婆羅門，兩者並非分層設置。",
+   "suggestion_zh": "改寫為『任命審判者』的 overlapping，並明說分層只見於猶太教；基督教該條的對象（祭司以斯拉、敘利亞與腓尼基）與印度教的種姓資格另標差異。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "以『不得受賄、營私或徇私』涵蓋猶太教 exodus.18.13-27.b（官長須憎惡不當得利，屬資格而非禁令）與墨家 mozi.12.11.a（批評任用親近者，屬任官徇私而非受賄），強度與規範類型不同，和法家、上座部（直接譴責受賄枉斷）並列容易使讀者以為同強度。",
+   "suggestion_zh": "分成『受賄枉法』（法家、上座部、伊斯蘭）與『任官徇私／資格要求』（墨家、猶太教）兩點，或在 statement 內標明強度差異。"
+  },
+  {
+   "where": "comparison.agreements[5]",
+   "severity": "minor",
+   "problem_zh": "『無道之世不應為了俸祿而在位』引 zhuangzi.28.17.e，但該主張是『不合義的俸祿不接受』(all_people)，不限無道之世；較符合的是 28.17.f。另 analects.14.01.a 為 condemn（恥），mozi.46.13.b 為 praise 離開，zhuangzi 為 discourage，強度不同但標為 same_norm。",
+   "suggestion_zh": "換成 28.17.f 或改述；kind 改 overlapping 並註明強度差異。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "same_norm_different_reasons 只靠 zhuangzi.11.08.aa 與 hanfeizi.05.01.c 兩條，而 legalism 同時要求君主以形名參驗考核與獨掌賞罰（見 clu.07），道家文本無此要求；『同一規範』只在『君不代臣』這一點成立。",
+   "suggestion_zh": "限縮 statement 為『君不親為、使臣各盡其才』並說明法家附帶的控制要求；kind 可保留，但補上對比。"
+  },
+  {
+   "where": "clusters[clu.governance.officials.02]",
+   "severity": "major",
+   "problem_zh": "『舉薦、延聘與進用賢才』（positive）收了 daodejing.03.j、zhuangzi.12.14.c、23.01.p02.c/e、24.12.c、33.07.k/p 等『不尚賢／舉賢使人爭偽』的 discourage/condemn 主張（皆為 variant 或 core）。這些要求內容與本群相反，應只在 clu.12，不應當作本群的 variant；顯然是關鍵字『賢』造成的歸類。",
+   "suggestion_zh": "把反對尚賢的主張自 clu.02 移除，只留在 clu.12；fit 欄不能用來容納立場相反的主張。"
+  },
+  {
+   "where": "clusters[clu.governance.officials.01]",
+   "severity": "minor",
+   "problem_zh": "clu.01『依才德功績任用』把 zhuangzi.12.01.f、13.04.p02.b 等道家『官各當其能』與儒、墨、法並列合理，但同群也含 hanfeizi 35 筆，其中 07.03.b（任賢有患）屬 discourage，與 hanfeizi.37.10.a 並列為同一規範有疑義；『才德』與『功績與參驗』在群內未區分。",
+   "suggestion_zh": "把『依德』『依才能』『依功績參驗』分成子群，或在 note_zh 說明；任賢有患的主張改歸 clu.07。"
+  },
+  {
+   "where": "clusters[clu.governance.officials.07]",
+   "severity": "minor",
+   "problem_zh": "『君主駕馭群臣之術』以 xunzi 23 筆、hanfeizi 50 筆、manu 2 筆（密探與監督）為主；Xunzi 的君臣論與印度教密探監察、韓非的形名參驗屬不同機制，卻同群標 core；polarity 為 mixed。",
+   "suggestion_zh": "依機制拆成『形名參驗與獨掌賞罰』『密探與監察』『君臣相處之道』，並避免把荀子歸入法家式權術。"
+  },
+  {
+   "where": "clusters[clu.governance.officials.14/15/17/18]",
+   "severity": "minor",
+   "problem_zh": "clu.15（月令官署職掌）與 clu.17（具體人物評價）是描述性或個案評論，不是同一規範；clu.18 『其他』收了 97 筆（含 Zhuangzi、Vidura、Quran、Ganying 等多傳統）自稱零散，雜燴群可能遮蔽其中的獨立規範（例如 ganying 與 quran 的主張）。clu.14 同時收印度教、猶太教、天主教要理與《禮記》爵祿，規範內容（俸祿、世祿、致仕、官制）差異大。",
+   "suggestion_zh": "把 clu.18 內的非儒家主張重新檢視並獨立成群；clu.14 拆為俸祿／世祿／致仕／官制四群；clu.15、17 在 label 註明『描述性，非規範』。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "position 把郭象注與《莊子》外雜篇（含 zhuangzi.33.07 慎到、33.02.d 百官依法律名目考核）混成『道家』一條；33.02.d 實為法家式考核，與『無為』不同。『治世任事、亂世不苟存』（28.18.e）屬伯夷叔齊言，與『辭官不受相位』方向不同，被合在同句。",
+   "suggestion_zh": "internal_variation_zh 補上：外雜篇含慎到／黃老式（參驗、法名）材料；並分開『出處』與『治術』兩條線。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "stances 列了 10 種（含 exempt、rank、define）且 scope 只說『君主、大夫、士』，未標明語料 690 筆中大量為《禮記》月令官署描述、荀子與《近思錄》理學注釋，不是同一層次；僅在 internal_variation 一句帶過。claims 12 筆代表性偏重《論語》《禮記》，未含荀子、近思錄等占比大的文本。",
+   "suggestion_zh": "scope_zh 或 internal_variation_zh 明列層次（先秦經典、荀子、理學）並補代表性主張。"
+  },
+  {
+   "where": "comparison.positions[judaism] / [christianity]",
+   "severity": "minor",
+   "problem_zh": "猶太教 position 把『任用資格（血統、法官學識）限制』併入『領袖須有智慧、敬畏神、可信』的資格要求，沒有分開來說明這是排除性條件而非品德條件；基督教 position 以次經為主，已在 internal_variation 聲明，但 cannot_claim 只寫『所收主張很少』，未指出 aquinas-st、luther-sc、trent-cat、westminster-lc 實際也有收錄（clu.06/10/14）。",
+   "suggestion_zh": "猶太教分列『品德資格』與『身分資格』；基督教補寫教義問答與神學文本的內容與時代差異。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺：(1) 不能說伊斯蘭一律禁止求官（優素福請求掌庫藏被記載）；(2) 不能說墨家與儒家的『賢』相同（墨以能助治、儒以德）；(3) 不能把荀子與法家混為一談；(4) 不能說印度教支持依才不依出身（manu 以種姓資格為限）；(5) 上座部五筆皆為注釋敘事，不能推論佛教官吏倫理。目前第一條已涵蓋猶太與儒家，但未涵蓋印度教。",
+   "suggestion_zh": "補上上述幾條。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『共同點是任官應看才德或功績、不得受賄徇私、官員須守職盡責』寫成各傳統共通，但對猶太教、印度教（出身資格）、基督教與大乘（僅2–16筆）不成立；『許多看似相反的要求其實針對不同的人』未對應具體衝突；『最大的分歧』段落提到儒家對道家的保留，卻無相應衝突。",
+   "suggestion_zh": "把共同點限定為『語料中多個傳統（墨、儒、法、道部分文本、伊斯蘭）』，並調整分歧描述與衝突清單一致。"
+  },
+  {
+   "where": "conflicts[conf.governance.officials.legalism-confucianism-reliance-on-worthy]",
+   "severity": "minor",
+   "problem_zh": "類型 logical 過強：該衝突自己的 conditions 承認『賢』語意不同（韓非的賢多指名譽），韓非另有 37.10.a、39.12.a 勿拒賢者，內部亦自我矛盾；證據又用 analects.13.02.c 對 hanfeizi 07.03.b（discourage，針對君主被臣借賢名劫持）而非任用資格。更合適為 interpretive（logical 備選）。",
+   "suggestion_zh": "type 改 interpretive；alternative_types 保留 logical；在 description 明寫韓非所憂是賢名被利用而非賢者本身。"
+  },
+  {
+   "where": "conflicts[conf.governance.officials.confucian-legalist-popular-recommendation]",
+   "severity": "minor",
+   "problem_zh": "mencius.1B.07.c 與 hanfeizi 44.09.a 一個是『公議之後仍須察』，一個是『不可僅依眾譽』，作者自己結論是要求相近；既然結論『差異在察核辦法』，此條接近 justification_only 或 no_conflict，interpretive 偏強。analects.15.22.a（不以言舉人）與眾議無關，屬證據錯配。",
+   "suggestion_zh": "改為 justification_only 或 no_conflict；移除 analects.15.22.a 或另處理。"
+  }
+ ]
+}

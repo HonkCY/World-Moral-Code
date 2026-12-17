@@ -1,0 +1,139 @@
+{
+ "concept": "mind.sensual_pleasure",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體紮實：834 筆的系統計數正確，位置與多數衝突類型大致符合主張原文，沒有明顯的捏造主張 id。主要問題有三：(1) agreements[3] 把邁蒙尼德「享受不可為目的」與印度教、阿奎那的「有限度享用」併為重疊；(2) 分群有兩處不同規範被併為一群（clu.14 阿奎那與荀子；clu.02 混入大量主題與強度不同的 variant）；(3) 衝突方面有少量類型或描述不準（荀子對老莊的描述引用未列入 claims 的注釋、同傳統衝突類型主次顛倒、阿奎那對出家者本應是 no_conflict），並漏掉儒家內部荀子與《禮記》時令之禁，以及印度教與邁蒙尼德在「享受可否為目的」上的差異。另外，法家、伊斯蘭、大乘三個傳統的 position 對原文有細部遺漏（法家後果、伊斯蘭對象為拒信者、大乘誓願限於以破戒之心）。cannot_claim 偏少，未涵蓋 kāma 與各語詞概念粒度的限制。用詞大致中性，僅摘要「最嚴」一詞帶評價。",
+ "issues": [
+  {
+   "where": "comparison.agreements[3]（承認並限制享樂）",
+   "severity": "major",
+   "problem_zh": "把猶太教與印度教、阿奎那併成「承認並限制享樂」不當。邁蒙尼德（clm.mt-deot.3.02.c/e）說吃喝與行房「不應只為享受」，應「只為」健康與延續後裔，這是勸阻以享受為目的，並非承認享樂；印度教（vidura.39、gautama.09）的限度是法與財利，阿奎那的限度是健康、品行、財力。「健康是限度」與「健康是唯一目的」是不同規範，歸為 overlapping 會掩蓋差異。",
+   "suggestion_zh": "把猶太教移出此條，或改寫為：印度教與阿奎那允許有限度的享用；邁蒙尼德把享受排除在目的之外。另在 differences 補一條，說明限度（法／健康／財力）與目的（只為健康）的區別。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.14]",
+   "severity": "major",
+   "problem_zh": "把阿奎那「拒絕維生必需之樂是無感之罪」（clm.aquinas-st.2-2.q142.a01.a）與荀子「禮者養也」（clm.xunzi.19.02.a）併成一群。前者是對必要之樂的義務與反面惡德，後者是說禮的功能是養口耳目體，並無「不可拒絕」的規定。兩者要求內容不同，標籤「必要之樂不可拒絕；禮以養欲」是兩個規範並列，但群的定義是同一種規範。",
+   "suggestion_zh": "拆成兩群：阿奎那「不可拒絕必要之樂」、荀子「禮以養五官（肯定禮所節的享用）」；或保留一群但把荀子標 peripheral 並註明差別。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.02]",
+   "severity": "major",
+   "problem_zh": "此群共 244 筆，混入強度（譴責／勸阻）、對象與主題都不同的主張：譴責不行祭祀而樂於享受（gita.03.14-16.a）、須贖罪（manu.11.044-049.a）、《古蘭經》46 章針對拒信者的責備（quran.046.r02.i/j/k）、荒廢禮拜（riyad.056.p01.a）、程頤的夫婦尊卑論（jinsilu.12.012.a）、使徒書信對寡婦、富人的責備。把這些放在「一般人不沉溺」一群，label 讀起來像單一規範，實際是多種規範。上座部與耆那教是依標題規則式歸類，注明了可能不精確，但這群的 variant 多達 94 筆，沒有說明各自與核心的差異。",
+   "suggestion_zh": "依對象與強度細分（例如：在家眾不沉溺；譴責縱樂；針對拒信者的責備；因享樂而忽略宗教義務），或至少為 variant 逐筆補 note_zh。非享樂主題的成員（荒廢禮拜、夫婦尊卑）改為 peripheral。"
+  },
+  {
+   "where": "conflicts（缺漏）：clm.xunzi.19.02.a vs clm.liji.06.181.c／clm.liji.06.065.c",
+   "severity": "minor",
+   "problem_zh": "漏掉儒家內部的一組：荀子說禮「養」口耳目體（肯定），《禮記》則說冬至「去聲色、禁嗜欲」、仲夏「止聲色」（prohibit，君子，有季節條件）。這是同一傳統內不同文本與時令條件的差異，與已列的荀子 vs 淫聲衝突性質相近，卻沒列。",
+   "suggestion_zh": "補一筆 contextual／intra_tradition：對象（君子）、時令（冬至、仲夏）與一般的養生之禮不同層次。"
+  },
+  {
+   "where": "conflicts（缺漏）：clm.vidura.39.039-048.h／clm.apastamba.2.20.13-23.j vs clm.mt-deot.3.02.c",
+   "severity": "minor",
+   "problem_zh": "印度教「不損法與利益者可盡情享用」與邁蒙尼德「不只為享受」是同一問題（享用是否可以以享受為目的）的兩種回答，沒有被記錄；已列的邁蒙尼德對阿奎那一筆則較牽強（阿奎那未說享受可以是目的）。",
+   "suggestion_zh": "補一筆或把現有邁蒙尼德對阿奎那一筆的 claims 擴為包含印度教，type 以 interpretive／contextual 標示，並說明分歧在「享受是否可為目的」。"
+  },
+  {
+   "where": "conflicts[conf.mind.sensual_pleasure.xunzi-nurture-vs-daoist-abstain]",
+   "severity": "minor",
+   "problem_zh": "description_zh 引用「河上公注老子說嗜五味則口亡」，但 claims 與 evidence 只列荀子與莊子 11.02.o。莊子該句（悅明、悅聰、悅仁、悅義、悅禮、悅樂等八者各有弊）的主題是「喜好」八種事物的流弊，其中包含仁義，並不專談感官享樂，拿來代表老莊「不嗜」並不貼切。",
+   "suggestion_zh": "改用 clm.daodejing.12.e（不嗜五味）或 12.d 作為 b 方主張與證據，並說明老子 12 章原文，不要在描述裡引用未列入 claims 的注釋。"
+  },
+  {
+   "where": "conflicts[conf.mind.sensual_pleasure.xunzi-nurture-vs-lewd-sound]",
+   "severity": "minor",
+   "problem_zh": "兩筆都是《荀子》，type 標 contextual、alternative 為 intra_tradition，主次顛倒；同一傳統內不同篇章的差異，依規範應是 intra_tradition，而「正聲與淫聲」的對象差別才是化解的方式。",
+   "suggestion_zh": "type 改為 intra_tradition，alternative_types 放 contextual。"
+  },
+  {
+   "where": "conflicts[conf.mind.sensual_pleasure.theravada-middle-way-vs-jain-asceticism]",
+   "severity": "minor",
+   "problem_zh": "此筆自己承認分歧在「自苦」，不屬於本概念，且上座部側的 clm.pli-att.mn3.p07.i 只是注釋中中道不入兩端的定義，標 discourage 是間接推讀；類型 no_conflict 沒問題，但把一個不在本概念內的議題放進本概念的衝突清單，有湊數之嫌。",
+   "suggestion_zh": "保留為 no_conflict 時，說明這是檢查後排除的項目；或改放到苦行／自制相關概念，不留在本概念。"
+  },
+  {
+   "where": "conflicts[conf.mind.sensual_pleasure.aquinas-necessary-vs-renunciant-abstain]",
+   "severity": "minor",
+   "problem_zh": "資料自述「多數讀法下並不直接衝突」，且阿奎那針對維生所需，耆那教／印度教針對超出所需者，範圍不重疊，更接近 no_conflict；標 contextual 暗示有一個須靠範圍區分才化解的衝突，高估了它。另外，「必要」的界線各傳統不同這一句，沒有任何主張支持（resolution_zh 自己加的）。",
+   "suggestion_zh": "改為 no_conflict（alternative: contextual），並刪除或標明「語料未收」於「必要界線各傳統不同」。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "position 說理由是「聖人不受五色引誘；精神宜保內」，consequences 填 null。但 clm.hanfeizi.20.22.a 的 claimed_consequences 明載：欲望擾亂計慮、可欲之物使良民作姦、上弱君下傷民（社會政治後果）。這與 agreements[1] 把法家列為「理由是國政與百姓」自相矛盾。",
+   "suggestion_zh": "補上 consequences_zh（欲擾計慮、禍難生、上弱君下傷民），reasons_zh 也要加治國面向。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫「一般人、信徒」，但 quran.046.r02.i/j/k 是對「拒信者」的責備（在今世耗盡美好之物），riyad.056.p01 是「荒廢禮拜並追隨欲望」者；沒有任何主張是直接對信徒勸阻享樂。position 也沒說明 riyad.056.p01.a 譴責的是荒廢禮拜（對享樂的立場是連帶標記）。",
+   "suggestion_zh": "scope_zh 改為「文本多對拒信者或『荒廢禮拜且追隨欲望者』說，對象未明確限定」，並註明語料沒有對信徒節制享樂的主張。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "position 說「發誓不貪視好色、聽好音、嗅香、食美味、貪好觸」，但 clm.fanwang.minor36.a 原文每項都限於「以破戒之心」（終不以破戒之心視他好色…），且與受施主供養、與女人行淫等誓願並列，並非一般意義的不貪感官之樂。把它納入 agreements[0]「出家者要求捨離感官享樂」也過強。",
+   "suggestion_zh": "position 與 agreement 都應補「以破戒之心」的限定；agreement 的 claims 改用 youposai.22.p03.v 等更直接的主張，或標明這條是間接。"
+  },
+  {
+   "where": "comparison.differences[population]",
+   "severity": "minor",
+   "problem_zh": "「道家與錫克教面向一般人」：錫克教主張（sukhmani.*）在語料中多無 population 標記（多為自我勸勉「心啊」），不宜說面向一般人；positions[sikhism].scope_zh 同樣如此。",
+   "suggestion_zh": "改為「錫克教主張未標明對象（多為對自己心的勸勉）」。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺 strength（禁止／譴責／勸阻）與 exceptions 的差異；摘要說「方向相同、層次不同」，但各傳統譴責與勸阻的強度差、季節或身分例外（《禮記》冬至、布薩日）都沒進入 differences。另外 reasons 差異把邁蒙尼德（理由是健康）與基督教／伊斯蘭等並入「神與來世」一類，不精確。",
+   "suggestion_zh": "補一條 aspect=strength、一條 exceptions；reasons 中把猶太教分開寫成「來世（邁蒙尼德 teshuvah）」與「健康（deot）」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項重要的不能說：(1) 語料沒有伊斯蘭、猶太教、基督教（除阿奎那）的允許性主張，不能據此說這些傳統不允許享樂；(2) kāma、聲色、驕樂、佚遊、宴樂、奢華不是同一概念，「感官享樂（kāma）」作為 question_zh 把它們合併，需說明翻譯與概念粒度；(3) 不能說各傳統「勸阻」的理由相同；(4) 不能說儒家、道家、法家對統治者的勸告同源。",
+   "suggestion_zh": "補上述四項，並在 question_zh 或 notes_zh 說明概念範圍。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.18]",
+   "severity": "minor",
+   "problem_zh": "label 為「道家、法家」，但成員含孟子 4B.30.d（縱耳目之欲辱父母，孝的語境）與 6A.14.b（只講飲食者為人所賤，養小失大），並非傷性損生的理由。",
+   "suggestion_zh": "拆出孟子兩筆，放入君子謹慎群或另立「縱耳目之欲有損他人／本末」群，或標 variant 並加 note。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.12]",
+   "severity": "minor",
+   "problem_zh": "manu.12.030-038.d 是依三德（tamas、rajas、sattva）說欲、利、法的性質，不是人生三目標的優先排序；與 gautama.09.46.b、vidura.33.016 的「優先」並列為 core，混合了兩種不同的排序。",
+   "suggestion_zh": "標 variant 並加 note_zh：三德的特徵歸屬，非行為優先序。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.11]",
+   "severity": "minor",
+   "problem_zh": "xunzi.11.10.a（明君先治國，然後百樂得其中）被歸入「高層次之樂勝過感官享樂」，且為 core；荀子的意思是享樂應置於治國之後，並非高層之樂勝過感官之樂。此筆又同時列入 cluster 09。",
+   "suggestion_zh": "從 11 移除，或標 peripheral 並說明。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.03]",
+   "severity": "minor",
+   "problem_zh": "gita.09.20-22.a 說求天界享樂者福盡返回，是享樂的無常，不是「滋味少苦患多、如毒」的過患評價；known_issues 也說 discourage 是推讀。標 variant 仍過寬。",
+   "suggestion_zh": "改為 peripheral 並加 note，或移到 cluster 11（高層勝低層）。"
+  },
+  {
+   "where": "clusters[clu.mind.sensual_pleasure.19]",
+   "severity": "minor",
+   "problem_zh": "liji.06.065.c 與 liji.06.181.c 的 cond 是仲夏與冬至的時令，與 analects／xunzi 的一般性自我謹慎不同；cluster 內沒有標示這項條件差。",
+   "suggestion_zh": "兩筆標 variant 並在 note_zh 寫明時令條件。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「出家者層次要求最嚴」是評價性詞彙，且「最嚴」無統一量尺（上座部與耆那教語料量大，不能與其他傳統比嚴格程度）；另 claim 數量佔絕大多數也易被讀為立場代表性。",
+   "suggestion_zh": "改為「上座部與耆那教有針對出家者的明確禁止性主張」，刪去「最嚴」。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "internal_variation_zh 的「內部讀法不同」沒有內容；實際可指出的內部差異：阿奎那的允許與要求 vs 威斯敏斯特「不可有屬肉體的喜樂」（已有衝突記錄），應在此處交叉引用 conf.mind.sensual_pleasure.aquinas-vs-westminster-carnal-joys。",
+   "suggestion_zh": "把空話換成具體差異並引用該衝突。"
+  }
+ ]
+}

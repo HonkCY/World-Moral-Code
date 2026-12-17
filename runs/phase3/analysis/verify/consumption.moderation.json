@@ -1,0 +1,139 @@
+{
+ "concept": "consumption.moderation",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體引用的主張 id 都存在、每筆主張皆已歸群、conflicts 的主張也都屬本概念；但有幾個結構性問題。(1) 群01把出家專用規範與一般人規範全標 core 合併（major）。(2) 兩條 agreements（略少於飽、飲酒不至醉）把量、對象、嚴格度差異很大的主張併成同一規範，且 differences 未補回（major）。(3) 衝突方面：七筆中有三筆（高塔摩—薄伽梵歌、提摩太—耆那、上座部一座食）的張力是整理者設想，應改為 no_conflict 或移除；一筆 for_person_zh 替人下建議；漏記印度教住期差異與跨傳統減食下限差異。(4) 少數 position 的 scope／stances／理由與主張不符（東亞大乘、道家、印度教、猶太）。(5) cannot_claim 偏少且偏籠統，應補上出家眾規範不可外推、小語料傳統不能代表整體。",
+ "issues": [
+  {
+   "where": "clusters[clu.consumption.moderation.01]",
+   "severity": "major",
+   "problem_zh": "群01收77筆並全標 core，標籤為「通則」，但成員大多是出家眾專用（上座部 bhikkhus 24、monastics 6，耆那 monastics/renunciants 7）或學者／君子限定（猶太 scholars），與 all_people（古蘭經、阿奎那、巴利 all_people）混在一起。規範內容（對誰、多嚴）被抹平，違反「出家眾與在家眾是不同群」的規則。",
+   "suggestion_zh": "依對象拆成「出家／苦行者知量」「一般人（all_people／adherents）適量」「學者／君子特定人群」；對象與核心不同者標 variant 並在 note_zh 註明。"
+  },
+  {
+   "where": "clusters[clu.consumption.moderation.02]",
+   "severity": "minor",
+   "problem_zh": "群02「少食，不吃到飽」把三種不同要求並成一群：邁蒙尼德比吃飽少約四分之一、清淨道論少吃四五口，與《論語》君子「食無求飽」（志向導向的態度，非量的規定）、禮記共食不求飽。量化的少食與不以飽為追求不是同一規範。",
+   "suggestion_zh": "把「食無求飽」類（態度／共食禮）另立或標 variant，群內註明哪些有量的規定。"
+  },
+  {
+   "where": "clusters[clu.consumption.moderation.08]",
+   "severity": "minor",
+   "problem_zh": "群08把凶年減食、喪期減食、治理節用三種不同情境規範合為一群，條件與對象（居喪者、君主、一般人）不同。",
+   "suggestion_zh": "按情境拆分，或至少逐筆在 note_zh 註明條件（凶年／喪期／治理）。"
+  },
+  {
+   "where": "clusters[clu.consumption.moderation.06]",
+   "severity": "minor",
+   "problem_zh": "群06把苦行、贖罪、修行三種目的並列：高塔摩法經的重苦行（atikṛcchra）是贖罪程序，耆那減食是內外苦行，猶太項目性質不同。目的不同的規範被當同一規範。",
+   "suggestion_zh": "贖罪限食與修行減食分開；猶太成員應重新核對是否屬於這群。"
+  },
+  {
+   "where": "clusters[clu.consumption.moderation.12]",
+   "severity": "minor",
+   "problem_zh": "群12收63筆「部分相關」、polarity=mixed，約佔全部主張六分之一，其中有大量巴利 bhikkhus 主張。此群並未形成可比較的規範，實際上是待分類收容。",
+   "suggestion_zh": "逐筆確認是否可歸入其他群；留下的在 note_zh 說明為何與節制只部分相關，避免讀者把這群當作一個規範。"
+  },
+  {
+   "where": "comparison.agreements[0]（不吃到飽，略少於飽）",
+   "severity": "major",
+   "problem_zh": "把巴利（僅 bhikkhus：少吃四五口）、猶太（all_people：少約四分之一）、伊斯蘭（幾口足以挺直脊背；若非得多吃，三分之一食物）、印度教（Āpastamba：家主平日不吃到飽，齋戒另一時段可吃到飽）併為「略少於飽」。對象不同、量不同，伊斯蘭「幾口足夠」遠少於「略少於飽」，且三分之一食物／飲水／呼吸的說法本身容許接近填滿；印度教項帶有例外。另標 same_norm_different_reasons，但伊斯蘭、印度教這兩筆的主張並未寫出理由，理由差異無依據。",
+   "suggestion_zh": "改為 overlapping，並把各傳統的量與對象寫進 statement_zh；印度教項註明例外，伊斯蘭項註明不同量化；理由不同只就主張有寫出理由的傳統主張。"
+  },
+  {
+   "where": "comparison.agreements[1]（飲酒不可到醉亂）",
+   "severity": "major",
+   "problem_zh": "把《論語》「惟酒無量，不及亂」（君子、不設量）、多俾亞傳「不可飲酒至醉」（父對子）與邁蒙尼德「智者只喝足以潤濕腹中食物」（僅 scholars）併成「overlapping」。猶太這條要求遠比「不至醉」嚴格，且限學者；論語明說不設量。共同下限雖成立，但嚴格程度與對象的差異被掩蓋，且沒有在差異欄列出。",
+   "suggestion_zh": "保留「不至醉亂」為共同下限，另在 differences（strength／population）寫出猶太「僅潤濕食物」與論語「無量」；猶太項標明限學者。"
+  },
+  {
+   "where": "comparison.agreements[3]（食物取足維生即可）",
+   "severity": "minor",
+   "problem_zh": "納入韓非子 20.23：聖人衣食足即「不憂」、不知足為大禍，主要談知足心態，不是對食量的規範；斯多亞為 students 的身體所需，猶太為 scholars。把心態描述與量的規範並成同一規範，且對象不同。",
+   "suggestion_zh": "韓非項降為 overlapping 或移到相關群，註明其是知足的描述；各項標對象。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「極端減食只見於苦行語境，且被其他文本限制」：耆那極端減食被稱讚，限制來自阿奎那、薄伽梵歌、清淨道論等他傳統或他文本，並非耆那內部限制；句子易被讀成傳統內已有節制。另「沒有一方主張放縱」是以語料中沒有此類主張為據，不是各傳統已排除，措辭應限定在「所收主張中」。",
+   "suggestion_zh": "改寫為「所收主張中，極端減食見於耆那與印度教贖罪語境；佛教與基督教文本另有不得過度減食的說法」；加上「依所收主張」。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少明確的量化差異條目（四分之一、四五口、三分之一、八口／十六口／三十二口〔Āpastamba 依身分〕），只在 summary 提一句；也缺 exceptions／條件差異（Āpastamba 齋戒例外、凶年喪期減食）與「不至醉 vs 僅潤濕」的 strength 差異。reasons 差異條目遺漏伊斯蘭（真主不喜過度）、印度教（自制腹欲、瑜伽）。",
+   "suggestion_zh": "補 aspect=norm 的量化差異、exceptions 條目，並在 reasons 補上伊斯蘭、印度教。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫「在家弟子與修行者」，但引用的四分律主張（sifen-bhiksu.qifo.h、sifen-bhiksuni.qifo.h、pc148.a）對象是比丘／比丘尼；pc148.a 是已受請或已足食後再食的戒條，不是一般節制勸告。只有優婆塞戒經（youposai）項才是在家弟子。position_zh 把律典要求與在家勸告混成一句。",
+   "suggestion_zh": "分寫：律典（比丘／比丘尼「知止知足」、足食後再食之戒）與優婆塞戒經（在家弟子，食後修慚愧、減睡眠與飲食）；移除 pc148.a 或說明其與節制的關係。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "stances 只列 recommend，但所引道德經 53 章「厭飲食，財貨有餘…非道也」是譴責；position_zh 自己也寫「譴責」。reasons_zh「保養精神、無為」與 consequences_zh「飲食不節傷伐根本」在所列主張（原文與已查證的 zhuangzi 19.05.c、daodejing 05.e／12.e）中沒有明示理由或後果，疑似補充。另 05.e 是河上公注還是經文，應標明。",
+   "suggestion_zh": "stances 補 condemn；reasons／consequences 改為「語料未明」或補上能對應的主張；標明注與經的層次。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 以《薄伽梵歌》「飲食活動睡醒皆調適」為主要內容，但 claims 清單列的是 gita.04.28-32.a（以節食為祭祀的一種，不是食量規範），沒有列最能代表的 gita.06.16-19.a。另「法論有減食苦行（gautama）」：所引 gautama.26.14-25.d 是贖罪規程，不是一般苦行；internal_variation 沒寫出學生可吃到飽（gautama 02.40-51）、Āpastamba 家主不吃到飽、梵行學生不限量三者的差異。",
+   "suggestion_zh": "claims 換成 gita.06.16-19.a；把 gautama 限食註明為贖罪；internal_variation 補上依住期而異的食量規定。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫「統治者有時令」，與所列主張的對象不對應，來源不明。internal_variation 沒分出「all_people（邁蒙尼德 4.02、4.15）」與「僅學者（5.01、5.03）」兩層，而學者層更嚴（只吃足以維生、飲酒僅潤濕食物）。",
+   "suggestion_zh": "刪除或補上依據；internal_variation 寫出一般人與學者的兩層。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "scope 提到在家者可受持一坐食與一缽食，但 position_zh 和 claims 都未列在家主張（如 pli-vism.02.14.p02.g 在家兩支頭陀支、pli.an4.258.c 富裕家族飲食有度、pli.dn28.p03.o adherents 飲食知量）。讀者無法看出在家層次的內容；internal_variation 也未區分出家與在家。",
+   "suggestion_zh": "claims 加入最能代表在家層的 2–3 筆，position_zh 分出出家與在家兩層。"
+  },
+  {
+   "where": "conflicts[conf.consumption.moderation.wine-timothy-jain]",
+   "severity": "minor",
+   "problem_zh": "提摩太前書為單一受信者的醫療建議，耆那為出家者戒誓，兩者對象、問題都不同，並未爭同一件事；以 contextual 記錄為衝突偏重，語意上較接近 no_conflict（檢查過、不構成）。另所引耆那主張（acaranga.2.15.vow4.g）是「無繫者不應飲酒」，屬 consumption.alcohol，與節制關係較遠。",
+   "suggestion_zh": "改為 no_conflict，或說明為何仍視為張力；以耆那「不過量進食且不飲酒」整合說明。"
+  },
+  {
+   "where": "conflicts[conf.consumption.moderation.middle-way-gita-gautama]",
+   "severity": "minor",
+   "problem_zh": "薄伽梵歌說瑜伽不成於「全然不食」；高塔摩法經重苦行是限量而非全然不食，且為贖罪程序。兩者沒有要求／禁止同一件事，是否構成衝突只是整理者假設，不是文本中的張力。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，說明所謂張力僅在「日常修習是否可以大幅限食」的讀法上。"
+  },
+  {
+   "where": "conflicts[conf.consumption.moderation.one-meal-theravada]",
+   "severity": "minor",
+   "problem_zh": "把「一座食（注釋稱讚信者改行）」與「清淨道論的捨棄自我折磨」並置成上座部內部衝突，但清淨道論該段談的是食量（少四五口），未提一座食，也沒有說一座食是自我折磨；conditions_zh 自承語料沒有說明。這是由『沒有談到』推出的衝突，違反規則。另外 mn70 主張的對象是 adherents，清淨道論的是 bhikkhus，對象也不同。",
+   "suggestion_zh": "移除，或改為 no_conflict 並寫出對象與層次差異（頭陀支 vs 一般受用）。"
+  },
+  {
+   "where": "conflicts[conf.consumption.moderation.less-than-full-reasons]",
+   "severity": "minor",
+   "problem_zh": "description_zh 說「三者都說不填滿肚子」，但聖訓的三分之一食物、三分之一飲水、三分之一呼吸並未少於填滿，且三筆對象不同（巴利 bhikkhus、猶太 all_people、聖訓 all_people）。「理由是健康、修行、先知榜樣」中，邁蒙尼德 4.02.a 與聖訓主張本身沒有寫理由，是用別筆補的。for_person_zh「可同時遵行，並以最嚴者為準」是替人下建議，違反中性、不代人決定。",
+   "suggestion_zh": "description 註明各自對象與量；理由只引主張有寫的；for_person_zh 改為列出各量的差異，不建議以最嚴為準。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "可能漏記：(1) 印度教內部：Āpastamba 家主平日不吃到飽、梵行學生食量不限（2.09.i），高塔摩 02.40-51 學生吃至飽足而不貪，依住期而異（contextual／intra_tradition）。(2) 耆那稱讚極端減食（sutrakritanga、uttaradhyayana）與清淨道論「捨棄自我折磨」、阿奎那不可減到無法盡職，是跨傳統的減食下限差異，目前只配對耆那—阿奎那，缺巴利一邊。(3) 猶太「僅潤濕食物」與論語「無量」的強度差異。",
+   "suggestion_zh": "評估補入 (1) 與 (2) 為 contextual／interpretive；(3) 可放 differences。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只有三條，且第三條「語料未收的傳統內容不能由此推定」過於籠統。缺：(a) 不能說各傳統食量規定可換算或同一標準（雖第一條涵蓋，但沒指明出家與在家）；(b) 不能把出家眾規範當作該傳統對在家者的要求（上座部、耆那、四分律多為出家專用）；(c) 伊斯蘭5筆、道教1筆、斯多亞2筆、法家3筆的主張太少，不能代表整個傳統；(d) 上座部163筆不代表其立場更強（notes_zh 有提，卻不在 cannot_claim）；(e) 不能說所有傳統都以同一理由節制（理由差異）。第二條「多數只要求不至醉」中的「多數」是計數式說法，缺統計依據。",
+   "suggestion_zh": "補上 (b)(c)(d)(e)，將第三條改為具體語句，第二條改為「所收主張中，只有耆那與巴利出家眾主張明確不飲酒」。"
+  },
+  {
+   "where": "clusters[clu.consumption.moderation.04] / agreements",
+   "severity": "minor",
+   "problem_zh": "群04把「飲酒不至於醉」與猶太學者「僅潤濕食物」、耆那「不飲酒」同群，耆那禁酒（renunciants）不是「有節」。",
+   "suggestion_zh": "耆那不飲酒另立群，或標 peripheral 並註明。"
+  }
+ ]
+}

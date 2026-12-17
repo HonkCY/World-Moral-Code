@@ -1,0 +1,145 @@
+{
+ "concept": "death.attitude",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上謹慎、衝突多半標為 contextual/interpretive，也有 no_conflict 與 justification_only，沒有把方向相反直接標為 logical。主要問題有六項：(1) agreements[4]「臨終不執取」的證據（伊斯蘭懷善望、耆那忍苦）與陳述不符；(2) cannot_claim 第一條錯把「反對盼死」歸給基督宗教；(3) 漏列耆那內部「不應希望死亡」與「期望死亡」的字面張力（corpus 自己已標註）；(4) cluster 04 與 15 把不同規範（自己不求死／不勸人死／愛惜生命、貪戀生命／忘死／臨終帶執著／儒家對佛教的批評）混為一群；(5) how-to-attend-dying 本身承認「不一定互斥」卻標 contextual，屬以沒看到衝突硬湊；(6) 保羅對伊斯蘭、儒家對佛教的跨傳統對照漏列。次要問題包括 same_norm／節哀協議磨平了對象與強度差異、daodejing 80 與 xunzi 重死的讀法前後不一、若干群的成員與標籤不符（cluster 11、12、13、14、21）、伊斯蘭附條件祈求的例外未寫，以及 cannot_claim 缺少數項。已核對所有 365 筆主張皆被歸入至少一群，引用 id 皆存在。",
+ "issues": [
+  {
+   "where": "comparison.agreements[4] 臨終時不執取、不牽掛",
+   "severity": "major",
+   "problem_zh": "證據不支持此協議。clm.riyad.052.e 的內容是「應在對真主抱持美好期望的狀態中死去」（require），沒有說不執取或不牽掛；clm.acaranga.1.07.06.i 是讚揚儀式性死亡者說真話、忍受痛苦，也沒有講不執取。三個傳統實際只有上座部（an6.16 等）講捨下牽掛，kind 標為 overlapping 把「懷善望」與「不執取」混為一談。",
+   "suggestion_zh": "改寫為「臨終時有所準備的心態」，並分述上座部/耆那（離執著、平靜）與伊斯蘭（對真主懷善望）的不同內容；或把伊斯蘭移出此協議，另列為 complementary/不同面向，並寫出各自說了對方沒說的什麼。"
+  },
+  {
+   "where": "comparison.cannot_claim[0]",
+   "severity": "major",
+   "problem_zh": "寫「伊斯蘭、基督宗教、儒家也有看重生命與反對盼死的主張」，但基督宗教在語料中沒有反對盼死的主張（其 prohibit 只有 sirach.08.01 勿因他人死亡而喜；discourage 只有帖前 4:13 的悲傷方式）；相反，哥林多後書 5、腓立比書 1、啟示錄 14 還讚揚離世。反對盼死的是伊斯蘭（riyad.067、003），猶太傳統（job.36、avot.4.22）與耆那/印度教（不求死）。儒家也只有「愛其死以有待」，不是反對盼死。",
+   "suggestion_zh": "改為逐傳統寫：「伊斯蘭、猶太傳統（約伯記、阿沃特）有不盼死的主張；儒家有『愛其死以有待』；基督宗教所收主張反而多讚離世，不能說基督宗教反對盼死」。"
+  },
+  {
+   "where": "comparison.positions[jainism]；conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "漏列耆那內部的直接張力：clm.acaranga.1.07.08.c「不應希望死亡」，對上 clm.acaranga.1.03.02.e（longing for death，以盼望死亡的心過宗教生活）與 clm.acaranga.1.06.05.g（desires death as the dissolution of the body）。後兩筆的 known_issues 已標明與 1.7.8 字面有張力，但 position 只把耆那寫成「不貪生也不求死」，internal_variation 只談 1.7.8 與臨終斷食，未提這個譯文層級的對立；conflicts 也沒有 intra_tradition/translation_granularity 的條目。cluster 03 與 cluster 11 把 1.03.02.e 放在不同群也沒有說明。",
+   "suggestion_zh": "新增 conf.death.attitude.jain-longing-vs-not-wishing，型別為 translation_granularity 或 interpretive（alternative intra_tradition），引三筆原文；jainism position 的 internal_variation_zh 補上，並在 cannot_claim 加「不能說耆那一致反對期望死亡」。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.04]",
+   "severity": "major",
+   "problem_zh": "群內混了不同規範：(a) 自己不求死、不盼死（riyad.067、003.p03.h、dn23）；(b) 不向他人讚歎死亡（vin.bu.pj03，是對他人的勸死禁令，非自己愛惜生命）；(c) 重視生命以有所為（liji.41.003.e）；(d)《道德經》80「使民重死而不遠徙」，是治理下的描述，不是個人愛惜生命的規範（本檔衝突紀錄自己也這樣說）；(e) xunzi.04.04.c 小人之勇「輕死而暴」，講的是勇與暴，非珍重生命；(f) job.36 與 avot.4.22 是不要渴望黑夜／以為陰間是避難所。把這些放成同一群「珍重生命」讀者會以為都是同一條規範。",
+   "suggestion_zh": "拆為：「自己不盼死、不求死」（伊斯蘭、猶太、耆那/印度教移入 03 或另立）、「不勸人死／不讚歎死」（vin.bu.pj03 單獨或與 godhika 衝突相接）、「愛惜生命以有為」（liji、analects 11.22 胡氏）；daodejing.80.b 與 xunzi.04.04.c 改為 peripheral 或移出。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.15]",
+   "severity": "major",
+   "problem_zh": "群內混了至少四種不同規範：伊斯蘭 quran.002 批評貪戀長生、耆那 sutrakritanga.1.10.ae 與錫克 sukhmani.04.7 批評「忘記死亡而貪財/戀幻相」（是 memento mori 的反面）、上座部 dn17.p08 批評「帶著執著而死」與 an6.14 恐懼而死非善終（臨終狀態）、儒家 jinsilu.13.004 是對佛教動機的外部批評、約翰福音 12:25 是 recommend 而非 condemn（愛惜生命者失去生命，語意與永生相關）。標題「怖死而求私利」只貼合 jinsilu 一筆。",
+   "suggestion_zh": "拆成「貪戀生命」「忘死而貪求」「臨終帶執著或恐懼」各群；jinsilu.13.004 另註為『儒家對佛教的批評』，不要與佛教自己的主張同列；john.12.20-26.a 改為 peripheral 並說明 stance 差異。"
+  },
+  {
+   "where": "conflicts[conf.death.attitude.how-to-attend-dying]",
+   "severity": "major",
+   "problem_zh": "自己的 conditions_zh 與 resolution_zh 已寫「不一定互斥」「沒有直接對照」，也就是沒有找到衝突，卻標成 contextual。三筆處理的是不同面向（莊子請家屬退避以免驚擾變化；特倫托要理問答責備向病危者謊稱無危險；上座部 sn55.54 引導病者放下牽掛），且莊子是人物描寫、其他兩筆是規範，並沒有『相反的要求』。屬於以『沒看到衝突』硬湊的條目；可能的真張力（莊子『勿驚擾』對上座部『逐一詢問、勸捨牽掛』的介入程度）也沒被論證。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 寫 contextual），或刪除；若要保留張力，只留莊子 vs 上座部，並寫明比較的是『介入臨終者心念的程度』，同時說明莊子是敘事。"
+  },
+  {
+   "where": "comparison.agreements[2] 不貪生也不求死、等待時至",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm 過強。印度教 manu.06.045 與耆那 acaranga.1.07.08.c 都是出家者（renunciants）專用；上座部 dn23 注釋對象是沙門與婆羅門且重點是『不提前截斷壽命』；道家 zhuangzi.17.02.d 是對所有人的『不悅生、不禍死』，理由是終始不可固著，沒有『等待時至』的出離脈絡。對象、理由與強度都不同。",
+   "suggestion_zh": "改為 overlapping 或拆成『出家者不求死不貪生』（上座部、耆那、印度教）與『不悅生不禍死』（道家，另列於 cluster 01）；在 differences 的 population 項補上此說明。"
+  },
+  {
+   "where": "comparison.agreements[1] 對親人與師長之死不宜過度悲傷",
+   "severity": "minor",
+   "problem_zh": "把規範磨平了：帖前 4:13 只說『不要像沒有盼望的人那樣悲傷』（限定悲傷的方式，不是止悲）；dn16.p26 是『不要憂愁、不要悲泣』；莊子 18.02 是敘述自己止哭；斯多亞 enchiridion.11 是『說歸還而不說失去』。同時語料中儒家有『思哀』（xunzi.31.04）、伊斯蘭有忍耐求回賜，並非都要求減少哀傷。此外 zhuangzi.18.02.a 的對象是自己喪妻，並非『親人與師長』一般規範。",
+   "suggestion_zh": "statement 改為更精確的措辭（有的止悲、有的限定悲傷的方式），並在 differences[strength/norm] 補一條說明強度不同；把儒家『思哀』列為對比。"
+  },
+  {
+   "where": "comparison.positions[daojia] / agreements 與 cluster 04",
+   "severity": "minor",
+   "problem_zh": "position 寫『《道德經》要人看重死亡』，但 conflict valuing-life-vs-equalizing 的 conditions 明說 daodejing.80.b 是治理下民不遠遷的描述，未必是個人生死態度。同一檔對同一筆有兩種定位，position 與 cluster 04 採較強讀法。",
+   "suggestion_zh": "position 改為『《道德經》80 有「使民重死」一句，其含義（個人態度或治理描述）不明』，並從 cluster 04 core 降為 peripheral 或移出。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.12] 與 agreements[3]",
+   "severity": "minor",
+   "problem_zh": "xunzi.04.04.d 標為 core『寧死不辱、為信仰與道義而死』，但原文是『重死』＝不輕視死亡而堅持道義，不是願意為義赴死；同一筆在 cluster 04 反而是 peripheral『珍重生命』，兩處不一致。cluster 12 也混合了殉道（二、四瑪加伯）、辣齊斯自刺、勇德（阿奎那）、被迫害、孟子的虞人，以及 sn4.23.a/b 瞿低迦（peripheral，但非為信仰道義而死）。",
+   "suggestion_zh": "xunzi.04.04.d 改為 variant 並註明『重死＝不輕死，同時守義』；將辣齊斯自刺另列為單獨一群或標示 variant；sn4.23.a/b 移出 cluster 12（已在 cluster 11 與衝突紀錄處理）。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.14] 與 [clu.death.attitude.21]",
+   "severity": "minor",
+   "problem_zh": "cluster 14（死勝於生）包含 manu.06.078-082.a（只是描述遁世者像樹離河岸、鳥離樹，沒有說死比生好），也混合：因苦難而死勝於生（西拉、傳道書 4）、與主同在更好（保羅）、在主裡死去者有福、莊子髑髏。cluster 21 把 philippians.01.15-26.d 標 core『活著勝過死亡』，但該筆是『離世好得多，但為你們留世更必要』，不是活勝於死。",
+   "suggestion_zh": "manu.06.078 移出 cluster 14 或標 peripheral；cluster 14 依比較基準拆分；philippians.01.15-26.d 在 cluster 21 改 variant。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.11] 與 [clu.death.attitude.03]",
+   "severity": "minor",
+   "problem_zh": "cluster 11『臨終斷食、等待命終』含 sn4.23.a（瞿低迦持刀）與 manu.06.078（描述離身），兩者都不是斷食；把上座部持刀事例與耆那斷食放同一群，易被讀成等同，而 conf.theravada-vs-jain-fasting 自己又說不能這樣比較。cluster 03 把出家者專用的耆那/印度教/上座部偈與道家『不悅生不禍死』（all_people）合為一群，對象不同。",
+   "suggestion_zh": "sn4.23.a 與 manu.06.078 改 peripheral 並在 note_zh 說明與斷食的差別；cluster 03 對道家成員標 variant 並註明對象與理由不同。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.10] 與 [clu.death.attitude.13]",
+   "severity": "minor",
+   "problem_zh": "cluster 10『好好地死』混合儒家『得正而斃、無愧於天親』、伊斯蘭臨終祈禱與善望、耆那學死法、莊子善生善死，各自內容差異大。cluster 13 把 mozi.44.05.a（生死利益相同時無所偏擇，是中性選擇比較，不是置生死於度外）與 manu.09.313（君王傳位後赴戰而終，更像人生階段性的離世規範）列為 core。",
+   "suggestion_zh": "cluster 13 的 mozi 改 peripheral；manu.09.313 標 variant；cluster 10 按『無愧／善望／學習死法』分子群或在 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.death.attitude.01]",
+   "severity": "minor",
+   "problem_zh": "含多筆與死亡關係不大的 peripheral 成員：enchiridion.02.a、05.a、14.a（可控／不可控一般原則；14.a 才直接涉及親友之死）、vidura.36.042（得失不喜不悲）、chrys-mt.h079（世上損失）。斯多亞的 4 筆因此被算進『安於自身死生』，與其 position 只寫『每日把死亡放眼前』也不一致。",
+   "suggestion_zh": "將與死亡無直接關係的成員移出或標明為『類比』；或只留 enchiridion.53.b、21.a 類直接談死亡的主張。"
+  },
+  {
+   "where": "conflicts[conf.death.attitude.razis-vs-no-seeking-death]",
+   "severity": "minor",
+   "problem_zh": "把二瑪加伯敘事者對辣齊斯自刺的描述（rank，敘述性）與伊斯蘭聖訓、耆那經典（規範）放在一起，並自承『語料沒有一方直接評論另一方』；耆那一筆與辣齊斯情境並無實質關聯。型別 contextual 不如 interpretive 或 no_conflict；evidence side 把兩個不同傳統都標 b，也混淆。",
+   "suggestion_zh": "降為 no_conflict 或 interpretive，只保留辣齊斯與伊斯蘭一組；耆那移出；evidence 的 side 分開標示。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "漏列跨傳統真正的對比：保羅『離世與基督同住更好』（2cor.05.06、phil.01.15-26.d，praise）對上伊斯蘭『不要盼死、因苦也不可』（riyad.067.a、003.p03.h，prohibit）。兩邊在『可否偏好死亡』上有明確的相反方向，但條件不同（保羅是信仰盼望，聖訓針對困苦），該標 contextual 並寫出聖訓允許附條件的祈求（『若死亡對我更好就使我死去』）。目前只有 razis 條目與耆那組合。另外 jinsilu.13.004（儒家批評佛教以怖死求利為出發點）對上上座部 cluster 02（離貪者臨終不懼）也是跨傳統的 interpretive 對照，未列。",
+   "suggestion_zh": "新增 paul vs islam（contextual）；jinsilu.13.004 與上座部的對照作 interpretive 或 justification_only，並註明該批評是儒家對（中國）佛教的外部描述，不能當作上座部立場。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "『不要盼死或求死』沒有寫出原文中的例外：聖訓允許附條件的祈求（『若死亡對我更好，求你使我死去』），這影響與保羅、耆那、莊子等的比較。strength 也被寫成『禁止語氣但強度未明』，實際 claim 為 prohibit 且有明確句式。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 補上附條件祈求的許可，並在 differences[exceptions] 新增一項。"
+  },
+  {
+   "where": "comparison.positions[christianity] / summary_zh",
+   "severity": "minor",
+   "problem_zh": "Christianity 的主張大量來自次經（西拉書、瑪加伯、以斯拉二書），而位置寫成一般基督宗教立場；summary 說『基督宗教與傳道書同時有死勝於生與生勝於死』，但基督宗教的『生勝於死』只有以斯拉二書『末世存留者比死者有福』，條件是末世危險，不是一般比較。position 也沒標明這些書卷在各教派的地位。",
+   "suggestion_zh": "在 position_zh 註明主要依據是新約與次經（天主教/東正教正典或次正典），並把 2 Esdras 的『存留者勝於死者』標為特定末世脈絡。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "『君王贈財傳位後可赴戰而終』：manu.09.313 的 stance 為 require（應），position 改寫為『可』，弱化了規範強度；同時 summary 與 conflicts 又把它當作對『不求死』的對照。",
+   "suggestion_zh": "改為『應在贈財傳位後於戰場求取終結（原文為規範語氣）』，並說明這是對君王的規範，並非追求死亡的一般規則。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『最集中的共通點是常念死亡與節哀』是依主張筆數得出的印象，上座部 161 筆（常高度重複），對照其他傳統只有 1–8 筆；notes_zh 雖提醒，summary 本身仍以頻率代替共通程度。另外『道家說死生為一，不分好惡』與『儒家愛其死』被說成『最大的分歧』，卻未提及兩者是否都談到同一問題（見 conflict valuing-life 的 interpretive 判斷）。",
+   "suggestion_zh": "在 summary 補一句『此處的集中度反映語料收錄密度，不代表傳統間的共通程度』，並把『最大分歧』改為『依讀法而定』。"
+  },
+  {
+   "where": "comparison.cannot_claim（缺漏）",
+   "severity": "minor",
+   "problem_zh": "缺少幾項應有的限制：不能說上座部反對耆那式斷食（語料未談，conflict 已提但 cannot_claim 未列）；不能說伊斯蘭完全禁止任何對死亡的偏好（有附條件祈求）；不能說各傳統的『念死』是同一種修習（上座部 maraṇasati 是系統修習，其他多為一般勸語）；不能說錫克教、墨家、道教有穩定立場（各僅 1–2 筆）。",
+   "suggestion_zh": "在 cannot_claim 補上述四項。"
+  },
+  {
+   "where": "conflicts[conf.death.attitude.confucian-learn-or-preserve]",
+   "severity": "minor",
+   "problem_zh": "同一傳統兩筆處理不同面向（『聞道夕死可矣』是價值比較，『愛其死以有待』是日常對待），自己的 conditions 已寫『不同面向』，更接近 no_conflict 而非 contextual；且 analects.04.08.a 並不是『不顧死』的規範，而是 hypothetical 的價值排序。conf.valuing-life-vs-equalizing 又引入 liji.41.003.e 與 daodejing.80.b，與此條重疊。",
+   "suggestion_zh": "型別改為 no_conflict（alternative: intra_tradition）；question_zh 改為不預設『不顧死』；與 valuing-life-vs-equalizing 合併或明確區分。"
+  },
+  {
+   "where": "conflicts[conf.death.attitude.valuing-life-vs-equalizing]",
+   "severity": "minor",
+   "problem_zh": "以《道德經》80『使民重死』作為與《莊子》『不悅生惡死』對立的一方，但本條 conditions 自己承認這句可能只是治理描述；實際可比較的是 liji.41.003.e（愛惜其死以有為）與莊子，而兩者回答的問題不同（實踐上如何對待生命 vs 情感上是否分別好惡）。",
+   "suggestion_zh": "把 daodejing.80.b 移出主證據並註明不確定，標題改為『愛其死以有待 與 不悅生惡死』，型別維持 interpretive，並指出兩者在層面上可能不相衝。"
+  }
+ ]
+}
