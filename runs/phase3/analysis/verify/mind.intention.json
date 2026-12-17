@@ -1,0 +1,97 @@
+{
+ "concept": "mind.intention",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整（747 筆皆已歸群、引用的主張 id 均存在、沒有使用 complementary），中性用語大致合格，也主動區分了層次與限定。主要問題兩項：(1) unintended-harm 衝突誤讀耆那教 sutrakritanga.2.04.p02.a（有意利用生命、對象不特定，被當成無傷害意向），型別與前提皆不成立；(2) 戰爭正當意圖的 agreement 把巴利『戰士懷殺害心遭惡果』當成與正義戰爭、主道戰的同一規範，並將對應衝突標為 settled。其餘為次要：agreements 的『惡念本身受禁』混入方法性主張與只有一筆的墨家；deliberate-aim-private、lying-good-intent、judge-intent 等衝突是人為建構或接近 no_conflict，且部分證據引文不支持描述；伊斯蘭『自己放下』的限定是語料以外的補充；cluster 03、04、14 混入規範不同的成員；漏記阿奎那與王守仁『激情中性』的跨傳統一致。",
+ "issues": [
+  {
+   "where": "conflicts[conf.mind.intention.unintended-harm]",
+   "severity": "major",
+   "problem_zh": "把耆那教 clm.sutrakritanga.2.04.p02.a 當成「行為者沒有任何傷害意向」的對照是誤讀。該主張說的是為滿足自己需要而利用某類生命、只是意圖未指向特定個體（His intention is not … this or that particular earth-body），仍屬未約束；那是有意利用生命，並非無意或不知情。conditions_zh 寫「在行為者沒有任何傷害意向的情形下結論相反」不符主張。巴利注釋（以為是草堆而點火）才是真正的無意案例，二者並未在同一問題上給出相反答案，標為 interpretive 並列 logical 為備選過強。伊斯蘭（無意誓言）與阿奎那（軟弱犯罪）依說明書本身也不是同一情境，卻列為 claims。sutrakritanga.2.02.p01.l（因看錯而犯罪）只是罪行清單的一項，不足以支持。",
+   "suggestion_zh": "改為 no_conflict 或 translation_granularity/contextual：說明耆那文本談的是「對象不特定的有意利用」，與巴利「無意點火」不在同一情境；刪去伊斯蘭、阿奎那兩筆（或另立 no_conflict 說明），並更正 conditions_zh。"
+  },
+  {
+   "where": "comparison.agreements[4]（戰爭須有正當意圖，christianity/islam/theravada）",
+   "severity": "major",
+   "problem_zh": "把巴利 clm.pli.sn42.3.a 納入 same_norm_different_reasons 並不恰當。該主張是說戰士奮戰時心中持有「願這些眾生被殺……」的不善心，會遭惡果（condemn 惡意），並非要求戰爭必須有正當意圖或判斷戰爭是否正當；阿奎那是正義戰爭的條件，伊斯蘭是「為真主之言」才算在主道上。三者規範不同（禁止戰時惡意 vs 戰爭正當性條件 vs 何種動機算在主道上），聲明式「戰爭或行事須有正當的意圖」把差異抹平。對應衝突 conf.mind.intention.war-intention-same-norm 標 settled 亦同樣過滿。",
+   "suggestion_zh": "縮小為「基督教與伊斯蘭都以動機評斷參戰的正當性；巴利一筆只說明戰時懷殺害之心的後果」，kind 改 overlapping；衝突項狀態改 provisional 並在 description 註明巴利為不同規範。"
+  },
+  {
+   "where": "comparison.agreements[0]（惡念本身受禁，7 個傳統）",
+   "severity": "minor",
+   "problem_zh": "納入的主張性質不一：巴利 clm.pli.mn20.p01.a 是「惡尋生起時轉念善相」的修習方法（recommend），不是對惡念的禁止；墨家只有一筆「君子心不存殺傷之念」，卻與基督教「欲念」、猶太「貪求」並列為同一規範；聲明未區分「持續或培養的意欲」與「一閃而過的念頭」，而此區別正是 conf.unexecuted-evil-thought 與 conf.passion 所強調的。kind 標 same_norm_different_reasons，但此項沒有分別列出各傳統的理由。",
+   "suggestion_zh": "改用較精確的主張（如巴利 mn41 的條件、mn19），並補一句「各傳統所禁的是欲念、害念、貪求等不同對象，且程度（念頭／持續意欲）不同」；或將 kind 降為 overlapping；墨家加註僅一筆。"
+  },
+  {
+   "where": "conflicts[conf.mind.intention.deliberate-aim-private]",
+   "severity": "minor",
+   "problem_zh": "證據引文 clm.chuanxilu.1.058.a 的 quote 只有「喜、怒、哀、樂本體自是中和的」，並不支持描述中「自己才加上一點意思便是私」；真正講刻意為公即私的 clm.jinsilu.10.048.a 雖有，但與《邁蒙尼德》「一切作為導向認識上帝」、了凡「一心為善」是不同問題（行事時的著意 vs 整體生活方向），description 自己也承認。把墨子「肯定兼愛意向」也放入此衝突更無對立。此衝突接近人為建構。",
+   "suggestion_zh": "拆成「儒家內部：立志 vs 不著意」，其餘改為 no_conflict／不同層次的記錄；換用能直接支持的儒家引文；移除墨子。"
+  },
+  {
+   "where": "conflicts[conf.mind.intention.lying-good-intent]",
+   "severity": "minor",
+   "problem_zh": "只有基督教一個傳統，而且描述自承「三處並不直接衝突」，屈梭多模該段談的是施捨而非說謊；實為整理者自己造出的詮釋張力，並非語料裡兩個主張的對立。與 intra_tradition 類型也不一致（type 寫 interpretive，intra_tradition 只放備選）。",
+   "suggestion_zh": "改為 no_conflict（意圖得賞 vs 行為本身不因此免責，並不矛盾）或併入 cannot_claim；若保留，type 應為 intra_tradition 並註明來源不是同一議題。"
+  },
+  {
+   "where": "conflicts[conf.mind.intention.unexecuted-evil-thought]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 寫伊斯蘭文本「多由傳述語境讀作自己放下」，這句補充不在所引主張 clm.riyad.001.p02.h 與 clm.nawawi40.37.b 裡（兩筆都沒有條件欄），屬用一般知識補出語料沒有的限定，違反規範第 1 條。另外，耆那教（clm.sutrakritanga.2.04.p01.b 持續殺意為惡、「僅憑心念可成罪」）、印度教（manu 意業招果）與律藏 clm.pli.vin.bu.pj02.analysis-p04.b（只生起盜心，不犯；以盜心觸物犯突吉羅）等都是「未行之念」的直接資料，卻未納入該衝突的 claims／systems，反而放在 comparison.differences 裡出現而衝突項沒有。",
+   "suggestion_zh": "刪去或標明「語料未收該限定」；把耆那、印度教與巴利律 pj02 的「只起盜心不犯」納入 claims，使四傳統之外的立場可見。"
+  },
+  {
+   "where": "conflicts[conf.mind.intention.vinaya-act-vs-sutta-mind] / [judge-intent-confucian-vs-vinaya]",
+   "severity": "minor",
+   "problem_zh": "claims 列了 clm.pli.vin.bu.pj02.analysis-p04.b，但 evidence 沒有任何一筆引它；evidence 第三筆只引 kkh 注釋清單的一長串戒名（引文看不出「無心念亦犯」）。judge-intent 衝突把儒家「品評人要看用意」與巴利僧團違犯認定放在一起，兩者回答的是不同問題（人品評價 vs 戒條成立要件），description 也承認；實質上近似 no_conflict，用 contextual 類型並以『衝突』呈現可能誤導。",
+   "suggestion_zh": "補上 pj02 的逐字 quote 與 kkh 的 acittakāni…vināpi cittena āpajjitabbattā 句；judge-intent 改 no_conflict 或與 vinaya-act-vs-sutta-mind 合併。"
+  },
+  {
+   "where": "conflicts（缺漏）：激情中性的一致",
+   "severity": "minor",
+   "problem_zh": "conf.mind.intention.passion-neutral-vs-condemned 的 side a 是阿奎那（激情本身無功過）與王守仁（七情不分善惡），兩者其實是一項「異傳統同向」的對應，但 agreements 完全沒記下這一點，只把它放在衝突裡；同時 Hindu《瑜伽經》「觀想惡念苦報而不投心其中」與巴利「轉念」、儒家「知而遏之」的同向（cluster 06）也沒進 agreements。",
+   "suggestion_zh": "在 agreements 補一項：阿奎那與王守仁都把未經加工的情感本身視為無善惡，並說明二者所依的理由不同（理性規整 vs 良知之用）；補 cluster 06 對應的跨傳統一致。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] 與 conflicts[mahayana-no-mind-offence]",
+   "severity": "minor",
+   "problem_zh": "position 把「心是善惡戒的根本」與「比丘犯只有身犯口犯，沒有心犯」說成『另一處』，但兩者來自同一筆 clm.youposai.24.p05.a（原文：因根本故，說諸比丘犯有二種……無心犯也）。把它描述為同一經內兩處的張力時，a 側證據其實本身就含「因心為根本所以無心犯」的推論，並非與 23.p01.h 直接衝突。又，clm.sifen-bhiksuni.pc108.a（四分比丘尼戒，作意阻止分衣即犯波逸提）出現在 claims 列表卻未在 position 或衝突中交代，它恰好是『意圖構成犯緣』的資料，與『無心犯』的說法關係未被分析。",
+   "suggestion_zh": "說明兩句出自同一主張，改寫為『同經對戒的違犯（犯）與污戒（污）採不同層次』；在 position 或衝突加入四分律 pc108 並分析其與「無心犯」的關係。"
+  },
+  {
+   "where": "comparison.positions[judaism] / clusters[clu.mind.intention.04]",
+   "severity": "minor",
+   "problem_zh": "clm.genesis.08.15-22.b（人心的意念從年少就是惡的）是上帝對人性的描述（含「或：雖然」的譯文歧異），被列為「惡念受譴責」並當成 condemn；cluster 04（共 218 筆，123 筆為 variant）更把性質不同的主張混入同一群：阿奎那軟弱犯罪較輕（rank）、不可主要為掠奪而戰、貪食是失序欲望、《詩》「思無邪」（praise）、聖人不貴前知、葉采：利仁是擇善固執、猶太『譴責流無辜者的血／離神叛逆遭毀滅』、Mahayana『作業具足與不具足條件』。群標籤「惡念本身是過惡」不適用這些。",
+   "suggestion_zh": "cluster 04 拆為：禁止欲念／害念（核心）、譴責圖謀（謀惡計）、人性論性描述（genesis、「心中所想盡是惡」）、私欲與習性（儒），並把不相關者移到 peripheral 或對應群；genesis 在 position 中標為對人性的陳述。"
+  },
+  {
+   "where": "clusters[clu.mind.intention.14]",
+   "severity": "minor",
+   "problem_zh": "群標籤是「內心顯隱為神所知，須向神交代」，但成員包含：伊斯蘭「等待期可暗示求婚」（permit）、「避免許多猜疑」、猶太「不可私下咒罵權貴」「保養身體是為了能認識上帝」、儒家「格物是去心之不正」、基督教「須全心善待鄰人」、「受災仍不回轉求主」，與神知曉內心這一規範沒有直接關係。",
+   "suggestion_zh": "把這些移出（可入 cluster 10、15 或另立「以神為目的」群），保持群內規範單一。"
+  },
+  {
+   "where": "clusters[clu.mind.intention.03]",
+   "severity": "minor",
+   "problem_zh": "群的規範是「念頭算不算罪」這個問題，而非一個立場，成員立場相反（伊斯蘭 recommend『不實行作惡的意念』、記為一善 vs 基督教、功過格、耆那 condemn）。polarity 欄位缺。核心 61 筆全屬 core，沒有 variant 區分「閃現念頭」與「持續意欲」，這是此概念最重要的區別。",
+   "suggestion_zh": "拆為「欲念本身受禁」（基督教、猶太、印度教、耆那）、「未行之念記錄／不記過」（伊斯蘭）、「念頭達程度才成業道」（巴利注釋），或加 variant note 並設 polarity=mixed。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary 說「11 個傳統裡有 10 個把心念或意圖納入評價」，但道家（daojia）只有一筆『肯定墨翟、禽滑釐之意』，說它『把心念納入道德評價』並不成立，且該句出自《天下》批評墨家的語境，主張缺上下文；總結又說「儒家同時主張誠意與不著意」，與 conflicts 裡把它列為傳統內張力的分析不夠一致。",
+   "suggestion_zh": "改為「10 個傳統有主張，其中道家僅一筆，不能視為立場」；並在 positions[daojia] 註明該主張出自對他派的評論語境。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "『違反愛德的謊言為死罪』省略主張原文的限定：『並非一切謊言都是死罪』，且有玩笑性、助益性謊言不構成死罪的例外（clm.aquinas-st.2-2.q110.a04.a）。與 lying-good-intent 衝突搭配時會被讀成基督教一般認定謊言必為死罪。",
+   "suggestion_zh": "改為『依內容、所圖之惡與附帶傷害，違反愛德的謊言可構成死罪；並非一切謊言』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺少幾項：①不能說各傳統所指「惡念」是同一層次（欲念、害念、持續意欲、人性之惡）；②不能說巴利占過半的筆數等於巴利最重視心念（已在 summary 提到，但未列入 cannot_claim）；③不能說伊斯蘭『未行不記惡』是因為『意圖不重要』（該傳統同時主張意圖決定行為歸屬）；④不能說律藏不看心念（pj02 例外欄說只起盜心不犯、卻另有突吉羅）；⑤語料未收的耆那與印度教在『未行之念』上的細分。第一項只否定『所有傳統都視惡念為罪』，沒有處理『念頭不等於持續意欲』。",
+   "suggestion_zh": "補上上述幾項，並加註『語料未收』的部分。"
+  }
+ ]
+}

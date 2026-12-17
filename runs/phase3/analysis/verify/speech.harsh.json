@@ -1,0 +1,109 @@
+{
+ "concept": "speech.harsh",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上衝突多半被正確判為情境或層次差異，沒有明顯的 logical 誤判；沒有抓到編造的主張 id。主要問題：(1) 儒家位置與『辱罵父母』協議把 liji 兩條無關父母辱罵的主張當證據，屬於誤述；(2)『勸誡溫和』被標為 same_norm，卻隱去猶太例外與各方適用對象的差異；(3) 猶太位置漏掉 mt-deot 6.08 的公開斥罵／咒詛例外，也漏了對應的猶太內部衝突；(4) 06 號群與 01 號群把不同規範（對出家者 vs 對弟兄／信士、禁止 vs 排序）混在一起，且分群自述為關鍵詞初步歸入、未經逐筆核對；(5) 少量語料傳統（法家、墨家、儒家）的理由欄有補寫成分；(6) cannot_claim 偏少。",
+ "issues": [
+  {
+   "where": "comparison.positions[confucianism] / agreements[辱罵或咒罵父母是重過]",
+   "severity": "major",
+   "problem_zh": "儒家位置寫「對父母有疾也不至於罵詈」，並把 clm.liji.24.037.c 列為「辱罵或咒罵父母是重過」的儒家證據。但 clm.liji.24.037.c 的內容是「每出一言不忘父母，所以惡言不出於口」（對象是一般言語，並非辱罵父母），clm.liji.01.032.h 是「父母患病時，發怒不至於罵人（詈）」，罵的對象並未指明是父母，且不是重過。兩者都不是『辱罵父母為重過』的主張，與猶太（處死）、伊斯蘭（大罪）的主張不是同一種規範。",
+   "suggestion_zh": "從該協議的儒家 systems 與 claims 中移除 liji.24.037.c，或把儒家改寫為『以念親為理由約束自己的口出惡言』；位置文字改為「父母患病時，子女怒中不至罵人（liji.01.032.h）」，不要寫成對父母不罵詈。該協議 kind 保持 overlapping 時要明講儒家只是鄰近。"
+  },
+  {
+   "where": "comparison.agreements[勸誡或指正他人時應溫和]",
+   "severity": "major",
+   "problem_zh": "標為 same_norm 但各方的範圍與強度不同：上座部 vin.kd19.05 只是比丘在僧團『舉罪』程序前立定用柔和語；耆那 sutrakritanga 1.14 是出家師對學生；基督教 1 Tim 5:1-2 是對各年齡者的勸勉方式；猶太 mt-deot 6.08 只說『起初』不可嚴厲，且同一主張列有例外：對神的事私下勸誡不回轉者，可公開斥罵、貶辱與咒詛。把四者寫成相同規範，隱去了猶太的例外與各傳統的適用對象差異。",
+   "suggestion_zh": "kind 改為 overlapping，並在 statement 中註明：上座部與耆那限於出家眾程序／師生，猶太為『起初』且有公開斥責的例外。或另立 difference（aspect: exceptions/population）。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "猶太位置寫『勸誡不可使人蒙羞』，卻沒有納入 clm.mt-deot.6.08.b 自帶的例外（對神之事，私下勸誡仍不回轉者，可公開羞辱、當面斥罵、咒詛，如先知所行）。位置也沒提到 neg316 等不可咒詛領袖與此例外的張力。讀者會以為猶太在此一律禁止嚴厲羞辱。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 加上這項例外；cannot_claim 加『不能說猶太傳統一律禁止公開斥責或咒詛他人』。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "漏記猶太傳統內部衝突：mt-deot 6.08 的例外允許對不悔改者公開咒詛、辱罵，與 neg251.a（不得以羞愧難堪的話傷害彼此）及 Lev 19 一類禁令同在一個傳統。目前只在 harsh-rebuke-compassion 內以一句帶過，且該衝突把它與上座部配對。",
+   "suggestion_zh": "新增 intra_tradition（可能 contextual）衝突：mt-deot.6.08.b 的例外 vs neg251.a / neg316.a，並說明對象（神的事、不悔改者）是否使其不構成衝突。"
+  },
+  {
+   "where": "conflicts[conf.speech.harsh.harsh-rebuke-compassion]",
+   "severity": "minor",
+   "problem_zh": "把上座部《彌蘭王問經》（講如來，exempt 立場）、MN139（比丘）與猶太 mt-deot（所有 adherents）放成一組 contextual 衝突，但對象各異（佛陀本人、比丘、一般信眾），三方並無同一問題上的相反要求；較像『各傳統對嚴厲話的條件』的比較，不是衝突。標題『嚴厲斥責的容許條件』也預設了三者都在回答同一問題。",
+   "suggestion_zh": "改為 no_conflict 或 justification_only，或把如來的例外與 MN139 分開（佛陀的話 vs 比丘守則），避免把世尊個案當成對一般人的容許。"
+  },
+  {
+   "where": "conflicts[conf.speech.harsh.true-but-hurtful]",
+   "severity": "minor",
+   "problem_zh": "把耆那 acaranga 2.04.01.e（出家眾不得說粗厲刺人的話，不論真假）、巴利注 sn35.132.a（稱禿頭為禿頭可以）與 MN139 配成 interpretive，但 sn35.132.a 談的是以如實稱呼是否構成輕蔑，與『真話是否可以刺人』不是同一問題；耆那條文的條件是『有罪、可責、粗厲刺人』，並非『真話一律不可說』。description 的『不論真假』易被讀成禁說真話。",
+   "suggestion_zh": "改為 no_conflict 或 contextual；description 改寫為『若話語粗厲刺人，真假都不可用』；sn35.132.a 另列為關於稱呼的對照。"
+  },
+  {
+   "where": "conflicts[conf.speech.harsh.intent-vs-form-theravada]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 含 translation_granularity，但沒有任何譯文或切分造成的假衝突證據。另外漏掉同一傳統內關於意向的第三筆：an1.209-218.p09.b（聖者用語粗厲但意向不粗暴仍清淨，stance 為 exempt），它是『意向 vs 形式』最直接的證據，卻未被任何衝突或差異引用。",
+   "suggestion_zh": "移除 translation_granularity；把 an1.209-218.p09.b 加入此衝突的 claims 與 evidence，並在 Theravada 位置的 internal_variation_zh 提及。"
+  },
+  {
+   "where": "conflicts[conf.speech.harsh.jest-aquinas-vinaya]",
+   "severity": "minor",
+   "problem_zh": "與 intent-vs-form-theravada 重複使用 kkh.pc02.c；resolution 自己說『不構成直接衝突』，類型標 contextual 還行，但 alternative_types=interpretive 沒有依據。阿奎那 q072.a02.c 的 stance 在庫中標為 condemn，實際主張卻是『無傷害的戲謔可無罪』，兩者的標記方向需要說明。",
+   "suggestion_zh": "alternative_types 清空；status 維持 provisional，並在 description 註明該主張的 stance 標記與內容不一致。"
+  },
+  {
+   "where": "clusters[clu.speech.harsh.06]",
+   "severity": "major",
+   "problem_zh": "標籤為『不得辱罵沙門、比丘、持戒者與佛及其弟子』，但成員中含基督教 matthew.05.21-26.c（對弟兄說 Raca 擔罪責）、wisdom.05.01-14.a（嘲笑義人）、psalms.031.14-24.a，以及伊斯蘭 riyad.264.e（信士不出惡言）、riyad.264.h（詛咒信士如殺他）等，皆為對一般弟兄／信士，不是對出家者或聖者；另含婆羅門相關的 Manu/Gautama 條文，也是不同對象。群內因此混入不同規範，跨傳統的『同群』被誇大。",
+   "suggestion_zh": "拆分：『辱罵出家修行者與聖者』（上座部、耆那、東亞大乘）、『辱罵婆羅門／有德者與其罰則』（印度教法典）、『辱罵弟兄／信士／義人』（基督教、伊斯蘭）；或把基督教與伊斯蘭條目改為 cluster 01，並以 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.speech.harsh.01]",
+   "severity": "major",
+   "problem_zh": "核心群『不得惡口：一般禁止』成員達 150 筆以上並全標 core，包含阿奎那的排序主張（q073.a03.c 辱罵重於毀謗、q074.a02.a 離間比辱罵更重、q075.a02.d 嘲弄比辱罵輕、q075.a02.a）等 stance 為 rank 的條文，它們是比較罪責輕重，並非要求內容『禁止辱罵』。也混入以惡報惡、對神、對父母、對窮人等應屬其他群的條目。此群成為包山包海的總類。",
+   "suggestion_zh": "把 rank 類主張移到另一群（如『惡口與其他言語罪的輕重排序』），或標為 variant／peripheral；一般禁止群只收直接禁止或譴責的條文。"
+  },
+  {
+   "where": "clusters[clu.speech.harsh.16]",
+   "severity": "minor",
+   "problem_zh": "『例外與寬容情形』混合不同性質：猶太 2 Sam 16（大衛不干預示每咒罵，是被咒罵者的容忍，不是准許咒罵）、了凡（利人時毆詈為善）、伊斯蘭警戒亡者與識別綽號、阿奎那戲謔無罪（庫中標 condemn）。polarity 標 mixed，但這些的規範內容各不相同。",
+   "suggestion_zh": "拆為『被辱者容忍』、『為對方好／警戒而說』、『無傷害戲謔或如實稱呼』三群，或在每個成員 note_zh 寫明與核心的差別。"
+  },
+  {
+   "where": "clusters[clu.speech.harsh.13/14/15/17]",
+   "severity": "minor",
+   "problem_zh": "13（判準）、14（成因）、15（果報）不是規範內容群，而是理由／後果／定義類資料，與 01–12 的『做什麼不做什麼』不同維度；17 號周邊群收 49 筆（上座部 25）。所有群的 note_zh 都寫『依關鍵詞與對象欄位初步歸入』，表示分群未經人工閱讀逐筆核對，且 notes_zh 自己也承認需人工複核。",
+   "suggestion_zh": "將理由與後果群改標為 reasons／consequences 類，或說明這是橫切群；抽查 17 號群是否有應回到規範群的主張。"
+  },
+  {
+   "where": "comparison.positions[legalism / mohism / confucianism / daojiao]",
+   "severity": "minor",
+   "problem_zh": "有幾個位置的 reasons_zh 並無主張依據：法家『君主權威』（hanfeizi.44.04.a 的 reasons 欄為空，且主題是強諫凌君，stance 是 governance.remonstrance 與 condemn 並列，與辱罵他人並非同一議題）；墨家『天鬼賞罰』（mozi.04.04.d reasons 空，是敘述暴王的反例）；儒家『傷人與家庭倫理』（liji/xunzi reasons 空）。這些是整理者補上的理由，違反『不補庫中沒有的立場』。",
+   "suggestion_zh": "reasons_zh 改寫為『所收主張未載明理由』；法家位置註明該主張是對臣子強諫凌君的評斷，與一般辱罵規範只是鄰近，歸為 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[不以辱罵還辱罵]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，但強度與對象不同：上座部 an4.200.p02.b 是 discourage 且限比丘；基督教 1 Pet 3:9 是 prohibit 並要求祝福；大乘 fanwang.minor21.a 的重心是不報復（連六親被殺也不報）而非不回罵，且結罪處明稱出家菩薩。此外 conflict no-retaliation-reasons 引用的 vidura.34.063-072.g 只肯定忍受，並未陳述『不回罵』（那是 36.005-012.a）。",
+   "suggestion_zh": "加上 difference（strength、population）；vidura 的引用改為 36.005-012.a；大乘列為 overlapping。"
+  },
+  {
+   "where": "comparison.agreements[辱罵修行者、神的使者或神聖對象被特別嚴重看待] / differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "agreement 把上座部、耆那、猶太、伊斯蘭、基督教並列為『特別嚴重』，但各自的嚴重性證據不同（上座部『對象德愈高過失愈重』是注釋原則，猶太有處死／咒神，1 Esdras 只是敘事中的評價）。differences 的例外一項漏了阿奎那以外基督教、猶太 mt-deot 公開斥罵例外、上座部 an1.209-218 聖者粗厲語的例外。",
+   "suggestion_zh": "把 kind 保持 overlapping 但分述各傳統的嚴重程度依據；exceptions 差異補入上述三處。"
+  },
+  {
+   "where": "comparison.summary_zh / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "summary 寫『了凡四訓、猶太敘事與律注各有條件式的容許或容忍』，但『律注』指向不明（上座部律注是更嚴格，不是容許；實際例外還包括伊斯蘭警戒亡者、阿奎那戲謔、猶太 mt-deot）。『11 個傳統幾乎都把惡口視為不當』中，法家、墨家只各有 1–2 筆且主題鄰近，不宜與其他傳統並列為立場。cannot_claim 只有三項，缺少：不能說各傳統對咒罵父母的處罰一致（死刑、大罪、重過程度不同）；不能說法家／墨家／道教等少量語料代表該傳統的整體立場；不能說猶太與基督教禁止咒罵就等於禁止一切公開斥責；不能說 sn35.132 的如實稱呼等同於允許羞辱。",
+   "suggestion_zh": "修正 summary 的例外列舉；補入上述 cannot_claim，並對語料極少的傳統加註『僅有 N 筆』。"
+  },
+  {
+   "where": "comparison.positions[hinduism / christianity] 的 internal_variation",
+   "severity": "minor",
+   "problem_zh": "印度教位置把『依種姓罰辱罵』（Manu、Apastamba、Gautama）與《維杜羅》的普遍德行放在同一立場；apastamba.2.27.11-20.b 的 pop 是 rulers（治理者執行刑罰），2.05.11-19.b 是 adherents，不宜都寫成『一切人』。基督教位置把 sirach 28 的『咒詛讒言者』列為 recommend，並與羅馬書 12 並列，但摘要未說明這是庫中少見的『建議咒詛』，應在 cannot_claim 或 differences 中明列。",
+   "suggestion_zh": "印度教 scope_zh 分開寫刑罰規範（對統治者）與個人德行（對所有人）；基督教內部差異加一條 sirach 的 recommend。"
+  }
+ ]
+}

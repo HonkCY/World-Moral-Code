@@ -1,0 +1,133 @@
+{
+ "concept": "relationships.benevolence",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，位置摘要大致忠於主張，衝突多半採保守類型。主要問題：(1) 摘要說十三個傳統都要求善意，與法家、道家、錫克教的證據不符；(2) 『愛他人如己』同意項把限於信士的伊斯蘭條目與墨家『愛人不外己』併為 same_norm；(3) 敵人範圍與韓非 vs 儒墨兩筆衝突型別過強或湊合；(4) 『善待仇敵』群混入不符的條目；(5) 多個群依傳統而非規範分，且 cannot_claim 與遺漏的傳統內衝突需補。共 5 項 major，其餘為 minor。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "開頭寫「十三個傳統都有『對他人懷善意並行善』的要求」，但法家立場的 stances 只有 define／discourage／condemn，道家主張仁愛應超越刻意，錫克教僅 2 筆；與同一份分析 cannot_claim 第三條及法家 position 自相矛盾，也以傳統數代替各傳統主張內容。",
+   "suggestion_zh": "改為「多數傳統有……要求；道家與法家主要是對仁義的地位提出限制或相對化」，並註明錫克教（2 筆）、法家（9 筆）、道教（9 筆）證據很薄。"
+  },
+  {
+   "where": "comparison.agreements[愛他人如同愛自己]",
+   "severity": "major",
+   "problem_zh": "把猶太教（利 19:18 愛同伴）、基督教（Didache 愛鄰人）、伊斯蘭（Nawawi 13：為『自己的兄弟』喜愛自己所喜愛的，且以『信』為條件）與墨家（clm.mozi.44.11.a 只是界定『愛人不排除自己』）列為 same_norm。伊斯蘭條目的對象是信士兄弟；墨家條目要求的是『愛人包含自己』，並非『愛人如愛己』。對象與規範內容都不同，不能算同一規範。",
+   "suggestion_zh": "改為 overlapping，或拆成：猶太／基督教『愛鄰人如己』；伊斯蘭『為信士兄弟願其得己所願』（對象限信士）；墨家『愛人不外己』（另列）。"
+  },
+  {
+   "where": "conflicts[conf...enemy-scope-across-traditions]",
+   "severity": "major",
+   "problem_zh": "把路加（require 愛仇敵）、《彌蘭陀問經》（修慈含敵人）、古蘭 60:8（permit 善待非交戰者）、申 23（不求亞捫、摩押人福祉）放成一組『衝突』，並列 logical 為備選類型。四者沒有任何一對在同一對象、同一強度下相反：路加與上座部方向相同，古蘭只是『不禁止』，申 23 針對特定民族而非『敵人』（猶太教與七族的對照已另有 conf 處理）。這是範圍比較而不是衝突，且與另一筆猶太內部條目重疊。",
+   "suggestion_zh": "改為 no_conflict 或 justification_only／範圍比較，移除 logical 備選；或只保留『路加 vs 古蘭 60:8』（強度 require vs permit、對象敵人 vs 非交戰者）一對並說明為 strength／scope 差異，申 23 與上座部另行處理。"
+  },
+  {
+   "where": "conflicts[conf...legalist-vs-ruling-by-ren]",
+   "severity": "major",
+   "problem_zh": "type 為 logical，但自己的 resolution_zh 承認兩邊目標不同（保國 vs 使民），韓非談的是列國相爭中仁義『不足以持國』，並非主張不愛民；claim 的原文也不是『禁止愛民』。此外 evidence 中 analects.01.05.d 的引文只有「道千乘之國」，沒有『愛人』二字，墨子 13.09 是以愛民作為使民尚同的手段，都不直接對應。同一部《韓非子》內另有 clm.hanfeizi.20.03.a（仁＝愛人不求報的正面定義），未被列為傳統內部分歧。",
+   "suggestion_zh": "改為 interpretive 或 contextual（備選 intra_tradition）；evidence 引文改用 '節用而愛人'，墨子條目改用直接談愛民的主張；另補一筆《韓非子》解老篇（20.03）與五蠹篇（49）之間的 intra_tradition 條目。"
+  },
+  {
+   "where": "clusters[clu.relationships.benevolence.05]",
+   "severity": "major",
+   "problem_zh": "『善待仇敵、加害者與怨家』70 筆中混入與主題不符的 core 或 variant：古蘭 60:8（permit，對象為『非敵人』）被標 core；孟子 4B.28（遇橫逆先自反）、墨子 45.15（愛盜不等於愛人）、耆那教三條（以善意平息師怒、請求寬恕）並非對仇敵行善。結果讓『跨傳統善待仇敵』看起來比語料支持的更廣，也支撐了前述 same_norm_different_reasons 的一致項。",
+   "suggestion_zh": "將上述條目移出或改標 peripheral，古蘭 60:8 改為單獨的『不禁止善待非交戰者』小群；Liji『以德報怨』只有一筆 praise，不要與路加、慈心修習的 require 等量齊觀。"
+  },
+  {
+   "where": "comparison.agreements[對仇敵…不以惡報惡]",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但列出的四筆（路加 require、上座部經注、大乘、禮記『以德報怨為仁』praise）強度與對象不同，且沒有寫出各自理由；儒家僅一筆 praise，其他位置沒有證據說儒家要求。",
+   "suggestion_zh": "改為 overlapping，註明儒家為單條稱許，並補理由差異（神的仁慈／慈心對治瞋恚／仁）。"
+  },
+  {
+   "where": "comparison.agreements[愛的價值高於祭祀或外在事功]",
+   "severity": "minor",
+   "problem_zh": "上座部條目（an8.1.d 等）比的是『果報大小』（慈心的果報勝過大祭），基督教與猶太教（金口、何 6）比的是規範優先；兩邊比較面向不同。cluster 02 還收入 pli.an9.20.g（無常想的果益大於慈心，方向相反）與《論語注》類『學莫大於求仁』，使『重於其他事功』一群混合了地位、功德多寡與學問優先。",
+   "suggestion_zh": "此 agreement 改寫為 overlapping 且注明『上座部為果報比較』；cluster 02 拆為『規範上愛重於祭祀』與『慈心果報勝過布施祭祀』兩群，並移出 an9.20.g。"
+  },
+  {
+   "where": "clusters[clu.relationships.benevolence.01]",
+   "severity": "minor",
+   "problem_zh": "『彼此相愛、愛鄰人如己』100 筆中，伊斯蘭 12 筆（riyad.022/027/046 等）都限於信士兄弟或『為真主』而愛，與基督教猶太教的鄰人、同伴不同；道教 5 筆（務要包容、和愛）為一般存心勸勉；墨家 1 筆為『愛人之親』。全部以 core 或 variant 混放，讀者看不到對象差異。",
+   "suggestion_zh": "把伊斯蘭條目拆為『信士彼此相愛』並在 note_zh 註明對象；道教與墨家改標 variant／peripheral 並加 note。"
+  },
+  {
+   "where": "clusters[clu.relationships.benevolence.32]",
+   "severity": "minor",
+   "problem_zh": "群標題含四個傳統（印度教、耆那教、道教、錫克教），依傳統而非規範內容組成（指導規則要求依規範內容分，不依傳統分）；成員內容異質：不害生靈、對教師慈愛、待人溫和、友善眾生。",
+   "suggestion_zh": "依規範拆成『對眾生友善不害』與『教師／師長間的慈愛』等，或至少在 norm_zh 說明這是依證據量過少而暫時合併。"
+  },
+  {
+   "where": "clusters[clu.relationships.benevolence.20-31 傳統專屬群]",
+   "severity": "minor",
+   "problem_zh": "clu 20–31 多為單一傳統（上座部、伊斯蘭、猶太、大乘）的群，標題直接寫傳統名；這讓跨傳統比較只能靠 01、05、06 等少數群，且 clu.21（173 筆，155 core）把多次重複的上座部慈心遍滿條目併為一群，掩蓋了其中身語意、對象（僧團內／一切眾生）的差異。",
+   "suggestion_zh": "保留傳統內分群可以，但需在 note_zh 說明為何無跨傳統成員；clu.21 可依『遍滿方向』『對敵人』『修習方法』再細分。"
+  },
+  {
+   "where": "clusters[clu.relationships.benevolence.34]",
+   "severity": "minor",
+   "problem_zh": "『以恩報恩、愛人者必見愛』把猶太歷史敘事中的恩慈回報（大衛與拿轄、約拿單盟約的 ḥesed，10 筆）與墨家『愛人者必見愛、得天福』（6 筆）併為一群。前者是對施恩者及其家族的回報義務與盟約忠誠，後者是以愛他人換得他人之愛或天福的因果主張，規範內容不同。",
+   "suggestion_zh": "拆為『回報恩慈／盟約慈愛』與『愛人者得愛／得福（互報因果）』兩群。"
+  },
+  {
+   "where": "clusters[clu.relationships.benevolence.33]",
+   "severity": "minor",
+   "problem_zh": "『愛（仁）不求回報』僅 4 筆（儒、道、法各 1–2），而路加 6:32–36 這類基督教要求不問回報的條目不在此群（卻出現在 reciprocity conflict 與 agreement 的『基督教』一方），群與衝突條目不一致。",
+   "suggestion_zh": "將路加 6.32-36.b 等加入此群，或在衝突條目中改述。"
+  },
+  {
+   "where": "conflicts[conf...reciprocity-vs-unconditional-love]",
+   "severity": "minor",
+   "problem_zh": "type=justification_only 合理，但描述說『兩邊要求相近（愛一切人）』，韓非與河上公並未主張愛一切人；且 clm.luke.06.32-36.b 的後果也寫『你們的賞賜將是大的』，與墨家『天福之』一樣是有賞報的結構，只是賞報者與條件不同。該條目的 evidence 引文『καὶ ἀγαθοποιεῖτε』太短，無法顯示『不求回報』。",
+   "suggestion_zh": "補寫路加亦有神的賞賜，所以差異在『來自誰、是否為行為條件』而非『有無報償』；evidence 改用完整引文（'ποία ὑμῖν χάρις ἐστίν' 一句）。"
+  },
+  {
+   "where": "conflicts[conf...aquinas-affection-vs-universal-goodwill]",
+   "severity": "minor",
+   "problem_zh": "type=contextual、備選 intra_tradition，但阿奎那本人以善意（benevolence）與施惠（beneficence）分層，a06.b 的條目備註已寫明並非矛盾，較貼近 no_conflict。side a 與 side b 的 evidence 用了同一句 'first, through our loving some and not loving others.'（a06.b 與 a06.c 兩筆），side a 引文沒有顯示『對所有人懷善意』的那句。",
+   "suggestion_zh": "type 改為 no_conflict，側 a 的引文改為 a06.b 中 'in this respect we love all equally' 一類句子；描述中『愛的強度有差等』對應的主張應是 q026.a06.a。"
+  },
+  {
+   "where": "conflicts[conf...mozi-equal-vs-confucian-graded]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 寫『有讀法認為墨家只要求待人之意不偏而非行為上等量……儒家的差等也主要指施行次序』，這些讀法不在語料中（同一段也承認語料沒收調停文字），違反只依語料的規則。孟子 3A.05.b 轉述夷之『愛無差等，施由親始』，本身就是把平等愛與先親後疏並列的折衷主張，說明 logical 之外需強調 interpretive。",
+   "suggestion_zh": "刪除語料外的讀法，改為『墨家文本只收 愛無厚薄；孟子條目收的是夷之折衷說與朱熹注，彼此是否針對同一命題有待判斷』，維持 contested 並把 interpretive 列為主要備選。"
+  },
+  {
+   "where": "conflicts[conf...private-vs-public-rebuke]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 稱『語料未顯示傳統自己如何調和』，但 clm.mt-deot.6.07.a 的 known_issues_zh 已指出與 6.08 的關係：邁蒙尼德先私下勸誡，對神之事不回轉時可公開羞辱；且箴言 27:5 是比較『公開責備 vs 隱藏的愛（不說）』，與私下勸誡處理的是不同問題。把它列為『衝突』偏向製造；較合適為 no_conflict 或 interpretive。",
+   "suggestion_zh": "改為 no_conflict（或 translation_granularity 備選），並引用 6.08 的例外說明先私下、後公開的次序。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position_zh 把『對非交戰的人也可善待並公正對待』與『善待親族鄰居』並列，scope 寫『信士、親族、鄰人與弱者』；但 agreements 與 clu.01 又把伊斯蘭歸入『愛鄰人如己』『對人普遍善意』，而 Nawawi/Riyad 的『愛』明確限於信士兄弟（『為真主而愛』）。",
+   "suggestion_zh": "在 position 的 internal_variation_zh 指出：愛（maḥabba）條目限信士，善待（birr/iḥsān）條目擴及親族鄰人與非交戰者，兩種不要混稱『善意』。"
+  },
+  {
+   "where": "comparison.positions[sikhism]/[daojiao]/[legalism]",
+   "severity": "minor",
+   "problem_zh": "錫克教僅 2 筆，reasons_zh 為佔位的『——』；道教 9 筆、法家 9 筆。立場摘要與上座部 357 筆、儒家 251 筆形式相同，易讓讀者以為證據量相當。",
+   "suggestion_zh": "reasons_zh 改 null 並註明『語料未收理由』；每個 position 加上筆數說明，並在 cannot_claim 加『不能由筆數比較各傳統對善意的重視程度』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項明顯需要的否定：(1) 儒家『以德報怨』僅禮記一筆，不能說儒家要求善待仇敵；(2) 伊斯蘭條目不構成『愛仇敵』，古蘭 60:8 僅為 permit；(3) 上座部的慈主要是修習方法，不能說它含有與基督教愛相同的社會義務；(4) 條目數（上座部 357、錫克教 2）不代表重要性或代表性；(5) 基督教『愛神與愛人』的連結不能說明其他傳統也以神為愛的根據。",
+   "suggestion_zh": "補上述五項。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "未列的分歧：(1) 基督教內部『愛及所有人（含仇敵）』與『信徒共同體內彼此相愛』（clu.17、clu.01 的 1 Thess 3:12 等）的範圍；(2) 伊斯蘭內部『信士之愛』（riyad.046）與古蘭 60:8 善待非交戰者的範圍；(3) 《韓非子》解老 20.03（仁不求報、正面）與五蠹 49（仁義非所譽）的傳統內分歧；(4) 道家老子 49（善待不善者）與莊子『至仁無親』是否同樣適用於一般人。",
+   "suggestion_zh": "至少補 (1)(2)(3) 為 intra_tradition 或 interpretive 條目，必要時以 no_conflict 記錄檢查結果。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "『上座部的慈是平等的心態，不處理親屬義務的次序』是一項否定性陳述，語料沒有說上座部不處理，只是在這個概念下沒有收到；與 cannot_claim 第四條的語料界限重疊但寫法像是傳統立場。",
+   "suggestion_zh": "改為『本概念下收入的上座部條目未涉及親屬義務次序』。"
+  }
+ ]
+}

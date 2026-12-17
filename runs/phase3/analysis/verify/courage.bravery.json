@@ -1,0 +1,145 @@
+{
+ "concept": "courage.bravery",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體引用的主張 id 都存在、327 筆主張皆已歸群、各 position 的主張都屬於對應傳統。主要問題有三：(1) 分群幾乎等於按傳統分章，未依規範內容跨傳統分群；(2) 荀子『重死持義』被誤讀為肯定赴死，據此建立的 xunzi-mencius-death 內部衝突不成立，且荀子 03.05.d 與馬加比的對照、道家與申命記、墨子與論語等多筆衝突實為沒談到同一問題；(3) 法家立場把『勇』只寫成軍功，忽略 hanfeizi.42.02.a、20.30.a。另有數個 agreement 的 kind 過強（same_norm 實為 overlapping）、一個 agreement 與 difference 自相矛盾（阿奎那）、cannot_claim 不夠完整，並漏列論語『見義不為無勇』與道家『勇動多怨』這類較實質的歧異。未發現 complementary 無依據的情形（本分析未使用）。",
+ "issues": [
+  {
+   "where": "clusters[clu.courage.bravery.01-29]",
+   "severity": "major",
+   "problem_zh": "指南要求依規範內容分群、同群可跨傳統；但29群中26群只含單一傳統（或同傳統內部），只有 07、09、12 跨傳統，且 21 僅含一筆基督宗教。結果是群等於傳統分章：戰場不退（Hindu 13、Islam 15、Judaism 18/22、Maccabees 25）、為信念赴死（Islam 16、Maccabees 26、Christianity 27、儒家 05）、面敵勿懼等明顯相近的規範被拆在不同群，讀者無法從分群看出跨傳統的同與異。",
+   "suggestion_zh": "重分群：例如「戰陣不退／不懼強敵」、「為道義或信仰捨命」、「說真理／宣教不畏威嚇」、「勇須受德目節制」、「內在克服恐懼或自己」各自成群，群內再以 variant 標明對象（國王、士兵、信士、出家人）與強度差異。"
+  },
+  {
+   "where": "clusters[clu.courage.bravery.27]",
+   "severity": "minor",
+   "problem_zh": "一群塞入29筆，混合不同規範：使徒放膽傳道、耶穌對門徒說「不要怕／放心」（mark.06.45-52.a、john.14.25-31.a 是對驚慌情緒的安慰）、不懼殺身者（luke.12.04-07.a）、妻子不懼恐嚇（1-peter.03.01-07.e，對象與情境完全不同）、教父釋經。",
+   "suggestion_zh": "拆成「逼迫中放膽作見證」「不怕只能殺身者」「對驚懼者的安慰」「特定身分（妻子）行善不懼」等群。"
+  },
+  {
+   "where": "clusters[clu.courage.bravery.07]",
+   "severity": "major",
+   "problem_zh": "群標「勇用於軍國之事」，但 clm.hanfeizi.42.02.a 的內容是面對亂主昏君的禍患仍思使人民獲利（治理上的不畏禍），並非軍事；clm.hanfeizi.20.30.a 是勇的定義（慈慮明理而不疑），也不是『勇盡於軍』。兩筆被放進 core 造成法家語料似乎全屬軍功。",
+   "suggestion_zh": "把 20.30.a 改歸定義類，42.02.a 另立『為民不畏禍患（治理者）』群或標 peripheral/variant。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "major",
+   "problem_zh": "立場寫成「勇的價值在軍國」，stances 只有 define、praise，scope 為『境內之民』。但所列三筆中 42.02.a 談的是立法者面對禍患而仍謀民利（對象是治理者），20.30.a 把勇定義為慈愛熟慮後不疑；僅 49.13.b 才是『勇力盡用於軍』。立場概括過窄，對象也不對。",
+   "suggestion_zh": "改寫為：韓非子語料三筆，一筆談民力用於軍功，一筆定義勇為出於慈慮與明理而不疑，一筆讚不畏亂主之禍而謀民利；scope 分別標示民、聖人、立法者。"
+  },
+  {
+   "where": "conflicts[conf.courage.bravery.xunzi-mencius-death]",
+   "severity": "major",
+   "problem_zh": "衝突描述說荀子主張「為義而死是士君子之勇」，與孟子「可以無死而死傷勇」對立。但 clm.xunzi.04.04.d 的原句是「重死持義而不橈」，該主張 known_issues 載楊倞注為「雖重愛其死而執節持義」，且註明『原文沒有明說要以死守義』。『重死』在此可讀為重視己死，與孟子不輕死方向相近，不是肯定赴死。此衝突建立在對荀子的錯讀上，屬捏造或誤型的內部衝突。differences[norm] 同樣把荀子「重死持義」放在孟子之對側。",
+   "suggestion_zh": "刪除此衝突，或改為 no_conflict／interpretive 並明寫荀子『重死』兩種讀法（重視死／不輕死 vs 輕易赴死）；differences[norm] 不要把荀子列入肯定赴死的一方。"
+  },
+  {
+   "where": "conflicts[conf.courage.bravery.feign-vs-yield]",
+   "severity": "minor",
+   "problem_zh": "荀子 03.05.d 的立場是 exempt（屈伸、柔從非怯懦，依義應變），沒有談到假裝違反律法；4 馬加比 06.12-23.a 談的是假裝吃豬肉保命被視為怯。兩者不是同一個問題，原分析自己也承認『界線標準不同』。這比較接近硬湊的對照，不是需要化解的衝突。",
+   "suggestion_zh": "改為 no_conflict，或刪除；保留『何種屈從算智慧、何種算怯』作為 differences 的一點即可。"
+  },
+  {
+   "where": "conflicts[conf.courage.bravery.death-as-courage]",
+   "severity": "minor",
+   "problem_zh": "孟子 4B.23.c 的詮釋狀態為 contested（有 alternatives，朱注讀作『過猶不及』），而馬加比的情境是無可妥協的殉道（該主張 known_issues 也註明不是要人主動尋死）。與孟子『可以死、可以無死』情境不相交，標為 contextual 可，但應註明孟子讀法有爭議，且主張的 conditions 是『可以死也可以不死之時』，與馬加比『被迫違法』不是同一情境。",
+   "suggestion_zh": "type 改為 no_conflict 或 interpretive，並引用 mencius 4B.23.d 與朱注說明讀法分歧。"
+  },
+  {
+   "where": "conflicts[conf.courage.bravery.dare-vs-fearless]",
+   "severity": "minor",
+   "problem_zh": "道德經『勇於不敢則活』談行為取向（逞不逞強），申命記 20 談情緒（不要懼怕），範疇不同；且 deuteronomy.20.01-09.a 的條件是已經出戰時面對優勢敵軍。原分析結論自己寫『依這兩處文字不能確定衝突存在』。這屬於沒談到同一問題而被列為衝突。",
+   "suggestion_zh": "改為 no_conflict 或刪除（不要把沒有談到同一問題當衝突）。"
+  },
+  {
+   "where": "conflicts[conf.courage.bravery.righteous-vs-military]",
+   "severity": "minor",
+   "problem_zh": "論語 17.23.a（有勇無義為亂）與墨子 02.01.a（戰以勇為本）談的層面不同，原分析的 resolution 也說『不構成直接矛盾』，卻放在 interpretive 衝突。墨子該句的上下文並未主張勇高於義。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.courage.bravery.daodejing-dare]",
+   "severity": "minor",
+   "problem_zh": "道德經 30.g 的證據標為 commentary（河上公注），與 73.a 原文對舉；30.g 同章已有『不美之、不求名』的限制，73.a 的『敢』是逞強，原分析自己也說不矛盾。內部衝突證據偏弱。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，並說明一方是注疏。"
+  },
+  {
+   "where": "conflicts[]（漏列）",
+   "severity": "minor",
+   "problem_zh": "漏列較有實質的緊張：論語 02.24.b『見義不為，無勇也』（require）與莊子 32.08.e『勇動多怨』（discourage）、道德經 73.a『勇於敢則殺』；以及儒家『勇者不必有仁／勇須受義禮節制』（cluster 02）與墨、法、印度、伊斯蘭語料中對戰勇不附帶義之條件的稱讚。這兩組才是對『勇是否須受其他德目節制』與『主動行勇是否值得』的真實歧異，現有衝突主要在湊對。",
+   "suggestion_zh": "新增兩筆 contextual 或 interpretive 衝突，條件寫明對象（君子／聖人／戰士）與情境。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "把『不可懼怕』（申命記 20.01-09.a 談情緒與驚慌）、『不得背敵逃走』（古蘭經 8 的明確禁止，且該處有為作戰而轉移的例外）、『國王受挑戰不退』（摩奴，僅國王，依剎帝利法）、馬加比『不要畏懼敵軍』併成同一個 same_norm。對象（國王／信士／以色列出戰者／士兵）與規範（不懼／不逃／不退／不求和）並不相同。",
+   "suggestion_zh": "降為 overlapping，並在 statement 中列出各自的對象與具體規範，或拆成『情緒上不懼』與『行為上不退』兩條。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "把 clm.jinsilu.02.053.a（為學遇難須果敢前進，談的是學習上不怕困難）當作『自我克服』的證據；它並沒有克己、勝己的內容。猶太 avot 4.01.b 是勇者定義為克服己性，theravada snp4.16.a 是比丘不畏蟲獸等怖畏、以慧克服危難（外在危險），兩者的『克服』對象並不相同。",
+   "suggestion_zh": "把 jinsilu.02.053.a 換成 zhongyong.10.f（自勝人欲之私，同樣是朱注）或其他克己類主張；說明佛教此處克服的是外在怖畏，不是己性。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "說儒家、阿奎那、道家『都不把勇當作獨立的最高價值』，但阿奎那 q141.a08.a 說勇德單純地說比節制更大，與義德並列高於節制；difference[assumptions] 又把阿奎那『列為樞德』與儒家『不必有仁』對比。同一份分析對同一點一邊說相同、一邊說不同，並且對阿奎那、道家的『置於其他德目之下』沒有主張支持（道家 30.h 是勇須謙讓，不是被置於他德之下）。",
+   "suggestion_zh": "刪去此 agreement，或改為只講儒家『勇須受義禮節制』，另標阿奎那把勇列為高於節制的德；與 differences[assumptions] 一致。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "把士見危致命（論語 19.01.a）、以西結受命面對悖逆者（不可驚惶，情境是傳達信息）、使徒在逼迫中放膽（acts.04）、伊斯蘭立約說真理不畏責難，標為 same_norm_different_reasons。其實各自是士的捨命、先知面對聽眾、教徒面對官府、信士說真理，規範內容只是類似，不是同一規範。",
+   "suggestion_zh": "改標為 overlapping，並說明各自的對象與情境。"
+  },
+  {
+   "where": "comparison.summary_zh / cannot_claim[0]",
+   "severity": "minor",
+   "problem_zh": "摘要與 cannot_claim 把道家與佛教、耆那教並列為『對恐懼的內在克服』。但道家的主張多是『果敢而不逞強、勇於不敢則活、勇動多怨』，主要談不逞強與節制，只有莊子 17.08.a／2.07.d 談臨難不懼與大勇不忮；佛教語料也包括比丘說法無畏、出使資格與戰鬥譬喻。此歸納不夠準確。",
+   "suggestion_zh": "將道家獨立表述為『不逞強、不求強大之名』，與佛耆的『不畏險怖、降伏恐懼』分開；cannot_claim 同樣修正。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "基督宗教立場把馬加比書（猶太起源的次經）、新約、教父、阿奎那、巴錄與以斯拉二書全部並成一條，只在 internal_variation 帶過；『永生、神的救助』的後果來自馬加比書與新約，阿奎那的語料並沒有這類後果。與猶太立場（同樣含戰場、先知）比較時，容易讓人以為基督宗教整體贊同戰場勇氣。",
+   "suggestion_zh": "在 position 內分層（次經戰爭勇氣／新約逼迫中放膽／教父／經院德性論），各層標明依據的主張。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "『儒家』94筆含原典（論語、孟子、荀子、禮記）與宋明理學（近思錄、傳習錄、弟子規）；cluster 06『為學修身』26筆全是後期語料，並以張敬夫注、朱注為立場依據。position 主要寫原典，未說明理學對勇的重新定位（如 zhongyong.10.f 朱注把子路之強導向德義之勇）。internal_variation 有帶到，但 conflict righteous-act-vs-parents 把朱注引述張敬夫的話與論語 02.24.b 對照，並標 contextual，實質是注疏後起的限制而非傳統內衝突。",
+   "suggestion_zh": "在 position 區分原典與理學層；righteous-act-vs-parents 改為 interpretive 並註明來源是後期注疏。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要的不能說：(1) 不能說各傳統用同一個概念（儒家『勇』、希伯來『חזק／אמץ』、希臘 ἀνδρεία、佛教『無畏』不一定同義；notes_zh 有提但 cannot_claim 沒列）；(2) 語料中猶太、基督宗教筆數多但很多是敘事中的勸勉，不是一般規範；(3) 印度教語料只涵蓋剎帝利／國王，不能說印度教一般人也被要求；(4) 佛教語料只有上座部與東亞大乘，沒有藏傳等；(5) 不能說伊斯蘭要求不分條件的不退（古蘭經該節有為作戰而轉移的例外）。",
+   "suggestion_zh": "補上這些項目。"
+  },
+  {
+   "where": "clusters[clu.courage.bravery.15]",
+   "severity": "minor",
+   "problem_zh": "把古蘭經 47.04.h（占優勢時不可怯弱而呼籲求和，stance 為 war.peacemaking prohibit）與 8 章不得背敵逃走併為『戰場堅定不逃』；47:35 談的是不求和而非不逃，也與 3.18.c 的內容不同。",
+   "suggestion_zh": "47.04.h 改標 variant 並註明規範是不求和；或獨立成群。"
+  },
+  {
+   "where": "clusters[clu.courage.bravery.25]",
+   "severity": "minor",
+   "problem_zh": "標題『馬加比：為律法、聖所與同胞勇敢作戰』，但成員包含 aquinas-st.2-2.q110.a03.f（友弟德救民心志受讚許，重點在動機，並非說謊）、q031.a03.c（為公益冒生命危險有德）、sirach.46.01-12.a。這些是德性論或對別的人物的讚許，與標題的『馬加比』不一致。",
+   "suggestion_zh": "把阿奎那兩筆移到德性論群（或標 variant 並加 note_zh）；Judith 一筆另列。"
+  },
+  {
+   "where": "clusters[clu.courage.bravery.02]",
+   "severity": "minor",
+   "problem_zh": "『勇須合於義禮』群包含 zhuangzi.32.08.e（勇動多怨，stance discourage，known_issues 說並非全面禁止勇氣），其理由是招怨，不是缺義禮，與其他18筆儒家主張的規範不同。",
+   "suggestion_zh": "移到 daojia 群（cluster 08），或標 peripheral 並註明差別。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "立場寫成信士交戰堅定、受難、說真理不畏責難，但漏掉 quran.005.r08.d 與 riyad.047.b 同一句內『對信士謙和、對不信者堅強』；而 consequences 寫『殉道贖罪』時未帶出 riyad 兩筆的條件（須堅忍、期望回賜、前進不退、債務除外）。可能讓讀者以為捨命本身即贖罪。",
+   "suggestion_zh": "補上條件與『對信士謙和』的對象限定。"
+  }
+ ]
+}

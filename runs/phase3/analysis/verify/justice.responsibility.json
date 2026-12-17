@@ -1,0 +1,133 @@
+{
+ "concept": "justice.responsibility",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體引用與證據結構完整（所有主張 id 皆存在，衝突皆有雙方證據），中性度良好，也有多數 contextual／interpretive 的謹慎分型。主要問題：(1) 數筆衝突配對失當或近乎拼湊（阿奎那「利用他人罪行」對共犯、屈梭多模對亞當共擔、摩奴對古蘭經），君主歸責一筆 logical 過強；(2) 漏掉上座部「善業可分享」與大乘「子修善不能免父」這組實質衝突，並使「不由他人代替」的協議過度概括（錫克教、孟子支持不足）；(3) 分群 clu.02 同時收主張與否定、clu.14 以 256 條律藏條文依來源成群、clu.05 方向相反並存，違反依規範內容分群；(4) cannot_claim 缺少律藏僅適用比丘、小語料傳統不能代表等限制。",
+ "issues": [
+  {
+   "where": "conflicts[conf.justice.responsibility.ruler-self-blame-vs-minister-blame]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但自己的描述就說兩者面向不同（《論語》是君主德性自責的宣告，《韓非子》是用人與控制技術的建議），並非同一條件下一方要求另一方禁止的事。logical 標得過強。",
+   "suggestion_zh": "改為 contextual 或 interpretive（alternative_types 保留 logical），並在 conditions_zh 說明只有在把兩者都當成「君主應怎麼歸責」的一般規範時才相對。"
+  },
+  {
+   "where": "conflicts[conf.justice.responsibility.accomplice-gautama-vs-aquinas]",
+   "severity": "major",
+   "problem_zh": "把阿奎那「為善目的利用他人既有的罪（向職業放貸者付息借款）」與喬答摩、墨子的「知情同謀／不告者同罪」放成衝突，近乎虛構。clm.aquinas-st.2-2.q078.a04.b 的條件明寫「並非誘使對方犯罪」，不是協助或縱容；阿奎那 q078.a04.a 才是共犯主張，卻未被用來對照。",
+   "suggestion_zh": "改為 no_conflict，或把阿奎那一方換成 q078.a04.a（促成放貸取息即成共犯）再與喬答摩比較；原配對可移到 notes 說明「利用」與「協助」不同。"
+  },
+  {
+   "where": "conflicts[conf.justice.responsibility.christianity-adam-vs-choice]",
+   "severity": "major",
+   "problem_zh": "衝突的 B 方（屈梭多模批評把惡行說成出於本性或命運）並沒有談罪責是否由他人／祖先承擔，與 Westminster Q22 的亞當共擔不在同一問題上，這筆衝突是被拼湊出來的；真正的對照（亞當共擔 vs 2 Esdras 審判日各承己責、以西結書、古蘭經 35:18、申命記 24:16）沒有被標出。",
+   "suggestion_zh": "把此筆降為 no_conflict 或 interpretive 並說明弱關聯；另補一筆基督教內部（Westminster Q22 vs clm.2-esdras.07.100-111.a）與一筆跨傳統（亞當共擔 vs 以西結書 18／古蘭經 17:15、35:18）的衝突，type 用 interpretive 或 contextual（共擔的是處境而非刑罰），並註明 Q22 屬改革宗信條，不代表全部基督教。"
+  },
+  {
+   "where": "conflicts[conf.justice.responsibility.manu-collective-vs-no-vicarious]",
+   "severity": "major",
+   "problem_zh": "配對層級錯位：把《摩奴》對盜賊集團親屬的刑事處死（現世刑罰）與古蘭經「不負他人重擔」（終局審判）配成 logical 候選，自己又承認層面不同。真正同層面的對照是《摩奴》9.266-278 與《孟子》「罪人不孥」、《申命記》24:16、法家連坐，目前只有法家對孟子那筆；且該筆也沒有納入摩奴。",
+   "suggestion_zh": "把《摩奴》9.266-278 併入 collective-punishment-legalism-vs-mencius 或另立一筆與 clm.mencius.1B.05.f、clm.deuteronomy.24.14-18.b 的對照（現世刑罰、對象含無犯行的親屬，較接近 logical 或 interpretive，依是否限於共謀者而定）；與古蘭經的配對改為 contextual 並降低說法。"
+  },
+  {
+   "where": "conflicts[（缺漏）佛教善業可分享 vs 大乘子修善不能免父]",
+   "severity": "major",
+   "problem_zh": "漏掉一組有正面文本的衝突：上座部 clm.pli.mil6.3.4.p01.c 說善業可分享給先亡者、惡業不可，大乘 clm.youposai.19.p08.p 說兒子修善不能使父免墮三惡道。兩者都談功德或業報是否可由他人承受，分歧明確，但比較中只把佛教寫成「不轉移」，並與伊斯蘭等並列為「不由他人代替」。",
+   "suggestion_zh": "新增 conflict（建議 contextual 或 interpretive：善業迴向與免除惡果是否同一回事、對象為先亡者或在世父母、律典 vs 在家戒經）；並在 theravada 位置中補寫「善業可分享，惡業不可」。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「每個人為自己的行為受審或受報，不由他人代替」被標為 same_norm_different_reasons，列 7 個傳統，但支持不足：clm.japji.34.a 只說眾生依行為受審，沒有談代替；clm.mencius.2A.04.e 是禍福自招，不是反對代受；上座部另有善業可分享（mil6.3.4）；理由差異也沒有寫出（kind 要求有不同理由）。同時摘要說「幾乎所有傳統」，但法家、墨家、摩奴等明確把責任延及他人。",
+   "suggestion_zh": "把 agreement 拆開：「不可代負他人罪責」只列古蘭經、以西結書、2 Esdras、上座部（惡業）、摩訶衍、《毘杜羅》；錫克教與孟子改列為「依自己行為受報」較弱的 overlapping 或移除；在 statement 中補每組的理由；摘要把「幾乎所有」改為有明文的傳統並提法家與墨家例外。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「故意比無意更重，無意、被迫或失常者可減輕或免罪」把不相同的東西併成一條：clm.dizigui.4.09.a 只是「錯」與「惡」的字義分別，未說減免罪責；clm.apastamba.1.29.01-09.a 說疏忽仍得果報、有意更重，並非免罪；clm.quran.002.r28.i 是無心誓言不追究。另外同表又有耆那教、摩奴、阿奎那疏忽仍負責的對立（cluster 07）。",
+   "suggestion_zh": "改成「有意與無意在罪責上有區別」（overlapping），把『免罪／減輕』限於 clm.pli.mil5.5.5.b、clm.sefer-hamitzvot.neg294.a 等明文者，Dizigui 與 Apastamba 另列為「程度差別而非免責」。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "把猶太教（故殺／誤殺逃城）與上座部比丘波羅夷判例並列為「誤殺者受保護」：上座部主張只說有殺意致死才犯波羅夷，對象僅限比丘，並未有「受保護」的制度；對象與層面（國法 vs 僧團戒律）不同。",
+   "suggestion_zh": "補上對象差異（僧團戒律 vs 古以色列法庭），或改述為「兩者都以殺意區分是否成罪」。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "只寫「惡業不可分享」「不因他人轉移」，漏掉同一傳統的 clm.pli.mil6.3.4.p01.c「善業可分享」，也沒有說明 256 筆律藏條文只適用比丘。理由欄 reasons_zh 寫「否認作用的見解是邪見」是以傳統的術語當成客觀陳述，未標明是該傳統的說法。",
+   "suggestion_zh": "補「善業可分享、惡業不可」；reasons_zh 改為「文本稱此為邪見」；scope 說明比例與律藏對象。另外 internal_variation 可提 mil5.2.6.b（不知不犯，限特定戒罪）與 mil3.7.8（不知而作惡非福更多）之間的內部張力，它尚未列成 intra_tradition 衝突。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "「聖經文本…有亞當後裔同擔初犯罪責的教義」把 Westminster Larger Catechism Q22（改革宗信條）說成聖經文本；也把各派立場合成一個「基督教」立場，未標出教派來源。",
+   "suggestion_zh": "改為「改革宗信條（Westminster Q22）主張…；聖經與阿奎那等另有…」，並在 internal_variation 說明來源與層級。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "位置摘要只寫「作惡者自負罪責」「知情助盜者同罰」，沒有提 clm.manu.09.266-278.d 對盜賊親族連坐死刑，但衝突紀錄與 differences 又用到它；differences[0]「罪責延及後代、家人或同伍」也沒列印度法典。",
+   "suggestion_zh": "在 position 與 differences[0] 補入摩奴的連坐，並於 internal_variation 說明《毘杜羅》與《摩奴》的並存。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "「《莊子》主張盜竊之責不能只歸盜者，要追問社會條件」比主張寬：clm.zhuangzi.25.06.c 依上下文把責任指向君人者；而 zhuangzi-vs-vidura 衝突內又說「並未明確主張免除盜者」，兩處強度不一致。",
+   "suggestion_zh": "position 與衝突說明統一為：盜竊之責不能單歸盜者，指向造成處境的君主；是否免除盜者，文本未說。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "兩筆 Japji 主張只能說明「依行為受審」，與罪責能否轉移、意圖等核心問題關係很淡，卻被列為 exempt 立場並放進 agreement 1；position 沒有明說這個傳統在此概念下的語料太少、不能代表立場。",
+   "suggestion_zh": "在 position 與 cannot_claim 中說明錫克教、道家、墨家、大乘語料極少（2–7 筆），不足以代表傳統立場。"
+  },
+  {
+   "where": "comparison.differences[3]（統治者責任）",
+   "severity": "minor",
+   "problem_zh": "aspect 標為 reasons，但內容是君主歸責的方向（歸己或歸臣）不同，屬 norm／assumptions 而非理由差異；且只寫孔子與河上公，漏了《墨子》37.02.g（功罪在為政者）、《孟子》1B.12 等同方向的材料。",
+   "suggestion_zh": "aspect 改為 norm 或 assumptions，補墨子、孟子與 clu.05 的實際內容，並提到《論語》《老子》注是德性自責，《韓非子》為統治術。"
+  },
+  {
+   "where": "clusters[clu.justice.responsibility.02]",
+   "severity": "major",
+   "problem_zh": "群內同時收「罪責延及後代／連坐」與明文否定的語句（26 筆，polarity mixed），違反「要求內容相同或相近才同群」。讀者看群的標籤無法知道哪筆主張、哪筆否定，note_zh 也只承認這件事。",
+   "suggestion_zh": "拆成「罪責可延及後代或親屬」「連坐作為對不告發的處罰」「明文反對延及他人」三群；後者與 clu.01 的否定面可合併或互相引用。"
+  },
+  {
+   "where": "clusters[clu.justice.responsibility.14]",
+   "severity": "major",
+   "problem_zh": "256 筆（約 36%）上座部律藏的「犯／不犯」條文歸成一群，是依傳統與文本類型而不是依規範內容分群，違反分群規則；內含殺、盜、淫、妄語、飲食等各戒的成立要件，意圖、知情、被迫、失常等其實分屬不同規範，與 clu.06、07、08 重疊。",
+   "suggestion_zh": "按要件拆分（有殺意才犯、不知／失念不犯、被迫或失常不犯、犯何等罪輕重、僅限比丘的條件），或把真正與罪責成立要件有關的條文併入 clu.06–09 並標 variant；其餘不涉罪責的戒條移入 clu.15 並說明。"
+  },
+  {
+   "where": "clusters[clu.justice.responsibility.05]",
+   "severity": "minor",
+   "problem_zh": "同群收「君主須自負過失」與「過失歸於臣下」（《韓非子》），方向相反，且 polarity 為 mixed；內含守望者與法官，與君主責任也不同類。",
+   "suggestion_zh": "拆為「居位者對下位者過失負責」「把過失轉歸下屬」「守望者／法官的職務責任」。"
+  },
+  {
+   "where": "clusters[clu.justice.responsibility.13]",
+   "severity": "minor",
+   "problem_zh": "把佛教業報、伊斯蘭與基督教末日審判、猶太教按行為審判併為一群「各按自己所作承受果報」，機制（自然業果／神審判）與時間尺度不同；cannot_claim 已警告不可等同，但群的標籤本身相當於等同。",
+   "suggestion_zh": "保留為廣義群時 label 加上「（機制不同）」，或拆成業報與神的審判兩群。"
+  },
+  {
+   "where": "clusters[clu.justice.responsibility.01 / 06 / 09]",
+   "severity": "minor",
+   "problem_zh": "clu.01（70）、clu.06（105）、clu.09（63）polarity 皆為 mixed 且範圍廣（clu.09 把身分、對象、手段、知情、時機等全部併為「分等級」），成員中有互相對立的主張（如 clu.06 與 clu.07 同為意圖議題而方向相反），讀者難以用群查到具體規範。",
+   "suggestion_zh": "clu.09 依分級依據（身分／對象／手段／知情）拆分；clu.06 與 clu.07 加上互相參照與說明對立。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項該有的限制：1) 律藏條文（約三分之一語料）只約束比丘，不能直接代表佛教在家倫理或整個佛教；2) 語料極少的傳統（錫克教、道家、墨家、大乘等）不能代表其整個傳統；3) 不能說基督教有單一立場（原罪共擔來自特定信條）；4) 各傳統的「自負其責」是否等於反對功德迴向，不能由此推出；5) 不能把件數多寡當成立場強度。",
+   "suggestion_zh": "補上述各項到 cannot_claim。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「幾乎所有有此類主張的傳統都說行為者自負其責」過度概括：法家、墨家、摩奴、猶太教部分文本、基督教原罪說都有延及他人或不告者同罪的主張，且上座部有善業可分享；摘要自己後面才補述。",
+   "suggestion_zh": "改為「多數傳統有明文主張行為者自負其責的語句，但也有延及他人（連坐、共犯、後代）的語句」。"
+  }
+ ]
+}

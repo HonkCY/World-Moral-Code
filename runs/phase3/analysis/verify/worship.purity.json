@@ -1,0 +1,109 @@
+{
+ "concept": "worship.purity",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體立場摘要大致忠於所收主張，但分群與衝突有幾處實質問題：(1) 印度教與猶太教（約 77% 主張）分群為關鍵字機械分配，抽查發現多處誤置，且 09 飲食群混了禁、許、儀式前節制與非飲食項；srm.17.e 在出生不淨群中方向相反卻同列。(2) 衝突『食物是否使人不潔』所引利未記主張談的是接觸而非食用；出生不淨一筆的飲食連結缺乏摩奴法論證據；錫克教行為準則對聖典的內部衝突缺漏。(3) 墨家被說成『對潔淨沒有立場』，與自己的 cluster 13 core 矛盾。其餘為證據貼合度、衝突型別（contextual vs no_conflict）與 cannot_claim 不足等輕微問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.worship.purity.06] / clusters[clu.worship.purity.17] / clusters[clu.worship.purity.19]",
+   "severity": "major",
+   "problem_zh": "clm.srm.17.e（錫克教：不得因出生而相信飲食有 sutak 不潔）是『反對出生不淨』的主張，卻在 06『出生與產後的不淨』（polarity positive，要求不淨期）以 core 與摩奴法論 .n、猶太教產後不潔並列，規範方向相反；又同時放進 17（豁免）與 19（儀式不能取代真正潔淨），後者與主張內容（飲食不因出生而污染）不符。",
+   "suggestion_zh": "06 拆成『出生／產後造成不淨並訂期限』與『否認出生使飲食受污』兩群，或把 srm.17.e 標為對立的 variant 並寫明；自 19 移除；17 是否保留需說明其『豁免』性質。"
+  },
+  {
+   "where": "clusters[clu.worship.purity.09]",
+   "severity": "major",
+   "problem_zh": "『飲食潔淨與食物禁忌』polarity 標 mixed，把不同規範混成一群：瑪加伯『寧死不食』（禁）、馬可福音／羅馬書『食物不使人不潔』（許）、道教功過格『食肉／酒／五辛後入壇計過』（儀式前節制）、供養進獻之物不潔（clm.gongguoge.guo2.05.g 講供品，不是飲食禁忌）、clm.riyad.308.a（禁騎食穢駱駝，是動物使用）、clm.pli.snp2.2.a（吃肉不是臭穢，是定義而非食物規範）。",
+   "suggestion_zh": "拆為至少：(a)食物本身須避免（猶太教、瑪加伯）；(b)食物不使人不潔（馬可、馬太、羅馬書、經集）；(c)食肉酒辛後不得入壇或持念（道教）；供品潔淨移到 13 或另群；駱駝一筆移到邊緣群。"
+  },
+  {
+   "where": "clusters[clu.worship.purity.03] / [01] / [04] / [12] / [15]",
+   "severity": "major",
+   "problem_zh": "備註自承印度教與猶太教由標題關鍵字機械分群，抽查確有誤置：03『行禮拜前須先潔淨』core 含『集體禮拜勝於家市禮拜』『為禮拜留寺』『就寢時右側臥並祈禱』『潔淨穿戴右側為先』等與潔淨前置無直接關係者；04『不潔時不得從事宗教行為』含『朝會前的晨間儀程』『親族為墮落者行斷絕儀式』『見身過患而不執著』等；12 含猶太『譴責褻瀆安息日』『不遵從先祖的律例』『從那裡出來』等；15『內在與道德潔淨』core 含 clm.2-esdras.15.20-33.c（犯罪違命者不蒙拯救）、clm.revelation.21.22-27.a（污穢者不得入城）。群的大小（01:121、12:111）因此失真，讀者按群比較時會被誤導。",
+   "suggestion_zh": "對 peripheral/variant 與非 core 成員逐筆回查，無法對應該群『規範內容』者移到邊緣群（20）或另設群；03 應只收『禮拜／儀式前』的潔淨要求；15 只收明言潔淨在心或德行者。備註中『人工歸類』的說法也應改成已抽查範圍。"
+  },
+  {
+   "where": "conflicts（缺漏）：錫克教內部",
+   "severity": "major",
+   "problem_zh": "錫克教傳統內有明顯張力卻未列衝突：clm.srm.04.a（黎明前須沐浴）、clm.srm.05.r（入谷德瓦拉須潔淨自身、洗腳）、clm.srm.24.p01.g（受甘露前沐浴洗髮）對照 clm.japji.06.a（不蒙神悅納沐浴何為）、clm.sukhmani.03.3.a（身體潔淨不能清除心汙）。位置段雖在 internal_variation 提到，但沒有 intra_tradition 或 contextual 的衝突紀錄，雙方也未分析是『程序要求』與『除罪／清心』不同問題。",
+   "suggestion_zh": "新增 conf.worship.purity.sikh-bathing-srm-vs-japji，type 以 contextual 或 interpretive 為主、alternative_types 含 intra_tradition，寫明行為準則談資格與儀式前整備，聖典談洗浴能否清心，並引雙方證據。"
+  },
+  {
+   "where": "conflicts[conf.worship.purity.food-defilement-torah-vs-gospel]",
+   "severity": "major",
+   "problem_zh": "問題寫『進入口中的東西是否使人不潔』，但所引猶太教主張 clm.leviticus.11.39-47.a 內容是『觸碰可食動物死屍者不潔到晚上』（接觸），不是食用；與馬可福音 7:17-23.a（從外面進入的不使人不潔）並非同一問題。同一段的 .b（吃死屍肉者須洗衣）才談食用，但也只是死屍而非食物類別。對照不實，且『同一類食物潔淨問題』的說法過強。",
+   "suggestion_zh": "改引 clm.leviticus.11.39-47.b 或猶太教關於不潔動物禁食的主張，並把問題限縮為『食用被判為不潔之物是否造成不潔／違禁』；conditions_zh 要註明利未記談接觸與食用兩層；type 以 contextual 加 intra_tradition（基督教內是否仍守）較合適。"
+  },
+  {
+   "where": "conflicts（缺漏）：食肉／飲食前置與『吃肉不污』",
+   "severity": "minor",
+   "problem_zh": "道教功過格（clm.gongguoge.guo4.03.d 食肉後入壇念善、guo4.05.b 食五辛後持念計過）與上座部 clm.pli.snp2.2.a（吃肉不是臭穢）、儒家齋戒不茹葷之間，沒有任何衝突或 no_conflict 紀錄；只在 cluster 09 混放。",
+   "suggestion_zh": "新增一筆 contextual 或 no_conflict：道教／儒家把食肉作為入壇前的儀式整備，上座部否認吃肉本身是污穢，但後者談的是 āmagandha 的定義，不是入壇前節制。"
+  },
+  {
+   "where": "comparison.positions[mohism] / comparison.cannot_claim[3] / comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "位置稱墨家『只有邊緣條目』，並在 cannot_claim 寫『不能說墨家…對潔淨有立場』，但 clm.mozi.12.08.b 的 stance 即 praise:worship.purity，內容是聖王『齋戒沐浴、潔淨備祭』，已在 cluster 13 為 core，與儒家的祭前齋戒同型。與自己的分群矛盾，摘要也漏掉墨家。",
+   "suggestion_zh": "改為『墨家僅一筆直接條目（12.08.b：統治者齋戒沐浴潔淨備祭），另兩筆為間接』；cannot_claim 只對斯多亞與墨家的其餘部分成立；agreements 可加儒家、墨家、道教祭祀前整備的 same_norm／overlapping。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "『都要求在宗教行為前以水洗淨身體』的證據不全貼：clm.numbers.19.11-22.b 是接觸屍體後第三、第七日灑水與洗身，屬死亡不淨的回復，不是宗教行為前的準備；clm.srm.04.a 是黎明起身沐浴，原文未限定為某項儀式之前。",
+   "suggestion_zh": "把猶太教證據換成祭司／入聖所前洗身的主張（如 Aaron 進聖所前洗身），或把陳述改成『都有以水洗淨的要求，時機各異（行禮前、死亡後、每日晨）』。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "把伊斯蘭放進『飲食、聲樂或行為節制放在儀式前整備』，但引用的 clm.quran.004.r07.b 是『大不淨者不得禮拜至沐浴』（借同節的醉酒禁令只在原文前半，主張本身談 junub），並無飲食或聲樂節制；與儒家齋戒（不飲酒、不聽樂）不同型。",
+   "suggestion_zh": "將伊斯蘭移出，或改引能明言禮拜前戒酒的主張；道教與儒家兩者的 overlapping 保留。"
+  },
+  {
+   "where": "conflicts[conf.worship.purity.birth-impurity-manu-vs-sikh]",
+   "severity": "minor",
+   "problem_zh": "標題與問題談『飲食是否受污』，但摩奴法論 clm.manu.05.063-074.n 只說共水親遇出生三夜後潔淨，原文沒有飲食受污；兩邊並非同一命題。conditions_zh 先說『面對不同社群』又說『若同一人接受兩者則真正相反』，與 type contextual、alternative logical 的取捨沒有說明。resolution 稱『明確的反對』，但錫克教條文是否針對摩奴法論並無證據。",
+   "suggestion_zh": "改引同時談出生不淨與飲食者（如 clm.manu.05.057-062.c 或相關飲食禁忌），或把問題改為『出生是否造成須守的不淨期』；將『明確反對』改為『條文明言不信 sutak，未點名對象』。"
+  },
+  {
+   "where": "conflicts[conf.worship.purity.varna-purity-vs-birth-brahmin]",
+   "severity": "minor",
+   "problem_zh": "摩奴法論談啜水等潔淨程序依種姓不同，法句經談『誰才算婆羅門』，兩邊所答不是同一問題（儀式潔淨的做法 vs 資格定義）。conditions_zh 已承認，但仍列為 contextual 並把 logical 放在備選，會暗示有可比的對立。",
+   "suggestion_zh": "type 改 no_conflict 或 interpretive（只在把法句經讀成否定種姓潔淨差異時才衝突），並移除 logical 備選。"
+  },
+  {
+   "where": "conflicts[conf.worship.purity.washing-vs-water-useless] / [islam-wudu-vs-jain-water]",
+   "severity": "minor",
+   "problem_zh": "兩筆都標 contextual，但 resolution 又說兩者對水的宗教價值評價確實不同；實際上是『儀式資格』與『除業』兩個不同命題，更接近 no_conflict 或 justification_only（理由不同），『contextual』易被理解為適用不同人群。另外 Jain 是以『殺生』理由反對，伊斯蘭未談水中生命，這點只在標題出現。",
+   "suggestion_zh": "第一筆可改為 interpretive（只在把『水淨』讀成除罪才衝突），第二筆改 no_conflict，並在 conditions_zh 區分『資格要求』與『除業主張』。"
+  },
+  {
+   "where": "conflicts[conf.worship.purity.christian-food-maccabees-vs-romans]",
+   "severity": "minor",
+   "problem_zh": "把次經瑪加伯上與羅馬書當同一傳統內分歧，但瑪加伯上是敘述性記載（讚許寧死不食），且次經是否為正典因教派而異；語料中 stance 為 praise 並非規範命令。",
+   "suggestion_zh": "在 conditions_zh 說明次經正典地位因宗派而異，並標註 1 Maccabees 為史事敘述；type 可保留 intra_tradition 但狀態標 contested。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "claims 與 stances 含 clm.pli.dn2.p10.b（比丘不以祭祀、法術、醫療謀生），這是生計戒，與潔淨只有間接關係（cluster 19 中也標 peripheral），卻成為『prohibit』立場與『比丘不以祭祀法術為生』的內容，容易讓人誤以為上座部禁止潔淨儀式。",
+   "suggestion_zh": "從 position 的代表主張與 stances 移除 prohibit 與該句，或明寫為『與潔淨間接相關』。"
+  },
+  {
+   "where": "comparison.differences[2]（reasons）",
+   "severity": "minor",
+   "problem_zh": "把『潔淨是信仰的一半』當作伊斯蘭的『理由』，該主張是讚許（praise），不是為何要潔淨的理由；伊斯蘭 position 的理由欄在 quran.005.r02.a 另有『真主不欲使你們為難，而欲潔淨你們』更貼切。猶太教『不潔者不可近聖』與儒家『整齊心志』是理由，兩者性質不同，並列顯得對等。",
+   "suggestion_zh": "改引 clm.quran.005.r02.a 的 reasons，並註明『信仰的一半』是讚許。"
+  },
+  {
+   "where": "comparison.summary_zh / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "摘要說『多數表面上相反的立場，其實是不同對象、不同問題』，但 7 筆衝突中 6 筆為此類，且衝突內自己承認有真實評價差異（水的宗教意義、出生不淨）；結論偏強。cannot_claim 只有 4 條，缺少：『不能說伊斯蘭、錫克教整體反對或接受外在潔淨（兩者內部皆有層次）』『不能由印度教、猶太教筆數多推出它們的潔淨觀念較重要（語料收錄量偏差）』『不能說猶太教的潔淨規定等同道德潔淨』。",
+   "suggestion_zh": "弱化摘要句，並補上述 cannot_claim；特別要明說筆數反映收錄量。"
+  },
+  {
+   "where": "notes_zh",
+   "severity": "minor",
+   "problem_zh": "備註出現『mind.equanimity 等其他概念不在本檔範圍』，與本概念無關，疑為殘留；又稱其餘傳統『逐筆人工歸類』，但 srm.17.e、2 Esdras 等有誤置，說法不準確。",
+   "suggestion_zh": "刪除無關句，並改述歸類方式與已知限制。"
+  }
+ ]
+}

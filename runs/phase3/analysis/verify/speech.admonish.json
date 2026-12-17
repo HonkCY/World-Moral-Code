@@ -1,0 +1,103 @@
+{
+ "concept": "speech.admonish",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上分析謹慎，cannot_claim 與多數 conflict 的條件寫得清楚，儒家父子『責善／諫爭』的 interpretive 判斷與猶太『告知／寬恕』的 contextual 判斷都合理。主要問題：(1) agreements 第一項把對象與強度不同的條目標成 same_norm；(2) cluster 01、19、05、16、02、12 混入並非同一規範的成員（例如不哀求乞憐、耆那同修指正、妻子處置、Trent 告解）；(3) persistence-vs-stop 把三種不同的『停止』與基督教內部的張力混為一談；(4) 數個 contextual 其實是 no_conflict；(5) 若干應記錄的對照與證據缺漏。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0] (same_norm, 9 傳統)",
+   "severity": "major",
+   "problem_zh": "把基督教、猶太教、伊斯蘭、儒家、上座部、東亞大乘、道教、墨家、印度教標為 same_norm，但各家引用的主張對象與強度不同：墨子 11.02.c 是對『上』的規諫、印度教 Vidura 34.001-011.a 是 recommend 且對象是『自己不願其敗亡的人』、道教功過格 gong4.10.a 是以記功鼓勵勸人、儒家 14.08.b 只是反問『忠焉能勿誨』。這些不是同一條規範。",
+   "suggestion_zh": "改為 overlapping，並在文字中註明對象（上位者／關切者／同伴／僧團）與強度（require／recommend／記功）的差異；只有基督教路加17、猶太 pos205、僧團三諫等對象近似者才可稱 same_norm。"
+  },
+  {
+   "where": "clusters[clu.speech.admonish.01]",
+   "severity": "major",
+   "problem_zh": "『勸誡、指出並糾正犯錯者（一般義務）』收入多筆並非規勸他人過錯的主張且標為 core：acaranga.2.05.02.m（遇盜索衣不哀求乞憐）、aquinas q032.a03.d（施予與拒絕）、thag3.8.b（督促親族供養比丘）、mencius 3A.04.p02.i/k（勞之來之，君上施教）、analects.03.21.a（成事不說、遂事不諫、既往不咎，其實是 discourage）、leviticus.19.13-19.j（不可心中恨弟兄）、1-samuel.25.32-44.a（亞比該勸阻）。norm_zh 寫『不可置之不理』，與 analects 03.21 的方向相反。",
+   "suggestion_zh": "把與規勸無關者改為 peripheral 或移出；analects.03.21.a 移到 cluster 09 或另立『不追究既往』並在比較中說明與一般義務的張力。核心成員只留實際說出『指出／勸誡他人過錯』者。"
+  },
+  {
+   "where": "clusters[clu.speech.admonish.19] (辱罵、蓄意羞辱，非規勸)",
+   "severity": "major",
+   "problem_zh": "此負向群收入耆那教 acaranga.2.02.02.p01.e/f/g（應指正逾期居留、未隔期再住、與他派同住，stance=require）與 acaranga.2.03.03.i（索回財物不哀求），這些是同修間指正或與辱罵無關的條目；耆那教 position 又引用 p01.e 作為『同修之間指正』，與本群標籤『非規勸』矛盾。另有 kalpa-samacari.23.a 與 enchiridion.33.j 也只是間接相關。",
+   "suggestion_zh": "把 acaranga.2.02.02.p01.e/f/g 移到 cluster 01 或 24（同修互相指正）；acaranga.2.03.03.i、2.05.02.m 另列 peripheral 並註明『標記為此概念但內容是不哀求乞憐』。"
+  },
+  {
+   "where": "conflicts[conf.speech.admonish.persistence-vs-stop]",
+   "severity": "major",
+   "problem_zh": "(1) 同一衝突把三種不同的『停止』混在一起：孔子（朋友，免自辱，停的是勸者面子）、亞奎那（預期對方更壞，停的是對對方的傷害）、上座部 an4.111.b（佛與同梵行者不再教誡不受調御者，並稱之為聖律中的『殺』，是對受教者的評價而非勸者的許可）。(2) 金口若望（持續勸）與亞奎那（可停）同屬基督教，內部張力卻被當成跨傳統處理，未標 intra_tradition。(3) 猶太 pos205.a 還說『即使受咒罵羞辱仍應繼續』，與孔子『無自辱焉』的理由正面相對，但 conditions_zh 沒提。(4) 評論中提到的 pli-att.snp2.6.p01.b 與上座部 mn103 都沒有證據。",
+   "suggestion_zh": "alternative_types 加入 intra_tradition；conditions_zh 分開寫三種停止的理由與對象；補上 snp2.6 與 mn103.p02.b/pli-att.mn103.d（先審察、無法助人則捨）的證據；說明 an4.111.b 不是勸者可停的許可。"
+  },
+  {
+   "where": "clusters[clu.speech.admonish.05] (依序：先私下，再邀見證，必要時公開)",
+   "severity": "major",
+   "problem_zh": "收入 quran.004.r06.c（對擔心違逆的妻子：勸誡、床榻分開、擊打；丈夫對妻子的處置）作為依序規勸成員；這是婚姻關係中含體罰的規範，與基督教／猶太教同伴間逐步勸誡不是同一類，放在同群會讓讀者誤以為伊斯蘭有同型的『私下→見證→公開』次序。另 neg303.b（勸四五次之後仍應勸）、titus.03.01-11.h（兩次勸戒後拒絕結黨者）屬『持續與終止』而非私下／公開次序。",
+   "suggestion_zh": "把 quran.004.r06.c 移出並自成『夫對妻的勸誡與處置』群，或標 peripheral 並在 note_zh 說明對象與手段不同；neg303.b、titus.03 改入 cluster 09。"
+  },
+  {
+   "where": "conflicts[conf.speech.admonish.nun-monk-instruction]",
+   "severity": "minor",
+   "problem_zh": "type 主型別為 contextual，但 description 與 conditions 自己寫『不對稱的授權，不是同一對象上的相反要求』，且全部在上座部內，實質是 no_conflict（或單純的身分差異）；an1.219 的 Nandaka 讚歎 evidence 缺。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 保留 contextual），並補入 an1.219-234.f 的證據；或乾脆從衝突列表移到 differences（population）。"
+  },
+  {
+   "where": "conflicts[conf.speech.admonish.punished-monk-reminding]",
+   "severity": "minor",
+   "problem_zh": "kd12.01.p01.r 是受別住（parivāsa）的比丘不得使正常比丘憶罪（sāraṇā），與 bu.ss13 對污家比丘的勸止是不同程序、不同身分，兩者並無相反要求；標 contextual 顯得有衝突。cluster 15 的 norm 又寫『受特定羯磨處分的比丘不得教誡比丘尼』，與 cluster 16 對 kd12 的歸類（不得提醒他人過犯）不一致。",
+   "suggestion_zh": "改為 no_conflict；cluster 15 的 norm_zh 與成員核對，區分『比丘尼不得教誡比丘』、『受羯磨者不得教誡比丘尼』與『受處分者不得提醒他人過犯』三種規範。"
+  },
+  {
+   "where": "conflicts[conf.speech.admonish.preach-without-practice]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭 riyad.024.a 是譴責言行不一；上座部 an5.18.a 只是把『勸人而不自修』歸類為利他，沒有評價言行不一，記錄本身也承認『不能補成同意或反對』。這樣是把『沒有談到』當成 interpretive 衝突。而真正對比的基督教（亞奎那 q033.a05.a 允許犯罪者謙卑勸誡 vs 伊斯蘭譴責）未與之連結。",
+   "suggestion_zh": "type 改為 no_conflict 或降為 differences（assumptions）；改以 riyad.024.a vs aquinas q033.a05.a/a05.e vs chrys h023.p03.a 的跨傳統對照為主，並把上座部 an5.18.a 列為不同面向。"
+  },
+  {
+   "where": "comparison.agreements[3] (對不受勸者可停止)",
+   "severity": "minor",
+   "problem_zh": "overlapping 把孔子（免自辱）、亞奎那（預期更壞）、上座部 an4.111.b（對三種方式皆不受調御者不再教誡，且稱為『殺』）併為『可以停止或擱置』，理由與規範性質不同，且同一記錄又有金口若望要求持續勸誡。",
+   "suggestion_zh": "statement_zh 補明理由差異並註明基督教內部有相反條目（chrys h059.p09.c）；an4.111.b 不宜寫成許可。"
+  },
+  {
+   "where": "comparison.agreements[2] (方式宜溫和、不使人蒙羞)",
+   "severity": "minor",
+   "problem_zh": "納入伊斯蘭 quran.016.r16.c（召人走向主道）、耆那 sutrakritanga.1.14（教導學生）與儒家 dizigui（子對父），對象多為教導或召導而非糾正過錯；同一記錄又有提多書、孔子『鳴鼓而攻』、Trent 3.06.p04.b『以羞辱與神罰作勸戒』等相反條目，後者未進入任何衝突。",
+   "suggestion_zh": "statement_zh 註明對象類型；在 harsh-or-gentle 或 open-rebuke-vs-shame 補入 trent-cat.3.06.p04.b 對 sefer-hamitzvot.pos205.c 的對照。"
+  },
+  {
+   "where": "comparison.differences[assumptions] (上座部特有『勸他』作品格評價)",
+   "severity": "minor",
+   "problem_zh": "稱『其他傳統較少把勸他當作品格評價的獨立一項』，但伊斯蘭 quran.003.r12.a、009.r14.e 讚許勸善止惡者、道教功過格以勸人記功，同樣把勸他當成評價項。這是以筆數推論，違反『頻率不等於正當性』與只依語料的原則。",
+   "suggestion_zh": "改寫為只陳述上座部有『自行並勸他』的二元評價結構，刪去『其他傳統較少』；或加入伊斯蘭、道教對照條目。"
+  },
+  {
+   "where": "clusters[clu.speech.admonish.16]",
+   "severity": "minor",
+   "problem_zh": "label/norm 只講僧團自恣與懺罪，但 core 成員含 8 筆天主教 trent-cat.2.penance（告解牧靈：勸勉羞於告罪者、遣回無準備者、勸賠還），是聖事告解時神職的做法，與自恣『邀請他人指出過失』是不同規範，且 norm_zh 未涵蓋。",
+   "suggestion_zh": "把 Trent 告解條目移到 02（職分者）或另立『告解中的勸勉』，保持 16 只含僧團程序。"
+  },
+  {
+   "where": "clusters[clu.speech.admonish.02] / [clu.speech.admonish.12]",
+   "severity": "minor",
+   "problem_zh": "02 把先知受命宣告罪行（Ezekiel 多筆）、牧者日常教導（Trent 3.07/3.08 多筆）、學徒私下指出教師違規（apastamba 1.04.15-29.j，方向為下對上）、耕柱子受責（mozi 46.01.a，被規勸者）全標 core，norm 太寬。12（上對下）收入 aquinas q033.a03.a/b/c（長上對所託者的責任，方向相反）、zhuangzi.29.01.b、hanfeizi.12.02.d（discourage），但 polarity 標 positive。",
+   "suggestion_zh": "02 依『先知宣告』『牧者教導』『長上責任』拆分；apastamba 1.04.15-29.j 與 mozi 46.01.a 改入 12 或 10；12 的 polarity 改 qualifier/mixed，並把方向相反者移出。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "遺漏幾組可記錄的對照：(1) 孔子 analects.03.21.a『遂事不諫』與 chuanxilu.3.296.a『不去責人』對各傳統的一般義務（只在 cluster 內，未入 conflicts）；(2) 基督教內部 chrys h059.p09.c（持續）vs aquinas q033.a06.b（可停）；(3) trent-cat.3.06.p04.b（以羞辱作勸戒）vs sefer-hamitzvot.pos205.c/neg303.a（不得使人蒙羞）；(4) 猶太 pos205.a 持續到被打 vs 孔子『無自辱』。",
+   "suggestion_zh": "新增對應 conflict 或把它們併入既有 conflict 的 claims 與 evidence，並標 intra_tradition 或 contextual。"
+  },
+  {
+   "where": "conflicts[evidence 缺漏]",
+   "severity": "minor",
+   "problem_zh": "多個衝突的 claims 清單有主張但 evidence 沒有該筆：father-son-zeshan 缺 mencius.4A.18.c；persistence 缺 snp2.6.p01.b；public-or-private 缺 aquinas q033.a07.p02.c；remonstrate-superior 缺 mencius.2B.09.c；nun-monk 缺 an1.219-234.f。不符『雙方各一筆證據』且 description 引用了未附證據的主張。",
+   "suggestion_zh": "補上 evidence（逐字引文與 side），或從 claims/description 刪除該筆。"
+  },
+  {
+   "where": "comparison.summary_zh / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "summary_zh 的少量條目名單列道家、斯多噶、耆那教、印度教，漏列法家（4 筆）與墨家（7 筆）；斯多噶 33.j（不要苛責參與性事者）與 daojia（勸孔子勿往）並非『勸誡他人過錯』的核心，卻列為一個傳統的立場。cannot_claim 缺：(a)『不能把 an4.111.b 的「不再教誡」當作許可勸者停止』；(b)『不能把伊斯蘭 quran.004.r06.c 的夫對妻處置視為與其他勸誡次序等同』；(c)『不能由 Mencius 4A.18 推論儒家反對朋友間責善（4B.30.f 說責善是朋友之道）』。",
+   "suggestion_zh": "補入上述 cannot_claim；summary_zh 加上法家、墨家並註明斯多噶、道家條目只是間接相關。"
+  }
+ ]
+}

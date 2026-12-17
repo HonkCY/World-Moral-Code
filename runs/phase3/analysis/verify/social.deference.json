@@ -1,0 +1,115 @@
+{
+ "concept": "social.deference",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分析大致忠於主張，衝突多已正確標為 contextual／intra_tradition／no_conflict，並未濫用 logical。主要問題有三：(1) 妻子順服的跨傳統 same_norm 把基督教（1 Tim 談婦女學習）與巴利注釋層併入，掩蓋對象與強度差異；(2) birth-vs-virtue 把巴利單純描成依德行，忽略 cluster 26 中巴利亦有依出身與身分的敬重，且不應附 logical；(3) 漏掉印度法經內部對墮落者是否仍致敬的直接對立（Apastamba 1.28 vs Manu 4.30／9.238）。另有若干次要問題：部分衝突的情境為整理者補出（婚禮、同類受處分者互禮）、數個 conflict 類型與自己的 resolution 不一致、cluster 10 與 26 混入不同規範、cannot_claim 缺注釋層與敘事不等於規範等限制。",
+ "issues": [
+  {
+   "where": "comparison.agreements[4]（妻子敬順丈夫，same_norm）",
+   "severity": "major",
+   "problem_zh": "此項把基督教列為「妻子敬順丈夫」的共同規範，但基督教唯一的依據 clm.1-timothy.02.08-15.c 的對象是「婦女」（women）而且內容是「安靜順服地學習」，並未談夫妻關係。巴利側的 an8.46.p02.b 談的是敬待「丈夫所尊重的父母、沙門婆羅門」，不是對丈夫本人的順服；巴利主要的夫妻條文來自注釋（dhp-att 家訓：不先於公婆丈夫坐臥飲食），且《摩奴法論》明言「即使丈夫品行不良」仍敬如神、錫克教著重「敬畏與愛」，強度與理由差異很大。標為 same_norm 掩蓋這些差異。",
+   "suggestion_zh": "基督教若無談夫妻的主張就不應列入，或改為 overlapping／same_norm_different_reasons 並註明 1 Tim 只談婦女的學習；巴利部分註明主要來自注釋層與「敬待丈夫所敬者」；補入《摩奴法論》「丈夫品行不良亦然」的條件差異。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.birth-vs-virtue] 與 comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "此衝突與 Theravada 立場摘要把巴利側描述成「依德行而非出身」，但同一語料中的巴利主張亦有依出身或地位的敬重：clm.pli-att.mn56.p02.a（如來出身極高貴，在家也應受禮敬）、clm.pli-att.sn3.1.p02.a（不可輕慢年幼王子）、clm.pli.mn135.p02.c（恭敬招高貴家世），這些就在 cluster 26 的 core 成員裡。因此並非「印度法經依出身 vs 巴利依德行」的整齊對立，巴利內部其實兩者並存；Theravada 立場的「依德行」也過於單一。另 alternative_types 列了 logical，但雙方對象與社群不同（結論欄自己也說可讀為不同社群的規範），logical 不成立。",
+   "suggestion_zh": "在描述中加入巴利注釋亦有依出身／身分敬重的主張，並指出巴利內部的張力；移除 alternative_types 的 logical（或明說不採用）；Theravada 立場補上「也有依王族出身與身分」。"
+  },
+  {
+   "where": "conflicts（缺漏）：Apastamba 1.28 vs 《摩奴法論》4.30",
+   "severity": "major",
+   "problem_zh": "語料中 clm.apastamba.1.28.01-11.f 要求偶遇墮落的老師或親族時仍行執足禮、默然離去；而 clm.manu.04.030-038.a 規定對異端、欺詐者連言語禮敬也不給，clm.manu.09.238-250.b 要求棄絕大罪者且「不致敬」。這是印度法經內部對品行有虧者是否仍須致敬的直接對立（兩者都在 cluster 10 內），分析卻只做了 manu 9.313 vs 4.30，且在 flawed-authority 條目中沒有引用 Apastamba。",
+   "suggestion_zh": "新增 intra_tradition 衝突（或併入 brahmin-occupation／flawed-authority），列 apastamba.1.28、manu.04.030-038.a、manu.09.238-250.b、manu.09.313-323.c，並說明對象（老師親族 vs 異端欺詐者 vs 大罪者 vs 婆羅門）與身分差異。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.wife-deference]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說《荀子》所說是「婚禮中相感的情境」，但 clm.xunzi.27.036.b 只說咸卦所顯示的夫婦之道是相感、以男下女，並沒有指婚禮；這是整理者補出的情境。另 1 Tim 談的是婦女的學習而非夫婦間的讓先，問題設為「夫婦之間」並不準確。",
+   "suggestion_zh": "改寫為「注釋咸卦所說的夫婦之道」，刪去「婚禮」；說明 1 Tim 的主張對象為婦女而非特指妻子，或改以其他主張代替。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.servants]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.mil4.1.e 是彌蘭王「自願承諾這七日」對僕役謙下，對象 rulers、條件為問難前七日，並非一般的「居上位者對僕役應謙下」規範；描述與 resolution 把它寫成一般規範。no_conflict 的結論可以保留，但對該主張的描述過度概化。",
+   "suggestion_zh": "在 description_zh 與 cluster 05 的 norm_zh 註明這是彌蘭王的自願、限期承諾。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.bowing-forms]",
+   "severity": "minor",
+   "problem_zh": "type 標為 contextual，但自己的 resolution_zh 寫「不構成衝突」，兩者不一致；伊斯蘭談的是朋友間的鞠躬，印度法經談的是學生向尊長接足，行為與對象都不同，近乎湊對。",
+   "suggestion_zh": "改為 no_conflict，或刪除這一筆而放進 differences（form）。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.king-vs-learned]",
+   "severity": "minor",
+   "problem_zh": "type 為 contextual，但同一文本兩條規則對象不同，且 clm.gautama.11.01-11.i 的 exceptions 明載婆羅門不在下座侍奉之列，文本自己已排除衝突。分析沒有提到這項明文例外，resolution 寫得像推論。",
+   "suggestion_zh": "改為 no_conflict，並引用該條的 exceptions（婆羅門除外）。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.yield-vs-not-yield]",
+   "severity": "minor",
+   "problem_zh": "標題「一律謙退居後」誇大：clm.daodejing.67.c 只是老子自述不敢為天下先為三寶之一，並未說一律或普遍規範；與《論語》「當仁不讓」是自述 vs 規範，不是同一層次的主張。",
+   "suggestion_zh": "標題改為「不敢為天下先 vs 當仁不讓於師」，並註明前者是老子自述的持守。"
+  },
+  {
+   "where": "conflicts[conf.social.deference.penalised-vs-seniority].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "「並允許同類受處分者依戒臘互相禮侍」未見於所引兩條主張（kd16.06.p02.f 與 kd11.27.h）的內容，疑為整理者補出。",
+   "suggestion_zh": "刪去或附上能支持此句的主張 id。"
+  },
+  {
+   "where": "comparison.agreements[3]（下位者敬畏順服君王，same_norm）",
+   "severity": "minor",
+   "problem_zh": "把儒家、基督教、猶太教、法家、印度法經併為 same_norm，但對象與強度不同：Hebrews 13 是教會領袖、Avot 3.12 是泛指上位者、Gautama 11 明文排除婆羅門、儒家內部又有《孟子》「不召之臣」與《荀子》「恭敬聽從」之別（分析自己也列為 summoned-minister 衝突）。",
+   "suggestion_zh": "改為 same_norm_different_reasons／overlapping，並在說明中註記對象不同與例外。"
+  },
+  {
+   "where": "clusters[clu.social.deference.10]",
+   "severity": "minor",
+   "problem_zh": "把多種不同規範併成一群：不禮破戒或異端者、比丘不禮女人／未受戒者／受處分者（律藏程序性規則）、伊斯蘭不向朋友鞠躬、不稱偽信者為主人、出家人不拜王親、棄絕大罪者。其中「不向朋友鞠躬」與「不稱偽信者為主人」並非「不應禮敬的對象」；與 cluster 09、20 亦重疊。",
+   "suggestion_zh": "把律藏的對象限制、品行／信仰有虧者不應禮敬、禮敬形式限制分開，將伊斯蘭鞠躬與出家人不拜王親移出。"
+  },
+  {
+   "where": "clusters[clu.social.deference.26]",
+   "severity": "minor",
+   "problem_zh": "把「依種姓與出身高低禮敬」與巴利「有德者雖卑生亦應敬」（sn3.24.d、sn1.81.b，peripheral 以 variant 納入）放在同群，兩者方向相反，歸為同一規範群會模糊差異；nor_zh 只描述依出身一面。",
+   "suggestion_zh": "把反出身的巴利條文移到 cluster 12，或在 note_zh 說明此群內含反方向成員。"
+  },
+  {
+   "where": "clusters[clu.social.deference.06]",
+   "severity": "minor",
+   "problem_zh": "此群 core 成員 13 筆為巴利注釋層（dhp-att、an-att）與阿含，且含 clm.xunzi.27.036.b「以男下女」（方向相反）以 variant 併入，norm_zh 雖提到「相對的以男下女」，但群的標籤仍為「妻子對丈夫的敬順」。",
+   "suggestion_zh": "note_zh 註明巴利成員多屬注釋，並把以男下女另列單獨群或標為 contrast。"
+  },
+  {
+   "where": "comparison.positions[judaism] 與 differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "differences 把 clm.sefer-hamitzvot.neg316.b（納西可放棄自己的尊榮、君王不可）列為「例外」，但該條談的是放棄自己受尊榮的效力，不是恭敬義務的例外；也被歸入 cluster 20（恭敬義務的例外與不讓）。立場中「君王不可放棄尊榮」用語也容易被讀成義務免除。",
+   "suggestion_zh": "把它從 exceptions 移到 scope 或另列；在 cluster 20 標為 peripheral。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "「莊子稱不尊賢為不仁」：clm.zhuangzi.31.05.b 的說話者是孔子（對子路），並非莊子自己的主張；而且該句屬於推崇尊賢，不是「居後處下」，與道家立場主軸（柔弱處下）性質不同。",
+   "suggestion_zh": "改為「《莊子》中記孔子說見賢不尊為不仁」，並註明與居後處下不同層次。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "「規定不宜向朋友鞠躬」：該條 stance 為 discourage（相遇時答「不」），不是規定；position 的「要求…並規定」混合不同強度。",
+   "suggestion_zh": "改為「勸阻向朋友鞠躬」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少數項重要限制：(1) 巴利的夫婦與家規多來自注釋層，不可當作經文本身的要求；(2) 僧團戒臘、處分等規則不可當作一般長幼恭敬；(3) 不能把《以斯帖記》（敘事）或某人物的自述（老子、孔子在《莊子》中的話）當作該傳統的規範；(4) 不能說各傳統的謙讓與「禮敬根據」可互換。",
+   "suggestion_zh": "補上述條目。"
+  },
+  {
+   "where": "comparison.agreements[0]（敬重年長者，same_norm_different_reasons）",
+   "severity": "minor",
+   "problem_zh": "claims 列入 clm.pli.sn11.11.b 與 clm.liaofan.3.16.i 等，此處道教（善書）與阿奎那的「年長」並不都是談年齡；若證據含職位或德行而非年齡，會把「敬德行者」混入「敬年長者」。",
+   "suggestion_zh": "逐筆確認各 claim 的對象為年長者；非年齡條文移出或改述。"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "concept": "mind.anger",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體上以 contextual／interpretive／intra_tradition 為主的衝突標記合理，引用的主張 id 皆存在，1096 筆主張全部歸群，cannot_claim 的方向正確。主要問題有三：斯多亞與上座部標為 complementary 缺乏互補證據；『連該怒時也不怒』的歸屬把耆那教與上座部說得超過主張所能支持；C09 群把方向相反的主張放在一起。另有若干次要問題：相應部誤作增支部、漏記 Maimonides 2.03 的『假裝發怒』例外、摘要漏列傳習錄、same_norm 合併過廣、少數群組對象混雜。",
+ "issues": [
+  {
+   "where": "comparison.agreements[4] (斯多亞與上座部 complementary)",
+   "severity": "major",
+   "problem_zh": "「complementary」缺少正面證據。所引上座部主張（pli-att.an1.11-20.p07.i 省察業的歸屬、mn20.p01.d 修慈）對象是比丘／出家眾，愛比克泰德 Enchiridion 20 對象是一般人；上座部的「省察自他各有其業」本身也是一種認知性的重新看待，與斯多亞「記得是自己的看法」並非各說對方沒說的面向，只是各傳統提供不同的對治手段。『沒看到衝突』被寫成互補，違反規範。",
+   "suggestion_zh": "降為 overlapping，或改成『各傳統提供不同的處理手段，對象不同（出家眾 vs 一般人）』並說明兩者都含認知性重新看待；若保留 complementary，須指出各自說了對方沒說的具體內容。"
+  },
+  {
+   "where": "comparison.differences[0] (norm：是否有合理的怒)",
+   "severity": "major",
+   "problem_zh": "把耆那教歸入「主張連該怒時也不怒」缺乏依據：所引耆那教主張（如 sutrakritanga.1.09.l『智者應對抗並戒除憤怒』，對象為出家者）只是一般性戒怒，沒有談『該怒之處』。上座部 sn11.11.g 是帝釋『願我終身不怒』的誓願，也未明說正當之怒的情形；只有 Maimonides 2.03 與優婆塞戒經（敘述如來過去『可瞋之處不生瞋』）較直接。這使『承認合理怒 vs 連該怒也不怒』的二分把未論及此點的傳統放到了一邊。",
+   "suggestion_zh": "改寫為：Maimonides 第二章、屈梭多模『更高的義』、優婆塞戒經敘述明確涉及『該怒時也不怒』；上座部與耆那教文本主張斷除瞋怒，但語料未直接處理『正當之怒』是否例外。cannot_claim 可補一條。"
+  },
+  {
+   "where": "clusters[clu.mind.anger.09]",
+   "severity": "major",
+   "problem_zh": "同一群同時放入『依理義該怒／當怒不怒是過失』（aquinas a08.a require、mencius 1B.03.f、jinsilu 02.004.c）與『連該怒也不怒』（mt-deot.2.03.b、chrys p06.e、youposai 06.p02.l）以及 mencius 1B.03.e『血氣之怒不可有』、aquinas a01.b/a02.c（condemn）。這是規範內容相反的主張，polarity 標 mixed 雖有說明，但分群規範是依規範內容分，不是依議題分；讀者看群標籤與成員數無法分辨立場。",
+   "suggestion_zh": "拆成至少兩到三群：（a）合於理義的怒可容許／當怒而怒、（b）連該怒時也不怒、（c）對怒作條件區分（血氣之怒 vs 理義之怒、適時 vs 不適時）；或在成員 note_zh 逐筆標示方向。"
+  },
+  {
+   "where": "conflicts[conf.mind.anger.warranted-anger] description_zh",
+   "severity": "minor",
+   "problem_zh": "稱『增支部式的帝釋誓言』，但所引主張 clm.pli.sn11.11.g 出自相應部（Saṃyutta, SN 11），不是增支部。另外將優婆塞戒經 06.p02.l 寫成『稱菩薩於可瞋之處不生瞋』，原主張是敘述如來過去為菩薩時的相業，不是對一般人的規範。",
+   "suggestion_zh": "改為『相應部的帝釋誓言』；優婆塞戒經改述為『敘述如來過去為菩薩時於可瞋之處不生瞋』。"
+  },
+  {
+   "where": "conflicts[conf.mind.anger.maimonides-moderate-vs-extreme] 與 cannot_claim",
+   "severity": "minor",
+   "problem_zh": "漏掉 mt-deot.2.03.b 的例外：為管教兒女、家人或使公眾敬畏時，可『顯出發怒的樣子』而內心平靜。這與『連該怒時也不怒』是否為完全不表現怒直接相關，也與屈梭多模『為糾正他人而怒』可對照，但分析中完全未提。",
+   "suggestion_zh": "在此衝突的 resolution_zh 與 comparison.differences 補一句：Maimonides 第二章允許為管教『假裝發怒』，內心不怒；並補 cannot_claim：不能說該文本禁止一切外顯的怒。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "列舉『直接容許或讚許』的傳統時漏掉傳習錄（clm.chuanxilu.3.290.a，stance permit：七情不分善惡）。此外『朱熹與近思錄』的承認來自朱熹所引張敬夫與近思錄注疏，並非孟子本文，摘要未區分經文與注釋層次。",
+   "suggestion_zh": "摘要補入傳習錄，並註明理義之怒的依據是注釋傳統（朱熹引張敬夫、近思錄）。"
+  },
+  {
+   "where": "comparison.agreements[0] (same_norm，涵蓋十一個傳統)",
+   "severity": "minor",
+   "problem_zh": "以 same_norm 合併十一個傳統，隱藏強度與對象差異（律藏逐條禁止、出家者要求斷除、箴言與新約的勸戒、儒家的『中節』）。差異雖列於 differences，但此條陳述『多數傳統要求不發怒或克制』會讓人讀成同一規範，同時又把阿奎那、儒家等部分承認怒的傳統放入。",
+   "suggestion_zh": "拆成『出家／修行者斷除』與『一般人克制、勸阻』兩條，或將 kind 改為 overlapping 並在陳述中標明強度與對象不同。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "未記錄墨子『必去喜怒』（mozi.47.07.a，all_people）與朱熹引張敬夫『理義之怒不可無』（mencius.1B.03.f，require）之間的直接對比；現有 mohist 衝突只對照近思錄 01.038.a『發而中節』。另外阿奎那 a08.a『當怒而不怒是罪』與上座部／Maimonides 第二章的對照已涵蓋於 warranted-anger，但與墨家的『去怒』沒有交叉。",
+   "suggestion_zh": "在 mohist-remove-emotion-vs-moderate 加入 mencius.1B.03.f 與 jinsilu.02.004.c 為證據，或另立一筆。"
+  },
+  {
+   "where": "clusters[clu.mind.anger.02, clu.mind.anger.12, clu.mind.anger.10]",
+   "severity": "minor",
+   "problem_zh": "C02 把『出家眾、修行者』與『學生』合群，對象不同（出家身分的斷除要求 vs 受教者的守禮）；C12 同時含『婦女、妻子、僕婢不易怒』與『父親不可激怒子女』，是方向不同的兩種規範；C10 把論語『不慍』與傳習錄 permit 並置。",
+   "suggestion_zh": "C02 將學生另分或標 variant；C12 拆成『身分角色自己不易怒』與『不激怒他人』；C10 在成員 note_zh 標示傳習錄 permit 為不同層次。"
+  },
+  {
+   "where": "clusters[clu.mind.anger.01, clu.mind.anger.19] 與 notes_zh",
+   "severity": "minor",
+   "problem_zh": "C01 有 284 筆、C19（周邊）有 315 筆，合計超過半數主張落在大型概括群，強度混雜（prohibit／discourage／condemn），較難看出具體規範差異。",
+   "suggestion_zh": "C01 依強度或對象再分；C19 若僅為歸屬用途，建議在 UI 或摘要中明確標示不計入規範比較。"
+  }
+ ]
+}

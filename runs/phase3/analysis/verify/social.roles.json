@@ -1,0 +1,193 @@
+{
+ "concept": "social.roles",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整、所有主張 id 皆存在且每筆皆已歸群。主要問題：(1) 一項 complementary 缺少互補證據（基督教與印度教其實是 overlapping）；(2) 『各守職分不越職』一項把猶太教聖職專屬、法家任官不兼、斯多亞量力而為等不同規範併為『同規範異理由』；(3) 三筆衝突是構造出來的或證據與描述不符（servant-obedience-vs-freedom、zhengming-vs-xingming、renouncer-vs-human-relations），把『沒談到』當作衝突；(4) 有四個分群 lump 了不同規範（clu.13 上座部、clu.19 古蘭經先知地位、clu.16 彌蘭陀問經、clu.20 與 label 不符）；(5) 道家立場實為郭象注、上座部六方（dn31）被遺漏、cannot_claim 與 differences 有缺漏。",
+ "issues": [
+  {
+   "where": "comparison.agreements[3] (complementary: christianity, hinduism)",
+   "severity": "major",
+   "problem_zh": "標為 complementary，但所引 luther-sc.duties.09.a/10.a 與 gautama.10.55-67.f/g 兩邊都在說同一件事（在下者服事、在上者亦有責任），沒有指出『各自說了對方沒說的什麼』；這是 overlapping/同規範，不是互補。且兩邊內容不對等：路德只說主人『不要威嚇』，Gautama 說主人須扶養衰弱的僕人，並說首陀羅須扶養主人並為此蓄財（g 的主語在原文省略，見主張的 conditions）。",
+   "suggestion_zh": "改為 overlapping，並寫明差異（威嚇之禁 vs 扶養義務；基督教以關係與基督為理由，Gautama 的僕人身分依種姓）；或刪除。"
+  },
+  {
+   "where": "comparison.agreements[1] (same_norm_different_reasons: confucianism, daojia, judaism, legalism, stoicism)",
+   "severity": "major",
+   "problem_zh": "把五個傳統併成『同一規範』並說只是理由不同，其實內容不同：(1) judaism 2-chronicles.26.16-23.b 是聖職限於亞倫後裔，屬世襲的神聖專屬，不是一般的『不越職代勞』；(2) legalism hanfeizi.36.06.c 是君主不使一人兼多官、一官兼多事，是人主的任官設計，不是各人自制；(3) stoicism enchiridion.37.a 是『不承擔超出自己能力的角色』，講能力，不講他人的職位，與『不僭居他人之位』不同；(4) daojia zhuangzi.13.02.f 是郭象注。",
+   "suggestion_zh": "降為 overlapping，並分開寫：職位專屬（猶太教）、君主任官不兼（法家）、不越職代勞（儒家、郭象注）、量力而為（斯多亞）。把 enchiridion.37.a 自此項及 clu.06 移出或標為 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "『雙向義務』以 same_norm_different_reasons 列入基督教，但所引 westminster-lc.Q127.d（在下者服從）與 Q129.f 並不是同一條規範；基督教的理由（敬畏上帝、如同事奉基督）與兼愛、禮義也不只是『理由不同』。cannot_claim 又說各傳統義務不對等，與此處『雙向』的措辭有張力。",
+   "suggestion_zh": "改為 overlapping，並注明各傳統雙方義務的內容與輕重不對稱；補上 theravada（dn31.p01.l 的六方，含對奴僕與雇工）與 hinduism gautama.10.55-67.f。"
+  },
+  {
+   "where": "comparison.agreements[2] (overlapping)",
+   "severity": "minor",
+   "problem_zh": "chuanxilu.2.142.d 限於『才質較下的人』安於農工商之分，並非『各人』；zhuangzi.02.02.p02.c 為郭象注。陳述把對象與文本層次抹平。",
+   "suggestion_zh": "寫明對象限制與『郭象注』層次，或把儒家一筆改引 jinsilu 一類無限定者。"
+  },
+  {
+   "where": "comparison.agreements（缺漏）",
+   "severity": "minor",
+   "problem_zh": "(1) islam riyad.035.f／038.h／078.f 與基督教 westminster-lc.Q129／Q130、猶太以外的 clu.19『對所管者負責』沒有對應的 agreement；(2) 儒家 mencius.7A.34.b、jinsilu.13、法家 hanfeizi.51.02.f 都批評捨棄親與君的人，卻未列為共同點；(3) theravada dn31.p01.l 的六方（含主對僕的責任）未入雙向義務一項。",
+   "suggestion_zh": "補上 overlapping 項目，並標明理由與對象的差異。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『多數傳統都要求各守本分、不越職』：實際列入的只有 11 個中的 5 個，且其中內容不同（見 agreements[1]）；伊斯蘭、上座部、墨家、道教未支持此句。另『道家與法家強調各任其職』中的道家主張幾乎全是郭象注。",
+   "suggestion_zh": "改為『儒家、法家、郭象注與猶太教聖職各有類似的職位專屬或不越職說法』，並說明語料層次。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "24 筆中絕大多數標題即為『郭象：…』（zhuangzi.01.04.f、02.02.p02.c/d、04.01.p02.d、12.01.e、13.02.f、13.03.c 等），立場說成『道家』且理由『無為而物各自當其責』實為郭象注的讀法；『許多內容來自郭象注，與本文的差別』一句不清楚（差別是什麼並未說）。另外 daodejing.32.d（始制官長須立名分）與莊子本文 13.04、31.02（漁父）也與郭象的『各安其分』是不同層次的說法。",
+   "suggestion_zh": "分開寫本文（莊子、老子、漁父）與郭象注的立場，並寫明差別。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position 只寫媳婦、在家者、王與出家人，忽略 pli.dn31.p01.l 的六方（父母、師長、妻子兒女、朋友、奴僕與受雇者、沙門婆羅門）這筆唯一系統性的關係義務，且說『理由多為注釋書中的敘事』，但 dn31 與 vin 為經律本文。『未見系統性後果』與 dn31 的說法需對照。",
+   "suggestion_zh": "把六方寫進 position 與 internal_variation，並更正『多為注釋書』的說法。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "consequences『棄守則墮入較低處境』不夠準確：manu.12.069-081.b 的後果是惡劣投生、在敵人中為僕役及各種餓鬼（preta）；且其條件為『非急難』。『宣稱守本分帶來善報與幸福』也只有 gita／apastamba 部分支持，應註明來源。",
+   "suggestion_zh": "改為依原文的後果（惡投生、餓鬼），並寫明『非急難』的條件。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "『並列為對等義務』是整理者的解讀；mozi.16.08.b-g 只列出各身分『必須』，沒有說兩方義務是否互為條件或輕重相等。",
+   "suggestion_zh": "改為『並列各身分的義務』，不下『對等』。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "『奴僕盡主與主人之責』語意含糊：riyad.238.a 的原意是奴僕良好敬拜真主並向主人盡責、忠誠、服從；『主』易被讀成主人。另 quran.033.r01.g/h 是先知的優先地位與先知妻子的母親身分，與『受託者負責』是不同規範，卻都被放在同一立場。",
+   "suggestion_zh": "改寫為『敬拜真主且對主人盡責』，並把先知相關主張分開說明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：(1) 不能說角色由種姓（出生）、關係、或官位決定在各傳統中相同（印度教為出生，儒家含荀子 9.18 的依禮義而定，法家為官職）；(2) 不能說道家本文與郭象注是同一主張；(3) 不能說猶太教只有聖殿職事，語料只收此類；(4) 不能說上座部沒有角色倫理，語料零散；(5) 不能把『順服』當成各傳統都承認奴僕制度。",
+   "suggestion_zh": "補上這些 cannot_claim。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少 strength 與 exceptions 兩面：猶太教為 prohibit/condemn，儒家多為 define/praise，基督教為 require/condemn；印度教有 anāpadi（急難）例外、法家有臣諫不聽可退，這些屬 exceptions，卻只在 assumptions 提到法家與基督教。",
+   "suggestion_zh": "增列 strength 與 exceptions 項。"
+  },
+  {
+   "where": "conflicts[conf.social.roles.servant-obedience-vs-freedom]",
+   "severity": "major",
+   "problem_zh": "所引主張 1-corinthians.07.17-24.g 的內容是『即使能成為自由人，也寧可善用現況（留在處境）』，與 1-peter.02.18-25.a 的順服並不相反；『若讀成寧可善用自由』的讀法其實是另一筆主張 .d（g 的 alternatives），未被引用。claims 與 description 不吻合，且兩段本文談的是不同事（態度 vs 是否改變身分），把它寫成『衝突』是構造出來的。",
+   "suggestion_zh": "改為 intra_tradition/interpretive 且 claims 改為 07.17-24.d 與 .g（同一經文的兩種讀法），與 1 Peter 脫鉤；或改 no_conflict 並註明 g 與 1 Peter 方向一致。"
+  },
+  {
+   "where": "conflicts[conf.social.roles.zhengming-vs-xingming]",
+   "severity": "major",
+   "problem_zh": "沒有真正的衝突。analects.13.03.a 是為政首先正名；zhuangzi.13.04.p02.d 只說禮法形名細目屬事上之職，並未排序先後或否定正名。description 自己也承認『若指不同的事，未必相反』。屬於把『沒有談到』當衝突。",
+   "suggestion_zh": "改為 no_conflict 或 translation_granularity（『名』與『形名』所指），或刪除。"
+  },
+  {
+   "where": "conflicts[conf.social.roles.renouncer-vs-human-relations]",
+   "severity": "major",
+   "problem_zh": "type 定為 contextual，但上座部 pli.mil5.3.7.a 只說佛弟子不用忙於供養遺體、其本分是修行，並未主張離棄人倫，也未回應儒家批評；『衝突』來自把『沒談到』當成相反。儒家 chuanxilu.3.236.a 批評的是佛氏，而非這段彌蘭陀問經。",
+   "suggestion_zh": "改為 no_conflict（或以儒家對出家的批評與上座部有關出家的主張如 vin.kd01.20.p03.a 為證據的 contextual），並註明上座部語料未涉及人倫之是否可棄。"
+  },
+  {
+   "where": "conflicts[conf.social.roles.low-post-speech-vs-free-retire]",
+   "severity": "minor",
+   "problem_zh": "mencius.5B.05.c 與 2B.05.c 針對不同對象（已任卑位者／無官守言責者），本質上沒有衝突；類型 contextual 之外應是 no_conflict。同一傳統內兩段互補，也不宜列為 intra_tradition 候選。",
+   "suggestion_zh": "改為 no_conflict，並說明對象不同。"
+  },
+  {
+   "where": "conflicts[conf.social.roles.remonstrate-vs-obey-difficult-master]",
+   "severity": "minor",
+   "problem_zh": "hanfeizi.36.10.a（臣諫不聽則退）與 1-peter.02.18-25.a（家僕順服乖僻主人）兩者的對象與關係完全不同，兩傳統沒有互相處理對方；列為 contextual 衝突略牽強，且 alternative_types 的 interpretive 沒有依據。",
+   "suggestion_zh": "改為 no_conflict 或保留 contextual 並註明『只是對照』。"
+  },
+  {
+   "where": "conflicts[conf.social.roles.leader-service-vs-superior-father] / [obey-lawful-vs-unlawful-command]",
+   "severity": "minor",
+   "problem_zh": "這兩筆都是同一傳統（基督教）內方向一致的主張，標 no_conflict 沒錯，但原本並無人主張二者衝突，屬為了反駁而設立；後者 Q127.d 與 Q130.c 也是不同的人（在下者／在上者）。",
+   "suggestion_zh": "可保留，但 title 與 question 改為說明為什麼容易誤讀，或合併為一項 no_conflict 說明。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "可能漏掉：(1) 出生決定身分（印度教 manu.01.091-105、gautama.10）與依禮義決定歸屬（荀子 9.19/9.20 的『以義行分』）的差異；(2) 莊子 31.02.p02.p（無位而擅修禮樂化民為多事）與儒家教化者的處境，二者互相指向；(3) 君主可否『親事』：法家 hanfeizi.32.05.a（明分責實而非躬親）與儒家 analects.13.03 的衝突有無。",
+   "suggestion_zh": "評估後補為 interpretive／contextual 或 no_conflict。"
+  },
+  {
+   "where": "clusters[clu.social.roles.13]",
+   "severity": "major",
+   "problem_zh": "把上座部 pli-att.an4.130.a（轉輪王問候剎帝利是否圓滿王法）、an5.132.a、dhp.02.01.p08.a（Ghosaka 得職位後不再嬉戲）、dhp.04.08.p02.b/c（國王、出家人奔跑不相宜）標為 core，但它們談的是王法、舉止相宜，不是『君主依名分任官授職、循名責實』。另 zhuangzi.31.02.p01.b-f（漁父列庶人、大夫等所憂）也與任官考核不同。",
+   "suggestion_zh": "把上座部各筆移到新的『身分與舉止相稱』群，或標 peripheral；漁父各筆另設『各階層各有所憂』群。"
+  },
+  {
+   "where": "clusters[clu.social.roles.19]",
+   "severity": "major",
+   "problem_zh": "quran.033.r01.g（先知對信士有優先地位）與 r01.h（先知妻子是信士之母）被標為 core 的『對受託照管者負責』，但這兩筆是地位與稱謂，並非責任。westminster-lc.Q108.l（除去偶像）也非對受託者的責任。",
+   "suggestion_zh": "把這兩筆移到『尊稱與地位』類，或單獨成群；Q108.l 改 peripheral。"
+  },
+  {
+   "where": "clusters[clu.social.roles.16]",
+   "severity": "major",
+   "problem_zh": "標題與 norm 為『批評捨棄人倫』，但納入 pli.mil5.3.7.a/b（佛弟子專務修行、天人供養舍利）為 core，這兩筆沒有批評人倫；mencius.3B.10.b 批評的是陳仲子，並非出家；3 個傳統的內容被併成一群，lump 不同規範。",
+   "suggestion_zh": "把 mil 兩筆移出（另設『出家眾與在家眾的分工』群），並把儒家對佛氏與對陳仲子的批評分為兩群；把 hanfeizi.51.02.f 與儒家相關筆合併進來。"
+  },
+  {
+   "where": "clusters[clu.social.roles.20]",
+   "severity": "minor",
+   "problem_zh": "label 與 norm 提到『子思為臣寇至不急去』，但成員只有 mencius.1B.15.c（國君死社稷，朱注）與 hanfeizi.36.10.a，而 mencius.4B.31.b 實際在 clu.17 與 clu.02。1B.15.c 談國君而非臣諫君。",
+   "suggestion_zh": "重新歸類成員並與 label 對齊。"
+  },
+  {
+   "where": "clusters[clu.social.roles.06]",
+   "severity": "minor",
+   "problem_zh": "同群包括不同規範：不在位不謀政（analects.14.26 類）、不越位代他人事（zhuangzi.13.02.f）、僭越禮制（analects.03.02.c）、聖職專屬（2-chronicles.26 為 variant）、量力而為（enchiridion.37.a）、士不輕易見諸侯（mencius.3B.07.a）。",
+   "suggestion_zh": "拆成『不在位不謀政』『不代他人職事』『僭越禮制』三群。"
+  },
+  {
+   "where": "clusters[clu.social.roles.01]",
+   "severity": "minor",
+   "problem_zh": "73 筆，涵蓋儒家各種對偶、基督教十誡第五條擴充、墨家兼愛、法家君臣之位，歸為『成對關係各有義務』太粗；定義、稱讚、要求的強度也不同。",
+   "suggestion_zh": "依關係（君臣、父子、夫婦、兄弟）或形式（定義 vs 要求）拆分。"
+  },
+  {
+   "where": "clusters[clu.social.roles.02]",
+   "severity": "minor",
+   "problem_zh": "混合：奴僕對主人（基督教、伊斯蘭）、子女與少者對長者（儒家 liji.01.048）、首陀羅對上三姓（印度教，出生身分）、臣對君。『奴僕…順服』與『首陀羅服務上三姓』是不同規範（雇傭／奴役 vs 依種姓服務）。",
+   "suggestion_zh": "分出『依出生的服務』與『家僕與主人』；少者事長另設一群。"
+  },
+  {
+   "where": "clusters[clu.social.roles.12] / [clu.social.roles.18]",
+   "severity": "minor",
+   "problem_zh": "clu.12 把 1-corinthians.04.01-05.b（管家須忠信）標 core『安於所處』，與內容不符；clu.18 把 mozi.32.08.c/d（農夫、婦人之職）標 core『分以定群』，實為各業職分，與 xunzi.09.19 的分群論不同，且 mozi.32.08.a 在 clu.04、32.08.d 在 clu.11，歸類不一致。",
+   "suggestion_zh": "改為 peripheral 或移到『各業職分』群（含 chuanxilu.2.142.d、xunzi.09.18.c）。"
+  },
+  {
+   "where": "clusters[clu.social.roles.15] / [clu.social.roles.14]",
+   "severity": "minor",
+   "problem_zh": "notes_zh 已自承禮記的稱謂與喪祭多被歸入 clu.15 且與角色義務重疊少；25 筆皆標 variant，沒有 core，等於沒有核心規範，群的標準不清。",
+   "suggestion_zh": "說明該群的核心規範，或把這些主張標為與角色義務無關的『儀節分工』。"
+  },
+  {
+   "where": "clusters[clu.social.roles.03]",
+   "severity": "minor",
+   "problem_zh": "同群混合基督教『忽略義務、嫉妒』的罪名與法家『臣不可擊君』、上座部注釋『不接受公公的話』；label 為『不服從、輕視在上者或僭居其上為罪』，但 westminster-lc.Q128 還包括對平輩與下位者的過失。",
+   "suggestion_zh": "分為『對上位的不順』與『對平輩、下位的過失』兩群。"
+  },
+  {
+   "where": "notes_zh / 措辭",
+   "severity": "minor",
+   "problem_zh": "『斯多亞…結論僅供參考』等提醒很好，但 clusters 的 label 與 norm 中仍有評價式用詞，如『僭居』『輕視』『失序』（clu.03）；『乖僻』是譯文；『儒家占過半』沒有同時標明各傳統語料量對比。",
+   "suggestion_zh": "改用中性描述，並在摘要中加註各傳統語料量對比。"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "concept": "relationships.compassion",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整、conflicts 多已附條件欄，但有數項實質問題：(1) 審案哀矜勿喜的跨傳統一致把屈梭多模『不幸災樂禍』誤當成審判者規範；(2) 數筆衝突（animals-ranking、persecutor-vs-nonharm、islam-unbelievers、judaism-kin-scope）基礎薄弱或證據引文與主張內容不符，可能是推出來的衝突；(3) law-vs-pity 加入主張以外的說明與評斷；(4) 漏掉阿奎那義憤與屈梭多模的基督宗教內部真實張力；(5) cluster 01 混合不同規範並含誤歸主張（chuanxilu.1.008.b）；(6) islam position 把主張未說的內容寫成已限定。clusters 13/18 過寬，cannot_claim 可補。",
+ "issues": [
+  {
+   "where": "comparison.agreements[3]（儒家、道教與基督宗教審案哀矜勿喜）",
+   "severity": "major",
+   "problem_zh": "把 clm.chrys-mt.h079.p07.d 當成與《論語》19.19、《了凡四訓》同一規範。該條是講「即使他人依神旨受公正懲罰，旁觀者也不可幸災樂禍、應同悲」，對象是一般信徒對受罰者的態度；《論語》與《了凡》的對象是審案者（judges／官員），情境是查得罪情。對象與情境不同，不能寫成「審案或對待加害者時都哀矜而不歡喜」的 overlapping。",
+   "suggestion_zh": "把基督宗教那一條移出，改成「儒家與道教：審案者哀矜勿喜」；基督宗教另列為「旁觀者對受罰者不幸災樂禍」，並說明對象不同，或標為只有表面相近。"
+  },
+  {
+   "where": "comparison.agreements[0]（悲憫一切眾生，與不殺生並列）+ conflicts[compassion-aims-same]",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但文中沒有寫出各傳統的理由差異，只寫文本脈絡不同。引用的 clm.pli.dn1.p02.b 是描述如來自身的戒行（sabbapāṇabhūtahitānukampī），不是對比丘的要求；clm.manu.06.001-010.q 只有「應悲憫一切眾生」一句，主張本身沒有與不殺生並列。因此「都寫成要求並與不殺生並列」超出主張內容。conf.compassion-aims-same 的 type 為 justification_only，內容卻是「沒有衝突、背景不同」，且 systems 漏了陳述所含的大乘。",
+   "suggestion_zh": "改寫為「南傳（描述如來）、耆那（出家守戒）、摩奴法論（林居者）、梵網經（菩薩）皆有悲憫一切眾生的語句，但受話者與規範強度不同」，kind 改 overlapping；若保留 same_norm_different_reasons，需引主張中的理由欄。把 compassion-aims-same 的 type 改為 no_conflict，systems 與 agreement 一致。"
+  },
+  {
+   "where": "comparison.agreements[4 即第4項]（把他人之苦當自己之苦）",
+   "severity": "minor",
+   "problem_zh": "陳述寫「羅馬書、德訓篇」，但 claims 實際列的是阿奎那 q030.a01.a、優婆塞戒經 07.ai、孟子 4B.20.e，引證與陳述不符。孟子「文王視民如傷」是稱述君王，不是說悲憫即視他人之苦為己苦；阿奎那 a01.a 是「同感苦難並欲救助」，也不完全等於「如己」。",
+   "suggestion_zh": "陳述與引用對齊：羅馬書／德訓篇（與哀者同哀）改引 clm.sirach.07.27-36.j 等；孟子一條改述為「君王視民如受傷者」，標明與「視他苦如己」只有部分重疊。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "internal_variation_zh 寫「有一則稱同伴『對不信者嚴厲、彼此仁慈』，限定了仁慈的對象」。clm.riyad.046.t 的條件欄明說「仁慈的對象引文未說」，原文只有 رحماء 而沒有「彼此」。分析把主張未說的內容當成既有限定，與 conflicts[islam-unbelievers] 自己的條件欄互相矛盾。",
+   "suggestion_zh": "改為「有一則稱與先知同在者對不信者嚴厲、又仁慈；仁慈的對象引文未說」，不要說已限定對象。"
+  },
+  {
+   "where": "conflicts[islam-unbelievers]",
+   "severity": "major",
+   "problem_zh": "這個衝突幾乎是推出來的：伊斯蘭那條主張只說對不信者「嚴厲」（不等於不憐憫），沒說仁慈對象；另一邊是屈梭多模講仇敵求助者。兩邊沒有互相對立的規範，也不同母群（先知同伴的群體描述 vs. 向仇敵求助者施濟）。type 標 interpretive、status 標 contested，等於把假設讀法當作張力。",
+   "suggestion_zh": "改為 no_conflict／not_comparable，或降為 notes_zh 的讀法提示；若保留，需註明「伊斯蘭一方無明確限定，故不構成衝突，只是讀法可能性」，status 不宜為 contested。"
+  },
+  {
+   "where": "conflicts[persecutor-vs-nonharm]",
+   "severity": "major",
+   "problem_zh": "衝突基礎薄弱。neg293 是制止追害者（可損肢體、必要時殺）；梵網 major01 是禁止「故殺」並要求救護眾生；兩邊並未處理同一情境，conditions_zh 自己也承認佛教文本「未談此情境」。證據引文 b 取「方便救護一切眾生」，沒有展現禁殺的部分（應取「一切有命者不得故殺」）；claims 列了耆那 uttaradhyayana.21.h 卻沒有證據。標題「不得故殺眾生」把梵網的「故殺」用於耆那，未區分。",
+   "suggestion_zh": "改 type 為 not_comparable 或 no_conflict（缺乏同一情境），或仍作 contextual 但 status 標明「語料無互相回應」；證據 b 改用「一切有命者不得故殺」；耆那一邊補引文或從 claims 刪除。"
+  },
+  {
+   "where": "conflicts[animals-ranking]",
+   "severity": "major",
+   "problem_zh": "把問題設成「悲憫對人與動物是否同等？可否食肉？」，但引用的主張並不討論這個問題：clm.pli-att.mn55.p02.g 是駁斥「為了供美食而殺生也無妨」的想法，不是談食肉；clm.youposai.09.p01.f 是菩薩受畜生身時仍修慈悲，與食肉無關；description 提到的朱熹注 analects.10.12.b 沒進證據（evidence 只有孟子與南傳注釋）。孟子遠庖廚的主張也沒有明說『允許食肉』。把儒家內部（朱熹注 vs 孟子）與跨傳統混在同一筆。",
+   "suggestion_zh": "拆成：（1）儒家內部：人畜次序（朱熹注）與不忍見其死（孟子）；（2）跨傳統對動物悲憫範圍的差異（agreement／difference 即可）。去掉「可否食肉」或改引直接談食肉的主張；註明朱熹注是注釋層而非孔子原話。"
+  },
+  {
+   "where": "conflicts[law-vs-pity]",
+   "severity": "major",
+   "problem_zh": "conditions_zh 寫「兩邊都主張該刑者仍刑」，《論語》19.19 只有「得其情則哀矜勿喜」，沒有說該刑者仍刑，這是分析者補的。resolution_zh 又說「儒家注家（如決死『極惻而緩死』的條文）傾向較重視憐憫對量刑的影響」，這句話沒有出現在 claims 內，屬於引外部知識且帶評斷。claims 列了 liaofan.3.02.a 卻沒有證據，也沒說明道教一方與韓非的關係。",
+   "suggestion_zh": "刪去「兩邊都主張該刑者仍刑」與注家傾向的說法，除非補上對應主張 id 與引文；描述為「韓非：悲憫不影響刑罰；論語、了凡：規範審判者的心態，是否影響量刑語料未說」。"
+  },
+  {
+   "where": "conflicts[enemy-vs-idolater]",
+   "severity": "minor",
+   "problem_zh": "三個傳統中，南傳 an5.162.p02.a 的對象是比丘對行為不清淨者生怨恨時，沒有證據引文（evidence 只有猶太與基督宗教兩邊）；申命記 13.01-11.h 列入 claims 也沒有引文。同時把「仇敵求助者」「偶像崇拜者／引誘者」視為同類對象，母群不同（日常施濟 vs. 律法所論的引誘事奉他神）。條件欄已點出，但 type contextual 與 title 仍寫成「仇敵 vs 偶像崇拜者」，容易讀成直接對立。",
+   "suggestion_zh": "補上南傳與申命記的證據；標題改成中性描述（「對有罪者／對立者的憐憫範圍」），並明講為不同對象的並列而非直接衝突。"
+  },
+  {
+   "where": "conflicts[judaism-kin-scope]",
+   "severity": "minor",
+   "problem_zh": "pos142.c「憐憫以色列債務人」與 neg050.a「不得憐憫偶像崇拜者」並非互相衝突，conditions_zh 自己說「兩者都附對象限定，不會同時成立」，卻放進 conflicts 並標 contested。",
+   "suggestion_zh": "改為 no_conflict／settled，或移到 comparison.differences 說明同一傳統內的對象限定。"
+  },
+  {
+   "where": "conflicts[manu-sinners]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 寫『對象與處境不同，可並存』，type 卻是 contextual 且 status 為 contested；與 aquinas 兩筆（no_conflict／settled）處理不一致。position[hinduism] 的 position_zh 沒有提摩奴的『不予憐憫』，只在 internal_variation 帶過。",
+   "suggestion_zh": "status 改 settled 或 no_conflict；Hinduism position_zh 補述『親族對受標記大罪者不予憐憫』，使其與猶太教的限定條款並列可見。"
+  },
+  {
+   "where": "conflicts（缺漏）：阿奎那 a03.b 義憤 vs 屈梭多模 h079.p07.d",
+   "severity": "major",
+   "problem_zh": "漏掉真正的基督宗教內部差異：阿奎那 q030.a03.b 稱許對『應受苦者受苦』歡喜（義憤／nemesis）；屈梭多模 h079.p07.d 要求即使有人受公正懲罰也不可幸災樂禍、應同悲，兩者直接相對（同樣是『對應得的苦難』是否同悲）。現有 aquinas-pity-vs-indignation 只比阿奎那內部並標 no_conflict，沒有納入屈梭多模。",
+   "suggestion_zh": "新增 intra_tradition／interpretive 衝突：阿奎那 a03.b vs 屈梭多模 h079.p07.d，並在 aquinas-pity-vs-indignation 備註此外部張力。"
+  },
+  {
+   "where": "conflicts（缺漏）：法家內部",
+   "severity": "minor",
+   "problem_zh": "韓非子 27.05.b 把『憂悲不哀憐』列為致叛主的失誤，與 49.05.b『不聽其泣、仁不可以為治』並存，position[legalism] 的 internal_variation 只說『悲憫不能取代法』，沒指出內部這種張力或語境差異（治術中的撫恤 vs 刑罰）。27.04.h 講介子推割肉，與悲憫他人苦難的關聯弱，卻列為立場主張。",
+   "suggestion_zh": "在 legalism 的 internal_variation 說明兩種語境；27.04.h 從 position claims 移除或註明是敘事。"
+  },
+  {
+   "where": "clusters[clu.relationships.compassion.01]",
+   "severity": "major",
+   "problem_zh": "把不同規範混成一群『悲憫的限度』：猶太律法禁止憐憫特定對象（neg050、申13、申7）、摩奴法論親族棄絕、法家法優先、阿奎那『憐憫須合理』（a03.a 是德性定義；a01.b 是說罪人仍可憐憫）。其中 clm.chuanxilu.1.008.b 是講致知格物、勝私復理，與悲憫的限度無關，應為誤歸；clm.aquinas-st.2-2.q030.a01.b 的立場是 permit（罪人的苦仍可憐憫），與 polarity: negative 相反。",
+   "suggestion_zh": "拆為：（a）律法明文不得憐憫特定對象；（b）法優先於仁；（c）憐憫須受理性規整（阿奎那）。刪除 chuanxilu.1.008.b；a01.b 改入 cluster 04 或 16。"
+  },
+  {
+   "where": "clusters[clu.relationships.compassion.18 與 13]",
+   "severity": "minor",
+   "problem_zh": "cluster 13（84 筆）『一般要求與勸勉』與 cluster 18（25 筆『其他』）過寬，混合不同傳統與強度的要求（require vs recommend vs praise），列為同一規範容易讓人把頻率當共識；note_zh 也說 fit 為機器輔助初分。cluster 02 有 33 筆但 polarity 為 qualifier，內含儒家惻隱、佛教注釋、阿奎那定義，是『悲憫的定義』而非規範，且彼此概念不能等同（與 cannot_claim 的說法一致，但群內未標示）。",
+   "suggestion_zh": "在 13 依 stance 與對象再分；在 02 的 note_zh 加上『各傳統概念不可等同』，並按傳統分小群。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "position_zh 提到《莊子》稱許恤無告窮民但認為未大，但 claims 列表只有《道德經》與河上公注，沒有任何《莊子》主張 id；『用兵也以哀慈處之，相憫而勝』未見對應列出的主張。",
+   "suggestion_zh": "補上莊子主張 id，或刪去該句。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 說『視民如傷』『審案哀矜勿喜』，但 claims 全是傳習錄與近思錄（朱熹／葉采注），沒有 mencius.4B.20.e 與 analects.19.19.a；reasons/consequences 寫『民不背、師有名』語意不明，未見對應主張。internal_variation 把朱熹注的『貴人賤畜』說成限制了悲憫對動物的比重，這是分析者推論，主張只說朱熹注孔子問人不問馬。",
+   "suggestion_zh": "把代表性主張換成與 position_zh 對應者；『限制悲憫對動物的比重』改為『朱熹注主張以人為貴、以畜為賤』。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "『憐憫連仇敵都不例外』主要來自屈梭多模 h079.p04.b 的一則講道假設（設想求助者是仇敵），不是對一般仇敵的普遍要求；position 沒標示這是教父講道、層次與新約不同（internal_variation 只提一句）。reasons『神是憐憫者；憐憫者有福；無憐憫受譴責』在所列八條 claims 內沒有對應，只在 agreements 中引用其他條。",
+   "suggestion_zh": "把『仇敵』限縮為『屈梭多模講道中，即使求助者是仇敵也應憐憫』；reasons 引用對應的主張 id。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項該有的限制：（1）不能說猶太教或印度教的限定條款代表整個傳統（語料只收摩奴 9.238、申命記數條）；（2）不能說斯多亞、錫克教、法家的立場完整（1／5／3 筆）已有提及但未列入 cannot_claim；（3）不能說儒家、佛教之差異即為傳統對立（儒家語料多為宋明注釋，佛教多為注釋書）；（4）不能說『哀矜勿喜』在各傳統內是同一種內在狀態。另外『不能說猶太教不憐憫外人』寫得好，但可再補『不能說基督宗教要求對一切罪行無條件憐憫（阿奎那有義憤、屈梭多模講道有不同讀法）』。",
+   "suggestion_zh": "補上上述條目。"
+  },
+  {
+   "where": "notes_zh / summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary_zh 稱『基督宗教...（在基督宗教）仇敵』與『猶太律法同時規定對偶像崇拜者、追害者不得憐憫』並列，讀來像整個傳統的立場；申命記 7.12-16.b（消滅被交付的民族、不可憐惜）在語料中列於 cluster 01 與 neg050 並列但 summary 與 conflicts 都沒提。『佛教、耆那教把悲憫延伸到一切有情並與不殺生相連；儒家...貴人賤畜』的對比也偏重兩端。",
+   "suggestion_zh": "在 summary 補一句說明所列限定條款為語料中的個別條文，並加入申命記戰爭情境的條件。"
+  }
+ ]
+}

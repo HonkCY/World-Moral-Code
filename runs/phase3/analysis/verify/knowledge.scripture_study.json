@@ -1,0 +1,127 @@
+{
+ "concept": "knowledge.scripture_study",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "覆蓋完整（688 筆主張皆已歸群、引用 id 皆存在），positions 大多忠實。主要問題：(1) 45 個分群全是單一傳統，沒有跨傳統規範群，違反分群規則；(2) 猶太教經匣群標為『豁免』但原文是『應佩戴』，且與研習經典關係薄弱；(3) who-may-study 衝突缺乏對立主張（以沒談到當衝突），並把《摩奴法典》『本論』限制誤當吠陀限制；(4)『共同研讀、向師長求學』協議誤引談神臨在（avot 3:6）與侍師餘暇誦讀（gautama 3）；(5) 印度教『付費受學有罪』與上座部『不為利養而學』被寫成同一規範，『理由不同』並無語料支持。其餘為衝突類型偏強（多條應為 no_conflict）、分群合併不同規範、cannot_claim 欠缺（尤其印度教 prohibit 多為停誦而非禁學）、墨家與基督教代表性說明不足。",
+ "issues": [
+  {
+   "where": "clusters[clu.knowledge.scripture_study.01-45]",
+   "severity": "major",
+   "problem_zh": "45 個分群全部只含單一傳統的主張，沒有任何一群跨傳統。規範要求依規範內容分群、同一群可跨傳統；實際上這等於把按傳統分類當成分群，讀者看不到哪些傳統在要求同一件事（例如『思索義理而非只背誦』在上座部 10、儒家 36、伊斯蘭 29、耆那 34 各自成群；『研習須導向實行』在 12、37、21、44 各自成群；『向師長請益』在 14、34 與猶太教各處分散）。",
+   "suggestion_zh": "把內容相同的群改為跨傳統群（至少：思察義理、研習導向實行／次於實踐、為利養而學受貶、向師長請益、共同誦讀研習、以經核驗所聽、讀經求旨不泥字句），以 note_zh 標明各傳統差別；單一傳統特有者（停誦、種姓限制）才單獨成群。"
+  },
+  {
+   "where": "clusters[clu.knowledge.scripture_study.24] 與 comparison.positions[judaism].stances",
+   "severity": "major",
+   "problem_zh": "cluster 24 標為『經匣佩戴的豁免規定』，但成員 clm.sefer-hamitzvot.pos012.a／pos013.a 的原文是『應佩戴』頭部、手臂經匣（只能履行其一時仍應履行能履行的），沒有豁免內容，也不是研習經典的規範（是佩戴含經文的器物）。stance 標 exempt 是標記錯誤，使猶太教 position 的 stances 出現不實的 exempt。",
+   "suggestion_zh": "把這兩筆移出本概念（或改標 worship.scripture 之類），或至少把群標籤改為『佩戴載有經文的經匣』並註明與研習只有間接關係；從猶太教 stances 移除 exempt（若無其他 exempt 主張支撐）。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.scripture_study.who-may-study]",
+   "severity": "major",
+   "problem_zh": "此衝突沒有對立的主張：伊斯蘭 clm.quran.021.r01.d（『應運用理解』）與猶太教 clm.avot.6.02.b（『除研習妥拉者無人是自由人』）都沒有談誰可以學，只是『沒有談到限制』；規範明說沒談到不能當衝突。又把 clm.manu.01.091-105.j（限『本論』即該法典本身）當成吠陀限制的證據，對象錯置。type 標 contextual 卻寫『不能以適用範圍拆開』，並以 logical 為備選，自相矛盾。",
+   "suggestion_zh": "刪除此衝突，或改為 no_conflict，僅在 differences 中說明『印度教有明文身分限制（gautama 12、manu 10.1 等），其他傳統語料中未見此類限制主張（不等於不存在）』；不要用 avot 6:2、quran 21:10 作為『人人皆可』的正面證據。"
+  },
+  {
+   "where": "comparison.differences[aspect=population] 與 clusters[clu.knowledge.scripture_study.03]",
+   "severity": "major",
+   "problem_zh": "差異段落與 cluster 03 把 clm.manu.01.091-105.j 當成『吠陀僅限特定種姓學習』的證據，但原文是『除學問婆羅門外，他人不得〔研讀〕本論』，指《摩奴法典》這部論著，不是吠陀；conf.hindu-restricted-vs-all-twice-born 的 conditions_zh 自己也承認此點。",
+   "suggestion_zh": "從 population 差異與 cluster 03 的『吠陀受學資格』中移出此筆，另設『本論（法典）傳授限定』的小群或註記；吠陀限制只引明指吠陀的主張（gautama 12、manu 10.1）。"
+  },
+  {
+   "where": "comparison.agreements[第 4 條：共同研讀、向師長求學]",
+   "severity": "major",
+   "problem_zh": "把 clm.avot.3.06.a（十人研習妥拉則神的臨在在其中：描述性、談臨在，並非要求共同研讀）與 clm.gautama.03.01-12.c（終身學生侍師後的餘暇誦讀：與共同研讀或向師長請問無關）當成證據，並把猶太教、印度教列入。真正貼題的只有伊斯蘭 clm.riyad.184.a（共同誦讀研習）與耆那 clm.uttaradhyayana.29.p02.r（向師長請問）。",
+   "suggestion_zh": "把協議縮為伊斯蘭（共同研習）與耆那（問師）並註明只是部分重疊；印度教改引確實談師生授受的主張（apastamba 1.10 受學儀節等），猶太教改引求師或共同研習的主張（如 cluster 22），否則移除。"
+  },
+  {
+   "where": "comparison.agreements[第 2 條] 與 conflicts[conf.knowledge.scripture_study.paid-or-gain-study]",
+   "severity": "major",
+   "problem_zh": "把兩者寫成『都否定為利養或酬金而學經』的 same_norm_different_reasons。但 clm.manu.11.050-063.as 是『支付薪酬而受學屬次等墮罪』（學生付費，交易形式），clm.pli-att.snp4.10.m 是『不為求利養而學』（動機）；行為與方向都不同。兩筆主張的 justifications 皆為空，『理由不同（動機 vs 有償授受）』是整理者自補，不是語料中的理由。type 標 justification_only 並 status settled 過強。",
+   "suggestion_zh": "agreement kind 改 overlapping，statement 改寫為『印度教把付費受學列為罪；上座部注釋稱寂靜者不為利養而學；兩者都把經典學習與利益交換相隔，但前者是付費給師的交易，後者是學習動機』；conflict type 改 no_conflict、status 降為 provisional；上座部可補 clm.pli-att.mn22.p03.a 與大乘 clm.fanwang.minor16.a 作為更貼近的主張。"
+  },
+  {
+   "where": "comparison.agreements[第 3 條：導向實行]",
+   "severity": "minor",
+   "problem_zh": "把錫克教 clm.sukhmani.03.0-salok.a 列為『研讀導向實行』，但該主張是『遍查典籍不及神名』，是把經典排在神名之後，並未說要實行；猶太教 avot 4:5、上座部、儒家的『實行』也各不同。",
+   "suggestion_zh": "把錫克教移出，另寫『經典次於神名／憶念』一條差異；或拆成『學須導向實行』（上座部、儒家、猶太教）與『經典次於另一目標』（錫克教）。"
+  },
+  {
+   "where": "comparison.summary_zh 與 differences",
+   "severity": "minor",
+   "problem_zh": "summary 稱『印度教限定身分，其他傳統大多面向全體信徒』。上座部（多為比丘）、耆那（出家眾）、大乘（受菩薩戒者）的主張大多針對出家或受戒者，並非面向全體信徒；上座部 position 自己寫『主要對比丘、比丘尼』，前後不一致。",
+   "suggestion_zh": "改為『印度教律典有明文的身分排除；其他傳統的主張多對自己的信眾或出家眾立言，語料中未見類似排除，但不表示其傳統沒有限制』。"
+  },
+  {
+   "where": "comparison.differences[aspect=strength] claim clm.pli.vin.kd02.17.b",
+   "severity": "minor",
+   "problem_zh": "此主張是布薩日無人會誦戒時『派一位比丘去學習波羅提木叉』的程序性規定，不是一般性的『研習經典為要求』，拿來對比儒家『弟子應學詩』的勸勉，易讓人以為上座部整體是硬性要求。",
+   "suggestion_zh": "改引較一般的上座部 require 主張（clm.pli.an4.180.p01.a、cluster 13），或在 statement 註明該條只在特定程序情境下為要求。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.scripture_study.hindu-restricted-vs-all-twice-born]",
+   "severity": "minor",
+   "problem_zh": "兩筆主張一指『本論』只能由學問婆羅門研讀、一指『吠陀』由三種再生族研習；對象與動作不同，conditions_zh 已自行說明，則不構成衝突，標 intra_tradition 過強。",
+   "suggestion_zh": "type 改為 no_conflict 或 translation_granularity（『本論』vs『吠陀』），並在 description 明說對象不同。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.scripture_study.hindu-daily-vs-suspension]",
+   "severity": "minor",
+   "problem_zh": "『每日誦習』與『停誦日』已被同書豁免條文（clm.manu.02.101-115.c：日常誦讀不受停誦日限制）化解，實為文本自行處理的 no_conflict；標 contextual 並列 intra_tradition 為備選，暗示有待調和的張力。",
+   "suggestion_zh": "改為 no_conflict，並註明文本自身已處理。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.scripture_study.ambiguous-verses]",
+   "severity": "minor",
+   "problem_zh": "『深思經文』與『為製造紛爭而追逐隱晦經文』是不同行為，並不對立；應為 no_conflict，標 contextual 暗示需化解的衝突。",
+   "suggestion_zh": "改為 no_conflict，把重點放在『以動機與對象劃定』的註記。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.scripture_study.study-vs-practice-roles]",
+   "severity": "minor",
+   "problem_zh": "把猶太教『研習是自由與生命』、錫克教『不及神名』、儒家『不及道是糟粕』、法句經『不實行無沙門生活之分』放在一起標 interpretive。沒有任何一方否定研習，差異是排序或目的，不是要求相反的事，conditions_zh 也承認；猶太教一側 avot 6:2 談的是『自由人』身分，並未主張『研習最高』。",
+   "suggestion_zh": "改為 no_conflict 或 justification_only，主題改為『研習的位置：目的／手段／次於神名』；猶太教側改引同時說明為實行而學的主張（clm.avot.4.05.a）。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.scripture_study.other-traditions-texts]",
+   "severity": "minor",
+   "problem_zh": "三筆主張性質不同：錫克教是許可（為一般知識）、大乘是禁止（已有大乘正法卻棄正學邪）、clm.jinsilu.14.025.k 只是對張載個人歷程的讚許（praise），並非規範；放在同一議題對立不妥。",
+   "suggestion_zh": "移除 clm.jinsilu.14.025.k 或改為說明性註記；保留錫克教 vs 大乘一對，並明寫對象與目的差異。"
+  },
+  {
+   "where": "clusters[clu.knowledge.scripture_study.01,03,12,21,37]",
+   "severity": "minor",
+   "problem_zh": "數群合併不同規範：03 含『身分限制』『有償受學有罪』『困境許可』；12 含『為實踐而學』『為利名爭辯而學受貶』『住修先於學』；21 含『為其本身而學』『動機未純仍應學』『謹慎讀』；37 含『反己體認』與『訓詁無益』；01 的 119 筆把時日、天象、處所、身體不淨混為一群，其中 3 筆為 require。標籤看不出差別。",
+   "suggestion_zh": "把這些群拆開（03 拆為身分限制／有償受學／困境許可；12 拆為目的導向／利名爭辯貶抑／學與住修先後；01 依時日、天象、處所、不淨分群或以 variant 標記），並把 01 中 stance 為 require 的主張移出。"
+  },
+  {
+   "where": "clusters[clu.knowledge.scripture_study.45] 與 comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "墨子唯一主張是以商周虞夏記載查驗『有命』說，是引史料作論證，並非研讀或聆聽經典的規範；把 mohism 列為有 recommend 立場的傳統，並算進『十個傳統大多肯定研習』，會誇大概念覆蓋。",
+   "suggestion_zh": "保留但在 position 與 summary 註明『性質是引史證論，不能與其他傳統的經典研習規範並列』，或把 mohism 從肯定計數中排除。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少重要的『不能說』：(1) 印度教有 123 筆 prohibit，但絕大多數是『某時日、處所須停誦』，並非禁止學習吠陀，不能讀成印度教反對研經；(2) 儒家六經、墨子史料、錫克教所指『經典』與啟示經典不是同一類；(3) 上座部／耆那／大乘的多數主張針對出家或受戒者，不能推到在家眾；(4) 基督教僅 21 筆，且混有天主教與新教來源，不能代表整個傳統；(5) 『誦讀記誦』與『理解思索』是不同要求，不能說所有傳統都要求理解。",
+   "suggestion_zh": "補上以上幾條，其中 (1) 同時在 positions[hinduism] 說明 prohibit 主要是暫停誦習。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position 把天主教（特倫多教理、阿奎那）與新教（韋斯敏斯特、衛斯理）混寫成單一立場，internal_variation_zh 未指出是教派來源差異；clm.aquinas-st.2-2.q110.a03.d（完德典範的話應依預言理解）出自說謊問題的討論，與研讀經典關聯弱，卻放入 cluster 27 的解經群。",
+   "suggestion_zh": "internal_variation_zh 寫明新教文本強調人人閱讀與查驗、天主教文本多為牧者教導與聆聽；cluster 27 以 chrys-mt 為核心，阿奎那改 peripheral 並註明主題不同。"
+  },
+  {
+   "where": "comparison.differences/conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "遺漏：(1) 儒家內部荀子『隆禮高於詩書』（cluster 41 標 mixed，rank 4 筆）與論語『興於詩』的排序差異，沒有對應的 conflict 或 difference；(2) 耆那『特定時段停止研讀』與印度教『停誦』形式相近，卻未在 differences 提及；(3) 上座部語料中無種姓限制，與印度教的對照僅由印度教單方說明。",
+   "suggestion_zh": "補一條儒家內部 conflict（intra_tradition 或 interpretive，contested），並在 differences 加一條 form 差異說明耆那與印度教的時段限制形式相近但出發點不同。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫『研習是信的界定，使人堪聞道』，與所列主張（定時研讀、問師、思索經義）不易對應；stances 含 prohibit 但 position_zh 沒說禁止什麼（實為特定時段停止研讀）。",
+   "suggestion_zh": "reasons_zh 改為對應實際主張的理由，或標『語料未載理由』；position_zh 補一句特定時段停止研讀或兼顧行走。"
+  }
+ ]
+}

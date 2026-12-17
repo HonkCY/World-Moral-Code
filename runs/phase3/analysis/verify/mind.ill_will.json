@@ -1,0 +1,151 @@
+{
+ "concept": "mind.ill_will",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構完整（932 筆主張全數歸群、引用 id 均存在、衝突多已以條件化解、非 logical 標示大致守規）。主要問題：(1) 兩條 agreements 把後果類型或對象範圍不同的主張說成相同（論語 8.10 的『亂』被當成損害自身；『不憎恨』的同胞／信士範圍與 scope 差異自相矛盾）；(2) differences[norm] 說只有猶太有保留憎恨的主張，與詩篇 139（praise）及印度教儀式（permit）不符；(3) 群 14、05、03 的成員與 norm_zh 不符（把譴責敵意、愛兄弟、儒家怨天尤人併入）；(4) 遺漏了『特定對象的憎恨 vs 一切眾生無敵意』這個跨傳統主張，反而列了 child-silence-vs-rebuke 等勉強成立的衝突，並在 hate-god 與 amalek-vs-wu-yuan 帶 logical 候選；(5) cannot_claim 缺少稀少語料不能代表傳統、對象不明等限制。用詞大致中性，未發現 complementary 無證據的用法。",
+ "issues": [
+  {
+   "where": "comparison.agreements[2] (惡意損害自身)",
+   "severity": "major",
+   "problem_zh": "把論語 8.10「疾之已甚，亂也」當作「惡意損害自身」的證據，但該句的後果是社會／秩序之「亂」，不是損害自己；而且它針對的是對不仁者的『過度厭惡』，不是一般惡意。與上座部（修行退失）、特倫特（靈魂受損）並列為 overlapping，掩蓋了後果類型（自身修行／靈魂 vs 社會失序）的差異；也與 positions[confucianism] 自己寫的「過度厭惡導致亂」不一致。",
+   "suggestion_zh": "移除 clm.analects.08.10.b 與儒家，或把這一條改成只含上座部與基督教，並註明後果類型為自身；另在 differences[consequences] 寫出儒家後果指向秩序。"
+  },
+  {
+   "where": "comparison.agreements[1] (不可在心中憎恨、記恨他人)",
+   "severity": "major",
+   "problem_zh": "標為 same_norm，但各條對象與語境差異很大：猶太 neg302 限於『同胞』、伊斯蘭 riyad.269 限信士、Didache 為一般勸誡、上座部 vin.kd10.02.p03.a 是長生王臨終對兒子的囑咐（敘事中的遺言）。這與 differences[scope]（猶太、伊斯蘭限同胞／信士）自相矛盾，把對象範圍不同的主張說成相同規範。",
+   "suggestion_zh": "改為 overlapping 或 same_norm_different_scope，statement 加上對象條件；上座部該條改用規範性更明確的主張，或註明其為敘事遺言。"
+  },
+  {
+   "where": "comparison.agreements[0] (受害受辱不怨)",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，但條目沒有寫出各傳統的理由；同時把儒家『不怨天尤人／子女受責不怨』、佛教『不起惡心』、耆那教『受虐靜默』、猶太『受重害不懷恨』併成同一規範，未標示儒家的怨含怨天尤人（見 cannot_claim 第二條），內部與 cluster 03 一樣有混合。",
+   "suggestion_zh": "在 statement 或 notes 寫出各傳統的對象（比丘、子女、出家者、一般人）與理由，或把 kind 降為 overlapping。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "major",
+   "problem_zh": "寫「猶太語料有要求保留憎恨的條文，其他傳統沒有類似主張」，與知識庫不符：詩篇 139（praise，以敵神者為敵、以完全的恨恨之）屬猶太但非『要求』；印度教 clm.brhadaranyaka.5.14.d 為 permit（願憎惡者不得所求）；cluster 14 自己也把這些收在一起。cannot_claim 第一條也只提猶太。",
+   "suggestion_zh": "改為『明確以 require 要求保留憎恨的只有猶太語料（亞瑪力、誘惑者）；另有詩篇的讚許與印度教儀式的容許，性質為 praise／permit，不是要求』，並把 claim 加上 clm.psalms.139.13-24.c 與 clm.brhadaranyaka.5.14.d。"
+  },
+  {
+   "where": "comparison.summary_zh / differences[scope]",
+   "severity": "minor",
+   "problem_zh": "summary 說『唯一明確要求保留憎恨的是猶太傳統』可接受，但 differences[scope] 稱猶太、伊斯蘭『多限於同胞或信士』而猶太 position 又寫『主要對同胞與一般人』；Maimonides 的 mt-teshuvah 2.10（受重害也不可懷恨）對象只是『受冒犯的人』，並未限定同胞。範圍結論應只依 neg302、riyad.269 兩條，並說明基督教 adherents 條目也多限信徒。",
+   "suggestion_zh": "scope 差異改成『部分主張明示限同胞／信士，其餘未指明對象』，並同時說明基督教、上座部大量條目的對象是 adherents／bhikkhus，並非一切人。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 只寫亞瑪力與誘惑者的要求保留，claims 列了 psalms.139.13-24.c（praise：以敵神者為敵）卻未在文字中交代，也沒有 mt-deot.6.09（寬恕而不勸誡亦屬虔敬）；stances 含 praise 但敘述未對應。另 mt-deot.6.09.a 在知識庫標為 condemn，內容卻是『寬恕而不勸誡亦屬虔敬』，立場標記可疑（屬資料問題，建議回報）。",
+   "suggestion_zh": "在 position_zh 補上詩篇一條與寬恕例外，並提醒 stance 標記與內容不符。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "『仁人不藏怒不宿怨』寫成一般規範，但 mencius.5A.03 的對象是兄對弟（舜與象）；『對不仁者厭惡不可太過』（analects 8.10，標為 discourage）是限度，不是禁止，stances 列 prohibit 的來源應再核對。xiaojing 2 的對象註明『是否專指天子原文沒有說明』，亦未反映。",
+   "suggestion_zh": "position 改寫成：對弟不藏怒（親屬）、對不仁者不可過度厭惡（限度）、子女受責不怨；刪去概括性的『仁人』說法。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh『出自聖訓與經文的勸誡』沒有實質內容（等於沒寫理由）；position 只用 6 條支撐、且 quran.047.r04.a 是『隱藏怨恨不能瞞過主』，被改寫成『斥責敵視真主的盟友與先知』，與主張原文（隱藏怨恨）不一致，疑與 cluster 13 的其他條目混淆。",
+   "suggestion_zh": "reasons_zh 改為『語料未說明理由』或依主張寫出；核對 quran.047.r04.a 的描述，改為隱藏怨恨不能瞞過真主。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position 以 599 筆中的 11 條為代表，把『受辱不怨、除怨法、慈悲喜捨』合為一句；但引用 clm.pli.mn128.p01.d 的對象依主張標示為『憍賞彌爭吵的比丘（經文未明說）』，scope_zh 寫『多數對比丘，部分對在家眾、婆羅門或一切人』可接受，但 snp1.8（慈心對一切眾生）與 sn42.3（戰士）兩種不同層次被併在一起。",
+   "suggestion_zh": "在 internal_variation_zh 說明：慈心修習（對一切眾生）與斷除瞋恚（對比丘）的對象不同，並註明 sn42.3 屬描述後果。"
+  },
+  {
+   "where": "conflicts[conf.mind.ill_will.amalek-vs-wu-yuan]",
+   "severity": "minor",
+   "problem_zh": "等於把猶太『對亞瑪力保留憎恨』與上座部『怨以無怨止息』硬配對；conditions_zh 自己承認上座部對象是比丘受辱罵，猶太是對一個民族的集體記憶，且 resolution 說是『讀者的延伸』。這種比較容易被讀成跨傳統的邏輯矛盾，alternative_types 還列 logical，但對象與條件完全不同。另 claims 列了 kd10.03.c 卻沒有證據引文。",
+   "suggestion_zh": "改為 no_conflict 或 type=contextual 並刪除 alternative_types 的 logical；補上 kd10.03.c 的 evidence，或從 claims 中移除。"
+  },
+  {
+   "where": "conflicts[conf.mind.ill_will.child-silence-vs-rebuke]",
+   "severity": "minor",
+   "problem_zh": "儒家『子女受責不怨』與猶太『受害者當面指明過錯』描述的是不同情境（父母杖責子女 vs 同輩被得罪），兩者在『心中不藏怨』上相同，本身沒有指令相反。conditions 與 resolution 已寫『不構成直接衝突』，卻仍列為 conflict，屬於勉強湊成的衝突。",
+   "suggestion_zh": "改為 no_conflict（或移到 agreements 作『不藏怨、做法不同』），不列入 comparison.conflicts。"
+  },
+  {
+   "where": "conflicts[conf.mind.ill_will.hate-god-enemies-vs-enemy-is-devil]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 含 logical，但兩條對象、文體都不同（詩人自述 vs 對信徒的勸導），依規則 3 不應提 logical。另 chrys-mt.h019.p10.b 實際是『對魔鬼宣戰』，與『恨敵神者』的人類對象不同，rating 為 contested 合理，但 logical 應移除。",
+   "suggestion_zh": "刪除 alternative_types 的 logical，保留 contextual 與 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.mind.ill_will.amalek-vs-no-hatred]",
+   "severity": "minor",
+   "problem_zh": "neg305 的內容是『不可記住他人的過錯（nāṭar）』，與 neg059『須記住亞瑪力的加害』在『記憶加害』上直接相對，只用『對象不同』化解，沒有指出 neg305 的對象是『他人／同胞』是否有明文；side 與 evidence 沒標明 neg305 的對象限定。",
+   "suggestion_zh": "在 conditions_zh 引出 neg305 是否限定同胞，若未限定則標示為 contested，而非直接以對象不同化解。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "major",
+   "problem_zh": "缺少跨傳統的主要張力：猶太（亞瑪力、誘惑者）與詩篇 139、印度教儀式 permit，對比耆那教『對一切生命無敵意』、上座部『對一切眾生慈心』、墨家『天不欲人相惡』。目前 conflict 只做了猶太內部與猶太—上座部（以過度延伸讀）。summary 說這是『最大的分歧』，卻沒有一條主要 conflict 來呈現。",
+   "suggestion_zh": "新增一條 contextual 或 interpretive conflict，對象條件寫清楚：特定對象（亞瑪力後裔、誘惑者）vs 一切眾生／一般人；status=contested，並與 clu.14 對應。"
+  },
+  {
+   "where": "conflicts[conf.mind.ill_will.confucian-hate-unbenevolent]",
+   "severity": "minor",
+   "problem_zh": "把論語 8.10（限度）、孟子 5A.03（對弟）與孝經（愛親者不敢惡於人）放成一條 intra_tradition 衝突，但三條的對象不同；論語並未容許厭惡，只講過度。resolution 已說明，屬可接受，但標題『可厭惡不仁者』比主張更強。",
+   "suggestion_zh": "標題改為『厭惡不仁者不可太甚』或在 description 中標出論語並未明說可厭惡。"
+  },
+  {
+   "where": "clusters[clu.mind.ill_will.14]",
+   "severity": "major",
+   "problem_zh": "norm_zh 說是『要求保留或容許憎恨或敵意』，但 core 成員含 aquinas q025.a08.a（condemn：不應愛仇敵的敵意）、zhuzi-jiaxun.22.b（condemn 匿怨）、analects 8.10（discourage 過分厭惡），這三條反而是限制或譴責，並不要求或容許憎恨。這樣會讓『容許憎恨』的證據被稀釋，也使 mixed polarity 看似合理。",
+   "suggestion_zh": "把 aquinas q025.a08、zhuzi 22.b 與 analects 8.10 移到 clu.04/ clu.05 或標 peripheral；clu.14 只留 neg018、neg059.a/b、pos189、psalms 139、brhadaranyaka 5.14。"
+  },
+  {
+   "where": "clusters[clu.mind.ill_will.05]",
+   "severity": "major",
+   "problem_zh": "norm_zh 為『善待、憐憫乃至愛仇敵與加害者』，但 core 成員含 1-john 4（愛神也要愛弟兄）、leviticus 19（愛同伴如愛自己）、titus 3、trent-cat（對所有人實踐愛德）、aquinas q027.a07（愛友較好，rank）、chrys h019.p10（敵意應指向魔鬼）。其中多條對象是弟兄、同伴或一般人，不是仇敵；q027 說愛友較好，更接近反向。",
+   "suggestion_zh": "把對象不是仇敵的條目移到 clu.02，q027 標 peripheral 或移出；h019.p10 改標為 variant。"
+  },
+  {
+   "where": "clusters[clu.mind.ill_will.03]",
+   "severity": "major",
+   "problem_zh": "norm_zh 自己承認把『儒家反求諸己』與『佛教不起惡心』併入同一群（62 條：上座部 33、儒家 21）。儒家這群多為『不怨天不尤人』（對命運或他人的不滿），佛教多是對加害者不起瞋心，是不同的規範；併群使 agreements[0] 與此後的比較都被混同，與 cannot_claim 第二條自相矛盾。",
+   "suggestion_zh": "拆成兩群：『受害時不起惡意（對加害者）』與『不怨天尤人、反求諸己』；agreements 對應調整。"
+  },
+  {
+   "where": "clusters[clu.mind.ill_will.01]",
+   "severity": "minor",
+   "problem_zh": "含 106 條且 polarity 為 negative，成員中混有 peripheral 的 analects 12.10、jinsilu、liji 18、proverbs 15 等，主題是一般性的評價（『無惡意為善』）；與 clu.04、07、10 大量重疊。群過大，對比價值低，且『被評為善』的 praise 立場被標成 negative。",
+   "suggestion_zh": "把 praise／rank 類主張分出為獨立群，或把 polarity 改為 mixed；縮小 core 範圍。"
+  },
+  {
+   "where": "clusters[clu.mind.ill_will.19]",
+   "severity": "minor",
+   "problem_zh": "混合了『不對妻子奴僕懷苦毒』（禁令，對丈夫、主人）、『子婦失敬先教後責』（儒家，對父母）與上座部對妻子類型的描述（an7.63，描述或讚許妻子的類型），規範方向與對象不同。",
+   "suggestion_zh": "把敘述妻子類型的上座部條目移為描述群或標 variant，另列『禁止對下位者懷苦毒』為核心。"
+  },
+  {
+   "where": "clusters[clu.mind.ill_will.17]",
+   "severity": "minor",
+   "problem_zh": "『兼愛與別惡』群內有 mozi.01.02.e（君子雜處庸民而無怨）、mozi.08.05.e（用人避私怨）等與兼愛／別惡不同層次的主張，屬題旨相近而不同。",
+   "suggestion_zh": "把這兩條移到 clu.03 或 clu.18。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少幾項應有的限制：(1) 不能說『同胞／信士』的範圍限制已被各傳統證實，上座部、基督教多數主張只寫 bhikkhus／adherents，對象不明；(2) 不能把錫克教（2 條）、法家（3 條）、道家（4 條）、大乘（9 條）的語料當成該傳統的代表立場；(3) 第一條只提猶太，應併提詩篇讚許與印度教儀式 permit；(4) 不能由『多數條目要求不怨』推斷『所有傳統都主張同一程度』，強度（discourage 441 vs prohibit 120）因傳統而異；(5) 未收邁蒙尼德對亞瑪力與不憎恨同胞的折衷。",
+   "suggestion_zh": "補上上述條目；並把第一條改為『不能說所有傳統都禁止一切憎恨：猶太有 require、詩篇 praise、印度教儀式 permit』。"
+  },
+  {
+   "where": "comparison.positions[hinduism / jainism / east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "hinduism position 把 permit 與 prohibit 並列，但 internal_variation_zh 只寫『禮敬儀式中允許』，沒有說明這是唯一的一條 permit 而且是儀式用語，容易高估。east-asian-mahayana 以 4 條概括『在家與出家』，但 sifen-bhiksuni.pc092 是比丘尼律，不是在家規範。",
+   "suggestion_zh": "hinduism 補『僅一條，且屬儀式性』；east-asian-mahayana scope 改為『在家（優婆塞戒）與比丘尼律』。"
+  },
+  {
+   "where": "notes_zh",
+   "severity": "minor",
+   "problem_zh": "『分群先依關鍵詞與主張編號做初分』與『經人工修正』語氣自證；『本分析視為相近而非相同』說明充分。但 notes 只提到上座部的比重，沒提到 clu.01、clu.22 這種大群內混雜的問題，也沒說明 932 筆全數都已歸群（實際無漏）。",
+   "suggestion_zh": "補一句說明大群（01、22）內部異質，只供瀏覽，比較以細群為準。"
+  }
+ ]
+}

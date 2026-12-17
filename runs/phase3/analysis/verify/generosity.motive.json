@@ -1,0 +1,145 @@
+{
+ "concept": "generosity.motive",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構清楚，主要比較軸（求報、審擇受者、隱密）也抓對，conflict 大多有承認『多半是不同層面』。主要問題：（1）摘要與 agreements 對『各傳統』的概括超出實際涵蓋傳統數，且未交代上座部占約一半；（2）兩筆衝突被誤標：MN110 注釋被當成『翻譯切分的假衝突』，但原文字面就是『不期待果報而施』；印度教『殘食 vs 破器』把兩件不同的事併為衝突並混入伊斯蘭，內部敘述自相矛盾；（3）數筆衝突（secret-vs-open、reciprocity、gita-vs-dharma）其實是 no_conflict 或強度差異；（4）cluster 01 混入治理、隱密與時代論述的主張，cluster 20/09/27 過於籠統；（5）墨家、耆那教、法家、錫克教的 position 取材太薄且部分 scope 不符；complementary 缺正面證據；cannot_claim 少了筆數失衡與小傳統不可代表的提醒。已逐一抽查約 30 筆主張的原文與標記。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "摘要寫「各傳統幾乎都要求施予不為虛榮、不責辱受者、歡喜而不後悔」，但對應的 agreements 只列 4–8 個傳統（不後悔僅 4 個：大乘、道教、印度教、上座部；不責辱 5 個，不含猶太教、儒家、道教）。13 個傳統中多數僅 1–2 筆主張（墨家、錫克、耆那、法家），並未支持「幾乎各傳統」。另外語料 49% 是上座部，摘要未提比例不代表各傳統立場分布。",
+   "suggestion_zh": "改為「在有收錄相關主張的傳統中，數個傳統都有…」，列出實際傳統數；註明上座部筆數占一半、頻率不等於正當性。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「各傳統都有此要求」過度概括：列出的系統不含印度教、猶太教；且納入法家《韓非子》claim（臣下施惠收攏人心為名，不算仁），談的是官員結黨/市恩，不是施予者對受者回報的期待。儒家 xunzi.02.11.f 也被歸在別處的系統。",
+   "suggestion_zh": "把「各傳統都有」改成「下列傳統有此說」；法家只作 peripheral 或移出；系統清單與引用主張的系統一致。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "kind=overlapping「施予宜隱密」的 claims 含 clm.xunzi.02.11.f（儒家，「行乎冥冥而施乎無報」），但 systems 沒列儒家；且伊斯蘭 2:271 與 13:22/14:31 實際是公開私下皆可、隱藏較佳，與「宜隱密」並非同一規範。道家 daodejing.10.w 談的是治國者施惠不使下知（治理語境），與個人暗中濟貧不同層。",
+   "suggestion_zh": "補上儒家；把伊斯蘭寫成「隱藏較佳但公開可」；道家標示為治理語境的 variant。"
+  },
+  {
+   "where": "comparison.agreements[7] (complementary)",
+   "severity": "minor",
+   "problem_zh": "「猶太教與佛教層次排序互補」是以「各自說了對方沒說」立論，但沒有指出同一問題下兩邊分別補了什麼的具體對照；邁蒙尼德的八層次（以受者自立為最高）與《優婆塞戒經》的層次（受者德行、施心）排序的軸線不同，更接近 overlapping 或僅是並列，缺少正面互補證據。",
+   "suggestion_zh": "降為 overlapping，或指出具體：哪個問題上 A 缺而 B 補，並引雙方原文。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position 寫「可以向神求報償」，但引用的 Aquinas 2-2 q71 a4 c 原文是「出於慈悲施予時，應尋求上帝的賞報，而非人的報酬」（require），強度被降為「可以」；同時 agreement 與 cluster 01 把基督教歸入「不求回報」，容易讓讀者以為基督教也主張無所求。",
+   "suggestion_zh": "寫成「應求神的賞報、不求人的回報（阿奎那 require）」；在 cluster 01 的 note 說明基督教成員是「不求人報」。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position 開頭寫「不期待回報」，主要依 Gita 17.20-22.b（為回報且勉強而施屬激情），但同一傳統的 Apastamba/Manu 說施予有果報、祖先得益，internal_variation 與 conflict(hindu-gita-vs-dharma-fruit) 已承認這點，position 開頭卻是平鋪的「不期待回報」，且 Gita 原句是「回報＋勉強」兩者並列。",
+   "suggestion_zh": "改為「Gita 把為回報、勉強而施歸為激情型；法經則說明果報」，避免斷言不期待回報。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "major",
+   "problem_zh": "墨家 position 的 claim clm.mozi.04.03.a 是〈法儀〉「治法莫若法天」，對象是治理者，內容無施予動機；position 的 scope_zh 寫「祭祀者」，與該 claim 的 who（治理天下或大國者）不符；另一筆 49.15.a 才與祭祀有關。summary 的 assumptions 也把「天道」歸給墨家。",
+   "suggestion_zh": "把墨家降為「語料僅 2 筆，僅間接相關」，修正 scope；或從 systems 移除，並在 cannot_claim 註明不能據此說墨家對施予動機的立場。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "耆那教 claim（uttaradhyayana.12.p01.c）是行者向婆羅門祭司說「讓我這乞食者得到剩餘食物；如農夫撒種盼收成，也可為求功德而給我」，受者是說話者自己，原文直接以「求功德／回報」為動機。position 寫「施食給守制的乞行者被建議」，scope「在家者對乞行者」，漏掉「為求功德」的動機（這正是本概念的重點），且對象（婆羅門祭司）被略過。",
+   "suggestion_zh": "補寫「以求功德為說服理由」，並歸入 cluster 02；scope 改為「乞行者對祭司的請求」。"
+  },
+  {
+   "where": "comparison.positions[legalism] / [sikhism]",
+   "severity": "minor",
+   "problem_zh": "法家與錫克教各只有 1–2 筆；法家 claim 談官員（人臣）施惠收攏下眾，被擴寫成泛稱「批評施惠收名」；錫克 srm.12.e 談分送聖供（karah prasad）的平等，不是一般施予的動機。",
+   "suggestion_zh": "在 scope_zh 明寫語料範圍（官員／聖供分配），並在 cannot_claim 註明這兩個傳統不能代表整體立場。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "「主流立場」缺乏依據說明：362 筆主張只列 18 筆，其中不少是《餓鬼事》《天宮事》故事類，position 沒說明立場分布；stances 同時列 require/condemn/rank 但 position 敘述僅用「讚許與建議」，與標記不一致。MN110 注釋 condemn 那條也被放在 internal_variation 而非主要敘述。",
+   "suggestion_zh": "補上主要立場的筆數比例，說明故事類主張的處理，並把 condemn / require 的實際內容寫進 position_zh。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "「基督教與伊斯蘭允許向神求報；道家與大乘多說不求報」漏了印度教（Gita 反對為回報）、猶太教、儒家（荀子「施乎無報」）、道教，且把基督教寫成「允許」而原文為 require；道家 claim（河上公）多是「不望報」於治理語境，與大乘的「連果報也不求」並列有失精確。",
+   "suggestion_zh": "把「不求報」分成不求人報／不求神報／不求業果三層，各傳統各歸其層。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "強度差異以 stance 標籤計數（猶太教、基督教「require」多；上座部「praise/recommend」）立論，而 position 中上座部也有 require/condemn；未檢查原句實際強度，「以…措辭為主」缺乏數據。",
+   "suggestion_zh": "改為舉具體 claim 對照（例如 Deut 15 命令式 vs AN5.147 讚許式），或刪除頻率性描述。"
+  },
+  {
+   "where": "conflicts[conf.generosity.motive.mn110-anagamana]",
+   "severity": "major",
+   "problem_zh": "type=translation_granularity 且稱「MN110 注釋該詞重點是不相信施予有未來果，並非施者貪求或不貪求」，但該 claim（clm.pli-att.mn110.g）原文注釋為「no phalapāṭikaṅkhī hutvā deti」，字面就是「不期待果報而施予」，被列為不善者的施予；『不信業果』的讀法是分析者的推測，不是主張內容。因此這是上座部內部真實的語義張力（注釋 MN110 vs. 小誦注釋的『不求回報』），不是翻譯切分造成的假衝突；且 resolution 說「上座部自己的注釋把兩者並存」沒有證據。",
+   "suggestion_zh": "改為 intra_tradition 或 interpretive，status contested；如實呈現兩種『不期待果報』詞義（求果報之心 vs 不求受者勞務回報）並標明這是候選讀法。"
+  },
+  {
+   "where": "conflicts[conf.generosity.motive.hindu-leftover-vs-excluded]",
+   "severity": "major",
+   "problem_zh": "把兩件不同的事當成一組衝突：Manu 2.056「不得把殘食（ucchiṣṭa）給任何人」vs Manu 10.047-056「以破器給被排除者食物」——前者是殘食，後者是用破損器皿盛食物，原文沒說食物是劣物或殘食，兩者沒有直接相反。又把《古蘭經》2:267 的 claim 納入「印度教」標題的衝突，且 conditions_zh 說「對象不同」，resolution_zh 卻說「與 10.047 相衝」，內部不一致；『劣物施予』是分析者推論。",
+   "suggestion_zh": "type 改為 no_conflict 或 contextual 並明講『未直接衝突』；拆出『伊斯蘭要求良物 vs 印度教殘食禁令』（近似同規範）與『種姓／受者身分差別待遇』兩件事；刪掉『相衝』的說法。"
+  },
+  {
+   "where": "conflicts[conf.generosity.motive.secret-vs-open]",
+   "severity": "minor",
+   "problem_zh": "type=intra_tradition，但 systems 含基督教與猶太教，內容主要是伊斯蘭 2:271 （公開可、隱藏更好）與 13:22/14:31（公開私下並列）的排序，這不是互斥，更接近 no_conflict 或 strength 差異；跨傳統部分（猶太教、基督教對公開施予『沒有直接肯定』）是沉默而非衝突，指南規定不得把沒有談到當衝突。",
+   "suggestion_zh": "改為 no_conflict（強度／排序不同）並移到 differences；刪除基督教與猶太教對『公開』的暗示。"
+  },
+  {
+   "where": "conflicts[conf.generosity.motive.reciprocity]",
+   "severity": "minor",
+   "problem_zh": "把路加 14／阿奎那（設宴不為被回請）、邁蒙尼德（不得用貧民什一還人情）與上座部注釋（受過款待而不回敬者是賤民）併為衝突，但主題不同：前兩者談施者的動機與資金用途，後者談受者對恩的回報（知恩）；邁蒙尼德 claim 還有『可用於善行往來但須告知』的例外。阿奎那也明說不是絕對禁止請親友。論述自己也說『多半是不同層面』，不構成衝突。",
+   "suggestion_zh": "改為 no_conflict／contextual，標明『施者動機』與『受者知恩』是兩個問題；或拆成兩筆。"
+  },
+  {
+   "where": "conflicts[conf.generosity.motive.hindu-gita-vs-dharma-fruit]",
+   "severity": "minor",
+   "problem_zh": "Gita 17.20-22.b 談『為回報且勉強而施』屬激情型，Manu/Apastamba 談果報依受者與信心而異或祖先滿足，後者並沒有把『求果報』當作施者應有的動機，因此沒有直接對立；標為 intra_tradition 過強。",
+   "suggestion_zh": "type 改 no_conflict 或 interpretive，並說明兩者對『果報』的位置不同（描述 vs 動機評價）。"
+  },
+  {
+   "where": "conflicts[conf.generosity.motive.confucian-no-borrowing]",
+   "severity": "minor",
+   "problem_zh": "clm.analects.05.23.b 是朱注對《論語》5.23 的讀法，主要談『直』（誠實）與『掠美市恩』，標記為 define:self.integrity；用它代表『儒家對有求即給的限制』並與《遺訓》『有求即給』對立，是對不同問題的比較（是否誠實、不為市恩 vs 對求者一律給）；只有 06.03.c 較貼近『合義』。",
+   "suggestion_zh": "降為 contextual 並註明 5.23.b 的主題是『直』；或只留 06.03.c 與 Didache。"
+  },
+  {
+   "where": "conflicts[(missed)]",
+   "severity": "minor",
+   "problem_zh": "漏掉幾個可記的衝突：（1）伊斯蘭 riyad.037.b／cluster 15『施良物』 vs 耆那 uttaradhyayana『給剩餘食物』與 Manu『破器』（施物品質）；（2）cluster 13『不分怨親、不擇受者』與 cluster 12『審擇受者』已有佛教內部一組，但基督教 Didache 與印度教 Manu『依受者而定』的跨傳統差異沒獨立成衝突；（3）cluster 02『為賞報而施』與 cluster 10/17『三輪體空』在大乘內部的層次衝突只在 buddhist-reward-ambivalence 提到，但儒家 Zhu/Cheng『示不當與』與佛教『不擇』的差別未列。",
+   "suggestion_zh": "補上施物品質與受者資格兩組（可標 contextual 或 justification_only）。"
+  },
+  {
+   "where": "clusters[clu.generosity.motive.01]",
+   "severity": "major",
+   "problem_zh": "『施予不求回報』38 筆全標 core，但混入主題不同的主張：daodejing.10.w（治國者施惠德不使下知，是隱密／治理）、daodejing.49.p（河上公：聖人愛養百姓不責望其報，治理者對百姓）、daodejing.65.j（玄德之人施與他人，與萬物欲益己相反）、liji.01.007.f（鄭玄把『大上貴德，其次務施報』讀成時代先後）、luke.14.07-14.b（設宴不請能回請者）。這些談的是治理、時代或設宴對象，不是同一規範。此群又同時涵蓋『不求人報』與『連神報都不求』（note 只說『有的傳統同時說明…另有回應』），與 cluster 02 的『求神報』並列，使後面的比較依賴群內的細分。",
+   "suggestion_zh": "把 01 拆成『不求人的回報／感謝』與『連神報、業果亦不求』；daodejing.10.w 移至 cluster 05；治理語境（daodejing.49/65）與時代論述（liji.01.007）標 variant/peripheral。"
+  },
+  {
+   "where": "clusters[clu.generosity.motive.20, 09, 12, 27, 23]",
+   "severity": "minor",
+   "problem_zh": "幾個群過於籠統：20『施予品質與層次的排序』（polarity=mixed，36 筆）把依動機、方式、受者、形式的排序混在一起，等於把不同規範併成一群；09『恭敬、親手、鄭重』67 筆把『恭敬態度』『親手』『不拋棄式地給』合一（hand-giving 衝突本身顯示親手在戒律中是獨立問題）；12『審擇受者』同時含『擇良田』與『福田優先』；27『一般性肯定』67 筆是收容群。群的大小反映上座部故事類主張多，不代表要求內容相同。",
+   "suggestion_zh": "把 20 依排序軸拆分（動機／受者／形式）；09 拆『態度』與『親手』；27 標明為收容群，不用於比較。"
+  },
+  {
+   "where": "clusters[clu.generosity.motive.17, 26]",
+   "severity": "minor",
+   "problem_zh": "17『施而不執、不念：觀無常、無我、三輪體空』若同時含道家（不記功）與佛教（三輪體空）會被誤讀為同一概念；26 把《功過格》與《了凡四訓》（融合儒釋道）併入『道教功過格』，後者是 daojiao 系統標記，但內容含三輪體空的佛教語彙。",
+   "suggestion_zh": "在 note_zh 註明不同傳統的『不執』基礎不同（無我 vs 自然），並標注《了凡四訓》的混合性質。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項必要提醒：（1）不能把上座部 362 筆（約 49%）與其他傳統筆數等量齊觀，也不能以筆數推算『佛教較重視』；（2）墨家、錫克教、耆那教、法家各僅 1–2 筆，不能代表其立場；（3）不能說道家『不記功』與佛教『三輪體空』是同一概念；（4）不能說基督教與道教『不求報』是同一件事（前者仍求神報）；第 2 項雖然提到『不求回報』分指不同，但未說到基督教的 require。notes_zh 雖提頻率不代表正當性，沒進 cannot_claim。",
+   "suggestion_zh": "補上上述四項，並把 notes_zh 的『頻率不代表正當性』轉成 cannot_claim。"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "concept": "justice.punishment",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，位置描述大致忠於主張，但有三類問題：一、多筆衝突標為 logical，實際對象、罪名或讀法不同（印度教 vs 伊斯蘭身分差別、道家 vs 法家、孟子 vs 法家連坐），應降為 contextual／interpretive；二、differences 中『伊斯蘭不依身分』與自己的 islam 位置（女奴刑減半）矛盾，『相稱』協議把法家談效果的主張當作相稱，並把各傳統不同意義的相稱併為 overlapping；三、正文洩漏內部序號、cannot_claim 偏少、錫克教／耆那教／大乘樣本極薄卻未註明、分群中 03、09、10、28 有混雜重疊，且缺少耆那教與印度教家內管教等對比衝突。",
+ "issues": [
+  {
+   "where": "conflicts[conf.justice.punishment.hindu-vs-islam-status-differentiated]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊並非相同條件下一要求一禁止：clm.gautama.12.01-13.a 的對象是 shudras，處理首陀羅辱打再生族這個種姓差序內的特定情形；clm.riyad.077.f 的對象是 adherents，處理竊盜的斷手刑。罪名（辱打 vs 竊盜）與對象群體都不同，且伊斯蘭位置自己也記錄女奴刑減半等身分差別。",
+   "suggestion_zh": "改為 contextual 或 interpretive（alternative_types 可留 logical），並寫明『同一類行為、同一社群』時才可能直接對立；證據最好換成針對同一罪名的主張，或明說這是原則層次（身分是否影響刑）而非具體條款的衝突。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.daojia-vs-legalism-heavy-punishment]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但 clm.daodejing.79.c 是河上公批評『以殺人者死、傷人者刑來調和怨恨』不算善，並未直接要求統治者不得用重刑；clm.hanfeizi.46.04.b 是主張重刑止奸。前者是對報復式刑罰的評價，後者是對政策效果的主張，並非同條件下互相禁止。",
+   "suggestion_zh": "改為 interpretive（或 contextual），description 改述河上公原文的實際內容（以刑相報、餘怨及於良人），並註明需另引《老子》其他少刑主張才能構成對政策的直接對立。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.confucian-status-vs-legalist-equal-law]",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但自己在 conditions_zh 承認『不上』可解為另以禮處理而非不罰，這是讀法問題。",
+   "suggestion_zh": "主型別改 interpretive，logical 放進 alternative_types。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.collective-punishment]",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但自己指出範圍不同：孟子是罪人的妻子兒女（clm.mencius.1B.05.f），法家連坐是同伍相保者因失察而受刑（clm.hanfeizi.55.03.a），歸責理由也不同（家屬牽連 vs 失察）。",
+   "suggestion_zh": "改為 interpretive 或 contextual；或只在『罪責是否及於未犯者』的原則層次標 logical，並明寫兩邊對象不同。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.severe-punishment-and-theft]",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但主要差異是對效果的經驗主張（嚴刑反使暴力擴大 vs 懲賊為王的義務）；上座部另有 clm.pli.mil5.3.11.c 主張抑制盜賊，與印度教未必對立。",
+   "suggestion_zh": "型別改 interpretive，並註明上座部並未禁止懲治盜賊，只否定『靠刑罰根除』。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.preserve-life-vs-capital-punishment]",
+   "severity": "minor",
+   "problem_zh": "description 與 conditions_zh 出現『256』等內部序號洩漏進正文，讀者無法理解。clm.youposai.13.p02.z 是描述『菩薩國主』的作為（permit），並非一般要求；證據含 Manu，但標題只寫大乘與荀子。",
+   "suggestion_zh": "刪除數字或改為主張 id；標題與 systems 補上印度教，註明大乘主張是對特定理想國主的描述。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.retaliation-measure-vs-no-revenge]",
+   "severity": "minor",
+   "problem_zh": "標題只列古蘭經與阿奎那，但 claims 另含 clm.mt-deot.7.07.a（猶太教）；conditions_zh 引用『見56』為內部序號。古蘭經『若報復則須相當』是限度規範，與阿奎那『不得以傷害為意圖』並不直接對應。",
+   "suggestion_zh": "systems 補 judaism、刪除『見56』；說明古蘭經是限度、阿奎那是動機，原則上相容。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.intent-vs-strict-liability]",
+   "severity": "minor",
+   "problem_zh": "文中『360』『583』為內部序號洩漏；contextual 的判斷（賠償與刑罰歸責標準不同）合理，但未說明 Manu 8.285-294 是賠償還是處罰。",
+   "suggestion_zh": "改成 claim id，並補一句該段的性質。"
+  },
+  {
+   "where": "conflicts[conf.justice.punishment.moderate-beating-in-household]",
+   "severity": "minor",
+   "problem_zh": "標 no_conflict，但兩者強度與前提不同：clm.riyad.038.i 是十歲仍不禮拜可責打（宗教義務），clm.aquinas-st.2-2.q065.a02.f 只限制過度（管教節制）。",
+   "suggestion_zh": "保留 no_conflict，但在 description 加上強度差異，避免讀成相同規範。"
+  },
+  {
+   "where": "comparison.differences[population]",
+   "severity": "major",
+   "problem_zh": "寫『伊斯蘭與法家要求不因身分而異』，但同一份分析的 islam position 又記錄『女奴的刑減半；已婚者規定不同』，伊斯蘭並非整體不依身分區分。clm.riyad.077.f 只說竊盜不因地位高低而免。",
+   "suggestion_zh": "改為『伊斯蘭 clm.riyad.077.f 在竊盜上否定以地位免刑，但另有女奴刑減半等依身分的規定；法家主張法不徇貴』。"
+  },
+  {
+   "where": "comparison.agreements[相稱]",
+   "severity": "major",
+   "problem_zh": "kind 為 overlapping，說『多數傳統都要求相稱，不過重也不過輕』，但引用的 clm.hanfeizi.19.03.c 只說用刑失當會令刑罰『不足以禁制』（談效果），並非相稱；clm.pli-att.an4.70.b 只談過重一側。法家同時主張重刑使罪利小於刑（clm.hanfeizi.46.04.b），其『相稱』與其他傳統依罪量刑的意義不同。",
+   "suggestion_zh": "將 hanfeizi.19.03.c 換成真正談相稱的法家主張或移除；明寫法家的相稱以威嚇效果為標準，與報應或賠償的相稱不同。"
+  },
+  {
+   "where": "comparison.agreements[查明後施罰]",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但 statement 沒寫出各自理由；clm.hanfeizi.36.08.b 只是『罰不加於無罪』，不含『有疑不罰』或『先查明』，與上座部 dhp.13.09『須親自查明』強度不同。",
+   "suggestion_zh": "補上各傳統理由，或改 overlapping，並把『有疑不罰』與『不罰無罪』分開表述。"
+  },
+  {
+   "where": "comparison.agreements[過度殘酷]",
+   "severity": "minor",
+   "problem_zh": "same_norm_different_reasons 同樣未寫出理由；各方譴責對象不同：耆那教是對親人僕役的重罰，道教是刑及無辜，法家 clm.hanfeizi.39.09.a 是以重刑報小罪的政治批評，並非同一規範。",
+   "suggestion_zh": "改為 overlapping，並分別寫出各傳統譴責的對象。"
+  },
+  {
+   "where": "comparison.agreements[誣告偽證]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm，但古蘭經 clm.quran.024.r01.c 是針對無四證指控貞潔女子的八十鞭，其他傳統的刑罰內容與適用範圍各異，並非同一規範。",
+   "suggestion_zh": "改為 overlapping，並註明古蘭經的主張是特定誣告的法定刑。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 為『分散的主張』的籠統描述，stances 列九種，未說明教會紀律、統治者施刑、寬仁各自來源與強度。",
+   "suggestion_zh": "按來源（阿奎那、新約書信、舊約）分層寫，internal_variation_zh 區分教會紀律與阿奎那對統治者。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "把 clm.liaofan.3.12.b『一味寬厚養成其惡』併入道教立場；該段是個案反省，且明說對其他情境的適用未定，不宜概括為一種主張。",
+   "suggestion_zh": "改為『了凡四訓中一則個案反省』並註明適用範圍未定。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "『要求同等報償』實為 clm.quran.016.r16.e『若報復，須與所受相當』的條件句，並非要求報復。",
+   "suggestion_zh": "改為『若報復，限度須與所受相當』。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "只寫『賞罰慎重、賞善罰暴』，但 clm.mozi.11.04.a 提到聖王以五刑收攏不尚同於上者，是以刑罰維繫尚同，未在 reasons 交代。",
+   "suggestion_zh": "在 reasons_zh 補『以刑罰使人尚同於上』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少重要的『不能說』：不能說儒家或道家反對刑罰；不能說法家的『相稱』與猶太教或阿奎那的相稱同義；不能說『同等報償』就是鼓勵報復；不能把寬仁或赦免等同於不處罰；錫克教僅 1 筆、耆那教 5 筆、東亞大乘 3 筆，不可據此概括其立場。",
+   "suggestion_zh": "補上上述條目。"
+  },
+  {
+   "where": "clusters[clu.justice.punishment.03]",
+   "severity": "minor",
+   "problem_zh": "03（重刑威嚇）與 25、26、02 大幅重疊，且混有 1-esdras、1-corinthians、ecclesiastes、sefer-hamitzvot 等並非主張重刑威嚇的猶太基督教文本，讀者可能把它們與法家重刑並列。",
+   "suggestion_zh": "核對 03 成員 fit，非威嚇性質者降為 peripheral 或移群；note_zh 說明與 25、26 的區別。"
+  },
+  {
+   "where": "clusters[clu.justice.punishment.09]",
+   "severity": "minor",
+   "problem_zh": "『刑罰依身分／種姓差別』群中 liji 七筆（刑不上大夫、禮制等級）全標 core，但與 Manu 的種姓依罪訂刑是不同規範：前者是官員是否受刑，後者是同罪不同刑。",
+   "suggestion_zh": "liji 成員改 variant 並寫 note_zh，或分成『依身分加重／減輕』與『某些身分免刑或另循禮』兩群。"
+  },
+  {
+   "where": "clusters[clu.justice.punishment.10, 28, 29]",
+   "severity": "minor",
+   "problem_zh": "10（149 筆）、28（93 筆）、29 為大量收納型群集，不同傳統不同刑種條款未分開；28 描述『禁令本身為宗教規範』已非刑罰規範。",
+   "suggestion_zh": "10 依刑種或罪名細分；28 標籤註明『附帶罰責的誡命』，考慮與 29 合併為外圍群。"
+  },
+  {
+   "where": "clusters[clu.justice.punishment.17]",
+   "severity": "minor",
+   "problem_zh": "『飢困取食』只有 5 筆，全為 Manu 與 Apastamba，卻放在跨傳統分群，說明『有不同讀法』卻未寫出讀法。",
+   "suggestion_zh": "在 note_zh 寫出讀法候選並註明此群僅有印度教法典。"
+  },
+  {
+   "where": "clusters[clu.justice.punishment.14 vs 15]",
+   "severity": "minor",
+   "problem_zh": "14（克制報復、寬仁、赦免）混合三種規範；15 主張『依理性的怒與報復欲是德性』，兩者其實是阿奎那同一論述的兩面，未互相註記，讀者可能以為是對立立場。",
+   "suggestion_zh": "兩群的 note_zh 互相指向，並把 14 中的赦免與寬仁分開。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『儒家、道家』併稱少刑重教，但儒家承認刑罰『不可缺』且有誅討、無赦主張（clu.20），道家少刑主要是河上公等注疏，程度不同；又說十三個傳統都有主張，但錫克教僅 1 筆、東亞大乘 3 筆，證據極薄。",
+   "suggestion_zh": "儒家與道家分開描述，並註明五筆以下的傳統不足以概括立場。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "缺少：1) 耆那教 clm.sutrakritanga.2.02.p02.f 譴責對親人小過重罰，與印度教 Manu／Gautama 對妻子僕役的體罰規定（clu.19）之間的對比，目前家內管教只比較伊斯蘭與阿奎那；2) 賠償（clu.11）在各傳統是取代或附加刑罰（猶太教賠償 vs 法家重刑）；3) 儒家／法家『有罪不赦』與印度教、猶太教的赦免寬仁（clu.14）之間的比較；4) 新約不報復類主張與各傳統法定報償的對照。",
+   "suggestion_zh": "新增上述四項為 contextual 或 interpretive 衝突，或記為 no_conflict 並說明。"
+  }
+ ]
+}

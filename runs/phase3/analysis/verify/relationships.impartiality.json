@@ -1,0 +1,139 @@
+{
+ "concept": "relationships.impartiality",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整：295 筆主張全部歸群，位置與引用大致忠實。主要問題在衝突欄：9 筆中有 5 筆其實是假衝突或 no_conflict（kind-vs-judge、equals-vs-all、gong-vs-ren、kin-as-own、paul-philemon-vs-james 等），且 inheritance-split 與 giving-by-virtue 類型誤標；群 05 標籤『均等分配』與成員（長子雙份）不符；一致性條目 agreements[4] 的 same_norm 過強。另外漏掉律藏的 permit／exempt 程序性規定與語料量不對稱的 cannot_claim。",
+ "issues": [
+  {
+   "where": "conflicts[conf.relationships.impartiality.inheritance-split]",
+   "severity": "major",
+   "problem_zh": "此衝突比的是『份額多少』（阿帕斯坦巴：先給長子一份使其歡喜後平分；申命記：長子雙份），不是不偏私本身；兩者其實都以『不因偏愛改變份額』為要求，描述自己也承認。type 設 contextual 卻把 alternative_types 填 logical，且阿帕斯坦巴原文還有先使長子歡喜的條件，『平分 vs 雙份』被簡化了。不同法域各自適用，不構成同一條件下的邏輯衝突。",
+   "suggestion_zh": "改為 justification_only 或 no_conflict（alternative_types 可留 contextual），並在 description 說明阿帕斯坦巴亦有長子優先的一份；刪去 logical 暗示。"
+  },
+  {
+   "where": "clusters[clu.relationships.impartiality.05]",
+   "severity": "major",
+   "problem_zh": "群標籤與 norm 稱『均等分配』，但成員含申命記長子雙份、以西結分地、祭司份額、阿奎那等；規範是『依規定份額、不因偏愛增減』，並非均等。標籤會誤導讀者以為各傳統都要求平分。",
+   "suggestion_zh": "改標籤為『依規定份額分配、不因偏愛增減』，並在 note_zh 指出份額規則本身各異（平分、長子雙份、依支派）。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.giving-by-virtue]",
+   "severity": "major",
+   "problem_zh": "type 標為 intra_tradition，但證據含大乘《優婆塞戒經》（youposai.18.p01.c）與上座部注釋，是跨傳統；且『布施不擇』與『求大果須擇受施者』所針對的目的不同（上座部注釋自己分開處理），更接近 contextual。alternative 把 contextual 放在次位不當。",
+   "suggestion_zh": "type 改為 contextual（目的不同），alternative_types 放 intra_tradition 與 interpretive；或拆成上座部內部與上座部／大乘兩筆。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.kind-vs-judge]",
+   "severity": "major",
+   "problem_zh": "道德經 49 的『善待不善者』（個人待人）與審判者不得偏袒惡人，兩者目標一致而非相反；自身描述也寫『沒有證據說兩者適用於同一情境』。這是檢查後不成立的假衝突，卻掛為 contextual 衝突，等於把『沒有談到』當衝突。",
+   "suggestion_zh": "改 type 為 no_conflict（或刪除），並說明三筆主張同向，只是領域不同。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.equals-vs-all]",
+   "severity": "major",
+   "problem_zh": "增支部九集（同聖果者同等相待為最上）與彌蘭王問經（對一切眾生修慈平等）談不同對象，沒有任何一方要求排除另一方；描述自承『沒有證據適用於同一問題』。不構成衝突，標 contextual 偏高。",
+   "suggestion_zh": "改為 no_conflict，說明同一傳統內分層並存。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.gong-vs-ren]",
+   "severity": "major",
+   "problem_zh": "王弼注（上仁之愛無所偏私）與近思錄（公是仁之理、不可直接叫作仁）並非對立：前者描述上仁的愛的性質，後者辨公與仁的定義關係，且兩者來自不同傳統（道家注／理學）。標 interpretive 並以 justification_only 為次選，皆不準；實為概念對照而非衝突。",
+   "suggestion_zh": "改為 no_conflict 或移到比較的 differences（assumptions／concept 對照），避免製造儒道衝突。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.kin-as-own]",
+   "severity": "minor",
+   "problem_zh": "type 為 justification_only，但 description 說差異在範圍（一切人 vs 兄弟之子），理由差異（兼愛互利 vs 同出於父）才是 justification_only 的內容；兩者被混說。另外 Jinsilu 『視兄弟之子如己子』是同一家族內的對等，與墨家『愛人之親如愛己親』（把關懷外推）規範方向不同。",
+   "suggestion_zh": "把範圍與方向的差異寫成 scope 差異，type 改為 no_conflict 或 justification_only 但清楚區分理由與範圍。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.seniority-vs-equal]",
+   "severity": "minor",
+   "problem_zh": "梵網經（座次依受戒先後）與巴利注釋（授上首弟子位依各人所願）談不同事項（就座 vs 授位），且前者是排序規則、後者是反對『看臉』；比較只涉及兩傳統各一筆，未檢索上座部律藏對座次依戒臘的主張。type contextual 但 alternative 是 interpretive，實質近似 no_conflict。",
+   "suggestion_zh": "補查上座部是否有依戒臘座次的主張，若有可與梵網經形成同向的 agreement；否則改為 no_conflict，並說明『資歷』是規則而非身分。"
+  },
+  {
+   "where": "conflicts[conf.relationships.impartiality.paul-philemon-vs-james]",
+   "severity": "minor",
+   "problem_zh": "腓利門書是為一位奴隸請求接納，雅各書是批評按衣著財富分座；兩者針對的偏待種類不同，近乎假衝突。type contextual 偏向可以，但描述『依與保羅的關係』尚待證據（腓利門書主張內容是否真為特殊待遇請求，此條在 comparison 差異中也被用作『特殊接納』）。",
+   "suggestion_zh": "降為 no_conflict／interpretive，並避免在 differences 中把它當成與雅各書並列的『特殊接納』立場，標明是請求而非規範。"
+  },
+  {
+   "where": "comparison.agreements[4] (聖會、廚房與禁寺…)",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm，但成員主張不是同一規範：錫克教廚房／聖會（srm.21.b）、古蘭 22:25 禁寺對常住與外來者平等、雅各書 2 談聚會座位不依衣著、利未記 19:33 談對寄居者如本地人。場合與要求各異（共食、禮拜場所、座位、法律待遇），且只有四個傳統。",
+   "suggestion_zh": "kind 改為 overlapping，statement 改成『在共同聚會或場所中不因身分、財富或外來者身分而差別對待』，並註明具體場合不同。"
+  },
+  {
+   "where": "comparison.agreements[5] (僧團共食)",
+   "severity": "minor",
+   "problem_zh": "statement 說『僧團或出家者共食、分衣』，但大乘成員 clm.youposai.14.minor26.a 的對象是在家優婆塞（pop=laity），在僧中分食，不是出家者自身；耆那教 acaranga 為出家者不為己挑食，內容也是『不為己擇優』而非『分配依次序』。",
+   "suggestion_zh": "把 kind 改為 overlapping，並分開說明：上座部是職事者分配依規則，耆那教是個人不挑好食，大乘是在家者分食不偏厚於師。"
+  },
+  {
+   "where": "comparison.agreements[1] (統治者用人、賞罰)",
+   "severity": "minor",
+   "problem_zh": "同一條把儒、墨、法、印度教、上座部、道家並列為 same_norm_different_reasons，但墨家『尚賢』是依賢能用人（不避貧賤親疏），法家聽計不徇愛悅，印度教 gautama 11.01 為國王規定，道家 zhuangzi 25.09 屬無私的修養描述；要求內容並不完全相同。成員 clm.pli-att.dhp.13.09.p02.c 是否談統治待遇也宜核對。",
+   "suggestion_zh": "改 overlapping，並分列各傳統所要求的具體行為（用人、賞罰、聽訟、心態）；核對 dhp.13.09 的對象。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "把雅各書與《誡命之書》（require／condemn，針對審判與偏待）與道家、《歌》的平等心（praise／rank，屬修養境界）拿來比『強度』，其實是規範對象不同（行為規則 vs 心之境界），不能算同一尺度的強度差；容易讀成『道家較不強』。",
+   "suggestion_zh": "改為 aspect form 或 scope：區分行為要求與內在修養的描述，不用強度高低比較。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position 寫『不得偏棄妻子』，但 quran 4.129 的原文先說『你們即使盡力也不能在妻子之間完全公平』，再說不可完全偏向一方；現有寫法略去這個承認人難以完全公平的前提，偏重禁止。另外 stances 沒有反映『限制性、承認不可及』。",
+   "suggestion_zh": "在 position_zh 與 internal_variation_zh 補上『承認無法完全公平，但不可全然偏向』。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position 未交代語料中 4 筆 permit／exempt 立場：比丘尼偏配食物須有人制止（permit）、比丘尼在食處指授時令退下（exempt）、抽籤分衣（permit），這些是對不偏私的限制性或程序性安排，未被總結；也未見於 conflicts。stances 也漏列 permit／exempt。",
+   "suggestion_zh": "在 internal_variation_zh 補述律藏中以抽籤、制止等程序確保公平的規定，stances 加入 permit／exempt，並檢查是否需記一筆 contextual 說明。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "語料中另有 liji.33.014.d 為 prohibit（不因嬖寵而憎惡莊正者）且 stances 只列 praise/require/recommend/define/condemn，漏掉 prohibit；position 也未提及儒家對親親（為親者諱等）的相對處理，語料若無則應列於 cannot_claim。",
+   "suggestion_zh": "stances 補 prohibit；若語料有親親與公的張力主張，補入 differences 或 conflicts，否則在 cannot_claim 加『不能說儒家要求絕對不分親疏』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只有三條，漏了幾項重要提醒：不能說各傳統的『平等心』（mettā、怨親平等、梵智者）等同於審判上的程序公正；不能說上座部或大乘對布施『不擇』是全部立場（語料顯示有依品行選擇）；不能說錫克教、墨家的普遍主義等於其他傳統中對寄居者的待遇；不能說語料中某傳統沒有主張就代表該傳統不要求（如伊斯蘭僅 8 筆、法家 3 筆，語料量差異極大）。",
+   "suggestion_zh": "補上述 cannot_claim，特別是語料量不對稱（上座部 87、儒家 57 對伊斯蘭 8、法家 3）不能解讀為重視程度。"
+  },
+  {
+   "where": "clusters[clu.relationships.impartiality.06]",
+   "severity": "minor",
+   "problem_zh": "此群把墨家兼愛、《近思錄》視兄弟之子如己子、哥林多前書肢體彼此關懷、腓利門書特殊接納、莊子、耆那教等併在『視他人及其親屬如自己人』，規範方向不一（外推親愛、家族內對等、教會成員互助、請求接納），且與衝突 paul-philemon-vs-james 的矛盾來源相同。",
+   "suggestion_zh": "拆為『把親愛外推到他人』（墨、儒近思錄）與『共同體成員相互關懷』（哥林多前書等），腓利門書作 variant 並註明。"
+  },
+  {
+   "where": "clusters[clu.relationships.impartiality.13]",
+   "severity": "minor",
+   "problem_zh": "把上座部依德行論人高下（sn3.24、mn113）與加拉太書（神不看人外貌）、約伯記、錫克教、梵網經座次放在同群，要求內容（以德行而非出身評價 vs 神不看外貌 vs 座次依受戒先後）不同；梵網經座次依資歷，不是依德行，核心是『不以出身名位』卻引入新排序標準，放 core 偏強。",
+   "suggestion_zh": "梵網經成員改為 variant 或 peripheral，並於 note_zh 說明其排序標準是受戒先後。"
+  },
+  {
+   "where": "clusters[clu.relationships.impartiality.12]",
+   "severity": "minor",
+   "problem_zh": "此群有 48 筆，混合儒家自我審察私意、周而不比、法家、道家無私如鏡等，核心規範（品格上的公心）過於寬，導致跨傳統共識看起來比實際大；agreements 中『統治者…不徇私』與此群邊界不清。",
+   "suggestion_zh": "考慮拆為『自我省察私意』與『君子不結黨』，或把 fit 標得更細。"
+  },
+  {
+   "where": "clusters[clu.relationships.impartiality.10]",
+   "severity": "minor",
+   "problem_zh": "布施依品行選擇一群僅 3 筆、polarity 為 mixed，但同概念下 sn3.24.d 與 an1.248 標為 variant 而放入此群，同時 sn3.24.d 也是群 13 的 core，成員重疊；是否屬於『布施依品行』並不明確。",
+   "suggestion_zh": "核對 sn3.24.d 的實際要求，若談的是評價人而非布施，移出本群。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary 稱『這是整個語料中最廣泛共有的要求』，這是對整個語料的比較斷言，超出此概念分析所能證明的範圍，且與 12 個傳統語料量不均衡一併，易被讀成『最普遍的規範』；另『墨家以兼取代別』是墨家自述，用語偏評價式的歸納。",
+   "suggestion_zh": "刪除『整個語料中最廣泛共有』的說法，改為『在本概念下 12 個傳統都有主張』，並提醒各傳統語料量差異。"
+  }
+ ]
+}

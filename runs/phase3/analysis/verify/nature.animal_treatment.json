@@ -1,0 +1,139 @@
+{
+ "concept": "nature.animal_treatment",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，25 群涵蓋 305 筆主張（無遺漏、無不存在 id），多數 comparison 位置與 cannot_claim 方向正確。主要問題集中在衝突與同意項的歸類：(1) 唯一標為 logical 的『可乘騎食用 vs 一概不傷害』實際取決於耆那『不作惡』的讀法與適用對象，應為 interpretive 或 contextual；(2) 安息日衝突把福音書條目描述成『沒說到牲畜』，與 claim 內容（牛、羊落井類比）相反；(3) 猶太/印度『不阻礙進食、哺乳』被標為『理由不同的同一規範』，實為不同行為且雙方都無理由；(4) 數個 agreements 的 kind 與對象描述不準（阿奎那有條件、不涉仇敵；傷殺行業的對象為在家與一般人；耆那範圍引錯 claim）；(5) 牛的特殊保護與許可食用牲畜之間的跨傳統衝突未處理；(6) 少數群（01、06、09）把不同規範合併。其餘衝突（如 dog-food、hamstring）的 type 標記需微調。",
+ "issues": [
+  {
+   "where": "conflicts[conf.nature.animal_treatment.use-animals-vs-no-harm]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但證據不支持「相同條件下直接相反」。《古蘭經》claim 的對象是 all_people（受話者「你們」），《創世記》是 all_people 的管轄授權；耆那 acaranga.1.01.06.a 的對象是「知悉罪因的智者」，是否涵蓋食用並未說明。本條 conditions_zh 自己也寫「若耆那『不作惡』包含取其性命為食」，這是讀法條件，不是已成立的邏輯對立。notes_zh 還把它說成「唯一真正的邏輯衝突」，把結論放大了。",
+   "suggestion_zh": "改為 interpretive（或 contextual，alternative 放 logical），明寫「只有當耆那『不作惡』被讀為禁止取動物性命為食、且適用於非耆那信徒時才衝突」。notes_zh 的「真正的邏輯衝突只有一組」改為「沒有確定的 logical」。同時說明《創世記》1:24-31 的 claim 只說管轄，並未直接許可食用，不應與《古蘭經》「可乘騎、可食用」並列為同一種許可。"
+  },
+  {
+   "where": "conflicts[conf.nature.animal_treatment.sabbath-rest-vs-rescue]",
+   "severity": "major",
+   "problem_zh": "conditions_zh 寫「所收《路加》《馬太》條目針對的是醫治人，沒有說到牲畜」，與 claim 內容不符：clm.luke.14.01-06.a 的理由是「安息日兒子或牛落井也會立即拉上來」，clm.matthew.12.09-14.a 的理由是羊掉進坑裡會抓住拉上來，stance 也標了 nature.animal_treatment。這兩筆正是以救牲畜作類比，因此「是否可為救助動用牲畜，所收主張沒有明說」的判斷被誤導。另外，雙方分屬猶太（申命記）與基督教（天特教理、福音書），福音書在此是對猶太安息日詮釋的回應，更像傳統間或傳統內讀法之爭，而非單純 contextual。",
+   "suggestion_zh": "改寫 conditions_zh：福音書條目以牲畜落井的救助為類比，主張安息日可救助；天特教理條目（trent-cat.3.03.p06.c）則禁止役使牲畜工作。可考慮 type 改為 interpretive（對『作工』與『救助』的界線讀法不同），並註明福音書類比的對象（牛、羊落井）與天特條目（使牲畜作工）是否同一種行為，需另查。"
+  },
+  {
+   "where": "conflicts[conf.nature.animal_treatment.cow-sacred-vs-ordinary-livestock]",
+   "severity": "minor",
+   "problem_zh": "description_zh 說印度條目「允許在牲畜越欄取食時可使其消瘦」，但所列 claims 中沒有這一條；clm.manu.08.295-300.c 談的是車行致牲畜死傷的罰金。此條同時把「殺牛贖罪」與「車行致死罰款」當作對立，兩者本來就是不同行為（故意殺 vs 意外致死），且處罰輕重是分級，不是規範衝突。",
+   "suggestion_zh": "把越欄取食的 claim 補進 claims 與 evidence，或刪去該句；type 改為 no_conflict 或 intra_tradition，並說明不同行為、不同動物。"
+  },
+  {
+   "where": "conflicts[conf.nature.animal_treatment.dog-food-etiquette]",
+   "severity": "minor",
+   "problem_zh": "status 為 settled、描述也承認「兩者並用時不衝突」，但 type 仍標 contextual；依規範，檢查過、看似衝突而不構成者應標 no_conflict。",
+   "suggestion_zh": "type 改 no_conflict（alternative 可留 contextual）。"
+  },
+  {
+   "where": "conflicts[conf.nature.animal_treatment.hamstring-horses-vs-no-cruelty]",
+   "severity": "minor",
+   "problem_zh": "兩筆都在猶太傳統內（約書亞記敘事中的神命與創世記中雅各的譴責），type 標 contextual、alternative 列 logical；實質是同一傳統內不同文本的分歧或敘事與評價的差別。約書亞條目的對象是 soldiers/rulers、情境是戰爭，並非『禁止傷害動物』的規範，與雅各的譴責也未必同一規範層次。",
+   "suggestion_zh": "type 改 intra_tradition（alternative 放 contextual），並註明一為敘事命令、一為敘事評論，兩者是否構成規範衝突需看讀法。"
+  },
+  {
+   "where": "conflicts[conf.nature.animal_treatment.livestock-raising-vs-precepts]",
+   "severity": "minor",
+   "problem_zh": "claims 中的 clm.liji.06.037.a 談的是季春使牛馬與牝畜相配，與本衝突（畜養 vs 禁養）無關，description 也未提及；且《梵網經》禁養貓狸豬狗並不限於出售，與孟子建議『畜養雞豚狗彘以備老者食肉』的對象（rulers 的政策）與強度（recommend vs prohibit）不同，可更清楚標示。",
+   "suggestion_zh": "移除 liji.06.037.a 或說明它為何相關；在 conditions_zh 補上強度差（建議 vs 戒條）與巴利條目限於『出售』。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "漏掉牛的跨傳統對照：clm.quran.040.r09.e 把牲畜（al-anʿām，含牛）描述為可乘騎、食用，印度條目（manu.11.104-115.a 殺牛贖罪、cluster 18 護牛）要求特殊保護牛；cluster 08（耆那、巴利、大乘禁傷殺行業）與 cluster 09（許可乘騎食用）、孟子畜養政策之間，目前只有一組 logical/contextual 條目，未處理『受戒者禁養殺』與『許可食用』的對象差異。",
+   "suggestion_zh": "新增一組 contextual（或 interpretive）衝突：牛的特殊保護 vs 許可食用牲畜，對象與適用範圍不同（吠舍/再生族 vs 一般信眾，所收主張未互相回應）。"
+  },
+  {
+   "where": "comparison.agreements[2]（猶太/印度『不阻礙進食、哺乳』）",
+   "severity": "major",
+   "problem_zh": "kind 標 same_norm_different_reasons，但把兩件不同的事當同一規範：申命記25:4 是打穀的牛不可籠嘴（讓役畜吃），《摩奴》《高塔摩》是不阻擋哺乳的牛（對象是畢業受浴者／家主）。且 statement_zh 自己寫「妥拉無明說理由，印度條目未寫理由」，也就沒有『理由不同』的證據。cluster 05 也因此把役畜進食與牛犢哺乳合成一群。",
+   "suggestion_zh": "kind 改 overlapping（並明寫行為不同：役畜進食 vs 哺乳），移除『理由不同』；cluster 05 可拆為『役畜打穀時不籠嘴』與『不阻止牛犢哺乳』；補上印度條目對象限畢業受浴者（snātaka）。"
+  },
+  {
+   "where": "comparison.agreements[0]（路遇倒臥牲畜）",
+   "severity": "minor",
+   "problem_zh": "把阿奎那條目併入 same_norm 並寫『即使牲畜屬於仇敵或對方不領情』：aquinas-st.2-2.q071.a01.d 談的是路過者在『別無他助』時才有義務（若別處可得幫助則無義務），並未涉及仇敵；『對方不領情』在所列 claims 中也找不到依據。申命記條目是『弟兄』的牲畜，出埃及記才是仇敵。金口若望條目注明是把對猶太人的誡命轉用於聽眾。",
+   "suggestion_zh": "分開寫：妥拉兩條（弟兄/仇敵的牲畜、無條件）、金口若望（延用誡命至聽眾）、阿奎那（有『別無他助』的條件）。kind 改 overlapping，並刪除無依據的『不領情』。"
+  },
+  {
+   "where": "comparison.agreements[2]（鳥巢、母鳥）",
+   "severity": "minor",
+   "problem_zh": "kind=overlapping 尚可，但四個條目要求的實為三種不同行為：猶太是取巢時放走母鳥（仍可取雛）、儒家與道教是不覆巢（取卵）、伊斯蘭是把已取走的雛鳥歸還。statement 把它們並成『須顧及母鳥』，隱去『允許取雛 vs 禁止取巢』的差別。liji.05.027.n 是敘述古代作法，non-imperative，對象標 all_people。",
+   "suggestion_zh": "在 statement 中分列三種行為，並指出猶太條目並不禁止取雛。"
+  },
+  {
+   "where": "comparison.agreements[4]（給動物飲食）",
+   "severity": "minor",
+   "problem_zh": "標 same_norm_different_reasons，但三條內容不同：伊斯蘭是給口渴動物飲水（有賞報）；巴利注釋是『期待果報而給動物足量食物』，且明說不含因其德性恩惠而養、也不含一口半口；大乘（優婆塞戒經）是『至心憐愍施畜生，福德與施佛等』。後兩者的重點是布施福德的比較，不是飲水本身。理由欄也並非各自明示，而是 praise 的後果。",
+   "suggestion_zh": "kind 改 overlapping，點明巴利的『期待果報、足量』限定與大乘『與施佛福德相等』的特殊主張。"
+  },
+  {
+   "where": "comparison.agreements[5]（不傷害總原則）",
+   "severity": "minor",
+   "problem_zh": "把耆那、巴利注釋（求己樂者不可傷害眾生）與道教《了凡四訓》『愛惜物命』（recommend，無理由欄）並成 same_norm_different_reasons，並寫道教理由是『物命可惜』，但 clm.liaofan.3.16.j 沒有載明理由。強度也不同：耆那 prohibit、巴利 prohibit（針對加害行為如以棍棒擊打）、了凡 recommend。",
+   "suggestion_zh": "kind 改 overlapping 或註明道教條目無理由、為勸勉；強度差列入 differences。"
+  },
+  {
+   "where": "comparison.agreements[6]（傷殺行業）",
+   "severity": "minor",
+   "problem_zh": "寫『出家與受戒者不得從事傷殺動物的行業』，但耆那 sutrakritanga.2.02.p04.c 的對象是 all_people 且是『可責』（condemn），巴利 an5.177.c 是皈依的優婆塞（在家），大乘 fanwang.minor32.e 是禁『長養猫狸猪狗』，內容是不養特定動物而非傷殺行業。對象與強度敘述不準。",
+   "suggestion_zh": "改為『在家與受戒者』，並分開寫：耆那責備以傷殺求食、巴利禁養殺出售、大乘禁養特定動物。"
+  },
+  {
+   "where": "comparison.differences[0]（範圍）",
+   "severity": "minor",
+   "problem_zh": "引 clm.acaranga.1.01.06.a 支持『耆那延及昆蟲草木』，但該 claim 談的是『對動物作惡』，沒有草木。草木在 sutrakritanga.2.02.p06.i；道教的 ganying.04.l 才明寫『昆蟲草木』。另 cluster 07 的標籤與 summary 都把巴利並列為延及昆蟲草木，但所引巴利 claim 為『求己樂者不傷眾生』。",
+   "suggestion_zh": "把耆那範圍的引證改為 sutrakritanga.2.02.p06.i（及 acaranga.2.03.01.p01.e 的避行蟲）；巴利若無對昆蟲草木的明文，從 summary 刪除。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫『出家眾與家主皆有條目』，但 jainism 的 13 筆中並無對『家主』的明標：對象為 monastics（5 筆）、all_people（5 筆）、adherents 與未標。position 的 claims 又全是原則性條目，未列出出家眾的具體行為（acaranga.2.01.07.c、2.03.03.a、2.10.k），這些與 cluster 17 同型。",
+   "suggestion_zh": "改寫為『出家眾（行走、飲食、便溺等具體規定）與一般人（all_people，不得以傷殺求食）』，並補列兩筆出家眾條目。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "positions 未涵蓋 Christianity 的 stances 以 permit 為主的福音書條目的差異：福音書條目（路加、馬太）是以牛羊落井為類比、許可安息日救助，與 trent-cat 禁安息日使牲畜作工並列在同一欄，卻只寫『聖日不役使牲畜』。",
+   "suggestion_zh": "在 internal_variation_zh 補上福音書『安息日可救助落井牲畜』與天特教理『不得役使牲畜』的兩種處理。"
+  },
+  {
+   "where": "comparison.cannot_claim[0]",
+   "severity": "minor",
+   "problem_zh": "第一條 cannot_claim 的句子不通順：『儒家有明言「貴人賤畜」的朱熹讀法，伊斯蘭與猶太條目以主人對牲畜的責任為主』作為『不能說所有宗教都要求善待動物』的依據，把『主人責任』與『不善待』混在一起；伊斯蘭與猶太條目其實明顯有善待要求（不虐待、給水），並不能拿來支持否定。另外『貴人賤畜』字樣在所收 claim（mencius.7A.45.b）中是『愛物取之有時、仁於物則不可』，詞語是整理者的概括。",
+   "suggestion_zh": "改寫：『不能說所有傳統都對動物有同等關切：所收儒家朱熹讀法主張仁推己及人只用於民，不用於物；各傳統的範圍（牲畜 vs 一切眾生）差別大。』並避免把『貴人賤畜』當作原文引語。"
+  },
+  {
+   "where": "comparison.cannot_claim（缺漏）",
+   "severity": "minor",
+   "problem_zh": "缺少兩個重要提醒：(1) 『不能把被收錄的聖日、祭牲條目當作該傳統對動物的整體立場』（猶太 58 筆、大量祭牲與聖物條目）；(2) 『許可乘騎食用並不等於允許任意對待』（伊斯蘭同時有 permit 與 condemn 以活物為靶者）。另外 summary 說『約 10 筆被標到此概念的主張，主題實為其他事項』，與 notes_zh 一致，但未列在 cannot_claim。",
+   "suggestion_zh": "補上這兩條，並把標記偏誤的處理說明放進 cannot_claim。"
+  },
+  {
+   "where": "clusters[clu.nature.animal_treatment.01]",
+   "severity": "minor",
+   "problem_zh": "62 筆、涵蓋七個傳統，label『照料牲畜、供其飲食醫護』把牧人責任（箴言、便西拉）、君主以仁治民比喻（孟子牧民）、巴利注釋牧牛比喻（mn33、an11.17 多筆）、莊子依鳥所需養鳥併成一群，且全標 core。巴利注釋的牧牛條目多為修行比喻（comparison 自己也說明），不是規範牲畜照顧。",
+   "suggestion_zh": "將巴利牧牛比喻（pli-att.mn33/an11.17）降為 peripheral 或另立『以牧牛為喻』群；孟子的『牧民』一類也標 variant。"
+  },
+  {
+   "where": "clusters[clu.nature.animal_treatment.06]",
+   "severity": "minor",
+   "problem_zh": "37 筆，把烙印、擊臉、囚禁致死、當活靶、火刑、割活舌、砍腿筋、斷食等差異大的行為併為一群，且涵蓋 hinduism（罰款）、judaism、islam、jainism、theravada；強度（罰款、詛咒、誡命、惡行）不同，label 看不出具體差別。",
+   "suggestion_zh": "依行為拆成如『以動物為靶／當作戲樂』『使動物挨餓』『肢體傷害（烙印、砍腿筋、割舌）』等群，或至少為 variant 加 note_zh。"
+  },
+  {
+   "where": "clusters[clu.nature.animal_treatment.09]",
+   "severity": "minor",
+   "problem_zh": "『人可以乘騎、食用、役使與管轄動物』把《古蘭經》明言許可乘騎食用、《創世記》授權管轄（未說可食）、巴利／莊子等的有條件承認混為 positive 同群；管轄（dominion）與食用許可不是同一規範。",
+   "suggestion_zh": "拆為『許可乘騎與食用（古蘭經）』與『管轄授權（創世記）』，其他有條件承認列 variant。"
+  },
+  {
+   "where": "clusters[clu.nature.animal_treatment.10, .11]",
+   "severity": "minor",
+   "problem_zh": "cluster 10 與 11 皆僅含儒家（朱熹注與孟子）。其中 mencius.7A.45.b 是朱熹讀，標籤稱『人先於動物的等差之愛』合理，但 label 與 comparison summary 將其當作儒家立場，未註明這是後儒讀法而非孔孟原文（conflict graded-love-vs-all-life 有註明，comparison.positions 內有，但 summary 與 differences 的 norm 項沒有）。",
+   "suggestion_zh": "在 summary_zh 與 differences[norm] 明記『朱熹讀法』，避免讀者以為是孟子本人立場。"
+  }
+ ]
+}

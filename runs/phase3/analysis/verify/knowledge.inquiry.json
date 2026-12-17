@@ -1,0 +1,109 @@
+{
+ "concept": "knowledge.inquiry",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體架構合理，但有三類問題：(1) 群 07 與『限制探究範圍』的 agreement 把神的隱祕、不可思議、偶像崇拜、起源、描述句混為同一規範；(2) 兩條印度教／荀子對照的衝突（hindu-origins、xunzi-heaven-vs-brahman）接近捏造，另有數條型別不準（應為 no_conflict／contextual）；(3) 漏掉猶太教 neg010 與申命記 13 的內部張力、莊子內部的張力，且有三個依傳統而非內容命名的群。總結以筆數表達多數，並對荀子 17.03 的描述句、莊子 24.14 的 contested 讀法處理偏簡。",
+ "issues": [
+  {
+   "where": "clusters[clu.knowledge.inquiry.07]",
+   "severity": "major",
+   "problem_zh": "此群把性質不同的規範併在一起：神的隱祕（西敏、伊斯蘭）、佛境等不可思議（南傳）、偶像崇拜之探究（猶太教 neg010，理由是會導向崇拜）、『已確知先知真實後不得試探其預告』（neg064，條件是確認後，並非禁止探究範圍）、古蘭 18:22 對山洞青年勿請人表態（針對特定場合）、弟子規『邪僻事絕勿問』（道德污染），另有論語 11.11（stance 為 rank，非禁止）。note 只講『對象各異』，但 neg064 與 11.11 並非『不可探究某對象』的同一規範。",
+   "suggestion_zh": "拆成：(a)不得探究神的旨意與緘默之事；(b)佛教四種不可思議；(c)不得探究偶像崇拜／邪僻之事（因其誘人偏離）；(d)特定情境下勿追問（5:101、18:22）。neg064 與論語 11.11 移出或標 peripheral 並加註。"
+  },
+  {
+   "where": "comparison.agreements[4]（限制探究的範圍）",
+   "severity": "major",
+   "problem_zh": "把神的隱祕（基督教、伊斯蘭）、佛境等（南傳）、荀子『不求知天』、印度教維杜羅『仙人、河流、家門、女性不良行為的起源不應追究』併為一條 overlapping。維杜羅一條是處世格言，對象與神的旨意無關；荀子 17.03 是描述聖人的句子（known_issues 明說非直接命令一般人），理由是天人之分而非敬畏。『限制探究』只是形式相似，卻被當作共同規範。",
+   "suggestion_zh": "改成較窄的 overlapping（基督教／伊斯蘭：神的緘默或隱祕；南傳：不可思議），把維杜羅與荀子分列為『形式相似、對象與理由都不同』，並註明荀子 17.03 為描述句。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "『絕大多數鼓勵…約 426 筆』直接以筆數表達傾向。筆數取決於語料收錄量（南傳 203、儒家 152，而錫克教 1、大乘 8），容易被讀成『多數傳統支持』。總結中也把『各有禁止或勸阻範圍』的傳統列為六個，但印度教僅一筆維杜羅、猶太教兩筆、荀子一筆描述句。",
+   "suggestion_zh": "改寫為『在所收語料中，各傳統都有鼓勵求問或查驗的主張；筆數受收錄量影響，不代表比例』，並說明禁止類的傳統證據薄弱程度。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "『禁止因懷疑而試探先知』漏掉原主張的關鍵條件：僅限『已確知先知身分真實之後』。scope_zh 只寫『學習者與審判情境』，未點出這一條與一般辨別先知的差別（衝突條目才寫出）。",
+   "suggestion_zh": "position 中補上『已確知先知真實之後』，並將此條與『禁止探究偶像崇拜』分開描述。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "『莊子肯定探問』依據 clm.zhuangzi.24.14.h，而該主張 interpretation_status 為 contested，郭象讀法相反（以不惑解惑仍是至愚）；position 與 cluster 20 都當作確定立場。莊子 11.05『不問名、不窺情』另有限定（僅限任物自生的教導、對象為雲將），position 寫成『告誡』沒帶限定。",
+   "suggestion_zh": "在 internal_variation_zh 註明 24.14 為 contested 讀法，並補上 11.05 的限定。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "稱『伊斯蘭、南傳、猶太教等有明文禁止的類型』，但 clm.nawawi40.30.d、clm.pli.an4.77.a、clm.riyad.370 的 strength 均為 unspecified，riyad.370 的 stance 為 discourage；只有猶太教誡命書與弟子規標明 strong。強度說法超出主張標記。",
+   "suggestion_zh": "改為依主張標記分述：猶太教 neg010／neg064 標為強（消極誡命、鞭刑），其餘多為未標明強度；注意 an4.77 與 nawawi30 的文字雖是否定句，但強度欄為 unspecified。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "第 4 條『佛教以外的大乘經論全貌』語意不通（大乘即佛教），不像針對本概念的限制。缺少：不能以筆數推論各傳統重視程度；錫克教僅一筆、印度教／猶太教／道家各約 11 筆，不能代表整個傳統；荀子『不求知天』為描述句，不能說荀子禁止探究天。",
+   "suggestion_zh": "改寫第 4 條為『大乘、錫克教、印度教等僅收少量主張，不能視為該傳統的整體立場』，並新增筆數、荀子描述句兩條。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.inquiry.hindu-origins]",
+   "severity": "major",
+   "problem_zh": "此條幾乎是捏造的衝突：奧義書要探究萬有根源（梵），維杜羅說人物與家門的起源不應追究。『起源』只是字面相同，所指不同，conditions_zh 自己也承認『似非衝突』，卻列為 intra_tradition 衝突且 alternative 為 contextual；兩者是不同文類、不同時代、不同傳統分支，不是『同一傳統內分歧』。",
+   "suggestion_zh": "改型為 no_conflict（或移除）；若保留，說明為字面相近的假衝突。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.inquiry.xunzi-heaven-vs-brahman]",
+   "severity": "major",
+   "problem_zh": "把荀子『唯聖人不求知天』與奧義書探究梵配成衝突，沒有任何傳統內或傳統間文本將兩者對話；荀子該句是描述聖人的句子（known_issues 明說），奧義書是修行目標，對象與目的都不同，只有『天』與『萬有根源』的聯想。屬於分析者自行製造的對照。",
+   "suggestion_zh": "改為 no_conflict 並說明為何表面相似，或刪除。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.inquiry.god-secret-vs-quran-reflect]",
+   "severity": "minor",
+   "problem_zh": "把西敏要理問答禁窺探神旨與古蘭 3:190 思考天地配對，並標 contextual／interpretive，但兩條規範的對象本來就不同（神旨 vs 受造物），不存在需要條件才發生的衝突；實質是 no_conflict。description 中把西敏的『曲解』當作條文內容，需核對原文是否含此詞。",
+   "suggestion_zh": "改為 no_conflict；核對西敏原句是否有『曲解』。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.inquiry.vinaya-challenge-vs-ask]",
+   "severity": "minor",
+   "problem_zh": "型別標 translation_granularity 不合：爭點不是譯文或切分造成，而是律文中『以詰問為藉口拒學』與『為求知而問』兩種情形（pc071 自帶例外）及南傳經與四分律兩個傳統。比較接近 contextual 或 no_conflict；另 AN 4.76 是經、pc071 是法藏部（四分律）戒，雙方傳統不同，conf 的 systems 應含 east-asian-mahayana 與 theravada。",
+   "suggestion_zh": "type 改為 contextual／no_conflict；確認 systems 欄並說明 pc071 的已知讀法問題（『先問再學』為讀法）。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.inquiry.prophet-test-vs-no-test]",
+   "severity": "minor",
+   "problem_zh": "兩者其實條件已錯開（neg064 明確限於『已確知先知真實之後』），不是 interpretive 的衝突；1 John 4:1 的對象是尚未確認的靈。屬 no_conflict 或 contextual，alternative 的 interpretive 沒有依據。另外 neg064 只出自一部誡命書（邁蒙尼德對申 6:16 的解讀），不宜代表整個猶太教。",
+   "suggestion_zh": "改為 no_conflict；備註此為邁蒙尼德的讀法。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉猶太教內部的明顯張力：clm.sefer-hamitzvot.neg010 禁止『投入探究偶像崇拜的傳說與崇拜方式』，而 clm.deuteronomy.13.12-18.a 要求對背教／偶像崇拜傳聞『仔細查明』。對象（崇拜教義 vs 具體傳聞）可能不同，但這是同一傳統內最直接的求知／禁止配對，應建立（intra_tradition 或 contextual）。同樣漏掉道家內部：莊子 11.05『無問其名無窺其情』與 24.14『探問以不惑解惑』。",
+   "suggestion_zh": "新增 intra_tradition 衝突條目並寫出各自的條件與已知讀法。"
+  },
+  {
+   "where": "clusters[clu.knowledge.inquiry.10 / 16 / 20]",
+   "severity": "major",
+   "problem_zh": "規範要求依內容分群，不依傳統分；這三群分別以『耆那教』『墨家』『莊子』為標籤，內容（親自探究、審察學說、探問）其實與群 02、03、04 重疊，使跨傳統比較被傳統邊界切開，也讓耆那教、墨家看起來有獨特的『求知規範』。",
+   "suggestion_zh": "併入內容相符的群（如 04、02），或改以規範命名並註明各傳統特殊處。"
+  },
+  {
+   "where": "clusters[clu.knowledge.inquiry.17]",
+   "severity": "minor",
+   "problem_zh": "把荀子『不求知天』『學止於聖王』『不辯無益之察』與莊子 11.05『不問名不窺情』併為『不追求無益於治亂的辯察與知天』，note 雖提理由不同，但莊子是任物自化、與治亂無關，荀子 21.14 的重點是學有所止於聖王，三類規範內容不同。",
+   "suggestion_zh": "拆為(a)不辯無益之察；(b)不求知天（附描述句警告）；(c)學止於聖王；莊子 11.05 併入或另列。"
+  },
+  {
+   "where": "clusters[clu.knowledge.inquiry.01]",
+   "severity": "minor",
+   "problem_zh": "101 筆的大群，混合『有疑應問』（導師、多聞者）、『善問被稱讚』與『向前人學習』（Job 8、韓非『聽習問知可免迷』），且含許多 pli-att 注釋的重複項目，未顯示『哪些為經文、哪些為注釋』；對象也跨比丘、君子、一般人。",
+   "suggestion_zh": "按對象細分（向師長問、向前人學、一般人請問）並標註注釋條目為 variant。"
+  },
+  {
+   "where": "clusters[clu.knowledge.inquiry.12]",
+   "severity": "minor",
+   "problem_zh": "陽明與近思錄的『自修為先』收在同群，但近思錄 03.003/03.004 等是談學道、知識與涵養的程序；peripheral 達 6 筆，群的核心規範界定不清（『勝過知識』與『先於知識』是不同強度）。",
+   "suggestion_zh": "註明各成員是『先於』還是『高於』知識，並把 peripheral 移到對應群。"
+  }
+ ]
+}

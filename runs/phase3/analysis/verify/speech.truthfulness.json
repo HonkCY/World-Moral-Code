@@ -1,0 +1,103 @@
+{
+ "concept": "speech.truthfulness",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體以主張內容為據，引文與衝突證據大多可核對，基本沒有編造立場。主要問題：(1) 分群過粗，cluster 08、10 把不同規範（一般的不知說不知、出家眾重戒、不自讚、程序性答問、自我坦白、交易口述）放在同一群且全標 core；(2) 「不冒稱」一條標 same_norm 但主張只支持其中一部分；(3) 「悅耳與真話」衝突的配對不當（Westminster 與耆那並未談悅耳），且漏了摩奴 4.138 與 MN58／喬達摩的實際張力；(4) 數筆衝突的 alternative_types 列 logical，與其條件欄自己的說明不符，部分 settled 標記偏強；(5) cannot_claim 缺少單一文本不能代表整個傳統的限制。位置描述大致忠於主張，少數理由欄含補述。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.truthfulness.pleasant-vs-true]",
+   "severity": "major",
+   "problem_zh": "配對與類型有問題。Westminster 大要理問答 Q144.c 完全沒談「悅耳／不悅耳」，只要求審判與公義事務中完整說真話，卻被放在 b 側當作與摩奴對立的一方；耆那 Sutrakritanga 只說不惱人的真話「最好」，是排序而非禁止。真正方向相反的是摩奴 4.138（不可說不悅耳的真話）與巴利 MN58（真實且有益者，不論他人喜歡與否都知時而說），而這一組被併在四方混合的事件裡，並標為 contextual。另外摩奴 4.138 與喬達摩 13.22–31（庭前真話重於一切）之間的緊張沒有被處理。",
+   "suggestion_zh": "拆成兩筆：(1) 摩奴 4.138 vs 巴利 MN58，條件為「真實且有益」，較適合 interpretive（alternative 可列 logical，並註明 MN58 設有有益與知時兩個條件、摩奴沒有）；(2) 摩奴 4.138 vs 喬達摩 13.22–31，或標為 intra_tradition 的待查項。Westminster 移除，耆那改列為排序的旁證並註明強度不同。"
+  },
+  {
+   "where": "clusters[clu.speech.truthfulness.08]",
+   "severity": "major",
+   "problem_zh": "同一群混了四種不同規範：(a) 知之為知之、不知說不知（荀子、MN146、Avot、Riyad）；(b) 出家眾不得冒稱證果或做過未做之事（波羅夷、提舍長老，僅限出家眾、嚴重度為重戒）；(c) 不自讚、不盡顯己善（阿奎那、儒者不自居，是謙讓而非誠實）；(d) 索藥不超出供請限制、不接受暗中供養（律藏的程序性規定）。標籤只寫前兩種，且 (b) 是對特定身分的重罪，與 (a) 的一般勸勉強度與對象都不同。",
+   "suggestion_zh": "至少拆為「知之說知、不知說不知」「出家眾不冒稱證得與所做」「不自讚、不誇大自己的好處」三群；律藏的供請與暗中受用項目移入出家眾戒律群或標 peripheral；Islam 的「未有內心信仰勿自稱已信」另標 variant。"
+  },
+  {
+   "where": "clusters[clu.speech.truthfulness.10]",
+   "severity": "major",
+   "problem_zh": "46 筆全標 core，卻包含至少四種不同要求：被問時如實答（印度、耆那、受戒問答）、自我揭露過失（坦白、告解、勤支）、商業與債務的如實口述（伊斯蘭）、律藏程序中的答辯與公告。對象有出家眾、受戒者、債務人、信徒，程序性質與道德性質不同；cluster 04（舉罪答辯）與此群也重疊（如「被舉罪者應立於真實」型條目與「答辯應如實直答」）。",
+   "suggestion_zh": "拆成「被問時如實回答」「坦白自己的過失」「契約與交易中如實陳述」，律藏程序性回答（受戒問答、問障、公告）獨立成群或標 variant，並理清與 04 的邊界。"
+  },
+  {
+   "where": "comparison.agreements[3]（不冒稱自己不知道、沒做過、沒證得的事）",
+   "severity": "major",
+   "problem_zh": "標為 same_norm 過強。所列四筆只涵蓋「不知說不知」：荀子是對君子的總結（同句還含「能之曰能之」，並定義智與仁）、Riyad 301 是勸誡聽眾、Avot 5.7 是描述智者與 golem 的差別、MN146 是比丘尼問答場合的說法。陳述中的「沒做過、沒證得」沒有任何所列主張支持（證得見於另外的波羅夷條文，且僅對出家眾）。四者在強度（描述 vs 勸誡 vs 要求）、對象、理由上不同。",
+   "suggestion_zh": "改為 overlapping，陳述縮為「不知則承認不知」；「沒做過、沒證得」另列為上座部（出家眾）與耆那（Uttaradhyayana 1.k）的條目，不列入此處；補 differences 說明強度與對象。"
+  },
+  {
+   "where": "comparison.agreements[1]（法庭如實陳述）",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但陳述裡沒有寫出各自的理由；所列主張中，箴言 14.25 只是稱許真實見證人能救人、《古蘭》65 的作證是離婚程序中的作證、摩奴 8.78–87.c 同條內含「致人被殺時說不實語」的例外，與其他條文並非同一條件。",
+   "suggestion_zh": "補上各傳統理由（阿奎那：對神與鄰人的愛與正義秩序；Trent：信賴證言的實用；古蘭：為真主作證）；註明摩奴同條有例外，並指向衝突紀錄。"
+  },
+  {
+   "where": "comparison.agreements[5]（傳達教法或神言不增不減、不據為己出）",
+   "severity": "minor",
+   "problem_zh": "把四種不同的規範放在同一句：猶太（耶利米，先知不可刪減）是對傳達者的命令；伊斯蘭 Nawawi 40 是為傳達者祈福的稱許；耆那是不歪曲、不杜撰經義；上座部 AN1 注釋說的是阿難不把佛法據為己有（歸屬），並非「不增不減」。",
+   "suggestion_zh": "分開寫「不刪減、不歪曲所傳內容」與「不據為己出」，上座部歸後者；並註明稱許與命令的強度差。"
+  },
+  {
+   "where": "comparison.agreements[3]（言語與內心一致）",
+   "severity": "minor",
+   "problem_zh": "瑜伽經 2.30.g 把真實定義為言與心「與對象相符」並要求傳達時不致使人無法理解，比「不口是心非」多了與事實相符及可理解性；錫克的主張是對虔信者的描述（praise），不是要求。",
+   "suggestion_zh": "在 differences 補一句說明瑜伽經的定義多出與對象相符，及錫克為描述性稱許；或將 yogasutra 抽出。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「基督教與猶太文本在玩笑、助人、和平等例外上說法不同」易讀成基督教也有例外。所收的基督教主張（Trent 3.08.p04.g、p07.i）是排除例外，猶太《德行篇》5.7 才列和平例外；真正有「例外」的是印度（摩奴）與猶太。",
+   "suggestion_zh": "改寫為「猶太《德行篇》列有和平的例外，Trent 要理則明言玩笑與助人謊言亦不相宜；印度摩奴列有救人的例外」。"
+  },
+  {
+   "where": "conflicts[conf.speech.truthfulness.lie-to-save-life]",
+   "severity": "minor",
+   "problem_zh": "阿奎那 q069.a01 說的是被告對法官依法所問不得以謊言否認，與「為救他人性命」無關；Trent p07.i 的「任何不便」也未明示包括他人性命；巴利注釋說的是說話者自己的命。四筆中只有摩奴談救他人。alternative_types 列了 logical，與 conditions_zh 自己寫的「是否同一情境要看讀法」不一致。",
+   "suggestion_zh": "移除 alternative 的 logical（或明說僅在讀 Trent 為「含他人性命」時才為 logical）；阿奎那 q069 改為輔助項，主對照留給 Trent、摩奴、MN27；將「他人之命」與「自己之命」分成兩個子問題。"
+  },
+  {
+   "where": "conflicts[conf.speech.truthfulness.peace-exception]",
+   "severity": "minor",
+   "problem_zh": "巴利 MN54 注釋說的是「連逗笑也不說謊」，Trent p07.i 說的是不便，兩者都沒有談「為了和平而改動」，等於以未提例外的文本作為反方，說服力弱。猶太側的對象是學者且例外為「和平以及類似的事」，範圍不明。alternative_types 列 logical 與 conditions_zh 不一致。",
+   "suggestion_zh": "類型改為 interpretive 並刪 logical；明寫此組是「一方有例外，其他方未論及」，建議改標 no_conflict 或 interpretive 且 status 維持 contested；可補入猶太側與印度救人例外同屬例外類。"
+  },
+  {
+   "where": "conflicts[conf.speech.truthfulness.self-praise-vs-acknowledge]",
+   "severity": "minor",
+   "problem_zh": "DN1.p01.d 說的是他人讚歎佛、法、僧時承認其中真實之處，不是承認「自己的好處」；只有注釋 DN1.p11.f（有戒者應承認有戒）才對應自己。標題與問題把兩者都說成「承認自己的好處」。",
+   "suggestion_zh": "問題改為「被問或被讚時如實承認」，並把 DN1.p01.d 標示為對三寶的讚歎；與阿奎那的對比限於注釋那一筆。"
+  },
+  {
+   "where": "conflicts[conf.speech.truthfulness.duty-to-reveal] / [true-criticism-behind-back]",
+   "severity": "minor",
+   "problem_zh": "兩筆標 settled，但前者的四條出自不同論述且各自條件不同，後者的兩條是注釋內的規則與例外，實質上是「條件化的並存」而非衝突；settled 可能被讀成已經解決了某個爭議。後者標 intra_tradition 也與 no_conflict 的性質較接近。",
+   "suggestion_zh": "狀態改 provisional，或類型改為 no_conflict／contextual，並在 resolution 明說這是文本自設條件。"
+  },
+  {
+   "where": "clusters[clu.speech.truthfulness.07]",
+   "severity": "minor",
+   "problem_zh": "26 筆全標 core，但含「在上者好禮義信」「稽核言實，信誕分明，賞罰必行」「婚禮幣辭須誠厚」「小人言無常信」等，意義偏向信任、守信、制度考核，與言語誠實距離不同；備註只在總說明裡提到。",
+   "suggestion_zh": "把偏向守信與政治信用的條目降為 variant／peripheral，並在群的 note_zh 寫明。"
+  },
+  {
+   "where": "clusters[clu.speech.truthfulness.14]",
+   "severity": "minor",
+   "problem_zh": "群內混有主題不同的條目：阿奎那 q033（長上不能對隱事發令）、q077（德性受損時須告知）屬「何時有義務說」，上座部「涅槃勝於初步真實」是價值排序，「世俗語不成妄語」是定義問題；和保命／和平／悅耳的取捨並列且全標 core。",
+   "suggestion_zh": "拆為「與保命、和平的取捨」「悅耳與適時的取捨」「何時有義務說出」三群，其餘降為 peripheral。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana / legalism / sikhism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 有補述成分：大乘「依戒與教化的需要」、法家「賞罰與統治的需要」、錫克「信仰的內在狀態」並非主張自身所載的理由（法家只有韓非 48.06.e 說明取言須事後相符；法家 36.02.c 的讚許愛下不欺民未被位置涵蓋）。",
+   "suggestion_zh": "這幾格改寫為「所收主張未載明理由」，或只寫主張中能指到的理由。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條應有的限制：(1) 摩奴的救人例外只出自一部法典，不能說印度教整體允許；(2) 猶太的和平例外只出自《密西拿妥拉．德行篇》5.7，不能代表猶太教整體；(3) 上座部「適時有益」是對如來與善說的描述，不能說上座部允許隱瞞或說不實；(4) 墨家、道教、錫克、法家各只有一到三筆，不能代表其傳統；(5) 讚許類（praise）占多數，不能說這些傳統「要求」。",
+   "suggestion_zh": "補入上述各條。"
+  }
+ ]
+}

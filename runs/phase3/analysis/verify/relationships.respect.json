@@ -1,0 +1,85 @@
+{
+ "concept": "relationships.respect",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體謹慎、多數衝突已自我標示為情境或不構成。主要問題三項：clu.05 把孟子「責難於君為恭」放進「不公開責難」群並混入服從／喪服／法家尊君等不同規範；基督教與上座部夫妻「complementary」缺正面證據且隱藏上座部的條件性；漏了「敬在上位者是否以德行為條件」的跨傳統／基督教內部衝突。其餘為輕度問題：法家後果式警告被併入道德一致、摘要「幾乎所有傳統」過強、數筆衝突 type 與自身結論不符（應為 no_conflict）、數個群含離題成員。",
+ "issues": [
+  {
+   "where": "clusters[clu.relationships.respect.05]",
+   "severity": "major",
+   "problem_zh": "此群 norm 寫成「不輕侮、不詛咒、不公開責難」，但核心成員含 clm.mencius.4A.01.p02.f（責難於君謂之恭，即以難事要求君主，立場與「不責難」相反）與 clm.mencius.4A.01.p02.g（陳善閉邪謂之敬）。群內還把奴僕敬主人（1-timothy.06.01）、為君服喪（xunzi.19.19、liji.49.004.c）、尊君的政治評價（hanfeizi.44.06.e、46.01.k、xunzi.25.01.c 賢臣定義）與一般的敬畏官長併為 core，是不同規範的混合：敬重的情感／禮容、服從、喪服制、對賢臣的定義。",
+   "suggestion_zh": "把孟子的「責難／陳善為敬」拆成獨立群（敬君包含勸諫），並與 gautama 11.23-32.e（不可責難）分開；奴僕對主人、喪服制、法家尊君（出於治術而非敬重）各自成群或標為 peripheral；norm_zh 去掉「不公開責難」或僅限於特定成員。"
+  },
+  {
+   "where": "comparison.agreements[4]（基督教與上座部夫妻）",
+   "severity": "major",
+   "problem_zh": "標為 complementary 但缺正面證據：complementary 要求兩邊各說了對方沒說的面向，而這裡兩傳統都是對丈夫與妻子各提一條要求（結構相同），應是 overlapping／同一種結構，並非互補。且上座部 clm.pli.an8.46.p02.m 是 praise，內容是妻子不輕慢「總是勤勉、供養自己、滿足自己所需」的丈夫（帶條件），與以弗所書 05.25-33.b 無條件的「妻子要敬重丈夫」不同；dn31.p04.a 的丈夫義務為尊重、不輕視、不越軌、交付主權、給裝飾品，1 Peter 則以「較軟弱的器皿」為由，理由與內容均不同，敘述把差異藏起來了。",
+   "suggestion_zh": "kind 改為 overlapping，statement 改寫成「兩者都對夫妻雙方分別提要求」，並在 differences 加一條：上座部妻子一方的讚許以丈夫供養為條件，基督教為無條件；丈夫一方的理由（較軟弱的器皿 vs 五事）不同。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏了「敬重在上位者是否以其德行／作為為條件」的跨傳統差異：孟子 4B.03.a（君視臣如土芥，臣視君如寇讎）、aquinas q063.a03.a（敬重以德性為正當根據）對上 clm.trent-cat.3.04.p05.d（應尊敬不肖執政者）、1 Peter 2.13-17.g、romans 13.01-07.d。現有 ruler-reciprocity 只記儒家內部（孟子 vs 禮記），其實同一問題在基督教內部（aquinas 與 trent）及跨傳統也存在。",
+   "suggestion_zh": "新增 conflict（type 以 interpretive 或 contextual，列出對象與條件：不肖執政者、君不盡君道），並標明基督教內部的 intra_tradition；同時在 comparison.differences 補一項 assumptions／exceptions。"
+  },
+  {
+   "where": "comparison.agreements[3]（居上位者不得傲慢）",
+   "severity": "minor",
+   "problem_zh": "把 hanfeizi.15.01.w（recommend；辱臣虐民會生賊亡國，純屬治術後果）與 pli-att.dn5.p03.c（praise；注釋描述祭場中奴僕不受杖打恐嚇，談勞役而非傲慢）和儒墨的道德要求併為 overlapping，隱藏了理由與規範性質差異（慎防政治後果 vs 德行要求），也不是同一個「不傲慢」。",
+   "suggestion_zh": "移除法家與 dn5 注釋，或改為 same_norm_different_reasons 並註明法家為後果式警告；dn5 改歸「不以威脅強迫下屬」另列。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "把 pli.dn3.p04.b（佛陀對學童說「不要『過度』以奴婢之子說法羞辱阿摩晝」，情境為特定事件）與 quran.049、sefer-hamitzvot.neg303（一般禁令）併為 same_norm；dn3 帶有情境與程度限定，且出身羞辱屬特定議題。",
+   "suggestion_zh": "改為 overlapping 並註明 dn3 為特定情境、帶「過度」限定；或換成更一般的巴利主張。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「幾乎所有收錄的傳統都要求不輕視、不羞辱他人」過強：斯多亞僅有觀演、共食禮節兩筆（enchiridion 33.m、36.a），錫克教兩筆（不傷其他信仰者感情、丈夫敬妻方親人），耆那主要是出家眾之間，並非普遍的「不輕視他人」；法家則是治術警告。",
+   "suggestion_zh": "改為「多數傳統」，並明講斯多亞、錫克教語料只有零星相關主張；cannot_claim 補一條「不能由語料量少推論這些傳統不重視尊重」。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position 寫「不輕蔑任何人，尤其不辱身弱年老貧賤者」，但 manu.06.045-049.g 的 pop 為 renunciants（遊行遁世者），不是一般人；另一條重要主張 gautama.11.23-32.e（國王與教師不可受責難）及 11.01-11.j 在位置中只以「敬待…國王」帶過。",
+   "suggestion_zh": "改寫為「對遊行遁世者要求不輕蔑任何人；對一般人則有敬客、敬王與師的要求，並有國王與教師不可被責難」，scope_zh 明示 renunciants。"
+  },
+  {
+   "where": "comparison.positions[judaism] 與 differences[scope]",
+   "severity": "minor",
+   "problem_zh": "differences[scope] 把猶太教（mt-deot.6.03.a 愛以色列人）列為限同信仰者，但 position 與 agreements 又以 avot.4.03.a（不要輕視任何人，all_people）代表猶太教的一般性要求；同一傳統內範圍不一致，卻沒寫入 internal_variation_zh（目前只談勸誡與查核）。",
+   "suggestion_zh": "在 internal_variation_zh 與 scope 差異中註明猶太教內部同時有「任何人」與「以色列同伴」兩種範圍，並考慮新增 intra_tradition conflict。"
+  },
+  {
+   "where": "conflicts[graded-vs-equal / mockery-severity / spouse-asymmetry]",
+   "severity": "minor",
+   "problem_zh": "三筆自己的 conditions／resolution 已寫「並未談同一個問題」「不直接衝突」「互補而非衝突」，type 卻分別是 contextual、interpretive、contextual；依指引應為 no_conflict（或 interpretive 的候選）。graded-vs-equal 另把 manu／kp9 的「不輕視」與儒家「禮為異」放成衝突雙方，實際兩者談的層面不同；spouse-asymmetry 的 evidence side 把 ephesians 與 an8.46 同列 a，標題「方向」其實是雙方互補。",
+   "suggestion_zh": "將 type 改為 no_conflict，alternative_types 放 contextual／interpretive；spouse-asymmetry 與前述 agreement 的 kind 對應修改（不要同時稱 complementary）。"
+  },
+  {
+   "where": "conflicts[rebuke-vs-shame]",
+   "severity": "minor",
+   "problem_zh": "status 為 settled，但類型 contextual、alternative no_conflict，同一誡命內的兩句不構成衝突；且 description_zh 句末以分號結尾，文字未完（「一再勸誡；」）。另 neg303.b 的 stance 為 prohibit，與其內容（應繼續勸誡）不一致，應註明為語料標記問題。",
+   "suggestion_zh": "type 改為 no_conflict，補完 description_zh，並在備註指出 neg303.b 的 stance 標記與內容不符。"
+  },
+  {
+   "where": "conflicts[mockery-severity]",
+   "severity": "minor",
+   "problem_zh": "描述省略了 aquinas q075.a02.d 的關鍵理由：嘲弄「不含輕蔑，只是玩笑」；這恰好是與古蘭經 49 章把嘲笑視為不尊重的差異所在（是否含輕蔑），而 position 與 conflict 只說強度不同。",
+   "suggestion_zh": "在 description_zh 與 differences[reasons] 補上「是否含輕蔑」這個分歧點；aquinas q075.a02.a（罪責取決於輕蔑）可一併作證據。"
+  },
+  {
+   "where": "clusters[clu.relationships.respect.13] 與 [.12]",
+   "severity": "minor",
+   "problem_zh": "clu.13（敘事與評斷）混入與尊重無直接關係的 aquinas q154.a01.d、q154.a12.a（亂倫、反自然罪，標 peripheral）及以色列對外邦的審判（ezekiel 25、28 等）；clu.12 混入 analects.12.05.c（朱熹：順受於命）與斯多亞用餐禮節（enchiridion.36.a）。",
+   "suggestion_zh": "把明顯離題的成員移出或改為 notes 註記；ezekiel 對鄰邦的譴責另設「對民族的輕蔑」群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項：(1) 不能說儒家的禮容（clu.12）與其他傳統「不輕視」的禁令是同一類規範（形式不同）；(2) 不能說 Mencius「責難於君」與 anindya 是同一類行為，及「語料量少」的傳統（斯多亞、錫克教）不重視尊重。",
+   "suggestion_zh": "補上述兩條 cannot_claim。"
+  }
+ ]
+}

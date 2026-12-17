@@ -1,0 +1,127 @@
+{
+ "concept": "self.patience",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整、衝突類型大多保守，沒有明顯虛構的 logical 衝突，cannot_claim 也有基本防線；但分群品質有明顯問題：群 04、05、06 的核心成員混入與標籤無關的主張（如把『讓堅戰擔任統治者』放進戰場堅定，把護戒、喪子歸入受酷刑群），群 01 過大且混合不同強度與對象，群 02/03 實質依傳統而非規範分群。agreements 中猶太教與保羅的『不依賴供養』被誤標為相近，同意項 same_norm 過強。conflict terminal-fast-vs-sick-care 對耆那、上座部的對立並無原文支持且加入語料外說法；xunzi 與 vidura 兩筆接近發明衝突；缺少伊斯蘭保留等量報復與佛教、耆那無條件不報復的對照，以及猶太教怒的標準內部張力。cannot_claim 可再補。",
+ "issues": [
+  {
+   "where": "clusters[clu.self.patience.06]",
+   "severity": "major",
+   "problem_zh": "「戰場與對敵時堅定不退」群的核心成員混入不屬此規範的主張：clm.vidura.34.073-083.e（讓堅戰擔任統治者）、clm.gita.16.01-05.g（神性資質清單）、clm.chrys-mt.h018.p05.c 與 h061.p07.c（愛敵、溫柔忍受仇敵，屬受害忍受）、上座部以戰象為喻忍受惡言的 dhp 三筆（比喻，談的是惡言而非作戰）。真正談作戰堅忍的主要是古蘭經與聖訓，群標籤與成員不符，也使 conflict endure-wrong-vs-fight-enemy 的對照基礎被稀釋。",
+   "suggestion_zh": "把上述成員移到群 01（受辱不報）或群 14；Vidura 34.073 那筆不應列入此概念的此群（可能是概念標記錯誤，建議標記回報）；此群只保留明確談交戰、遇敵的主張，並說明跨傳統成員很少。"
+  },
+  {
+   "where": "clusters[clu.self.patience.05]",
+   "severity": "major",
+   "problem_zh": "「為信仰忍受酷刑與死亡」群的核心成員有明顯不符者：clm.fanwang.concl.verse.a（護戒如護明珠）、clm.gita.12.13-16.a（虔敬信徒品格清單）、clm.avot.5.11.b（難怒易息者）、clm.riyad.003.p03.c 與 p05.a（失去摯愛、喪子，應屬喪失群 09）。這些沒有迫害、酷刑或殉道的情境。",
+   "suggestion_zh": "改歸群 09、14 或 11，群 05 只留迫害、酷刑、殉道情境的主張。"
+  },
+  {
+   "where": "clusters[clu.self.patience.04]",
+   "severity": "major",
+   "problem_zh": "「菩薩為眾生忍受苦難（忍波羅蜜）」群的核心成員含 clm.vidura.33.084-093.m（說話不過度）、clm.chrys-mt.h023.p14.a（忍辱謙和勝於權勢）、clm.enchiridion.10.a（斯多噶）；variant 含 clm.acaranga.2.16.g（不傷害眾生）。這些與菩薩為利他而忍、六度無關，群標籤暗示跨傳統的利他式忍耐，實際上只有大乘與少數上座部成員。",
+   "suggestion_zh": "把非菩薩道的成員移出；群標籤與 norm_zh 限定為「為利益眾生而忍／六度」，並在 note_zh 說明其他傳統沒有對應成員。"
+  },
+  {
+   "where": "clusters[clu.self.patience.02] / [clu.self.patience.03]",
+   "severity": "minor",
+   "problem_zh": "群 03 全是耆那（76 筆，皆 jainism），群 02 又含上座部與耆那的身體苦受、寒熱蟲擾：兩群內容重疊（遊行乞食時忍寒熱蟲擾 vs 忍寒熱飢渴蚊虻），實際上等於依傳統而非依規範內容分群，違反分析規範。另外群 02 核心含 clm.xunzi.21.11.a（荀子：至人不需忍、彊、危，談的是修養層次而非身體苦受），歸類不當。",
+   "suggestion_zh": "把耆那「二十二難」的寒熱蟲擾等併入群 02，群 03 只保留遊行、乞食、住宿等修行生活的艱難與絕食等苦行；Xunzi 移到群 14（德行位階）。"
+  },
+  {
+   "where": "clusters[clu.self.patience.01]",
+   "severity": "minor",
+   "problem_zh": "群 01 有 191 筆（約 27%），把「不報復」「不生瞋」「忍受辱罵」「受迫害不屈」「戒律規定的僧人忍辱」「君王承受國之垢辱（clm.daodejing.78.b）」「莊子轉述宋鈃之說（clm.zhuangzi.33.06.h）」「忍受訴訟虧損」等混在一起；對象（比丘／在家／君王）、強度（不瞋／不還手／轉另一頰）都不同。labels 雖寫「忍受而不報復、不生瞋」，但 core 含只談承受責任的道家主張。",
+   "suggestion_zh": "至少拆成：(a) 內心不生瞋（比丘戒與經）(b) 外在不報復／不還手 (c) 轉另一頰、寧受虧損（強形式）(d) 君王承受垢辱（角色性）；道家兩筆改為 peripheral/variant 並寫差異。"
+  },
+  {
+   "where": "clusters[clu.self.patience.14] / [clu.self.patience.16]",
+   "severity": "minor",
+   "problem_zh": "群 16 全為 peripheral、沒有 core，且「德目並列、未限定情境」與群 14「視忍耐為德性」實質重疊；兩者邊界不清。群 07（128 筆，variant 63）同樣寬泛：把『堅持信仰』與『盼望報償』合成一群，伊斯蘭 41 筆、基督宗教 46 筆多屬報償主張，與『理由』混在『規範』裡（規範與理由應分開）。",
+   "suggestion_zh": "合併 14 與 16；群 07 把『報償／得救的應許』當作理由欄，不另立規範群，或拆成「在逆境中堅持」與「以報償為盼」。"
+  },
+  {
+   "where": "comparison.agreements[4]（勉力忍苦而不依賴他人供養）",
+   "severity": "major",
+   "problem_zh": "把邁蒙尼德（clm.mt-matnot-aniyim.10.18.a，貧者寧做卑微工作也不依賴公眾救濟）與保羅（clm.1-corinthians.09.08-14.b，為免阻礙福音而不用受供養的權利）列為 overlapping。兩者規範不同：前者是一般人避免成為救濟負擔，後者是傳道者為福音自願放棄權利；『忍受』所指的苦也不同（貧困勞作 vs 放棄權利）。把兩者並列為相近情境會掩蓋差異，且這兩筆是否屬於『忍耐』概念本身也有疑義。",
+   "suggestion_zh": "刪除此項 agreement，或改寫為『都含有拒絕被供養的主題，但對象與動機不同』並標明只是表面相似，另在 differences 中記錄。"
+  },
+  {
+   "where": "comparison.agreements[0]（不以怒回報，same_norm_different_reasons）",
+   "severity": "minor",
+   "problem_zh": "一項合併 9 個傳統，並標 same_norm_different_reasons。但成員的規範並不相同：上座部 mn22 與耆那是對比丘／僧人的戒、基督宗教金口若望是轉另一頰、儒家 analects.08.05.c 只是曾子稱讚朋友『犯而不校』（讚許而非要求）、斯多噶 enchiridion.10.a 是『尋找應對能力』。對象（出家／全體）與強度（讚許／要求／轉另一頰）不同，標為 same_norm 過強。",
+   "suggestion_zh": "改為 overlapping，或拆成『出家者戒』『一般人的讚許』兩項，並註明強度不同。"
+  },
+  {
+   "where": "comparison.agreements[1]（把忍耐列為最高：overlapping）",
+   "severity": "minor",
+   "problem_zh": "把上座部「最高苦行」、耆那「首要義務」、伊斯蘭「最好的賜予」、印度教「最高力量」合成 overlapping，但各自的比較軸（苦行／義務／賜予／力量）不同；同一份分析的 conflict khanti-highest-or-not 已指出『最高』的比較範圍不一致，兩處處理不一致。",
+   "suggestion_zh": "在 agreement 的說明中加註『比較軸不同，只是都把忍耐置於高位』，並引用 conf.khanti-highest-or-not。"
+  },
+  {
+   "where": "comparison.agreements[2]（長輩施加的辱罵責打）",
+   "severity": "minor",
+   "problem_zh": "clm.manu.04.185-199.a 只說受『親屬、尊者與依附者』冒犯應忍受，並未提責打，且含依附者（地位較低者）；與禮記『杖打至流血仍不怨』、斯多噶『忍受父親辱罵毆打』的對象與強度不同。聲稱 same_norm_different_reasons 也沒有三者各自理由的證據（摩奴一筆沒有給理由）。",
+   "suggestion_zh": "改為 overlapping，並註明印度教該筆對象更廣、無責打、無明確理由。"
+  },
+  {
+   "where": "conflicts[conf.self.patience.terminal-fast-vs-sick-care]",
+   "severity": "major",
+   "problem_zh": "把耆那臨終絕食與上座部患病比丘服藥放在一起，但兩者並不處理同一問題，原文也沒有任何一方在回應另一方；耆那 clm.acaranga.1.07.08.b 說的是『生病時重新進食』（屬同一傳統內部另一種條件），不是『服藥』。for_person_zh 說『兩邊都容許服藥』，原文沒有耆那容許服藥的主張，屬語料外補充。實質上這個題目應是 no_conflict，或僅限耆那內部（臨終絕食 vs 病時復食，intra_tradition/contextual）。",
+   "suggestion_zh": "改為 no_conflict，或改成耆那內部的 contextual 衝突（acaranga.1.07.08.f 與 .b），並刪除『兩邊都容許服藥』一句；上座部一筆不應用來構成對立。"
+  },
+  {
+   "where": "conflicts[conf.self.patience.xunzi-effortful-forbearance]",
+   "severity": "minor",
+   "problem_zh": "《論語》15.26『小不忍則亂大謀』談的是策略上的忍，《荀子》21.11 談至人的修養境界，兩者談的不是同一件事（荀子該段是以孟子、有子為例，說明『彊』『忍』『危』只算努力階段）。把它們標成 intra_tradition 衝突，接近發明。resolution 自己也承認可視為不同層次。",
+   "suggestion_zh": "改為 no_conflict（或 interpretive 並明確寫出『只有把荀子讀成否定一般人須忍時才衝突』），或乾脆刪除。"
+  },
+  {
+   "where": "conflicts[conf.self.patience.vidura-weakness]",
+   "severity": "minor",
+   "problem_zh": "同一段維杜拉教導先提出缺點、再當場否定，僅有一個立場，沒有兩個對立的主張；不是衝突。type 標 interpretive/intra_tradition 不當，應為 no_conflict。",
+   "suggestion_zh": "改為 no_conflict，或移到 notes_zh。"
+  },
+  {
+   "where": "conflicts[conf.self.patience.retaliation-strength]",
+   "severity": "minor",
+   "problem_zh": "古蘭經 16:126 在『可以等量報復』的前提下說忍耐『更好』（rank，勸導），金口若望是『要求』轉另一頰；兩者是強度與許可範圍之差，本質是 strength 而非 contextual，且 alternative_types 列 logical 並不貼切（沒有同條件下一方要求另一方禁止的內容）。另外古蘭經一筆是對群體『你們』，金口若望是對信徒說明基督的命令，對象也不同。",
+   "suggestion_zh": "type 改為 interpretive 或 contextual 但 alternative_types 去掉 logical，並在 conditions_zh 說明對象與強度（勸導 vs 命令）。"
+  },
+  {
+   "where": "conflicts[conf.self.patience.endure-wrong-vs-fight-enemy]",
+   "severity": "minor",
+   "problem_zh": "這組是在不同情境（個人侵害 vs 作戰）各自要求，嚴格說是 no_conflict 或 translation_granularity（『忍耐』一詞涵蓋兩種不同的德行），標成 contextual 可以，但引用的 clm.chrys-mt.h016.p16.e 是否談『忍受不義』需要確認；而戰場一側的唯一代表是伊斯蘭，兩邊並非兩個傳統對同一問題的回答。",
+   "suggestion_zh": "補寫『兩個傳統其實各自也有另一側』（金口若望談對敵人溫柔，古蘭經談勸忍不報復）以免誤讀為『基督宗教不許抵抗、伊斯蘭要求作戰』。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "major",
+   "problem_zh": "缺少最實質的潛在衝突：伊斯蘭保留等量報復資格（clm.quran.016.r16.f 的條件句）與上座部、耆那、大乘、金口若望的無條件不報復之間，是否為『可允許報復 vs 不得報復』的真實分歧，只在 retaliation-strength 裡限於伊斯蘭 vs 基督宗教；沒有納入佛教與耆那的比較。另外猶太教『為管教而假裝發怒』與『連該怒時也不怒』（mt-deot.2.03.b）的內部張力只在 differences 提及，未列入 conflicts。",
+   "suggestion_zh": "新增一筆 conflict：等量報復的許可（伊斯蘭）vs 無條件不報復（上座部／耆那／大乘），type 依對象與情境標 contextual 或 interpretive；將猶太教怒的標準與例外列為 intra_tradition 或 no_conflict。"
+  },
+  {
+   "where": "comparison.positions[daojia] / [legalism]",
+   "severity": "minor",
+   "problem_zh": "道家（clm.daodejing.78.b：承受國之垢者為社稷主）談君王角色，法家（hanfeizi.25.05.a：重病者忍治療之痛）談醫療比喻，兩者是否屬『忍耐』德性本身有疑問；position_zh 對它們的概括（『受侮不以為辱可以止爭』來自莊子轉述宋鈃、尹文，並非道家自己的主張）可能把他人主張算在道家名下。內部變異欄已承認，但 position_zh 與 stances 仍以 praise/recommend 概括。",
+   "suggestion_zh": "在 position_zh 明說『僅二筆，其中一筆為轉述』，並避免把轉述算作該傳統立場；summary 只把這兩者當作邊緣證據。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 第四點『勉力忍苦而不依賴他人救濟』與其他三點（不報復、訓練不怒、等候神）是不同性質的規範，把它並列為『忍耐』會讓猶太教看起來和基督宗教有更多重疊（見 agreements[4]）；『連該怒時也不怒』的敘述需確認 mt-deot.2.03.b 的原文是否為標準而非勸告。",
+   "suggestion_zh": "把自立不依賴改列為相鄰主題或註明語料概念邊界。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要的不能說：(1) 不能說各傳統的『忍』都是被動接受——上座部要求觀受、大乘要求利他、伊斯蘭保留反擊，主動／被動的程度不同；(2) 不能說所有傳統的忍耐適用於同樣的人（出家 vs 在家 vs 君王）；(3) 不能由 13 個傳統『沒有主張反對忍耐』推出傳統內部沒有限制忍耐的聲音，語料沒收也可能是篩選結果；(4) 摘要說『沒有任何一筆主張反對忍耐本身』，宜補成『在本概念標記下的主張中』。",
+   "suggestion_zh": "補上述各項到 cannot_claim，並調整 summary_zh 中『沒有任何一筆主張反對』的措辭。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "摘要中『耆那以消業與苦行，伊斯蘭與基督宗教以神的報償與榜樣』把各傳統理由簡化成一句；且『上座部與大乘以觀受、慈悲與解脫』中的大乘主要理由在 position 是『慈悲與利益眾生』，不含『觀受』。『幾乎都把忍耐當作正面德性』屬事實但未點出多數成員是出家者專對的規範。",
+   "suggestion_zh": "按各 position 的 reasons_zh 修正；補一句說明有許多主張只對出家者。"
+  }
+ ]
+}
