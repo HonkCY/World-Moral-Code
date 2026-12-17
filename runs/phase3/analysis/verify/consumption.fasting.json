@@ -1,0 +1,145 @@
+{
+ "concept": "consumption.fasting",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體分析大致忠於語料，但有數處需修正：(1) 佛教–耆那教『logical』衝突型別過強，兩側對象與情境（修行中的極端減食 vs 臨終捨食）不同，應改為 contextual；(2) 群 25 把上座部讚許不食立誓的長老偈（thag3.2.a、thag4.12.a）放進『極端禁食非解脫之道』群，方向相反，也漏列上座部內部衝突；(3) 群 29 把耆那教、上座部、錫克教、以賽亞與阿奎那合併為『須配合正見與內心』，抹平規範差異；(4) 群 24 把道教《陰騭文》的主張放進『佛教』群且混合上座部與大乘規範；(5) daojia 的立場寫成『祭祀前齋戒』，實為製鐻前齋心；(6) 協議第二筆把錫克教排序主張當成『守齋不可徒具形式』。此外多筆衝突型別與自己的 resolution 不符（例如 islam-perpetual-vs-alternate、confucian-mourning-limits、jain-sallekhana-vs-islam-proxy 實為 no_conflict），部分衝突是整理者湊對（islam-vs-jain-moderation、judaism-oath-fasts、兩筆 no_conflict），並漏了耆那教／印度教臨終漸減飲食、居喪禁食、危難禁食、妻子齋戒須聽從丈夫等跨傳統重疊，以及基督教 2 Esdras、印度教林棲者 vs 《歌》等較實質的內部張力；cannot_claim 偏少且缺乏對佛教、錫克教、道家／道教的保護性限制。引用 id 皆存在、分群覆蓋 283 筆主張，無遺漏。",
+ "issues": [
+  {
+   "where": "conflicts[conf.consumption.fasting.theravada-vs-jain-fasting-path]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但自己的 conditions_zh 就承認兩側情境不同：mn36.p06.b 是菩薩（出家者 renunciants）在修行中閉氣、極度減食後未得聖智，只是對「自己實修經驗」的評價；uttaradhyayana.35.u 是出家者「臨終」捨食的理想。佛教側並未談臨終斷食，耆那教側也未說修行中的極端減食必得智。兩者對象（佛陀自述 vs 一般出家理想）、情境（修行中 vs 臨終）、解脫論前提都不同，不構成同一命題的邏輯對立。",
+   "suggestion_zh": "改為 contextual（或 interpretive），alternative_types 放 justification_only；title 與 description 改為「兩傳統對極端禁食與解脫關係的評價不同，但各自針對的情境不同」。另需同時補上佛教側 thag3.2.a / thag4.12.a 的讚許，避免把上座部寫成單一立場。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.25]",
+   "severity": "major",
+   "problem_zh": "此群標為 negative、norm 為「極端禁食不是解脫之道」，但 peripheral 成員 clm.pli.thag3.2.a、clm.pli.thag4.12.a 的立場是 praise（長老立誓渴愛之箭未拔前不食不飲、不惜身毀），方向與群的規範相反，且 comparison 的 internal_variation 也承認有此歧異。把它們放進同一群會讓群的規範被誤讀為整個上座部語料一致。",
+   "suggestion_zh": "把兩筆移出，另立一群（如「上座部：以不食立誓精進的敘述」，polarity positive），或至少把 fit 標為 contrast 並在 note_zh 說明；並在 conflicts 補一筆 intra_tradition/interpretive：mn36/mn100/mn85 的捨棄極端減食 vs thag 的絕食精進。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.29]",
+   "severity": "major",
+   "problem_zh": "此群把耆那教（無知苦食不如持法）、上座部（不守根門則苦行徒勞）、錫克教（齋戒不及思念神名）、以賽亞（禁食須伴隨公義）、阿奎那（惡德使齋戒徒勞）合為「須配合正見與內心」。這些是不同規範：錫克教是排序（諸修持皆不及 Naam），以賽亞的標準是社會公義與壓迫的解除，阿奎那是德行與動機，佛教是感官守護與疑。norm_zh 的『不能淨化』『不超越對名的專注』只對其中少數傳統成立，有的主張並未談『淨化』。群內成員又與 25、16、20、30 重複，形同把差異抹平的『跨傳統大雜燴』。",
+   "suggestion_zh": "拆成較窄的群（如：外在苦行無淨化力［佛教、耆那教］；禁食須伴隨公義［以賽亞，已有 20 群］；修持排序低於念神名［錫克教，已有 30 群］），或保留為 cross-tradition 比較用而把 note_zh 明寫『只共享『外在禁食不足』這個粗略方向，理由各異』，並避免重複列入其他群。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.24]",
+   "severity": "major",
+   "problem_zh": "label 與 norm 寫「佛教：布薩／八關齋戒日（過午不食）…在家與出家皆可」，但：(1) core 成員 clm.yinzhiwen.07.b 屬 daojiao（《陰騭文》『持齋戒殺』），不是佛教；(2) 所收上座部成員 pop 皆為 laity/adherents，『出家皆可』語料並未直接支持（dn2 注釋 define 無對象）；(3) 東亞大乘成員（優婆塞戒經、梵網經）談的是受戒儀式、功德、不殺盜，並未說『一日一食、不非時食』，與上座部規範合為同一『過午不食』群不精確。",
+   "suggestion_zh": "把 yinzhiwen.07.b 移到道教群或另立；上座部（一食、非時不食）與大乘（受八戒齋之儀軌與功德）分群或在 note_zh 說明差異；刪去『在家與出家皆可』或標為語料未直接支持。"
+  },
+  {
+   "where": "comparison.positions[daojia] 與 clusters[clu.consumption.fasting.23]",
+   "severity": "major",
+   "problem_zh": "daojia 的 position_zh 寫『祭祀前先齋戒、靜心』，但唯一主張 clm.zhuangzi.19.10.a 是梓慶『製鐻』（做樂器架）前的齋戒靜心，並逐步忘卻賞祿、毀譽、形體，不是祭祀。群 23 label 也寫『祭祀前的齊戒』卻把製鐻與《禮記》天子受諫、歲終考核（liji.05.046.b 只是冢宰齊戒受質）併為一群，並把朱熹注讀（analects 10.07.d）列為 core。這些的目的（敬事鬼神／政務肅穆／心神專一）不同。",
+   "suggestion_zh": "position_zh 改為『製鐻前齋戒靜心（僅一筆主張）』並在 scope_zh 註明並非祭祀；群 23 拆為『祭祀／典禮前齊戒』與『技藝或政務前齋心』，或在 note_zh 說明。"
+  },
+  {
+   "where": "comparison.agreements[2]（kind=same_norm_different_reasons，含 sikhism）",
+   "severity": "major",
+   "problem_zh": "此筆把錫克教 clm.sukhmani.03.1.a 當作『守齋時內心不可徒具形式』的依據，但該主張是把齋戒與誦念、苦修、布施、獻祭等十餘種修持一起排在『念主名』之下，並未談形式或內心；另一錫克教主張（srm.16.aj）則是不信特定日子的齋戒、視為迷妄，是反對特定日子的齋戒本身。把它與以賽亞、馬太、阿奎那並列為『同一規範、理由不同』會隱藏差異：猶太／基督教是『要禁食但須真誠』，錫克教是『特定日子的齋戒不值得』。耆那教 uttaradhyayana.09.p02.c 比較的是『持法者勝過無知苦食者』，也不是『內心』。",
+   "suggestion_zh": "將錫克教移出此協議，或改為 kind=overlapping 並在 statement_zh 明說『錫克教只列為次於念名之修持，並否定特定日子的齋戒』；statement 改成『都有主張指出外在禁食不等於得益』。"
+  },
+  {
+   "where": "comparison.summary_zh 與 systems",
+   "severity": "minor",
+   "problem_zh": "summary_zh 說『本概念在十個系統有主張』，但 systems 與 cekb 計數列出 11 個（daojia 與 daojiao 分開）。另外摘要未提及道家／道教各僅 1 筆、錫克教僅 2 筆，容易讓讀者以為這些傳統的立場已被充分涵蓋。",
+   "suggestion_zh": "改為十一個系統（或註明道家/道教合計），並加一句『道家、道教、錫克教各僅 1–2 筆，不足以代表該傳統』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "現有四條中，『不能說佛教與耆那教的禁食立場相同』太容易、第四條只是方法說明，不是對外的『不能說』。缺少較有保護作用的條目：(1)不能說佛教整體否定禁食（上座部有布薩一食與 thag 讚許不食，大乘有八關齋）；(2)不能說錫克教反對所有禁食（所收只有特定日子齋戒的否定與排序）；(3)不能說道家／道教有系統的齋戒主張（各僅 1 筆）；(4)不能說伊斯蘭只有齋月（有自願齋、贖償齋）或所有傳統都區分義務齋與自願齋；(5)不能說猶太教所收主張代表現行猶太律法（所收以 Tanakh 敘事、先知書與邁蒙尼德為主）；(6)不能說基督教各派齋戒要求一致（阿奎那、衛斯理、威斯敏斯特、路德各有不同）。",
+   "suggestion_zh": "補上述條目，並把第四條改寫為 notes 或刪除。"
+  },
+  {
+   "where": "comparison.differences[form]",
+   "severity": "minor",
+   "problem_zh": "『印度教為遞減食量』與 conflict gita-vs-manu 自述的『帕拉迦苦行須禁食十二日』（manu.11.210-222.e）互相不一致；形式差異也漏掉猶太教（以斯帖三晝夜不吃不喝、約拿書人畜禁食禁水、贖罪日禁飲食）與基督教洗禮前禁食（didache.07.b）的完全斷食，會讓『基督教=減食一餐』顯得過度簡化。strength 一條用『耆那教讚美最極端斷食』，『最極端』是整理者評語，原文只是讚許臨終捨食與外內苦行。",
+   "suggestion_zh": "form 補充印度教也有整日禁食與以水氣為食、猶太教與基督教（洗禮前）完全禁食；把『最極端』改為『臨終全不進食』。"
+  },
+  {
+   "where": "comparison.differences（缺少）／agreements（缺少）",
+   "severity": "minor",
+   "problem_zh": "漏掉明顯的跨傳統重疊：(1)耆那教臨終禁食（sutrakritanga.2.07.p04.a 等）與印度教林棲者『只以水和空氣為食，直至身體倒下』（manu.06.027-032.e），兩者都是修行者自願漸減飲食至死，卻只出現在各自的群，沒有成為協議或差異；(2)居喪禁食：儒家（liji 三日不食）與猶太教大衛居喪不食（2-samuel.03.31-39.c）、詩篇 35 的病時禁食哀痛；(3)危難時全體禁食：猶太教（約珥、約拿、以斯帖）與基督教（2 Maccabees 13.01-12.d）；(4)妻子齋戒須聽從丈夫：伊斯蘭 riyad.035.d/336.a 與《摩奴法典》manu.05.152-157.c（婦女無獨立齋戒），後者被放進『家主與學生儀式性禁食』群當 variant，沒有與前者比對。",
+   "suggestion_zh": "在 agreements/differences 補上述幾筆（kind 可為 overlapping 或 same_norm_different_reasons），並在 note 說明對象與理由不同（如耆那教臨終是以滅業為目的）。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.13]",
+   "severity": "minor",
+   "problem_zh": "此群把不同規範合在『基督教：教會與禮儀性的齋戒義務』：didache.01.f（為迫害者禁食，代求性）、aquinas a06.b（領聖體前的自然禁食，飲水也破）、衛斯理與威斯敏斯特（只說『應禁食／實行宗教禁食』，無期程）、阿奎那對教會齋期與一日一餐。norm_zh 的『週三五、四旬期、四季齋期、一日一餐、第九時』只對天主教/阿奎那語料成立，標為『基督徒依教會規定』會讓新教主張被誤讀為同一制度。",
+   "suggestion_zh": "把 didache.01.f 移到祈禱/代求群，把領聖體前禁食獨立，新教（衛斯理、威斯敏斯特、路德）另列或在 note_zh 標明『各派規定不同』。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.12]",
+   "severity": "minor",
+   "problem_zh": "群標題為跨傳統的『飲食、活動與睡眠須調適』，norm_zh 卻限定『瑜伽修習者』，唯一 core 是《薄伽梵歌》。伊斯蘭 riyad.014.p02.a、225.c 以 variant 併入（且已在群 5），這些是『先知指示個人遞增齋日、須有停歇』，並不涉及睡眠或活動，與瑜伽修習的飲食節度屬不同規範，且重複列於兩群。",
+   "suggestion_zh": "12 群只留《歌》並移除伊斯蘭 variant，兩者的相似性改寫在 agreements 中（過度禁食設限，理由不同：瑜伽成就 vs. 先知典範與身體權利）。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.07]",
+   "severity": "minor",
+   "problem_zh": "label『以齋戒作為贖罪或補償（伊斯蘭）』與 norm『以齋戒作為法定補償』過度概括：多數 core 成員的主要補償是釋奴、血金、供食貧民、獻牲（如 quran.004.r13.b、058.r01.b、002.r24.n 的 principle 只提釋奴／獻牲），齋戒是無力者的替代或後備。quran.002.r24.m（勿剃頭）是 peripheral 卻與齋戒無關。",
+   "suggestion_zh": "norm_zh 改為『各種法定補償中，齋戒多作為無力以實物補償者的替代』，並移除不談齋戒的成員或標為 peripheral 並寫明理由。comparison.agreements[0] 把這類『法定補償』與基督教補贖、猶太教悔改同列為『補贖或自省』，也宜改為 overlapping 並說明伊斯蘭為法律性補償、非內省。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.islam-wife-consent]",
+   "severity": "minor",
+   "problem_zh": "type 標 contextual，但 conditions_zh 自己說『所收條文未說明限於自願齋戒』，實際是對讀法的不確定（interpretive）。resolution_zh 寫『多數讀法可能把許可限制於自願齋戒』是引入語料外的一般知識，違反只據語料的規則。此外 riyad.035.d 的 exceptions 只寫『丈夫同意時可齋戒』，沒有與古蘭經齋月義務相互排斥的證據，這筆『衝突』較像整理者推測。",
+   "suggestion_zh": "type 改 interpretive（或 no_conflict + 待確認），刪去『多數讀法』一句，改寫為『所收主張未寫明是否含齋月義務齋，語料未收注釋』。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.islam-perpetual-vs-alternate]",
+   "severity": "minor",
+   "problem_zh": "type 標 contextual，但 resolution_zh 說『不直接矛盾』，應為 no_conflict。resolution 還寫『有人可能把達伍德式隔日齋視為上限』，其實語料內 riyad.014.p02.a 就明說『命他不要超過達伍德的齋戒』，且 014.p02.i 稱『沒有比這更好』，語料已有答案，不須用『有人可能』。",
+   "suggestion_zh": "改為 no_conflict，resolution 引用 014.p02.a 與 014.p02.i 作為『隔日齋為上限』的明文依據。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.confucian-mourning-limits]",
+   "severity": "minor",
+   "problem_zh": "兩條主張都是『三日』（liji.22.027.a 君喪三日不食；liji.49.005.a 三日而食、毀不滅性），並無衝突；type 標 intra_tradition 不合。真正的差異是各喪等的不食日數（liji.37.001.p01.d：斬衰三日、齊衰二日…；22.031 期喪三次不食）與鄭玄對『五日不食』的評語（liji.04.067.b），屬 contextual（對象與喪等不同）。resolution 稱『各條互補』，並未具體指出互補的證據。",
+   "suggestion_zh": "改為 no_conflict 或 contextual，claims 改引 37.001.p01.d 與 04.067.b；說明對象為不同喪等，非傳統內部矛盾。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.judaism-oath-fasts]",
+   "severity": "minor",
+   "problem_zh": "description 說大衛的誓言『在敘事中被民接受』，但 clm.2-samuel.03.31-39.c 只記眾人勸他吃、他起誓日落前不吃，並未包含民的接受；且這是居喪情境（押尼珥下葬）的自願誓言，掃羅是戰時強加於軍民的誓令，批評者是約拿單（敘事人物）而非敘事者。這個對照是整理者拼出來的，無語料中的直接比較。",
+   "suggestion_zh": "降為 no_conflict 或標明為『整理者並置』，刪去『被民接受』，並說明批評是約拿單的立場。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.islam-vs-jain-moderation]",
+   "severity": "minor",
+   "problem_zh": "title 與 description 稱耆那教『讚美長期禁食』，但 claim uttaradhyayana.30.p01.e 只是『肯定真實行內外苦行』，未提長期或禁食；並且不是同一規範（伊斯蘭針對一般信眾終身不間斷齋戒，耆那教針對出家者的苦行）。語料中沒有雙方互相回應。",
+   "suggestion_zh": "改為 no_conflict（或 contextual），title 用『肯定內外苦行』；若要比較長期禁食，改引 sutrakritanga.2.02.p07.k。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.jain-sallekhana-vs-islam-proxy]",
+   "severity": "minor",
+   "problem_zh": "type 標 justification_only，但描述明說『不是衝突』，應為 no_conflict；並把 uttaradhyayana.30.p01.c（define，描述各種臨終禁食形式，pop 為出家者）寫成『規定臨終者全不進食』，錯讀規範強度（define ≠ require）。for_person_zh『兩者沒有交集』也是評斷性結論。",
+   "suggestion_zh": "type 改 no_conflict；description 改為『界定臨終禁食的類型』；刪除『沒有交集』。同理 matthew-vs-islam-display 與 didache-persecutors-vs-islam 只是整理者湊的對照，建議合併成一筆『檢查過的非衝突』或移到 notes。"
+  },
+  {
+   "where": "conflicts[conf.consumption.fasting.christian-bridegroom-vs-didache]",
+   "severity": "minor",
+   "problem_zh": "evidence 側 a 的引文是約翰門徒的提問（『為何你的門徒不禁食』），不是耶穌回答新郎在時不禁食；引文不支持 principle 內容。另 Aquinas『新郎離去後可守齋』並未列入 claims。",
+   "suggestion_zh": "side a 引文改為耶穌的回答（『新郎要從他們中間被帶走，那時他們就會禁食』），並把相應的 aquinas／mark.02.18-22.a 加入 claims。"
+  },
+  {
+   "where": "conflicts（缺少）",
+   "severity": "minor",
+   "problem_zh": "漏列傳統內的實質張力：(1)基督教 2 Esdras 5.01-15.a、6.25-34.a（禁食七日）vs 9.14-25.b（同樣七日等候卻不要禁食）；(2)印度教《歌》6.16-19（全然不食者瑜伽不成）vs manu.06.027-032.e 與 apastamba.2.22/23（林棲者漸減乃至以水氣為食至身體倒下）——現有 gita-vs-manu 一筆選了較易化解的『補贖』（manu.11.210-222.e），沒處理更尖銳的林棲者條文；(3)猶太教先知書批評形式化禁食（isaiah.58、zechariah.07）vs 約珥呼召全民禁食，內部評價張力未列為衝突；(4)上座部內部（見上）。",
+   "suggestion_zh": "補上述幾筆（多為 contextual 或 intra_tradition），並說明條件。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.04]",
+   "severity": "minor",
+   "problem_zh": "群內合併了不同規範：齋月前提前守、疑日、舍爾邦後半、星期五單守、不開齋連續（wiṣāl），以及妻子須丈夫同意（035.d、336.a）。後者是婚姻中權限規範，並非『時間上不宜守的齋』；且 (035.d) 的 exceptions 寫明丈夫同意即可。",
+   "suggestion_zh": "將妻子需丈夫同意獨立成群，並與 manu.05.152-157.c 對照；其餘維持。"
+  },
+  {
+   "where": "clusters[clu.consumption.fasting.21]／clusters[clu.consumption.fasting.27]",
+   "severity": "minor",
+   "problem_zh": "群 21 把邁蒙尼德『不可以禁食折磨自己』、約拿單批評禁食誓令、大衛誓言（variant）併為『不以禁食折磨自己，禁食誓言有流弊』；後兩者是敘事人物的批評／居喪誓言，並非『折磨自己』的規範，且 mt-teshuvah.03.11.a（不參與群體禁食者無來世份額，方向正相反）與 neg038.a（求問死者）被放入 peripheral，與群規範方向不符，應歸入群 18 或移除。群 27 以梵文詞 sallekhanā 為標題，語料主張並未使用此詞（屬整理者詞彙），且 acaranga.1.07.06.g 的主張是『病弱而暫不能規律苦行時逐步減食…繼續用功』，並非臨終，列為 core 不妥。",
+   "suggestion_zh": "21 群拆分或改 note_zh；mt-teshuvah.03.11.a 移到 18 群；27 群改以語料詞（臨終禁食 maraṇakāla）命名，並把 acaranga.1.07.06.g 降為 peripheral。"
+  }
+ ]
+}

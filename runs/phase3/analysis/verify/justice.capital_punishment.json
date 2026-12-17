@@ -1,0 +1,115 @@
+{
+ "concept": "justice.capital_punishment",
+ "checker_model": "claude-sonnet-5-5",
+ "summary_zh": "整體結構完整，未濫用 complementary，多數衝突有標明條件。主要問題：墨家立場被誤寫成要求處死（語料實際是殺人不義與拒位）；公共權威處死的共識誤把上座部律藏判例算入；cluster 14（反連坐）混入要求殺全城居民的主張；cluster 18 把對象與強度不同的勸阻類規範混為一群；ruler-power-of-life-death 標 logical 但條件不同。另有贖金（出 21:30 vs 民 35）猶太教內部衝突漏記、理由差異混入非殺人抵命的主張，以及 cannot_claim 不足。",
+ "issues": [
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "major",
+   "problem_zh": "墨家立場寫成 stances=require/recommend、「殺人不義；對王子閭拒位只說未達仁」。clm.mozi.17.02.a 實為譴責殺人、罪責累加的類比論證（對象 all_people，無處死規定），並非要求處死；clm.mozi.49.17.a 談王子閭在威脅下拒絕王位、未達仁，與死刑無關，是標記雜訊。把它們當作墨家對死刑的立場會誤導讀者。",
+   "suggestion_zh": "改寫為「語料未收墨家對死刑的直接主張；僅有兩條與殺人不義、拒位相關的邊緣主張」，stances 改為 condemn（殺人）或留空；從 positions claims 移除 mozi.49.17.a，並在 cannot_claim 加「不能說墨家主張或反對死刑」。"
+  },
+  {
+   "where": "comparison.agreements[3]（公共權威處死）",
+   "severity": "major",
+   "problem_zh": "把上座部列為同意「處死須由公共權威進行、不由私人或神職施行」，但所引 clm.pli.vin.bu.pj03.cases-p05.d 是律藏判例：比丘叫劊子手殺受刑人犯波羅夷，規範的是比丘不得促成死亡，沒有說處死須由公共權威執行。與阿奎那（神職不親自施行但可由他人在其權力下執行）及孟子（唯士師可殺）是不同規範，標成 overlapping 隱藏了差異。",
+   "suggestion_zh": "移除 theravada，或拆成兩條：基督教與儒家談誰有權處死；上座部談出家眾不得促成處決（且連間接促成也犯戒）。並在 differences 指出阿奎那容許教會君主由他人執行，律藏則禁止比丘促成。"
+  },
+  {
+   "where": "clusters[clu.justice.capital_punishment.14]",
+   "severity": "major",
+   "problem_zh": "「死刑僅限本人：反對連坐」群收入 clm.deuteronomy.13.12-18.b 與 clm.sefer-hamitzvot.pos186.a（peripheral），這兩條要求殺死被判毀滅之城的全體居民並焚城，方向與該群規範相反。",
+   "suggestion_zh": "移出這兩條，改入宗教違犯群（cluster 02）或另立「集體處置背教之城」群；並於 conflicts 的 judaism-city-destruction 中對應。"
+  },
+  {
+   "where": "clusters[clu.justice.capital_punishment.18]",
+   "severity": "major",
+   "problem_zh": "「應減少殺戮、以教化與寬緩取代死刑」群把不同規範混在一起：孔子/道家對統治者的勸阻、上座部/大乘對出家眾（及君王自述）的不參與、佛陀對效果的批評（dn26、dn5）、約翰福音對行刑者資格的勸阻、功過格記過。依指引應按對象與強度分群（出家眾不得促成 vs 統治者宜少殺 vs 效果不佳之論 vs 勸阻行刑）。",
+   "suggestion_zh": "拆成至少三群：出家眾/修行者不參與處決；統治者宜教化、少用死刑（儒、道）；以後果論批評嚴刑（dn26、dn5）；並把 john.08.01-11.a 另列或標明為對行刑者資格的質疑。"
+  },
+  {
+   "where": "conflicts[conf.justice.capital_punishment.ruler-power-of-life-death]",
+   "severity": "major",
+   "problem_zh": "類型 logical 不成立：河上公注（clm.daodejing.74.f）說人君不宜代天行殺；韓非子（clm.hanfeizi.47.10.a）談君主須掌握生殺利害之柄（對大臣奪權的權力歸屬），並未要求君王親自處決。兩者對象與條件不同（注釋者對老子、法家對權術），未必在「相同條件下一方要求另一方禁止」。",
+   "suggestion_zh": "改為 interpretive（候選 contextual）：只有把「掌握生殺之柄」讀成主動大量處死時才與「勿代天殺」相反；conditions_zh 寫明這個讀法條件。"
+  },
+  {
+   "where": "conflicts[conf.justice.capital_punishment.islam-judaism-homicide-ransom]",
+   "severity": "minor",
+   "problem_zh": "標為 logical 並寫「條件相同」，但古蘭經 clm.quran.002.r22.g 的對象是信士、案件為一般「殺人案件」（未限定故意），寬免須來自死者親屬；民數記 35 與 neg296 針對故意殺人、對象為審判者。條件與對象並不完全相同，且古蘭經是親屬寬免後賠付，與「收贖金保全殺人者」是否同一件事需讀法判斷。",
+   "suggestion_zh": "type 改為 interpretive（候選 contextual），在 conditions_zh 說明未限定故意殺人、親屬寬免為前提。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "漏記猶太教內部衝突：出埃及記 21:30 允許牲畜主人付贖價免死（clm.exodus.21.28-32.b 在 cluster 01 中被當 variant），與民數記 35:31／neg296 的「不得收贖金免除殺人者死刑」並置，且 differences 只寫「猶太教不許贖金」。",
+   "suggestion_zh": "新增 intra_tradition 或 contextual 衝突（疏忽致死的牲畜主人 vs 謀殺者），並修正 differences 的贖金敘述。另未記錄「聖經死罪要求」與「上座部/大乘出家眾不參與」之間的對象差異（可記為 contextual 或寫入 differences）。"
+  },
+  {
+   "where": "conflicts[conf.justice.capital_punishment.collective-liability]",
+   "severity": "minor",
+   "problem_zh": "logical 類型：摩奴法論是對特定盜賊團夥及其親族的處置，申命記24是對判處死刑的一般原則，對象（國王 vs 以色列人）與背景不同。",
+   "suggestion_zh": "若保留 logical 需說明 deut 的一般原則涵蓋此情境；否則改為 contextual 或 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.justice.capital_punishment.ruler-killing-theravada-hindu]",
+   "severity": "minor",
+   "problem_zh": "把梵與王自述不殺私通大臣（clm.pli-att.snp1.3.p06.d，一位王對一個案例的理由）與摩奴法論對偽造王令、殺婦孺婆羅門者要求處死並列為衝突，罪名不同，分析自己也承認不是一條對所有王的規則，較像 no_conflict 或 interpretive。",
+   "suggestion_zh": "改 type 為 interpretive 或 no_conflict；並避免讓讀者以為上座部有統一的「君王不得處死」規範。"
+  },
+  {
+   "where": "conflicts[conf.justice.capital_punishment.sabbath-offense-vs-execution]",
+   "severity": "minor",
+   "problem_zh": "分析已說明兩條針對不同行為（做工的罪 vs 安息日不得執行刑罰），處死可在他日進行，實際上沒有衝突，標 contextual 偏重。",
+   "suggestion_zh": "改為 no_conflict（alternative: contextual）。"
+  },
+  {
+   "where": "clusters[clu.justice.capital_punishment.01]",
+   "severity": "minor",
+   "problem_zh": "cluster 01 把 clm.exodus.21.28-32.a（牛被石頭打死，主人無罪）列為 core，但處死對象是牲畜而非殺人者；norm_zh 又寫「不得以贖金免除」，卻納入允許贖價的 21.28-32.b（variant）與古蘭經親屬寬免，群內規範並不一致。clm.mozi.17.02.a 為殺人不義的類比，不規定處死，不宜放入此群。",
+   "suggestion_zh": "把牲畜處死另列群或降為 peripheral；將允許贖價／寬免者獨立成「殺人可由贖金或寬免改為賠付」群（或標明為 variant 並修改 norm_zh）；移除 mozi.17.02.a。"
+  },
+  {
+   "where": "clusters[clu.justice.capital_punishment.08] / [clu.justice.capital_punishment.16]",
+   "severity": "minor",
+   "problem_zh": "cluster 08 納入 clm.genesis.26.01-11.c（原文只是「不可觸碰」，沒有處死）、上座部律藏 kd01.40.c（對度王家軍役者的僧團內刑罰）等，混入不同規範；cluster 16 以愛德與公益為主，卻把 clm.hanfeizi.04.02.b（不赦死罪、立威）列為 variant，理由與規範不同。",
+   "suggestion_zh": "將原文未提處死者降為 peripheral 並加 note_zh；hanfeizi.04.02.b 移到「不赦死罪」類的群，或另立「君主立威、不赦」群。"
+  },
+  {
+   "where": "clusters[clu.justice.capital_punishment.17]",
+   "severity": "minor",
+   "problem_zh": "把 clm.1-samuel.20.30-34.a（掃羅欲殺約拿單，個案）與 xunzi.16.02.b、mozi.49.17.a、daodejing.31.j 列為「不可殺無辜」，部分只是個案敘述或相關度很低。",
+   "suggestion_zh": "降為 peripheral 或移除；mozi.49.17.a 與死刑無關。"
+  },
+  {
+   "where": "comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "「殺人抵命的理由」列出韓非（立威）與荀子（教化優先），但 clm.hanfeizi.04.02.b 是不赦死罪、clm.xunzi.28.03.a 是先教後刑，皆非殺人抵命的理由；荀子 18.10.d 本身只說殺人者死是百王所同，未給理由。",
+   "suggestion_zh": "限定在殺人抵命：創9（神的形像）、古蘭經（使人戒懼）、阿奎那（公益）；把韓非與荀子移至「是否可赦／是否先教」的差異；說明荀子未給理由。"
+  },
+  {
+   "where": "comparison.agreements[0]（殺人者須以命抵命）",
+   "severity": "minor",
+   "problem_zh": "同列猶太教、伊斯蘭、儒家為 same_norm_different_reasons，但古蘭經的抵償依身分配對（自由人抵自由人等）且可由親屬寬免，荀子沒有給理由，只說歷代君王共同；摘要隱藏了抵償的範圍差異。",
+   "suggestion_zh": "改 kind 為 overlapping，statement 註明伊斯蘭可寬免賠付、猶太教不許；並說明儒家一條未附理由。"
+  },
+  {
+   "where": "comparison.agreements[1]（死刑須有程序）",
+   "severity": "minor",
+   "problem_zh": "納入 clm.hanfeizi.25.07.b（不可賞無功而誅無罪），它談誅罰對準有罪者，不是程序或證據要求；與申命記、阿奎那並列為 overlapping 有些勉強。",
+   "suggestion_zh": "把法家移到「不可誅無辜」的重疊點，與程序證據分開。"
+  },
+  {
+   "where": "comparison.summary_zh / differences[norm] / positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "摘要與 differences 說「上座部把施刑視為君王自己的殺生」，但 clm.pli-att.snp1.3.p06.d 是一位梵與王對一個私通大臣案例的自述，並非通則；position 的 stances 又同時列 prohibit 與 require，易讀成傳統層級的立場。摘要「猶太教、印度教、儒家、法家與伊斯蘭有大量要求」對伊斯蘭（約7條）也偏強。",
+   "suggestion_zh": "改為「在所收的一則注釋故事中，一位王自述…」；把伊斯蘭從「大量」中拆出，標明語料量小；position 中 require 標註為《彌蘭王問經》對盜賊處分的論證，且那先答覆處死非如來所認可。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺少若干應有項目：印度教語料為法典的規範，不能代表印度教徒的實踐，且種姓差異是法典自己的規定；伊斯蘭、墨家、道教、大乘語料量極少，不能代表整個傳統；道家（注釋者）與老子本文不同；不能把「勸阻使用死刑」說成「反對死刑」。",
+   "suggestion_zh": "補上這些項目。"
+  }
+ ]
+}
