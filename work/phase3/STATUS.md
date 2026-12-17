@@ -243,11 +243,12 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Window ended the run at 5h 91 % / weekly 27 % (12:15). Next: the remaining 226 concepts (largest first need care —
   worship.devotion 2,695, self.diligence 2,307 claims may be too large for one analysis agent), then topics/terms/overviews.
 
-## 2026-12-17 Claude 5-hour window (Sonnet): per-concept analysis 11 → 60 concepts
+## 2026-12-17 Claude 5-hour window (Sonnet): per-concept analysis 11 → 62 concepts
 
 - 21:19–22:40, Sonnet analyse + check + revision (`analyze.js`, model/checkModel "sonnet"), 49 more concepts chosen by
   cross-system coverage (systems with ≥ 5 claims), ≤ 1,200 claims each; 0 failures, all pass check-concept.
   5h window 2 → 91 %, weekly 28 → 40 %; ≈ 1.8 % of the window per concept, 40 concepts in parallel ran ≈ 2 %/min.
-- `merge_analysis.py`: 60 concepts, 1,651 clusters, 60 comparisons, 834 typed conflicts, 0 problems.
+- `merge_analysis.py`: 60 concepts, 1,651 clusters, 60 comparisons, 834 typed conflicts, 0 problems; then
+  justice.capital_punishment and consumption.fasting (window ended at 5h ≈ 95 %, weekly 41 %).
 - Queue for the next runs (scratchpad list, rebuild with the same ranking): 160 ontology concepts left; 17 concepts have
   more than 1,200 claims and need a split plan before analysis.
