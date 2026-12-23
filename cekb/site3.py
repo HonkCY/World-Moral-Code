@@ -172,6 +172,7 @@ class SiteData:
         self.stats = load_json(DATA / "analysis" / "stats.json") if (DATA / "analysis" / "stats.json").exists() else {}
         self.audit3 = load_json(DATA / "analysis" / "audit3.json") if (DATA / "analysis" / "audit3.json").exists() else {}
         self.audit3b = load_json(DATA / "analysis" / "audit3-rerun.json") if (DATA / "analysis" / "audit3-rerun.json").exists() else {}
+        self.audit3c = load_json(DATA / "analysis" / "audit3-fresh.json") if (DATA / "analysis" / "audit3-fresh.json").exists() else {}
         self.vlog = {}
         vdir = DATA / "verification3"
         if vdir.exists():

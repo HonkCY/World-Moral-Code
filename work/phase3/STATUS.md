@@ -317,3 +317,9 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   marked if_followed or reward/benefit/liberation marked if_violated (560); 71 changed, 489 kept (most "violating it bars
   liberation" are right). The Han Feizi re-audit major (outcome social_political, outside the filter) fixed by hand as
   group cfm01. 72 consequence directions changed in all; backups <batch>.precons.json. Concept analyses still pass.
+- Fresh independent sample after all fixes (`audit_sample.py --seed 20261224`, 408 claims, 4 overlap with the first;
+  runs/phase3/audit3, data/analysis/audit3-fresh.json, on the audit page): correct 289, minor 119, major 0 (95 % CI 0–0.9 %).
+  Minor issues remain ≈ 29 %, led by concept/stance tags (74, mostly the CHOICE of concept), Chinese wording (22) and
+  scope/addressee (19). Next quality step (not started): a concept-choice pass, which also needs the affected concept
+  analyses re-run (see stancefix-concept-doubts.json for 186 known cases).
+- Usage: this Full-reset window went 0 → ≈ 80 % (5h) and 0 → 11 % (weekly) by 02:00; natural reset 04:00 — stopped here.

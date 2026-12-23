@@ -35,7 +35,8 @@ def main() -> int:
         RUN = ROOT / "runs" / "phase3" / sys.argv[sys.argv.index("--run") + 1]
     if "--out" in sys.argv:
         OUT = ROOT / sys.argv[sys.argv.index("--out") + 1]
-    sample = json.loads((ROOT / "work" / "phase3" / "audit-sample.json").read_text(encoding="utf-8"))
+    sp = sys.argv[sys.argv.index("--sample") + 1] if "--sample" in sys.argv else "work/phase3/audit-sample.json"
+    sample = json.loads((ROOT / sp).read_text(encoding="utf-8"))
     frame = sample.get("frame", {})
     sys_of_group = {g["id"]: g["id"].split("-", 1)[1] for g in sample["groups"]}
     by_sys = defaultdict(Counter)

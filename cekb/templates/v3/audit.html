@@ -28,6 +28,11 @@
 <p>依這次稽核找到的主要問題（立場方向標反：文本譴責「缺少某種善」，卻標成譴責那種善本身），對整個知識庫做了三輪立場方向檢查，共改正 4,851 個立場（紀錄在 <code>runs/phase3/stancefix/</code>）。之後由同一個稽核模型重新判定同一批 {{ ab.checked }} 筆（{{ ab.dates | join("、") }}）：正確 {{ au.correct }} → {{ ab.correct }}、小錯 {{ au.minor }} → {{ ab.minor }}、大錯 {{ au.major }} → {{ ab.major }}。同一模型兩次判定本身也有出入，小幅變動不一定代表品質變化。</p>
 {% if ab.majors %}<p class="small">重新稽核仍判為大錯的：{% for m in ab.majors %}<a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ m.explanation_zh }}）{% if not loop.last %}；{% endif %}{% endfor %}</p>{% endif %}
 {% endif %}
+{% set ac = sd.audit3c %}
+{% if ac and ac.checked %}
+<h3>修正後的獨立樣本</h3>
+<p>為了避免只在原樣本上看改善，另用新的亂數種子（{{ ac.seed }}）依同樣分層重抽 {{ ac.checked }} 筆（與第一批幾乎不重疊），由同一個稽核模型判定：正確 {{ ac.correct }}、小錯 {{ ac.minor }}、大錯 {{ ac.major }}（樣本大錯率 95% 區間 {{ "%.1f" | format(ac.sample_major_ci95[0] * 100) }}–{{ "%.1f" | format(ac.sample_major_ci95[1] * 100) }}%）。小錯以{% for k, n in ac.categories[:3] %}{{ CAT.get(k, k) }} {{ n }}{% if not loop.last %}、{% endif %}{% endfor %}為主。</p>
+{% endif %}
 {% if au.majors %}<h3>第一次稽核抽查到的大錯</h3>
 <ul class="small">{% for m in au.majors %}<li><a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ sd.sysname(m.system) }}；{% for k in m.categories %}{{ CAT.get(k, k) }}{% if not loop.last %}、{% endif %}{% endfor %}）：{{ m.explanation_zh }}</li>{% endfor %}</ul>{% endif %}
 {% endif %}
