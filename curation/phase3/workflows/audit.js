@@ -1,12 +1,13 @@
 export const meta = {
   name: 'wmc-audit',
   description: 'World Moral Code phase 3: stratified random sample of claims re-checked by a third model to estimate error rates',
-  phases: [{ title: 'Audit', detail: 'each agent checks ~10 sampled claims against their source segments', model: 'fable' }],
+  phases: [{ title: 'Audit', detail: 'each agent checks ~10 sampled claims against their source segments' }],
 }
-// args: { date, groups: [{ id, claims: ['clm…', …] }] }   (sample drawn by curation/phase3/audit_sample.py)
+// args: { date, model?, groups: [{ id, claims: ['clm…', …] }] }   (model default 'fable'; pass e.g. 'claude-sonnet-5-6')   (sample drawn by curation/phase3/audit_sample.py)
 const REPO = '/run/media/honk/Data/SideProjects/world-moral-code'
 const DATE = (args && args.date) || '2026-11-19'
 const GROUPS = (args && args.groups) || []
+const MODEL = (args && args.model) || 'fable'
 const S = { type: 'object', properties: { id: { type: 'string' }, checked: { type: 'integer' }, correct: { type: 'integer' },
   minor: { type: 'integer' }, major: { type: 'integer' }, written: { type: 'boolean' } }, required: ['id', 'checked', 'correct', 'minor', 'major', 'written'] }
 phase('Audit')
@@ -19,7 +20,7 @@ Error categories (for minor/major): meaning, direction, scope_addressee, layer, 
 Claims: ${g.claims.join(' ')}
 Write ${REPO}/runs/phase3/audit/${g.id}.json : {"group": "${g.id}", "auditor_model": "<your model id>", "date": "${DATE}", "claims": [{"claim_id": "...", "verdict": "correct|minor|major", "categories": [...], "explanation_zh": "具體說明（引原文）"}]}
 Return JSON: id ("${g.id}"), checked, correct, minor, major, written.`,
-  { label: `audit:${g.id}`, phase: 'Audit', schema: S, model: 'fable' })))
+  { label: `audit:${g.id}`, phase: 'Audit', schema: S, model: MODEL })))
 const ok = res.filter(Boolean)
 const tot = ok.reduce((a, r) => ({ checked: a.checked + r.checked, correct: a.correct + r.correct, minor: a.minor + r.minor, major: a.major + r.major }), { checked: 0, correct: 0, minor: 0, major: 0 })
 log(`audited ${tot.checked} claims: correct ${tot.correct}, minor ${tot.minor}, major ${tot.major}`)

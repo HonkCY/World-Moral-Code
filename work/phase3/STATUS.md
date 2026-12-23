@@ -275,3 +275,14 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   term comparisons; all checks OK.
 - `merge_analysis.py`: clusters 6051, comparisons 235, conflicts 2496, terms 504, term comparisons 40; problems 0; check errors 0.
 - Running: `overviews.js` (14 traditions) and `topics.js` (11 question groups, 8 burden families), both with Sonnet 5.6.
+- 23:36 `overviews.js` 14/14 OK; `topics.js` 43 question topics (11 groups) + 28 burden scenarios (8 families), all OK.
+  Re-merge: clusters 6051, comparisons 235, conflicts 2496, terms 504, term comparisons 40, burden 28, topics 43, overviews 14;
+  problems 0, check errors 0. `python3 -m cekb stats` re-run (stats.json was from 12-11; now has conflict and burden sections).
+- Independent sample audit (`audit_sample.py` seed 20261119: 24 per system, 60 for Theravāda and Confucianism = 408 claims;
+  `audit.js` now takes `model`, run with claude-sonnet-5-6, which neither extracted nor verified any claim): correct 292,
+  minor 109, major 7 (1.7 %, 95 % CI 0.8–3.5 %; weighted by system size ≈ 0.4 % major, 26 % minor). Summary:
+  `curation/phase3/audit_summary.py` → data/analysis/audit3.json, shown on the site's audit page (which also no longer
+  claims that only Claude models were involved). Most common problem: concept/stance tags (63 of the 116 flawed claims).
+  6 of the 7 majors are inverted stance directions where the text condemns the ABSENCE of a virtue ("良朋勝友不交，設為一過"
+  tagged friendship + condemn) — concentrated in the Daoist ledgers (gongguoge, ganying). Next: a targeted stance-direction pass.
+- Stray agent scratch files in the repo root (manu.02.225-236.c, social.ritual_propriety,…) deleted, never committed.

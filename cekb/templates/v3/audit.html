@@ -11,12 +11,26 @@
 <tbody>{% for wid, r in ps.works.items() %}<tr><td><a href="{{ root }}{{ work_url(wid) }}">{{ sd.work_title(wid) }}</a></td><td class="num">{{ r.segments }}</td><td class="num">{{ r.normative }}</td><td class="num">{{ r.claims }}</td><td class="num">{{ r.ok }}</td><td class="num">{{ r.revised }}</td><td class="num">{{ r.flagged }}</td><td class="num">{{ r.not_checked }}</td></tr>{% endfor %}</tbody>
 </table></div>
 {% endif %}
+{% set au = sd.audit3 %}
+{% if au and au.checked %}
+{% set CAT = {"meaning": "意思", "direction": "方向", "scope_addressee": "適用對象", "scope": "適用範圍", "layer": "層級", "invented_element": "杜撰的理由／後果／例外", "narrative_as_rule": "把敘事當成通則", "tags_concept_stance": "概念與立場標籤", "strength_type": "強度或類型", "chinese_wording": "中文措辭", "other": "其他"} %}
+<h2 id="sample-audit">獨立抽樣稽核</h2>
+<p>從第三階段的主張中，依傳統分層隨機抽出 {{ au.checked }} 筆（固定亂數種子 {{ au.seed }}；每個傳統 24 筆，南傳與儒家各 60 筆），交給沒有參與抽取或驗證的模型（{{ au.auditor_models | join("、") }}，{{ au.dates | join("、") }}）逐筆對照原文重新判定。「小錯」是措辭不精確、標籤可議或小幅遺漏，讀者不會因此誤解原文；「大錯」是誤述原文：意思或方向錯、對象錯、把注釋或譯文當原文、杜撰理由或例外、把敘事當通則等。</p>
+<p><b>結果：</b>正確 {{ au.correct }}、小錯 {{ au.minor }}、大錯 {{ au.major }}（樣本大錯率 {{ "%.1f" | format(au.sample_major_rate * 100) }}%，95% 區間 {{ "%.1f" | format(au.sample_major_ci95[0] * 100) }}–{{ "%.1f" | format(au.sample_major_ci95[1] * 100) }}%）。依各傳統的主張數加權後，估計全體的大錯率約 {{ "%.1f" | format(au.weighted_major_rate * 100) }}%、小錯率約 {{ "%.0f" | format(au.weighted_minor_rate * 100) }}%。每個傳統只有 24 筆，個別傳統的比率誤差很大，只能看出大概。</p>
+<div class="table-scroll"><table class="tbl small">
+<thead><tr><th>傳統</th><th class="num">主張總數</th><th class="num">抽查</th><th class="num">正確</th><th class="num">小錯</th><th class="num">大錯</th><th class="num">有錯比率（95% 區間）</th></tr></thead>
+<tbody>{% for r in au.systems %}<tr><td><a href="{{ root }}{{ system_url(r.system) }}">{{ sd.sysname(r.system) }}</a></td><td class="num">{{ r.population }}</td><td class="num">{{ r.checked }}</td><td class="num">{{ r.correct }}</td><td class="num">{{ r.minor }}</td><td class="num">{{ r.major }}</td><td class="num">{{ "%.0f" | format(r.any_error_rate * 100) }}%（{{ "%.0f" | format(r.any_error_ci95[0] * 100) }}–{{ "%.0f" | format(r.any_error_ci95[1] * 100) }}%）</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="small">錯誤類型（小錯與大錯合計，一筆可有多類）：{% for k, n in au.categories %}{{ CAT.get(k, k) }} {{ n }}{% if not loop.last %}、{% endif %}{% endfor %}。</p>
+{% if au.majors %}<h3>抽查到的大錯</h3>
+<ul class="small">{% for m in au.majors %}<li><a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ sd.sysname(m.system) }}；{% for k in m.categories %}{{ CAT.get(k, k) }}{% if not loop.last %}、{% endif %}{% endfor %}）：{{ m.explanation_zh }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
 <h2>第一、二階段</h2>
 <p>第一、二階段的 33 筆主張、8 組逐對比較與三輪複核紀錄，保留在原本的審閱網站：<a href="{{ root }}../review/audit-index.html">review/（稽核模式）</a>。</p>
 <h2>這些紀錄不能保證的事</h2>
 <ul>
 <li>逐字核對只保證引文確實出自所標的文本，不保證轉述或解讀正確。</li>
-<li>獨立驗證者與整理者都是 Claude 模型家族（抽取與修訂：Opus；驗證：Sonnet），可能有共同盲點。它們的一致不等於人工確認。</li>
+<li>抽取、驗證與修訂都由 AI 完成：抽取與修訂主要是 Claude（Opus、Fable）與 OpenAI GPT（經 Codex），第一輪驗證是 Claude Sonnet，之後再由另一個模型家族交叉驗證並修訂。不同模型的一致仍不等於人工確認，也可能有共同盲點。</li>
 <li>人工審閱的結果記在 <code>data/reviews.jsonl</code>；目前{% if kb.reviews %}有 {{ kb.reviews | length }} 筆{% else %}沒有{% endif %}。</li>
 </ul>
 </div>

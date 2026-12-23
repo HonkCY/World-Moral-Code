@@ -170,6 +170,7 @@ class SiteData:
             for m in t["members"]:
                 self.topics_by_claim[m["claim_id"]].append(t)
         self.stats = load_json(DATA / "analysis" / "stats.json") if (DATA / "analysis" / "stats.json").exists() else {}
+        self.audit3 = load_json(DATA / "analysis" / "audit3.json") if (DATA / "analysis" / "audit3.json").exists() else {}
         self.vlog = {}
         vdir = DATA / "verification3"
         if vdir.exists():
