@@ -22,6 +22,10 @@ of NOT being greedy → mind.greed: condemn/discourage, not praise.
 But many opposite-looking stances are RIGHT and must be kept: the Daodejing or Zhuangzi rejecting 仁義, Han Feizi condemning a ruler's
 benevolence, a Vinaya rule forbidding a monk to teach in certain circumstances (knowledge.teaching: prohibit, conditional), a text
 condemning excessive or misplaced loyalty, etc. Change a stance ONLY when it misrepresents what the text says about that concept.
+Concepts that name a good standard or practice (social.etiquette, monastic.deportment, social.ritual_propriety, worship.holy_days,
+worship.purity, worship.scripture, worship.divine_name, sexuality.modesty, work.livelihood, …): a rule that forbids a BREACH of the
+standard ("坐不中席", "a monk should not laugh loudly in a house", "do not take the divine name in vain") requires the standard → use
+require (recommend for light or advisory rules), not prohibit; keep prohibit/condemn only when the text rejects the standard itself.
 Stance ids: require, recommend, permit, praise, discourage, prohibit, condemn, exempt, rank, define (see the stance section of
 ${REPO}/prompts/v3/extract-guide.md; concept scope notes in ${REPO}/prompts/v3/ontology-list.md — grep the concept id).
 Do not browse other repository files; never open data/corpus or any English translation file directly.

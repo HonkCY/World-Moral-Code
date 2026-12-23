@@ -301,3 +301,11 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   736 cluster memberships whose new stance is positive inside a "negative" cluster are not by themselves errors.
 - Round 2 (concepts ≥ 75 % one-sided, stances not yet reviewed): 3,096 stances in 129 groups, running; agents may add
   "concept_doubt_zh" where the concept itself is wrong (stance kept).
+- Round 2 (concepts ≥ 75 % one-sided; 3,096 stances): 1,589 changed, 1,507 kept. Round 3 (semantic valence: Sonnet 5.6
+  classified the 237 concepts as naming a good (100) / a bad (26) / a neutral domain (111), work/phase3/concept-valence.json;
+  candidates = a good with a negative stance or a bad with a positive one, not yet reviewed; 1,931 stances, mostly
+  social.etiquette and monastic.deportment): 1,862 changed, 69 kept. Rule written into the reviewer prompt: a rule that
+  forbids a BREACH of a standard (etiquette, deportment, Sabbath, purity, divine name, livelihood…) requires the standard.
+- Total: 4,851 stances changed (all in the KB after merge.py), concept analyses still pass (problems 0, check errors 0).
+  186 stances where the reviewer doubted the CONCEPT itself: work/phase3/stancefix-concept-doubts.json (not changed —
+  changing a concept also needs the analyses updated).

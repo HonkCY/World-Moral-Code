@@ -1,6 +1,7 @@
 """Stance-direction pass: find and fix stances that point the wrong way (the 2026-12-23 audit's most serious error).
 
     python3 curation/phase3/stancefix.py candidates [--min 0.85] [--size 25] [--round N]
+        [--valence work/phase3/concept-valence.json]   (concepts classified good/bad/neutral instead of usage statistics)
         -> work/phase3/stancefix-groups.json (round 1) / stancefix-groups<N>.json (later rounds skip stances already reviewed)
     python3 curation/phase3/stancefix.py items <group>
     python3 curation/phase3/stancefix.py check runs/phase3/stancefix/<group>.json
@@ -45,6 +46,7 @@ def _all_groups() -> dict:
 POS = {"require", "recommend", "praise"}
 NEG = {"discourage", "prohibit", "condemn"}
 LEDGERS = {"gongguoge", "ganying", "yinzhiwen", "liaofan"}
+VALENCE_FILE = [None]   # set by --valence
 
 
 def _work_batch(kb, c) -> tuple[str, str]:
@@ -63,6 +65,10 @@ def candidates(minshare: float, size: int, rnd: int = 1) -> None:
             elif s["stance"] in NEG:
                 pol[s["concept"]]["neg"] += 1
     val = {}
+    if VALENCE_FILE[0]:   # semantic valence (concept names a good / a bad / a neutral domain) instead of the usage statistics
+        sem = json.loads(Path(VALENCE_FILE[0]).read_text(encoding="utf-8"))["valence"]
+        pol = {}
+        val = {k: {"good": "pos", "bad": "neg"}[x["v"]] for k, x in sem.items() if x["v"] in ("good", "bad")}
     for con, n in pol.items():
         tot = n["pos"] + n["neg"]
         if tot >= 20 and n["pos"] / tot >= minshare:
@@ -220,6 +226,8 @@ def main(argv: list[str]) -> None:
         mins = float(argv[argv.index("--min") + 1]) if "--min" in argv else 0.85
         size = int(argv[argv.index("--size") + 1]) if "--size" in argv else 25
         rnd = int(argv[argv.index("--round") + 1]) if "--round" in argv else 1
+        if "--valence" in argv:
+            VALENCE_FILE[0] = argv[argv.index("--valence") + 1]
         candidates(mins, size, rnd)
     elif cmd == "items":   # the items of one group, for the reviewing agent
         g = _all_groups()[argv[1]]
