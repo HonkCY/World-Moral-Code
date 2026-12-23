@@ -309,3 +309,11 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Total: 4,851 stances changed (all in the KB after merge.py), concept analyses still pass (problems 0, check errors 0).
   186 stances where the reviewer doubted the CONCEPT itself: work/phase3/stancefix-concept-doubts.json (not changed —
   changing a concept also needs the analyses updated).
+- Re-audit of the same 408-claim sample after the stance pass (runs/phase3/audit2, data/analysis/audit3-rerun.json, shown on
+  the audit page): correct 292 → 307, minor 109 → 99, major 7 → 2; direction errors 6 → 3; concept/stance-tag issues 63 → 60
+  (what remains there is mostly the choice of concept, not direction). Both remaining majors were inverted CONSEQUENCE
+  directions (if_followed vs if_violated).
+- Consequence-direction pass (`consfix.py` + `workflows/consfix.js`, Sonnet 5.6): candidates = punishment/harm/sanction
+  marked if_followed or reward/benefit/liberation marked if_violated (560); 71 changed, 489 kept (most "violating it bars
+  liberation" are right). The Han Feizi re-audit major (outcome social_political, outside the filter) fixed by hand as
+  group cfm01. 72 consequence directions changed in all; backups <batch>.precons.json. Concept analyses still pass.

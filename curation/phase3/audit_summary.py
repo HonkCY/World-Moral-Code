@@ -1,6 +1,6 @@
 """Summarise the independent sample audit (workflows/audit.js) into data/analysis/audit3.json for the site.
 
-    python3 curation/phase3/audit_summary.py
+    python3 curation/phase3/audit_summary.py [--run audit2 --out data/analysis/audit3-rerun.json]
 
 Inputs: work/phase3/audit-sample.json (the stratified sample and its frame, from audit_sample.py) and the auditor's verdicts
 in runs/phase3/audit/<group>.json. Per system: counts, rates and Wilson 95 % intervals; overall: the plain sample rate and
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -29,6 +30,11 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 def main() -> int:
+    global RUN, OUT
+    if "--run" in sys.argv:
+        RUN = ROOT / "runs" / "phase3" / sys.argv[sys.argv.index("--run") + 1]
+    if "--out" in sys.argv:
+        OUT = ROOT / sys.argv[sys.argv.index("--out") + 1]
     sample = json.loads((ROOT / "work" / "phase3" / "audit-sample.json").read_text(encoding="utf-8"))
     frame = sample.get("frame", {})
     sys_of_group = {g["id"]: g["id"].split("-", 1)[1] for g in sample["groups"]}
