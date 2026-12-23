@@ -286,3 +286,18 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   6 of the 7 majors are inverted stance directions where the text condemns the ABSENCE of a virtue ("良朋勝友不交，設為一過"
   tagged friendship + condemn) — concentrated in the Daoist ledgers (gongguoge, ganying). Next: a targeted stance-direction pass.
 - Stray agent scratch files in the repo root (manu.02.225-236.c, social.ritual_propriety,…) deleted, never committed.
+
+## 2026-12-24 Stance-direction pass (the audit's main finding)
+
+- `curation/phase3/stancefix.py` + `workflows/stancefix.js` (Sonnet 5.6). Round 1 candidates: every phase-3 stance whose
+  direction is opposite to its concept's usual direction (≥ 85 % of the concept's stances on one side) + every stance of
+  the Daoist ledgers = 3,434 stances in 143 groups. Decisions: 1,407 changed, 2,022 kept (all 6 audit majors among the
+  changes), 4 skipped (batch stance differed from the KB). Typical inversions: hypocrisy condemned → tagged
+  self.integrity: condemn; Sabbath-breaking condemned → worship.holy_days: prohibit; "不交良友為過" → friendship: condemn.
+  Applied to runs/phase3/revise (backups <batch>.prefix.json; pli-att-pm.b024 had no revision and was copied from extract,
+  its verification had no issues). merge.py + merge_analysis: concept analyses still pass (only stances changed, never
+  concepts): problems 0, check errors 0.
+- Cluster `polarity` is the polarity of the norm sentence ("不得分裂僧團" = negative), not the stance toward the concept, so
+  736 cluster memberships whose new stance is positive inside a "negative" cluster are not by themselves errors.
+- Round 2 (concepts ≥ 75 % one-sided, stances not yet reviewed): 3,096 stances in 129 groups, running; agents may add
+  "concept_doubt_zh" where the concept itself is wrong (stance kept).
