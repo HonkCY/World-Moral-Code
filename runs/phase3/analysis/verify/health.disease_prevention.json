@@ -1,0 +1,67 @@
+{
+ "concept": "health.disease_prevention",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "20 筆主張均已核對，分群涵蓋完整，引用的主張大致忠於原文。主要問題三項：猶太教立場漏掉「本章只適用於健康者」的限制；瘟疫去留與邁蒙尼德保身原則的衝突缺乏文本依據；語料中另有談瘟疫留居並附理由的聖訓（riyad.003.p03.d）未被提及。共 3 項重大、7 項輕微。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism].scope_zh | differences[population]",
+   "severity": "major",
+   "problem_zh": "scope 寫「多為一般人」、differences 寫「邁蒙尼德多對一般人」，漏掉本章最重要的適用限制：4:21 明言本章這些做法只適合健康的人，病人、某肢體有病或多年有壞習慣的人另依病情（clm.mt-deot.4.21.a；多筆主張的適用對象欄也註明此點）。4:22 又說沒有醫生之處，病人也不宜偏離。現在只提「一條針對沒有醫生之處」，讀者無法理解它是在解除什麼限制。",
+   "suggestion_zh": "scope_zh 改為「本章做法以健康的人為對象（4:21；病人及多年有壞習慣者另依病情），沒有醫生之處病人也不宜偏離（4:22）；房事一條對男性」，引用 clm.mt-deot.4.21.a（雖未標本概念），differences[population] 一併補上。"
+  },
+  {
+   "where": "conflicts[conf.health.disease_prevention.plague-stay-vs-self-protection]",
+   "severity": "major",
+   "problem_zh": "此衝突缺乏文本依據。邁蒙尼德 4:1 的「遠離毀壞身體的事物」之後接「以下就是」（וְאֵלּוּ הֵן），列出的是飢渴時才飲食、不憋排泄等起居做法，沒有遷離或避疫；4:20 只說瘟疫不在不病擔保之內。把一般原則延伸為「可離開疫區」是整理者自己提出的讀法，語料中沒有任何主張這樣讀，卻標為 interpretive 衝突並列入比較與總結。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 可留 interpretive），或刪除；summary_zh 的「與其他傳統各自保身的方向需要另外辨讀」一併改寫。若保留，須明說這個延伸讀法是整理者假設、非任何所收讀法。"
+  },
+  {
+   "where": "comparison.positions[islam] | cannot_claim | clusters[clu.health.disease_prevention.09] | conflicts[plague-stay].resolution_zh",
+   "severity": "major",
+   "problem_zh": "語料另有直接相關的 clm.riyad.003.p03.d（聖訓：瘟疫時留在本地、忍耐、盼望賞報，相信只有真主寫定之事才臨到自己；可得如殉道者的賞報；瘟疫原為懲罰而對信士成為憐憫）。它未標本概念，但分析完全沒提，反而寫「所收兩筆未載理由／後果」「所收原文未說明理由」「所收主張中只有聖訓兩筆談瘟疫時的出入」。另外 riyad.361 同一段落前有《義人之園》引的《古蘭經》4:78 與 2:195（不可自陷於毀滅），1791 有歐麥爾以「從真主的前定逃向真主的前定」回應不入疫區的敘述，這些都關係到保身與留居如何並存。",
+   "suggestion_zh": "在 islam 的 reasons_zh／consequences_zh、09 群 note 與衝突 resolution 註明：兩筆主張本身未載理由，但語料中 clm.riyad.003.p03.d 對留居給出信仰上的態度與賞報，riyad.361 段落另有 2:195 與歐麥爾的問答；cannot_claim 改為「本概念下只有兩筆，另有 riyad.003 談留居」。"
+  },
+  {
+   "where": "comparison.positions[islam].internal_variation_zh | conflicts[plague-stay].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "寫「未見不同讀法」且「聖訓限定的是以逃避瘟疫為目的的離開」，但 clm.riyad.361.c 的 known_issues 指出：傳述 1791 有「為逃避它」，1792 的措辭是「不可離開」，沒有這個限定。",
+   "suggestion_zh": "在 internal_variation_zh 與 resolution_zh 註明兩種措辭，寬嚴不同。"
+  },
+  {
+   "where": "comparison.agreements[judaism+christianity] | positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "《德訓篇》18:19–21 是一組平行句（生病前調養／受審判前省察自己／生病前謙卑、犯罪時悔改），上下文可能兼指靈性上的預備。只憑一句就與邁蒙尼德列為「病前即應照顧身體」的一致，未提示此點。",
+   "suggestion_zh": "在 internal_variation_zh 或 agreement 中註明上下文與可能的比喻讀法，以及《德訓篇》這句沒有說明如何調養。"
+  },
+  {
+   "where": "comparison.agreements[theravada+judaism] | clusters[clu.health.disease_prevention.04]",
+   "severity": "minor",
+   "problem_zh": "上座部三筆是「有便意時及時排泄」，clm.mt-deot.4.13.a 是「一生以飲食使腸道鬆軟」，屬不同行為。邁蒙尼德真正對應的「不憋排泄」在 clm.mt-deot.4.01.c、4.15.b（未標本概念），分析沒有指出，使兩者的相似與差別都不清楚。",
+   "suggestion_zh": "agreement 改以 4.01.c／4.15.b 對照及時排泄（或在 statement_zh 註明這兩筆未標本概念），4.13.a 另述為通便的飲食要求。"
+  },
+  {
+   "where": "clusters[clu.health.disease_prevention.06] | positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "清淨道論這筆的規範內容是「受用住處時如理省察其目的」（除氣候之害、獨處之樂、知危險），與出浴後穿衣防風不是同一要求；防寒只是省察中舉出的住處用途。theravada stances 的 require 即由此而來。",
+   "suggestion_zh": "維持 variant 時 fit 改 peripheral，note_zh 說明要求的是省察受用目的，而非要求防避氣候。"
+  },
+  {
+   "where": "conflicts[conf.health.disease_prevention.rest-after-meal-vs-exercise].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "化解只靠整理者推斷「平時活動」。同章 4:2（clm.mt-deot.4.02.d）明言每天早晨先運動到身體發熱、稍歇後才進食，原典自己已排定順序。",
+   "suggestion_zh": "resolution_zh 引 clm.mt-deot.4.02.d：運動在飯前，安坐在飯後。"
+  },
+  {
+   "where": "conflicts[plague-stay].for_person_zh",
+   "severity": "minor",
+   "problem_zh": "「此外仍應查看當地實際的防疫規定」是語料以外的行動建議，超出分析範圍。",
+   "suggestion_zh": "刪去該句。"
+  },
+  {
+   "where": "comparison.cannot_claim | notes_zh",
+   "severity": "minor",
+   "problem_zh": "未說明本概念只標了邁蒙尼德第四章的一部分（如 4:1 不憋排泄、4:2 運動與少食、4:15 要運動均標在其他概念），也未提醒《利未記》13 章等的營外隔離屬潔淨規定、未列入本概念；「只有聖訓談出入」容易讓人以為語料中沒有隔離材料。",
+   "suggestion_zh": "增列：不能依本概念下的主張推定邁蒙尼德防病做法的全貌；《利未記》的隔離主張在潔淨框架下，未併入本比較，不能直接當作防疫規定，也不能說語料中沒有隔離規定。"
+  }
+ ]
+}

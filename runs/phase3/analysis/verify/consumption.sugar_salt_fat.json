@@ -1,0 +1,91 @@
+{
+ "concept": "consumption.sugar_salt_fat",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張 id 與大部分立場大致能對上原主張，也已指出沒有數量上限、出家與守喪規定不適用於一般人。主要問題有三：利未記的指定脂油禁令被寫成禁食脂肪；norm 差異把利未記脂油、律典乞食限制與「甘甜脂膏」混為一組對立；古蘭經有爪動物禁令被併入脂肪禁令群。次要問題包括數筆衝突實為不構成衝突、理由與相關段落漏記、措辭不夠精確。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh | comparison.positions[judaism] | clusters[clu.consumption.sugar_salt_fat.01] | comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "總結與猶太教立場寫成「利未記禁食脂肪」。clm.leviticus.07.22-27.a 明列牛、綿羊、山羊的脂肪（חֵלֶב，祭牲脂油）；clm.leviticus.03.12-17.b 的「所有脂油」也出自祭牲脈絡。現有寫法會讓讀者以為猶太律法禁止一切脂肪。",
+   "suggestion_zh": "改為「利未記禁食 ḥelev（經文列舉牛、綿羊、山羊的脂油）」；cannot_claim 加上「不能說利未記禁止一切脂肪或油類」。群標籤一併寫明是指定的脂油。"
+  },
+  {
+   "where": "comparison.differences[aspect=norm]",
+   "severity": "major",
+   "problem_zh": "「甘甜與脂膏……在利未記脂肪律例與出家戒中則受限制」合併了不同的規範。利未記只限指定的脂油，不涉甘甜；clm.pli.vin.bu.pc39.rule.a 限的是無病比丘為自己乞求美食後食用（親屬或邀請者供給、他人所乞、自財取得都不犯），不是甘甜脂膏本身受限。這樣寫出的對立大部分不存在。",
+   "suggestion_zh": "分開陳述：利未記限特定脂油；律典限取得方式與病緣；聖日與奉親段落講的是一般肥美甘甜。也可刪去這一項對比。"
+  },
+  {
+   "where": "clusters[clu.consumption.sugar_salt_fat.01] | comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "clm.quran.006.r18.b 是禁一切有爪動物，規範內容與脂肪禁令不同，也與糖鹽脂無關，卻併入同一群，群標籤靠「與相關食物禁令」涵蓋。伊斯蘭也因此以 prohibit 立場列入本概念比較。",
+   "suggestion_zh": "將該筆移出 clu.01，另成一群並註明是概念標記疑誤；比較的 systems 與 positions 移除 islam，或明示「本概念無實質立場」。另建議把概念標記覆核移交給 clm.quran.006.r18.b 與 r18.g。"
+  },
+  {
+   "where": "conflicts[conf.consumption.sugar_salt_fat.fat-ban-vs-festive-fat] | comparison.positions[judaism] | notes_zh",
+   "severity": "minor",
+   "problem_zh": "衝突寫成猶太教對基督教，但語料中 clm.nehemiah.08.09-12.a（希伯來聖經）有同樣的聖日吩咐「享用肥美食物和甘甜飲品」，只是未標本概念。讀者可能以為只有基督教文本鼓勵聖日肥甘。",
+   "suggestion_zh": "在 notes_zh 與該衝突的 resolution_zh 註明尼希米記 8 章有平行段落（概念標記待覆核）。"
+  },
+  {
+   "where": "comparison.positions[judaism].reasons_zh | comparison.differences[aspect=reasons]",
+   "severity": "minor",
+   "problem_zh": "只說利未記沒有健康理由，沒有寫出同一段落的根據：利 3:16「脂油都是耶和華的」緊接在 3:17 禁令之前；07.22-27 也以可獻火祭牲畜的脂肪界定後果。",
+   "suggestion_zh": "reasons_zh 補上「所收段落的脈絡是祭牲脂油歸耶和華（利 3:16）」。"
+  },
+  {
+   "where": "comparison.positions[hinduism] | comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只呈現歌把鹹味等列為激情者所好。同段 17.8 的 clm.gita.17.07-10.a 說清明者喜愛多汁、滋潤（snigdha，也可解作油潤）而持久可心的食物，該筆未標本概念。單看本比較，容易以為歌整體貶抑油脂。",
+   "suggestion_zh": "在 internal_variation_zh 或 notes_zh 補記 17.8（標明未收入本概念），並避免把歌概括為主張少油。"
+  },
+  {
+   "where": "conflicts[conf.consumption.sugar_salt_fat.kd06-sugar-unsick]",
+   "severity": "minor",
+   "problem_zh": "description_zh 沒有寫出 kd06.16 的疑慮是「摻粉灰的糖能否在非時（過午，vikāla）食用」。因此 yathāsukhaṁ 的許可主要回應時限與成分問題，這是判讀兩段是否相抵的關鍵。",
+   "suggestion_zh": "description_zh、conditions_zh 補上非時食用的緣起（依 pli.vin.kd06.16 段落）。"
+  },
+  {
+   "where": "conflicts[conf.consumption.sugar_salt_fat.honey-young-old]",
+   "severity": "minor",
+   "problem_zh": "同一句話對兩個年齡層分別說明，沒有任何人同時受兩邊要求，列為 contextual 衝突等於虛設衝突。",
+   "suggestion_zh": "改為 no_conflict，或刪除。"
+  },
+  {
+   "where": "conflicts[conf.consumption.sugar_salt_fat.salt-student-vs-youth-remedy]",
+   "severity": "minor",
+   "problem_zh": "梵行學生戒與《米示拿妥拉》對便秘年輕人的食療，屬不同傳統、身分與情境，只因「年輕」而並置；語料沒有顯示兩者會落在同一人身上。question_zh「年輕人可以吃鹽嗎？」也把梵行學生擴大成一般年輕人。",
+   "suggestion_zh": "改為 no_conflict（或刪除），question_zh 改寫明身分與便秘條件。"
+  },
+  {
+   "where": "conflicts[conf.consumption.sugar_salt_fat.salty-food-harm-or-remedy]",
+   "severity": "minor",
+   "problem_zh": "4.09 指陳年大鹹魚、陳年鹹乳酪與鹹肉，4.13 指煮過的鹹味食物，食物與情境都不同，標為 contextual 衝突偏強。4.10 的 מורייס（鹹魚滷汁）不宜多吃而 4.13 用作調味，才是較直接的對照，現有說明沒有點出。",
+   "suggestion_zh": "可改為 no_conflict；若保留，以 4.10 與 4.13 的 מורייס 作為對照點。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "寫「佛教與耆那教限制出家者取用油糖」。本概念只收上座部，而律典限的主要是無病時自乞，不是一般取用。",
+   "suggestion_zh": "改為「上座部律限制出家者無病時自乞酥油糖等；耆那《劫波經》限制強健出家人雨季時經常取用」。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "後果只寫注釋書的胎兒受苦，漏了律典主張中的犯戒後果（比丘 pācittiya、比丘尼 pāṭidesanīya）。",
+   "suggestion_zh": "補上律典的違犯等級。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "依據是《以斯拉上》敘事中總督亞他拉提的話；此書在不少基督教傳承中不屬正典。只寫「基督教」立場，代表性容易被高估。",
+   "suggestion_zh": "scope_zh 或 internal_variation_zh 註明典籍地位因教派而異，且這是敘事人物的當日勸勉。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "不用鹽的相同要求只列《禮記》功衰者與《摩奴》守喪者，漏了 clm.apastamba.1.02.16-28.g（梵行學生不食鹽），它與前兩者同為依身分或時期去鹽。另外，禮記是「鹽酪」、摩奴與法經是「鹼與鹽」，禁物範圍不同也未寫出。",
+   "suggestion_zh": "補入一條 overlapping，並註明身分、期間與禁物範圍的差異。"
+  }
+ ]
+}

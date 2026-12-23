@@ -1,0 +1,115 @@
+{
+ "concept": "property.restitution",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "分群涵蓋本概念全部 201 筆主張，儒家、伊斯蘭的語料限制也有寫明。主要問題：摩奴盜穀條文的適用範圍寫反；代管物被偷一案未交代出埃及記的另一讀法；漏記牲畜死失責任、猶太文本本額加五分之一與倍數償付兩組差異；身分差別只舉印度法典；第一項共同點漏掉伊斯蘭；倍數賠償與歸還後求恕兩筆衝突的界定偏強；部分只禁取或僅間接相關的主張標為 core 或 variant。查核以主張紀錄的整理文字為據，未逐一回查全部原典段落。",
+ "issues": [
+  {
+   "where": "conflicts[conf.property.restitution.theft-rate-hindu]",
+   "severity": "major",
+   "problem_zh": "description_zh 寫摩奴法典對「十甕以下穀物以外的情形」定十一倍罰款，意思反了（等於超過十甕）。clm.manu.08.319-331.b 是：盜超過十甕者受 vadha 刑，其餘情形（依梵文 śeṣe，即未超過十甕等）付十一倍罰款並償付原物。另外，十一倍是罰款，與歸還原主分開。",
+   "suggestion_zh": "改為「盜穀超過十甕者受 vadha 刑；其餘情形付十一倍罰款，並償還原主該財物」，並註明倍數屬罰款，未必交給物主。"
+  },
+  {
+   "where": "conflicts[conf.property.restitution.custodian-theft]",
+   "severity": "major",
+   "problem_zh": "clm.exodus.22.10-13.b 的主詞「看守者」是依上下文補的；該主張 known_issues 明說英譯（WEB）讀作「偷的人賠給物主」。衝突紀錄沒有提到這個讀法，而在該讀法下與摩奴、阿奎那並無衝突。conditions_zh 也要求「同樣無過失」，但出埃及記原文沒有說無過失。",
+   "suggestion_zh": "在 description_zh 與 resolution_zh 寫出兩種讀法：讀作竊賊賠償時不構成衝突；讀作看守者賠償時才需討論。並註明出埃及記條文未言過失有無。"
+  },
+  {
+   "where": "conflicts（漏列：代管牲畜死失的賠償責任）",
+   "severity": "major",
+   "problem_zh": "clm.apastamba.2.28.01-13.d（依英譯，受託牲畜死亡或遺失即須補還，未提過失）與 manu.08.229-236.c（牧人未盡力才賠）、manu.08.185-194.e、exodus.22.10-13.a/c（某些死失免賠）之間有待辨明的差異，分析沒有記錄；印度教立場與第三項共同點因此顯得比語料一致。",
+   "suggestion_zh": "新增一筆 interpretive 或 contextual 紀錄（含印度教內部差異），註明 apastamba 條文依英譯、未言過失，寄存物與牲畜標的不同。"
+  },
+  {
+   "where": "conflicts（漏列：猶太文本本額加五分之一 與 雙倍至五倍）",
+   "severity": "major",
+   "problem_zh": "猶太文本內，搶奪、欺壓、假誓等是本額加五分之一（leviticus.06.01-07.b、numbers.05.05-10.b、sefer-hamitzvot.pos194.a、neg245.c），偷竊是雙倍或四、五倍（exodus.22.01-05.a、sefer-hamitzvot.pos239.a）。這是本概念中重要的內部差異，衝突只記了出埃及記與箴言。",
+   "suggestion_zh": "新增 intra_tradition 或 contextual 紀錄，寫明適用情形不同（搶奪／受託侵占／認罪／假誓 對 被查獲的偷竊）；語料沒有注釋說明時照實寫。"
+  },
+  {
+   "where": "comparison.differences[population]",
+   "severity": "major",
+   "problem_zh": "只舉印度法典的數額隨身分而異，但所收猶太與伊斯蘭主張也有身分差別：exodus.21.28-32.c（奴僕被牛觸死賠三十舍客勒予其主人）、exodus.21.26-27.a（傷奴僕眼、牙則釋放）、quran.002.r22.g（自由人抵自由人、奴隸抵奴隸、女性抵女性）。現行寫法讀來像只有印度教如此，對各傳統不對等。",
+   "suggestion_zh": "改為「印度法典、妥拉與古蘭經的部分條文依當事人身分而異」，逐一引主張，並說明各自差在數額、受償者或抵償方式。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「拿了或扣留他人的東西應交還」的 systems 漏掉 islam；clm.riyad.002.p01.a 的條件明言涉及他人權利時「財物等須歸還」。另外 kind 標 same_norm_different_reasons，但所引的利未記、摩奴、律藏、《弟子規》主張多沒有理由，無法顯示理由不同。",
+   "suggestion_zh": "加入 islam 與 riyad.002.p01.a；kind 改為 overlapping 或 same_norm（或改引有明確理由且理由不同的主張）。manu.08.038-044.c 是國王追還失物，行為人不同，宜換成持有者歸還的主張（如 manu.11.164-178.a）。"
+  },
+  {
+   "where": "conflicts[conf.property.restitution.theft-multiple]",
+   "severity": "major",
+   "problem_zh": "description_zh 寫另一邊「歸還本額即足」，漏了 aquinas q062.a03.a 的限定：僅就恢復財物平等、法官判決前。阿奎那 q061.a04.b 本身也主張掠奪須受數倍處罰。sefer-hamitzvot.pos239.a 講的是法庭科罰，與判決前的自行歸還並不對立。真正的分歧只在舊司法誡命今日是否仍有約束力（a03.c），且兩邊對象不同，status 標 settled 偏強。",
+   "suggestion_zh": "question_zh 改為「舊律法的倍數償付今日是否仍有約束力」；description_zh 補上判決前的限定與阿奎那亦容許倍數處罰；status 改 provisional。"
+  },
+  {
+   "where": "conflicts[conf.property.restitution.apology-anonymous]",
+   "severity": "major",
+   "problem_zh": "clm.aquinas-st.2-2.q062.a06.e 只說可經聽告解的司鐸歸還財物，沒有說不必求恕；resolution_zh 自己也承認此點。把對方沒有談到的事列為衝突，與分析規範不符。for_person_zh 說「代價是揭露自己」是由此推出的。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 可留 interpretive），寫明一邊處理財物如何交付、一邊處理求恕，阿奎那此筆未涉求恕。"
+  },
+  {
+   "where": "clusters[clu.property.restitution.01]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.kkh.pj02.p01.a 是盜取成立波羅夷的條文，內容沒有要求歸還或賠償，卻列為「歸還」群的 core；sefer-hamitzvot.neg245.a（禁止強奪）同樣只是禁取，也列 core。",
+   "suggestion_zh": "兩筆改為 peripheral，note_zh 註明「禁取條文，未言歸還」；上座部的歸還要求以 pj02.p02.a、p03.a 代表。"
+  },
+  {
+   "where": "clusters[clu.property.restitution.16]、clu.02、clu.17、clu.21",
+   "severity": "minor",
+   "problem_zh": "內容只部分相關者仍標 variant：manu.09.279-291.a（破壞水塘處死，與追還失物無關）、apastamba.2.26.01-12.b（稱許為追財而死）、sefer-hamitzvot.neg146.a/b 與 neg149.b（禁食聖物，無加付或歸還）、sefer-hamitzvot.pos138.a（禧年歸地，非不義取得）、ezekiel.33.12-20.b（未提歸還）。整份分群沒有使用 peripheral。",
+   "suggestion_zh": "上述改標 peripheral；manu.09.279-291.a 移出官方追贓群（可併入 09.279-291.f 所在的損害群並註明是刑罰）。"
+  },
+  {
+   "where": "clusters[clu.property.restitution.09]",
+   "severity": "minor",
+   "problem_zh": "群的要求混合金錢補償、同等抵償（qiṣāṣ）與死刑（leviticus.24.10-23.d），後兩者是刑罰或抵償，與賠償不同規範；quran.002.r22.g 標 core。",
+   "suggestion_zh": "死刑與抵償分出另群，或改標 peripheral，並在群名區分「金錢補償」與「以身抵償」。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「保管人無過失的損失可免賠」沒有附限制：所引 exodus.22.10-13.c 只涉野獸撕裂，同段 .b（依一種讀法）在被偷時要看守者賠；印度文本 apastamba.2.28.01-13.d 未言過失即要補還。",
+   "suggestion_zh": "補上「在部分情形」，並指向 custodian-theft 與新增的牲畜死失紀錄。"
+  },
+  {
+   "where": "conflicts[conf.property.restitution.theft-rate-judaism]",
+   "severity": "minor",
+   "problem_zh": "clm.proverbs.06.27-35.b 的 known_issues 明說是讓步式比較中預設的責任，不是成文法數額。列為 intra_tradition 的倍數衝突偏強。",
+   "suggestion_zh": "type 改為 no_conflict，alternative_types 保留 intra_tradition，保留文體說明。"
+  },
+  {
+   "where": "conflicts[conf.property.restitution.borrowed-loss]",
+   "severity": "minor",
+   "problem_zh": "衝突是否存在取決於 gautama.12.40-52.b 的「無可指責者」指誰（可能承接前文指繼承人或兒子），屬讀法問題；現標 contextual，alternative_types 還列 logical，但兩邊對象本不相同。",
+   "suggestion_zh": "type 改為 interpretive，移除 logical，並寫出「指繼承人」的讀法下不衝突。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "「偷、奪、損害、傷人與聖物侵用各有定額賠償」不準確：傷人依痛苦程度科罰（pos236.a），多數損害依實物價值賠償，並非定額。",
+   "suggestion_zh": "改為「各有賠償規定（原物或價值、加五分之一、倍數、依傷害程度）」。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 的「秩序的維持」沒有指出任何主張理由支持；position_zh 的「無過失的寄存損失免賠」未提牧人、牲畜條文的不同寫法。",
+   "suggestion_zh": "刪去「秩序的維持」或附主張；internal_variation_zh 補 apastamba.2.28.01-13.d 與 manu.08.229-236.c 的差別。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "「戰勝後歸還土地與人獲稱述」語氣偏強：liji.04.024.d 是大宰嚭對吳王的反問式勸說，known_issues 說原文沒有直說矜赦是好事，也沒說吳王照做。",
+   "suggestion_zh": "改為「一段外交應對以反問勸君王歸還土地與俘虜」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項：倍數給付有些是罰款或刑罰（manu.08.319-331.b、manu.08.285-294.d、aquinas q061.a04.b），不能一律視為給受害者的賠償；基督教立場主要依阿奎那與特利騰、韋斯敏斯特要理，不能代表各宗派。",
+   "suggestion_zh": "加入這兩句。"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "concept": "monastic.nuns",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "293 筆主張都已歸群，衝突引文大致可對應。主要問題：總結與上座部立場淡化了程序權與言路的單向規定；上座部與四分律的相同與差異列得不完整（禮敬、侍食等）；漏記注釋「搧扇侍奉」與侍食禁令的張力；耆那與上座部的衝突是拼湊的。其餘是分群混雜、備註用內部序號、衝突類型與 cannot_claim 的修正。共 major 5、minor 13。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh；comparison.positions[theravada].position_zh",
+   "severity": "major",
+   "problem_zh": "總結與上座部立場把內容寫成「比丘尼依於比丘僧並禮敬／比丘受限制並承擔教誡」的對舉，沒有寫出語料中數量多、也最能區分雙方權限的不對稱規定：比丘尼不得對比丘停布薩、停自恣、舉罪、提醒過犯等，比丘對比丘尼則許（clm.pli.vin.kd20.20.a–n、kd20.uddana.i），以及言路單向（clm.pli.vin.kd20.01.p02.e、clm.pli.an8.51.p02.f）。目前只在 differences 以「程序權單向」一語帶過。讀者會以為雙方義務大致相對。positions 的代表主張也沒有任何 kd20.20。",
+   "suggestion_zh": "在 summary_zh 與 position_zh 明寫程序權與言路的單向規定（並附注釋把言路之禁讀為教誡訓誨），claims 加入 clm.pli.vin.kd20.20.k、clm.pli.vin.kd20.20.l。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏記注釋與律條在比丘尼侍奉比丘上的張力：clm.pli-att.an8.51.p02.a 把設座、搧扇列為比丘尼禮敬比丘的合宜服務；clm.pli.vin.bi.pc06.origin.a、clm.pli-att.kkh.bi.pc06.a、clm.sifen-bhiksuni.pc075.a 則禁止比丘尼持水或扇在比丘身旁侍立（四分律限比丘無病時）。",
+   "suggestion_zh": "增列一筆衝突（contextual 或 intra_tradition），寫明禁令限比丘進食、伸手可及（四分律：無病比丘）之時，其他時候的服務不在此限。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "上座部與四分律的相同規範列得很不完整。最明顯的比丘尼敬比丘（clm.sifen-bhiksuni.pc175.a 對 clm.pli.vin.kd20.01.p01.c）完全沒有列；不得辱罵比丘（pc145.a）、問義先請許（pc172.a）、入比丘住處先告知（pc144.a）、不得隨順被舉比丘（pj08.a）、教誡須受僧差且不得至日暮（bhiksu.pc021.a、pc022.a）、比丘不受尼指示分食與勸化食（pd02.a、pc029.a）也都有對應而未列。summary_zh 只提衣食、獨處、同行、教誡。",
+   "suggestion_zh": "按主題補列 agreements（禮敬、言語、入寺、隨順被舉者、教誡資格與時間、飲食），各附雙方主張 id。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏了語料中看得到的實質差異：(1) clm.sifen-bhiksuni.pc175.a 的迎敬規定帶「除因緣」例外、判波逸提，八敬法的禮敬（clm.pli.an8.51.p01.d、kd20.01.p01.c）寫終身不得違越、未載例外；(2) 侍食禁令上，clm.sifen-bhiksuni.pc075.a 限比丘無病時，clm.pli.vin.bi.pc06.origin.a 限進食時、未以無病為限。目前只有 scope 與耆那例外兩項。",
+   "suggestion_zh": "增列 exceptions／scope 差異兩項，並註明四分律「因緣」內容本段未列明。"
+  },
+  {
+   "where": "conflicts[conf.monastic.nuns.jain-standing-vs-theravada-approach]",
+   "severity": "major",
+   "problem_zh": "這是拼出來的衝突：耆那教條文只管雨安居暫停處僧尼同站，上座部條文是比丘尼向比丘請教誡的程序，分屬不同傳統的僧團，紀錄自己也寫「沒有人同時受兩套僧律約束」。問句「比丘不多人時面對面」語意也不清。另外證據 a 只引「During the Paggusan, &c. (see § 32, down to) tree.」，這句沒有任何禁止內容。",
+   "suggestion_zh": "刪除此筆（差異已可寫在 comparison.differences），或改為 no_conflict；證據改引 kalpa-samacari.13 中「It is not allowed that there at the same place should stand together one monk and one nun…」一句。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "陳述寫「受戒、請教誡、自恣須涉及比丘僧」，所附六筆主張沒有任何一筆關於受戒。",
+   "suggestion_zh": "加入 clm.pli.an8.51.p02.d（或 clm.pli.vin.kd20.17.p03.a）與 clm.sifen-bhiksuni.pc139.a。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "以「耆那有第五人或公開可見例外、上座部以一對一隱蔽處界定」作對比，但上座部屏處坐戒也明列例外：有一位有見識的第二人在場不犯、站著不犯等（clm.pli.vin.bu.pc30.rule.a 的 exceptions）。兩邊其實都有第三者在場的例外。",
+   "suggestion_zh": "改寫為兩邊都以第三者在場解除，但所需人數與身分、公開可見的條件不同。"
+  },
+  {
+   "where": "clusters[clu.monastic.nuns.01]",
+   "severity": "minor",
+   "problem_zh": "群的規範是比丘承接並轉達教誡請求，卻收了內容不同的主張：clm.pli-att.an4.129.c（阿難問比丘尼是否持八敬法，與比丘承擔教誡無關）、clm.pli.vin.bu.pc21.origin.c 與 rule.b（呵責以畜生論度日，是教誡內容的要求）、clm.pli.an1.219-234.f（稱讚難陀迦）。",
+   "suggestion_zh": "an4.129.c 移到八敬法受持一群（clu.10）；教誡內容與程序另立群或歸 clu.02。"
+  },
+  {
+   "where": "clusters[clu.monastic.nuns.04]",
+   "severity": "minor",
+   "problem_zh": "一群併了時間限制、地點限制、語量限制、不得毀謗教誡者動機（clm.sifen-bhiksu.pc023.a）、允許探病往尼住處（clm.pli-att.mn124.p02.b，是許可）和薄拘羅從不說法（clm.pli.mn124.d），norm 只寫得出前三項之二加毀謗。標籤的「不教誡」也不是一項規範。",
+   "suggestion_zh": "拆為「教誡的時、地、量限制」與「不得指教誡者為飲食而教」；薄拘羅與探病另列或標明 peripheral 的理由。"
+  },
+  {
+   "where": "clusters[clu.monastic.nuns.10]",
+   "severity": "minor",
+   "problem_zh": "八敬法受持、比丘尼共與不共學處、僧事以近行界為準（clm.pli-att.kkh.np03.p01.f）、性別轉變後改入另一眾（clm.pli.vin.bu.pj01.cases-p01.d、e）是不同規範，併在同一群。",
+   "suggestion_zh": "性別轉變的歸屬另立一群；np03.p01.f 移出或標明只部分相關。"
+  },
+  {
+   "where": "clusters[04、05、08、10、18、24].note_zh",
+   "severity": "minor",
+   "problem_zh": "備註用內部序號指稱主張（如「82 是探病…」「244、245、252」「16」「80、90、215」「155、156」「25」「76」「201」），讀者無法對應到任何主張。",
+   "suggestion_zh": "改用主張 id 或直接描述內容。"
+  },
+  {
+   "where": "clusters[clu.monastic.nuns.18]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.kkh.pc52.a 的說明與備註寫成「對任何受具足戒者的搔癢戲弄」，但該主張明說比丘對比丘尼按未受具者處理，判突吉羅而非波逸提。",
+   "suggestion_zh": "成員備註改為「比丘對比丘尼以逗笑觸身，依注釋判突吉羅」。"
+  },
+  {
+   "where": "clusters[clu.monastic.nuns.24]",
+   "severity": "minor",
+   "problem_zh": "群是「比丘尼不得隨順被舉比丘」，clm.pli.vin.kd14.14.p01.a 是譴責比丘闡陀介入比丘尼一方與比丘爭論，規範對象與行為都不同。",
+   "suggestion_zh": "移出另列（比丘不得黨附尼眾與僧爭）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.nuns.duty-to-teach-vs-bakkula]",
+   "severity": "minor",
+   "problem_zh": "「少事行持」「少事的志向」在 clm.pli.mn124.d 中沒有，屬整理者補入的理由。side a 的引文只是敘述長老輪流教誡，沒有引到佛陀的命令。clm.pli.mn146.p01.a 的已知問題也指出那是對難陀迦個人的命令；kd20.09.p02.d 是承接（轉達）請求，不等於本人教誡。",
+   "suggestion_zh": "刪去「少事」；引文改用「“ovada, nandaka, bhikkhuniyo;」；description_zh 區分承接請求與親自教誡。"
+  },
+  {
+   "where": "conflicts[conf.monastic.nuns.invite-food-vs-pd01]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.kd20.13.e 沒有限定地點或親屬關係，所以「地點與親屬關係不同」不能完全分開兩者：在俗家區域仍可能重疊（比丘尼依此邀請，非親里比丘親手受食則犯）。標題「不得受尼食」把有條件的悔過條寫成一概禁止。上座部邀食條與四分律配成跨傳統一組也沒有必要。",
+   "suggestion_zh": "標題改為「不得在村中親手受非親里尼食」；resolution_zh 寫明重疊情形下比丘可不受；status 改 provisional。"
+  },
+  {
+   "where": "conflicts[monk-conducts-nun-acts、group-size-for-exhortation].type",
+   "severity": "minor",
+   "problem_zh": "兩筆都是同一對象、同一條件下同一犍度內的先許後改，不是「適用不同對象、時間或前提」的 contextual。",
+   "suggestion_zh": "改為 intra_tradition（或 no_conflict 並說明先後修訂）。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.kd20.06.l 禁比丘為比丘尼作羯磨，clm.pli.vin.kd20.17.p03.b 又由比丘僧為比丘尼授具足戒（白與三次宣告）；表面相反，可併記。",
+   "suggestion_zh": "在 monk-conducts-nun-acts 中說明授具足戒屬二部受戒的例外範圍。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項容易被誤推的話：四分律部分只收戒本，未收八敬法的犍度文本，不能說四分律沒有八敬法或其禮敬規定較寬；條文未附理由是戒本體裁所限，不能說漢傳沒有理由。也不能從這些條文推出今日各僧團的實際做法。",
+   "suggestion_zh": "補入上述三句。"
+  }
+ ]
+}

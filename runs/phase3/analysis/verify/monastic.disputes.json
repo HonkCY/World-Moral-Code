@@ -1,0 +1,20 @@
+{
+ "concept": "monastic.disputes",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "397 筆主張全部入群、無重複，整體立場與語料大致相符。主要問題：(1) 憶念毘尼衝突漏掉律藏犍度本身已寫明的「無根指控」條件；(2) 第三條共識寫「三個傳統」但只列兩個傳統、沒有漢傳主張；(3) 有數則「衝突」其實是規則與其除外或互補，不是衝突；(4) 群 15、14、22 把方向或類型不同的規範併在一起；(5) 耆那教相關材料有掛在別的概念下者，cannot_claim 未提醒。",
+ "issues": [
+  {"where": "conflicts[conf.monastic.disputes.sativinaya-scope]", "severity": "major", "problem_zh": "描述成「中部 104 經對注釋」，並說注釋才有限定、經文沒寫。但律藏犍度本身 clm.pli.vin.kd14.14.p09.f（primary_text）已寫明：對遭無根的戒行敗壞指控且憶念具足者給予憶念毘尼；kd14.04.p03.e 的授予對象也是憶念圓滿者。分歧其實在原典層的經（MN104：被控重罪、自稱不記得即給）與律之間。for_person「依哪一層文本」因此會誤導。", "suggestion_zh": "把 kd14.14.p09.f（及 kd14.04.p03.e）列入 claims 與證據。改寫為：MN104 未列無根指控的條件；律藏犍度列出「無根指控、憶念具足」；注釋另明說「漏盡」。resolution 與 for_person 一併改寫。"},
+  {"where": "comparison.agreements[2]", "severity": "major", "problem_zh": "statement 寫「三個傳統的所收文本都不贊成出家人爭吵」，但 systems 只有 theravada、jainism，claims 中沒有任何漢傳主張，敘述沒有證據支撐。另外上座部明確區分善心諍論（kd14.14.p03.a），此處未提。", "suggestion_zh": "補上 east-asian-mahayana 與漢傳主張（如 clm.sifen-bhiksuni.pc146.a、clm.fanwang.minor25.a），或把「三個傳統」改成兩個。註明上座部所不贊成的是瞋恚爭鬥，不是一切依法的爭論。"},
+  {"where": "clusters[clu.monastic.disputes.15]", "severity": "major", "problem_zh": "群的規範是「不應爭吵、應和合」，卻併入 clm.uttaradhyayana.29.p03.p（捨離群伴以避免爭端，即獨處，方向不是和合；其 population 標為 adherents）。這條也使 positions[jainism] 的 praise 立場與「耆那教出家眾」的範圍說法不精確。", "suggestion_zh": "把 29.p03.p 獨立成群或另註「以離群避爭」，positions[jainism] 的 scope 註明此條對象依語境推定。"},
+  {"where": "clusters[clu.monastic.disputes.14]", "severity": "minor", "problem_zh": "標為正向的「比丘協助尼眾與羯磨交付」，但 clm.pli.vin.kd14.14.p01.a 是譴責闡陀介入比丘尼一方、與比丘爭論，方向相反，屬另一規範。", "suggestion_zh": "移出，另立「不得偏助一方介入諍事」或併入相近的負向群。"},
+  {"where": "clusters[clu.monastic.disputes.22]", "severity": "minor", "problem_zh": "正向的「使僧團和合；界定」群內含 clm.pli.an10.41.a、an10.42.a、an10.43.a（顛倒宣說引起僧團諍論），內容是諍事的成因，不是和合規範。", "suggestion_zh": "移到破僧群（20）或另立「諍事成因：顛倒宣說」。"},
+  {"where": "clusters[clu.monastic.disputes.13 / 23 / 29]", "severity": "minor", "problem_zh": "群 13 把「受請應協助平息」的義務與佛陀即時息諍的敘事、為利益報告爭端、長老十法等併在一起；群 23（不得指僧偏私）含 sifen-bhiksuni.ss15.a（不得勸人抗拒別住）與見聞者應勸止的義務；群 29（對滋諍者施懲戒羯磨）含不得擅自解舉（vin.bi.ss04.origin.a）。同群內規範類型不同。", "suggestion_zh": "拆出敘事與不同義務，或在 note_zh 說明哪些只是相關紀錄。"},
+  {"where": "conflicts[majority-vote-limits / covering-grass-vs-individual]", "severity": "minor", "problem_zh": "這兩項是一般規則與其明文的除外或適用條件（多數決的不如法取籌；草覆地明文除外重罪與涉在家人之罪，覓罪相是另一類情形），兩邊並無相反主張，標為 contextual 衝突會膨脹衝突數。另外多數決的 side a 引文只是爭吵的緣起，不含「允許以多數決平息」的句子。", "suggestion_zh": "改標 no_conflict 或自衝突清單移除，改在群註記說明適用限制；side a 引文改用 “Anujānāmi, bhikkhave, evarūpaṁ adhikaraṇaṁ yebhuyyasikāya vūpasametuṁ”。"},
+  {"where": "conflicts[conf.monastic.disputes.admit-without-guilt-vs-acknowledgment]", "severity": "minor", "problem_zh": "因信他而說罪（kd10.01.p02.d）仍是當事人自己承認，與「未自認不得斷其罪」（an2.280-309.l，注釋）並不相反；resolution 自己也這樣說。標為 contextual 且 contested，偏向虛構衝突。", "suggestion_zh": "改為 no_conflict，或標明這是「自認的誠實性」的詮釋問題（type 用 interpretive），不要寫成兩條規則相牴。"},
+  {"where": "comparison.agreements[0]", "severity": "minor", "problem_zh": "標為 same_norm，但漢傳四分律主張只是「應與某毘尼時當與某毘尼」，沒有各法的適用條件或程序；能確認相同的只是名目清單。", "suggestion_zh": "kind 改為 overlapping，statement 註明僅名目對應，程序內容是否相同依所收語料無法判定；並加入 cannot_claim。"},
+  {"where": "comparison.summary_zh / differences[form] / positions[jainism]", "severity": "minor", "problem_zh": "「耆那教以當事人直接和解為主」只依據一筆雨安居規定（kalpa-samacari.24.a），其餘三筆是不爭吵或離群，「為主」過度概括。", "suggestion_zh": "改為「所收唯一一條處理程序是雨安居中的彼此求恕」。"},
+  {"where": "cannot_claim / comparison.agreements", "severity": "minor", "problem_zh": "漏提掛在其他概念下的直接相關主張：clm.sutrakritanga.1.13.e（重燃已平息爭端者有惡業，與上座部、漢傳不得翻案相呼應）、1.13.f、sutrakritanga.2.01.p06.h（戒除爭吵）；漢傳 clm.fanwang.major09.a（拒受懺謝為菩薩波羅夷，對象為佛子、菩薩）。讀者可能以為耆那教沒有不翻案的說法、漢傳沒有求和受懺的內容。", "suggestion_zh": "在 cannot_claim 或 notes_zh 加上這些主張 id（或回頭補概念標記後納入比較），並註明「不能說只有佛教傳統反對重啟已平息的爭端」。"},
+  {"where": "positions[east-asian-mahayana]", "severity": "minor", "problem_zh": "position 只提滅諍法、翻案、破僧與主事者和諍，漏掉語料中的爭執行為規範與協助義務（sifen-bhiksuni.pc061.a 不得傳話、pc089.a、pc146.a 不得因諍罵眾、pc111.a 受請應助滅諍、ss12／ss17 不得指僧偏私）。", "suggestion_zh": "position_zh 與 claims 補上這幾類。"},
+  {"where": "notes_zh", "severity": "minor", "problem_zh": "「102、186（團食）對本概念僅部分相關」的編號讀者無法對應任何主張 id。", "suggestion_zh": "改寫為 clm.pli.sn16.11.p01.a、clm.pli-att.sn16.11.p01.a。"}
+ ]
+}

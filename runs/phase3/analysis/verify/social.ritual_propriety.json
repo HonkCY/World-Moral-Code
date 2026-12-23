@@ -1,0 +1,115 @@
+{
+ "concept": "social.ritual_propriety",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。整體措辭中性，儒道主要分歧的方向大致有主張支持。需要優先修正的是：邦交共同點引錯主張；重實情與因時變禮兩項共同點蓋掉差異，前者還把《莊子》本文稱為注解；墨家對繁禮久喪的批評未交代；《莊子》〈繕性〉「徧／偏」異讀未揭露，影響兩個衝突；數個分群併入了不同的規範。另有幾個衝突偏弱。查核範圍：讀過分析全文與非儒家主張清單，只抽查部分主張的完整紀錄，儒家 796 筆及其分群歸屬未逐筆核對。",
+ "issues": [
+  {
+   "where": "comparison.agreements[2]（邦交不可無禮）",
+   "severity": "major",
+   "problem_zh": "儒家一方引用的 clm.liji.26.003.b 是「安上治民，莫善於禮」，講在上者安定與治理人民，沒有提到與諸侯交往，不能支持「君主交往諸侯不可無禮」。",
+   "suggestion_zh": "改引語料中確實講諸侯聘覲或往來之禮的主張，例如 clm.liji.26.005.d（不宜廢聘覲之禮），核對原文後再寫；或改寫共同點的內容。"
+  },
+  {
+   "where": "comparison.agreements[0]（重實情）",
+   "severity": "major",
+   "problem_zh": "陳述寫「儒家、道家注解與《韓非子》」，但道家引用的 clm.zhuangzi.31.04.e 是《莊子》本文，不是注解。另外三方強度不同：clm.analects.03.04.a 是奢儉之間的取捨；《韓非子》20.07.a 說「禮繁者，實心衰也」；《莊子》31.04 只就處喪說有哀則不問其禮。合寫成「禮應以真情實質為本」蓋掉了儒家保留並充實儀節、道家與韓非段落把禮文置於次要的差別。",
+   "suggestion_zh": "改為「《莊子》〈漁父〉」；陳述收窄為「都有重實情勝過繁文的說法」，並寫明對儀節本身的去留態度不同。"
+  },
+  {
+   "where": "comparison.agreements[1]（禮隨時代改變）",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.14.04.a 是寓言中師金批評孔子想把周禮行於魯，本身就是針對儒家做法的批評；clm.liji.10.003.a「時為大」是在禮的框架內排列時、順、體、宜、稱的輕重，所舉例子是禪讓與征伐。列為單純的共同點，遮住了兩者的實際分歧（能否沿用周禮）。known_issues 也指出「不宜照搬」是依語境讀出的。",
+   "suggestion_zh": "保留「都有因時的說法」時，加註道家此段同時批評照搬周禮的儒者；或改列為 differences，並註明引文的對象與語境。"
+  },
+  {
+   "where": "comparison.positions[mohism]；cannot_claim",
+   "severity": "major",
+   "problem_zh": "比較中墨家只有一筆 praise（起居有節度）。語料在其他概念下有多筆對繁飾禮樂、久喪厚葬的批評，例如 clm.mozi.39.04.a、clm.mozi.48.08.a、clm.mozi.21.03.b、clm.mozi.25.02.b、clm.mozi.25.09.a。讀者會以為墨家在語料中只肯定禮節，也漏掉儒墨之間的重要分歧。",
+   "suggestion_zh": "在墨家 position 或 cannot_claim 註明：本概念只收一筆，但語料在 death.mourning、death.funeral 及禮樂相關條目另有批評繁禮久喪的主張（列出 id）；可考慮增列儒墨衝突或交叉指向喪葬概念的分析。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.li-as-order-or-disorder]；conflicts[conf.social.ritual_propriety.daojia-internal-li]",
+   "severity": "major",
+   "problem_zh": "兩個衝突都用 clm.zhuangzi.16.01.h「禮樂徧行，則天下亂矣」作為反對推行禮的一方，但沒有交代該主張的已知問題：「徧」可通「偏」（Legge 譯為片面、不完善地推行），郭象注（clm.zhuangzi.16.01.p）作以一方禮樂強加天下解。依「偏」讀，此句不是反對禮的普遍推行，內部衝突大致不成立。description 直接寫「禮樂遍行則天下亂」，只取一種讀法。",
+   "suggestion_zh": "在 description 與 resolution 寫出「徧／偏」兩讀；li-as-order 的 b 方以 clm.daodejing.38.e 為主、16.01.h 註為讀法未定；daojia-internal 明寫衝突是否存在取決於讀法。"
+  },
+  {
+   "where": "clusters[clu.social.ritual_propriety.01]",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.11.08.g 列為 core。原文「節而不可不積者，禮也」出於〈在宥〉列舉各項不可不為之事的段落，不是「日常言行都以禮為準則、不可離禮」。併入後像是道家持有與「非禮勿動」相同的規範。",
+   "suggestion_zh": "移到 cluster 07 或 18，或至少標 variant 並加註。"
+  },
+  {
+   "where": "clusters[clu.social.ritual_propriety.09]",
+   "severity": "major",
+   "problem_zh": "clm.daodejing.54.o（河上公）說修道於國，仁義禮樂自興；禮樂是修道的結果，不是治者的施政根本。列為「以禮治國教民」的 core，與原意方向不符。",
+   "suggestion_zh": "移出本群，改入 18（界說／功用）或另標 variant 並註明「以道為本、禮樂自興」。"
+  },
+  {
+   "where": "clusters[clu.social.ritual_propriety.04]",
+   "severity": "major",
+   "problem_zh": "clm.vidura.39.031-038.j「良好行止能消除不祥」沒有講以禮節制恭敬、勇、直或情感，也沒有中度的意思，卻列為 core。",
+   "suggestion_zh": "移到 cluster 22 或另立「行止端正的果效」，不要併入節制中度。"
+  },
+  {
+   "where": "clusters[clu.social.ritual_propriety.05]；comparison.positions[theravada]；differences[form]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.dn31.p01.l 是把禮敬六方改釋為對六類人的關係，沒有講「禮以敬、仁、忠信為本、儀文居次」。position 寫「取代原有的方位禮拜」也過強：known_issues 指出經文沒有說舊做法是錯的或應停止。",
+   "suggestion_zh": "從 cluster 05 移出或加註為改釋儀式對象；「取代」改為「在聖律中另作解釋」。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.reciprocity-demanded]",
+   "severity": "minor",
+   "problem_zh": "resolution 把「禮尚往來」整句讀成只要求自己回報，但前半「往而不來，非禮也」也評斷對方不回應；另一方面《韓非子》20.07.b 批評的是因此責怨生爭。兩者是「可否評斷」與「是否責求」的差別，未必構成衝突。也沒有提到同傳統的 clm.hanfeizi.20.05.b（為己行禮，不因無應而衰）。",
+   "suggestion_zh": "resolution 補上前半句的處理並引 20.05.b；若認定可並行，考慮改列 differences。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.mourning-rule-or-grief]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.03.035.b 的語境是曾子自述七日不飲水漿，子思以三日為先王制禮的分寸，重點在限制過度哀毀，不是主張儀節優先於哀情。clm.zhuangzi.31.04.e 的 known_issues 也說它沒有勸人不守禮。兩段並不直接相對。",
+   "suggestion_zh": "description 寫明 a 方是為哀毀設上限；或改用儒家明確要求依制服喪、而道家段落明確輕儀節的配對，並降低衝突強度的表述。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.summoned-by-ruler]",
+   "severity": "minor",
+   "problem_zh": "clm.mencius.5B.07.p01.c 本身的例外已寫明：有官職、君以其官召之就前往，與 clm.xunzi.27.003.a 一致。兩者是適用身分不同，沒有實際的衝突。",
+   "suggestion_zh": "移到 differences（population），或在 resolution 引該例外並註明兩方一致。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.always-li-or-exemption]",
+   "severity": "minor",
+   "problem_zh": "「禮樂不可斯須去身」講修身上不可片刻離開禮樂，「老者不以筋力為禮」是體力儀節的寬免，對象與內容都不同，屬於虛構出的張力，卻標為 settled。",
+   "suggestion_zh": "刪除，寬免在 cluster 06 與 position 的 scope 中說明即可。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.li-as-order-or-disorder] type",
+   "severity": "minor",
+   "problem_zh": "主型標為 logical，但 resolution 自己說依讀法分歧會縮小；道家一方對「禮」所指（外加禮文或一切禮）未定。",
+   "suggestion_zh": "主型改 interpretive 或 contested，logical 列為候選。"
+  },
+  {
+   "where": "conflicts[conf.social.ritual_propriety.li-and-commoners]",
+   "severity": "minor",
+   "problem_zh": "resolution 說可讀為不要求庶人備具貴族儀節，並稱是整理者的分析；clm.liji.01.040.r 的 known_issues 已記鄭注理由「爲其遽於事，且不能備物」，支持此讀法卻沒有引。提到《荀子》也未附主張 id。",
+   "suggestion_zh": "引鄭注，並附 clm.xunzi.10.03.e。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "「能否沿用周禮／古禮」的跨傳統分歧沒有列為衝突：儒家守成禮的主張（如 clm.liji.26.005.a）與 clm.zhuangzi.14.04.a 對照，比現有僅限儒家內部的 keep-old-or-adapt（26.005.a 對「時為大」，後者語境是禪讓征伐，未涉廢舊禮）更直接。",
+   "suggestion_zh": "增列或改寫該衝突，註明道家段落出自寓言、規範義是依語境讀出。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "position 只說〈解老〉以禮為情的外在表現並輕繁文，漏掉同篇 clm.hanfeizi.20.05.b 對君子持續行禮的肯定，以及 clm.hanfeizi.20.06.a 依道、德、仁、義、禮的次序把禮排在最後（與 clm.daodejing.38.e 相承）。",
+   "suggestion_zh": "internal_variation 補上這兩點。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項限制：道家批評禮的條目有相當部分出自王弼、河上公、郭象等注解，不能全當作本文立場；印度法典所收條目是家主的行為誓規，是否等於本概念的「禮」未定（現有一句只說不可視為同一，未說明其份量不能用來推論印度傳統如何看待禮）。上座部對戒禁取的批評收在其他概念，也不能因本概念只有一筆就認為沒有相關立場。",
+   "suggestion_zh": "增列上述各項。"
+  }
+ ]
+}

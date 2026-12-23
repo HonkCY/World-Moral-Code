@@ -1,0 +1,91 @@
+{
+ "concept": "meta.universality",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "146 筆主張全部已分群，整體立場大致忠於主張，措詞中性。主要問題：兩條共識寫得不準（親近者優先由「應」弱化為「可」；愛仇敵一條把禪修作意與行為要求當成同一規範）；墨儒衝突標 logical 與其自身說明不符；莊子批兼愛的對象是孔子之說，立場段落未寫明；阿奎那急需衝突的證據與調和讀法有誤；cannot_claim 缺墨家厚薄與上座部行動平等兩條。",
+ "issues": [
+  {
+   "where": "comparison.agreements[1]（可先照顧至親）",
+   "severity": "major",
+   "problem_zh": "敘述寫「可先照顧至親或親近者」，把規範強度寫弱了。所引主張都是應然：clm.chuanxilu.3.276.d「寧救至親…道理合該如此」，clm.aquinas-st.2-2.q031.a03.a、q032.a09.a 用「應」。兩邊條件也不同：陽明是一簞食、一豆羹的生死取捨；阿奎那是「其他條件相同」的一般施惠，並明言極端匱乏的陌生人可先於沒有同樣急需的父親（q031.a03.a 例外）。敘述未提此例外。",
+   "suggestion_zh": "改為「不能兼顧（陽明：生死之間）或其他條件相同（阿奎那）時，應先照顧至親或親近者；阿奎那另許更迫切的需要改變次序」。"
+  },
+  {
+   "where": "comparison.agreements[2]（敵對者也在愛或慈心範圍內）",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但要求內容並不相同：路加要求愛仇敵並行善（含對外行為），阿奎那要求內心普遍之愛與心中預備；《彌蘭王問》是修行者修慈時平等作意（願其無怨、安樂），對象限修行者，未要求對敵人的行為。敘述蓋過了這個差別。",
+   "suggestion_zh": "kind 改為 overlapping，敘述註明「上座部所引為修行者的心之修習；基督教所引含對一般信徒的行為要求」。"
+  },
+  {
+   "where": "conflicts[conf.meta.universality.mohism-confucianism]",
+   "severity": "major",
+   "problem_zh": "type 標為 logical，但 resolution_zh 自己說分歧取決於把「若」讀作「同樣關懷、不虧害」還是分量相等，又可依《墨子》「倫列」承認厚薄；依指南這是讀法依賴的衝突。同一分析中結構相同的 aquinas-mohism 標為 interpretive，兩者不一致。另外 conditions_zh 說「雙方都對一般人說話」，但所引 clm.mozi.16.04.b 的適用對象是「為高士於天下者」（scholars），且是所設兼士的話，語料 known_issues 明言不直接推為普遍命令。",
+   "suggestion_zh": "type 改 interpretive（alternative_types 列 logical）；conditions_zh 改為分別說明 16.04.b 的對象與說話方式。"
+  },
+  {
+   "where": "comparison.positions[daojia] | clusters[clu.meta.universality.14]",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.13.06.a 是寓言中老聃批評「孔子所說的兼愛」迂遠，不是批評墨家。position 寫「另有對兼愛迂遠的批評」、internal_variation 寫「《莊子》本文所收老聃語批評兼愛迂遠」，在以墨家兼愛為主軸的比較中會讀成道家批墨。clu.14 的標籤「批評無差等的兼愛」與 norm「不應把至親與路人一樣看待」也不涵蓋此條：它的理由是迂遠，沒有談差等（僅在 member note 註明）。",
+   "suggestion_zh": "position 兩處都寫明「批評（寓言中）孔子所說的兼愛」；把此條移出 clu.14（自成一群或移入 clu.10 並註明）。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "「仁應廣而不偏」的兩筆都是注文：clm.daodejing.38.j 為王弼注，clm.zhuangzi.11.08.r 為郭象注；position_zh 寫成道家立場。王弼一筆的 known_issues 並指出該段不是單純讚揚上仁（上仁在其次第中低於上德）。clu.10 的 note 有提注解層，position 沒有清楚區分。",
+   "suggestion_zh": "position_zh 寫「王弼、郭象注主張…」；scope_zh 註明王弼句是對「上仁」的描述。"
+  },
+  {
+   "where": "conflicts[conf.meta.universality.christianity-neighbor-priority-need]",
+   "severity": "major",
+   "problem_zh": "兩處問題。(1) 證據沒有呈現衝突：side b 引的是「應對最親近者最多施惠」，與 side a 同向；造成張力的是 q031.a03 的例外句（極端匱乏的陌生人先於父親）。(2) resolution_zh 把 q026.a13.d 讀作「同類、同等困苦之下」，但原文明說「no matter what be the nature of their distress」（不論困苦性質），「同類」與引文相反。",
+   "suggestion_zh": "side b 改引「one ought, for instance, to succor a stranger, in extreme necessity, rather than one's own father, if he is not in such urgent need.」；resolution 改為「若 a13.d 只比較困苦程度相當的情形（性質不論），兩者相容」。"
+  },
+  {
+   "where": "conflicts[conf.meta.universality.mohism-impartial-rule-kin-priority]",
+   "severity": "minor",
+   "problem_zh": "這是拼出來的對立：clm.mozi.16.06.b 是賞罰不阿親戚（以文武為例的稱述），陽明與阿奎那兩筆是私人救助與施惠，沒有任何一方主張賞罰偏親；resolution 自己也這樣說。標為 contextual「衝突」、systems 含三家，容易讓人以為墨家與儒、基督教在偏親上相衝。evidence 也缺阿奎那一方。",
+   "suggestion_zh": "改為 no_conflict，或刪除；若保留，補阿奎那引文。墨家與陽明真正的張力（救急時先至親 vs 為友之親若為其親）可把 clm.chuanxilu.3.276.d 併入 mohism-confucianism。"
+  },
+  {
+   "where": "conflicts[conf.meta.universality.christianity-enemy-love-household-priority]",
+   "severity": "minor",
+   "problem_zh": "標題與問題說「愛仇敵」，所引卻是 clm.luke.06.32-36.b（行善不只回報行善者），不是愛仇敵的 clm.luke.06.32-36.a。",
+   "suggestion_zh": "改引 32-36.a，或把標題改為「行善不限回報者與優先同信者」。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 留空，但所引路加主張有明確宣稱後果（clm.luke.06.32-36.a／.b：賞賜將是大的、成為至高者的兒子）。internal_variation 也未提阿奎那的急需例外。",
+   "suggestion_zh": "補上後果；internal_variation 加「親近者優先可因更迫切的需要改變」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺兩條最容易被誤推的話。(1) 不能說墨家完全否認厚薄或親屬厚待：clm.mozi.44.09.a 明列親戚屬「所厚」，「愛無差等」是孟子所引夷子語及儒家批評者的概括。(2) 不能把上座部的「遍滿一切眾生」推成在實際施予或行動分配上要求人人平等：clu.04 的 note 已說多為禪修、對比丘或苦行者，cannot_claim 沒寫。",
+   "suggestion_zh": "加入這兩條。另可加「道家兩筆廣仁說出自王弼、郭象注」。"
+  },
+  {
+   "where": "comparison.summary_zh | positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "agreements[1] 只列儒家、基督教，但墨家 clm.mozi.44.09.a 也說親戚屬所厚；differences 沒有 exceptions 面向（阿奎那急需例外、陽明「不能兩全」條件）。這使墨家與其他兩家在待遇次第上的對比顯得比語料更乾淨。",
+   "suggestion_zh": "differences 加 exceptions／scope 一項；summary 註明《墨子》內部也有「倫列」厚薄之說（讀法未定）。"
+  },
+  {
+   "where": "clusters[clu.meta.universality.13]",
+   "severity": "minor",
+   "problem_zh": "label／norm 說「資源有限或情境所需時」「其他條件相同則」，但 clm.galatians.06.06-10.d（有機會時，尤其向同信者）與 clm.wesley-gr.05.g（優先僱用、互相購買、生意互助）並沒有資源有限或其他條件相同的限定。",
+   "suggestion_zh": "norm 改為「實際施惠時給親近者或同信者優先（部分限於其他條件相同或不能兼顧）」，或把兩筆同信者主張標明差別。"
+  },
+  {
+   "where": "clusters[clu.meta.universality.05] | clusters[clu.meta.universality.06] | clusters[clu.meta.universality.10]",
+   "severity": "minor",
+   "problem_zh": "clu.05 與 06 的規範內容同為兼相愛交相利，是按理由／功能（天意、治道、可行性）拆開，15.02.a 與 15.03.a 分在兩群；clu.10 以傳統命名（道家）。指南要求按規範內容分群。",
+   "suggestion_zh": "合併 05、06（理由差異放比較），clu.10 標籤改為「仁愛推廣、不偏於親近」。"
+  },
+  {
+   "where": "clusters[clu.meta.universality.08]",
+   "severity": "minor",
+   "problem_zh": "clm.mozi.44.63.a 標為 core，但其 interpretation_status 為 undeterminable，比較對象不明，不能支持「周遍、無厚薄」。",
+   "suggestion_zh": "改為 peripheral 並註明句意未定。"
+  }
+ ]
+}

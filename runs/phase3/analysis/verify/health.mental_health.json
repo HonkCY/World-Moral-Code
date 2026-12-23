@@ -1,0 +1,43 @@
+{
+ "concept": "health.mental_health",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "九筆主張的內容、對象、理由與後果大致轉述正確；群的切分、衝突類型（interpretive、no_conflict、justification_only）沒有發現誤標為 logical 或捏造衝突，也沒有使用 complementary。主要問題有兩項：律藏中同型的師徒照顧條文因未標本概念而缺席，分析未揭露；傳道書 11:10 的 כעס 另有『怒氣』讀法，分析沒有說明就據以建立跨傳統一致。其餘為語境提醒與不可推論事項的補充。",
+ "issues": [
+  {
+   "where": "clusters[clu.health.mental_health.02/03] | comparison.positions[theravada] | notes_zh",
+   "severity": "major",
+   "problem_zh": "律藏中規範內容相同的師徒照顧條文大量未納入，原因是知識庫沒有給它們 health.mental_health 立場：clm.pli.vin.kd01.26.p03.a/b、kd01.32.p04.a/b、kd01.33.p03.a/b、kd18.11.p03.d/e、kd18.12.p08.b/c。分析沒有揭露這個缺口；notes_zh 只說經藏與 mind.* 可能未納入，讀者會以為律藏僅有這六筆。也因此看不出阿闍梨與依止弟子是雙向的（所收六筆中只有弟子照顧老師，沒有老師照顧依止弟子）。",
+   "suggestion_zh": "補標上述主張的概念後併入群 02、03 與上座部 positions；若本輪不改標記，至少在 notes_zh 與 internal_variation_zh 列出這些 id，說明同型條文因標記未收。另可註明 kd01.36、kd01.37 把能否處理弟子的不樂與疑悔列為授具足戒、給依止的資格條件，kd03.06 允許雨安居中為此外出。"
+  },
+  {
+   "where": "comparison.cannot_claim | comparison.differences[norm] | notes_zh",
+   "severity": "minor",
+   "problem_zh": "「律藏只看到他人協助」是本概念取樣的結果。語料中有當事人自己排遣不樂的主張（clm.pli.sn8.2.e、sn8.1.a，情境是欲貪擾心），也有迅速驅散憂愁的主張（clm.pli.snp3.8.a，喪亡情境），後者與德訓篇、傳道書的要求很接近，但都標在其他概念下。現有 cannot_claim 只說本概念沒收到，讀者仍可能以為語料沒有。",
+   "suggestion_zh": "在 cannot_claim 或 notes_zh 註明語料中另有上述自我調伏的主張（標在其他概念，未併入比較）。"
+  },
+  {
+   "where": "agreements[0] | conflicts[conf.health.mental_health.remove-grief-different-reasons] | positions[judaism]",
+   "severity": "major",
+   "problem_zh": "傳道書 11:10 的 כעס 可指愁煩或怒氣，רָעָה 可指痛苦或邪惡；該主張的 known_issues_zh 明載此點，原則的支持狀態為 contested。分析直接以「愁煩／憂苦」讀法建立跨傳統的相同規範與 justification_only 紀錄，任何地方都沒有提及另一讀法。",
+   "suggestion_zh": "在 positions[judaism].internal_variation_zh、agreements[0] 與該衝突的 conditions_zh 註明：此一致只在『愁煩』讀法下成立；若讀作『除去怒氣與惡』，與德訓篇就不是同一要求。agreements[0] 的 statement_zh 加上『依知識庫採用的讀法』。"
+  },
+  {
+   "where": "conflicts[conf.health.mental_health.ecclesiastes-remove-or-prefer-vexation]",
+   "severity": "minor",
+   "problem_zh": "同卷 7:9（clm.ecclesiastes.07.01-14.j）用同一詞 כעס 指怒氣，並勸人不要急於動怒。這是判讀 11:10 與 7:3 是否相反的重要線索，衝突紀錄沒有提到。",
+   "suggestion_zh": "在 resolution_zh 補充 כעס 在同卷另有『怒氣』用法（7:9），11:10 若讀作怒氣，與 7:3 的張力會減弱或改變；可把該主張列為對照。"
+  },
+  {
+   "where": "comparison.question_zh | positions[theravada] | agreements[1] | clusters[clu.health.mental_health.02]",
+   "severity": "minor",
+   "problem_zh": "anabhirati 在律藏脈絡常指對修行生活不樂（知識庫 kd01.33.p03.a、kd18.11.p03.d 即譯作『不樂〔修行生活〕』；bu.pj01 判例、sn8.2 也與欲貪擾心相連），不是一般的憂苦。分析只對 kukkucca 加了語境提醒，對 anabhirati 沒有，容易讓它和德訓篇的悲傷看起來是同類心境。",
+   "suggestion_zh": "在群 02 的 note_zh、positions[theravada] 與 summary_zh 註明 anabhirati 多指對梵行生活的不樂、厭倦（依所收他處譯讀），與悲傷、憂慮不同。"
+  },
+  {
+   "where": "comparison.cannot_claim | agreements[0]",
+   "severity": "minor",
+   "problem_zh": "德訓篇在知識庫歸於 christianity，但它原是猶太智慧文獻（此點屬一般知識，非知識庫主張）。分析把它和傳道書的相同當作基督宗教與猶太教的跨傳統一致，可能被讀成兩個獨立來源。",
+   "suggestion_zh": "在 cannot_claim 加一句：不能把德訓篇與傳道書的相近當作兩個彼此獨立傳統的印證；兩者同屬智慧文學，歸屬是知識庫的分類。"
+  }
+ ]
+}

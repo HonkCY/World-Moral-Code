@@ -1,0 +1,109 @@
+{
+ "concept": "property.debt",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "152 筆主張全部已分群，沒有不存在的 id。重大問題 4 項：一筆猶太教主張（還錢給已死債權人的繼承人）被當成清償亡者遺債，連帶使一項共識不成立；安息年衝突拼入無關的伊斯蘭聖訓；自力追債衝突誤標為 logical；大乘立場把十倍償還寫成加倍，並把不能償時的修行寫成代償。另有 13 項次要問題（分群混雜、摘要遺漏、引證與類型調整）。引文未逐條全部核對。",
+ "issues": [
+  {
+   "where": "clusters[clu.property.debt.03] / comparison.agreements[2]",
+   "severity": "major",
+   "problem_zh": "clm.mt-teshuvah.02.11.b 說的是：欠某人錢，而債權人在求諒前已死，債務人要把錢還給其繼承人。分析把它當成「死者的債務由繼承人或承擔者清償」，方向相反。因此第三項共識把猶太教列入沒有依據（所引三筆中猶太教只有這一筆）。",
+   "suggestion_zh": "從 clu.03 移出（改歸 clu.01，並註明債權人已死）；第三項共識移除 judaism 與該主張，只留伊斯蘭與印度教。若要保留猶太教，需另找直接談亡者遺債的主張（clm.2-kings.04.01-07.a 只能在說明「寡婦清償」的限度內引用）。"
+  },
+  {
+   "where": "conflicts[conf.property.debt.sabbatical-release]",
+   "severity": "major",
+   "problem_zh": "把伊斯蘭聖訓 clm.riyad.234.p04.b（殉道不贖債）當成與安息年豁免對立的一方。兩者分屬不同社群、不同問題（殉道的赦罪與債主在第七年放棄追索），沒有任何衝突可言，這組跨傳統對立是拼湊出來的。status 又標為 settled。",
+   "suggestion_zh": "移除 riyad.234.p04.b、其引文與 islam；此筆改為猶太教內部的 no_conflict 或 contextual（豁免約束債主，詩篇譴責賴債的借方）。"
+  },
+  {
+   "where": "conflicts[conf.property.debt.self-help-collection]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但依規範 logical 需在相同條件下一方要求的正是另一方禁止的。這裡受眾與法律秩序不同（《摩奴》的王國法、猶太律法、基督教講道），conditions_zh 自己也這樣寫；《摩奴》只是許可。另外《誡命書》neg239 禁的是自行扣取抵押物或入屋，並非禁止一切自行催討（勸說等），question_zh 與 resolution_zh 的「答案相反」範圍過寬。",
+   "suggestion_zh": "改為 contextual（alternative_types 可列 logical 或 interpretive），並把對立限縮為「能否以強力或自行扣物取回」。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "「須加倍償還」不符主張：原文是病癒後依世俗之法「十倍」償還，償還者應是病癒的在家弟子，不是借出三寶物的出家師。「不能償還時以修行、教化代之」也超出主張：clm.youposai.13.p02.e 的 known_issues 明說原文未說這些修行可免除債務。",
+   "suggestion_zh": "改為「出家師為病弟子求物不得時可借三寶物；弟子病癒後依世俗之法十倍償還；不能償者，教他勤修、發心等（原文未說債務因此免除）」。"
+  },
+  {
+   "where": "clusters[clu.property.debt.22] / clusters[clu.property.debt.05]",
+   "severity": "minor",
+   "problem_zh": "riyad.086.h（阿布巴克爾在先知死後兌現其許諾與債務）不是「清償優先於施惠」，而是替亡者清償或兌現。riyad.055.p02.a（願散盡財物，預留還債者除外）放在 clu.05「債不因宗教功德而消」也不相干，它沒有談功德能否消債。",
+   "suggestion_zh": "riyad.086.h 移到 clu.03（variant，註明是許諾與債務的承接）；riyad.055.p02.a 從 clu.05 移出，只留在 clu.22。"
+  },
+  {
+   "where": "clusters[clu.property.debt.19]",
+   "severity": "minor",
+   "problem_zh": "clm.hanfeizi.08.07.d 是君主不要使臣下富有而向其借貸，講的是借入與權力關係，不是「是否出借、借給誰、是否免息」；「貸焉」的讀法本身也未定。clm.pli-att.dhp.04.08.p04.e 講的是借出用具給誰。",
+   "suggestion_zh": "韓非子一筆另列或移到謹慎舉債群並標 peripheral；dhp 一筆加 note_zh「對象是器物」。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「只借給會歸還者」出自注釋敘事中父親教女兒的話，指借出用具，不是金錢債務的借貸規則；目前寫法容易讀成上座部對放債的立場。",
+   "suggestion_zh": "改為「注釋敘事另有借出器物只給會歸還者的教誡」。"
+  },
+  {
+   "where": "clusters[clu.property.debt.06] / clusters[clu.property.debt.18]",
+   "severity": "minor",
+   "problem_zh": "clu.06 的規範是對困難債務人寬限，但 sirach.20.09-17.c（今天借出明天就討）與 31.25-31.d（酒宴中勿催討）不涉及債務人無力償還。clu.18 的 liji.12.012.d、12.017.h 是家內男女、子婦的禮制限制，不是「以無債為善」。",
+   "suggestion_zh": "加 note_zh 說明差別並標 peripheral，或另立「催討時機」與「家內借貸限制」群。"
+  },
+  {
+   "where": "conflicts[conf.property.debt.insolvent-debtor]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.08.174-184.c 的主張只按種姓區分清償方式，沒有寫明債務人無力償債；「確實無力以錢償付」是從「以勞作清償」推出的。另有 manu.08.143-157.i（無力償還者付清到期利息後可換約）也處理同一情境，未納入。",
+   "suggestion_zh": "conditions_zh 註明「無力償債」是推讀，並在 resolution_zh 提及換約的規定。"
+  },
+  {
+   "where": "conflicts[conf.property.debt.surety-sons] / comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "《摩奴》本身 clm.manu.08.158-168.b 也說兒子不須清償父親的保證債，與《喬達摩》一致；.c 是針對付款保證所設、由繼承人（不只兒子）清償的區分。目前的描述與衝突 claims 沒列 .b，讀者會以為兩部法經相反。",
+   "suggestion_zh": "把 .b 加入 claims 與 description_zh，寫明兩經一般規則相同，差別只在《摩奴》另分出付款保證。"
+  },
+  {
+   "where": "conflicts[conf.property.debt.repay-tenfold]",
+   "severity": "minor",
+   "problem_zh": "佛教寺產借用的十倍償還（由受益弟子歸還三寶）與阿奎那禁止貸方索取超額報酬，問題、受眾、受益者都不同，分析的 resolution 也說不是同一情境，標為 contextual 仍像是一組對立。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.property.debt.jewish-israelite-foreigner] / comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "pos142 所引的申命記 15:3 上下文是安息年豁免（語料中 deuteronomy.15.01-06 可見）；分析寫成一般時候的「外邦應催、同胞不可逼」，未交代這一脈絡。differences 又寫外邦債務人「可催討」，《誡命書》則列為積極誡命（應催討）。",
+   "suggestion_zh": "註明經文脈絡與《誡命書》的一般化寫法，並區分申命記的「可」與《誡命書》的「應」。"
+  },
+  {
+   "where": "comparison.positions[christianity].position_zh",
+   "severity": "minor",
+   "problem_zh": "立場摘要漏掉所引主張中很重要的一項：阿奎那禁止因借出金錢或消耗物索取任何有價報酬。寬免方面，金口若望是「要求」主動免除（require），不只是「稱許」。",
+   "suggestion_zh": "補上禁取報酬；寫明寬免在不同文本中有要求與勸勉之別。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少強度上的差異：寬免債務在《古蘭經》是「更好」（recommend），金口若望要求主動免除，申命記與《誡命書》是第七年的強制豁免。clu.07 把它們概括為「自願的善行」，蓋過了金口若望的 require。",
+   "suggestion_zh": "增加一筆 aspect=strength；clu.07 的 norm_zh 不要寫成一律自願，或在該成員加 note_zh。"
+  },
+  {
+   "where": "comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "「盼神同樣寬待」的理由出自 clm.riyad.240.e 的故事；所引的 riyad.240.f 沒有這個理由（它記的是寬厚者蒙寬恕的結果）。",
+   "suggestion_zh": "改引 clm.riyad.240.e。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引多數主張（詩篇、德訓篇、《摩奴》11 章、感應篇等）沒有記理由，無法顯示理由不同；儒家與耆那教的歸還借物也未列入或說明為何不列。",
+   "suggestion_zh": "kind 改為 same_norm 或 overlapping；或改引有理由的主張，並說明借物歸還是否算入。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "未檢查箴言 20:16、27:13「取作保者的衣服作抵押」與出埃及記、申命記的衣物抵押限制（日落歸還、不可取寡婦衣）是否衝突；兩者都在同一傳統、同一概念下。",
+   "suggestion_zh": "加一筆 intra_tradition 或 no_conflict，說明對象（擔保人與窮人、寡婦）與文類不同。"
+  }
+ ]
+}

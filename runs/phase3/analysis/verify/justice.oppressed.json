@@ -1,0 +1,73 @@
+{
+ "concept": "justice.oppressed",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "150 筆主張全部已分群，各傳統立場大致依主張書寫，沒有發現虛構的 logical 衝突，也沒有使用 complementary。主要問題有二：法家立場漏掉「強不侵弱、眾不暴寡」這一直接相關的後果並稱關聯間接；孤兒財產交還衝突的引文不含爭點條件。其餘為次要問題：約伯衝突引文不對題、一項同異類型缺理由依據、漏記不得偏袒窮人與教學例外、部分群混雜、cannot_claim 可補。",
+ "issues": [
+  {
+   "where": "comparison.positions[legalism] | clusters[clu.justice.oppressed.05]",
+   "severity": "major",
+   "problem_zh": "clm.hanfeizi.26.03.a 的後果明言「法度分明……強者不能侵弱，眾者不能暴寡」，這正是此筆與弱者保護的直接關聯。position 只寫「立法度制姦」，consequences_zh 只寫君主避免田成、盜跖之禍；群中註記「未直接論弱者」、internal_variation_zh「與扶助弱者的關聯間接」，都與主張紀錄不符。另 reasons_zh「當世少有伯夷」，主張紀錄作「當世無伯夷」。",
+   "suggestion_zh": "position_zh 與 consequences_zh 補上「法度分明則強不侵弱、眾不暴寡」；群註改為「以法度防止強侵弱、眾暴寡，屬制度性手段，非扶助」，可考慮改為 variant；「少有」改「無」。"
+  },
+  {
+   "where": "conflicts[conf.justice.oppressed.orphan-handover].evidence",
+   "severity": "major",
+   "problem_zh": "本組爭點是交還時點（達婚齡且察見健全判斷），但 side b 引文只有「وَءَاتُوا۟ ٱلْيَتَـٰمَىٰٓ أَمْوَٰلَهُمْ」（把孤兒財產給他們），不含任何時點或條件，不能支持 description_zh 所述的要求。",
+   "suggestion_zh": "改用 clm.quran.004.r01.c 的另一段證據引文「وَٱبْتَلُوا۟ ٱلْيَتَـٰمَىٰ حَتَّىٰٓ إِذَا بَلَغُوا۟ ٱلنِّكَاحَ فَإِنْ ءَانَسْتُم مِّنْهُمْ رُشْدًا فَٱدْفَعُوٓا۟ إِلَيْهِمْ أَمْوَٰلَهُمْ」。另兩邊的代管者與制度不同，type 以 contextual 為主、interpretive 列為候選較合。"
+  },
+  {
+   "where": "conflicts[conf.justice.oppressed.job-conduct].evidence",
+   "severity": "minor",
+   "problem_zh": "兩筆引文都不含爭點內容：side a 是泛指「你的惡不是很大嗎」，side b 是「耳朵聽見就稱許我」，看不出扣餅、寡婦空手、救助窮人孤兒。",
+   "suggestion_zh": "side a 改引「וּ֝מֵרָעֵ֗ב תִּֽמְנַֽע־לָֽחֶם׃」或「אַ֭לְמָנוֹת שִׁלַּ֣חְתָּ רֵיקָ֑ם」；side b 改引「כִּֽי־אֲ֭מַלֵּט עָנִ֣י מְשַׁוֵּ֑עַ וְ֝יָת֗וֹם וְֽלֹא־עֹזֵ֥ר לֽוֹ׃」（均取自主張證據）。internal_variation_zh 稱兩者「互相對立」時宜註明是對事實的爭執，非規範分歧。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但儒家唯一依據 clm.zhuzi-jiaxun.15.a 沒有任何理由紀錄，無從說理由不同。",
+   "suggestion_zh": "改為 same_norm，或儒家另引有理由的主張（如 clm.mencius.1B.05.g）並說明其要求是「優先照顧」而非「禁止欺凌」，此時 kind 用 overlapping。"
+  },
+  {
+   "where": "conflicts[conf.justice.oppressed.judge-poor] | comparison.differences",
+   "severity": "minor",
+   "problem_zh": "只拿「不可屈枉窮人」對照阿奎那，漏掉真正會與「審判助弱」形成張力的另一方向：clm.leviticus.19.13-19.g 與 clm.sefer-hamitzvot.neg277.a 明言審判不得偏袒窮人（兩筆掛在 justice.courts 等概念，不在本概念下）。現有寫法使讀者以為猶太教材料只防不利窮人的偏差。",
+   "suggestion_zh": "在 resolution_zh 補述猶太教文本同時禁止偏袒窮人（引上述兩筆），與阿奎那「不損正義為限」方向相近；必要時將兩筆列入本衝突的 claims。"
+  },
+  {
+   "where": "comparison.positions[judaism].internal_variation_zh | cannot_claim",
+   "severity": "minor",
+   "problem_zh": "未提及苛待孤寡禁令的內部界限：clm.mt-deot.6.10.a 列例外（教師為教導孤兒而使其受苦屬允許，但須更溫和憐憫），而 clm.sefer-hamitzvot.neg256.b 表述為任何欠缺都違反。",
+   "suggestion_zh": "在 internal_variation_zh 或 differences[exceptions] 記下教學例外。"
+  },
+  {
+   "where": "clusters[clu.justice.oppressed.02]",
+   "severity": "minor",
+   "problem_zh": "群標籤限於抵押、債務、工資、搶奪，但成員含性質不同者：clm.manu.08.169-173.a（王的收取規範，註記自承對象未限弱者）標 variant；clm.2-maccabees.03.09-21.a 是保護寄存的寡婦孤兒財產；clm.amos.02.06-16.b 含使卑微者道路偏斜，未涉債務或工資。",
+   "suggestion_zh": "manu.08.169-173.a 改 peripheral 或移出至合適群；2-maccabees 移至 clu.03；amos.02.06-16.b 移至 clu.01。"
+  },
+  {
+   "where": "clusters[clu.justice.oppressed.08]",
+   "severity": "minor",
+   "problem_zh": "clm.isaiah.58.01-14.j（除去指責人的手勢）與 k（除去不義言語）不是接濟或善待孤貧，標 peripheral 仍把不同規範併在一起。",
+   "suggestion_zh": "移入 clu.01（不以言行苦待）或另立群並說明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：詩篇、約伯記等多筆是對神作為的讚頌或祈願（clu.10），不能算作加於人的義務；《摩奴法典》所收保護對象是未成年繼承人、特定處境婦女與「弱者」，且主語是國王，不能推為一般人扶助窮人的義務。",
+   "suggestion_zh": "補上這兩條。"
+  },
+  {
+   "where": "comparison.positions[daojiao].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「《了凡四訓》所引，歸入此系統依知識庫標記」語意不清：《了凡四訓》即此筆出處，不是被引者（文中所引的是崔子語）。",
+   "suggestion_zh": "改為「只收一筆，出自《了凡四訓》（袁黃），歸入道教系依知識庫標記；不代表道教整體。」"
+  },
+  {
+   "where": "clusters[clu.justice.oppressed.11] | 知識庫立場標記",
+   "severity": "minor",
+   "problem_zh": "部分主張的知識庫立場方向與內容不符，分析未提醒：clm.ezekiel.18.10-20.a、b、c、e、g、h 是受責的行為卻標 praise；clm.quran.093.r01.c（述說主的恩惠，肯定命令）標 prohibit。positions[].stances 若照此彙整會誤導。",
+   "suggestion_zh": "在 notes_zh 註明並回報知識庫修正；比較中的 stances 不以這些標記為依據。"
+  }
+ ]
+}

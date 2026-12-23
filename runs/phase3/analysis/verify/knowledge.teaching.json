@@ -1,0 +1,121 @@
+{
+ "concept": "knowledge.teaching",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "比較的整體分布大致與主張相符，1677 筆皆已入群。主要問題：同意項中有數筆引用不支持該句（忠實傳述、先自修、不受酬、次第、高於財施）；首陀羅一組衝突誤標 logical；漏了 Manu「未問不說」與《論語》8.09；分群有混入相反或不同規範者（48、33、63）。大傳統（上座部、儒家、基督教）的主張為抽樣閱讀，未逐筆核對。",
+ "issues": [
+  {
+   "where": "comparison.agreements[4]",
+   "severity": "major",
+   "problem_zh": "「傳授應忠實，不曲解、不摻偽」引了兩筆與忠實傳述無關的主張：clm.chuanxilu.2.qian-dehong-preface.a 說的是王守仁冒非難而不停講學；clm.chuanxilu.3.212.a 說的是致知之說該向哪類人提點（看對象）。儒家在此同意項中因此沒有有效依據。",
+   "suggestion_zh": "移除這兩筆；改用確實講忠實傳述的儒家主張（如 clm.xunzi.27.074.a「教人而不稱師」，並註明重點在稱述師承），否則從 systems 移除 confucianism。"
+  },
+  {
+   "where": "comparison.agreements[6]",
+   "severity": "major",
+   "problem_zh": "「施教者應先自己做到或學成」引了 clm.trent-cat.2.matrimony.p04.a，原文為「應首先教導信徒，婚姻由神設立」（taught in the first place），是講授順序，與施教者先自修無關。",
+   "suggestion_zh": "移除此引用（基督教已有 clm.chrys-mt.h016.p06.d 可支持）。"
+  },
+  {
+   "where": "comparison.agreements[5]",
+   "severity": "major",
+   "problem_zh": "「不為利養或酬金而教」用 clm.analects.07.07.a 支持，但該句說的是凡帶束脩以上來者未嘗不教，即接受贄禮而教，並未禁止為酬而教。本分析自己的衝突 fee-gift-vs-wage 又把同一筆放在與禁薪酬相對的一方，前後不一。",
+   "suggestion_zh": "自此同意項移除 analects.07.07.a；儒家若無其他依據即從 systems 移除。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "major",
+   "problem_zh": "「由淺入深、依次第施教」的印度教與耆那教依據有誤：clm.apastamba.1.01.18-36.e 是未入門者受教前的補贖程序（屬受教資格）；clm.sutrakritanga.1.14.p02.w 是說清淨言語、說明罪的區分，沒有次第。statement_zh 只列儒、上座部、「佛教他部」、猶太教，與 systems 的七個系統也不一致。",
+   "suggestion_zh": "移除兩筆引用；耆那教只剩 p02.v（簡短解釋不懂再詳解），宜標為部分相近或移除；statement_zh 與 systems 對齊。"
+  },
+  {
+   "where": "comparison.agreements[9]",
+   "severity": "major",
+   "problem_zh": "「教導價值高於財物施予」混入不支持排序的主張：clm.daodejing.81.n（河上公注）只說有財者以財施貧，與 81.m「有德以教愚」是並列而非高下；基督教的 a02.i、a02.j 只說教導與勸告屬於靈性施捨，沒有高下（排序在 clm.aquinas-st.2-2.q032.a03.a，該筆不在本概念下，談的也是靈性施捨整體而非專指教導）。clm.mencius.7A.14.b 比較的是善教與善政，不是與財施。",
+   "suggestion_zh": "移除 daojia；基督教改引 a03.a 並寫明是「靈性施捨優於身體施捨」，否則移除；儒家保留 3A.04.p03.c、移除 7A.14.b。position[christianity].reasons_zh 同樣補上出處。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.teaching.shudra-vs-teach-all]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊的施教者（婆羅門／耆那僧人）與所教之「法」都不同；resolution_zh 自己也寫「分屬不同傳統的不同教法」。依規範 logical 須是相同條件下一方要求另一方禁止。「同一位教者」兩項都適用的條件是虛構的。",
+   "suggestion_zh": "改為 contextual（alternative_types 可留 interpretive）。若要記身分限定的對立，另立同傳統或同一「法」可比的組合。"
+  },
+  {
+   "where": "conflicts（缺漏：未受詢問可否開口）",
+   "severity": "major",
+   "problem_zh": "漏了本概念很直接的一組對立：clm.manu.02.101-115.g 明說未受詢問不應向人講說；clm.youposai.18.p01.h 要求不論對方問不問都為其讚歎布施果報，clm.mozi.49.11.a、clm.pli-att.dn2.p18.c 也主張主動說。differences[1]「是否主動施教」與印度教 position 也都沒提 Manu 這一條。",
+   "suggestion_zh": "新增衝突（contextual 或 logical 視對象與內容而定，contested），並把 manu.02.101-115.g 補進 differences[1] 與 position[hinduism]。"
+  },
+  {
+   "where": "conflicts／comparison（缺漏：民可使由之）",
+   "severity": "major",
+   "problem_zh": "clm.analects.08.09.a「民可使由之，不可使知之」在比較中完全沒有出現（position[confucianism]、differences、conflicts 皆無），它是本概念下對「該不該教、教給誰」最直接的限制性文句，與「有教無類」「設學校教民」形成需讀法判斷的張力。",
+   "suggestion_zh": "在儒家 internal_variation_zh 寫入並註明「不可」讀為不應或不能未定（朱注讀為不能）；新增 intra_tradition／interpretive 衝突。"
+  },
+  {
+   "where": "clusters[clu.knowledge.teaching.63]",
+   "severity": "major",
+   "problem_zh": "把 clm.analects.08.09.a、08.09.b（民不可使知之及朱注）歸為「引人返樸去欲、不以智巧教民」，把儒家對民眾理解能力或知情的論述當成道家的返樸主張；clm.daodejing.74.e（教化不從者執而殺之）也不屬返樸教化。",
+   "suggestion_zh": "08.09 兩筆另立「對民眾只使遵行、未必使知其理」一群或併入依程度施教並註明；74.e 移到為政教化群或自成一群。"
+  },
+  {
+   "where": "clusters[clu.knowledge.teaching.48]",
+   "severity": "major",
+   "problem_zh": "「以利益勸導或以惡果警誡」把相反的主張放在同一正向群：clm.pli-att.mn21.p02.b 主張顯示利益、不以恐嚇使人捨離；clm.jinsilu.13.004.d 是反駁「設地獄之怖令人為善」。前者與 mil7.6.6.a 在本分析中另列為衝突。jinsilu.13.004.d 還被放入 39、44、62 三群，其中 44（循序漸進）、62（人倫德目）看不出關係。",
+   "suggestion_zh": "拆成「可以惡果警誡」與「不以恐嚇／虛設之說勸人」兩群；jinsilu.13.004.d 自 44、62 移除。"
+  },
+  {
+   "where": "clusters[clu.knowledge.teaching.33]",
+   "severity": "major",
+   "problem_zh": "「說法宜先稱讚聽眾、讚頌功德」混了兩種規範：只有 sn14.15.a 是開頭稱讚聽眾；dn1.p05.c、sn35.243.p03.a、mn109.p01.a、an6.27.e、dn28.p13.d 講的是稱述佛、三寶或如來自身功德。這會讓讀者以為多筆文本支持稱讚聽眾。",
+   "suggestion_zh": "拆成「開頭稱讚聽眾」（sn14.15.a）與「稱述佛與三寶功德」兩群。"
+  },
+  {
+   "where": "clusters[clu.knowledge.teaching.37]",
+   "severity": "minor",
+   "problem_zh": "「忠實傳述」群混入非忠實要求的主張：qian-dehong-preface.a（講學不懈）、chuanxilu.3.212.a（看對象，標為 core）、westminster-lc.Q159.a（得時不得時殷勤宣講）、Q159.f（存心真誠）、chuanxilu.3.315.a（兩弟子見解互補）、pli.an5.143.b／an3.114.b（說法者難得）。",
+   "suggestion_zh": "分別移到講學不倦（52）、看對象（43）、宣講職分（76）、存心（31）、受推崇長處（04）。"
+  },
+  {
+   "where": "clusters[clu.knowledge.teaching.10]",
+   "severity": "minor",
+   "problem_zh": "身分限定群把 srm.13.b（講經目的）、srm.13.c（取材範圍）標為 core，兩者不涉身分；另含 pli-att.an8.51.p02.g（明說不受限制的許可）、manu.08.390-403.a、apastamba.1.29.01-09.d 等僅沾邊者。",
+   "suggestion_zh": "srm.13.b、13.c 移到講經內容與目的相關群；許可與沾邊者標 peripheral 並加註或移出。"
+  },
+  {
+   "where": "comparison.positions[hinduism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "只呈現限制嚴格的一面，漏了困厄時婆羅門可教一切種姓（clm.gautama.07.01-13.d），以及被請求不得拒絕、於法不隱瞞（apastamba.1.14.01-11.c、1.08.17-30.e）。scope 也宜寫明限制對象主要是吠陀與該論典的傳授。",
+   "suggestion_zh": "補入上述內部差異；可考慮對 manu.04.072-081.v 與 gautama.07.01-13.d 立 intra_tradition（平時／困厄，contextual）。"
+  },
+  {
+   "where": "conflicts（缺漏：四種姓）",
+   "severity": "minor",
+   "problem_zh": "clm.sukhmani.09.4.d 稱揚班智達向四種姓施教，與 manu.04.072-081.v 不得向首陀羅講法直接相對；position[sikhism] 提到前者，衝突與 differences[0] 未對照。",
+   "suggestion_zh": "在 differences[0] 加入兩筆對照，或記一筆 contextual。"
+  },
+  {
+   "where": "conflicts（缺漏：儒家體罰；耆那先辨後教）",
+   "severity": "minor",
+   "problem_zh": "儒家內部：clm.liji.18.005.d（夏楚收其威）、liji.08.004.a（撻伯禽）與 clm.chuanxilu.2.194.a（批評鞭撻繩縛）未記，differences[4] 也只用基督教、印度教、伊斯蘭與陽明。耆那內部：uttaradhyayana.10.g／sutrakritanga.2.01.p06.t（向一切人說）與 acaranga.1.02.06.i／sutrakritanga.1.13.t（先辨對象）只寫在 internal_variation，未立 intra_tradition。",
+   "suggestion_zh": "各補一筆 intra_tradition（status contested）。"
+  },
+  {
+   "where": "conflicts[legalism-mohism-renyi]",
+   "severity": "minor",
+   "problem_zh": "標 logical，但 Mozi 37.02.b 說的是尊賢良教之為善，並非 Hanfei 所拒的「仁義」之教；resolution_zh 也寫需再判讀。",
+   "suggestion_zh": "改 interpretive。"
+  },
+  {
+   "where": "conflicts[season / daojiao-islam-withholding / worldly-knowledge]",
+   "severity": "minor",
+   "problem_zh": "三筆依各自的 resolution 實際不構成衝突（注釋描述佛陀作法；所傳內容與對象不同；律禁出家者與如來前世行為）。worldly-knowledge 的「無需並行衝突」語意不通。",
+   "suggestion_zh": "改為 no_conflict；該句改為「依身分與所教內容區分即不相衝」。"
+  },
+  {
+   "where": "comparison.cannot_claim／differences",
+   "severity": "minor",
+   "problem_zh": "缺兩項界限：各傳統的「教」所指內容不同（吠陀、菩薩戒、教理、技藝、人倫），身分限制不能推及一切知識；不少立場出自注釋層（朱注、郭象、河上公、巴利注釋），不能直接當作經文本身。另缺「哪些東西不可教」的差異（riyad.362.h 巫術、pc118.a 呪術、kd15.33.d 世論，相對於 gongguoge.gong1.02.a 傳符法方術計功）。",
+   "suggestion_zh": "補兩條 cannot_claim，並在 differences 加一項教導內容的限制。"
+  }
+ ]
+}

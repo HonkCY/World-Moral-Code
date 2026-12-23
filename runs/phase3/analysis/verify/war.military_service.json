@@ -1,0 +1,103 @@
+{
+ "concept": "war.military_service",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "137 筆主張都已分群，引用大致相符。主要問題：(1) 佛教立場漏掉同一律藏緣起中「不得使王家軍役者出家」的後續；(2) 猶太返家規定的「許可之戰」限定與印度教的「合乎法之戰」限定未寫出；(3) 多個跨傳統衝突缺乏共同對象，屬虛構（新婚與珍愛次序、神職與使者、膽怯免役與缺席受責、君王親征）；(4) 居喪從軍一條對《曾子問》轉述不完整；(5) 韓非衝突的引文不支持論點；(6) 家事免役的 same_norm 過強。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada] | cannot_claim | comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "只呈現士兵自認「懷樂戰之心出征是作惡」，漏掉同一段律藏緣起的結局：士兵因此出家後，依國王請求制戒「不得使王家軍役者出家」（clm.pli.vin.kd01.40.a，概念標為 monastic.ordination）。缺了這一點，讀者容易以為該傳統勸人離開軍役。",
+   "suggestion_zh": "在 internal_variation_zh 或 notes_zh 寫明此後續（制戒理由出自頻婆娑羅王的請求，不是佛陀自述；這是針對比丘的受戒規定，不是對在家人兵役的命令）；cannot_claim 加上「不能說律藏勸士兵離營出家」。"
+  },
+  {
+   "where": "comparison.positions[judaism] | conflicts[conf.war.military_service.judaism-meroz-vs-release] | clusters[clu.war.military_service.08]",
+   "severity": "major",
+   "problem_zh": "clm.sefer-hamitzvot.pos191.a、pos191.b 的條件明寫為「許可之戰（מלחמת הרשות）臨戰時」，立場、分群與衝突分析都沒有寫出這個戰爭類型限制，讀起來像返家規定適用於一切戰爭。",
+   "suggestion_zh": "在 scope_zh／internal_variation_zh 與相關衝突的 conditions_zh 註明 Sefer HaMitzvot 的勸告與返家宣告限於許可之戰；其他戰爭類型如何適用，依所收主張不下結論。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "position_zh 寫「作戰是剎帝利的本分；Gītā 要求阿周那起身作戰」，未寫出 Gītā 2.31–38 明定的限定：是眼前這場「合乎法的戰爭」（dharmya yuddha），且不招罪的說法附帶平等心條件。clm.gita.02.31-38.a/c 的 known_issues 明說不及於任何戰爭。",
+   "suggestion_zh": "改為「剎帝利應投入合乎法的戰爭；Gītā 在眼前這場戰爭要求阿周那以平等心作戰」，scope_zh 註明未提供判定戰爭是否合法的普遍標準。"
+  },
+  {
+   "where": "conflicts[conf.war.military_service.mourning-and-arms]",
+   "severity": "major",
+   "problem_zh": "對 liji.07.043 的轉述不完整。子夏問的正是「卒哭後金革之事無辟」是否合禮；孔子先舉夏、殷居喪即致事，引「君子不奪人之親」，再說魯公伯禽是有特殊緣由，最後才說今人從其利者「吾弗知」。現在的分析只剩「反對藉此取利」，for_person_zh 更推出「服喪者遇軍事可參與」，與孔子答語對該通則的保留相左。",
+   "suggestion_zh": "description_zh 補上夏殷致事、不奪親與伯禽特例；型別考慮 interpretive（alternative: intra_tradition），resolution_zh 列兩種讀法（22.053 為通則／曾子問視為有特殊緣由的例外），刪去「可參與」的推論。可在說明中引 clm.liji.07.043.a。"
+  },
+  {
+   "where": "conflicts[conf.war.military_service.scholars-and-arms].evidence",
+   "severity": "major",
+   "problem_zh": "clm.hanfeizi.32.04.b 的引文是「此三士者，言襲法……二君之禮太甚」，完全沒有軍事內容，不能支持 description_zh 所說「有難不披甲」。",
+   "suggestion_zh": "改引同段「且居學之士，國無事不用力，有難不被甲。」"
+  },
+  {
+   "where": "conflicts[conf.war.military_service.newlywed-vs-family-priority]",
+   "severity": "major",
+   "problem_zh": "這是拼出來的衝突：《古蘭經》9:24 談珍愛的先後次序，沒有談新婚或免役；另一方是猶太律法的具體免役。兩者對象、層次都不同，分析自己的 resolution 也說「不必然相反」，卻仍列為 contextual。",
+   "suggestion_zh": "刪除，或改為 no_conflict；伊斯蘭所收的 clm.riyad.004.n 方向相近，可移到 agreements 的說明。"
+  },
+  {
+   "where": "conflicts[conf.war.military_service.clergy-bearing-arms]",
+   "severity": "major",
+   "problem_zh": "Aquinas 論基督教神職人員，《古蘭經》4:84 是對使者一人的命令；使者並非與神職人員相當的身分，兩邊沒有共同對象，屬虛構衝突。",
+   "suggestion_zh": "刪除；或改為 differences 中「宗教角色與持武器」的描述，不稱衝突。"
+  },
+  {
+   "where": "conflicts[conf.war.military_service.fearful-exempt-vs-absence-blamed]",
+   "severity": "major",
+   "problem_zh": "把《申命記》對以色列軍隊的返家宣告，與《古蘭經》9:81、聖訓對穆斯林留後者的責備合成衝突。兩邊規範的群體與戰事不同，沒有任何人同時受兩者約束的主張依據；伊斯蘭所收本組主張也未談膽怯者。",
+   "suggestion_zh": "改為 no_conflict，或移到 differences[exceptions]，只說「可不出征的事由不同」。傳統內的張力已由其他條目處理。"
+  },
+  {
+   "where": "agreements[1]（尚有家事未了者不隨軍出征）",
+   "severity": "major",
+   "problem_zh": "標為 same_norm 過強：1 Macc 3:55-60 明說是依同一律法（即《申命記》傳統）行事，不是獨立的第三方印證；clm.riyad.004.n 是往昔某先知對某一次出征的敘事限制，不含膽怯者，也不是對信士的一般免役規則。",
+   "suggestion_zh": "kind 改為 overlapping，並在 statement_zh 寫明馬加比承接猶太律法、伊斯蘭一筆是單次出征的敘事。"
+  },
+  {
+   "where": "conflicts[conf.war.military_service.ruler-in-battle]",
+   "severity": "minor",
+   "problem_zh": "《摩奴》是傳位後求終於戰場，《撒母耳記下》是部下針對大衛一人的誓言（known_issues 明說非一般兵役規則）；分析自己寫「無直接衝突」卻標 contextual。",
+   "suggestion_zh": "改為 no_conflict 或刪除。"
+  },
+  {
+   "where": "clusters[clu.war.military_service.10] | clusters[clu.war.military_service.11]",
+   "severity": "minor",
+   "problem_zh": "群 10 把「因病受阻者仍得賞報」與 9:122「不應全體出動、分工研習」併在一起；群 11 把《約書亞記》支派履約後返家與《荀子》君主用兵不超過時限併在一起。兩群內都是不同的規範（對象、理由不同）。",
+   "suggestion_zh": "各拆成兩群，或把 label／norm_zh 明確寫成並列的兩件事並說明差異。"
+  },
+  {
+   "where": "clusters[clu.war.military_service.16] | clusters[clu.war.military_service.01]",
+   "severity": "minor",
+   "problem_zh": "群 16 含 50.05.b（猛將出自卒伍，是任官原則）與 49.15.b（盡地力、固守），不全是「以賞罰使人耕戰」；群 01 的 clm.riyad.234.p03.j 重點是作戰前須先皈依，屬參戰的前提限定而非受召出征義務。",
+   "suggestion_zh": "50.05.b 標 peripheral；p03.j 標為限定（qualifier）或另列。"
+  },
+  {
+   "where": "clusters[clu.war.military_service.18] | comparison.positions[confucianism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "clm.jinsilu.14.025.m 是范仲淹對十八歲張載的個別勸告，群標題「儒者不必從事兵事」與「有勸儒者勿事兵者」把它寫成通則。",
+   "suggestion_zh": "改為「范仲淹勸張載以名教為務」這類限定說法。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "「神職人員不得持武器」僅出自 Aquinas，position_zh 未署名；scope_zh 的「猶大家族」語意不清（16 章是西滿對其子的勸勉，3 章是猶大的軍隊）。語料另有士兵行為規範（如 clm.luke.03.10-14.c–e，未標本概念），顯示並非只有禁止或免役兩面。",
+   "suggestion_zh": "寫明「依 Aquinas」；scope 改為「猶大的軍隊、西滿的兩子」；notes 或 cannot_claim 註明士兵行為規範不在本概念內。"
+  },
+  {
+   "where": "differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "以 clm.quran.004.r13.d（位階比較，僅把傷病者排除在比較外）作為「病弱免役」的依據，支持較弱。",
+   "suggestion_zh": "改引 clm.riyad.001.p01.i 或 clm.riyad.234.p07.f。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：語料中本概念無主張的傳統（如耆那教、道教等）不能解讀為贊成、反對或中立；也不能把「剎帝利應戰」「受召出征」讀成不問戰爭是否正當的義務。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

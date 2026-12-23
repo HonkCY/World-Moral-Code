@@ -1,0 +1,79 @@
+{
+ "concept": "property.usury",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場分布與衝突的基本型別大致與主張相符，引用的主要立場未見方向寫反。主要問題：兩項 agreement 把對象與強度不同的規範寫成相同或一致；基督教內部 usury 定義之爭把衛斯理「unlawful interest」的一種讀法當作定論；猶太教向外人取息是否為義務的爭議（紀錄已載）未呈現。其餘為分群混雜、借貸義務強度差異漏記與 cannot_claim 補充。",
+ "issues": [
+  {
+   "where": "comparison.agreements[2] same_norm_different_reasons",
+   "severity": "major",
+   "problem_zh": "把阿奎那、古蘭經、利未記 25:35–38 列為「同一規範、理由不同」，但規範並不相同：阿奎那是向任何人取息都不正當；利未記該主張只限向貧窮、無力維持的同胞；古蘭經兩筆的對象是信士。利未記分在 clu.02、阿奎那與古蘭經在 clu.01，分群本身也顯示要求不同。",
+   "suggestion_zh": "改為 overlapping，明寫交集僅是「某些借貸不得取息」，並分別列出對象（一切人／信士／貧困同胞）；理由差異照寫。"
+  },
+  {
+   "where": "comparison.agreements[1]「都不容債權人無限制取利」",
+   "severity": "major",
+   "problem_zh": "猶太教列入本項，只舉出埃及記對窮人的禁令；同傳統的 pos198.a 要求向偶像崇拜者取息，所收主張沒有對此給任何上限，因此「都不容債權人無限制取利」對猶太教文本不成立。本項又把全面禁止、只禁向特定人、法定利率三種不同規範併成一句「同」，蓋過了主要分歧。",
+   "suggestion_zh": "刪除此項，或改寫為限定句：「各傳統都有至少一處限制債權人取利的文本，但限制的對象與程度差別很大，猶太教《誡命書》另有向外人取息的要求。」不宜列為 agreement 時，移到 differences（strength／scope）。"
+  },
+  {
+   "where": "conflicts[conf.property.usury.scope-of-usury-christian]",
+   "severity": "major",
+   "problem_zh": "把衛斯理的「usury, that is, unlawful interest」讀成「法律容許範圍內的利息可收」。原文沒有說 unlawful 是依民法、神的律法或道德律；阿奎那譯文本身也說一切利息「by its very nature unlawful」，兩句用詞可以相容。現行 description、conditions（「法律容許範圍內的利息」）與 for_person（「能否收合法利息」）把一個讀法當成已確定的分歧，type 為 intra_tradition 亦偏強。",
+   "suggestion_zh": "type 改為 interpretive（alternative: intra_tradition、no_conflict）；寫明 unlawful 的判準語料未界定，只有在讀作「民法容許者即非 usury」時才與阿奎那（明言人法容許不使取息合乎正義，a01.h）衝突。position 的 internal_variation「usury 範圍有…兩種」同步加上保留。"
+  },
+  {
+   "where": "comparison.positions[judaism].internal_variation_zh；conflicts[conf.property.usury.interest-from-outsiders / psalm15-vs-outsider-interest]",
+   "severity": "major",
+   "problem_zh": "pos198.a 的紀錄（known_issues）載明：同段編者註記稱 Raavad 與 Nachmanides 反對把向外人取息列為積極誡命（即是否「必須」取息在猶太教內部有爭議）。分析把「《誡命書》要求向外人取息」呈現為無爭議的讀法，內部差異只寫申命記分同胞與外人，兩筆衝突的 resolution 也未提，容易讓讀者以為猶太教規定必須向外人收息。",
+   "suggestion_zh": "在 internal_variation 與兩筆衝突的 resolution 加上：依該段編者註記，有權威反對將其列為積極誡命（許可與義務之別），此為註記轉述、未獨立查證，語料未收其原文。cannot_claim 加「不能說猶太教一致要求向外人收息」。"
+  },
+  {
+   "where": "conflicts（漏列）；comparison.differences",
+   "severity": "minor",
+   "problem_zh": "借貸是否為義務的差異未記錄：pos197.a 稱借給窮人是義務而非任意（חובה ולא רשות），西敏 Q141.d、申命記 15 亦為要求；阿奎那 a01.f 說出借屬勸諭、並非任何情況都有義務。differences 沒有 strength 面向。阿奎那該筆的已知限制指出並未免除一切出借義務，所以不一定是衝突。",
+   "suggestion_zh": "增加 differences aspect=strength；或加一筆 interpretive（alternative: no_conflict）衝突並註明阿奎那只否定「任何情況都須出借」。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "申命記一句寫「（見該主張的例外欄）」是整理者內部用語；同一面向漏了 pos198.a（不只許可而是要求向外人取息），且申命記的許可與《誡命書》的要求強度不同，未指出。",
+   "suggestion_zh": "改為直述：「申命記 23 章許向外邦人取息；《誡命書》讀作誡命」，引 deuteronomy.23.17-20.c、pos198.a。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "上座部的依據只有注釋書敘述古王「三年不取利息」的貸款（稱許一項古代治理方式，非借貸者的規範，且免息有三年期限），放在「受到要求或稱許」的跨傳統一致中未加限定。特倫多一側是要求、猶太教是誡命，性質不同。",
+   "suggestion_zh": "在 statement 註明上座部僅為注釋書對古王三年無息貸款的稱述，不是對一般人的要求。"
+  },
+  {
+   "where": "comparison.agreements[3]；clusters[clu.property.usury.08].label/norm",
+   "severity": "minor",
+   "problem_zh": "上座部的 Vinaya 禁令只針對比丘尼（kd20.10.n），「出家眾」過寬（比丘的放貸規定本概念未收）；mn4 注釋一筆對象是「沙門、婆羅門」的不淨生計。clu.08 norm 寫「出家眾…不得」，又收入未限定身分的 manu.11.am（高利貸罪）與阿帕斯檀跋贖罪條，與標籤「特定身分」不符。",
+   "suggestion_zh": "agreement 改「比丘尼（另注釋書論沙門、婆羅門的活命）與婆羅門、剎帝利」；manu.11.am 移到 clu.07 或另註為不限身分。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 只寫「無息貸款能攝持人心」，這是稱許古王貸款的理由，不是比丘尼禁令或不淨生計判語的理由，並排容易誤讀為禁令理由；consequences_zh 漏了 an8.1／sn3.9 所述國家繁榮安穩的後果。",
+   "suggestion_zh": "reasons 註明「僅就古王無息貸款；禁令部分所收主張未給理由」，consequences 補上。"
+  },
+  {
+   "where": "clusters[clu.property.usury.04]",
+   "severity": "minor",
+   "problem_zh": "標籤「變相收息也不許」混入摩奴質物規則：143-157.b（不得贈與或出售質物）、.c（不得強用質物）是財產保護規定，.e 是擅用後減半息的補償，.a 在容許利息的制度內防重複收益，都不是把這些行為當作「變相利息」而禁止。",
+   "suggestion_zh": "阿奎那諸條留在本群；摩奴質物規則另立「質物使用與利息抵扣」群，或把標籤改寬並說明兩者前提相反。"
+  },
+  {
+   "where": "clusters[clu.property.usury.01]：quran.004.r22.h / r22.i；aquinas a01.h",
+   "severity": "minor",
+   "problem_zh": "古蘭經 4 章兩筆是敘述某一群體已被禁止卻仍取息、侵吞財物而受責，不是對一般人的直接禁令表述；r22.h 列為 core 偏高。r22.i（不義侵吞財物）與 a01.h（法律容許不等於正義）也不是「不得收息」的同一要求。",
+   "suggestion_zh": "r22.h 改 variant 並註明敘事對象；r22.i、a01.h 改 peripheral。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項容易被誤推的限制：猶太教文本並非禁止一切利息（亦非各處都限於同胞：詩篇、箴言、以西結未寫借方）；上座部的無息貸款稱許出自注釋書的古代傳說，不能當作經典對政府或在家人的要求。",
+   "suggestion_zh": "補上兩條；並在 positions[judaism].scope 註明詩篇 15、箴言 28、以西結書各條未限定借方。"
+  }
+ ]
+}

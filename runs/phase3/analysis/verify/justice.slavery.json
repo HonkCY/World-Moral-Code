@@ -1,0 +1,109 @@
+{
+ "concept": "justice.slavery",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "201 筆主張都已分群，整體立場大致有據。主要問題：兩則 agreements 抹平了保護或受話對象的差異；阿帕斯坦巴的爭議讀法只呈現許可一面；猶太與伊斯蘭立場略去文本中主人支配奴僕的重要內容；人口買賣衝突在對象不同下標為 logical。另有若干不成立的衝突、分群混雜與 cannot_claim 缺漏。",
+ "issues": [
+  {
+   "where": "comparison.agreements[在家信徒或受戒者不應以販賣人口為業]",
+   "severity": "major",
+   "problem_zh": "所引印度教主張（gautama.07.14-26.a）及本群其他印度教主張（manu.10.073-086.t、apastamba.1.20.09-16.b）的對象都是婆羅門，而且多限於婆羅門困厄時經商；不是「在家信徒或受戒者」。kind 標 same_norm 掩蓋了對象差異。",
+   "suggestion_zh": "改寫為「所收三方各對特定身分（優婆塞、菩薩戒受持者、經商的婆羅門）設禁售人口之限」，kind 改 overlapping，並註明印度教部分只及於婆羅門。"
+  },
+  {
+   "where": "comparison.agreements[僕役不應被加以過度或嚴酷的勞役]",
+   "severity": "major",
+   "problem_zh": "leviticus.25.39-46.d 只保護賣身的以色列同胞（同段 25:44–46 另准永久役使外族奴婢，即本分析所引 .f）；riyad.237.f 則指「手下」的奴僕。標 same_norm_different_reasons 使人以為兩者規範相同，掩蓋了保護對象的差異。",
+   "suggestion_zh": "kind 改 overlapping，陳述中寫明猶太一方限同胞；可另記基督宗教的相關主張（colossians.04.01-06.a、sirach.33.25-33.e）是否納入。"
+  },
+  {
+   "where": "comparison.positions[hinduism].internal_variation_zh | clusters[clu.justice.slavery.02]",
+   "severity": "major",
+   "problem_zh": "寫「《阿帕斯坦巴》依英譯讀法容許同類互換（含人）」。apastamba.1.20.09-16.c 的主張陳述本身是「彼此互換，同樣不合規定」；許可只是英譯讀法的例外，紀錄標為 contested，並說原文本身不能定。分析只呈現許可一讀。",
+   "suggestion_zh": "改為「同類（含人）能否互換有兩讀：一讀同樣不合規定，英譯讀作可換；原文本身不能定」。群 02 的 note_zh 同步修改。"
+  },
+  {
+   "where": "comparison.positions[judaism] | clusters[clu.justice.slavery.12]",
+   "severity": "major",
+   "problem_zh": "exodus.21.17-21.c 的例外（奴僕若撐過一兩天就不追究，「因為他是主人的銀錢」）在 position、differences 與群註中都沒有出現；該筆只以 variant 列在「善待僕役」群。猶太立場因此漏掉文本中把奴僕視為主人財產、限縮追究的部分。",
+   "suggestion_zh": "在 judaism 的 position_zh 或 internal_variation_zh 寫明此例外；該筆移到群 14 或另立「傷害奴僕的追究與限度」群。"
+  },
+  {
+   "where": "comparison.positions[islam] | comparison.differences",
+   "severity": "major",
+   "problem_zh": "position 只寫「女奴的規定」與「女奴出售」。所引 quran.070.r01.g 的內容是與「右手所擁有者」的性關係不受責備，這是主人對女奴支配的重要面向，讀者從現文看不出來；同時也沒有並列 quran.024.r04.k（不得強迫女奴賣淫）。",
+   "suggestion_zh": "在 position_zh 中性寫出：經文准許主人與「右手所擁有者」的性關係，另禁止強迫女奴賣淫。"
+  },
+  {
+   "where": "conflicts[conf.justice.slavery.human-trade]",
+   "severity": "major",
+   "problem_zh": "標 logical，但三方受話對象不同（以色列人向外族買奴；佛教優婆塞；菩薩戒受持者），conditions_zh 自己也寫「受話群體與時代不同」，for_person_zh 又說不交易即不違反另一方的准許。依規範，對象或條件不同不應標 logical。利未記一筆是准許，不是要求。",
+   "suggestion_zh": "type 改 contextual，logical 放 alternative_types。"
+  },
+  {
+   "where": "comparison.agreements[贖回或解救落入奴役者]",
+   "severity": "minor",
+   "problem_zh": "三方對象差異很大：mt-matnot-aniyim.08.13.a 限自賣或欠債被擄的猶太人且限第一、二次；fanwang.minor31.a 限佛像、經律與出家／發心者；quran.009.r08.a 是施捨用途之一。標 same_norm_different_reasons 過強。",
+   "suggestion_zh": "kind 改 overlapping，陳述寫明各自限定的對象。"
+  },
+  {
+   "where": "comparison.agreements[征伐中拘繫、奴役人民應受批評或放還]",
+   "severity": "minor",
+   "problem_zh": "猶太一方所引 2-chronicles.28.05-11.c 限於從「弟兄」中擄來者，而猶太律法類主張（deuteronomy.20.10-20、sefer-hamitzvot.pos190.c）准許或要求在其他戰爭中取人。同意陳述未標此限。",
+   "suggestion_zh": "註明猶太一方限於同族俘虜，並連到 conf.justice.slavery.captives-war。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "sutrakritanga.2.01.p03.c 的紀錄沒有任何理由或後果。分析把「這些人無法說明行為善惡、陷於享樂」改寫成 reasons_zh「否認罪責使人無法分辨善惡」與 consequences_zh「陷於享樂」，是對被批評者的描述，不是反對買賣人口的理由與後果。",
+   "suggestion_zh": "reasons_zh、consequences_zh 改為「所收主張未給」。"
+  },
+  {
+   "where": "comparison.positions[islam].consequences_zh | comparison.differences[population]",
+   "severity": "minor",
+   "problem_zh": "「釋奴者脫離火獄」在 riyad.236.a 明限於釋放穆斯林奴隸；quran.004.r13.b 也限信奴。differences 的受保護範圍只列同胞、自由人、再生族、一切人，漏了依宗教身分的限定。",
+   "suggestion_zh": "consequences_zh 加「（聖訓限穆斯林奴隸）」；population 差異加入信仰身分。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "逃奴問題只比對猶太內部。知識庫另有 riyad.349.a（譴責奴隸逃離主人），未掛 justice.slavery；與申命記 23:15、誡命書 254 方向上有張力（一個對逃者、一個對收容者）。另 pli.dn2.p06.a 有奴僕出家後國王不再要他回來的敘述，也未掛本概念。",
+   "suggestion_zh": "至少在 notes_zh 或 cannot_claim 記下本概念標記不含這些主張；視需要補標概念後再比對。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "對奴僕施刑的方向差異未處理：sirach.33.25-33.b 建議對不服從者用刑具、加重腳鐐；riyad.282.e 以無故毆打須釋放為補贖，leviticus.25.39-46.d 禁嚴酷管轄同胞；德訓篇內部另有 33.25-33.e「待之如己」。differences 與 conflicts 都沒有列管教的界限。",
+   "suggestion_zh": "新增一則 difference（或 contextual／intra_tradition 衝突），寫明條件：不服從之奴、無故受罰、同胞身分各不相同。"
+  },
+  {
+   "where": "conflicts[conf.justice.slavery.canaanite-or-poor]",
+   "severity": "minor",
+   "problem_zh": "pos235 處理既有迦南奴隸是否釋放，mt-matnot-aniyim.10.17.a 處理家中任用誰；resolution 自己說兩者可同時遵行，question_zh 的二選一並非兩筆文本所提。不成衝突。",
+   "suggestion_zh": "刪除，改記為猶太 internal_variation（同一傳統中既有蓄奴規定，也有以窮人代奴的勸勉）。"
+  },
+  {
+   "where": "conflicts[conf.justice.slavery.brahmin-sale-vs-service] | conflicts[conf.justice.slavery.fugitive]",
+   "severity": "minor",
+   "problem_zh": "前者自述「不構成同一行為的要求與禁止」，不是衝突。後者是對夏甲一人的敘事話語與對收容者的律法，受話者與行為者都不同，衝突性薄弱。",
+   "suggestion_zh": "brahmin 一則刪除，改記於印度教內部差異；fugitive 可降為 interpretive 或移入 internal_variation。"
+  },
+  {
+   "where": "clusters[clu.justice.slavery.18]",
+   "severity": "minor",
+   "problem_zh": "pli.vin.kd01.47.b 的陳述是不得對已出家者採取行動，沒有提到奴僕（紀錄註明語境為債主或主人欲帶走出家者），且是頻婆娑羅王命的轉述；與申命記逃奴律並列而只標 variant，且被列入上座部 position 的主張清單，position_zh 卻未說明它。",
+   "suggestion_zh": "改標 peripheral，note_zh 寫明是王命轉述、非佛陀制戒、陳述未及奴僕。"
+  },
+  {
+   "where": "clusters[clu.justice.slavery.12] | clusters[clu.justice.slavery.17]",
+   "severity": "minor",
+   "problem_zh": "群 12「善待僕役」混入牛觸死奴僕賠償主人（exodus.21.28-32.c，是財產賠償）、女俘不得出售或留奴、主人打死奴僕的追究等不同規範。群 17「以施捨為德交付他人役使」混入猶大願代弟為奴、寧全家為奴不責長老（皆非施捨）。",
+   "suggestion_zh": "群 12 移出牛觸案與女俘諸筆（可另立群）；群 17 的兩筆敘事移出或改標 peripheral 並說明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "「儒、道、耆那所收主張很少」漏了墨家（僅一筆），且本比較沒有道家（daojia）主張，只有道教一筆。另缺：不能把限於同胞／同信仰者的保護推為對一切人；不能把菩薩捨子敘事或《梵網經》賣身供養推為一般准許出賣子女；各原文的「奴僕」並非同一制度（目前只在 notes_zh）。",
+   "suggestion_zh": "改為「儒、墨、道教、耆那所收主張很少」，並補上述三項。"
+  }
+ ]
+}

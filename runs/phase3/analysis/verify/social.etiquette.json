@@ -1,0 +1,109 @@
+{
+ "concept": "social.etiquette",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，1993 筆主張皆已入群，各傳統立場大致符合所收主張。主要問題：一條一致引錯主張；漏掉舔手指與食器的反向規範，以及印度教依淨穢與身分限制問安的分歧；一致處未涵蓋進食與衣著兩大領域。另有若干分群混放、整理過程用語殘留與次要缺漏。儒家、上座部等大宗傳統為抽讀與依群抽查，非逐筆核對原文。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0]（對尊長起身、行禮或讓位）",
+   "severity": "major",
+   "problem_zh": "猶太教的支持引用了 clm.avot.4.15.a，該主張是「要先向每一個人問安」，與對尊長、師長起身讓位無關；列入 judaism 的依據因此不成立。",
+   "suggestion_zh": "改引 clm.sefer-hamitzvot.pos209.a（尊敬賢者並在其面前起立），移除 clm.avot.4.15.a。"
+  },
+  {
+   "where": "conflicts（缺漏）：進食後舔手指、舔食器",
+   "severity": "major",
+   "problem_zh": "漏掉一組方向正好相反的主張：《利雅得》要求或勸勉舔淨手指與食盤（clm.riyad.016.p02.e、clm.riyad.109.a、clm.riyad.109.b），上座部與《四分律》的戒條則禁止進食時舔手、舔缽或以舌舔食（clm.pli.vin.bu.sk52.a、sk53.a、clm.sifen-bhiksu.sk044.a）。",
+   "suggestion_zh": "新增 contextual 衝突：對象分別是穆斯林一般信徒與佛教出家眾，動作與情境（戒條限定進食中）也需說明；evidence 兩側各引原文。"
+  },
+  {
+   "where": "conflicts（缺漏）與 comparison.differences[norm：問安對象]：印度教的問安限制",
+   "severity": "major",
+   "problem_zh": "問安對象的分歧只引猶太教、伊斯蘭與基督教，漏掉語料中印度教依身分與淨穢的限制：有學問者不應向不懂回禮的婆羅門敬禮（clm.manu.02.120-133.d）；自身不淨時不得問禮、不得向不淨者問禮、也不得回應問禮（clm.apastamba.1.14.12-21.e、.f）。這些與「先向每一個人問安」（clm.avot.4.15.a）及「受問候應回應」（clm.quran.004.r11.p）在特定條件下方向相反，但衝突清單完全沒有印度教的跨傳統項目。",
+   "suggestion_zh": "新增 contextual 衝突（寫明條件：不淨、對方不懂回禮），並把上述主張加入該 difference 與 positions[hinduism] 的 scope/internal_variation。"
+  },
+  {
+   "where": "comparison.agreements（整體缺漏）",
+   "severity": "major",
+   "problem_zh": "只列四條一致，未處理主張量最大的兩個領域：進食舉止與衣著。例如口中含食不言或進食少語、不出聲（clm.pli.vin.bu.sk43.a、sk50.a、clm.sifen-bhiksu.sk038.a、clm.analects.10.08.o），不從食堆頂部或盤中央取食（clm.pli.vin.bu.sk35.a、clm.riyad.107.b），衣著整潔合身分（clm.mt-deot.5.09.a、clm.dizigui.3.03.a、clm.pli.vin.bu.sk02.a）。讀者會以為跨傳統共通處只在問安、起身、發言與進屋。",
+   "suggestion_zh": "補上進食舉止與衣著的 overlapping 條目，註明各自對象（出家眾戒條、在家、學者）與細節差異；summary_zh 的「常見共通處」也相應補充。"
+  },
+  {
+   "where": "comparison.agreements[1]（不搶答不插話）",
+   "severity": "minor",
+   "problem_zh": "clm.liji.01.009.b 講的是長者發問時要先辭讓再答，不是「不插話」；另外上座部、猶太教有直接相關主張卻未列入（clm.pli.mn95.p02.b、clm.pli.an6.60.p01.a、clm.avot.5.07.b）。",
+   "suggestion_zh": "儒家改引 clm.liji.01.024.d（毋儳言），systems 補 theravada、judaism。"
+  },
+  {
+   "where": "conflicts（缺漏）：比丘之間與僧人稱呼",
+   "severity": "minor",
+   "problem_zh": "耆那教禁止僧人稱人為「朋友」、以族姓稱人（clm.sutrakritanga.1.09.bi、.bj）；上座部允許資深比丘以族姓或 āvuso 稱呼資淺比丘（clm.pli.dn16.p29.d）。方向相反，未列入衝突也未在 differences 提及。",
+   "suggestion_zh": "新增 contextual 衝突或在 differences 記一條（不同僧團、長幼方向不同）。"
+  },
+  {
+   "where": "conflicts（缺漏）：伊斯蘭的讓座與起身",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.129.a（不可叫人起身再坐其位）與 clm.quran.058.r02.f（被要求起身時應起身）表面相對，語料內同屬伊斯蘭而未檢查。",
+   "suggestion_zh": "補一筆 intra_tradition 或 no_conflict：前者限制要求他人讓位的人，後者規範被要求者。"
+  },
+  {
+   "where": "conflicts[conf.social.etiquette.sneeze-blessing].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "寫「本部分所收律條摘要另標有對在家關係的容許，例外情形應查該段全文」，是整理過程用語，且沒有告訴讀者例外是什麼；主張紀錄已載明：在家人對打噴嚏的比丘說「願你長命」時，比丘可回「願你長久活著」。",
+   "suggestion_zh": "直接寫出該例外與原文所說的緣由（在家人重視吉祥），刪去「本部分」等字樣。"
+  },
+  {
+   "where": "conflicts[conf.social.etiquette.decline-or-not].type",
+   "severity": "minor",
+   "problem_zh": "說明本身認定兩者是不同行為、不構成同條件下的相反要求，type 卻標 contextual（no_conflict 只列在 alternative_types）。",
+   "suggestion_zh": "type 改為 no_conflict。"
+  },
+  {
+   "where": "clusters[clu.social.etiquette.36]",
+   "severity": "minor",
+   "problem_zh": "標籤與規範是「不問安、不接待」，卻收入 clm.riyad.138.c；該主張要求在有經者問安時回答「也願你們如此」，是要求回應。",
+   "suggestion_zh": "移到 clu.social.etiquette.32（受到問候應回應），note 註明回覆用語不同。"
+  },
+  {
+   "where": "clusters[clu.social.etiquette.31] 與 [32]",
+   "severity": "minor",
+   "problem_zh": "31 是「主動向人問安」，卻收了多筆回應問候的義務（clm.riyad.131.c、027.p02.ag、132.b、144.h 為 core，023.p02.l 為 variant）；32「受到問候應回應」反而只有三筆，兩種規範混在一起。",
+   "suggestion_zh": "回應類主張改歸 32。"
+  },
+  {
+   "where": "clusters[clu.social.etiquette.08]、[54]、[56]",
+   "severity": "minor",
+   "problem_zh": "notes_zh 稱出家眾限定群不併入在家通用群，但在家通用的 08「嬉笑要有節制」收入《四分律》sk024、sk025 四條出家戒（它們同時在 56），上座部同類的 sk11、sk12 卻只在 56；標明「僅適用出家眾」的 54 則收入在家人的 clm.sirach.41.14-24.j。",
+   "suggestion_zh": "08 的出家戒移除（或上座部一併處理並改 notes_zh）；clm.sirach.41.14-24.j 移到 45 或 48。"
+  },
+  {
+   "where": "clusters[clu.social.etiquette.27]",
+   "severity": "minor",
+   "problem_zh": "比丘尼對比丘禮敬的群只收上座部；《四分律》的同類條文 clm.sifen-bhiksuni.pc175.a（起迎禮拜新受戒比丘）與 pc172.a（問義先請許）散在 24、12，看不出兩部律同有此不對稱規範。",
+   "suggestion_zh": "把 pc175.a、pc172.a 也歸入 27。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh／claims",
+   "severity": "minor",
+   "problem_zh": "稱「在家者亦有迎敬、稱呼與和顏的教導」，但代表主張中談和顏的 clm.pli-att.snp1.8.p03.e 對象是比丘；reasons_zh 也未提眾學法註解中「出於不恭敬而違犯」的依據（如 clm.pli.vin.bu.sk19.a）。",
+   "suggestion_zh": "在家部分改引在家主張（起迎、坐位、不插話等），和顏一項標明為比丘；reasons_zh 補上以恭敬與否判定違犯。"
+  },
+  {
+   "where": "comparison.positions[islam].position_zh",
+   "severity": "minor",
+   "problem_zh": "未提對猶太人、基督徒不先問安的限定（clm.riyad.138.a），而這正是伊斯蘭在本題與他傳統分歧之處；只在 scope_zh 以「部分涉及」帶過。",
+   "suggestion_zh": "position_zh 或 scope_zh 寫明此限定與混合聚會可問安的並列傳述，claims 加入 138.a、138.d。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少針對本題主要分歧的提醒：不能說各傳統都要求向所有人問安；也不能把上座部、《四分律》大量重複平行的戒條筆數當作獨立要求數。",
+   "suggestion_zh": "補上這兩條。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「這部分所用欄位多為戒條本身」是整理過程用語，讀者無法理解。",
+   "suggestion_zh": "改為「所收條文多只列戒條，少附理由」。"
+  }
+ ]
+}

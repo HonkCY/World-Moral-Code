@@ -1,0 +1,67 @@
+{
+ "concept": "sexuality.incest",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體引用與各傳統立場大致符合主張內容，cannot_claim 的方向正確，用語中性。主要問題：伊斯蘭禁婚清單漏掉乳親、繼女、兼娶兩姊妹；摩奴委任生育的兩筆衝突沒有揭露 anyasmin 的另一讀法；七傳統的「同規範」分類掩蓋了全面禁欲與親屬禁忌的不同；姪甥女與伯叔／兄弟之妻的分歧未指出；語料中的儒家同姓不婚未被提及。另有數項次要問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[islam]；clusters[clu.sexuality.incest.05]；comparison.differences[scope]",
+   "severity": "major",
+   "problem_zh": "伊斯蘭教立場把禁婚清單寫成「父親娶過的女子、母女姊妹、姑姨、甥姪女、岳母、親生子之妻」，漏掉同一段落中的乳母與乳姊妹（clm.quran.004.r04.j）、已圓房妻子之女（clm.quran.004.r04.l）、不得兼娶兩姊妹（clm.quran.004.r04.b）。這三筆未標 sexuality.incest（只標婚姻等概念），但屬同一禁列。讀者會以為古蘭經清單只有這些，且看不到它與利未記 18:18、neg345（妻在世時的姊妹）及 neg337–339（妻之女、孫女）的直接對應。",
+   "suggestion_zh": "在伊斯蘭教立場與 scope 差異中補入這三筆，註明各自條件與例外（未圓房者可娶其女、已經發生者除外）；註明這些主張未掛本概念標記（或補標記後併入群 05／另立乳親一項）。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.incest.niyoga-manu]",
+   "severity": "major",
+   "problem_zh": "把第 64 頌寫成與第 59–63 頌「准許與禁令相反」，但 clm.manu.09.056-070.h 的 known_issues 明載 anyasmin（另一人）有兩讀：「丈夫以外任何人」（衝突）或「夫弟、同團親屬以外的人」（只限制受任者，與第 59 頌相容）。分析完全沒提第二讀，resolution 只猜種姓或時代，且稱「所收主張未能單獨裁定」。",
+   "suggestion_zh": "description 與 resolution 寫出兩讀；type 可改 interpretive（alternative_types 保留 intra_tradition）。另說明第 68 頌的譴責不分受任者，但該頌以 tataḥ prabhṛti 限定時間。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.incest.levirate-vs-niyoga-ban]",
+   "severity": "major",
+   "problem_zh": "這組衝突完全建立在「第 64 頌禁止夫弟受任」的讀法上；若讀作夫弟以外的人不得受任，摩奴這一句並不禁止弟弟與寡嫂生子。問題與描述沒有揭露此前提，且猶太收繼婚是婚姻、摩奴委任是非婚姻的受任生育，對象也不同。",
+   "suggestion_zh": "改為 interpretive 並寫明讀法前提（或改記 no_conflict／刪除）；question_zh 不要把兩種制度寫成同一個「是否應與寡嫂生子」而不加說明。"
+  },
+  {
+   "where": "comparison.agreements[2]（母親、女兒或姊妹…七個傳統）",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但上座部、漢傳大乘（梵網）、耆那的所引規範是出家／菩薩戒的全面禁淫，不是親屬禁忌，對象與內容都不同，不是「同一規範不同理由」。耆那該筆只舉女兒、兒媳等，未提母親與姊妹。「七個傳統」的並列容易讀成七傳統都有亂倫禁令。",
+   "suggestion_zh": "kind 改 overlapping；或把 same_norm 限於有親屬禁令的猶太、基督、伊斯蘭、印度教，三個全面禁欲文本另寫一句說明其結果涵蓋親屬而規範依據不同。"
+  },
+  {
+   "where": "clusters[clu.sexuality.incest.06]；comparison.differences[scope]",
+   "severity": "major",
+   "problem_zh": "漏掉重要分歧：古蘭經明禁兄弟之女、姊妹之女（clm.quran.004.r04.a），所收利未記與《誡命之書》清單沒有姪女、甥女。群 06 的標籤與 norm 把「姑母、姨母、伯叔母、叔伯或甥姪女」合為一項，讀者會以為猶太文本也禁叔姪／舅甥婚。另外，伯叔之妻、兄弟之妻為猶太文本所禁，不在古蘭經清單內，而清單外者依 r04.d 可求娶，這一方向的差異也未指出（衝突只處理表親）。",
+   "suggestion_zh": "在 scope 差異中寫明：姪甥女（古蘭經禁、所收猶太文本未列，不等於明文准許）；伯叔之妻與兄弟之妻（猶太禁、古蘭經清單未列）。群 06 分開或在成員 note 標明 norm 中各項由誰要求；cannot_claim 增「不能說猶太文本禁止或准許叔姪婚」。"
+  },
+  {
+   "where": "comparison.cannot_claim；summary_zh；clusters[clu.sexuality.incest.08]",
+   "severity": "major",
+   "problem_zh": "只說儒家「在此概念上沒有標記立場的主張」，但語料有直接相關的同姓不婚規範：clm.liji.01.027.p、clm.liji.30.035.a、clm.liji.16.007.b（百世不通婚）、clm.analects.07.30.e。這與群 08 的同氏族（gotra）限制是最直接的跨傳統對照，整份分析讀起來像儒家沒有親屬婚配限制。",
+   "suggestion_zh": "在 cannot_claim／notes_zh 明寫語料收有儒家同姓不婚（列出 id），因未標本概念而未納入比較；較佳做法是補標記後加入群 08 與儒家立場。"
+  },
+  {
+   "where": "clusters[clu.sexuality.incest.02]；[clu.sexuality.incest.06]；comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "neg351.a（與父親）、neg352.a（與父親的兄弟）是對男子說的男男性關係禁令，卻和異性亂倫禁令一起列為 core，群 06 標籤用「結合」、norm 用「性交或嫁娶」；分析各處未說明這兩筆的性質。",
+   "suggestion_zh": "在成員 note 寫明「男子與男性親屬間的性交（另加於同性性交禁令）」，標為 variant。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.incest.cousin-marriage]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭一方的主張是「列外可娶」（clm.quran.004.r04.d），evidence 的 side a 卻只引禁列（r04.a），沒有支持准許的引文；另 alternative_types 列 logical，但文中自己指出一方是准許而非要求，不構成邏輯衝突。",
+   "suggestion_zh": "evidence 加入 r04.d 的原文 وَأُحِلَّ لَكُم مَّا وَرَآءَ ذَٰلِكُمْ 作 side a；alternative_types 改為 no_conflict 或留空。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.incest.gurutalpa-or-avakirnin]",
+   "severity": "minor",
+   "problem_zh": "question_zh 說「與所列親屬性交」，但 clm.gautama.23.01-12.e 的清單包括友人之妻、學生之妻、牛，並非都是親屬。",
+   "suggestion_zh": "改為「與前條所列對象（含部分親屬）性交」。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "提到收繼婚例外，卻只引 neg344.a（禁令本身），沒有引收繼婚主張。",
+   "suggestion_zh": "加入 clm.sefer-hamitzvot.pos216.a 或 clm.deuteronomy.25.05-10.b。"
+  }
+ ]
+}

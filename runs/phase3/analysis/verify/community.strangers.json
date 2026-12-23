@@ -1,0 +1,91 @@
+{
+ "concept": "community.strangers",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "90 筆主張全部已分群，猶太教部分大致忠於主張。主要問題有四：印度教的 cannot_claim 稱語料未收其他相關條目，與知識庫不符；各傳統分布只依本概念標籤而未說明，款待概念下的大量主張使部分敘述容易誤讀；第一條一致之處混合了命令、稱許與自述，理由與後果也混寫；施惠先後一組衝突實為一方未談及。另有分群放置、漏引經文與缺少提醒等次要問題。整理者（AI）的查核。",
+ "issues": [
+  {
+   "where": "comparison.cannot_claim[2]; comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "cannot_claim 寫「語料未收其他相關條目」，與知識庫不符。generosity.hospitality 下有大量印度教款待客人的主張（本次查詢該概念共 111 筆印度教主張），例如 clm.manu.03.099-107.a（量力恭敬款待賓客）、clm.manu.03.099-107.d（不拒絕傍晚到訪的客人）、clm.manu.04.015-029.j、clm.apastamba.2.04.01-14.d（不可拒絕求食者）。position 只列「不與不相識者同行」並寫「所收僅此一條」，讀者會以為語料中的印度教對外來者只有戒慎。",
+   "suggestion_zh": "改為「本概念標籤下僅收《摩奴法典》一條；款待客人的主張另收於 generosity.hospitality，不能由本條推斷印度教不款待客人」。position 的 internal_variation_zh 註明同一事項，並可列上述主張 id。"
+  },
+  {
+   "where": "comparison.summary_zh; positions[theravada|islam|confucianism|christianity]; cannot_claim[4]",
+   "severity": "major",
+   "problem_zh": "各傳統分布只反映 community.strangers 標籤，沒有向讀者說明。generosity.hospitality 另收直接談客旅與來客的主張：伊斯蘭如 clm.nawawi40.15.c、clm.riyad.094.e（待客三日）、clm.riyad.282.q（善待旅人）；基督宗教如 clm.matthew.25.31-39.a（照顧陌生人）、clm.romans.12.09-21.k、clm.didache.12.a；上座部、儒家也有多筆。因此「伊斯蘭有問安與接納遷徙者」「佛教僅一條注釋書敘事」容易被讀成整個語料的情況。另外第 5 條 cannot_claim 用「佛教」，所收系統實為上座部。",
+   "suggestion_zh": "summary 與各 position 明寫「依本概念標籤下的主張」，並指向款待概念；回報標籤缺口（至少 matthew.25.31-39.a、romans.12.09-21.k、riyad.282.q、manu.03.099-107 應考慮加標 community.strangers）。「佛教」改為「上座部」。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「應接待或照顧客旅」列為 same_norm_different_reasons，但四方規範強度不同：上座部 clm.pli-att.dhp.02.07.p03.a 是稱許敘事，clm.job.31.29-40.c 是約伯的清白自述（praise），都不是「應」；孟子一條是諸侯盟約。理由欄「天使與最小弟兄、治道、果報」也不成立：「最小弟兄」出自屈梭多模一條，未列入 claims；果報在上座部主張中是後果而非理由；約伯與孟子兩條未附理由。",
+   "suggestion_zh": "改為 overlapping，寫成「都正面看待接待外來者，但有的是命令（希伯來書）、有的是君主盟約（孟子）、有的是稱許或自述（約伯、法句經注）」；理由與後果分開寫，若提最小弟兄則補 clm.chrys-mt.h079.p02.e。"
+  },
+  {
+   "where": "conflicts[conf.community.strangers.kin-priority]",
+   "severity": "major",
+   "problem_zh": "這組衝突不成立。阿奎那 clm.aquinas-st.2-2.q031.a03.a 談其他條件相同時的施惠次序，《利未記》19:34 沒有談資源分配次序（resolution 自己也這樣寫），屬於把沒有談到當成衝突。阿奎那一條也未專論外來者；《利未記》在基督宗教中也是經典，但本條把它只當猶太教一方。屈梭多模一條同樣沒有主張「陌生人與親屬不分先後」。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 可留 interpretive），標題改為「施惠次序與愛寄居者：是否相衝」，說明兩者回答不同問題。"
+  },
+  {
+   "where": "conflicts[conf.community.strangers.one-law-carrion]",
+   "severity": "minor",
+   "problem_zh": "漏掉最直接相關的經文：clm.leviticus.17.13-16.c 規定本地人或寄居者吃自死或被撕裂的動物，都須洗衣沐浴、到晚上才潔淨。這與《申命記》14:21 對以色列人與寄居者的差別處理正好構成對照。現在配對的幾條「同一律法」分屬逾越節、刑罰與獻祭，與自死動物無關。",
+   "suggestion_zh": "把 clm.leviticus.17.13-16.c 加入 claims 與 evidence，作為主要對照（跨 concept 可註明），「同一律法」句降為背景。"
+  },
+  {
+   "where": "conflicts[conf.community.strangers.lodging-risk]",
+   "severity": "minor",
+   "problem_zh": "傳統內部對「接待前先辨別」已有材料未用：clm.didache.12.a（先接待再考察來客）、clm.2-john.01.04-11.g（不接待不帶此教導者入屋）、clm.sirach.11.29-34.a（勿任意引人入家）。《便西拉》a 條顯示 c 條的脈絡是不任意引人入家。",
+   "suggestion_zh": "在 resolution_zh 引這三條，並註明它們標在 generosity.hospitality。"
+  },
+  {
+   "where": "conflicts[conf.community.strangers.who-is-ger]",
+   "severity": "minor",
+   "problem_zh": "resolution 只寫「見主張附註」，沒有引實際主張。不阻止外教貧者取用是獨立主張 clm.mt-matnot-aniyim.01.09.a，理由是和平之道。另外「入教者」限定在 01.09.b 只及於濟貧饋贈條文，愛皈依者出自《知識》另一處（mt-deot），不宜合說成「同段」。",
+   "suggestion_zh": "resolution_zh 直接引 clm.mt-matnot-aniyim.01.09.a 與其理由，並分開說明兩處限定的範圍。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「善意的表示及於不相識或外來的人」把三種不同規範併在一起：問安（口頭行為）、愛寄居的外來居民（完整的對待義務）、稱許該猶為弟兄（同信者，含陌生者）所作之事。共同點很薄，且 3 John 的對象是弟兄。",
+   "suggestion_zh": "刪除此條，或改寫成明確指出行為與對象都不同，不作為一致之處的重點。"
+  },
+  {
+   "where": "clusters[clu.community.strangers.01]",
+   "severity": "minor",
+   "problem_zh": "群的規範是「愛寄居者、視如本地人」，但 clm.riyad.046.r（輔士愛遷徙的同信者，描述句）與 clm.3-john.01.05-10.e（對弟兄的忠信）都沒有「待如本地人」的內容，對象是己群成員。",
+   "suggestion_zh": "兩條移出本群（3-john 已在 08；riyad.046.r 可另立「接納遷徙的同信者」群，或併入 09 並加註）。"
+  },
+  {
+   "where": "clusters[clu.community.strangers.03]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.022.r03.c 是常住者與外來者使用禁寺平等，不是審判或律法適用上的同等。",
+   "suggestion_zh": "移到獨立群或 06（共享聖所與節慶）並註明；或把群標籤放寬為含場所使用。"
+  },
+  {
+   "where": "clusters[clu.community.strangers.14]",
+   "severity": "minor",
+   "problem_zh": "clm.sefer-hamitzvot.neg187.f 的原則是「不可吃」的禁令通常連獲益也禁止，屍肉給寄居者只是其中的例外。標為 core 會誤導。",
+   "suggestion_zh": "fit 改為 peripheral 並加註。"
+  },
+  {
+   "where": "clusters[clu.community.strangers.09]; positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "clm.genesis.34.18-31.c 是敘事人物哈抹父子對城人的勸說，不是傳統給出的規範；目前計入猶太教 stance 的 recommend。",
+   "suggestion_zh": "fit 改為 peripheral，note 註明不代表經文認可。"
+  },
+  {
+   "where": "comparison.positions[christianity].claims",
+   "severity": "minor",
+   "problem_zh": "clm.3-maccabees.06.01-15.a 是祈禱中陳述己群在異鄉遭難，不說明基督宗教如何對待外來者，不適合當代表主張。",
+   "suggestion_zh": "自 position 代表清單移除（分群保留 peripheral 即可）。"
+  },
+  {
+   "where": "comparison.cannot_claim（缺項）",
+   "severity": "minor",
+   "problem_zh": "缺兩項提醒：(1) 希伯來聖經的寄居者律法在本庫歸於 judaism，基督宗教 position 沒有列，不代表基督徒不承認這些經文；(2) 耆那教、錫克教、道教、大乘等在本概念沒有主張，不代表沒有相關教導。",
+   "suggestion_zh": "補上這兩條 cannot_claim。"
+  }
+ ]
+}

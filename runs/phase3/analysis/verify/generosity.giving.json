@@ -1,0 +1,91 @@
+{
+ "concept": "generosity.giving",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體比較與衝突的類型判定大致有依據，所列衝突多已寫明對象與條件。主要問題有四：印度教立場把 Manu 對餐餘與祭食的禁令說得像對首陀羅施予的一般限制；「不分對象的普施」群混入要求區分受者的 Sirach 主張；伊斯蘭內部「困乏仍讓人」與「有餘裕才施、勿盡捐」的張力未記為衝突；reward-motive 衝突的上座部引文不能支持其所述。其餘為歸群雜入、同意項漏列傳統、個別引文偏弱。分群以抽查標題與重點主張方式檢查，未逐筆讀全部上座部主張。",
+ "issues": [
+  {
+   "where": "comparison.positions[hinduism] ; comparison.differences[scope]",
+   "severity": "major",
+   "problem_zh": "position_zh 寫「部分條文限制施予首陀羅」，differences 寫「Manu 限制給首陀羅與偽善者」，讀起來像不得施予首陀羅。所引 clm.manu.04.072-081.u 原文只禁止把餐餘（ucchiṣṭa）與祭食（haviṣkṛta）給首陀羅（並含教法、誓行等其他限制）；同一系統另有 clm.manu.03.092-098.a（把食物分給食犬者、失去身分者）、clm.manu.09.324-336.f（施食一切眾生）。",
+   "suggestion_zh": "改為「部分條文禁止把餐餘與祭食給首陀羅或不具相應德質者」，並註明 Manu 另有分食給失去身分者的條文；differences 的文字同步修改。"
+  },
+  {
+   "where": "conflicts[conf.generosity.giving.leftovers-to-lower-groups]",
+   "severity": "minor",
+   "problem_zh": "只把 Manu 4 章的禁令與 Apastamba 對舉，未提 Manu 自身 clm.manu.03.092-098.a 也要求把食物分給 śvapaca 等人，容易讀成兩部法典整體相反。",
+   "suggestion_zh": "在 resolution_zh 補入 clm.manu.03.092-098.a，說明差別在食物種類（餐餘／祭食與另行分出的食物）與場合。"
+  },
+  {
+   "where": "clusters[clu.generosity.giving.16]",
+   "severity": "major",
+   "problem_zh": "「不分對象的普施」群納入 clm.sirach.12.01-12.b（善待虔敬者、良善者，和同段 12.c 合起來正是要求區分受者），內容與群義相反。另有 clm.vidura.33.094-104.o（致力眾生安和，未言施予）、clm.pli-att.sn45.11.c（邪見者施助也生善受，講的是施者的見解，不是受者不分）。",
+   "suggestion_zh": "將 sirach.12.01-12.b 移至群 14（擇受者）；sn45.11.c 移出群 16（保留於公益出資或果報群）；vidura.33.094-104.o 移至周邊群 59。"
+  },
+  {
+   "where": "clusters[clu.generosity.giving.09]",
+   "severity": "minor",
+   "problem_zh": "「不求回報而施」群含多筆講果報或與不求回報無關的主張：clm.youposai.19.p06.af（隨受者得不同福報）、clm.youposai.06.p01.i（布施持戒心不動）、clm.riyad.036.g（求回賜的養家費算施捨）、clm.dizigui.5.09.b（給多取少）、clm.quran.073.r02.d（借給真主）、clm.quran.002.r38.a（施財有報酬）。",
+   "suggestion_zh": "移出明顯不相干者；以神賞報為前提者在 note_zh 標為「不求人回報」並與「不求任何果報」分開。"
+  },
+  {
+   "where": "clusters[clu.generosity.giving.24]",
+   "severity": "minor",
+   "problem_zh": "「捨盡或大幅超出常量」群把 clm.riyad.020.h、clm.riyad.234.p03.h（交出為出征預備的裝備）標為 core，另有 clm.riyad.060.p02.e（收成三分之一施捨）。這些不是變賣或捨出全部（大部）財物，與 Mark、Luke 的要求不同。",
+   "suggestion_zh": "兩筆裝備主張改列群 28 或標 peripheral；三分之一的例子移出此群。"
+  },
+  {
+   "where": "clusters[clu.generosity.giving.40] / [.52] / [.53] / [.42] / [.43] / [.17]",
+   "severity": "minor",
+   "problem_zh": "數筆歸群與群名不符：群 40（不義所得歸還）把 clm.aquinas-st.2-2.q063.a01.b（自願贈與可自定對象與數量）、q061.a03.b（無償贈與屬慷慨）當成員且前者標 core；群 52（限制）含 clm.pli.vin.kd08.22.a（可將衣布給父母，是許可）；群 53 含 sk33、sk38（次第食、不以挑剔心看他人鉢，非施予）；群 42 含 clm.riyad.371.j（多求恕）；群 43 含 clm.sefer-hamitzvot.neg187.f（食禁與獲益）；群 17 含 clm.2-maccabees.04.39-50.d（厚葬冤死者，與仇敵無關）。",
+   "suggestion_zh": "逐筆移至周邊群 59 或適當的群。"
+  },
+  {
+   "where": "comparison.agreements（施時甘心，施後不追悔）",
+   "severity": "minor",
+   "problem_zh": "systems 只列基督宗教、猶太教、印度教、道教，漏掉上座部最直接的主張（clm.pli.an6.37.a 六支具足的布施、clm.pli.dn5.p05.e 施主不後悔、clm.pli.an6.45.d 歡喜布施）。同樣，「供給飢渴者與缺衣者」一項漏掉上座部、印度教、漢傳佛教，而群 19 有其主張。",
+   "suggestion_zh": "補入相應傳統與主張 id。"
+  },
+  {
+   "where": "comparison.agreements / differences",
+   "severity": "minor",
+   "problem_zh": "群 07（施予的態度：恭敬、善言、不傷受者）有 59 筆、跨多個傳統（如 clm.quran.002.r36.c、clm.taittiriya.1.11.q、clm.pli.dn23.p14.d），agreements 卻沒有這一項；「非物質的施予或修行高於財施」中法施、靈性施捨（clm.aquinas-st.2-2.q032.a03.a）、教人以善（clm.mencius.3A.04.p03.c，朱注）的相近結構也未提。",
+   "suggestion_zh": "新增「施予時應恭敬、不傷受者」的 agreement；另以 overlapping 記法施／靈性施捨／教人高於分財，並寫明三者所指不同。"
+  },
+  {
+   "where": "conflicts（缺：伊斯蘭內部的全捨與保留所需）",
+   "severity": "major",
+   "problem_zh": "伊斯蘭所收聖訓一方面稱許困乏仍以他人為先、有求必應、把自己需要的衣物送人、空腹款待客人（clm.riyad.062.a、062.c、062.f、060.p01.j），一方面說最好的施捨在有餘裕時、先顧扶養者、勸勿盡捐（clm.riyad.036.m、057.p01.k、057.p01.j、002.p03.f）。這與已記的 sell-all-vs-keep-sufficient 屬同型張力，卻只記了基督宗教。position 的 internal_variation 有提及但沒有衝突紀錄。",
+   "suggestion_zh": "新增 intra_tradition（alternative: interpretive／contextual）衝突，說明稱許敘事與一般準則的適用條件差別。"
+  },
+  {
+   "where": "conflicts[conf.generosity.giving.reward-motive].evidence",
+   "severity": "major",
+   "problem_zh": "上座部一側的引文是「“Sakkā, sīhā”ti bhagavā avoca:」（世尊答「可以，師子」），完全沒有顯示果報或以果報勸施，無法支持 side a。resolution_zh 依據的 AN 7.52 也未列入 claims。",
+   "suggestion_zh": "改用 clm.pli.an5.34.a 證據中的「idampi sandiṭṭhikaṁ dānaphalaṁ.」或「idaṁ samparāyikaṁ dānaphalan”ti.」；把 clm.pli.an7.52.p01.a 加入 claims 與 evidence。"
+  },
+  {
+   "where": "conflicts[conf.generosity.giving.give-family-vs-dependents-first].evidence",
+   "severity": "minor",
+   "problem_zh": "side a 引文「sabbaññutaṃ patto ca imaṃ gāthaṃ abhāsi」只說「得一切知後說此偈」，沒有顯示捨出子女與妻。",
+   "suggestion_zh": "改用同一主張的另一段引文「Jāliṃ kaṇhājinaṃ dhītaṃ, maddideviṃ patibbataṃ; Cajamāno na cintesiṃ, bodhiyā yeva kāraṇā」。"
+  },
+  {
+   "where": "conflicts[conf.generosity.giving.secret-vs-leading]",
+   "severity": "minor",
+   "problem_zh": "標題與問題是「勸人、帶人施予」，但所引上座部 clm.pli.an3.135.a 只說應親近能給難給之物的朋友，沒有勸人施予或帶頭施予。",
+   "suggestion_zh": "改引群 45 中直接講自施並勸他施的主張，例如 clm.pli-att.dhp.06.05.p01.a。"
+  },
+  {
+   "where": "comparison.positions[jainism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "以 clm.sutrakritanga.1.09.al「分食與他者」對比 Acaranga「限同信仰者」。該句未說「他者」包括外人，且譯文句末有「智者應遠離這一切」的套語（主張 known_issues 指出與教導衝突），不足以構成內部差異。",
+   "suggestion_zh": "改為「Sutrakritanga 一句譯文說分食與他者，對象未指明，且該頌文本有疑點」，或刪去對比。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要保留：(1) 不能把贖罪贈物、祭分、喪贈、婚禮贈與（群 37–39，Manu／Gautama／禮記份量大）當作自願濟貧；(2) 不能由耆那「不供給異說者」推出其禁止一切急難救濟（語料僅 Acaranga 教團脈絡）。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

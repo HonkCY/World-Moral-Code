@@ -1,0 +1,79 @@
+{
+ "concept": "property.fair_trade",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "116 筆主張全部已歸群，衝突與立場大致有主張支持，未見不中性用詞。主要問題三項：耆那正行者被直接當作出家者（原主張稱未明）；上座部比丘戒買賣的主張未納入比較與衝突；第 12 群把相反的稅價規範併成一群。其餘為歸群、遺漏與衝突類型的小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[jainism] | comparison.differences[population] | clusters[clu.property.fair_trade.03] | conflicts[conf.property.fair_trade.renunciant-trade]",
+   "severity": "major",
+   "problem_zh": "clm.sutrakritanga.2.02.p07.t 的 population 註記是「第69節所述離營作與財產的正行者（是否專指出家者，文本未明）」。分析多處直接寫成「出家者」，衝突紀錄並據此標為 settled、稱「依適用身分即可分開」。",
+   "suggestion_zh": "改寫為「離營作與財產的正行者（是否專指出家者，文本未明）」；群標籤與 norm_zh 同步修改；衝突狀態改 provisional，並在 conditions_zh 註明此不確定。"
+  },
+  {
+   "where": "conflicts[conf.property.fair_trade.renunciant-trade] | comparison.differences[population] | comparison.positions[theravada] | cannot_claim",
+   "severity": "major",
+   "problem_zh": "語料中上座部有多條比丘不作買賣的主張（如 clm.pli.dn2.p07.y、clm.pli.mn27.p03.w、clm.pli.an10.99.p02.q，標在 work.forbidden_trades 等概念）。分析寫「上座部多數條文以比丘為對象，耆那教出家者連買賣也戒除」，讀起來像上座部比丘只戒作假、不戒買賣；出家／在家買賣的衝突紀錄也只把耆那放在禁止一方，漏掉上座部內部 clm.pli.snp2.14.p02.p（在家人如法買賣）與比丘戒買賣的分別。",
+   "suggestion_zh": "differences 改為「上座部比丘與耆那正行者都有戒除買賣的主張（上座部者標在他概念）」；renunciant-trade 加入 clm.pli.dn2.p07.y（concepts 加 work.forbidden_trades）；positions[theravada] 補一句比丘不作買賣。"
+  },
+  {
+   "where": "clusters[clu.property.fair_trade.12]",
+   "severity": "major",
+   "problem_zh": "同一群放入王定價（manu.08.390-403.o）、抽二十分一稅（390-403.j）、渡口運費（404-409.a/b）與關市不徵稅（xunzi.11.20.c）。norm_zh「由王定價、定收費與抽稅；或關市稽查而不徵稅」是兩個方向相反的規範，並非相同或相近的要求。",
+   "suggestion_zh": "至少分成「王核定價格」「對商貨／渡運收稅費」「關市稽查而不徵稅」三群。"
+  },
+  {
+   "where": "clusters[clu.property.fair_trade.08]",
+   "severity": "minor",
+   "problem_zh": "a01.h 是人法不處罰某些不等價買賣，原文明言並非贊同，且 a01.b 稱此行為本身不義；放在「正當的交換、轉售與收費可取利」群中會讀成可以高賣低買。note_zh 雖有說明，歸群仍不對。",
+   "suggestion_zh": "移出本群，另立「人法不罰不等於許可」群，或以 peripheral 併入 06 群並註明。"
+  },
+  {
+   "where": "clusters[clu.property.fair_trade.07]",
+   "severity": "minor",
+   "problem_zh": "clm.zhuzi-jiaxun.08.a 是「毋占便宜」的要求（stance=require、action_prohibition），07 群的 norm_zh 卻是可自願多給、超出嚴格義務。原主張沒有說可多給或讓利。",
+   "suggestion_zh": "自 07 群移除，保留在 05 群。"
+  },
+  {
+   "where": "clusters[clu.property.fair_trade.01]",
+   "severity": "minor",
+   "problem_zh": "群內混入與秤斗足量只部分相關者：leviticus.27.16-25.f（奉獻估價用聖所舍客勒）、manu.08.390-403.i（織工交還織物重量）、youposai.14.minor19.a（含說定價格不得反覆）；sefer-hamitzvot.pos208.a 是一般性要求，卻另以 variant 列入治理者群 11。",
+   "suggestion_zh": "前三者改標 peripheral 並加 note；pos208.a 改列 01 群 core，自 11 群移除。"
+  },
+  {
+   "where": "comparison.agreements[度量衡不得作假或須公正] | comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary 說九個傳統都有相關主張，agreement 卻只列八個，漏掉印度教（clm.manu.08.390-403.p 度量衡標示複檢、clm.manu.08.203-213.k 不得售賣分量不足之物）。",
+   "suggestion_zh": "加入 hinduism 與 clm.manu.08.390-403.p。"
+  },
+  {
+   "where": "comparison.positions[judaism].consequences_zh | positions[islam]",
+   "severity": "minor",
+   "problem_zh": "猶太教只寫不義者為上帝所厭惡（這在 clm.deuteronomy.25.13-16.a 中是理由欄），漏掉同條明示的後果「在所賜土地上日子長久」。伊斯蘭後果只寫短量者受譴責，漏掉 clm.quran.004.r05.a 的火刑後果；reasons_zh 的「合意交易為可」是該主張的例外，不是理由。",
+   "suggestion_zh": "補上兩項後果；把合意交易移到 internal_variation 或 scope 作為例外說明。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "價格公正方面只舉阿奎那為有系統要求，其餘歸為度量與欺詐；所收《摩奴法論》亦有王核定價格與「價格不公者受罰」（clm.manu.09.279-291.h），且 clm.quran.004.r05.a 以彼此合意為交易除外條件，這一差別（等值與合意）未寫出。",
+   "suggestion_zh": "在本項提及印度教的官定價格與罰則；可另述「阿奎那以物值相等衡量；《古蘭經》該節提及合意交易」，不推論後者認為合意即足夠。"
+  },
+  {
+   "where": "conflicts[conf.property.fair_trade.market-levy]",
+   "severity": "minor",
+   "problem_zh": "type 標 logical，但 description 自承兩者設定的國家與制度不同，且主題是稅制。另外儒家關市不徵在他概念還有 clm.mencius.1B.05.d、clm.xunzi.09.16.a；clm.xunzi.10.03.d 作「平關市之征」，儒家內部表述也不盡相同。",
+   "suggestion_zh": "改為 contextual（alternative_types 列 logical）或保留 logical 並在 conditions_zh 說明；resolution_zh 註記儒家他概念的相關主張。"
+  },
+  {
+   "where": "conflicts[conf.property.fair_trade.future-price-information]",
+   "severity": "minor",
+   "problem_zh": "聖訓主張沒有附理由，兩者行為與身分也不同（賣方沉默；出迎攔截商旅）。衝突只建立在整理者假設的理由上，接近虛構的衝突。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 列 interpretive），並明說「保護不知行情者」是假設，語料未述。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：不能說耆那教禁止一般人買賣（戒除買賣僅見於正行者）；不能說上座部在家人的買賣規範只有本概念所列（五種不正當交易在他概念，如 clm.pli-att.an5.177.a–e）；不能把比丘條文當作對所有佛教徒的要求。第二句現有文字「未收利息或定價主張的傳統」語意不清。",
+   "suggestion_zh": "補上述三項；第二句改為「某傳統在本概念下沒有利息或定價主張，不表示它沒有相關教導」。"
+  }
+ ]
+}

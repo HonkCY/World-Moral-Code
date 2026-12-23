@@ -1,0 +1,79 @@
+{
+ "concept": "wellbeing.pleasure",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "156 筆主張全部有歸群。整體措辭中性，主要問題：一條 logical 衝突類型不當；「耽樂」衝突的兩側不支持其標題；群 10 把節制與捨離併為同一規範；第一項共識掩蓋天界享樂與傳道書的差異；金口若望比較痛苦與失去榮耀的主張被放進快樂的比較與後果。另有數項分群、說話者標示與 cannot_claim 的小問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.wellbeing.pleasure.all-pleasures-pain-vs-praise-of-joy]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩筆都是敘事／智慧文學中的價值判斷，不是一方要求、另一方禁止的規範。說話對象與標記的 population 不同（uttaradhyayana.13.p01.c 是質多對國王，population=rulers；傳道書 8:15 未指明對象），比較基準也不同（解脫 vs 日光之下的勞碌），這一點該條 resolution_zh 自己也寫了。耆那教一側只有英譯。",
+   "suggestion_zh": "改為 contextual 或 interpretive，logical 至多留在 alternative_types；conditions_zh 寫明只有把兩句都讀成不受基準限制的普遍判斷時才相反。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.pleasure.sukhallika-same-word]",
+   "severity": "major",
+   "problem_zh": "標題說「耽樂一詞兼指當斥與當許之樂」，但兩側主張是 dn29.p06.e（肯定四禪）與 mn101.p05.a（不捨如法之樂、不耽著），沒有任何一筆是「當斥」的耽樂。question_zh 把 sukhallikānuyoga 與 anadhimucchito 兩個不同的詞拼成對立，證據不顯示兩者看似相反，屬虛構的衝突。mn101 的「如法之樂」原文也未界定為四禪（見該主張 known_issues）。",
+   "suggestion_zh": "改為以 dn29.p06.a–d（當斥的耽樂）對 dn29.p06.e（當許的耽樂），類型 translation_granularity 或 no_conflict；mn101 移出，或直接刪除此條。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.pleasure.10]",
+   "severity": "major",
+   "problem_zh": "norm_zh「感官欲樂帶來苦與過患，不應追求或修習」把不同規範併在一起：xunzi.19.03.e 批評的是只以情悅為取向，同句主張禮義文理是養情之法（原主張 known_issues 明言非指凡感到情悅者皆亡）；proverbs.21.17 否定的是「耽愛」享樂與酒油（known_issues：不改為禁絕）；與 mn139、uttaradhyayana 的捨離不是同一要求。aquinas q158.a04.b 只比較憤怒與欲求之罪的輕重，也不含此規範。",
+   "suggestion_zh": "另立「不沉溺、不以享樂為唯一取向（節制）」一群，收 xunzi.19.03.e、proverbs.21.17-31.a（gita 18.36-40.b 視讀法）；aquinas q158.a04.b 移出或單獨成群。"
+  },
+  {
+   "where": "comparison.agreements[0]（感官享受不是最高的好）",
+   "severity": "major",
+   "problem_zh": "掩蓋了實質差異。(1) 引 uttaradhyayana.07.e 作耆那教證據，但該筆說的是天界享樂勝過人間享樂千倍，比的仍是享樂；yogasutra.2.42.b 與上座部 mn75 則把更高之樂放在天樂之上。(2) 猶太教列入的依據只有邁蒙尼德，傳道書 8:15 卻說日光之下沒有比吃喝喜樂更好的。(3) 儒家有「反身而誠，樂莫大焉」等主張卻未列，也未說明是否因其未與感官享受比較。",
+   "suggestion_zh": "改寫為「部分文本認為有勝過人間感官享樂的樂或歸宿」，猶太教限定為邁蒙尼德並註明傳道書 8:15 的不同說法；耆那教改引能支持的主張或註明 07.e 比的是天界享樂；differences 增列「天界／樂園之樂是更高目標，還是也要超越」。"
+  },
+  {
+   "where": "comparison.positions[christianity] 與 clusters[clu.wellbeing.pleasure.14 / .15]",
+   "severity": "major",
+   "problem_zh": "金口若望 h023.p11/p12 比較的是失去基督榮耀、被祂拒絕與地獄刑罰及雷擊之苦，沒有談任何快樂或享樂。position 的 consequences_zh「所收主張談失去榮耀……的嚴重性」不是任何一種快樂的後果；p11.b、p12.a 列入「來世歸宿遠勝今世享樂」群，p12.a 又列入「寧受苦而不取暫時享樂」群（該群要求的是不享暫時之樂），都使它看似在評價享樂。",
+   "suggestion_zh": "consequences_zh 改為照 sirach／hebrews／aquinas 實有內容填寫或寫「未明言」；兩筆 chrys 在群中改標 peripheral 並註明不涉享樂，position_zh 中「失去基督榮耀重於地獄之苦」刪除或註明非快樂評價；consequences 另註明概念標記邊緣。"
+  },
+  {
+   "where": "comparison.positions[daojia] 與 clusters[clu.wellbeing.pleasure.16]（zhuangzi.29.04.p02.c）",
+   "severity": "minor",
+   "problem_zh": "該語是盜跖對孔丘申說的話，分析只寫「對話角色」，群註也未指明說話者；reasons_zh「悅志養命方為通道」只是重述規範，主張實際理由是人生短促、多疾病憂患、各官有欲求。",
+   "suggestion_zh": "寫明「《盜跖》篇盜跖之語」，reasons_zh 改用主張 justifications。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.pleasure.14 / .16]",
+   "severity": "minor",
+   "problem_zh": "14 的 norm_zh「不應以今世享受取代來世或與神的關係」不適用於 zhuangzi.18.04.a（寓言髑髏）與 uttaradhyayana.07.e（天界與人間享樂比較，無神）。16 收 riyad.034.o（今世是享受、其中最好者是賢德女子），該句是評價排序，不是「享用飲食與喜樂」的要求。",
+   "suggestion_zh": "zhuangzi.18.04.a 另立或改 peripheral 並放寬 norm_zh；riyad.034.o 改 peripheral。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.pleasure.20]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 稱這些是「最深的樂」，但 gita.18.36-40.a 只是三種樂中的明淨之樂，未稱至上；aquinas q141.a04.b 的 known_issues 明言「精神快樂按本性更大」是回應接受的前提，不是價值排序。",
+   "suggestion_zh": "norm_zh 改為「肯定內在修養或智性所生之樂」；aquinas 移出本群（已在群 17）。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.pleasure.02]（mn80.p02.a）",
+   "severity": "minor",
+   "problem_zh": "標為 core 且註為「比較的前段」，但該筆只說欲樂之最「在那裡被稱為最上」，兩種讀法中排序對象未定，沒有主張禪樂勝過欲樂。",
+   "suggestion_zh": "改 peripheral，note_zh 寫兩種讀法。"
+  },
+  {
+   "where": "comparison.agreements[2]（在界限之內可以受用快樂）",
+   "severity": "minor",
+   "problem_zh": "只列基督宗教與印度教；上座部 mn101.p05.a（如法之樂不捨而不耽著）、便西拉已在基督宗教但猶太教傳道書的受用之樂也未處理。各方的界限（理性、正法利益、如法、上帝所賜的分）不同，也未在 differences 指出。",
+   "suggestion_zh": "補入上座部（註明對象為比丘）與傳道書（註明其以上帝所賜為框架、未明列界限時不併入），differences 增列界限依據。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「猶太教傳道書與便西拉智訓」容易讀成兩者都屬猶太教語料；本庫把便西拉歸在 christianity，positions 亦如此。",
+   "suggestion_zh": "寫成「傳道書（猶太教）與便西拉智訓（本庫歸基督宗教）」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：耆那教 4 筆只有英譯且多為敘事人物之語；伊斯蘭所收主要是與後世比較的排序，不能推出對日常享樂的許可或禁止；部分基督宗教主張（金口若望、阿奎那 q158）並非在評價快樂；上座部許多分級是對比丘說，不能當作對在家人的要求。",
+   "suggestion_zh": "補入上述各項。"
+  }
+ ]
+}

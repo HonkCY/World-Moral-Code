@@ -1,0 +1,97 @@
+{
+ "concept": "life.suicide",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主要立場大致能對回主張，引用的對象與限定多有交代。需修正之處：南傳比丘尼自打戒被誤作喪悼規範並列入跨傳統共識；燒身供佛與不自苦的衝突誤標為 logical，且漏掉帶菩薩例外的相關註釋；耆那立場漏掉「不應希望死亡」與自願之死的主張；總結漏掉《梵網經》捨身要求；cannot_claim 缺兩項限制；漏列阿奎那與《梵網經》在自傷身體上的衝突；分群 02 混入對象不符的主張。另有若干名稱、引文與措辭的小問題。",
+ "issues": [
+  {
+   "where": "agreements[1]｜clusters[clu.life.suicide.12]",
+   "severity": "major",
+   "problem_zh": "把南傳比丘尼戒 pc20 說成限制「以捶打自己表達悲痛」。claim clm.pli.vin.bi.pc20.a 與註釋均未提哀悼，緣起是旃陀迦梨比丘尼與他人爭吵後捶打自己而哭；不犯條款反而允許遭親人、財物、疾病災難時哭泣（不捶打）。群標籤「哀悼或悲傷時不得毀傷身體形貌」也把爭吵後自打併入喪悼禁令。猶太教經文是喪悼與聖民身分的規範，兩者要求的內容與脈絡不同。",
+   "suggestion_zh": "把 pc20 兩筆另立「比丘尼不得自打啼哭」或在本群標 peripheral 並註明緣起是爭吵；該 agreement 移除南傳，或改寫為「猶太教與伊斯蘭限制以毀傷身體表達喪痛；南傳比丘尼戒另禁止自打啼哭（緣起為爭吵）」。"
+  },
+  {
+   "where": "conflicts[conf.life.suicide.body-offering-self-torment]",
+   "severity": "major",
+   "problem_zh": "列為 logical 不成立：《梵網經》要求出家菩薩為供佛、餵飢者而燒身捨身；sn56.11 註釋斥的是作為修行道路的自我折磨（attakilamathānuyoga），目的、對象、傳承都不同。side b 的引文只是「出家者」與「不應從事」的語釋，沒有出現自我折磨。更直接的南傳材料 clm.pli-att.sn1.78.b（不應把自己捨給獅虎，菩薩除外）未被使用（該筆未標 life.suicide），它帶有菩薩例外，正好影響這組是否衝突；clm.pli-att.dhp.04.08.p07.a 敘述諸佛過去捨頭眼心肉，也未提。",
+   "suggestion_zh": "改為 interpretive 或 contextual；引入 sn1.78.b 並說明菩薩例外與《梵網經》以菩薩為對象相合；side b 引文改用含 attakilamathānuyogoti 的句子。resolution_zh 中「沒有南傳對燒身供養的直接評價」可保留，但須交代捨身猛獸的註釋。"
+  },
+  {
+   "where": "comparison.positions[jainism]｜cannot_claim｜clusters[clu.life.suicide.10]",
+   "severity": "major",
+   "problem_zh": "耆那立場只呈現許可與讚許自願死亡，漏掉同一課的 clm.acaranga.1.07.08.c「不應貪戀生命，也不應希望死亡」（未標 life.suicide），也漏掉 clm.uttaradhyayana.05.a 對智者「自願之死」的肯定（同樣未標本概念）。前者是理解儀式性死亡與求死之別的關鍵；缺了它，讀者容易以為耆那文本讚許求死。",
+   "suggestion_zh": "在耆那 position 或 internal_variation_zh 補上兩筆（並建議回頭補概念標記）；cannot_claim 加「不能說耆那文本鼓勵求死；同一課明言不應希望死亡」。同樣可註明 clm.manu.06.045-049.a（遊行者不求死亦不求生）。"
+  },
+  {
+   "where": "comparison.summary_zh｜differences[norm]",
+   "severity": "major",
+   "problem_zh": "總結與 norm 差異只列耆那與印度教法經的自願就死，完全沒提東亞大乘《梵網經》要求出家菩薩燒身臂指、捨身肉餵飢者（stance=require）。這是本概念中與禁止立場差距很大的一項，卻只出現在 position 與一組衝突裡。",
+   "suggestion_zh": "summary 與 differences[norm] 加入捨身供養一類，並註明它是供養或布施的要求，與自殺是否同類需另行判斷。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少兩項必要限制：(1) 不能由《梵網經》燒身捨身的要求說東亞大乘許可或要求自殺；(2) 本概念混收苦行自苦、喪悼割身、刺紋、自閹等主張，不能把這些立場當作各傳統對自殺的立場（例如猶太教所收幾乎都是喪悼割傷，不能據此說猶太教對自殺的態度）。",
+   "suggestion_zh": "補上這兩條。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "阿奎那「即使為避罪也絕不可截除肢體」（clm.aquinas-st.2-2.q065.a01.c，對所有人）與《梵網經》燒身臂指、捨身肉手足（clm.fanwang.minor16.b，亦見 minor44.a 剝皮刺血）在身體自傷上要求直接相反，未列任何衝突；目前基督教的衝突只對耆那、印度教與瑪加伯下。",
+   "suggestion_zh": "新增一筆衝突（logical 或 contextual／interpretive，註明對象為出家菩薩、目的為供養布施）。另可考慮 dn23「不催熟未熟」（clm.pli.dn23.p06.a）與耆那儀式性死亡或摩奴直行至倒下之間的衝突或 no_conflict 紀錄。"
+  },
+  {
+   "where": "clusters[clu.life.suicide.02]",
+   "severity": "major",
+   "problem_zh": "群標籤是「出家者與修行者不得自毀生命」，但 uttaradhyayana.36.p06.g 沒有限定對象，內容是某些死法屬導向惡趣的臨終心行；36.p06.l 說的是「不知耆那教法的人」將多次自殺，是對外人處境的評價，並非對修行者的禁令。兩筆併入會讓人以為耆那禁止出家者自毀，與群 10 混淆。dhp.08.11.c 是「漏盡者不會親手奪命」的描述句，標 core 過高。",
+   "suggestion_zh": "36.p06.g 移出另立「以服毒、投火投水等方式求死受斥」；36.p06.l 單獨成群或標明為對不知教法者的評價；dhp.08.11.c 改 variant 並註明是描述而非戒條。"
+  },
+  {
+   "where": "conflicts[conf.life.suicide.jain-voluntary-death-christian].description_zh",
+   "severity": "minor",
+   "problem_zh": "Acaranga 寫成「《阿含伽經》」，容易與佛教《阿含經》混淆；語料其他處用《阿耆羅伽經》（Ācārāṅga，《行為支》）。",
+   "suggestion_zh": "改用語料既有譯名。"
+  },
+  {
+   "where": "conflicts[conf.life.suicide.jain-poison-internal].conditions_zh",
+   "severity": "minor",
+   "problem_zh": "「不堪考驗而可能破戒的修行者」中的「可能破戒」不在主張內；該筆 known_issues 說這是譯者注 68:5 的解釋，未併入主張。「迷惑的求死」也是整理者用語，36.p06.g 原文沒有說求死。",
+   "suggestion_zh": "改為「感到痛苦、不能忍受寒冷時」；若提破誓須標明是譯者注、語料未收。"
+  },
+  {
+   "where": "comparison.positions[jainism]｜clusters[clu.life.suicide.02] note",
+   "severity": "minor",
+   "problem_zh": "「以兵器、毒、水火求死被斥」：clm.uttaradhyayana.36.p06.g 的 known_issues 說「use weapons」未指對己或對人，本概念只依服毒與投火投水。",
+   "suggestion_zh": "刪去「兵器」。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "(1)「不應自毀生命」的律文依據 cases-p02.b 是判例後的「不可自投」，原文未說該比丘有意自盡，讀作禁自毀主要靠《彌蘭王問》（mil5.4.5）。(2) 闡陀一案的 saupavajja 另有「有所依附」的讀法，且佛陀的判準不能反推成一般原則。(3) stances 含 praise，但 position 未交代 dhp 註中諸佛捨頭眼心肉的敘述。",
+   "suggestion_zh": "在 internal_variation_zh 補上這三點。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「阿奎那說自殺者按神法與人法受罰」出自 clm.aquinas-st.2-2.q059.a03.b，該筆不在本 position 的 claims 中。",
+   "suggestion_zh": "把 q059.a03.b 加入 claims。"
+  },
+  {
+   "where": "conflicts[conf.life.suicide.theravada-arahant-cases].evidence",
+   "severity": "minor",
+   "problem_zh": "side a 引文只描述比丘受不樂而墜崖，沒有禁令本身；sn4.23 引文只說瞿低迦已持刀，沒有讚歎偈，兩段都不足以顯示衝突雙方。",
+   "suggestion_zh": "side a 改引「Na ca, bhikkhave, attānaṁ pātetabbaṁ」；sn4.23 改引「Evañhi dhīrā kubbanti, nāvakaṅkhanti jīvitaṁ」。forest-ascetic 衝突 side b 也宜改引「paccuppannadukkhañceva āyatiñca dukkhavipākaṁ」。"
+  },
+  {
+   "where": "conflicts[conf.life.suicide.gita-manu-austerity]",
+   "severity": "minor",
+   "problem_zh": "標為 settled，但「《摩奴》的苦行屬聖典所規定」是整理者的前提，《薄伽梵歌》段落並未指明哪些典籍。",
+   "suggestion_zh": "resolution_zh 寫明此前提，status 改 provisional。"
+  },
+  {
+   "where": "comparison.cannot_claim｜notes_zh",
+   "severity": "minor",
+   "problem_zh": "若干直接相關而未標本概念的主張未被提及，讀者可能以為語料沒有：伊斯蘭「不要盼死或求死」（clm.riyad.067.a）、儒家「身體髮膚不敢毀傷」（clm.xiaojing.01.b）、道教救助將自縊者（clm.liaofan.3.04.b）、南傳比丘欲取刀自盡而轉念得解脫（clm.pli.thag6.6.a，該筆有意不標）。",
+   "suggestion_zh": "在 notes_zh 說明這些屬鄰近主張、未納入本比較；riyad.067.a 可建議補標。"
+  }
+ ]
+}

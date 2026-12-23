@@ -1,0 +1,73 @@
+{
+ "concept": "governance.tyranny",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "分析大體忠於主張，衝突類型多屬恰當，未見虛構立場。主要問題兩項：儒法衝突中荀子一側的證據引文其實是荀子所駁斥的說法；伊斯蘭一欄只呈現禁止反抗，未提語料中向不義統治者直言、不認同其惡行的聖訓。其餘為例外條件、後果歸屬、同意類型與 cannot_claim 的小修。抽查重點主張，非逐筆核對全部。",
+ "issues": [
+  {
+   "where": "conflicts[conf.governance.tyranny.tyrannicide-legalism].evidence[clm.xunzi.18.05.a]",
+   "severity": "major",
+   "problem_zh": "所引引文「世俗之為說者曰：“桀紂有天下，湯武篡而奪之。”」（xunzi.18.03）是荀子要駁斥的對方說法，立場與 a 方相反；讀者會以為荀子主張湯武篡奪。",
+   "suggestion_zh": "改引 xunzi.18.05 的「故桀紂無天下，湯武不弒君，由此效之也。」或「誅暴國之君，若誅獨夫。」（segment_id 用 xunzi.18.05）。"
+  },
+  {
+   "where": "comparison.positions[islam] / summary_zh / cannot_claim",
+   "severity": "major",
+   "problem_zh": "伊斯蘭一欄對統治者的回應只呈現「禁止反抗」。知識庫同傳統另有直接相關的主張未提：clm.riyad.023.p02.e（在不義的統治者面前說公正的話是最優的吉哈德）、clm.riyad.023.p01.k（厭惡、否認統治者惡行者得平安，認同追隨者不然）；另有 clm.riyad.023.p02.g（應制止不義者，對象未限統治者）。這些主張未標本概念，但不提會讓人誤以為所收聖訓要求默默順受。",
+   "suggestion_zh": "在 internal_variation_zh 或 notes_zh 註明「語料另有（未標本概念）」上述主張：禁止的是起兵或決裂，同時肯定直言與不認同；並在 cannot_claim 加「不能說所收聖訓要求對不義統治者沉默或認可其惡行」。可建議相關主張補標本概念。"
+  },
+  {
+   "where": "conflicts[conf.governance.tyranny.revolt-islam-confucian].evidence[clm.mencius.5B.09.a]",
+   "severity": "minor",
+   "problem_zh": "引文「有貴戚之卿，有異姓之卿。」只是分類，沒有支持「諫而不聽可易位」。",
+   "suggestion_zh": "改引「君有大過則諫，反覆之而不聽，則易位。」"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "阿奎那一側只說要求服從正當秩序、許可不義被判死者抵抗，漏了 clm.aquinas-st.2-2.q104.a06.a 的例外：篡奪的權力或不義的命令，下級沒有服從義務（仍可能因避免惡表或危險而有附帶義務）。這是回應暴政的另一種形式（不服從）。q069 抵抗許可的惡表與動亂保留也未寫進本欄。",
+   "suggestion_zh": "position_zh 或 scope_zh 補上不服從的例外與兩處保留；differences[form] 加「不服從不義命令」。"
+  },
+  {
+   "where": "comparison.positions[islam].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「古蘭經所述暴虐者遭淹溺、詛咒」有誤：被詛咒追隨的是 clm.quran.011.r05.c 中否認使者、追隨頑固暴橫者命令的阿德人，不是暴虐者本身；淹溺的是法老。",
+   "suggestion_zh": "改為「法老遭淹溺；追隨暴橫者命令的阿德人受詛咒」。"
+  },
+  {
+   "where": "comparison.positions[confucianism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "只呈現伐、易、放的條件，沒有提語料中荀子另有事奉暴君時不強行違逆的主張（clm.xunzi.13.02.c「有補削，無撟拂」、13.03.c 調柔感化；未標本概念）。這是同一傳統對「身在暴君之下怎麼做」的不同回答。",
+   "suggestion_zh": "在 internal_variation_zh 或 notes_zh 註明此層次（語料另有、未標本概念），避免讀成儒家對暴君一律主張撤換。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但錫克教（clm.japji.18.c）未述理由，古蘭經法老敘事也未另述理由；該錫克主張的對象是「仗勢強行施令者」，未指明是掌權者。",
+   "suggestion_zh": "kind 改為 overlapping，或註明部分傳統未述理由、錫克教一筆對象未指明。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "以 clm.mozi.09.11.a 支持「虐民會反過來危及統治者自身」不貼切：該主張說的是只靠威強無法王天下、正諸侯，重點是達不到目標而非自身受害。",
+   "suggestion_zh": "墨家改引 clm.mozi.36.03.b（暴逆百姓以致國虛身戮）或 clm.mozi.09.08.a。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項容易被過度推論之處：孟子 1B.08 沒有直接回答「可乎」，朱注所引又限於湯武之仁對桀紂之暴；墨子的「誅」只限所舉三事，不是後世自稱受命者的開戰許可；荀子 xunzi.08.06.a 是敘事人物答語；道家一欄主要是河上公注與《莊子》故事人物之言。",
+   "suggestion_zh": "補上這幾條（依各主張的 known_issues）。"
+  },
+  {
+   "where": "clusters[clu.governance.tyranny.12]",
+   "severity": "minor",
+   "problem_zh": "標籤「否定為暴政開脫的說法」、norm「不可用宿命或『暴虐無害』為暴行辯護」超出 clm.mozi.37.04.a：該主張是說有命說出自暴王、惑亂眾人，未把它當作為暴行辯護來禁止（37.04.d 的重點也是反有命說）。",
+   "suggestion_zh": "標籤改為「否定暴王所持的說法（有命、暴虐無害等）」，norm 照原意寫，或註明 37.04.a 為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.governance.tyranny.01].members[clm.zhuangzi.29.04.p01.d]",
+   "severity": "minor",
+   "problem_zh": "此主張的 condemn 主要針對放逐、誅殺君主及其後的強凌弱（見其 known_issues），放在「掌權者殘害人民」群雖標 peripheral，note 只寫「批評湯武以後的以強凌弱」，未交代它同時譴責臣伐君。",
+   "suggestion_zh": "note 補明「也譴責放君、弒君本身，不能讀成贊成反抗暴君」（已在 clu.11，可只留 clu.11）。"
+  }
+ ]
+}

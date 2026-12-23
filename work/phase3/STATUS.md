@@ -263,3 +263,15 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   coverage check, assembler that builds the concept file from a synthesis plan) + `workflows/analyze_big.js`
   (parts → synthesis → check → revision). 82 ordinary concepts and the 17 large ones remain.
 - `merge_analysis.py`: clusters 3471, comparisons 138, conflicts 1618, terms 0, term comparisons 0, burden 0, topics 0; problems 0; check errors 0
+
+## 2026-12-23 evening: all 237 concepts analysed; term alignments (Sonnet 5.6, Full reset ticket)
+
+- 21:52 (new 5-hour window): the 82 remaining ordinary concepts with `analyze.js` (9 workflows, 0 failures, 82/82 revisions
+  pass check-concept) and the 17 large concepts with `analyze_big.js` (44 parts → synthesis plan → assembler → check →
+  revision; 17/17 done, 0 failures). Two-part concepts cost about as much as 1.7 ordinary concepts (≈ 0.6 M subagent tokens).
+- 23:02 the user pressed the "Full reset" ticket (5h window and weekly both back to 0 %; weekly still resets 12/25 08:00);
+  the running workflows were not stopped and finished normally.
+- `terms.js` (now takes `model`): 14 traditions, 504 core terms with SKOS mappings; 14 term families, 40 cross-tradition
+  term comparisons; all checks OK.
+- `merge_analysis.py`: clusters 6051, comparisons 235, conflicts 2496, terms 504, term comparisons 40; problems 0; check errors 0.
+- Running: `overviews.js` (14 traditions) and `topics.js` (11 question groups, 8 burden families), both with Sonnet 5.6.

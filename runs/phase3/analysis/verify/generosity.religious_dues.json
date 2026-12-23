@@ -1,0 +1,97 @@
+{
+ "concept": "generosity.religious_dues",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "313 筆主張都已分群，沒有遺漏或重複。主要問題有：伊斯蘭的懲罰性後果漏列，造成與猶太教呈現不對稱；上座部「三分之一」的比例被寫成不定量；《摩奴》的附條件贈款被併入「已獻之物不得收回」；漏列《摩奴》「以全部財物作祭酬」與邁蒙尼德禁令、外邦資金建殿兩組衝突；quran.006.r17.b 誤入什一群；共同點漏掉基督教的什一與濟貧用途。抽查範圍以比較、衝突、分群及相關主張為主，並非逐筆核對全部引文。",
+ "issues": [
+  {
+   "where": "comparison.positions[islam].consequences_zh / differences[strength] / clusters[clu.generosity.religious_dues.10]",
+   "severity": "major",
+   "problem_zh": "伊斯蘭的宣稱後果只寫「得慈憫、賞報、入樂園等」，漏掉 clm.riyad.216.p02.a 明載的復生日懲罰（欠付金銀、駱駝、牛羊應盡權利者），以及 clm.quran.047.r04.j 的背離後果（被另一群人取代）。第 10 群「不繳的後果與責難」也只收猶太教與基督教。另外 differences[strength] 以 neg141（在城外食用第二什一受鞭刑）作為猶太一方對捐獻的約束，但那是食用地點的罰則，不是不繳的罰則。結果呈現成猶太教以懲罰約束、伊斯蘭只以獎賞與武力約束。",
+   "suggestion_zh": "伊斯蘭後果補上懲罰；strength 改寫為雙方都有不履行的懲罰敘述（猶太：avot.5.08、5.09；伊斯蘭：riyad.216.p02.a），鞭刑若保留須註明是用途／地點規定。第 10 群納入 riyad.216.p02.a（或另立「不履行的後果」成員）。"
+  },
+  {
+   "where": "comparison.positions[theravada] / summary_zh / differences[norm]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.dhp.03.03.b 明說財產分三份、一份施予佛教，是有比例的建議（三分之一）。position_zh 只寫「部分財產」，differences[norm] 說定比例的只有什一與 dasvandh，summary_zh 又把上座部概括為稱許或建議護持宗教建築，三處都失準。該條對象是想脫離苦的在家施主，屬注釋故事中長老的勸告，不是定額義務。",
+   "suggestion_zh": "寫明「注釋故事中長老勸一位施主將財產三分之一施予佛教」；norm 差異列入此比例並註明其性質；summary 不要只說建築。"
+  },
+  {
+   "where": "comparison.positions[hinduism] / clusters[clu.generosity.religious_dues.19] / agreements[3]",
+   "severity": "major",
+   "problem_zh": "clm.manu.08.203-213.i 的規範是：為宗教目的許給或給出的財物，若受者後來不照該目的使用，贈與者就不應交付，受者強求視同竊取。這是附條件、可不交付，與第 19 群「已獻之物不得替換、出售、收回或挪用」方向不同。agreements[3] 所舉猶太例證也不相當：neg106 是祭牲不得替換，06.17.e 是貧民什一不得挪作慈善（並非募款）。同時 mt-matnot-aniyim.08.11.a 允許募款改用於其他誡命，這項差異被合併掉。",
+   "suggestion_zh": "把 manu.08 移出第 19 群（另立「宗教贈款以照目的使用為條件」）；agreements[3] 刪除或改寫為「雙方都處理指定用途」，並在 differences 寫出可否撤回與可否改用的不同。"
+  },
+  {
+   "where": "conflicts（漏列）/ comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "漏列 clm.manu.06.033-044.c（婆羅門出家前以全部財物作祭酬）與 clm.mt-deot.5.12.a（禁止把全部財產奉獻或拋棄而成為眾人負擔）。這組比窮寡婦敘事更直接：一方是明確要求，一方是明確禁止；差別在對象（即將出家的婆羅門／一般人）與是否成為他人負擔。position[hinduism] 也沒寫出「全部財物」。gautama.25.01-10.b 是「有些人」的意見，也未註明。",
+   "suggestion_zh": "新增 contextual 衝突（可列 interpretive 為替代）；印度教立場寫明出家前以全部財物作祭酬，贖罪用途註明是部分人的說法。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "漏列外邦資金修建聖殿的問題：clm.mt-matnot-aniyim.08.08.a 規定不得一開始就接受外邦人為聖殿修繕的捐獻；1 Esdras 的敘事（clm.1-esdras.04.47-57.e、06.23-34.a、06.23-34.e）則由波斯王室撥款建殿並供祭物，且帶命令語氣。兩者可能因文類、時期、王室撥款與個人捐獻之別而化解，但應列出檢查。",
+   "suggestion_zh": "新增一筆 contextual／interpretive（或 no_conflict 附理由）的紀錄。"
+  },
+  {
+   "where": "clusters[clu.generosity.religious_dues.09] clm.quran.006.r17.b",
+   "severity": "major",
+   "problem_zh": "clm.quran.006.r17.b 只說「收穫當天交付應付的份額」，沒有十分之一，受領者也不是利未人或祭司。把它放進「分出什一交給利未人或祭司」群，會讓讀者以為《古蘭經》此節規定什一。該群的 variant 註記也沒有說明它。同群的 sefer-hamitzvot.pos078.a（牲畜什一由物主在耶路撒冷食用）也不符合「交給聖職人員」。",
+   "suggestion_zh": "quran.006.r17.b 移到天課群或農產按時交付群（variant，註明未給比例）；pos078 移到第 11 群。"
+  },
+  {
+   "where": "comparison.agreements[2] / positions[christianity] / differences[population]",
+   "severity": "major",
+   "problem_zh": "clm.didache.13.b 明載初熟之物給先知，「若沒有先知就給窮人」；clm.tobit.01.01-14.d 把第三什一給應得的人。兩者都屬基督教語料，但「宗教捐獻有一部分歸窮人」只列伊斯蘭與猶太教，基督教立場也沒提受領者為先知、無先知則給窮人。kind 標為 same_norm_different_reasons，但所引伊斯蘭主張（quran.009.r08.a、riyad.026.p01.g）沒有附可對照的理由。",
+   "suggestion_zh": "systems 加入 christianity 並引這兩筆；kind 改為 overlapping；基督教立場與 population 差異寫出先知與窮人。"
+  },
+  {
+   "where": "comparison.agreements[1] / cannot_claim / positions[christianity]",
+   "severity": "major",
+   "problem_zh": "十分之一的共同點只列猶太教與錫克教。基督教語料同樣有：sirach.35.01-11.h（歡喜奉獻十分之一）、luke.11.37-44.e 與 matthew.23.23-26.a（什一不可放下）、trent-cat.3.07.p05.d（不得侵吞什一）。另外，舊約的什一條文在本庫歸在 judaism，基督教立場欄不含它們，但 cannot_claim 沒有提醒，讀者可能以為基督教不承認這些經文。",
+   "suggestion_zh": "agreements[1] 加入 christianity（註明強度與讀法不同）；cannot_claim 加「不能由基督教欄未列舊約什一條文推論基督教不要求什一；希伯來聖經主張在本庫歸於猶太教」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項必要限制：上座部三筆都出自注釋故事，不能當作對在家人的義務；《以斯拉上》的王室撥款是敘事中的官令，不能當作基督徒的捐獻義務；伊斯蘭的筆數包含大量只是與天課並列的禮拜、齋戒等（第 04 群），不能當作捐獻主張數。",
+   "suggestion_zh": "補上這三句。"
+  },
+  {
+   "where": "comparison.positions[*].stances",
+   "severity": "minor",
+   "problem_zh": "stances 與資料不符：猶太教只列 prohibit、require，實際還有 permit、praise、recommend、define、exempt、condemn；伊斯蘭漏 define、recommend。",
+   "suggestion_zh": "依主張實際立場補齊。"
+  },
+  {
+   "where": "comparison.differences[norm] / positions[sikhism] / clusters[clu.generosity.religious_dues.17]",
+   "severity": "minor",
+   "problem_zh": "比例與按能力之外，還有固定金額：exodus.30.11-16.a 貧富同為半舍客勒，srm.12.f 至少一塔卡。srm.12.f 放在「甘心、按能力」群不合。",
+   "suggestion_zh": "norm 差異補「定額金額」一類；srm.12.f 另行歸類或註明是最低金額。"
+  },
+  {
+   "where": "conflicts[conf.generosity.religious_dues.synagogue-funds]",
+   "severity": "minor",
+   "problem_zh": "description_zh 寫「購成建材或建成後不得任意變賣」，沒有寫出兩階段的關鍵差別：依 clm.mt-matnot-aniyim.08.11.b 的例外，建材仍可全部變賣以贖被擄者；建成後的會堂才不可。此筆是同一段分階段規定，標為 contextual 衝突也偏向放大。",
+   "suggestion_zh": "寫明建材可為贖俘變賣；type 可改 no_conflict。"
+  },
+  {
+   "where": "conflicts（漏列）clm.hebrews.07.04-10.a",
+   "severity": "minor",
+   "problem_zh": "《希伯來書》說利未子孫中任祭司者向百姓收什一；《民數記》18（clm.numbers.18.21-24.a、18.25-32.a）是利未人收什一、再取其十分之一給祭司。收取者不同，屬可檢查的經文間差異，未列。",
+   "suggestion_zh": "加一筆 interpretive 或 no_conflict（祭司屬利未支派，屬概括說法）。"
+  },
+  {
+   "where": "comparison.positions[daojiao] / clusters[clu.generosity.religious_dues.06]",
+   "severity": "minor",
+   "problem_zh": "clm.liaofan.3.06.a 是包憑捐銀與衣布修寺、護聖像，夢中來謝的是伽藍；position_zh 放在道教名下而未說明對象是佛寺脈絡，容易讀成道教聖像。",
+   "suggestion_zh": "註明《了凡四訓》此例的對象是寺院（伽藍），語料分類雖列於此，不代表道教宮觀。"
+  },
+  {
+   "where": "clusters[clu.generosity.religious_dues.21]",
+   "severity": "minor",
+   "problem_zh": "一群併入四種不同規範：不得藉奉獻免除供養父母、什一之外不可忽略公義與愛、不得奉獻全部財產、材料足夠即停。標籤無法讓讀者看出差別。",
+   "suggestion_zh": "至少分成「不取代其他義務」與「奉獻的上限」兩群。"
+  }
+ ]
+}

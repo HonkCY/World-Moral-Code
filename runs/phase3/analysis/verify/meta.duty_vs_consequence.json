@@ -1,0 +1,79 @@
+{
+ "concept": "meta.duty_vs_consequence",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場大致忠於主張，用語中性。主要問題三項：利人能否使惡行成善的衝突誤標為 logical；了凡四訓以利己為惡、與上座部兼顧自利的差異被一條 agreement 蓋過且未列衝突；韓非子「害少功多則做」與近思錄「不因獲利廣而害義」的直接對立漏列。其餘為分群、對象範圍、衝突類型與措辭的小修。",
+ "issues": [
+  {
+   "where": "conflicts[conf.meta.duty_vs_consequence.benefit-justifies-act]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊不是「同一條件下一方要求、另一方禁止同一件事」：阿奎那禁的是說謊（含為救人而說謊），羅馬書 3:8 駁斥「作惡以便善事來到」，了凡四訓 3.08 說的是有益於人時毆、詈也算善。行為不同，且了凡一方根本不承認有益於人的毆詈屬於惡，衝突只在對判準的推論上成立；紀錄自己的 conditions_zh、resolution_zh 也承認這點。",
+   "suggestion_zh": "改為 interpretive（alternative_types 可留 logical 作候選），並寫明只有在「毆詈本身就類別即惡」的讀法下才衝突。"
+  },
+  {
+   "where": "comparison.agreements[利害為善惡依據] / conflicts（缺）",
+   "severity": "major",
+   "problem_zh": "把墨家、上座部、了凡四訓並列為「行為對他人的利害是依據之一」，掩蓋了對自身利益的相反評價：了凡四訓（clm.liaofan.3.08.a、.c）以「有益於己」為惡，連有利自己的敬禮也算惡；中部 61（clm.pli.mn61.p01.c）把自害與害他並列，AN 4.115（clm.pli.an4.115.d）則肯定對行者有利的事應做。differences 與 conflicts 都沒有指出。",
+   "suggestion_zh": "在該 agreement 或 differences 加明「自身得利算善、算惡、或不分」；並新增一筆 interpretive 衝突（liaofan.3.08.a/c 對 an4.115.d / mn61.p01.c），條件為「有益於己」是否指排他的私利。"
+  },
+  {
+   "where": "conflicts（缺：韓非子 47.05 對 近思錄）",
+   "severity": "major",
+   "problem_zh": "漏掉本概念中最直接的對立：clm.hanfeizi.47.05.a 說做事雖有損害、權衡後功效較多就應做；clm.jinsilu.12.024.b 說不可因能伸展較多、獲利較廣就屈道害義（clm.jinsilu.14.010.b、clm.mencius.3B.01.b 同向）。現有的 effect-vs-own-duty 用的是「聽言以功用為的」，是評量言論與自身動機的對照，對立較弱。",
+   "suggestion_zh": "新增一筆 contextual／interpretive 衝突：條件為韓非子所謂「害」是否包含儒者所謂不義；並註明前者對象是君主立法行事。"
+  },
+  {
+   "where": "clusters[clu.meta.duty_vs_consequence.01] / comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "clm.aquinas-st.2-2.q026.a04.a 明言即使為使鄰人脫離罪也不應自己犯罪，正是「好結果不能使罪行可做」，卻只放在群 08，群 01 與基督宗教立場都未列。",
+   "suggestion_zh": "加入群 01（variant 或 core），並列入基督宗教 position 的 claims。"
+  },
+  {
+   "where": "comparison.positions[hinduism].scope_zh / conflicts[manu-gita-duty]",
+   "severity": "minor",
+   "problem_zh": "scope 寫「一切人」，但摩奴法論 4.175–184 出自家住者（4.181 gṛhī）的行為規範段落，不宜視為對一切人；這也影響它與薄伽梵歌的對照。",
+   "suggestion_zh": "改為「歌一條泛指；摩奴一條在家住者行為規範的脈絡；毗杜羅一條對王」，並把對象差異寫入衝突的 conditions_zh。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "利人利己的判準在原文是中峰和尚（佛教禪僧）答儒生之語，立場與 cannot_claim 都沒有交代；同一段還以「根心」「無為而為」分真假，只呈現利人效果容易讀成單純的結果判準。",
+   "suggestion_zh": "註明「了凡四訓引中峰和尚語」，並在 internal_variation_zh 或 cannot_claim 說明同段另重存心，不能說是純以結果判斷；不宜把此條當作道教固有教義。"
+  },
+  {
+   "where": "comparison.agreements[以應當做而行]",
+   "severity": "minor",
+   "problem_zh": "三者對求果報的評價不同：清淨道論把為福果持戒列為中品（仍是持戒），近思錄 02.040.c 則說謀利即非正其義，薄伽梵歌說的是捨果的分類。differences 沒有記這個強度差異（只在群 02 的 note 提到上座部）。",
+   "suggestion_zh": "在 differences 加一條 strength：求果報是次一等，還是使行為不再合義。"
+  },
+  {
+   "where": "conflicts[correction-benefit]",
+   "severity": "minor",
+   "problem_zh": "「無人獲益」與「使對方更壞」是不同條件，且限於勸誡；紀錄本身也這樣說，標 contextual 且問句寫成同一問題，容易讓人以為兩者相反。",
+   "suggestion_zh": "改為 no_conflict（或 intra_tradition 下註明未構成衝突）。"
+  },
+  {
+   "where": "conflicts[reward-for-rescue]",
+   "severity": "minor",
+   "problem_zh": "近思錄 02.040.c 沒有談受酬或受償，衝突靠推論「受酬即謀利」建立；了凡一方評的是對風俗的影響，不是存心。",
+   "suggestion_zh": "改為 no_conflict，或在標題與 description_zh 明寫「近思錄未直接論受酬，此為整理者推論」。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「駁斥作惡成善者的定罪被認為公正」語句顛倒，原意是：對主張「作惡以成善」者的定罪是公正的。",
+   "suggestion_zh": "改為「主張作惡以成善的人被定罪，被認為是公正的」。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "把部分印度教、猶太教併入「不以好結果為由跨越的界限」：猶太教唯一一條講的是不可因自知理由而輕忽誡命；印度教的摩奴 4.176 反而因苦果與非難而捨正法之行，是顧及後果。",
+   "suggestion_zh": "總結中分開敘述，印度教註明兩個方向都有，猶太教註明是另一問題（誡命理由）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：不能說基督宗教所收主張一律不考量效果（clm.aquinas-st.2-2.q033.a06.b 即考量）；不能以歌、摩奴、毗杜羅三條概括印度教；不能說韓非子或墨家認可「為利可殺無辜」，所收主張未如此說。",
+   "suggestion_zh": "補上這三條。"
+  }
+ ]
+}

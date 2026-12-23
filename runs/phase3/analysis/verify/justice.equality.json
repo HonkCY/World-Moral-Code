@@ -1,0 +1,85 @@
+{
+ "concept": "justice.equality",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "引用的主張大致與原文相符，各傳統「同等」的範圍也有區分。主要問題：(1) 性別面向的差等（古蘭經繼承份額、八敬法禮敬次序）與猶太的血統任職限制未呈現；(2) 兩筆跨傳統衝突（依種姓定罰、同座）在對象與條件不同下標為 logical，且與檔內其他判準不一致；(3) 第 13 群併入性質不同的規範；(4) 耆那教、墨家、大乘等在其他概念下的相關主張未提示，cannot_claim 缺語料範圍限制。",
+ "issues": [
+  {
+   "where": "comparison.systems / summary_zh / cannot_claim / notes_zh",
+   "severity": "major",
+   "problem_zh": "比較只依 justice.equality 標記的主張，八個體系以外的語料中有直接相關的主張卻未提及：耆那教（clm.uttaradhyayana.25.p02.o「身分取決於行為」、clm.uttaradhyayana.12.p02.f「出身無價」）、墨家（clm.mozi.08.04.b「舉義不避貧賤親疏遠近」）、大乘（clm.youposai.19.p06.j「施不擇種姓」）。讀者會以為這些傳統沒有相關立場；「行為而非出身」也會被看成上座部獨有。cannot_claim 沒有提醒這一點。",
+   "suggestion_zh": "補上這些立場，或至少在 cannot_claim 與 notes_zh 寫明：比較限於本概念標記的主張，耆那教、墨家、道家、大乘等在其他概念下另有相關主張，不能說它們沒有談到；notes_zh 的「佛教僅有上座部語料」改為「本概念下佛教只收到上座部主張」。"
+  },
+  {
+   "where": "comparison.differences / summary_zh / clusters / conflicts（性別面向）",
+   "severity": "major",
+   "problem_zh": "性別的同等與差等幾乎沒有處理。語料有 clm.quran.004.r02.a（男子所得相當於兩名女子）、clm.quran.004.r24.d、clm.pli.an8.51.p01.d 與 clm.pli.an8.51.p02.h（比丘尼須禮敬新受戒比丘、終身禮敬比丘）、clm.quran.003.r20.e（男女所作不落空）、clm.quran.004.r01.m（男女皆有法定份額）。分析只呈現摩奴的均分母產、猶太的男女同受性禁令、加拉太的不分男女。",
+   "suggestion_zh": "在 differences 增列性別面向；伊斯蘭與上座部的 internal_variation_zh 補上述主張；新增衝突：摩奴 clm.manu.09.187-199.g（同母兄妹均分母產）與 clm.quran.004.r02.a（子得女之二倍，注意對象與財產類別不同，宜標 contextual）；以及上座部內部「出家同稱釋子」與 an8.51 禮敬次序（intra_tradition 或 contextual）。"
+  },
+  {
+   "where": "comparison.positions[judaism] / conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "猶太立場只呈現寄居者與本地人同法，漏掉依血統與出身的差別：clm.sefer-hamitzvot.neg362.a（皈依者不得任王或其他職位，除非母親為以色列人）、clm.sefer-hamitzvot.neg362.b、clm.sefer-hamitzvot.neg354.a（瑪姆澤爾的婚配限制）。「適用同一法」因此容易被讀成身分全面同等。",
+   "suggestion_zh": "在 internal_variation_zh 與 scope_zh 補上任職與婚配的血統限制，並記一筆 intra_tradition／contextual（同一律法 對 任職資格限制）；cannot_claim 加「寄居者同法不表示任職、婚配資格相同」。"
+  },
+  {
+   "where": "conflicts[conf.justice.equality.varna-penalty]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但指南要求相同條件下一方要求的正是另一方禁止。摩奴是依種姓定辱罵罰金的法條；申命記禁的是聽審時看人情面，聖訓講的是竊盜刑不因權勢而免，韓非講依法賞罰不避貴賤。「法定刑依身分不同」與「執法不徇私」不是同一件事——本檔在 islam-slave-penalty 一條正是用這個區分判為 contextual，兩處標準不一。各文本的法律共同體與對象也不同。該摩奴主張的支持狀態為 interpretive（首陀羅的 vadha 讀法未定）。claims 中的韓非主張沒有對應證據。",
+   "suggestion_zh": "改為 contextual（alternative：interpretive／logical），status 用 contested；conditions_zh 寫明只有把「不偏私」讀成「法定刑也不得依身分分級」時才衝突；韓非主張補證據或移出。"
+  },
+  {
+   "where": "conflicts[conf.justice.equality.shared-seating]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩者對象、場合與共同體不同：錫克條文約束信徒在會眾（saṅgat）中就座；摩奴是國王對企圖同席的低身分者施罰，場合未明。分析自己也寫「前者限定在會眾場合，後者的場合所收主張未明說」，依指南分不清時應用 contested。",
+   "suggestion_zh": "改為 contextual，alternative_types 列 logical，status 改 contested；「同一場合無法同時遵行」改為條件句。"
+  },
+  {
+   "where": "clusters[clu.justice.equality.13]",
+   "severity": "major",
+   "problem_zh": "把性質不同的規範併為一群：同母兄妹均分母產、承嗣女在世時他人不得取產（是優先順位，不是同等份額）、孫與外孫地位無別、照護病比丘的沙彌得同等衣物份額（因照護功勞分配）。群標籤「取得同等地位」無法讓讀者看出各自要求什麼。",
+   "suggestion_zh": "拆成「繼承上的同等地位／份額」與「共同照護者分得同額」；manu.09.130-142.a 改標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.justice.equality.07] / comparison.agreements[4]",
+   "severity": "minor",
+   "problem_zh": "體諒年幼僕役（clm.jinsilu.06.017.b）、地位最低者可代表給予保護承諾（clm.riyad.367.d）、受誡命奴僕應被贖救（clm.mt-matnot-aniyim.08.14.a）是三種不同的要求；第三條以奴僕已浸禮並接受誡命為條件，歸為「身分低者仍作為人被承認」時未寫此條件。",
+   "suggestion_zh": "在群的 note_zh 與 agreement 寫明各自的條件與內容差異，並標為部分相關。"
+  },
+  {
+   "where": "clusters[clu.justice.equality.04] / comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.022.r03.c 講禁寺對「常住者與外來者」平等，軸線是居住身分；clm.srm.05.v 是種姓、高低身分與是否錫克徒。合稱「對不同身分者同等」掩蓋了差異，也易讓人以為禁寺不分宗教身分。",
+   "suggestion_zh": "改寫為「聖地或聚會處的使用不分某些身分：古蘭經就常住／外來，錫克就種姓高低與信徒與否」，cannot_claim 加不能推出禁寺對非穆斯林開放。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "只寫會眾就座且「僅一筆」。語料另有 clm.srm.16.e（不信受種姓與不可接觸）、clm.srm.21.b（古魯廚房入席不得依種姓歧視）、clm.srm.18.a（婚配不論種姓）、clm.srm.12.e、clm.srm.24.p02.ad，都標在其他概念；其他傳統的立場有引用跨概念主張，這裡沒有，錫克的範圍因此被呈現得過窄。",
+   "suggestion_zh": "在 position_zh／internal_variation_zh 補上這些主張，scope 改為就座、共食、婚配與種姓觀念。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 的「行十惡者不論種姓墮地獄」出自 clm.pli.mn84.p02.a、clm.pli.mn93.p02.a，不在所列 claims 中。內部差異也未提注釋書中仍有族姓高下的說法（clm.pli-att.dn3.p11.a「論族姓者中剎帝利為上」）。",
+   "suggestion_zh": "claims 補上 mn84.p02.a；internal_variation_zh 註明以族姓論時剎帝利居上、以法論時阿羅漢最上（clm.pli.dn27.p06.d）。"
+  },
+  {
+   "where": "conflicts[conf.justice.equality.varna-rank]",
+   "severity": "minor",
+   "problem_zh": "這是兩種關於身分高下的斷言之爭，並非一方要求、一方禁止的行為；上座部側的證據引文只是「“Ghosoyeva kho eso, mahārāja, lokasmiṁ:」，看不出主張內容。",
+   "suggestion_zh": "在 description_zh 註明屬教義斷言的對立；證據改引「ime cattāro vaṇṇā samasamā honti」。"
+  },
+  {
+   "where": "comparison.agreements[1]、[2]",
+   "severity": "minor",
+   "problem_zh": "第一項只列猶太、伊斯蘭、基督教、法家，漏了同方向的 clm.liji.08.027.c（公族犯罪仍歸有司）。第二項把加拉太書的身分宣告、巴利的出家後同稱釋子歸為 same_norm，但前者是陳述、後者僅為僧團名稱上的同一（仍有戒臘與比丘／比丘尼次序），不是同一規範。",
+   "suggestion_zh": "第一項加入儒家並註明範圍限公族；第二項改為 overlapping。"
+  },
+  {
+   "where": "clusters[clu.justice.equality.08]",
+   "severity": "minor",
+   "problem_zh": "出埃及記的半舍客勒是人人同額；禮記繭稅是依桑樹多寡均平（按持有量比例），norm_zh 合併為「同一數額或同一比率」，兩者對貧富的實際效果不同。",
+   "suggestion_zh": "在 note_zh 寫明「定額」與「按量比例」之別，或將禮記條標 variant。"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "concept": "wellbeing.happiness",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分層清楚，用語大致中性，各立場多能對上主張。需修的主要問題有四：孟子 7A.21 的「所性」被說成「樂」不隨窮達改變；德行與福樂的共識遮掉排他與並列的差別；漏了財富尊榮是否為福的分歧；兩筆衝突把鴦掘摩羅偈的對象說成修行者，紀錄中沒有依據。另有若干分群過寬與 cannot_claim 缺項。本次以查詢結果核對主張的原則、理由、後果與引文，只有少數幾筆另看完整紀錄，未回查原典段落全文。",
+ "issues": [
+  {
+   "where": "comparison.positions[confucianism] | clusters[clu.wellbeing.happiness.01] (clm.mencius.7A.21.a)",
+   "severity": "major",
+   "problem_zh": "7A.21 說不因窮達增減的是君子的「所性」，不是「樂」。同章明言「中天下而立，定四海之民，君子樂之」，此樂正是隨通達而有的。分析把它列為「樂不隨貧富窮達改變」的核心成員，立場文字也寫「不因貧窮窮達而改變的樂」並引此條。",
+   "suggestion_zh": "移出 clu.01 或改為 peripheral，註明「不變的是所性；所樂仍含安定四海」。立場文字把「貧中不改其樂」（顏回、疏食飲水）和「所性不因窮達增減」分開敘述。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.happiness.10].norm_zh",
+   "severity": "minor",
+   "problem_zh": "「並不以稱王天下為樂的內容」與 7A.21.a「定四海之民，君子樂之」不合。7A.20 只說王天下不在三樂之中。",
+   "suggestion_zh": "改為「孟子所舉三樂不包含稱王天下」。"
+  },
+  {
+   "where": "comparison.agreements[德行或無過失與真正的福樂相連]",
+   "severity": "major",
+   "problem_zh": "標為 same_norm_different_reasons，但三者的要求內容不同：屈梭多模說「唯有」德性可稱有福，排除財富權勢；AN4.62 的無過之樂與有財、受用、無債之樂並列，只是高得多；孟子的無愧是三樂之一，與父母兄弟俱在、教育英才並列。現在的寫法遮掉了「德性是否為唯一之福」這個差異。",
+   "suggestion_zh": "改為 overlapping，並在 statement_zh 或 differences 寫明：屈梭多模是排他的，AN4.62 與孟子承認其他的樂。"
+  },
+  {
+   "where": "conflicts（缺漏） | comparison.differences | comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "漏掉財富與尊榮能否稱為福的直接分歧。clm.chrys-mt.h058.p08.e 說不應把權勢、財富視為有福；clm.avot.6.08.a 說財富、尊榮與義人及世界相稱；clm.vidura.33.062-072.k 把財富收入列為人生之福。這比「專注虔敬對與妻共度」更直接對立，衝突、差異與總結都沒有提。",
+   "suggestion_zh": "新增一筆衝突（interpretive，備選 contextual：講道勸勉、智慧格言、處世列舉的文類不同），並在 differences 加一條 norm 差異。"
+  },
+  {
+   "where": "conflicts[enjoyment-vs-renunciation] | conflicts[theravada-lay-joys-vs-no-sense-pleasure]",
+   "severity": "major",
+   "problem_zh": "兩筆都把 clm.pli.thag16.8.j 說成「對修行者的勸誡」。該主張的 addressees 為空，population 只寫「聽者（第二人稱複數）」，說者是鴦掘摩羅長老，所收紀錄沒有說對象是出家或修行者。以對象不同來化解衝突（contextual）因此缺少依據。",
+   "suggestion_zh": "改寫為「偈文未指明對象（第二人稱複數聽者）」。若主張是對修行者，需另附段落或注釋證據；否則類型改用 interpretive，或在 conditions_zh 明說對象未定。"
+  },
+  {
+   "where": "conflicts[enjoyment-vs-renunciation].alternative_types",
+   "severity": "minor",
+   "problem_zh": "備選類型列 logical，但兩邊的對象（一般人、年輕人 對 第二人稱聽者）與前提不同，不符合「相同條件下」的定義。",
+   "suggestion_zh": "刪去 logical，保留 interpretive。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.happiness.06]",
+   "severity": "minor",
+   "problem_zh": "把行為勸誡（thag16.8.j）、質疑相者僅憑酒肉斷定有福（zhuangzi.24.11.a）、以及聖者與世間對苦樂判斷相反的陳述（snp3.12.p04.a、ud2.2.c）併為一群。莊子該段的理由是無故得福恐為天所降的危險，不是勸人不親近欲樂。",
+   "suggestion_zh": "zhuangzi.24.11.a 改為 peripheral 或移出；snp3.12 與 ud2.2.c 留在 clu.03，本群只留規範性的勸誡。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.happiness.03]",
+   "severity": "minor",
+   "problem_zh": "群名是「最高的樂是解脫、涅槃」，但 pli-att.dhp.15.01.b/c/d 講的是在有怨、有病、忙於追求的人群中安樂生活，pli.sn4.18.b 是佛陀自述無牽累而樂，都沒有作「最高」的排序。",
+   "suggestion_zh": "這幾條改列 peripheral，或移到離煩惱而安樂的群。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.happiness.01] (clm.analects.11.25.b/c)",
+   "severity": "minor",
+   "problem_zh": "曾點言志沒有談貧富窮達或得失；朱注講的是樂日用之常。列為「不隨貧富改變」的 variant 偏寬。",
+   "suggestion_zh": "改為 peripheral。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh",
+   "severity": "minor",
+   "problem_zh": "「最上之樂是涅槃、愛盡、禪定與智慧生活」把不同排序併為一句：sn1.73.d 等說的是最上的「生活」不是最上的樂；dn26.p08.f 是界定比丘的安樂，不是最上排序；另漏了 ud2.1.d 的調伏我慢為最上樂。",
+   "suggestion_zh": "分寫「最上之樂：涅槃、愛盡、調伏我慢」「最上的生活：以慧而活」「比丘的安樂：四禪」。"
+  },
+  {
+   "where": "comparison.positions[christianity].position_zh",
+   "severity": "minor",
+   "problem_zh": "沒有寫出屈梭多模的否定面（財富權勢不應視為有福），而這是此傳統所收主張中最明確的排除。",
+   "suggestion_zh": "加上「不以權勢、財富為有福」，引 clm.chrys-mt.h058.p08.e。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.happiness.12] | comparison.positions[hinduism].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "vidura.35.054-058.d 明說少壯為老年、一生為死後的安樂作準備；「日後安樂」沒有顯出死後這一層。",
+   "suggestion_zh": "寫成「使老年與死後得安樂」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項容易誤推的話：（一）基督宗教否定飲食與家庭之樂（傳道書在本語料歸猶太教，基督宗教所收僅少數要理、講道與德訓篇）；（二）上座部否定在家人的樂（AN4.62 明列四種在家之樂）。",
+   "suggestion_zh": "補上這兩項。"
+  }
+ ]
+}

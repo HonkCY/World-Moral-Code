@@ -1,0 +1,97 @@
+{
+ "concept": "monastic.laity_relations",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體架構大致可用，引用的主張多數相符，全部主張都有歸群。主要問題：「不給在家人食物」的兩筆被歸成「向在家人求利」；漏掉數組上座部與四分律的直接平行戒條；耆那立場漏掉不同行、不給食兩條規範；「說法與修定」衝突缺乏依據；「受請」衝突只引了 sn16.5 的前半。其餘衝突多屬例外或不同對象，宜改標 no_conflict。",
+ "issues": [
+  {
+   "where": "clusters[clu.monastic.laity_relations.11] : acaranga.2.01.01.e, vin.bi.pc46.origin.a",
+   "severity": "major",
+   "problem_zh": "兩筆的內容是「不得把食物給在家人與外道」（耆那 2.01.01.e；比丘尼波逸提 46），卻歸在「不以饋贈、奉承或假相向在家人求利」群。耆那條文完全沒有求利動機；bi.pc46 戒條本身也未提此動機（known_issues 明記，動機只見於緣起）。這改變了兩筆的規範內容，也蓋掉一組跨傳統平行。",
+   "suggestion_zh": "另立「出家者不得親手把食物給在家人與其他修行者」群（兩筆為 core，註明耆那另含飲食禁忌不同的出家者、上座部限比丘尼），並在 agreements 加一條 overlapping。"
+  },
+  {
+   "where": "comparison.agreements（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉幾組很直接的平行：(1) sifen-bhiksuni.pc099.a 與 vin.bi.pc36.origin.a：比丘尼親近居士、居士子而不隨順，三諫不捨犯波逸提；(2) sifen-bhiksu.qifo.l 與 dhp44-59.c：入村如蜂採花、不損色香；(3) sifen-bhiksuni.pc084/085 與 vin.bi.pc16/17：不問主人不得坐、敷臥具。現有四條一致只提告知，讀者看不出上座部與四分律戒條的重合程度。",
+   "suggestion_zh": "補上這三組（same_norm），並在 cannot_claim 註明：律藏平行戒條的一致可能出於共同來源，不宜當作兩個傳統各自獨立得出。"
+  },
+  {
+   "where": "conflicts[conf.monastic.laity_relations.teaching-vs-seclusion]",
+   "severity": "major",
+   "problem_zh": "衝突多半是推出來的。sn17.30.a 的 known_issues 明說「不引申為拒絕供養、說法或答問的禁令」，它只說有利養的漏盡者忙於接待時沒空入果定（不是一般人的「修行」受礙）；sn20.9.b 是勸一位新比丘不要過度訪家，與「受食等候時應說法」不是同一件事。兩邊沒有在任何相同條件下要求相反行為。",
+   "suggestion_zh": "改為 no_conflict（或刪除），description 寫明 sn17.30 的對象是漏盡者、且不是禁令。"
+  },
+  {
+   "where": "conflicts[conf.monastic.laity_relations.invitations]",
+   "severity": "major",
+   "problem_zh": "把 sn16.5.a 當作「勸人接受邀請」的一方，但該筆 known_issues 記載同一段後來依迦葉的說明，又勸他繼續原有的生活（糞掃衣、乞食等）。只引前半會誤述經文結論。「律典與相應部許可或勸人接受邀請」因此不準確。",
+   "suggestion_zh": "把 sn16.5 移出衝突的一方，或寫明佛陀最後認可迦葉續行原有行持；許可面只靠 kd17.03 即可。cluster 14 的 sn16.5 也加同樣的 note。"
+  },
+  {
+   "where": "comparison.positions[jainism] / summary_zh",
+   "severity": "major",
+   "problem_zh": "耆那立場漏掉兩條具體而有特色的規範：不與外道或家主一同出入乞食、修學、遊行（acaranga.2.01.01.d），以及不把食物給外道或家主（2.01.01.e）。這兩條占耆那 18 筆中重要部分，claims 與 position_zh 都沒有反映；行路不交談、研讀不吵醒家主也未提。",
+   "suggestion_zh": "position_zh 補上「乞食、遊行不與家主或外道同行，不轉給食物」，claims 加入這兩筆。"
+  },
+  {
+   "where": "conflicts[conf.monastic.laity_relations.venerate-or-distrust]",
+   "severity": "minor",
+   "problem_zh": "mil5.3.1.b 的對象是在家預流者向凡夫比丘、沙彌致敬，不是一切在家信徒。question_zh「在家信徒應一律禮敬比丘嗎？」與 resolution「一般情形禮敬」把預流者的規範擴大到全部信徒。an8.88 是「若願意可表示不信」的許可，也不是禁止禮敬。",
+   "suggestion_zh": "問句與說明都寫出「在家預流者」；type 改 no_conflict 或 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.monastic.laity_relations.answering-householders]",
+   "severity": "minor",
+   "problem_zh": "resolution 說「語料未收該傳統自己的說明」。但 bg 的 known_issues 指出同一部經 1.10.ac、1.11.p01.a 要求被問到教義與道時如實闡述（本概念外的主張），是支持「求法之問可答」讀法的旁證；該筆也記明原頌與它們的關係未說明。",
+   "suggestion_zh": "在 resolution 引 1.10.ac、1.11.p01.a，寫成「同經他處要求被問道時如實告知，但與本頌的關係英譯未說明」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.laity_relations.rains-travel]",
+   "severity": "minor",
+   "problem_zh": "這是律文的原則與明文例外，analysis 自己也寫「不需取捨」，標 contextual 衝突會讓衝突數虛增。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.monastic.laity_relations.teaching-unasked-cross]",
+   "severity": "minor",
+   "problem_zh": "兩邊是不同僧團、不同情境（受食等候對上一般格言與行路），analysis 的 resolution 也說對象不同。acaranga.2.03.02.i 是行路不邊走邊談，與是否主動說法無直接對立。",
+   "suggestion_zh": "改為 no_conflict，或保留但移除 2.03.02.i。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「出家者進出俗家須告知同僧或主人」合併了兩條對象不同的規範：告知同僧限於已受請（或非時入村）的比丘，且有病時、衣時等例外；告知主人的戒條是比丘尼的。",
+   "suggestion_zh": "拆成兩條，寫明對象與例外。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "position_zh「入俗家須囑授、辭別、告知主人」未分對象（囑授限已受請比丘，告知主人限比丘尼），也沒提 pc099 不親近居士作不隨順行這一主要規範（claims 有列）。summary 稱三傳統都對「依賴在家供養」設限，東亞 10 筆中看不出這類限制。",
+   "suggestion_zh": "補上對象與 pc099；summary 的供養限制改為只指上座部與耆那。"
+  },
+  {
+   "where": "clusters[clu.monastic.laity_relations.11/12] : sutrakritanga.1.09.bf, uttaradhyayana.15.v",
+   "severity": "minor",
+   "problem_zh": "這兩筆是不讚揚俗人的工作或特定身分者，原文沒有求利動機，放在「向在家人求利」群是加了理由；bf 又同時掛在「不答問、商議或同行交談」群，而該群標籤不含讚揚。",
+   "suggestion_zh": "另立「不讚揚、不奉承在家人」群，或在 12 群的標籤加入讚揚，並移出 11 群。"
+  },
+  {
+   "where": "clusters[clu.monastic.laity_relations.07] : vin.kd01.38.p01.e, p02.e",
+   "severity": "minor",
+   "problem_zh": "這兩筆是曾為外道者試用期中入村、返回時間的判準，與親狎、污家無關；p02.e 還是正面稱許，卻在 negative 群。",
+   "suggestion_zh": "移到與 an5.90.d（不早入村晚歸）相同的群，或另立入村時間群。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "耆那「不為飲食往親族家」與上座部「向非親屬要求合買衣」事項不同，不構成可比的範圍差異；analysis 自己也寫兩者對象事項不同。",
+   "suggestion_zh": "刪除，或改比 acaranga.2.01.09.b 與上座部允許回見父母（mn82.p03.b）、依次乞食的差別，並註明各自情境。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項：不能把四分律戒條的立場說成大乘特有立場（所收未含菩薩戒一類文本）；上座部「未受請也應說法」出自注釋轉述的義疏師說，不能說成經律的要求；耆那部分依英譯，不能就用詞細節下結論。",
+   "suggestion_zh": "補入這三項。"
+  }
+ ]
+}

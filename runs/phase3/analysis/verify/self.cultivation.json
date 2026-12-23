@@ -1,0 +1,79 @@
+{
+ "concept": "self.cultivation",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場描述大致能對上所收主張，既有十則衝突的類型與引文未見明顯錯誤。主要問題有三：儒家內部兩處直接分歧漏記（敬是否需要另立、知行先後分合），以及「精進有恆」群混入多筆沒有持續要求的泛稱修德主張。另有若干次要問題：恩典假定漏列基督教、道家內部對治天下的分歧、少數分群錯置與 cannot_claim 缺項。核查方式：小傳統逐筆讀；儒家與上座部按分群讀標題（涵蓋全部成員），關鍵主張另讀全文與引文；未逐筆核對全部引文。",
+ "issues": [
+  {
+   "where": "conflicts（漏記）：涵養須用敬 與 不須另添「敬」",
+   "severity": "major",
+   "problem_zh": "clm.chuanxilu.1.129.a 明說以誠意為主「不須另添敬字」，並批評先窮事物之理再以敬拉回身心的做法沒有根源；clm.jinsilu.02.058.a 則說「涵養須用敬」。這是同一傳統、同一對象（為學者）對同一工夫的直接分歧，十則衝突中沒有，internal_variation 也沒寫；兩筆只分別落在 clu.14 與 clu.21。同樣缺少陽明對朱子格物讀法的批評（clm.chuanxilu.3.318.a）。",
+   "suggestion_zh": "新增 intra_tradition（alternative interpretive）衝突，雙方為 clm.chuanxilu.1.129.a 與 clm.jinsilu.02.058.a；格物讀法的分歧（clm.chuanxilu.3.318.a）另立或併入說明，並在儒家 internal_variation_zh 寫明程朱系與陽明系在敬、格物上的分歧。"
+  },
+  {
+   "where": "conflicts（漏記）與 clusters[clu.self.cultivation.11]：知行先後",
+   "severity": "major",
+   "problem_zh": "clm.chuanxilu.1.026.a 主張知行是一個工夫、不可分作兩事；clm.jinsilu.02.006.c／d 主張先求知所至、再力行以終（葉采：知在先）。clu.11 標為「知行並重」把兩者放在一起，只看得到「要實行」，看不到先後與分合的分歧；衝突紀錄與 comparison 都沒有提。",
+   "suggestion_zh": "新增 intra_tradition／interpretive 衝突（知行先後、分合），或至少在 clu.11 的 note_zh 與儒家 internal_variation_zh 寫明。"
+  },
+  {
+   "where": "clusters[clu.self.cultivation.06]",
+   "severity": "major",
+   "problem_zh": "「精進有恆：不自棄、不自滿、持續向上」有 90 筆，其中多筆沒有持續、不止步的要求：clm.mozi.10.05.e（欲富貴莫若為賢）、clm.mozi.37.04.b（應慎其德）、clm.mozi.47.07.b（手足口鼻耳從事義）、clm.mozi.47.06.a（思誨事交替）、clm.chrys-mt.h019.p07.a（以生活榮耀天父，標 core）、clm.4-maccabees.13.23-27.a（共同求善增進手足和睦）、clm.2-maccabees.15.12-19.a（讚人謙和修德）、clm.uttaradhyayana.09.p02.h（帝釋讚那彌王）、clm.chrys-mt.h059.p05.a（持守德行遠離惡行）。此群像是收納泛稱「要修德」主張的雜項群。",
+   "suggestion_zh": "把沒有「持續／進深」內容的成員移出 06，改入 clu.61（有德生活）或其他對應群；06 只留明說不止步、不自棄、終身、日進的主張。"
+  },
+  {
+   "where": "comparison.differences[assumptions：清淨靠誰完成] 與 conflicts[conf.self.cultivation.self-refuge-vs-god-purifies]",
+   "severity": "minor",
+   "problem_zh": "只舉上座部、伊斯蘭、猶太，漏了基督教：clm.aquinas-st.2-2.q161.a06.n 明說得謙遜首要藉恩賜、其次藉人的努力；clm.chrys-mt.h069.p03.c 說蒙恩得潔淨者仍須勤勉守潔、不可單憑信心自恃。基督教又列在「除去污穢」的 agreement 中，讀者看不出其恩典與努力並列的假定。",
+   "suggestion_zh": "差異句補入基督教這兩筆（恩賜為首、人仍須用功），並在 cannot_claim 加「不能說基督教所收主張認為德行純靠自力，或純靠恩典」。"
+  },
+  {
+   "where": "comparison.agreements[修德應為自身實得，不做給人看]",
+   "severity": "minor",
+   "problem_zh": "基督教所收主張另有要求生活顯明在眾人眼前、使看見者榮耀神（clm.chrys-mt.h019.p07.a、clm.chrys-mt.h015.p11.a）。所引 clm.chrys-mt.h015.p12.a 反對的是為虛榮而展示，不是反對被看見；這項同中之異沒有寫出。",
+   "suggestion_zh": "agreement 文字限定為「不為虛榮名聲而修」，並在 differences 補一條：基督教另有讓人看見以榮耀神的目的。"
+  },
+  {
+   "where": "comparison.positions[daojia] 與 agreements[修身及於家國天下]",
+   "severity": "minor",
+   "problem_zh": "道家一側只寫由身及天下，但所收另有郭象「人各自修而不治天下」（clm.zhuangzi.11.04.p02.e），以及為養德而推辭壽富多男子的段落（clm.zhuangzi.12.06.h）。自修是否通向治天下，內部有分歧。",
+   "suggestion_zh": "在 daojia internal_variation_zh 寫明，agreement 註明只限《老子》五十四章一系；可考慮記一則 intra_tradition（clm.daodejing.54.b 對 clm.zhuangzi.11.04.p02.e）。"
+  },
+  {
+   "where": "clusters[clu.self.cultivation.50]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.035.r03.c 說淨化自己的人是為自己而淨化，講的是受益者，不是「只能靠自己、自己是依怙」。放在此群（即使標 peripheral）會與伊斯蘭所收的祈神淨化（clm.riyad.250.p01.n）及衝突紀錄的區分混淆。",
+   "suggestion_zh": "自 clu.50 移除（保留在 clu.46）。"
+  },
+  {
+   "where": "clusters[clu.self.cultivation.02 / 48]",
+   "severity": "minor",
+   "problem_zh": "clu.02（先正己而後教人）含 clm.analects.12.24.a（以文會友、以友輔仁），與教人治人無關；clu.48（以德行界定聖者、長老、婆羅門）含 clm.uttaradhyayana.07.h（修德得較好再生、成虔誠家主），不是身分界定。",
+   "suggestion_zh": "clm.analects.12.24.a 只留 clu.23／30；clm.uttaradhyayana.07.h 移出 clu.48（可入 clu.62 或留 clu.61）。"
+  },
+  {
+   "where": "conflicts[conf.self.cultivation.mencius-xunzi-nature]",
+   "severity": "minor",
+   "problem_zh": "標 justification_only 且說不構成行為上的衝突，但兩系的做法也不同（擴充固有善端、求放心，對師法、禮、化性），同檔另一則 teacher-norm-vs-liangzhi 正是以判準不同立衝突。",
+   "suggestion_zh": "description_zh 寫明方法側重也不同，alternative_types 加 intra_tradition。"
+  },
+  {
+   "where": "comparison.positions[mohism／sikhism] 的 consequences_zh",
+   "severity": "minor",
+   "problem_zh": "墨家「可治人、任官、施行於遠近」出自 clm.mozi.39.09.a，該筆講的是歸一於仁義的道術學業之用（且屬一種讀法），不是修身的後果。錫克寫「未詳述」，但 clm.japji.38.a 說聖言即在此鑄坊中鑄成。",
+   "suggestion_zh": "墨家改述為「仁義之學近可修身、遠可治人」並註明讀法；錫克補入聖言鑄成。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「錫克、法家、大乘等僅三四筆」：法家實為 2 筆，錫克與大乘各 3 筆。",
+   "suggestion_zh": "改為「僅二三筆」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要提醒：儒家所述大量出自《傳習錄》《近思錄》與朱注（宋明理學），道家《老子》部分多為河上公、王弼注，不能當作先秦本文的立場；猶太《品德律》的中道、《中庸》與佛教中道不能視為同一（summary 提到「中道」，cannot_claim 未列）。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

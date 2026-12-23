@@ -1,0 +1,73 @@
+{
+ "concept": "family.ancestors",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體上各傳統立場與所引主張大致相符，129 筆主張都有分群。主要問題：一條共識把沒有說亡者受益的儒家主張列入；收養衝突忽略知識庫中直接談收養的古蘭經主張；漏列兄弟婚與兄弟妻禁令的衝突，以及 Gautama 與 Manu 對各類兒子身分的分歧。另有分群、衝突類型與 cannot_claim 的小問題。共 4 項 major、7 項 minor。",
+ "issues": [
+  {
+   "where": "comparison.agreements[1]（生者行為使已故親族受益或增益先人）",
+   "severity": "major",
+   "problem_zh": "儒家一側引 clm.zhongyong.19.d，該主張只說事死如事生是孝的極致，沒有任何理由或後果欄位，沒有說祭祀使亡者受益或增益先人。把儒家列入此共識缺少所引主張支持，並抹去了「敬奉」與「使亡者得益」的差別。",
+   "suggestion_zh": "自此條移除 confucianism（除非另找到明說亡者得益的儒家主張），只留印度教與上座部；或改寫為「三者都有為已故者而作的行為」，並註明儒家所引主張未說亡者是否受益。"
+  },
+  {
+   "where": "conflicts[conf.family.ancestors.adoption-lineage]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 以「所引聖訓主張未談收養，是否適用屬讀法」處理，但知識庫中有直接談收養的主張 clm.quran.033.r01.f（應依養子的父親稱呼他們；收養的稱說不使他們成為自己的兒子；另有 clm.quran.033.r05.m）。因本概念未標而漏引，讓讀者以為語料中伊斯蘭一側沒有收養規定，現有的類型與條件也因此建立在推測上。",
+   "suggestion_zh": "改引 clm.quran.033.r01.f 作伊斯蘭一側（同本檔引 manu.09.056-070.h 的做法），對照 clm.manu.09.130-142.k 與 .j（養子取得養父遺產、不承生父氏族），重寫 description、conditions 與 resolution：爭點是收養是否改變父系歸屬；並重新判定類型。islam position 與 notes_zh 一併註明此點。"
+  },
+  {
+   "where": "conflicts（漏列：猶太教 兄弟婚 與 兄弟妻禁令）",
+   "severity": "major",
+   "problem_zh": "clm.deuteronomy.25.05-10.c（亡兄無子時弟娶寡嫂生子）與知識庫中的 clm.leviticus.18.12-16.e、clm.leviticus.20.10-21.k（不可揭露兄弟妻子的下體、不可娶兄弟的妻子；另有 clm.sefer-hamitzvot.neg344.a）字面相反，是本概念最明顯的同傳統張力之一，檔中沒有紀錄；judaism 的 internal_variation_zh 也未提。",
+   "suggestion_zh": "新增 intra_tradition／contextual 衝突：禁令與兄弟婚的適用條件（兄弟是否已死、有無子嗣）；化解方式若知識庫無注釋支持，寫明是整理者的讀法。證據引 deuteronomy.25.05-10 與 leviticus.18 或 20 的原文。"
+  },
+  {
+   "where": "conflicts（漏列：諸類兒子的繼承身分）與 clusters[clu.family.ancestors.09]",
+   "severity": "major",
+   "problem_zh": "Gautama 與 Manu 對各類兒子的身分安排不同，檔中未記。clm.gautama.28.28-40.f 把承嗣女之子（putrikāputra）列入只承族屬、無前六類時才取四分之一的一組；Manu 在 9.130-142（clm.manu.09.130-142.g、.l）讓承嗣女之子取得外祖父財產。另 clm.manu.09.158-167.a 說未婚女之子等六類是親屬而非繼承人，而同章 .f 的主張寫「其餘十類依次承受宗族與遺產份額」。分群把兩者同列 core，看不出差別。",
+   "suggestion_zh": "新增 intra_tradition 衝突（gautama.28.28-40.f 對 manu.09.130-142.l／.g），並對 manu.09.158-167.a 與 .f 的表面不一致加註；clu.09 的 note_zh 寫明各法典的分類與份額不同。"
+  },
+  {
+   "where": "comparison.positions[hinduism] 與 conflicts[conf.family.ancestors.niyoga]",
+   "severity": "minor",
+   "problem_zh": "委任生子的內部分歧只呈現《摩奴》同章兩說。知識庫另有 clm.apastamba.2.27.01-10.d（守限制的福益勝過以委妻代生取得子嗣）、clm.gautama.18.01-11.d／.e（允許無夫女子與夫兄弟等生子，有人認為限夫兄弟），以及 clm.manu.09.056-070.b（非危難時即使受委任也墮落）。這些未標本概念，但直接相關。",
+   "suggestion_zh": "internal_variation_zh 補上三部文獻態度不同，niyoga 衝突加引 apastamba.2.27 與 gautama.18，並註明這些主張未標 family.ancestors。"
+  },
+  {
+   "where": "comparison.agreements[0]（延續家系或亡者名分）",
+   "severity": "minor",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但所引四筆的要求並不相同：兄弟婚是替亡兄留名的特定義務，clm.pli.an5.39.c 只是稱讚不使家系衰落的兒子，clm.liji.44.001.a 是重視婚禮；其中 an5.39.c 與 taittiriya.1.11.d 也沒有記理由，無從判定理由不同。",
+   "suggestion_zh": "改為 overlapping，並寫明強度（命令／稱讚）與對象（自己的後嗣／亡兄的名）的差別。"
+  },
+  {
+   "where": "conflicts[conf.family.ancestors.name-taboo-orphan]",
+   "severity": "minor",
+   "problem_zh": "經文同句有「不逮事父母則不諱王父母」，這才是與鄭玄讀法（適士以上仍諱）相對的一句；description 只引前半，a 方證據「逮事父母則諱王父母」本身與 b 方並不相反。",
+   "suggestion_zh": "a 方 quote 與 description 納入「不逮事父母則不諱王父母」，並註明 clm.liji.01.046.d 只抽出前半句。"
+  },
+  {
+   "where": "conflicts[conf.family.ancestors.posthumous-name-praise]",
+   "severity": "minor",
+   "problem_zh": "一方是作銘時稱美不稱惡，一方是既有惡謚不得更改，行為、文類都不同，沒有同一情境下的相反要求；resolution 自己也說可並行，type 卻標 contextual。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 可留 contextual）。"
+  },
+  {
+   "where": "clusters[clu.family.ancestors.06]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.08.027.f（公族免宮刑，理由是不翦其類）與親睦往來、相告行禮無關，內容是保全後嗣。",
+   "suggestion_zh": "移到 clu.family.ancestors.07 作 peripheral。"
+  },
+  {
+   "where": "clusters[clu.family.ancestors.03]",
+   "severity": "minor",
+   "problem_zh": "群的 norm 是依身分祭祀祖先且 polarity 為 positive，但把支子、庶子不得自行主祭（clm.liji.02.032.e、15.009.c、15.012.a）與廟祔、宗廟火災哭三日、丘木、祭器出境等混在一群；讀者看不出有禁止性規範。",
+   "suggestion_zh": "至少把「庶子／支子不主祭」獨立成群（negative），或把標籤改為寫明含資格限制；哭廟、丘木、祭器三類併入 clu.12 或另列。"
+  },
+  {
+   "where": "comparison.cannot_claim 與 differences",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺：不能由一筆聖訓推斷伊斯蘭對收養與父系沒有其他教導（知識庫另有 quran.033 的主張）；不能把《禮記》《摩奴》的宗法、承嗣規定當作今日信奉者的通行做法；不能把《了凡四訓》等善書（含佛前發願的內容）當作道教整體。differences 也沒有指出承嗣的性別差異（民數記女兒承產、印度教承嗣女、儒家立孫與庶子限制）。",
+   "suggestion_zh": "補上上述 cannot_claim，並加一條 population 差異說明女兒能否承嗣或承產。"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "concept": "relationships.forgiveness",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體的傳統立場大多有主張支持，主張 id 與歸屬未見重大杜撰。主要問題：clu.01 混入明寫求恕在先的主張；優多羅衝突引錯話；「掩覆他人過失」被當成受害者如何回應而列入衝突；「寬恕有無期限」衝突不成立；偶像引誘衝突把 logical 列為候選；缺少「義務或可放棄的權利」分歧，以及上座部與耆那教出家眾求恕程序的相近點。另有若干措辭、分群與 cannot_claim 的小問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.relationships.forgiveness.01]",
+   "severity": "major",
+   "problem_zh": "本群標籤與 norm 寫明「未以對方認錯為條件」，但成員含多筆明寫認錯或求恕在先的主張：clm.pli-att.dhp.09.10.e（寶石匠發現誤會後跪下求恕）、clm.genesis.50.15-26.a（兄長託人求饒之後）、clm.quran.012.r10.e（兄弟承認有罪之後）。前兩筆的 note_zh 自己也寫了「求恕之後」。",
+   "suggestion_zh": "三筆移到 clu.02（可標 variant）。"
+  },
+  {
+   "where": "conflicts[conf.relationships.forgiveness.accept-apology-vs-uttara].evidence",
+   "severity": "major",
+   "problem_zh": "side a 為 clm.pli-att.an1.258-267.p16.c，所引「ayye, anupadhāretvā me kataṃ, khamatha mayha」是加害者尸利摩的求恕語，不是優多羅附條件、暫不寬恕的話，引文不能支持衝突所指的一方。",
+   "suggestion_zh": "改引同一主張的「nāhaṃ tava imasmiṃ ṭhāne khamissāmi, ahaṃ sapitikā dhītā, dasabale khamanteyeva khamissāmīti.」。另可註記 clm.pli.an9.11.p02.d 中舍利弗也以對方開口求恕為寬恕條件。"
+  },
+  {
+   "where": "conflicts[conf.relationships.forgiveness.confront-vs-cover]",
+   "severity": "major",
+   "problem_zh": "clm.liaofan.3.17.d 是「見人過失，且涵容而掩覆之」，談如何對待他人的過失（不揭露），沒有說是得罪自己的過失，也沒有談受害者心中有怨時怎麼做。衝突的問題（受到冒犯時說明或不提）與 conditions_zh（冒犯涉及自己）都不適用於它；resolution_zh 也沒有處理道教這一邊。",
+   "suggestion_zh": "自本衝突移除該主張與 daojiao，改為猶太教內部（指明過錯與包容不重提）；若保留，須寫明對象不同並判為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.relationships.forgiveness.time-limit-vs-perpetual]",
+   "severity": "major",
+   "problem_zh": "兩邊都要求寬恕，沒有一方要求另一方禁止的事。古蘭經 2:109 談的是對特定有經者敵意的寬容「直到真主帶來命令」（時間界限），金口若望談的是對悔改弟兄不限次數（次數），對象、社群、面向都不同。標為 contextual 衝突屬於虛構的對立。",
+   "suggestion_zh": "刪除，或改為 no_conflict；「有無期限」可移到 differences。"
+  },
+  {
+   "where": "conflicts[conf.relationships.forgiveness.inciter-grudge-vs-universal].alternative_types",
+   "severity": "major",
+   "problem_zh": "alternative_types 列了 logical，但兩邊對象群體不同（猶太教受誘惑者；基督教信徒），傷害種類（引誘拜偶像／私人傷害）也未必相同，不符合「相同條件下一方要求、另一方禁止」。另外 clm.aquinas-st.2-2.q032.a02.m 是限定寬恕範圍（無權寬恕對上帝與鄰人的罪），不是「寬恕一切傷害者」的一邊，title 與 question 的框法把它放錯側。",
+   "suggestion_zh": "移除 logical（保留 interpretive／contextual）；說明阿奎那一筆是縮小衝突範圍的資料，不是對立方。"
+  },
+  {
+   "where": "comparison.differences / conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "缺少「寬恕是義務，還是可放棄的權利」這一重要分歧。基督教多筆要求寬恕傷害、不報復（如 clm.chrys-mt.h061.p06.c、clm.trent-cat.3.05.p05.e、clm.westminster-lc.Q135.n）；伊斯蘭文本同時有寬恕的命令（clm.quran.024.r03.c）與抵償仍為規定、寬免可選（clm.quran.002.r22.g、clm.quran.005.r07.e、clm.quran.042.r04.k 的同等回報情境）。現有 strength 一條只把「抵償寬免」和「比丘師長不受懺則犯戒」並列，兩者不是同一面向，讀不出上述差別，也看不出伊斯蘭內部的兩層。",
+   "suggestion_zh": "新增一條 norm/strength 差異（並考慮一筆 interpretive 或 contextual 紀錄），寫明殺傷抵償與一般冒犯的適用範圍不同、伊斯蘭本身兩者並存。"
+  },
+  {
+   "where": "comparison.agreements（缺漏）",
+   "severity": "major",
+   "problem_zh": "上座部與耆那教都要求出家眾在爭執或過失後依程序求恕並接受求恕（clm.pli.vin.kd01.27.c、clm.pli.vin.kd01.27.d、clm.kalpa-samacari.24.a），是本概念最直接的跨傳統相近規範之一，clu.07、clu.08 已歸在一起，agreements 卻完全沒寫，耆那教未出現在任何一項 agreement。",
+   "suggestion_zh": "增列一項（overlapping）：過失方應求恕、對方應接受，限出家眾；註明耆那教是雙方互求，上座部律分列弟子與師長的義務與突吉羅。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，但漢傳佛教一筆（clm.youposai.18.p01.al）理由欄寫「語料未述」，無法證明理由不同；另外強度不一（路加、邁蒙尼德、律典是要求；AN3.4 是稱許智者；優婆塞戒經是稱許）。",
+   "suggestion_zh": "改為 overlapping，並寫明強度差異。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "把印度教 kṣamā 德目（clm.vidura.39.039-048.g，「有力者為正法而寬忍」）當成「對他人過失寬容」的一致點，和 cannot_claim 第三條（不能把寬忍直接等同於對特定過犯的寬恕）相衝；道家一筆只是郭象注文，並非《莊子》本文。",
+   "suggestion_zh": "註明 kṣamā 是較寬的忍耐德目、道家僅注釋層，或自本項移出。"
+  },
+  {
+   "where": "comparison.positions[daojia].stances",
+   "severity": "minor",
+   "problem_zh": "stances 列 discourage，讀者會以為道家勸阻寬恕。clm.zhuangzi.24.07.a 的 discourage 對象是「把國政交給鮑叔牙」，不是寬恕。",
+   "suggestion_zh": "在 position_zh 或 scope_zh 註明 discourage 的對象，或只把該筆作為旁證。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "claims 含 clm.liji.30.017.a（寬緩看待父母的過失），position_zh 與 scope_zh 沒有提父母這一對象；mencius.7B.26 是接納由異端來歸者，不是寬恕對自己的傷害，和一般寬恕並列容易誤讀。",
+   "suggestion_zh": "補寫父母之過，並註明 7B.26 的對象是來歸者。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "對敵對或背叛者的寬容（clm.quran.005.r03.d、clm.quran.043.r07.e、clm.quran.045.r02.b）與對敵對親屬的寬恕（clm.quran.064.r02.e）未在 position_zh、scope_zh 呈現；scope 只寫先知或使者、信士與眾人。",
+   "suggestion_zh": "scope_zh 補上寬恕對象（敵對者、背叛者、家人）。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "引 clm.mt-deot.6.06.b 作「以悔改求恕為條件」的例子，但該筆只說對方求恕時應寬恕，並未說未求恕就不必寬恕；同傳統的 6.09、7.08 還要求不記恨。",
+   "suggestion_zh": "改寫為「有些主張只就對方悔改的情況下令，未說其他情況如何」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.forgiveness.inciter-grudge-vs-israelite].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "clm.sefer-hamitzvot.neg018.a 所在段落自己說明這是對幫助與愛鄰誡命（引利 19:18）的例外（「不可聽從他」），resolution_zh 沒有指出傳統內部已有處理。",
+   "suggestion_zh": "補一句：同段明寫以申 13:9 排除對誘惑者適用一般義務（引文用該段原文）。"
+  },
+  {
+   "where": "conflicts[conf.relationships.forgiveness.forgive-reasons]",
+   "severity": "minor",
+   "problem_zh": "標題「在上位者與一般人寬恕的理由不同」與內容不符：比較的是四個傳統的理由，不是上位者對一般人。四筆的要求強度與對象也不同（7.07.b 是建議、摩奴限國王對辱罵），status 卻標 settled；evidence 缺 mt-deot.7.07.b。",
+   "suggestion_zh": "改標題為「寬恕要求相近、理由不同」，status 改 provisional，補猶太教引文。"
+  },
+  {
+   "where": "clusters[clu.relationships.forgiveness.05]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.003.r17.f（商議）與 r17.g（信靠真主）和寬恕、節制處罰無關，note 自己也這樣寫，仍放在「在上位者寬赦」群。",
+   "suggestion_zh": "移到 clu.13。"
+  },
+  {
+   "where": "clusters[clu.relationships.forgiveness.06]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.004.r21.e（行善）與 clm.quran.003.r14.f（施捨）和放棄追償無關，不應列在本群。",
+   "suggestion_zh": "移到 clu.13。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項：(1) 主張未寫悔改條件，不等於明言無條件寬恕；(2) 寬恕不等於復和或恢復原有關係；(3) 敘事與注釋故事（上座部、耆那教、創世記等）不能當成對所有人的規定；(4) 「只有一兩筆」清單漏掉同樣很少的耆那教（3 筆）與道教（4 筆）；(5) 儒家所收的寬、不念舊惡不能直接等同於「恕」或本概念的寬恕。",
+   "suggestion_zh": "補入上述項目。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「上座部與耆那教文本多處寫出認過與求恕的程序」：耆那教只有 3 筆，其中規定性的程序只有 clm.kalpa-samacari.24.a 一筆，另兩筆是敘事。",
+   "suggestion_zh": "改為「上座部多處、耆那教一處規定」。"
+  }
+ ]
+}

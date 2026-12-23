@@ -1,0 +1,73 @@
+{
+ "concept": "self.diligence",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "比較的整體分布、多數立場與衝突分型與主張相符，未見 logical 型誤判，所有主張都已入群。重大問題三項：43 群把只靠自己與求上助併為「求他力」；耆那立場把病者減食捨身的段落寫成「減食減行」；少營生多學與勤家業的衝突沒有根據。另有分群錯置與缺漏等次要問題 8 項。抽查範圍：上座部以外各傳統主張逐筆瀏覽（部分長輸出只看到片段），上座部依各典籍抽樣約 125 筆並檢查重點群全部成員。",
+ "issues": [
+  {
+   "where": "clusters[clu.self.diligence.43]",
+   "severity": "major",
+   "problem_zh": "群名「自身盡力並求他力」把立場不同的主張併在一起。核心成員 clm.pli.dhp273-289.c 說努力是自己該做的事、如來只宣說，並沒有求他力；clm.mencius.1B.14.a 說盡力為善而成敗在天，clm.quran.029.r01.b 說奮力是為自己，也都沒有要求向他力祈求。本檔的衝突紀錄 own-effort-vs-help-above 又把 dhp273 與金口若望列為兩個不同立場。",
+   "suggestion_zh": "拆成「努力須自己承擔」與「盡力同時祈求上助」兩群；《摩奴》與《孟子》的「人力與天命」另列或移作 peripheral。至少改群名與 norm_zh，不讓 dhp273 落在「求他力」之下。"
+  },
+  {
+   "where": "comparison.positions[jainism].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "「病時可減食減行而繼續用功」讀起來是生病時放寬修行。clm.acaranga.1.07.06.g 原意是病者逐步減食、減少罪行（diminishing his sins，不是減少修行），宣稱後果為「用功而使身體解體」，是導向捨身的加行，不是養病的寬免。「減行」誤述了原文。",
+   "suggestion_zh": "改為：「《Ācārāṅga》說因病不能照常苦行的僧人應逐步減食、減少罪行，堅定用功直至身體解體」，並註明這不是放寬精進。"
+  },
+  {
+   "where": "conflicts[conf.self.diligence.torah-study-vs-household-diligence]",
+   "severity": "major",
+   "problem_zh": "這組衝突沒有根據。clm.zhuzi-jiaxun.16.b 只說頹惰自甘則家道難成，沒有要求把時間投在家業而少學習；clm.avot.4.10.a 是少營生、致力妥拉，並非懶惰。兩條分屬不同傳統，沒有處理同一問題，紀錄自己的化解也承認兩邊不相牴。標為 contextual 等於宣稱兩者看似相反。",
+   "suggestion_zh": "刪除；若要保留，改為 no_conflict，並寫明《治家格言》此句未涉及學習與營生的取捨。"
+  },
+  {
+   "where": "clusters[clu.self.diligence.20]",
+   "severity": "minor",
+   "problem_zh": "「極致誓願：未達目標不停」混入一般勸勉或評語，且多標 core：clm.pli.sn2.8.e（鬆懈的行為受負面評價）、clm.pli.an5.76.p03.a（承諾用功、不捨學還俗）、clm.pli.an5.180.p02.b（不斷求更高境地）、clm.pli.sn21.4.b（涅槃不能靠鬆懈努力達到）、clm.pli-att.dn22.p23.f（對惡法發起防護精進）都沒有不惜身或不起座的誓願。",
+   "suggestion_zh": "移到 05、11、21 或 25 群，本群只留有明確「未達不停、不惜身、不起座」內容者。"
+  },
+  {
+   "where": "clusters[clu.self.diligence.17]",
+   "severity": "minor",
+   "problem_zh": "「精進須適度、依心況調節」混入與節度無關的主張：clm.pli.an1.316-332.i／j（惡說法中精進者苦住）與 clm.pli.an10.94.p02.f／g（依善不善法增減決定是否精勤）講的是精進取決於所依之法，屬 49 群；clm.chrys-mt.h021.p05.h（至少向中間階段努力並循序向頂峰）不是節度要求。",
+   "suggestion_zh": "前四筆移到 49 群；chrys 一筆移到 25 或 21 群。"
+  },
+  {
+   "where": "clusters[clu.self.diligence.13]",
+   "severity": "minor",
+   "problem_zh": "clm.enchiridion.01.b（追求自由不可只略有熱心）、clm.enchiridion.51.d 與「拒絕安逸、刻苦儉約」不符，前者是全力投入的要求，也是本檔衝突紀錄和斯多亞立場的依據。clm.pli.vin.kd08.14.b（對商店布應當努力）與以簡樸生活利修行也看不出關係。",
+   "suggestion_zh": "enchiridion 兩筆移到 05 或 44 群；kd08.14.b 移到 05 群或註明內容不明。"
+  },
+  {
+   "where": "clusters[clu.self.diligence.24]",
+   "severity": "minor",
+   "problem_zh": "「資質不及者加倍用功」含不談資質不足的主張：clm.chrys-mt.h016.p17.e（不可拿勞苦汗水作藉口）、clm.analects.06.20.d（先難後獲）。",
+   "suggestion_zh": "分別移到 46 群與 44 群。"
+  },
+  {
+   "where": "clusters[clu.self.diligence.34]",
+   "severity": "minor",
+   "problem_zh": "clm.mencius.3A.04.p02.c 講人無教化則放逸怠惰而失其性，不是職分上的盡職。",
+   "suggestion_zh": "移到 46 或 37 群。"
+  },
+  {
+   "where": "comparison.agreements[命運或預定]",
+   "severity": "minor",
+   "problem_zh": "兩邊前提相反這一點沒有寫出：clm.pli.an3.61.p01.a 駁斥「一切感受皆因宿作」之見本身，clm.riyad.160.a 則是在歸宿已寫定的前提下仍要人行動。只說「理由不同」容易讓人以為兩邊都否定預定。",
+   "suggestion_zh": "在敘述或 differences（assumptions）補一句：上座部此段否定宿作決定一切，伊斯蘭此段保留預定而要求行動。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少一項重要限制：上座部 1666 筆中約三分之一是注釋與《清淨道論》，儒家有大量朱注與所引宋儒語，基督宗教有金口若望等後代解說；不能把這些層次當作經典本文的要求。",
+   "suggestion_zh": "加入：「不能把注釋、朱注或後代講道的主張當作該傳統經典本文的要求。」"
+  },
+  {
+   "where": "comparison.positions[confucianism].stances",
+   "severity": "minor",
+   "problem_zh": "儒家主張另有 rank（clm.analects.17.22.a）與 define（clm.chuanxilu.2.136.a），stances 未列。",
+   "suggestion_zh": "補上 rank、define。"
+  }
+ ]
+}

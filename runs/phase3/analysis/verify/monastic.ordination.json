@@ -1,0 +1,79 @@
+{
+ "concept": "monastic.ordination",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體架構與多數引用相符，身分、年齡、許可等律制分群大致可用。主要問題有五：勸人先在家修的主張被放進勸早出家群；上座部立場未呈現不一概排在家出家高下的經文；儒佛衝突誤標為 logical，且漏了回應「獨善」批評的 AN 3.60；「未滿二十不得授具足戒」的共同點漏了曾嫁女例外；沙彌十五歲下限漏了原典緊接的例外（尚未抽成主張）。本次查核為重點抽查：非上座部主張逐筆看過標題與陳述，上座部主要看標題並抽查部分全文，kd01.71 各項未逐筆看。",
+ "issues": [
+  {
+   "where": "clusters[clu.monastic.ordination.02] clm.pli.ud5.6.p01.b",
+   "severity": "major",
+   "problem_zh": "本群是「勸人出家且宜趁早」，但 clm.pli.ud5.6.p01.b 是大迦旃延勸想出家的蘇那先留在家中依時修一食、獨眠、梵行（立場為 discourage），方向相反，列為 variant 會讓讀者以為它支持本群。",
+   "suggestion_zh": "自本群移除；改列入「暫勿出家、先在家修」的群或標明為對照。可在內部差異中記載：蘇那前兩次被勸留，第三次才得剃度。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh / internal_variation_zh；clusters[clu.monastic.ordination.01] clm.pli.mn99.p01.c",
+   "severity": "major",
+   "problem_zh": "上座部立場只寫出家受稱許、利於修行。clm.pli.mn99.p01.c 中佛陀明言不作一概之說，在家與出家都是成則果大、敗則果小；clm.pli.mil6.1.3.a 說正行者最勝；clm.pli.ud5.6.p01.b 勸人先在家修。內部差異欄只提經律注層次、女性出家與個案例外，未提這條分歧。mn99 還被放在「稱讚出家利於居家」群作 peripheral，實為限定或反對該一概排序。",
+   "suggestion_zh": "internal_variation_zh 補上「也有經文不一概判出家高於在家」並引 mn99、mil6.1.3.a、ud5.6.p01.b；mn99 移出群 01，或在 note_zh 註明是對該群主張的限定。"
+  },
+  {
+   "where": "conflicts[conf.monastic.ordination.correct-practice-vs-going-forth]",
+   "severity": "minor",
+   "problem_zh": "只以《彌蘭王問》對照「出家勝於在家」，漏了更直接的經文 clm.pli.mn99.p01.c（佛陀拒絕一概排高下）。",
+   "suggestion_zh": "claims 加入 mn99.p01.c，description_zh 一併說明。"
+  },
+  {
+   "where": "conflicts[conf.monastic.ordination.confucian-buddhist-value].type",
+   "severity": "major",
+   "problem_zh": "標為 logical，但雙方都不是在相同條件下一方要求、一方禁止：佛教主張是比較性的稱許（在家難圓滿梵行），《近思錄》是外部批評者對「道體」是否完備的評價（stance 為 discourage），評價標準與前提不同。",
+   "suggestion_zh": "type 改為 interpretive（或 contextual），把 logical 移除或僅列 alternative_types 並說明理由。"
+  },
+  {
+   "where": "conflicts[conf.monastic.ordination.confucian-buddhist-value].resolution_zh",
+   "severity": "major",
+   "problem_zh": "稱佛教一方只有父母許可規定、不足以回應批評，漏了 clm.pli.an3.60.p01.a（出家之道也利益多人）。該經回應的正是「出家只利一人」的質疑，與《近思錄》的「獨善」批評直接相關。《近思錄》所批者與該經並無直接往返，但語料中確有針對同一論點的佛教回答。",
+   "suggestion_zh": "把 an3.60.p01.a 加入 claims 與 evidence，resolution_zh 寫明：佛教文本另有「出家利益多人」之說回應獨善之疑（對象是婆羅門的質疑，非回應儒者）；人倫義務部分仍未回答。comparison.differences 也可補此點。"
+  },
+  {
+   "where": "comparison.agreements[2]（未滿二十不得授具足戒）",
+   "severity": "major",
+   "problem_zh": "敘述為巴利律與《四分律》都禁止為未滿二十歲者授具足戒，沒有限定對象。兩部律都另有曾嫁女滿十二歲（經二年學戒）可受具的規定（clm.pli.vin.bi.pc65.origin.a、clm.sifen-bhiksuni.pc125.a），照現在的寫法是錯的；所引兩筆之一 pc065.a 是比丘律。",
+   "suggestion_zh": "改為「男子與未曾嫁女子須滿二十歲；曾嫁女另以十二歲為限」，並引雙方條文。"
+  },
+  {
+   "where": "clusters[clu.monastic.ordination.10].norm_zh；comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "群規範寫「沙彌十五歲」為下限，沒有例外。原典段落 pli.vin.kd01.51 緊接著准許能趕烏鴉的未滿十五歲童子出家；此段在語料原文中有，但沒有抽成主張。照現在寫法會讓人以為十五歲是無例外的下限。",
+   "suggestion_zh": "norm_zh 或 note_zh 註明 kd01.51 的例外尚未抽成主張，cannot_claim 加「不能說十五歲以下一律不得出家」；建議回補該主張。"
+  },
+  {
+   "where": "comparison.positions[hinduism].scope_zh；conflicts[conf.monastic.ordination.renunciation-age]",
+   "severity": "minor",
+   "problem_zh": "《摩奴法論》的出離有前提：先學吠陀、生子、獻祭以償三債（clm.manu.06.033-044.b，標在其他概念下），比較中未提。耆那《Uttaradhyayana》14 中兩子正是反駁「先研習吠陀、生子」才能得救的說法（clm.uttaradhyayana.14.p01.a、p01.b），這是兩邊就同一前提直接相對的材料，現有衝突未用。",
+   "suggestion_zh": "印度教立場補上三債前提；renunciation-age 衝突加入 manu.06.033-044.b 與 uttaradhyayana.14.p01.b，註明後者是敘事人物對婆羅門父親的回答。"
+  },
+  {
+   "where": "conflicts[conf.monastic.ordination.women-going-forth].type",
+   "severity": "minor",
+   "problem_zh": "同一經中先拒後許是敘事先後，resolution 也這樣說；這不是傳統內部兩種對立規範，intra_tradition 容易讓人以為上座部有文本分持可與不可。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types: contextual），或把衝突焦點改為「女性出家是否使正法不久住」並引 clm.pli.mil5.1.7.p01.b 等。"
+  },
+  {
+   "where": "clusters[clu.monastic.ordination.20]",
+   "severity": "minor",
+   "problem_zh": "群標籤「應接納求戒者，不揀擇、不設禁度期」混合了不同規範：梵網菩薩戒不揀擇、耆那接納已理解教法者、律中不得約定安居不度人、舍利弗為恩人授戒、悲憫度提婆達多等。耆那條附有理解教法與自制的條件，並非不揀擇。",
+   "suggestion_zh": "拆成「菩薩戒不揀擇」與「合格求戒者應接納／不得一概停止度人」，敘事例另列 peripheral 並加註。"
+  },
+  {
+   "where": "clusters[clu.monastic.ordination.05].norm_zh；comparison.differences",
+   "severity": "minor",
+   "problem_zh": "規範寫出家後不應改誓、還俗。耆那文本確有此意，但巴利律設有捨戒程序，先捨戒者還可再受具（clm.pli.vin.bu.pj01.origin-p07.b、analysis-p03.a）；所收上座部成員多是特定情境（受處分後還俗、為口腹出家）。這一差異沒有寫出。",
+   "suggestion_zh": "note_zh 說明律容許依程序捨戒；differences 增加耆那「不退返」與巴利律「可捨戒」的對照。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：不能說上座部文本一律認為出家高於在家（見 mn99、mil6.1.3.a）；不能把《四分律》《梵網經》《優婆塞戒經》的條文當成東亞僧團實際施行的制度。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

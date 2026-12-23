@@ -1,0 +1,73 @@
+{
+ "concept": "worship.one_god",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "已對照 278 筆主張：全部都有分群，衝突證據引文與主張相符（2:256 引文僅 Unicode 組合順序不同）。主要問題：錫克教的理由與後果被寫成幾乎沒有，與知識庫不符；第一項共同點標為「規範同、理由異」卻未說理由；差異欄把古蘭經 39:3 與特倫多的呼求聖人當成同一做法，與衝突紀錄不一致；第 13 群併入多種不同義務。其餘為次要的分群、缺漏與限制語問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[sikhism].reasons_zh / consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫成「所收主張多為描述與勸勉，少列理由」「較少明言後果」，與知識庫不符。多筆《蘇赫馬尼》主張明列後果：clm.sukhmani.19.8.a（罪過消除）、22.6.b（不再往來生死）、02.5.a 與 02.7.a（救拔、解脫）、06.2.a（在神的朝廷受尊重）、06.4.a（神的保護）、01.1.a（得安樂、除苦惱）、07.1.a（洗去污垢、消除驕慢）、18.6.a、19.1.b；理由也有：19.8.a（主遍滿一切，萬象出自獨一者）、19.1.b（神創造並促成一切）、06.2.a（衣食尊榮出於祂的恩賜）。這使錫克教看起來像是沒有理由與果報的傳統。",
+   "suggestion_zh": "依上述主張改寫兩欄：理由為獨一者遍滿、創造、供給；後果為消罪、得安樂、受護佑、解脫。可另註明 srm 規條本身未附理由，並把有理由與後果的主張補進 positions.claims。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但敘述完全沒說理由有何不同；同一筆比較又說錫克教「少列理由」，所引 clm.srm.16.b 也沒有理由，因此「理由不同」在此沒有依據。「不分給他神」也掩蓋了各方「專歸」的範圍不同（錫克教另排除化身與先知，clm.srm.24.p02.b；特倫多許可呼求聖人）。",
+   "suggestion_zh": "寫出各傳統實際的理由（如出埃及與立約、第一誡、創造者獨一、獨一者遍滿一切）並引有理由的主張；否則改為 overlapping。同時註明排除對象的範圍不一。"
+  },
+  {
+   "where": "comparison.differences[norm: 敬禮天使與聖人]",
+   "severity": "major",
+   "problem_zh": "直接寫「特倫多許可，西敏與古蘭經 39:3 的相關做法予以否定」，把古蘭經所否定的「在真主外取保護者而崇拜，以求接近真主」當成與特倫多所許可的敬禮呼求是同一做法。同檔 conf…intermediaries-cross 自己判定這只是 interpretive（原初對象不是天主教徒，特倫多也否認給予神的尊榮），兩處不一致。",
+   "suggestion_zh": "分開寫：西敏明文禁止向聖人天使祈禱（Q105.ad、Q179）；古蘭經 39:3 否定的是在真主外崇拜保護者，是否涵蓋天主教的呼求須視「呼求」是否等於「崇拜」。"
+  },
+  {
+   "where": "comparison.differences / positions[sikhism] / conflicts",
+   "severity": "minor",
+   "problem_zh": "未指出錫克教明文排除敬拜化身與先知（clm.srm.24.p02.b），這是比「不拜別神」更寬的排除；它與特倫多許可呼求天使聖人（clm.trent-cat.3.01.p03.b）之間有與 intermediaries-cross 同型的讀法問題，未列入。",
+   "suggestion_zh": "在 differences 加一項受排除對象的範圍；視需要新增 interpretive 衝突（錫克教－天主教），或併入 intermediaries-cross 並註明「敬拜／呼求」界線。"
+  },
+  {
+   "where": "clusters[clu.worship.one_god.13]",
+   "severity": "major",
+   "problem_zh": "此群把不同規範併在一起：禮拜、天課、齋戒、朝覲、度量公正（clm.quran.011.r08.b）、維繫親族（clm.riyad.216.p01.k）、行善（clm.quran.018.r12.e）、感恩（clm.quran.039.r07.b）、信仰分支高下、全心愛神（clm.mark.12.28-34.a）、敬愛父母（clm.trent-cat.3.04.p02.f）。它們要求的內容並不相同，只是同段或同脈絡出現；標成 core 也使讀者以為跨傳統都要求這一套。分群規範要求依規範內容分。",
+   "suggestion_zh": "拆開或改為只收「把獨一敬拜列為諸義務之首或根基」的主張（如 clm.riyad.216.p01.a、193.d、233.b、nawawi40.03.a、013.p02.a、084.b）；其餘義務歸回各自概念，在本概念改歸 01 或標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.worship.one_god.07]",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.051.p02.a 與 clm.riyad.255.e 的要求是「不可稱宣認獨一者為偽信者」，是關於如何對待他人的禁令，不是獨一信仰的果報。",
+   "suggestion_zh": "自成一群（不可否認他人的認信），或在 note_zh 說明為何暫置此群。"
+  },
+  {
+   "where": "clusters[clu.worship.one_god.11] / [clu.worship.one_god.10]",
+   "severity": "minor",
+   "problem_zh": "clm.aquinas-st.2-2.q161.a03.c（latria 只歸於神，但可對人身上屬神之事表示較次等的敬重）正是此區分的直接主張，卻只在 01 群；比較的 internal_variation 也未提。",
+   "suggestion_zh": "加入 11 群（並可入 10 群），在基督教立場的內部讀法中提及。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「部分猶太教與伊斯蘭文本涉及以刑罰或武力維護，其適用範圍另有爭議」：檔內只整理了伊斯蘭的讀法爭議（conf…coercion-islam），猶太教部分沒有任何主張或衝突紀錄支持「另有爭議」。",
+   "suggestion_zh": "改為「伊斯蘭部分的適用範圍有不同讀法；猶太教部分本分析未檢查其適用範圍之爭」。"
+  },
+  {
+   "where": "conflicts（缺漏：強制手段）",
+   "severity": "minor",
+   "problem_zh": "clm.exodus.22.20-24.a（向別神獻祭者必滅絕）與 clm.exodus.34.10-20.b（拆毀崇拜設施）涉及強制，但衝突只檢查伊斯蘭內部；知識庫另有「不可強迫人相信」的主張（如 clm.luther-sc.pref.p02.e、p03.f，clm.quran.002.r34.b），跨傳統或猶太教適用範圍的問題未檢查、也未註明。",
+   "suggestion_zh": "新增一筆 contextual／interpretive 紀錄（出埃及記條文的對象與時代 對 不得強迫信仰），或在 notes_zh 寫明未檢查。"
+  },
+  {
+   "where": "conflicts[conf.worship.one_god.condemn-tags]",
+   "severity": "minor",
+   "problem_zh": "這是立場標記的內部檢查，不是兩個規範之間讀者會遇到的衝突；clm.quran.039.r07.a 的立場是 require 而非 condemn，與標題所述不符。列在比較的 conflicts 中容易讓讀者以為猶太教與伊斯蘭之間有爭點。",
+   "suggestion_zh": "移出比較的 conflicts 清單（改記在 notes_zh），或至少刪去非 condemn 的主張並在標題註明為資料標記檢查。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項重要限制：基督教內部分歧只根據特倫多與西敏（及少數其他文本），不能代表全部基督教；古蘭經 4:171 所斥的「三」與所收基督教文本的三一表述是否所指相同，本分析不能判定。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "concept": "knowledge.right_view",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體比較的分寸大致合理（沒有 complementary，多數衝突標為 interpretive／contextual）。主要問題：耆那教一筆有爭議的轉述頌（sutrakritanga.1.12.d）被當作耆那立場用於同意與衝突；上座部「感受非全由業」被併入「自主抉擇」；靈魂與無我的衝突誤標 logical；漏列猶太教與基督宗教、梵網經與上座部兩組分歧；耆那第 40 群混入大量無關規範。上座部為抽讀（約 130 筆以上及群內抽樣），其他傳統讀過標題與要旨。共 7 項 major、12 項 minor。",
+ "issues": [
+  {
+   "where": "comparison.agreements[1]（佛教與耆那教承認業果）",
+   "severity": "major",
+   "problem_zh": "耆那教一方唯一的證據 clm.sutrakritanga.1.12.d 是轉述「沙門與婆羅門」的說法；該主張的註記明說經文是否認可有爭議（依 Śīlāṅka 的讀法，末句可能是經文的反駁），主張本身不判定。這裡當成耆那教的要求使用。另外，kind 標為 same_norm_different_reasons，但所引三筆沒有呈現兩邊的理由。",
+   "suggestion_zh": "耆那教證據改用 clm.sutrakritanga.2.05.q、clm.uttaradhyayana.02.p02.u 等直接主張，並補上說明理由差異的主張；否則 kind 改為 overlapping，刪去「理由不同」。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.right_view.suffering-karma-source]",
+   "severity": "major",
+   "problem_zh": "耆那側只用 clm.sutrakritanga.1.12.d，即上述轉述、是否認可有爭議的頌；description 寫成「《蘇怛羅》轉述苦由自己之業所生」，卻仍當作耆那教的立場與《彌蘭王問》對立。該頌重點是苦不由他者（命運、造物者）所生，也沒有說一切感受皆由業生。",
+   "suggestion_zh": "換成耆那教直接肯定「一切苦受皆出於自身業」的主張；找不到就改為 no_conflict 或刪除，並在 description 註明 1.12.d 的爭議。"
+  },
+  {
+   "where": "comparison.agreements[3]（對自身行為的抉擇負責）與 clusters[clu.knowledge.right_view.59]",
+   "severity": "major",
+   "problem_zh": "上座部證據 clm.pli.mil5.1.8.p01.a 只說「不應說一切感受皆由業生」，不是主張人對自己行為的抉擇負責，方向甚至是限縮業的解釋範圍。第 59 群把它（及 p02.a）和「善惡出於自身抉擇」併在一起，是兩種不同的規範。",
+   "suggestion_zh": "第 59 群移出 mil5.1.8 兩筆，另立「不把一切感受歸因於業」。agreements 的上座部證據改用肯定作用與精進的主張（如 clm.pli.mn60.p03.a、clm.pli.mn60.p04.b），statement 刪去「或單一原因」。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.right_view.soul-and-self-view]",
+   "severity": "major",
+   "problem_zh": "type 標 logical，但 conditions_zh 自己寫「當靈魂與我指同一種持續主體時」才衝突，resolution 又說是否同指需另行分析，status 為 contested。依規範，logical 要求相同條件下一方要求的正是另一方禁止的；這裡取決於讀法。summary_zh「對自我是否存在則說法相左」也把未定的讀法寫成定論。",
+   "suggestion_zh": "type 改 interpretive，alternative_types 列 logical。summary 改為「耆那教要求肯定靈魂存在，上座部要求不把五蘊視為我；兩者所指是否相同尚待分析」。"
+  },
+  {
+   "where": "conflicts（漏列：猶太教與基督宗教）",
+   "severity": "major",
+   "problem_zh": "邁蒙尼德把「說獨一主宰有形體、有形像者」列為異端（clm.mt-teshuvah.03.07.c），基督宗教文本要求承認耶穌基督在肉身中來臨、是神子（clm.1-john.04.01-06.a、clm.john.20.24-31.c）。另有救贖者仍待來臨（clm.mt-teshuvah.03.06.e）與耶穌是基督的對照。衝突清單只記了基督宗教與伊斯蘭。",
+   "suggestion_zh": "增列 conf（interpretive，alternative_types 含 logical），寫明取決於「道成肉身」是否落入邁蒙尼德所說的神有形體。"
+  },
+  {
+   "where": "conflicts（漏列：梵網經與上座部所持經律）",
+   "severity": "major",
+   "problem_zh": "clm.fanwang.minor08.a、minor24.a 禁止受持二乘聲聞經律、轉學二乘；上座部則要求憶持所教、不另立（如 clm.pli.sn56.16.a）。這是佛教內部在「應持守哪些教法」上的明確分歧，目前只在東亞大乘的 internal_variation 一句帶過。",
+   "suggestion_zh": "增列衝突（contextual 或 logical，註明對象為受菩薩戒者），並在 differences 加一條。"
+  },
+  {
+   "where": "clusters[clu.knowledge.right_view.40]",
+   "severity": "major",
+   "problem_zh": "標籤是「耆那正信與持守勝者教說」，59 筆全標 core，實際包含捨離一切財物（sutrakritanga.1.05.2.d）、向師長告罪（uttaradhyayana.29.p02.c）、調御心念（29.p04.c）、避免放逸昏沉（sutrakritanga.1.14.p01.c）、受辱受傷仍忍耐遊行（acaranga.1.06.02.c）等不要求任何信念的條目。這一群實為「其他耆那條目」。",
+   "suggestion_zh": "把行為類條目改標 peripheral，或另立群並說明；第 40 群只留信受勝者教說、正信條件與生信途徑。"
+  },
+  {
+   "where": "clusters[clu.knowledge.right_view.49]",
+   "severity": "minor",
+   "problem_zh": "note_zh 寫「與 30（自由抉擇）部分相左」，但第 30 群是「惡欲持邪見為諍根」；自由抉擇是第 59 群。另外本群混入追隨私欲受貶抑、不要成為無知者、知唯主能赦罪而求赦、再犯後仍求赦等與「前定、恩典與供應」關係很弱的條目。",
+   "suggestion_zh": "note 改為 59；弱相關者改標 peripheral 或移群。"
+  },
+  {
+   "where": "clusters[clu.knowledge.right_view.45]",
+   "severity": "minor",
+   "problem_zh": "群標籤是不信、否認啟示；clm.quran.075.r02.b（未行禮拜）、084.r01.c（聽經不叩拜）、096.r01.c（阻止僕人禮拜）仍標 core。敘述往事或審判結局的經文也與直接禁令併為一群，note 只提到部分。",
+   "suggestion_zh": "禮拜相關三筆改 peripheral；note 註明敘述性、結局宣告性經文不等於直接命令。"
+  },
+  {
+   "where": "clusters[clu.knowledge.right_view.01]",
+   "severity": "minor",
+   "problem_zh": "110 筆把十善／十不善清單、AN10 列表、注釋以及 clm.trent-cat.3.05.p04.b（正確認識殺人之惡）併在「持正見、捨邪見」；後者與此規範無關，只是用了「正確認識」。",
+   "suggestion_zh": "trent-cat 該筆移出或自成一群；清單型條目維持 variant／peripheral。"
+  },
+  {
+   "where": "clusters[clu.knowledge.right_view.11, .44, .47]",
+   "severity": "minor",
+   "problem_zh": "11 群含 clm.fanwang.major06.a（不得宣說四眾罪過）為 core；44 群含 clm.quran.042.r02.l 為 core（該主張的重點是宣告彼此無爭辯）；47 群（末日、復活、審判）含 clm.mt-teshuvah.03.06.e（否認救贖者來臨）。這些與群標籤的規範不同。",
+   "suggestion_zh": "改標 peripheral 或移到合適的群。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「亞伯拉罕傳統同重獨一神，但對耶穌身分直接對立」：所收對立主張只來自約翰福音與古蘭經，猶太教沒有談耶穌身分的主張。",
+   "suggestion_zh": "改為「基督宗教文本與古蘭經對耶穌身分直接對立」。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.right_view.exclusive-teaching]",
+   "severity": "minor",
+   "problem_zh": "type 標 logical，但 clm.pli.sn48.53.b 的註記說這是有學者自己的省察與了知，不是對他人的要求或禁令；對象與條件和耆那側不同。只挑這兩家也容易讓人以為其他傳統沒有類似的排他認定（如 clm.manu.12.092-102.b、clm.fanwang.minor24.a）。",
+   "suggestion_zh": "改 interpretive（alternative logical），description 說明兩邊是認知上的認定而非行為規範，並註明其他傳統也有類似說法。"
+  },
+  {
+   "where": "conflicts（漏列：戰死或犧牲後的去處）",
+   "severity": "minor",
+   "problem_zh": "上座部把「戰死者生天」判為邪見（clm.pli.sn42.3.b、sn42.5.b）；古蘭經說在主道上被殺者其實活著（clm.quran.003.r17.k）。清單未檢查這一組。",
+   "suggestion_zh": "增列 interpretive 或 no_conflict 紀錄，寫明兩邊所說的戰爭、身分與死後狀態不同。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.right_view.decree-and-free-choice]",
+   "severity": "minor",
+   "problem_zh": "resolution 說前定是否涵蓋行為「本條原文未述」，但語料另有「信前定的善與惡」（clm.riyad.005.p01.f、clm.nawawi40.02.f），與 clm.mt-teshuvah.05.02.a（不可認為神預定人為義人或惡人）更直接相關，未納入。",
+   "suggestion_zh": "補入這些主張與證據，說明「善與惡」指遭遇或行為在所收文本中未界定。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.right_view.views-clinging-vs-holding]",
+   "severity": "minor",
+   "problem_zh": "status 標 settled，但化解依靠整理者把「超越諸見」讀成指各教派見解，並借另一段注釋（snp4.9）；所列兩筆本身沒有互相說明。",
+   "suggestion_zh": "status 改 provisional，resolution 註明是整理者依注釋的讀法。"
+  },
+  {
+   "where": "comparison.agreements（漏列：上座部與東亞大乘的無常無我觀）",
+   "severity": "minor",
+   "problem_zh": "《優婆塞戒經》要求知有為法無常、無我無我所（clm.youposai.15.t、15.u、22.p03.a），與上座部第 06 群相近；比較的 agreements 與東亞大乘 position 都沒有提，differences 談自我時也只舉上座部。",
+   "suggestion_zh": "增列一條 overlapping，position_zh 補上無常、無我的觀察。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "沒有提到對佛、法、僧與修學的淨信、斷疑（第 10、11 群，約五十筆），這是所收上座部在「應持守什麼信念」上的直接回答。",
+   "suggestion_zh": "position_zh 補一句斷疑與淨信，claims 加代表主張（如 clm.pli.mn16.p02.a）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項必要提醒：古蘭經的敘述性譴責與審判結局不能一律當成對信徒的行為命令；耆那教多筆依單一英譯及括號補語，部分屬轉述或讀法未定（如 sutrakritanga.1.12.d）。",
+   "suggestion_zh": "補上這兩項。"
+  }
+ ]
+}

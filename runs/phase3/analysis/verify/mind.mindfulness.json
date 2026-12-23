@@ -1,0 +1,97 @@
+{
+ "concept": "mind.mindfulness",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "1283 筆主張全部有分群，比較整體措辭中性，也註明了筆數差距與概念不等同。主要問題四項：道家立場把河上公注當成《道德經》本文；基督教的後果誤寫為未列、理由寫錯；念處排他與梵歌的衝突缺乏依據；差異段的一處引證不支持陳述。另有若干分群錯置與理由歸屬的小問題。上座部 1229 筆只做分群抽樣與關鍵詞查核，未逐筆閱讀。共 4 項 major、11 項 minor。",
+ "issues": [
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "「心應專一柔和……不妄為」所據的 clm.daodejing.55.i 是河上公注的讀法（reading.basis=interpretation，層次為傳統注釋，標題亦標明「河上公」），不是《道德經》本文。position 卻寫成「《道德經》的修身者」「《道德經》偏養氣專一」，把注家的話歸給經文。",
+   "suggestion_zh": "scope_zh 與 internal_variation_zh 改為「《道德經》河上公注」；differences 中泛稱道家處亦宜註明一筆出自注文、一筆出自《莊子》。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫「所收未列後果」與主張不符：clm.chrys-mt.h019.p13.a 列有後果（此種不敬足以使人應受極重的懲罰）。reasons_zh「不帶入世務的紛擾」是規範內容而非理由；主張實際所舉理由是「祈求者自己不留心，怎能期待神留心」(p04.b)，以及聽皇帝書信尚且肅靜、何況來自天上的書信 (p13.a)。",
+   "suggestion_zh": "依兩筆主張的 justifications 與 claimed_consequences 重寫理由與後果。"
+  },
+  {
+   "where": "conflicts[conf.mind.mindfulness.satipatthana-exclusive]",
+   "severity": "major",
+   "problem_zh": "這組衝突缺乏依據。注釋原文是 satipaṭṭhānādīni（念處「等」），範圍未限於四念處，上座部所收的佛隨念等憶念修法是否在「等」之內並未排除；另一方是《薄伽梵歌》對阿朱那的教導，對象不同。conditions_zh 須虛構「同一人既受比丘教誡又受梵歌教導」才成立；照此標準任何傳統的修法都可與之配對。question_zh「念處以外的方式」也略去了「等」。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，註明「念處等」的範圍未定、雙方對象不同，只能視為注釋的排他語句（可並記 clm.pli-att.snp4.13.p02.a）。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "major",
+   "problem_zh": "「上座部多觀身受心法的無常、苦、無我」所引 clm.pli-att.mn10.p26.b 只說在前進等七類情境中具念與正知，未提無常、苦、無我，也未提身受心法，引證不支持陳述。",
+   "suggestion_zh": "改引直接說明觀無常苦無我的主張（例如 clm.pli-att.dn15.p11.b，引用前再核對）。"
+  },
+  {
+   "where": "conflicts[conf.mind.mindfulness.past-future-reflection]",
+   "severity": "minor",
+   "problem_zh": "死隨念是以自身必死為所緣的刻意修習，《傳習錄》所說是為學時思量過去未來之事而放心，兩者並非「一方要求另一方所禁」；resolution_zh 自己也說並非同一回事。標為 contextual 會讓讀者以為有實質張力。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 可留 contextual）。"
+  },
+  {
+   "where": "comparison.agreements[反覆憶念受尊崇對象可安定或清淨內心]",
+   "severity": "minor",
+   "problem_zh": "印度教所引 clm.gita.08.14-16.a 的後果是易於到達黑天、不再投生，並未說安定或清淨內心；各方宣稱的目的並不相同（解脫／到達神、離苦懼、念頭不動、息惡淨戒），此句把差異併掉了。",
+   "suggestion_zh": "改引 clm.gita.06.10-15.a（寧靜），或把共同點縮為「反覆憶念受尊崇的對象」，並另述各方目的不同；kind 維持 overlapping。"
+  },
+  {
+   "where": "comparison.agreements[誦讀祈禱聽經學習應專心]",
+   "severity": "minor",
+   "problem_zh": "systems 未列上座部與耆那教以外的佛教材料；上座部明確有同樣要求（聽波羅提木叉應全心專注，clm.pli-att.kkh.nidana.p08.c，屬分群 33），漏列會使讀者以為上座部沒有這類「做此事時專心」的要求。",
+   "suggestion_zh": "加入 theravada 與該主張（對象註明為比丘）。"
+  },
+  {
+   "where": "conflicts[conf.mind.mindfulness.attentive-recitation] / comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "《摩奴法論》的聖仙長壽智慧之說，是延長晨昏修持的理由，不是專心的理由；功過格只有記過，沒有提出根據。兩處把它們列為「專心的不同理由」。",
+   "suggestion_zh": "改寫為：摩奴的後果繫於長時持誦，功過格未說理由、只定過數。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh「（所收主張理由多為與神名相應）以持名為依靠」語意不清；clm.sukhmani.22.6.a 另有理由（圓滿古魯的教導、住心則驗知真實）與後果（今世來世得妥善、苦痛恐懼離去），未寫入。",
+   "suggestion_zh": "依該主張補寫理由與後果。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "clm.youposai.16.a 的念佛心附有條件（已受優婆塞戒而遇內外惡不淨因緣，或欲淨戒時），position_zh 寫成一般要求，理由（息惡淨戒）也未列。",
+   "suggestion_zh": "補上條件與目的。"
+  },
+  {
+   "where": "clusters[clu.mind.mindfulness.17]",
+   "severity": "minor",
+   "problem_zh": "clm.yogasutra.1.36.b 是以心蓮為專注所緣，不是憶念神、持聖名或咒，歸入本群不合。",
+   "suggestion_zh": "移出本群（已在分群 24）。"
+  },
+  {
+   "where": "clusters[clu.mind.mindfulness.38]",
+   "severity": "minor",
+   "problem_zh": "clm.japji.28.a 是以知足、冥想比喻修行者的裝束，無梵行、不傷生或戒行內容，歸入「持守梵行、戒行時專注謹慎」不合。",
+   "suggestion_zh": "移出本群，改歸持念／冥想相關群。"
+  },
+  {
+   "where": "clusters[clu.mind.mindfulness.09]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.sn1.80.b「念是世間的醒覺者」是對念的讚語，未規定日夜作息，卻以 core 列入作息時段群。",
+   "suggestion_zh": "移至念的定義與作用或具念品格群。"
+  },
+  {
+   "where": "clusters[clu.mind.mindfulness.36]",
+   "severity": "minor",
+   "problem_zh": "比丘尼戒本兩筆（clm.sifen-bhiksuni.sk026.a、sk035.a）要求受食專心、繫心於鉢，不含節量或省察貪著，卻列為 core，與本群標籤的「節量」要求不同。",
+   "suggestion_zh": "標為 variant 並註明不含節量。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "未提醒：道教欄僅為《太微仙君功過格》類記過條目與《了凡四訓》（含準提咒等佛教成分），道家欄一筆為河上公注；都不能代表整個道教或道家。",
+   "suggestion_zh": "補一條 cannot_claim。"
+  }
+ ]
+}

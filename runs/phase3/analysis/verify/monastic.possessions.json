@@ -1,0 +1,103 @@
+{
+ "concept": "monastic.possessions",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "全部 1010 筆皆已分群，查驗以分群清單、比較、衝突及相關條目抽核為主，未逐筆讀全文。主要問題：印度教「不積存」忽略林居者可存糧的條目；上座部立場未分個人資具與僧團公物；parents-robe 型別與對象錯置；staff 與 vanaprastha-clothing 兩筆衝突不成立；漏列裸身相關衝突；群 01、10、18 混入不同或相反的規範；淨人衝突漏掉律藏本文的開許。",
+ "issues": [
+  {
+   "where": "comparison.positions[hinduism] / comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "印度教立場寫「林居者與遊行者……不積存」。知識庫顯示林居者可以存糧：clm.manu.06.011-021.i 明說可儲存一個月、半年或一年的食物；clm.gautama.03.25-36.l 只禁食用存放超過一年的食物。「不積存」的依據 clm.gautama.03.01-12.e 只針對乞行者。所引 clm.manu.06.001-010.b 是捨村居食物與家用資具，不是不儲藏。agreements[0]「出家修行者不積蓄、不貯藏」因此抹掉了印度教內部（林居者與乞行者）以及與上座部、耆那教的實質差異。上述兩筆存糧條目未標本概念，但與本題直接相關。",
+   "suggestion_zh": "立場分寫：乞行者不積存；林居者捨村居家產，但可依規定存糧（至多一年），並定期丟棄舊存物。agreements[0] 的印度教限定為乞行者，differences 增列「可否儲糧」。"
+  },
+  {
+   "where": "comparison.positions[theravada] / comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "「持有限於衣缽等必需資具；不受金銀、田宅、牲畜、奴僕」把個人受持、僧團公物與注釋的開許混在一起。clm.pli.vin.kd16.15.a（在本立場的 claims 中）顯示僧團持有園地、房舍、床褥、鐵器等且不得讓渡；注釋允許以「給淨人／園役」的名義接受人員（clm.pli-att.mn27.p07.k），田宅許否依律判定；知足比丘的資具可開到十二種（clm.pli-att.an4.198.p04.a、clm.pli-att.mn27.p09.a）。照現在的寫法，讀者會以為上座部僧團不擁有房舍土地。",
+   "suggestion_zh": "分寫三層：個人資具（三衣缽等，律另許多種日用具）；僧團公物（園林、房舍、家具器物，不得讓渡或分割）；金銀與田宅人畜的受取限制，並註明注釋經淨人受取的開許。"
+  },
+  {
+   "where": "conflicts[conf.monastic.possessions.parents-robe]",
+   "severity": "major",
+   "problem_zh": "型別與比較對象有誤。(1) 標 intra_tradition，但 systems 是上座部與漢傳兩個傳統。(2) kd08.22.a 是比丘把多得的衣布（衣料）給父母；sifen-bhiksuni.pc107.a 是比丘尼把沙門衣給白衣、外道。對象（比丘／比丘尼）與物品（衣料／沙門衣）都不同，不是「給父母」與「不得給」的對立。真正平行的是巴利 clm.pli.vin.bi.pc28.origin.a 與四分 pc107。",
+   "suggestion_zh": "改為 contextual（或 no_conflict），寫明人群與物品差異。若要保留律本差異，改比 bi.pc28（注釋開許父母，clm.pli-att.kkh.bi.pc28.a）與四分 pc107（所收條文未見例外），型別用 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.monastic.possessions.staff]",
+   "severity": "major",
+   "problem_zh": "衝突近於虛構。巴利 kd15.24.p01.a 禁的是 daṇḍasikkā（杖挑網袋），且有病緣授權；同一知識庫的注釋還許具十一資具者持手杖（clm.pli-att.an4.198.p04.a）。漢傳四分律 clm.sifen-bhiksu.sk095.a「不得杖挑缽囊置肩行走」正是同類規定，可見它與《梵網》攜錫杖並不相斥。標題「上座部律禁持杖與網袋」會讓人以為一般手杖或錫杖被禁。",
+   "suggestion_zh": "改為 no_conflict（或 translation_granularity），標題改為「禁杖挑缽囊，與菩薩戒攜錫杖」，並記 kd15.24 與四分 sk095 要求相近。"
+  },
+  {
+   "where": "conflicts[conf.monastic.possessions.vanaprastha-clothing] / 漏列衝突",
+   "severity": "major",
+   "problem_zh": "兩筆分屬不同住期：apastamba.2.21.11-21.b 講出離者，manu.06.011-021.e 講林居者定期丟舊衣。林居者有衣與出離者全捨衣並不衝突，question_zh「遊行或出離者」也套錯第二筆。同一住期內真正的分歧沒有列：apastamba.2.21.11-21.a（出離者以棄衣蔽體）與 .b（有些人主張全捨衣物）；clm.gautama.03.13-24.f（乞行者應以布遮覆私處）與 .b。",
+   "suggestion_zh": "本條改為 no_conflict；另立 intra_tradition 衝突，用 apastamba .a／gautama.03.13-24.f 對 apastamba .b（後兩筆支持方條目需補標本概念或註明）。"
+  },
+  {
+   "where": "conflicts（漏列：裸身與不穿衣）",
+   "severity": "major",
+   "problem_zh": "耆那教 clm.acaranga.1.07.06.c（另 1.07.04.e、05.c）在暑季許可甚至要求可不穿衣以求離縛；巴利 clm.pli.vin.bu.np06.origin.b 明定失衣比丘也絕不可裸身而來，裸身犯突吉羅。這是所收語料中衣著方面最直接的相反要求，conflicts 沒有列，該筆上座部條目還被放在「僅間接涉及」的群 22。",
+   "suggestion_zh": "新增 contextual 衝突（對象為兩個不同僧團），differences 一併寫明；np06.origin.b 移出群 22。"
+  },
+  {
+   "where": "clusters[clu.monastic.possessions.10]",
+   "severity": "major",
+   "problem_zh": "群標籤是「允許持用的資具與開緣」，卻混入方向相反或無關的規範：apastamba.2.21.11-21.b（全捨衣物，禁止）、manu.06.011-021.e（丟棄舊存物與舊衣）、pli.vin.kd15.10.d（不得一切皆取棄物）、kd15.13.e（不得無濾水器遠行）、kd15.18.a（不得離坐具四個月）、pli.vin.bu.np14.origin.a 與 sifen-bhiksu.np14.a（敷具須用滿六年）等。",
+   "suggestion_zh": "全捨衣物歸群 06 或另立耆那／印度教「少衣或無衣」群；棄舊歸群 05；六年使用、離坐具等歸受持與期限群（08 或 14）。"
+  },
+  {
+   "where": "clusters[clu.monastic.possessions.01]",
+   "severity": "major",
+   "problem_zh": "群標籤是「不得受取、持有或使人代受金銀錢」，卻把材質限制列為 core：kd06.12.b、kd06.12.g、kd06.13.c、kd06.13.f（眼藥筒、藥棒、灌鼻器、煙管不得用金銀等）。這些規範用具材質，與受取錢財不同。另 kd22.01.p01.a「勿以錢幣供養僧團」的對象是施主。",
+   "suggestion_zh": "前四筆移到群 11（材質限制）；kd22.01.p01.a 標 variant 並註明對在家施主說。"
+  },
+  {
+   "where": "clusters[clu.monastic.possessions.18] / positions[east-asian-mahayana].internal_variation_zh / conflicts",
+   "severity": "major",
+   "problem_zh": "clm.youposai.13.p02.e 是允許借貸三寶物，卻作為 core 放在「僧物不得挪用」的否定群，方向相反。internal_variation 寫「在不得已時借貸」，漏掉條件：為生病的在家弟子求藥物等而不可得，且病癒後須十倍償還。它與 sifen-bhiksu.np30.a、bhiksuni 挪用僧物諸戒及巴利 kd16.15.a 的關係沒有衝突紀錄。",
+   "suggestion_zh": "移出群 18 或標 variant 並註明是開緣；補足條件與償還要求；增一筆 contextual／interpretive 衝突（漢傳內部：僧物不得挪用與病緣借貸）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.possessions.money-steward] / positions[theravada]",
+   "severity": "major",
+   "problem_zh": "化解只寫義注的用語區分，漏掉律藏本身的依據：clm.pli.vin.kd06.34.p03.c 明許信者把錢交淨人、比丘受用由此而得的合宜物，與 p03.d「不得以任何方式接受金銀」緊接；clm.pli.vin.bu.np10.rule.b 也直接規定指出執事人。讀者會以為淨人開許只是注釋的解釋。p03.c 只標了 monastic.alms，未收入本概念。",
+   "suggestion_zh": "claims 與 evidence 加入 kd06.34.p03.c 與 np10.rule.b；resolution_zh 改寫為律藏本文即有此區分，義注再細分用語與程序。"
+  },
+  {
+   "where": "conflicts（漏列：洗衣缽）",
+   "severity": "minor",
+   "problem_zh": "耆那教不因舊、臭而洗衣缽（acaranga.2.05.01.p02.h、2.06.01.p），佛教律要求弟子為師洗衣、食後洗缽（kd01.32、kd18.11），摩奴要求食器以水洗淨（manu.06.050-060.g）。現有衝突只處理染色。",
+   "suggestion_zh": "在 dye-new-robe 擴為洗染，或另立 contextual 衝突，並註明耆那條目的條件是「因舊或臭」。"
+  },
+  {
+   "where": "comparison.differences[1]",
+   "severity": "minor",
+   "problem_zh": "aspect 標 strength，內容實為件數範圍與可否無衣；「佛教律」只引巴利一筆；「部分層次限一衣一缽，甚至不穿衣」的不穿衣限於暑季捨舊衣時（1.07.06.c）。",
+   "suggestion_zh": "aspect 改 norm 或 scope，寫「上座部律」，加上暑季條件。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺：耆那教條目主要依《阿含伽經》《經集》《後分經》等白衣派文獻與英譯，不能代表天衣派；印度教林居者與遊行者的規定不能互推。另第一條「各傳統都有許可的用具」與基督宗教僅一筆（且內容為施捨許可、未列任何用具）不符。",
+   "suggestion_zh": "補上兩項；第一條改為「上座部、漢傳、耆那教、印度教的所收條目都有許可的用具」。"
+  },
+  {
+   "where": "comparison.positions[christianity].position_zh",
+   "severity": "minor",
+   "problem_zh": "「受他人支配的財物（如修士）須依院長許可才可施捨」括號位置使「修士」像是財物的例子；且該主張另說不受他人支配的財物可自行施捨。",
+   "suggestion_zh": "改為「財物受他人支配者（如修士）須依上級許可才可施捨；不受支配的部分可自行施捨」。"
+  },
+  {
+   "where": "clusters[clu.monastic.possessions.19] / [13] / [11][15]",
+   "severity": "minor",
+   "problem_zh": "群 19 混入給父母的許可、比丘尼不得飼養動物（kd20.10.q）、施捨許可等不同規範；群 13 為否定群卻含 sn42.10.c、kd22.01.p02.f 的「可尋求草木車人」許可（sn42.10.c 的立場標記為 prohibit，宜回查）；杖挑缽囊的同一戒，比丘版在群 11、比丘尼版在群 15。",
+   "suggestion_zh": "kd20.10.q 移至群 03；尋求許可移至群 10；兩筆 sk095 放同一群。"
+  },
+  {
+   "where": "notes_zh",
+   "severity": "minor",
+   "problem_zh": "寫 1009 筆，實際查得 1010 筆。",
+   "suggestion_zh": "改為 1010。"
+  }
+ ]
+}

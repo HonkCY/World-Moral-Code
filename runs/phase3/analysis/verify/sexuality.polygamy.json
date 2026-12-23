@@ -1,0 +1,85 @@
+{
+ "concept": "sexuality.polygamy",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場分布大致與主張相符，未用 complementary，衝突多標為 contextual 並列 logical 為備選，尚屬合理。主要問題四項：Āpastamba 要求另娶的衝突證據引成了禁止句；古蘭許可的孤兒前提全部省略；猶太部分只呈現限制，未交代語料中以多妻為前提的規定（出 21:10 未標本概念）；雅各立約被歸入「不另娶第二妻」一群，但他當時已多妻。其餘為次要的歸群、引文、漏列與用語問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.sexuality.polygamy.remarry-duty-vs-monogamy].evidence[side a]",
+   "severity": "major",
+   "problem_zh": "claim_id 是要求另娶的 clm.apastamba.2.11.11-20.c，引文卻只放「dharma.prajā.saṃpanne dāre na-anyāṃ kurvīta /」（妻俱足時不應另娶，即 .b 的禁止句），證據與本衝突所說的「要求另娶」方向相反。",
+   "suggestion_zh": "改用 .c 的要求句「anyatara.abhāve kāryā prāg agnyādheyāt /」（可與前句並列）。"
+  },
+  {
+   "where": "comparison.positions[islam] | clusters[clu.sexuality.polygamy.05] | conflicts[monogamy-vs-permission, convert-dismiss]",
+   "severity": "major",
+   "problem_zh": "clm.quran.004.r01.f 的前提是「若怕不能公平對待孤兒」，之後才有「若怕不能公平，只娶一人」。分析各處只寫公平限制，完全省去孤兒這一條件，把有前提的許可寫成一般許可。",
+   "suggestion_zh": "position_zh、scope_zh、群的 note、衝突的 description/conditions 補上「經文以怕不能公平對待孤兒為前提；此前提是否限定許可範圍，所收主張未作解釋」。"
+  },
+  {
+   "where": "comparison.positions[judaism] | comparison.summary_zh | comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "猶太部分只呈現限制。語料中 clm.exodus.21.07-11.e（另娶一人時，不得減少前者的食物、衣服與 ʿonah）直接規範多妻情境並以另娶為可能，但未標本概念；分析也沒有說明《雅各立約》《先賢集》等本身以多妻為既有之事（clm.avot.2.07.c 的已知問題明言未禁止多妻）。讀者會以為所收猶太資料只限制、不容許。",
+   "suggestion_zh": "在猶太的 internal_variation_zh 或 cannot_claim 寫明：所收文本有以多妻為前提並加以規範者（出 21:10，未標本概念，應考慮補標），沒有一般禁令不等於沒有相關規定；summary 同步修正。"
+  },
+  {
+   "where": "clusters[clu.sexuality.polygamy.03]",
+   "severity": "major",
+   "problem_zh": "標籤與 norm_zh 是「已有妻子時不另娶（第二妻）」，但 clm.genesis.31.43-55.c 是雅各已娶拉班兩女（另有辟拉、悉帕）後，約定不在拉班女兒以外另娶。這是以多妻為現狀的封閉名單約定，不是不娶第二妻；與錫克的一般規範合在一群會誤導。judaism 立場的 prohibit 也因此容易被讀成限一妻。",
+   "suggestion_zh": "將雅各立約移出另成一群（私人約定：不在既有妻子之外另娶），或改標籤與 norm，note 明寫雅各當時已有不只一妻。"
+  },
+  {
+   "where": "clusters[clu.sexuality.polygamy.05] | comparison.positions[confucianism].stances",
+   "severity": "minor",
+   "problem_zh": "clm.liji.02.024.b 的 known_issues 明言原文只並列四個「有」、沒有允許語，「因此不標允許立場」，但該主張仍掛 sexuality.polygamy permit；分析照此把它歸入「允許多妻或妾」並給儒家 permit，未提這一點。（主張資料本身前後不一。）",
+   "suggestion_zh": "在儒家立場與群 note 說明這是名位記述、原文無允許語；並回報主張層修正立場標記（例如 define）。儒家 internal_variation 可另註語料中《禮記》多筆妾的喪服、侍御規定以納妾為前提，但未標本概念。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「明言雙方皆不得多配偶的是西敏大要理問答」不夠準確：clm.trent-cat.2.matrimony.p07.c 說婚姻只結合兩人（two, and only two persons），理由並及妻子另嫁；clm.sefer-hamitzvot.neg353.b 的已知問題記本段把「一女嫁二男」列為所禁習俗。分析把 neg353 註為「非專就多偶」、猶太立場亦未提女性一方。",
+   "suggestion_zh": "改為「西敏明文並舉妻與夫；特利騰以『只限兩人』表述；邁蒙尼德一段另舉一女嫁二男為所禁之例」。"
+  },
+  {
+   "where": "clusters[clu.sexuality.polygamy.08]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.11.001-010.d 只就「乞財再娶」的所得與子嗣歸屬立說，已知問題明言不推為反對多妻；放在「勸阻多娶或廣蓄妻妾（修身之戒）」會讓人以為它反對多娶本身。",
+   "suggestion_zh": "改為 peripheral 並在 note 寫明反對的是以乞討財物再娶，或另成一群。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "缺一項較明確的相近規範：基督宗教（西敏、特利騰）與錫克教都要求已有配偶（妻）者不再娶；目前只混在寬嚴懸殊的 overlapping 一條裡。",
+   "suggestion_zh": "增列一條，kind 用 overlapping，寫明錫克限「一般情況」且只就男子立說、西敏雙方適用、特利騰另述理由而錫克所收主張無理由。"
+  },
+  {
+   "where": "comparison.positions[judaism].reasons_zh | comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "利未記 18:18 的理由是姊妹同嫁一夫會使她們相爭（לִצְרֹר）；分析只列利未記「使共同體中沒有淫惡」（出自 20:14），漏掉這個直接關乎妻與妻關係的理由；18 章的剪除後果也未列。",
+   "suggestion_zh": "reasons_zh 補「利 18：免使姊妹相爭」，consequences_zh 補剪除。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.polygamy.convert-dismiss]",
+   "severity": "minor",
+   "problem_zh": "古蘭段落只給附條件的許可，沒有要求保留既有妻子，也沒有談改宗；與特利騰的遣離要求並無直接相抵，且與 monogamy-vs-permission 重複。question_zh「能否保留」古蘭一方並未回答。",
+   "suggestion_zh": "改為 no_conflict，或併入第一組衝突作為特利騰的適用情形。"
+  },
+  {
+   "where": "conflicts[monogamy-vs-permission, remarry-duty-vs-monogamy].evidence",
+   "severity": "minor",
+   "problem_zh": "西敏一方的引文是「The sinnes forbidden in the seventh Commandement」，沒有任何關於多配偶的內容。",
+   "suggestion_zh": "改引同一主張證據中的「having more wives or husbands then one, at the same time」。"
+  },
+  {
+   "where": "comparison.conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "錫克「一般情況下不再娶」與 Āpastamba「缺法事或子嗣時須另娶」之間、以及錫克與古蘭許可之間的張力未記錄；目前一夫一妻一方只取基督宗教。",
+   "suggestion_zh": "把 clm.srm.18.aq 併入相應兩組衝突（註明「一般情況」可能容許例外，故標 contested/interpretive）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項：不能說基督宗教所收文本認為福音以前的族長多妻有罪（特利騰 p07 明言不應責備）；不能說路德小問答那句確定只指同時多妻（讀法未定）；不能說錫克禁令沒有例外。",
+   "suggestion_zh": "補入上述三項。"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "concept": "life.nonviolence",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的查核。各傳統立場的主要敘述大致與主張相符，400 筆都已分群、沒有不存在的 id。需修正的重點：cannot_claim 把已收的傳統寫成「未收」；多筆核心不殺主張只落在邊緣群 19；群 17 併入內容相反的主張；生計與保命的衝突不成立；吠陀與耆那一組的 logical 定型過強；差異欄漏了意圖與防範無心傷害的區別；同點欄漏了印度教的「親自、使人、認可」。查核以主張陳述與部分完整紀錄為據，未逐筆回原典核對全部 400 筆。",
+ "issues": [
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "第三項寫「未收的儒家、基督宗教、伊斯蘭等傳統」。這些傳統其實已收入知識庫（以 --text 殺 查詢：儒家 210、基督宗教 195、伊斯蘭 113 筆），只是沒有主張標在 life.nonviolence 下。「未收」與事實不符，讀者會以為語料沒有這些典籍。",
+   "suggestion_zh": "改為「儒家、基督宗教、伊斯蘭等傳統在本概念下沒有主張（相關內容可能標在殺人、傷害、戰爭、仁愛等概念），不能推出它們沒有此類教導」。猶太教同樣註明另有多筆禁止殺人的主張在其他概念下。"
+  },
+  {
+   "where": "clusters[clu.life.nonviolence.19]",
+   "severity": "major",
+   "problem_zh": "多筆核心的不殺、不傷害主張只出現在這個「重點多在他事」的邊緣群：clm.pli.dn22.p09.g（正業包括離殺生）、clm.pli-att.dn32.p01.a（應遠離殺生）、clm.pli.mn54.p01.a（應斷除殺生）、clm.pli.an4.185.a（一切生類不可殺）、clm.sutrakritanga.1.05.2.b（不應殺害任何生命）、clm.pli.sn1.33.e（不惱害有情為善）、clm.pli-att.dhp.09.08.p02.a（入流者不殺生）、clm.pli-att.dn15.p12.c、clm.pli.mn94.p01.a。群的註記說它們不代表主張同一規範，等於把它們排除在不害規範之外。",
+   "suggestion_zh": "依內容移入 01、03、04 或 06 群；19 群只留離欲、捨財、不偷、不慢等主要不談傷害的主張，並逐筆重查只在 19 群的成員。"
+  },
+  {
+   "where": "clusters[clu.life.nonviolence.17]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.snp2.7.p03.b（上座部注釋：祭祀中「不殺牛」，以牛指一切生命）被放在「依職分的有限不害：少量傷害與吠陀規定的傷害」群，內容正好相反（祭祀中也不殺）。clm.manu.02.157-163.b（以不傷害方式教導）也不是有限不害。不同規範被併為一群。",
+   "suggestion_zh": "把 snp2.7.p03.b 移到 01 或 04 群，或另立「祭祀中也不殺」群並與 clm.manu.05.039-051.c 對照；manu.02.157-163.b 移到 01 或 08 群。群註記一併修正。"
+  },
+  {
+   "where": "conflicts[conf.life.nonviolence.livelihood-little-harm]",
+   "severity": "major",
+   "problem_zh": "這組衝突不成立。clm.manu.04.001-014.b 談婆羅門在非危難時的生計（不傷害或少傷害），clm.pli-att.dn5.p04.h 談受持學處者的誓詞（為保命也不殺生）。對象與條件都不同，也沒有一方要求另一方禁止的事；摩奴該句沒有說危難時可以傷害。alternative_types 列 logical 不合適。另外 clm.manu.05.039-051.b（標在其他概念）明說即使遭逢危急也不可作吠陀未規定的傷害，「anāpadi 暗示危難時可放寬傷害」的讀法需要一併考慮這一筆。標題「寧死不殺」與「少量傷害」的對立會誤導讀者。",
+   "suggestion_zh": "改為 no_conflict，或刪除。若要保留危急例外的問題，改用明確談危急情況的主張（如 clm.manu.05.026-038.a 危急時可食肉，屬飲食概念），並同時引 clm.manu.05.039-051.b 說明其限度。"
+  },
+  {
+   "where": "conflicts[conf.life.nonviolence.vedic-exception-jain]",
+   "severity": "major",
+   "problem_zh": "標為 logical，並寫「兩者不能在同一次受規定的殺生上同時遵從」。所引 clm.manu.05.039-051.c 是定義或評價（吠陀規定的傷害視為不害），不是要求人去殺；只引這兩筆時，一個人不殺就能同時遵行，分歧在於這種殺生有沒有過錯。耆那段落也沒有點名吠陀。",
+   "suggestion_zh": "改為 interpretive（alternative logical），描述改成「對受規定的殺生是否有過的判斷相反」；若要主張行為上不能兩全，需另引要求行祭殺生的主張作證據。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉「以意圖界定」與「要求防範無心傷害」這一面向。上座部注釋以殺意界定（clm.pli-att.sn6.3.p02.e、clm.pli-att.mn27.p06.b、clm.pli-att.mn27.p06.j），耆那出家者須檢查地面、飲食與用具以免傷及生物（clm.acaranga.2.15.vow1.c、vow1.f、vow1.g、clm.uttaradhyayana.26.p02.c）。summary_zh 提到「上座部較常把不害連到意圖」，但 differences 沒有任何條目支持。",
+   "suggestion_zh": "在 differences 增列一條（aspect: norm 或 assumptions），兩邊各引主張。同時註明耆那也談心念（vow1.d），上座部也有比丘的防護性規定（clm.pli.vin.bu.pj02.origin-p01.a），不要寫成截然二分。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「不親自殺害、不使他人殺害（部分並及不認可）」只列耆那、上座部、大乘漢傳，漏了印度教。《瑜伽經》注把傷害分為親自做、使人做、認可三種（clm.yogasutra.2.34.a、2.34.c），2.02 群也收了它們。讀者會以為印度教沒有這一層。",
+   "suggestion_zh": "systems 加入 hinduism，claims 加 clm.yogasutra.2.34.a；並註明各方適用對象不同（耆那出家大誓、上座部在家弟子或比丘、梵網菩薩戒、瑜伽修行者）。"
+  },
+  {
+   "where": "conflicts[conf.life.nonviolence.vedic-exception-yoga]",
+   "severity": "minor",
+   "problem_zh": "漏引最直接的證據：clm.yogasutra.2.34.c 把「這會成為我的功德」而傷害歸為出於迷妄的傷害，直接針對以宗教功德為由的傷害。resolution_zh 只提大誓的適用範圍，因而可能低估兩文本的分歧。",
+   "suggestion_zh": "在 claims 與 evidence 加入 clm.yogasutra.2.34.c，resolution_zh 註明大誓以外的修行者是否仍受此評價是讀法問題。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 只列各住期、婆羅門、梵行者、遊行者、瑜伽修行者，漏了婆羅門家主、四種姓與一切人（clm.vidura.33.040-048.m、39.007-014.b 為 all_people）。position 只說吠陀傷害與少傷害生計，沒有提醒祭祀殺牲、殺進襲者等許可標在其他概念（如 clm.manu.05.039-051.a、clm.apastamba.1.29.01-09.c），讀者可能低估例外。",
+   "suggestion_zh": "補上對象；在 internal_variation_zh 或 cannot_claim 註明本概念下的主張不含祭祀、自衛、飲食等許可，不能由「不傷害是共通法要」推出印度教文本禁止一切殺生。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫「依該段經文脈絡」，沒有內容；該主張的理由欄明載「地上充滿對耶和華的認識，如水遮蓋海洋」。",
+   "suggestion_zh": "reasons_zh 改寫為此理由。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引 clm.pli.an3.45.d、clm.yogasutra.2.30.a 沒有說理由，無法由引用看出理由不同。敘述「基本德目」也很寬。",
+   "suggestion_zh": "改引帶理由的主張（如 clm.pli.dhp129-145.a、clm.fanwang.major01.a、clm.yogasutra.2.33.b），或改 kind 為 overlapping。"
+  },
+  {
+   "where": "clusters[clu.life.nonviolence.04]",
+   "severity": "minor",
+   "problem_zh": "標為在家人與一般信眾，但 clm.pli-att.kkh.bi.pc63.a、pc66-67.a 是比丘尼授具足戒的程序規定（對象 bhikkhunis），clm.fanwang.minor30.c 的對象是受菩薩戒的佛子，不限在家。",
+   "suggestion_zh": "移除兩筆比丘尼戒（可留在 19 群）；minor30.c 註明對象含出家與在家受戒者。"
+  },
+  {
+   "where": "clusters[clu.life.nonviolence.03]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.snp3.7.p05.c 說的是「依法」即不殺生等五戒之法，五戒是在家學處，主張也沒有指明出家對象，卻放在出家者群。",
+   "suggestion_zh": "移到 04 或 09 群。"
+  },
+  {
+   "where": "clusters[clu.life.nonviolence.05]",
+   "severity": "minor",
+   "problem_zh": "群規範是不以手、棍、刀傷害、拘禁或威嚇，但收了 clm.acaranga.2.15.vow1.g（飲食前須檢查）與 clm.uttaradhyayana.24.h（不以言語表達害意），兩者都不是身體暴力。",
+   "suggestion_zh": "分別移到 11 群與 08 群。"
+  },
+  {
+   "where": "clusters[*].note_zh",
+   "severity": "minor",
+   "problem_zh": "03、04、06、17 群的註記用「第 14 筆」「第 2、286、371」「第 262 筆」等內部流水號，讀者無法對應到主張。",
+   "suggestion_zh": "改用主張 id 或主張標題。"
+  }
+ ]
+}

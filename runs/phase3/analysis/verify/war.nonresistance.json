@@ -1,0 +1,79 @@
+{
+ "concept": "war.nonresistance",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "所引主張 id 與多數轉述相符，適用範圍也大致有保留。主要問題是缺漏：未提示知識庫中歸在其他概念的大量不還擊主張；未記基督宗教內部不抵抗與自衛許可／要求的分歧；未記個人受攻擊層次上與 riyad.235.c 的衝突；Matthew 26 的限定讀法未揭示。另有兩處共識的類型偏強、分群與引文的小問題。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh / positions / cannot_claim",
+   "severity": "major",
+   "problem_zh": "分析只看標了 war.nonresistance 的 19 筆，但知識庫在 relationships.retaliation、self.patience、relationships.enemies 下另有同類要求：clm.luke.06.27-31.e（被打臉把另一邊給他）、clm.pli.mn21.p04.b（被鋸割仍不起惡意）、clm.pli.dhp.01.04.p01.a 與 clm.pli.dhp383-423.p01.e（不以打還打）、clm.fanwang.minor21.a（不得以打報打）、clm.vidura.36.005-012.k（受打不還擊）、clm.uttaradhyayana.02.p02.j、clm.youposai.25.p01.c 等。讀者會以為上座部只有一則國王守城故事、印度教只有阿周那之語、漢傳大乘沒有相關教導。cannot_claim 僅寫「語料未收的傳統或文本」，沒有說明這些是已收但未歸在本概念的主張。",
+   "suggestion_zh": "在 cannot_claim 與 summary_zh 明寫：本比較只涵蓋標為本概念的主張；上座部、漢傳大乘、印度教、耆那教等另有不還擊與忍辱的主張列在報復／忍耐／仇敵概念下（附代表 id），不能由本比較的立場清單推論某傳統沒有或只有某種教導。theravada、hinduism 的 internal_variation_zh 也應註明。"
+  },
+  {
+   "where": "conflicts（缺漏：christianity 內部，不抵抗與自衛許可）",
+   "severity": "major",
+   "problem_zh": "未記錄基督宗教內部最直接的分歧：Didache、Chrysostom、Matthew 普遍讀法要求受打不還手、不以刀劍相抗；clm.aquinas-st.2-2.q064.a07.a 許可有節度的自衛（即使致對方死亡），clm.westminster-lc.Q135.c 要求以正當防衛保護生命，clm.trent-cat.3.05.p01.d 的例外含自衛。現有衝突只以 q040 的「公益需要時另行」代表另一方，position 的 internal_variation_zh 也未提。",
+   "suggestion_zh": "新增一筆 intra_tradition（候選 interpretive／contextual）衝突，引用上述主張；christianity 的 internal_variation_zh 加上自衛許可與要求的讀法。並註明 Trent 在同一教理中不抵抗勸勉與自衛例外的關係未明（見該主張 known_issues）。"
+  },
+  {
+   "where": "conflicts（缺漏：christianity–islam 個人受攻擊）；conflicts[turn-cheek-vs-permitted-fighting]",
+   "severity": "major",
+   "problem_zh": "現有跨傳統衝突以「個人受打受辱」對「群體被逐受攻打」（clm.quran.022.r06.a），因而歸為情境不同。知識庫另有個人層次的對應主張 clm.riyad.235.c（他人奪財而攻擊時，要與他交戰；require，另有准許讀法 235.g），與不還手的要求情境接近得多，未被記錄。",
+   "suggestion_zh": "新增 chrys-mt.h018.p02.a（或 didache.01.i）與 riyad.235.c 的衝突，類型 logical 或 contested（候選：interpretive，因 235.g 的准許讀法；contextual，因奪財與受辱情境不同），並寫明兩者對象皆為一般信徒。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh / clusters[clu.war.nonresistance.03] / conflicts[cheek-literal-or-disposition]",
+   "severity": "major",
+   "problem_zh": "Matthew 26 只呈現普遍讀法 clm.matthew.26.47-56.a，未告知知識庫另有限定讀法 clm.matthew.26.47-56.b（只限耶穌被捕之時，對一般自衛不表態）；John 18 的主張也註明未說一切場合禁止用武。position_zh 與 reasons_zh 直接以「動刀者死於刀下」作為多數立場的理由，衝突說明也寫「Matthew 的所收讀法把收刀推及一般」而未說有另一讀法。cluster 03 的 norm_zh「不以兵器抵禦逮捕或攻擊」把兩則場合性命令寫成一般規範。",
+   "suggestion_zh": "internal_variation_zh 與衝突 resolution_zh 寫明兩種讀法（附 .b）；cluster 03 norm_zh 改為「在耶穌被捕場合收刀不抵抗（是否推及一般有兩種讀法）」。"
+  },
+  {
+   "where": "comparison.agreements[theravada–daojia]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但要求內容不同：梵與王下令交城，經大臣請戰後准許在不殺不打不掠的條件下出兵嚇阻，最後城未失；大王亶父是放棄土地、勸人民安居。positions[theravada] 也沒寫王原本下令「交出城」。",
+   "suggestion_zh": "kind 改 overlapping，寫出差異（交城／守城而不傷人 vs 讓地）；position_zh 補上原命令是交城。"
+  },
+  {
+   "where": "comparison.agreements[christianity–jainism]",
+   "severity": "minor",
+   "problem_zh": "標為同一規範，但對象（一般信徒／出家者）與內容（轉另一頰、滿足對方再打的欲望 vs 不暴力抵抗、不喜不悲；耆那例中可先開口請求對方不要抓扔）有別。「多舉改變加害者為理由」實際只有 Chrysostom 一筆有此理由。",
+   "suggestion_zh": "kind 改 overlapping；理由寫明出自 Chrysostom；耆那 scope 或 position 補上先行請求。"
+  },
+  {
+   "where": "clusters[clu.war.nonresistance.06]",
+   "severity": "minor",
+   "problem_zh": "把守安息日寧受攻擊而死（集體、宗教律法）與阿周那在戰前寧可被殺而不殺親族（個人價值排序，stance 為 rank）併為一群，兩者要求內容與理由不同，阿周那一筆也不是要求。",
+   "suggestion_zh": "拆成兩群，或把 gita.01.45-47.b 標 peripheral 並在 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.war.nonresistance.01/02]",
+   "severity": "minor",
+   "problem_zh": "clm.chrys-mt.h016.p10.c 本身是解釋「轉另一邊臉」的命令，只放在 02（不自行懲罰），未列入 01。",
+   "suggestion_zh": "同時列入 01（core 或 variant）。"
+  },
+  {
+   "where": "comparison.positions[christianity]（1 Maccabees）/ positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "1 Maccabees 的兩筆記的是猶太人物（瑪塔提雅及荒野守法者）的決定，因知識庫的典籍歸屬列在 christianity；分析未說明，讀者可能以為是基督徒的安息日決議，而猶太教立場只剩哀歌一節。discourage、require 作為「基督宗教立場」也因此容易誤讀。",
+   "suggestion_zh": "在 position 或 cannot_claim 註明 1 Maccabees 依本庫歸於基督宗教正典範圍，內容是敘事中猶太人物的決定，不代表基督徒守安息日的規範。"
+  },
+  {
+   "where": "conflicts[maccabees-sabbath].evidence",
+   "severity": "minor",
+   "problem_zh": "a 方引文「不出去、不遵王命」表示的是拒絕王命，不直接顯示不抵抗。",
+   "suggestion_zh": "改引同主張的「οὐδὲ λίθον ἐνετίναξαν αὐτοῖς」。"
+  },
+  {
+   "where": "conflicts[arjuna-vs-krishna]",
+   "severity": "minor",
+   "problem_zh": "標為 settled 的 intra_tradition，但阿周那之語是對話中人物的提問立場，後文即回應它；所收主張本身也註明非全書結論。是否構成傳統內分歧可商榷。",
+   "suggestion_zh": "改為 no_conflict（或在 alternative_types 加 no_conflict），狀態改 provisional。"
+  },
+  {
+   "where": "comparison.positions[islam] / summary_zh",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭立場只列追述命令；知識庫在報復概念下另有 clm.quran.016.r16.e/f（可同等報復，忍耐更好），未提示。",
+   "suggestion_zh": "internal_variation_zh 註明相關主張列於其他概念，避免讀成伊斯蘭只有前一階段的止手命令。"
+  }
+ ]
+}

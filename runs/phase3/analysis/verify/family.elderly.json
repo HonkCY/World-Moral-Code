@@ -1,0 +1,61 @@
+{
+ "concept": "family.elderly",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體忠於所收主張，四則衝突的類型與保留語氣大致恰當，未發現虛構的衝突或無據的互補。主要問題兩項：「子女應照顧年老父母」的共識把只談不輕視母親的猶太教主張算作照顧；基督教立場的後果欄漏掉德訓篇明載的回報。其餘為分群混雜、理由歸屬與範圍限制的小問題。抽查範圍：全部主張的清單與摘要、約三十五筆的完整紀錄。",
+ "issues": [
+  {
+   "where": "comparison.agreements[子女應照顧年老的父母]",
+   "severity": "major",
+   "problem_zh": "列入猶太教，但其唯一相關主張 clm.proverbs.23.15-28.g 只說不可因母親年老而輕視她，沒有照顧、供養的要求；伊斯蘭引用的 clm.riyad.041.d 也只談說話態度。這一條把「不輕視／不斥責」與「照顧奉養」當成同一要求，掩蓋了實際差異。",
+   "suggestion_zh": "把猶太教自此條移除（本概念下未收供養父母的猶太教主張；family.filial_piety 另有 clm.genesis.45.01-15.b、clm.mt-matnot-aniyim.10.16.a，可註明不在本概念內）。伊斯蘭改引 clm.riyad.001.p02.j，並註明它是敘事典範；或把條文改成「對年老父母有所要求（供養或態度）」並分列各傳統要求的內容。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫「語料中多以譴責不敬老者的形式出現」，這不是後果；又漏掉 clm.sirach.03.10-16.b 明載的宣稱後果：對父親的仁慈不會被忘記、可抵代罪過，患難之日被記念、罪如冰消融。",
+   "suggestion_zh": "改為：德訓篇稱扶助年老父親會蒙記念、抵代罪過、罪得消融；其他所收主張未附專屬後果。譴責形式的說明移到 internal_variation_zh。"
+  },
+  {
+   "where": "clusters[clu.family.elderly.07]",
+   "severity": "minor",
+   "problem_zh": "標籤為「推及他人的老人、照顧無依與困窮老者」，卻混入三種不同規範：照顧無依者；譴責苛虐或不顧老人（isaiah.47、baruch.04）；一般敬老（xunzi.02.11.c 老老、manu.08.390-403.e 國王敬待老人，後者標為 core，但原文是 saṃpūjayet「敬待」，不是照顧）。",
+   "suggestion_zh": "把不得苛虐老人另立一群或在 norm 中分開；xunzi.02.11.c、manu.08.390-403.e 改為 peripheral 或只留在 clu.01。"
+  },
+  {
+   "where": "clusters[clu.family.elderly.01]",
+   "severity": "minor",
+   "problem_zh": "clm.leviticus.19.23-32.n（敬畏上帝）本身不是敬老規範；clm.pli.dn26.p07.m 是敬沙門、婆羅門，與年齡無關。兩者雖標 peripheral，仍會讓讀者以為是敬老要求。",
+   "suggestion_zh": "在 note_zh 明寫「本身不含敬老要求，因同段並列而標入本概念」，或建議回頭檢查這兩筆的 family.elderly 概念標記。"
+  },
+  {
+   "where": "clusters[clu.family.elderly.09]",
+   "severity": "minor",
+   "problem_zh": "標籤只列勞役、兵役與禮儀義務，成員卻含刑罰豁免（clm.liji.01.008.i），以及給家屬而非高齡者本人的徭役減免（liji.05.049.b、liji.12.022.n，目的在讓家人奉養）。",
+   "suggestion_zh": "標籤或 norm 補上刑罰豁免；家屬徭役減免在 note_zh 說明性質是支持奉養。"
+  },
+  {
+   "where": "comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "把「敬畏上帝」列為敬老的理由並引 clm.leviticus.19.23-32.n，但原文只是與起立敬老並列，該主張沒有記理由；德訓篇明載的「我們當中也有人會老」（相互性）反而未列。",
+   "suggestion_zh": "改為「利未記將敬老與敬畏上帝並列（未明言是理由）」，並加入 clm.sirach.08.01-09.f 的相互性理由；墨家的兼愛之利也可列入。"
+  },
+  {
+   "where": "comparison.differences[form]",
+   "severity": "minor",
+   "problem_zh": "對比儒家國家禮制與其他傳統的個人、家庭行為時，未交代印度教（有國王敬待老人、侍奉長者的條文，如 manu.08.390-403.e、manu.07.036-044.c）與墨家（施政層面的論證）。",
+   "suggestion_zh": "補一句：印度教兼有個人、家主與國王層面；墨家屬社會政策論證；但所收內容未見儒家那樣的分齡制度。"
+  },
+  {
+   "where": "comparison.agreements[應尊敬年長者]",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但道教兩筆、利未記 19:32 等引文並無明載理由，「理由不同」只對部分傳統成立；伊斯蘭所引僅限白髮穆斯林，範圍也在條文中看不出。",
+   "suggestion_zh": "kind 改為 overlapping，或在 statement_zh 註明部分傳統未給理由、伊斯蘭引文限白髮穆斯林。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項重要限制：基督教立場的依據是次經篇章與阿奎那，未含其他聖經經卷（例如與猶太教共有的利未記、箴言在此記在猶太教名下）；猶太教、伊斯蘭等在本概念下的供養主張很少，部分歸在 family.filial_piety。",
+   "suggestion_zh": "加入：「不能由本概念的所收主張推出猶太教沒有供養年老父母的要求（見 family.filial_piety）」與「基督教立場不代表全部基督教經典與宗派」。"
+  }
+ ]
+}

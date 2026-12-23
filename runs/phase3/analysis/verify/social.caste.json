@@ -1,0 +1,109 @@
+{
+ "concept": "social.caste",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "分群涵蓋全部 561 筆主張，立場引用的主張 id 與傳統相符。主要問題：兩筆衝突在對象或前提不同時仍標為 logical；一條同意項把施食寫成不因種姓排除的受食或就座；clu.26、clu.24 混入不同規範；漏掉印度教隔離旃陀羅與錫克拒絕不可接觸的衝突，以及上座部內部對出身高下的分歧。共 7 項重大、10 項次要。大型分群只做抽查。",
+ "issues": [
+  {
+   "where": "conflicts[conf.social.caste.brahmin-supremacy-ksatriya]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊的前提不同。印度教條文是自身的規範排序；巴利的 dn3.p05.a 是以婆羅門自己對混血子、被逐者的做法反證（該主張標題即「以婆羅門自己的標準」），dn3.p11.a 限定於「以族姓為判斷依據時」，偈頌同時把明行具足者置於其上。resolution_zh 自己也說這可能不是自立的種姓規範。",
+   "suggestion_zh": "type 改為 interpretive（alternative_types 列 contextual、logical），conditions_zh 寫明巴利說法的限定。comparison 的 summary_zh 中「上座部…仍稱剎帝利居首」補上「在以族姓論高下者之中」。"
+  },
+  {
+   "where": "conflicts[conf.social.caste.commensality]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但對象與行為都不同。apastamba.1.18.01-11.g 只約束學成歸家者受食，1.16.14-23.f 只及於「不淨」首陀羅送來的食物；srm.12.e 是分送聖供者的分配義務，srm.21.b 是古魯廚房的入席。resolution_zh 已承認適用對象不同。question_zh 的「任何種姓者」與 1.16.14-23.f 的條件也不相符。",
+   "suggestion_zh": "改為 contextual（alternative_types: logical），寫明只有在同一人、同一共食場合同時受兩套約束時才衝突。"
+  },
+  {
+   "where": "comparison.agreements[2]（受供食或就座不因種姓排除任何人）",
+   "severity": "major",
+   "problem_zh": "印度教一側只引 apastamba.2.09.01-13.c：遍神祭中讓來者乃至犬與旃陀羅「分得一份」食物，沒有就座或同席的內容。同一文本另有停食、停誦、不得往來等隔離規定。並列在「就座」不排除之下，掩蓋了施食與同席平等的差別。分群上此主張列在 clu.08（飲食依種姓限制），不在 clu.24，兩處也不一致。",
+   "suggestion_zh": "改述為「都有讓低身分者得到食物的規定」，明寫印度教條文是分食而非同席，且與隔離規定並存；或刪除此條。"
+  },
+  {
+   "where": "clusters[clu.social.caste.26]",
+   "severity": "major",
+   "problem_zh": "標籤是「承認族姓中的世俗高下（剎帝利居首），另立明行更高」，但成員混入多種不同的內容：dn27.p02.a、dn27.p06.d 是阿羅漢依法最上（p02.a 還明說智者不認可婆羅門自稱最上），dn27.p05.b 是王由眾人推舉的起源敘事，an4.28.p01.e 是聖種最上，這些都沒有承認剎帝利居首。sn14.13.b 則是剎帝利、婆羅門同列優勝，kp6.p06.a 是輪寶依出身受用。",
+   "suggestion_zh": "拆分：(a) 剎帝利居首而明行更高的偈頌；(b) 依法或修證者最上（併入 clu.21 或另立）；(c) 註釋中按出身排列高下（sn14.13.b、kp6.p06.a）。"
+  },
+  {
+   "where": "clusters[clu.social.caste.24]",
+   "severity": "major",
+   "problem_zh": "clu.24 是「不分種姓地平等對待」，但 pli-att.an4.32.d 要求的是對「出身相等」的在家者（或戒行相等的出家者）同坐、同臥、共食，以出身相等為條件，方向與群規範不合。列為 peripheral 仍會讓讀者以為它支持不分出身。同一筆也列在 clu.23（出家與解脫不分出身），內容同樣不符。",
+   "suggestion_zh": "自 clu.23、clu.24 移出，另立群或歸入身分相稱往來的群，並在上座部 internal_variation_zh 提及。"
+  },
+  {
+   "where": "conflicts（缺漏：印度教隔離旃陀羅 vs 錫克拒絕不可接觸）",
+   "severity": "major",
+   "problem_zh": "manu.10.047-056.l、m、s、p 等要求旃陀羅住村外、用破器、不得往來；srm.05.v、12.e、16.e 要求不因可接觸與否分別、不信不可接觸觀念。這是所收語料中同一對象、要求相反最明確的一組，卻沒有衝突紀錄，comparison 的 differences 與 cannot_claim 也沒有單獨談隔離與不可接觸。",
+   "suggestion_zh": "新增 conf（印度教—錫克，logical），引 manu.10.047-056.l/s 與 srm.05.v/16.e；differences 增列不可接觸一項。"
+  },
+  {
+   "where": "conflicts（缺漏：上座部內部出身高下）",
+   "severity": "major",
+   "problem_zh": "pli.mn96.p01.c 說出身高貴不使人更好或更差，pli-att.sn14.13.b 把出生於不同家族依次列為低劣、中等、優勝，kp6.p06.a 說輪寶不為出身低下者出現。position 的 internal_variation_zh 只說「著墨不同」，沒有衝突或 no_conflict 紀錄。",
+   "suggestion_zh": "新增 intra_tradition（alternative_types: contextual、interpretive）紀錄，區分投生果報的敘述與對人的評價。"
+  },
+  {
+   "where": "conflicts（缺漏：首陀羅事奉的制度）",
+   "severity": "minor",
+   "problem_zh": "pli.mn96.p01.a 直接反駁婆羅門所定四種姓奉侍次序，對面是 apastamba.1.01.01-17.d、manu.01.091-105.a。目前沒有這組衝突。",
+   "suggestion_zh": "新增一筆印度教—上座部衝突，或併入 birth-vs-conduct 並補上這些主張。"
+  },
+  {
+   "where": "conflicts[conf.social.caste.birth-vs-conduct]",
+   "severity": "minor",
+   "problem_zh": "只列印度教與上座部；耆那 uttaradhyayana.25.p02.o、12.p02.f 面對同一問題卻未納入。status 標 settled，但印度教內部另有重品行條文（vidura.34.039-051.a），且部分讀法可把排序限於儀禮資格。",
+   "suggestion_zh": "補入耆那主張與 systems；status 改為 contested 或 provisional。"
+  },
+  {
+   "where": "conflicts[conf.social.caste.judaism-sikh-marriage]",
+   "severity": "minor",
+   "problem_zh": "瑪姆澤爾規定是特定結合所生身分的限制，不是種姓或宗族出身的制度，兩邊又只約束各自成員；alternative_types 的 translation_granularity 沒有依據（不是譯文或切分造成）。",
+   "suggestion_zh": "type 改為 no_conflict 或保留 contextual，刪去 translation_granularity。"
+  },
+  {
+   "where": "conflicts[conf.social.caste.livelihood-direction]",
+   "severity": "minor",
+   "problem_zh": "描述本身指出兩者方向相反、可完全分開（向上禁止、向下在困厄時容許），這不是衝突。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "耆那與巴利標為 same_norm，但 conflicts 中同一對另記為 justification_only（理由側重不同）。此外錫克的不分種姓主張未在任何跨錫克與佛教、耆那的同意項中出現。",
+   "suggestion_zh": "kind 改為 same_norm_different_reasons；可另加「出家／入教後捨原出身」的 overlapping（pli.ud5.5.p03.a、srm.24.p02.ad）。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "「錫克與巴利經文拒絕以出身區別清淨或待遇」中的「待遇」對巴利過寬：所收巴利平等主張主要是清淨、解脫與受施資格，註釋 an4.32.d 更以出身相等為同事條件。此項也漏了耆那。",
+   "suggestion_zh": "改為「錫克拒絕以出身區別待遇；巴利經文拒絕以出身判清淨與高下」，待遇部分依 scope 一項限定。"
+  },
+  {
+   "where": "comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "稱「法典以出生與本性職分為據」，但引的是 gita.18.41-44.a（不是法典），該主張以「本性」而非出生為據。",
+   "suggestion_zh": "改為「所收印度教文本分別以出生次序（法經、摩奴）與本性（薄伽梵歌）為據」，並引 apastamba.1.01.01-17.b 與 gita。"
+  },
+  {
+   "where": "comparison.positions[theravada].stances",
+   "severity": "minor",
+   "problem_zh": "claims 含 pli.ud5.5.p03.a（stance 為 exempt），stances 未列 exempt。",
+   "suggestion_zh": "補上 exempt。"
+  },
+  {
+   "where": "clusters[clu.social.caste.11]",
+   "severity": "minor",
+   "problem_zh": "pli-att.dhp.04.03.p03.b 說王族身分只看父系、母系出身不起作用，並非要求同種姓成婚，反而否定以母親出身降低待遇。",
+   "suggestion_zh": "移至混合出身身分分類的 clu.10。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項：不能說上座部或耆那全然不分出身（上座部註釋有按出身排列；耆那行乞依家族類別取捨）；不能由法典的規定推論實際社會的施行情形。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "concept": "meta.exceptions",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "64 筆主張都已分群，id 無缺漏，立場大體符合主張內容。主要問題：兩處衝突的瑜伽經引文選到相反意思的例句；一組衝突由兩種不同的「理由」混同而成；大誓與法經危難條款的衝突缺乏依據；伊斯蘭與《孟子》嫂溺等明顯相關主張未標概念而缺席，且未向讀者說明。共 5 項 major、10 項 minor。整理者（AI）的檢查。",
+ "issues": [
+  {
+   "where": "conflicts[conf.meta.exceptions.mahavrata-apad].evidence / conflicts[conf.meta.exceptions.unlimited-vow-vs-yi].evidence",
+   "severity": "major",
+   "problem_zh": "兩處 side a 引文選到的是《瑜伽經》注裡「受限制的不傷害」的反例（漁夫只對魚行傷害；「我不在聖地殺」），與所要證明的「不傷害等戒不受任何限制」意思相反。讀者只看證據會得到相反的印象。",
+   "suggestion_zh": "改引同一主張中的「ebhir jātideśakālasamayair anavacchinnā ahiṃsādayaḥ sarvathaiva paripālanīyāḥ.」，或 clm.yogasutra.2.31.a 的「jātideśakālasamayānavacchinnāḥ sārvabhaumā mahāvratam」。"
+  },
+  {
+   "where": "conflicts[conf.meta.exceptions.reason-known-vs-own-judgment]",
+   "severity": "major",
+   "problem_zh": "兩邊的「理由」不是同一件事。《誡命之書》neg365 指「誡命為何設立」的理由；阿奎那 q147.a04 的「理由明顯」指當事人「不能守齋的特殊理由」（體弱、勞動等障礙）是否明顯。阿奎那並未說知道齋戒的目的就可自行不守。標題「知道理由後能否自行判斷不守」與問題是由同字造成的衝突。",
+   "suggestion_zh": "刪除此衝突，或改為 no_conflict 並說明兩處「理由」所指不同。同時檢查 summary 與 differences 沒有沿用這個對比。"
+  },
+  {
+   "where": "conflicts[conf.meta.exceptions.mahavrata-apad]",
+   "severity": "major",
+   "problem_zh": "《喬達摩法經》9.61-74 是沐浴者（snātaka）行為規範的危難條款，只說可在心中遵行這套規範，並未准許傷害或任何大誓所禁的行為。兩者對象、規範內容都不同；所填條件（「危難涉及大誓所含的戒」）在語料中沒有支持。又把瑜伽修習文本與法經的並置標為 intra_tradition 的衝突，容易讓人以為印度教內部對同一戒有相反規定。",
+   "suggestion_zh": "改為 no_conflict（記錄「無限定的誓戒」與「危難時變通」並存），或只在 differences 中並列。"
+  },
+  {
+   "where": "cannot_claim / notes_zh / comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "本分析只含 6 個系統、64 筆有 meta.exceptions 標記的主張，但知識庫中有明顯的例外規定沒有此標記：例如伊斯蘭 clm.quran.002.r21.g、clm.quran.005.r01.j/r/s/t/u（飢餓被迫食禁物無罪）、clm.nawawi40.39.a（受迫獲赦）；猶太 clm.sefer-hamitzvot.neg061.b（受脅迫者不負刑責）。伊斯蘭完全沒有出現，現有的「未收主張的傳統不能推定其立場」沒有說明語料其實有相關內容，讀者可能以為伊斯蘭沒有例外教導。",
+   "suggestion_zh": "cannot_claim 明寫：伊斯蘭、耆那、道家、錫克、墨家等未列入，是因為沒有主張標上本概念，不代表沒有例外規定；並在 notes_zh 舉出上列 id。更好的做法是補標概念後重做比較與衝突（尤其「受脅迫」一題）。"
+  },
+  {
+   "where": "comparison.positions[confucianism] / clusters[clu.meta.exceptions.11] / cannot_claim",
+   "severity": "major",
+   "problem_zh": "儒家論「權」最直接的一條 clm.m4a17.a（嫂溺援之以手者，權也）在知識庫中，卻因沒有 meta.exceptions 標記而未進入任何群、立場或衝突；只在 clm.analects.09.29.c 中被間接提到。clm.m4a26.a、clm.m4a26.c（舜不告而娶是權）也同樣缺席。",
+   "suggestion_zh": "把這幾筆補標概念並納入儒家立場與分群（禮的常規與急難時的權）；若暫不補標，cannot_claim 或 notes_zh 要指明缺了這些。"
+  },
+  {
+   "where": "conflicts[conf.meta.exceptions.compulsion-vs-necessity] / conflicts[conf.meta.exceptions.compulsion-vs-inner-observance].evidence",
+   "severity": "minor",
+   "problem_zh": "《瑪加伯四書》side a 引文只是修辭設問的引子（「若有人膽怯，會用什麼話？豈不是這些嗎？」），本身看不出拒絕以被迫為辭。",
+   "suggestion_zh": "改引同一主張中的「Ἀλλὰ τούτων οὐδὲν εἶπον οἱ νεανίαι βασανίζεσθαι μέλλοντες, οὐδὲ ἐνεθυμήθησαν.」。"
+  },
+  {
+   "where": "conflicts[conf.meta.exceptions.compulsion-vs-inner-observance]",
+   "severity": "minor",
+   "problem_zh": "《瑪加伯四書》的暴君脅迫食禁物與《喬達摩》沐浴者的危難條款，沒有共同對象或共同規範，衝突條件是假設出來的。",
+   "suggestion_zh": "改標 no_conflict，或刪除。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "以宗教權威為據的例外（阿奎那 q104.a04：依神命殺子不違正義；《誡命之書》pos172：先知臨時命令可違誡命）與《瑜伽經》注明說「只為神與婆羅門而殺」仍屬受限制、非大誓的持守，三者之間是本概念中較實質的張力，沒有記錄。",
+   "suggestion_zh": "可增列一筆 contextual 或 interpretive 衝突，寫明對象與權威來源不同。"
+  },
+  {
+   "where": "comparison.positions[christianity] / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "《瑪加伯四書》記的是猶太青年守猶太飲食律法，依語料分類歸在基督宗教；此說明只出現在一筆衝突的 resolution 中。立場與 summary 讀起來像基督宗教與猶太教在此的分別。另外基督宗教 position_zh 未提馬太福音安息日一筆。",
+   "suggestion_zh": "在基督宗教的 position_zh 或 internal_variation_zh 註明此書背景，並補一句安息日飢餓摘麥穗的辯護。"
+  },
+  {
+   "where": "comparison.positions[judaism] / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "猶太教立場只依《誡命之書》三筆；未說明其他猶太文本的例外（例如受迫、危及生命的處理）沒有納入。",
+   "suggestion_zh": "scope_zh 與 cannot_claim 註明「僅依《誡命之書》所標三筆」。"
+  },
+  {
+   "where": "comparison.positions[hinduism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「古人光輝殊勝，後人不能照做其越軌之事」只是《阿帕斯檀跋》2.13 一筆的理由，寫在整個印度教立場的理由欄，像是危難權宜與大誓的根據。",
+   "suggestion_zh": "改寫為「僅《阿帕斯檀跋》關於古人越軌一筆附理由：…；其餘所收主張多未述理由」。"
+  },
+  {
+   "where": "comparison.summary_zh / differences",
+   "severity": "minor",
+   "problem_zh": "題目問「由誰判斷」，但 summary 與 differences 沒有整理判斷者的差別（阿奎那：明顯時自判、有疑時請示上級；巴利：僧團；《誡命之書》：先知的臨時命令；儒家：學養成熟者或良知）。summary 把是否有不受限的戒稱為「最大的分歧」，也未說明同一傳統（印度教、上座部、基督宗教）在兩邊都有主張。",
+   "suggestion_zh": "在 differences 增列一項「判斷者」，summary 加一句說明分歧也出現在傳統內部。"
+  },
+  {
+   "where": "clusters[clu.meta.exceptions.03]",
+   "severity": "minor",
+   "problem_zh": "clm.chuanxilu.2.139.c 放在「常法為先，不輕易改用權宜」不合：該筆是說舜、武無前例可循而依良知權衡，批評的是懸空討論變常之事並執為根本，沒有要求先守常規。",
+   "suggestion_zh": "移出 clu03（保留在 clu02 或放入 clu01）。"
+  },
+  {
+   "where": "clusters[clu.meta.exceptions.05]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.49.006.c 是依是否須發言、親自執事（實際上關乎身分與職事）區分喪儀，不是飢餓、老病、障礙或危難，卻標為 core。clm.aquinas-st.2-2.q122.a04.p02.e 主要是新舊法差異，只部分涉及必要。",
+   "suggestion_zh": "49.006.c 改列 clu10 或標 peripheral 並加註；q122 標 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[2]（越出常規的前例或命令有特定限定）",
+   "severity": "minor",
+   "problem_zh": "《誡命之書》pos172 是要求在先知臨時命令下照做，《阿帕斯檀跋》是要求不要仿效古人越軌；併為一項相同，掩蓋了一個要求服從例外、一個禁止援例。",
+   "suggestion_zh": "在 statement_zh 寫明這個差別，或改放 differences。"
+  }
+ ]
+}

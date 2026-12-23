@@ -1,0 +1,19 @@
+{
+ "concept": "life.abortion",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立檢查。19 筆標本概念的主張都已歸群，引用的 id 與分析內容大致相符，措辭大致中性。主要問題有三：出埃及記早產讀法被說成不涉及胎兒喪失，但該讀法的主張明說子女有災害即以命抵命；上座部的制戒理由出自比丘自殺與互殺的緣起，被當成禁止墮胎的理由拿來對照基督教；胎兒階段一案沒有雙方相反要求的證據，不應列為衝突。另有幾處較小的問題：共同點中的「故意」限定沒有各段支持、上座部人命起點被寫成只有注釋主張、cannot_claim 有缺項、部分相關主張未標本概念。",
+ "issues": [
+  {"where": "comparison.positions[judaism].internal_variation_zh；comparison.summary_zh", "severity": "major", "problem_zh": "寫成「另一讀法（早產）下同一經文不涉及胎兒喪失」，摘要也說讀法「決定它是否涉及本題」。clm.exodus.21.22-25.a 的早產讀法是：母子都沒有災害才罰款，母或子有災害就以命抵命。所以早產讀法仍處理子女死亡，而且處分更重。這也與 conf.life.abortion.exodus-fetal-loss 的 conditions_zh（胎兒或母親有災害即以命抵命）不一致。", "suggestion_zh": "改為：兩種讀法差在「子女出來」本身是否已是胎兒喪失，以及「災害」是否包括子女。早產讀法下，子女若死亡即按以命抵命處理。摘要同步改寫，並建議複核 clm.exodus.21.22-25.a 是否應標 life.abortion。"},
+  {"where": "conflicts[conf.life.abortion.same-norm-reasons]；comparison.agreements[1]；comparison.positions[theravada].reasons_zh", "severity": "major", "problem_zh": "「不能令未生信者生信」出自 clm.pli.vin.bu.pj03.rule.a 的緣起，該緣起講的是比丘自殺、互相殺害、請人殺死自己，不是墮胎。分析卻寫成「這類行為」並當作禁止使胎兒死亡的理由，與羅馬教理的理由對照。agreements[1] 標 same_norm_different_reasons，但《十二使徒遺訓》沒有附理由，上座部也沒有專就墮胎說的理由。", "suggestion_zh": "positions 註明這是整條奪人命戒的制戒緣起理由（緣起事件與墮胎無關），所收墮胎段落未另述理由。same-norm-reasons 寫明此限定，或刪除。agreements[1] 改為 overlapping 或 same_norm。"},
+  {"where": "conflicts[conf.life.abortion.fetal-stage]", "severity": "major", "problem_zh": "阿奎那段落只說毆打致已具靈魂的胎兒死亡須負殺人罪責，對具靈魂之前的胚胎沒有任何評價。兩邊沒有可指出的相反要求，分析自己的 resolution_zh 與 for_person_zh 也承認無法確定。這是把「沒有談到」列成衝突；interpretive 的定義（某些讀法下衝突）也沒有舉出那個讀法。", "suggestion_zh": "type 改為 no_conflict（檢查過、不構成），或刪除，把起算點差異留在 differences[scope]。"},
+  {"where": "comparison.agreements[0]", "severity": "minor", "problem_zh": "寫「故意使胎兒死亡或墮下受到禁止或譴責」，但引用的阿帕斯坦巴 1.21（garbhaśātana）、《感應篇》「墮胎」、《優婆塞戒經》段落的主張都沒有寫出故意這個條件。", "suggestion_zh": "刪去「故意」，或寫成「使胎兒墮下受到禁止或譴責；其中部分段落明言故意或惡意，部分未說明」。"},
+  {"where": "comparison.positions[theravada].internal_variation_zh；differences[scope]；conflicts[fetal-stage].description_zh", "severity": "minor", "problem_zh": "把人命起點寫成注釋的主張（律典只論僧團身分，注釋定在 kalala）。律典語釋（clm.pli.vin.bu.pj03.rule.a）已說「人」自母胎中最初心、最初識起算，clm.pli.vin.kd01.78.d 也明說乃至使胎兒墮落。", "suggestion_zh": "改為：律典語釋自母胎中最初心起算，注釋以 kalala 表述並明舉加熱、按壓、給藥；相關引用補上 rule.a。"},
+  {"where": "comparison.positions[theravada].internal_variation_zh", "severity": "minor", "problem_zh": "「非故意等情形不犯」之外，漏掉判例中依實際死者分判的層次：比丘給墮胎方法，胎兒死而母未死為波羅夷；母死而胎兒未死，或母子都未死，為偷蘭遮（clm.pli.vin.bu.pj03.cases-p03.b）。", "suggestion_zh": "在 internal_variation_zh 或 differences[consequences] 補上此分判。"},
+  {"where": "comparison.cannot_claim", "severity": "minor", "problem_zh": "缺少一條容易被誤推的限定：上座部所收的禁戒針對比丘、比丘尼；與俗家人有關的只有《餓鬼事》中惡意使同妻墮胎的敘事。不能由此說上座部對在家女子自行終止妊娠定有戒條或裁定。現有第五條只涉及律典判例。", "suggestion_zh": "新增：「上座部禁止在家人一切墮胎」——所收在家情形只有惡意使他人墮胎的敘事。"},
+  {"where": "clusters[*]／語料標記；notes_zh", "severity": "minor", "problem_zh": "有相關主張未標本概念，分析也沒有提及。clm.manu.05.084-092.g 明列不得為傷害胎兒或丈夫的婦女（garbhabhartṛdruh）行奠水禮。另有 bhrūṇa 所指有爭議的贖罪段落：clm.apastamba.1.28.12-21.e、clm.gautama.24.01-12.e。", "suggestion_zh": "在 notes_zh 列為待複核，尤其 manu.05.084-092.g。bhrūṇa 兩段註明詞義未定，不直接併入。"},
+  {"where": "clusters[clu.life.abortion.02].norm_zh", "severity": "minor", "problem_zh": "「（性別等）未辨明」套用到兩段。摩奴段落的 known_issues 明說不補胎兒的種姓或性別；阿帕斯坦巴段落限於婆羅門的胎兒。", "suggestion_zh": "norm_zh 改為「殺害『未辨明』（avijñāta）的胎兒」，性別與種姓的讀法分別寫在成員的 note_zh。"},
+  {"where": "conflicts[conf.life.abortion.exodus-fetal-loss].resolution_zh", "severity": "minor", "problem_zh": "「罰款是民事處分，罪責是道德判斷」中的民事／道德二分是整理者加上的框架，出埃及記段落沒有這樣說。", "suggestion_zh": "標明為整理者推論，或改為「經文只規定給付，未說明行為人在道德上的罪責」。"},
+  {"where": "comparison.positions[hinduism]", "severity": "minor", "problem_zh": "reasons_zh 說「多未說理由」，四筆實際上都沒有理由。internal_variation_zh 漏掉阿帕斯坦巴 1.24 的 abhiśasta（重罪者）身分，與 1.21 的失格不同。高達他馬（亦即喬達摩）的譯名與主張用字不一致。", "suggestion_zh": "改為「所收四段未說理由」，補上 abhiśasta，統一譯名。"},
+  {"where": "comparison.positions[christianity].reasons_zh", "severity": "minor", "problem_zh": "漏列阿奎那主張自帶的理由：死亡是此類打擊的自然結果（clm.aquinas-st.2-2.q064.a08.b）。", "suggestion_zh": "補上此理由。"}
+ ]
+}

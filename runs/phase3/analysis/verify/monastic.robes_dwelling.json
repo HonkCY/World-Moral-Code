@@ -1,0 +1,97 @@
+{
+ "concept": "monastic.robes_dwelling",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張皆有分群，整體分布描述大致可依。主要問題：上座部立場欄混入內部作業說明與重複草稿；寺內穿鞋衝突的緣起說錯；把上座部注釋的限鞋條目說成耆那材料；群 05、24、34、52 混入不同規範；裸身衝突漏引最直接的律條。抽查範圍：印度教、耆那、漢傳、基督教逐筆看過標題與敘述；上座部因量大，依分群抽看並查證部分完整紀錄，未逐群全查。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada].reasons_zh / position_zh / scope_zh",
+   "severity": "major",
+   "problem_zh": "讀者可見的欄位混入整理過程的內部說明：reasons_zh 以「本部分只依欄位清單與少量完整紀錄整理」開頭。此外 position_zh、scope_zh、reasons_zh 像是兩份草稿直接串接：內容重複（衣住為資具、知足等），scope_zh 先說「主要對比丘」又說「主要為比丘、比丘尼」。",
+   "suggestion_zh": "刪去內部說明，各欄合併改寫成一段不重複的敘述；scope_zh 統一為「比丘、比丘尼（另有沙彌、受處分者專條與少數在家施主）」。若要保留覆蓋限制，改用面向讀者的句子。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] reasons_zh / consequences_zh；positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "漢傳 reasons_zh 重複兩次「多未附理由」並用「本部分所收條文」；consequences_zh 把罪名列了兩遍；基督教欄寫「本部分只有一筆」。這些都是合併或分批作業的痕跡。",
+   "suggestion_zh": "各改為一次陳述，例如「所收條文多只列戒相，少附理由」「所收只有一筆」。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana].position_zh",
+   "severity": "minor",
+   "problem_zh": "寫作「比丘尼戒本另有佛塔相關條目」，暗示只有尼戒有。比丘戒本同樣有佛塔、佛像條目（sifen-bhiksu.sk060.a、sk085.a，見群 103）。",
+   "suggestion_zh": "改為「兩部戒本都有佛塔、佛像相關條目，比丘尼戒本較多」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.robes_dwelling.vinaya-footwear-in-monastery].resolution_zh",
+   "severity": "major",
+   "problem_zh": "說後出的開許（kd05.06.b）接在「比丘未洗腳上床座弄髒臥具」的緣起之後，與原文不符。該緣起引出的是 kd05.06.a（將上床座時可穿鞋）；kd05.06.b 的緣起是比丘夜間摸黑前往布薩堂、集會時踩到樹樁荊棘而腳痛，同句並開許火把、燈與杖（Kd 5:6.2.1–6.2.3）。conditions_zh 也因此漏掉夜行這一情境。",
+   "suggestion_zh": "改寫緣起為夜間行走傷足，並在 conditions_zh、resolution_zh 說明可讀為有情境的開緣（夜行護足）或後出的一般開許。"
+  },
+  {
+   "where": "conflicts[conf.monastic.robes_dwelling.footwear-buddhist-jain].resolution_zh；clusters[clu.monastic.robes_dwelling.59].norm_zh",
+   "severity": "major",
+   "problem_zh": "寫「耆那材料中另有條目限鞋數量，傳統內部讀法不一」，群 59 的 norm_zh 也寫「耆那戒鞋傘拂塵，或限鞋的數量」。限鞋數量的唯一條目是 clm.pli-att.dn1.p21.c（上座部注釋：鞋至多兩雙），不是耆那材料。所謂耆那內部分歧沒有依據。",
+   "suggestion_zh": "刪去該句；群 59 改為「耆那戒鞋傘拂塵；上座部注釋限鞋至多兩雙」。可另註明上座部注釋此條屬上座部一方。"
+  },
+  {
+   "where": "clusters[clu.monastic.robes_dwelling.05]",
+   "severity": "major",
+   "problem_zh": "「依善法增減與身體所宜選擇資具」群混入與此規範無關的戒條：bu.np28.rule.a（急施衣蓄存期限）、bu.np29.origin.a 與 np29.rule.a（阿蘭若住者離衣）、bu.pc05.origin.a（與未受具足戒者同宿）、bu.pc06.analysis.a（與非人女性同宿）。",
+   "suggestion_zh": "np28 移至群 32；np29 兩筆移至群 31（群 31 已含者刪除重複）；pc05、pc06 移至群 65。"
+  },
+  {
+   "where": "clusters[clu.monastic.robes_dwelling.24]",
+   "severity": "major",
+   "problem_zh": "「衣數有限、不多求多蓄」群含 clm.pli.vin.bu.pc19.rule.a（建大住處時覆頂以兩三層為限），這是房舍覆苫限制，與持衣數量無關（可能把覆頂層數誤認為衣的層數）。另有臥具不須受持、拭面布應受持等受持手續條目，也不是數量限制。",
+   "suggestion_zh": "pc19 移至群 77（建房）或群 78（僧房結構）；受持手續類另立一群或併入受持相關群。"
+  },
+  {
+   "where": "clusters[clu.monastic.robes_dwelling.34]",
+   "severity": "major",
+   "problem_zh": "「舊物堪用或破損不另營求」群列入不同規範：acaranga.1.07.04.d、2.05.02.b（過村落不藏衣服）與求新無關；acaranga.1.07.04.e／05.c／06.c（暑季捨去破舊衣服）是捨衣，方向不同；sifen-bhiksuni.np24.a（不得持有長鉢）、np25.a（不得多畜好色器）是數量限制。",
+   "suggestion_zh": "藏衣條目另立群或併入群 53；捨衣條目只留在群 51（或另立「換季捨舊衣」）；np24、np25 移至群 32 或 63。"
+  },
+  {
+   "where": "clusters[clu.monastic.robes_dwelling.52]",
+   "severity": "major",
+   "problem_zh": "「須遮身、不得裸行」群把開許當成要求：uttaradhyayana.23.p02.h（波濕婆之法允許下衣、上衣，列為 core）與 acaranga.1.07.07.a（不能全裸者可用布遮身）都沒有禁止裸行，前後者所在文本反而以裸行或捨衣為可行或更高的做法。",
+   "suggestion_zh": "兩筆移出此群（留在群 51 作 variant，或另立「可著衣遮身的開許」）；本群只保留要求遮身的律條及遮羞用途條目，並考慮補引 clm.pli.vin.kd08.28.a（該筆目前只標 monastic.asceticism，可建議補標本概念）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.robes_dwelling.nudity-cover-body]；differences[norm：蔽體]",
+   "severity": "major",
+   "problem_zh": "漏引最直接的上座部依據 clm.pli.vin.kd08.28.a（不得受持外道裸形行，犯偷蘭遮）。衝突只引失衣比丘遮身的緣起條（突吉羅，屬失衣情境）；differences 寫「巴利律不許裸身」卻只附兩筆耆那主張，沒有上座部主張。",
+   "suggestion_zh": "兩處補引 kd08.28.a，衝突的 description_zh 寫明巴利律把裸形行明列為外道行而禁止；np06.origin.b 作輔助。"
+  },
+  {
+   "where": "conflicts[conf.monastic.robes_dwelling.hide-bark-clothing]",
+   "severity": "minor",
+   "problem_zh": "標題與問題涵蓋樹皮衣，但上座部一方只引鹿皮衣條 kd08.28.b；樹皮衣另有獨立主張 clm.pli.vin.kd08.28.e（依省略文讀出）。另外律中邊地可用羊鹿皮作鋪墊（kd05.13.p02.f），與禁穿外道鹿皮衣需區分。",
+   "suggestion_zh": "證據與 claims 加入 kd08.28.e，並在 resolution_zh 註明禁的是穿著外道標誌衣，皮作鋪墊另有開許。"
+  },
+  {
+   "where": "conflicts（遺漏）：梵網壞色諸色 × 上座部禁全色衣",
+   "severity": "minor",
+   "problem_zh": "fanwang.minor40.b 說衣染青、黃、赤、黑、紫；上座部 kd08.29.a–e 禁全藍、全黃、全紅、全黑衣。字面上相反，目前只記了漢傳內部（四分律×梵網）的顏色差異。",
+   "suggestion_zh": "新增一筆 contextual／interpretive 衝突（對象不同；梵網所舉諸色是否指混染壞色未明），狀態 contested。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "上座部律與《四分律》大量條目幾乎相同（長衣十日、不得離三衣宿、非親里居士乞衣、臥具六年、床足八指、整齊著衣入俗舍等），agreements 只列壞色一項 same_norm，低估兩者重合，也使 differences 中「佛教律」以外的比較失去背景。",
+   "suggestion_zh": "增列一至兩條上座部／《四分律》的 same_norm，並附雙方主張 id，同時註明兩者同屬部派律典、非彼此獨立的傳統證據。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "寫「巴利律讓林居、樹下等隨意願」，但同一律典另有受具足戒時令終身依糞掃衣、樹下住處的依止（kd01.30.d/e、kd01.77.c/d，stance 為 require，附額外所得的開許）。只舉 ss10 會使差異看來較大。",
+   "suggestion_zh": "補一句：律中仍以糞掃衣、樹下住為出家依止（有餘得開許），不強制的是終身林住等提案。"
+  },
+  {
+   "where": "clusters[clu.monastic.robes_dwelling.15]",
+   "severity": "minor",
+   "problem_zh": "「棄家露居」群含無關條目：sutrakritanga.1.02.2.p01.r（被問不粗魯作答）、1.04.1.b（僧人不與女人交接）；uttaradhyayana.02.p02.q（草刺傷仍不著衣）屬裸行。",
+   "suggestion_zh": "移出；分別歸入群 66 或群 51，「不粗魯作答」單獨成群並說明。"
+  }
+ ]
+}

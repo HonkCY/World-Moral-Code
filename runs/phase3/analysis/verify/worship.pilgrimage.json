@@ -1,0 +1,85 @@
+{
+ "concept": "worship.pilgrimage",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體忠於主張，引用大致恰當。兩項主要問題：上座部內部差異把經文已有的「巡禮途中淨信命終生天」誤歸給注釋；排他聖所衝突在對象不同下標為 logical，且化解說法與古蘭經「人們」的對象不合。其餘為次要：同一性判定偏寬、分群備註與證據引文、漏收他概念下的相關經文、cannot_claim 可補。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh（及 consequences_zh、clusters[clu.worship.pilgrimage.13] 的 clm.pli-att.dn16.p27.d 備註）",
+   "severity": "major",
+   "problem_zh": "寫成「經文列出四處，注釋補充禮塔途中去世與掃塔等情形」。但經文主張 clm.pli.dn16.p25.a 本身就有後果：巡禮塔廟途中以淨信心命終者生善趣天界（原文 cetiyacārikaṁ āhiṇḍantā pasannacittā kālaṁ karissanti）。途中去世的果報不是注釋補充的。",
+   "suggestion_zh": "改為「經文列出四處並述巡禮途中淨信命終者生天；注釋（p27.c、p27.d）解釋詞義，並擴及掃塔院、洗座、澆菩提樹等」。同時改群 13 的備註。另註明生天的條件（途中淨信命終）比「瞻禮四處」窄。"
+  },
+  {
+   "where": "conflicts[conf.worship.pilgrimage.exclusive-site]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但三組要求的對象不同：srm.16.f 對錫克信徒，申命記與誡命書對以色列男子，只有 clm.quran.003.r10.f 寫作「人們」(all_people)。指南規定 logical 須是相同條件。resolution_zh 又說「依信徒身分劃分適用範圍時不會落到同一人身上」，這對古蘭經的「人們」不成立，也沒有主張支持這種劃分，與 conditions_zh 不一致。另漏了同樣以列國為對象的 clm.zechariah.14.12-21.b（預言語境）。",
+   "suggestion_zh": "改為 contextual（alternative_types 可列 logical），或拆開：錫克與古蘭經一組（說明對象寫作「人們」，是否及於非穆斯林由讀法決定），錫克與猶太一組標 contextual。resolution_zh 刪去「各傳統依信徒身分劃分」的概括。撒迦利亞可在說明中提及，並註明是預言。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「最明顯的分歧在於朝聖本身是必須履行的義務，還是次於品行的行為」把不同對象放在同一軸上：印度教、錫克、上座部談的是 tīrtha 沐浴或伽耶，不是朝覲或節期朝見（衝突 inner-vs-outer 自己判為 no_conflict）。這個二分也漏掉上座部「值得前往但非義務」的位置。",
+   "suggestion_zh": "改為「所收主張的要求程度不同：定為義務（伊斯蘭、猶太）、勸往（上座部四處、教理的虔誠朝聖）；另有一些句子把品行或內心置於聖地沐浴之上，所指不是前兩者的朝聖」。"
+  },
+  {
+   "where": "comparison.agreements[1]（上座部、印度教、錫克）",
+   "severity": "minor",
+   "problem_zh": "kind 為 same_norm_different_reasons，但三者不是同一規範：clm.vidura.35.001-004.a 說兩者相等或坦直更勝；clm.japji.21.a 比的是聽信與愛（japji.06 的判準是蒙神悅納，不是品行）；clm.pli.mn7.p03.f 是說具德者不需為清淨去伽耶。Japji 原典主張也註明不是一概否定朝聖。",
+   "suggestion_zh": "kind 改 overlapping，並寫出差別：清淨依行持（上座部）、坦直至少同等（毘杜羅）、內在聽信與蒙悅納（錫克）。"
+  },
+  {
+   "where": "clusters[clu.worship.pilgrimage.14] 與 positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.08.088-102.c 是勸證人說實話的修辭（與內在閻摩無爭即不必赴恆河、俱盧），不是一般的朝聖豁免。群標籤「品行與內心重於聖地沐浴或遠行」又把蒙神悅納（japji.06）併入品行。印度教 position_zh 未讓讀者看出證詞語境（只在 scope_zh 提及）。",
+   "suggestion_zh": "position_zh 補「在勸證人據實作證的語境中」；群的 note_zh 說明各句語境與判準不同。"
+  },
+  {
+   "where": "positions[theravada] 與 clusters[clu.worship.pilgrimage.14]（漏收經文主張）",
+   "severity": "minor",
+   "problem_zh": "河浴不能淨罪只引注釋 clm.pli-att.mn7.p06.b。經文偈頌 clm.pli.mn7.p03.g 直接說聖河沐浴不能淨化造惡業者，因只標 worship.purity 而未納入。",
+   "suggestion_zh": "在上座部 position 與衝突 theravada-sites-vs-bathing 補引 clm.pli.mn7.p03.g，註明概念標記在 worship.purity。"
+  },
+  {
+   "where": "conflicts[conf.worship.pilgrimage.theravada-sites-vs-bathing]",
+   "severity": "minor",
+   "problem_zh": "b 側證據引文只有「Sace musā na bhaṇasi,」（如果你不說妄語），看不出「不必往伽耶」。status 標 settled，但 resolution 自承所收段落沒有直接對照兩者，化解是整理者的推論。",
+   "suggestion_zh": "引文改用「Kiṁ kāhasi gayaṁ gantvā」（同一主張的證據內）；status 改 provisional。"
+  },
+  {
+   "where": "clusters[clu.worship.pilgrimage.02] 與 comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "朝覲舉止缺了古蘭經的主要禁令：clm.quran.002.r25.a（戒房事）、r25.s（戒罪惡行為）、r25.t（戒爭吵），它們標在其他概念下。agreements[2] 說舉止「納入要求」，引的卻是立場為 recommend 的聖訓 clm.riyad.233.j。clm.riyad.366.e 是阿布·伯克爾對一名婦女緘默朝覲的裁斷（原意在禁緘默），列為 variant 偏高。",
+   "suggestion_zh": "agreements[2] 改引 r25.a/s/t 佐證，群的 note_zh 說明這三筆在他概念下；366.e 改 peripheral 並註明非先知之語。"
+  },
+  {
+   "where": "positions[islam]（scope_zh、internal_variation_zh）",
+   "severity": "minor",
+   "problem_zh": "「年邁者可由子女代行」未呈現 clm.riyad.233.r 的兩讀（命令子代父行，或准許代行），該主張標為 contested。另外 clm.riyad.233.a 的 known_issues 指出本段沒有肯定每年負此義務，比較中未提。",
+   "suggestion_zh": "補「代行是義務或許可有兩讀」；在 differences[form] 或 cannot_claim 說明朝覲頻率：所收聖訓未把它定為每年。"
+  },
+  {
+   "where": "clusters[clu.worship.pilgrimage.01]",
+   "severity": "minor",
+   "problem_zh": "標籤「有能力者須朝覲天房」，但 clm.nawawi40.03.d、clm.riyad.193.g、clm.riyad.216.p01.f（五項根基）、clm.quran.022.r04.c 本身未寫能力條件，前三筆仍標 core 且無備註（只有 29.e 有）。",
+   "suggestion_zh": "比照 29.e 加註「該句未另提能力條件」。"
+  },
+  {
+   "where": "clusters[clu.worship.pilgrimage.11]",
+   "severity": "minor",
+   "problem_zh": "note_zh 說「三個傳統來源」，實際只有猶太與錫克兩個傳統（三處文本）。阿摩司禁訪伯特利等是先知的批評，與「限定唯一聖所」未必是同一規範。",
+   "suggestion_zh": "改為「三處文本、兩個傳統」；amos 改 variant 並說明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺：(1) 不能說上座部把瞻禮四處定為義務（clm.pli-att.dn16.p27.c 的 known_issues 明言是勸往）；(2) 不能說伊斯蘭朝覲是每年義務；(3) 以賽亞、彌迦的列國上山是異象中的彼此邀請，不是對人的朝聖命令。",
+   "suggestion_zh": "補上這三條。"
+  },
+  {
+   "where": "comparison.differences[exceptions] / [population]",
+   "severity": "minor",
+   "problem_zh": "例外漏了誡命書明列的婦女豁免（clm.sefer-hamitzvot.pos052.a、pos053.a、neg156.a 的 exceptions）；「路遠」的變通是把什一換成銀錢，不是免除前往。",
+   "suggestion_zh": "exceptions 寫明「婦女不負節期朝見與節慶祭義務（邁蒙尼德）；路遠者把什一折銀帶往，仍須到場」。"
+  }
+ ]
+}

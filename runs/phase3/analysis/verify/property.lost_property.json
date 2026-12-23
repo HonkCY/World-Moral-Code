@@ -1,0 +1,85 @@
+{
+ "concept": "property.lost_property",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場與引證大致與主張相符，措辭中性。主要缺漏有三：上座部注釋對寺內收存義務的限定條件未記；《申命記》未設期限與印度法典一年／三年期限的差異未記；阿奎那與《特倫特》對找不到物主時處理不同未記。另有若干分群、同意類型與措辭的次要問題。共 major 3、minor 10。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada] | clusters[clu.property.lost_property.04]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.kkh.pc84.e 明說在園內或住處，「只有」在會令人懷疑東西被比丘或沙彌拿走的地方，才應拾起收存。這把 clm.pli.vin.bu.pc84.rule.b 的一般收存做法收窄。分析寫成「寺內拾得須收存招領」，群標籤與規範也寫成寺內拾得即收存，cluster 06 只記「收存後通知」，傳統內部差異也未提這一條件。",
+   "suggestion_zh": "position_zh 與 cluster 04 補上注釋的限定條件；internal_variation_zh 註明律文未限地點、《疑惑度脫》限於會引起懷疑之處（可另記 intra_tradition／interpretive）。"
+  },
+  {
+   "where": "conflicts（遺漏）| comparison.differences | conf.property.lost_property.unclaimed-disposition",
+   "severity": "major",
+   "problem_zh": "漏掉保管期限上的跨傳統差異：clm.deuteronomy.22.01-05.a 要求收在家中直到失主來尋，引文未設期限；clm.gautama.10.29-41.g/h 一年期滿即分配；clm.manu.08.027-037.c 三年後國王可取。分析只把期限列為印度法典內部差異，無人認領衝突也未提猶太一方。",
+   "suggestion_zh": "新增一則 contextual 衝突或 differences 條目：《申命記》段落未設期限（寫明「所收主張未言期限」），印度法典設一年或三年；適用制度與對象不同。"
+  },
+  {
+   "where": "conflicts（遺漏）| conf.property.lost_property.aquinas-keep-vs-restore | comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "基督宗教內部對「找不到或看似無主」的處理不同，分析未記：clm.aquinas-st.2-2.q066.a05.c 的例外說物品看似無主、拾得者也如此相信時，即使留存也不犯偷盜；clm.trent-cat.3.07.p04.b 的例外說找不到真正物主時應交給窮人。現有 no_conflict（settled）只比對「從未有主之物」與「他人之物」，position_zh 也沒寫這兩個例外。",
+   "suggestion_zh": "新增 intra_tradition（或 interpretive）衝突，說明兩者條件是否相同（「相信無主」與「確有主但找不到」）尚可爭議；position_zh 補上兩個例外。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "「拾得無主物須報王……返還」中的「無主物」易誤解：主張指不知主人或失主不明的失物，仍有物主可認領。「期滿分配」只出自《喬達摩》（拾得者四分之一）；《摩奴》是逾三年歸國王，另有國王取六分之一至十二分之一（clm.manu.08.027-037.f）。internal_variation_zh 只寫期限不同。",
+   "suggestion_zh": "改為「失主不明之物」，並分寫兩部文獻期滿後的歸屬與國王取份。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引四筆中 clm.deuteronomy.22.01-05.a、clm.pli-att.an2.1-10.p02.a 沒有理由欄，無法證明理由不同；荀子禁的是拾取本身，理由是「無分而得」，不是他人仍有權利。",
+   "suggestion_zh": "改為 overlapping，statement_zh 改成「都不容許拾得者把遺失物逕自據為己有」，並註明荀子範圍更寬、部分條目未列理由。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "《馬加比四書》該條自稱依律法（διὰ τὸν νόμον），是猶太希臘化文本，本庫歸在 christianity。直接當作猶太與基督宗教兩個傳統的相合，會讓讀者以為是彼此獨立的兩方。阿奎那 q071.a01 引出 23:4 亦同源。",
+   "suggestion_zh": "statement_zh 註明《馬加比四書》依摩西律法立論、收在基督宗教所用正典脈絡，兩者同源。"
+  },
+  {
+   "where": "clusters[clu.property.lost_property.08]",
+   "severity": "minor",
+   "problem_zh": "把期滿分配、無主寶物留存、國王抽成（manu.f，並非無主或期滿的取得）、仲冬取放佚牲畜、糞掃衣、拾穗取得放在同一規範下，實為不同規範。clm.mt-matnot-aniyim.02.20.a 的理由欄提到拾得的錢幣須實際到手才算取得，note_zh 只寫窮人的份。",
+   "suggestion_zh": "至少把「官方取份」與「無主物可取」分開；mt 02.20.a 的 note_zh 補上理由中明及拾得錢幣。"
+  },
+  {
+   "where": "clusters[clu.property.lost_property.02]",
+   "severity": "minor",
+   "problem_zh": "群標籤含「不拾取」，但 clm.pli-att.an2.1-10.p02.a 說的是不為自己生活而掠取，並非禁止拾起；上座部注釋另要求在某些情形收存。note_zh 雖提到著眼點不同，fit 仍標 core。",
+   "suggestion_zh": "該筆改為 variant，或移入「不得據為己有」的群。"
+  },
+  {
+   "where": "clusters[clu.property.lost_property.07]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫「不得高聲尋找失物」，clm.riyad.310.d／a 的陳述只說尋問，沒有「高聲」的限定。",
+   "suggestion_zh": "刪去「高聲」。"
+  },
+  {
+   "where": "conflicts[conf.property.lost_property.mosque-announce]",
+   "severity": "minor",
+   "problem_zh": "寺內禁令與回應語針對 inshād／nashada 失物（尋問），公告一條依瑙威訓釋是公告辨認（taʿrīf）。分析把兩者當同一行為，只談地點，未指出行為人可能不同（尋物的失主與公告的拾得者）。",
+   "suggestion_zh": "description_zh／resolution_zh 註明行為與行為人是否相同有讀法空間，可列 alternative_types: interpretive 或 no_conflict。"
+  },
+  {
+   "where": "comparison.positions[islam].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「聽見者說願真主不讓你找回」是 clm.riyad.310.a 規定旁人要說的話，不是該主張列出的後果（claimed_consequences 為空）。",
+   "suggestion_zh": "移到 position_zh，consequences_zh 寫「所收主張未列後果」。"
+  },
+  {
+   "where": "clusters[clu.property.lost_property.09]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 與 note_zh 寫「自承」後加額賠償，clm.leviticus.06.01-07.b 的陳述只說「犯罪而負罪者」，自承是整理者的讀法。",
+   "suggestion_zh": "改用原陳述，或註明「自承」為整理者的分析。"
+  },
+  {
+   "where": "conflicts[conf.property.lost_property.unclaimed-disposition].evidence",
+   "severity": "minor",
+   "problem_zh": "side a 引文「If you have found, and not restored…」不支持「交給窮人」。",
+   "suggestion_zh": "改引 trent-cat.3.07.p04 同段的「If the true owner cannot, however, be discovered, whatever is found should go to the poor.」（該主張例外欄的證據）。"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "concept": "sexuality.same_sex",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "已對照本概念標記的 25 筆主張，並以關鍵詞搜尋相關但未標本概念的主張。已收主張的轉述大致相符。主要問題是漏收：上座部注釋對同性欲貪的直接評價、哥林多前書 6:9、摩奴另一處提及男性性交且處置很輕的頌文；這影響上座部、基督宗教、印度教三項立場與摘要。另外同意項把比丘的全面禁淫列為「同一規範」，與分析自身的衝突紀錄相抵。漏收多源於概念標記缺漏，建議一併補標。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada] | comparison.summary_zh | comparison.cannot_claim | conflicts[conf.sexuality.same_sex.monastic-scope]",
+   "severity": "major",
+   "problem_zh": "漏收 clm.pli-att.dn26.p04.d：注釋書把男子對男子、女子對女子的欲貪（chandarāga）稱為邪法（micchādhamma），這是專就同性而言，且未限比丘（該主張未標 sexuality.same_sex，只標 proposed:同性欲貪 與 sexuality.desire）。分析因此把上座部寫成只有不分性別的比丘戒，也未提女性之間。",
+   "suggestion_zh": "在上座部立場與 internal_variation 增列此注釋（標明是注釋書、評價欲貪、未列行為或罰則）；摘要與 monastic-scope 同步改寫。cannot_claim 改為「比丘戒本身不能推出在家規範；另有一處注釋評價同性欲貪，但未列在家戒條或處分」。同時建議為該主張補標本概念。"
+  },
+  {
+   "where": "comparison.positions[christianity] | clusters[clu.sexuality.same_sex.01]",
+   "severity": "major",
+   "problem_zh": "漏收哥林多前書 6:9 的 clm.1-corinthians.06.09-11.d（μαλακοί）與 clm.1-corinthians.06.09-11.e（ἀρσενοκοῖται，列為不能承受神國）。兩筆只有 proposed 概念，故查詢本概念時不會出現；e 是與提摩太前書同詞、後果更明確的主要文本。分析的基督宗教後果只寫羅馬書的「自身受報」。",
+   "suggestion_zh": "e 納入群 01（variant，註明詞義有爭議）、立場與後果；d 註明詞義未界定、是否涉本概念有爭議，可列 peripheral 或只在 internal_variation 說明。建議補標概念。"
+  },
+  {
+   "where": "comparison.positions[hinduism] | conflicts（缺 intra_tradition / interpretive）",
+   "severity": "major",
+   "problem_zh": "「語料僅一筆」會誤導。clm.manu.11.164-178.k（摩奴 11 章，puṃsi yoṣiti vā）也提到再生族與男性性交：在牛車上、水中或白日時，應著衣沐浴；該主張註明原文並列男女、未以反常限定男性性交。其處置遠輕於 11.064-070 的失種姓，且原文是否僅限所列情境有讀法問題。這筆只標 worship.purity。",
+   "suggestion_zh": "在印度教立場與 internal_variation 增列，寫明句讀／範圍的讀法問題；新增一筆 intra_tradition（或 interpretive）紀錄對照兩頌，不逕判矛盾。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "把上座部列入「男性之間性交」的 same_norm_different_reasons。比丘戒的要求是禁一切性交，與性別無關，和本分析自己的 monastic-scope（不是同一回事）相抵。摩奴該筆也只是失種姓的歸類、沒有另述理由，「理由不同」對它缺乏依據。",
+   "suggestion_zh": "改為 overlapping，明寫上座部是較寬的比丘戒涵蓋此行為；或把上座部自此項移出，另寫一項。摩奴註明未述理由。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項重要限制：(1) 不能把 ἀρσενοκοῖται、sodomy 等古詞直接等同現代「同性戀」；(2) 不能把男子對男童的濫用（clu 05）與成人之間的行為等同；(3) 不能由這些文本推出各傳統今日各宗派的立場，語料未收現代不同讀法；(4) 不能由魯特敘事推出伊斯蘭法的刑罰。第 (4) 點目前只在 internal_variation 帶過。",
+   "suggestion_zh": "補入上述各項。"
+  },
+  {
+   "where": "clusters[clu.sexuality.same_sex.02] | comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "女性之間的部分未提相關但未標本概念的文本：摩奴 8.369-370（clm.manu.08.364-370.h、.i，少女／婦女對少女的行為有罰則，整理者註明原文未明說是性行為）與上座部注釋 clm.pli-att.dn26.p04.d（女子對女子的欲貪）。後者明確，前者有讀法問題。",
+   "suggestion_zh": "dn26.p04.d 納入群 02；摩奴兩筆在群註或 cannot_claim 中說明「有讀作女女性行為者，本庫未如此標記」。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "古蘭經 4:15-16 的 clm.quran.004.r03.a、.b（行 fāḥisha、「兩人」懲治、悔改則停止追究）在庫中，主張註明性別組合未說明。部分讀法把它與同性行為相連（此為檢查者的一般知識，庫內未收該讀法）。分析完全未提。",
+   "suggestion_zh": "不必列為立場依據；在 internal_variation 或 cannot_claim 註明 4:15-16 所指行為未明、本庫未歸入本概念。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「提摩太前書用詞所指有爭議；阿奎那另引注解把一詞解為對男童的濫用」容易讀成阿奎那在解提摩太前書的 ἀρσενοκοῖται。clm.aquinas-st.2-2.q154.a01.j 解的是另一詞 lasciviousness（放蕩），且用「似屬」誘姦。",
+   "suggestion_zh": "改為「阿奎那在另一處引注解把 lasciviousness（放蕩）解為……，與提摩太前書該詞無關」。另可補 clm.aquinas-st.2-2.q154.a12.g（引奧古斯丁：反自然之罪應隨處受憎惡與懲罰，以所多瑪為例）與 a12.a（反自然性罪在淫欲罪中最重），目前只呈現反自然罪內部排序，未呈現其相對其他淫罪的嚴重度。"
+  },
+  {
+   "where": "comparison.positions[judaism].scope_zh",
+   "severity": "minor",
+   "problem_zh": "寫成「受誡命約束的以色列男性」。利未記 18 同段（18:26）也把寄居的外人列入受話範圍；主張的 population 為 adherents, men，未說僅限以色列人。",
+   "suggestion_zh": "核對 leviticus.18.17-30 原文後改為「以色列男性；利未記 18 章末亦及於其中寄居者」。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.same_sex.sleeping-novice]",
+   "severity": "minor",
+   "problem_zh": "兩筆是不同行為（列於行淫犯相的侵犯，與握持生殖器的單一判例），分析自己也說行為不同，依類型定義較像 no_conflict 而非 contextual。description_zh 只寫侵犯者被驅出，漏了被侵犯者醒後樂受則兩人都驅出；握持一案原文未說比丘的意圖，「兩處都不許可」以外不宜推得更多。",
+   "suggestion_zh": "type 改 no_conflict；description_zh 補上雙方驅出的條件。"
+  },
+  {
+   "where": "clusters[clu.sexuality.same_sex.06] | clusters[clu.sexuality.same_sex.07]",
+   "severity": "minor",
+   "problem_zh": "群 06 的標籤與 norm 只寫受具足戒比丘，但成員 analysis-p07.b 也適用沙彌；群 07 把一般的故意出精（ss01.cases-p01.a，非同性專屬）併在標籤裡。另未提對黃門的染心觸碰（clm.pli.vin.bu.ss02.analysis-p01.a，偷蘭遮）與對男子（突吉羅）的輕重差別。",
+   "suggestion_zh": "群 06 註明含沙彌；群 07 標籤改為「比丘對男子、沙彌的染心接觸及相關出精判例」。黃門一筆若引用，註明黃門不等同男性。"
+  },
+  {
+   "where": "clusters[clu.sexuality.same_sex.04] | clusters[clu.sexuality.same_sex.01]",
+   "severity": "minor",
+   "problem_zh": "用詞中性度：群 04 的「反自然性罪」未加歸屬，讀起來像整理者的評價；「雞姦」在現代中文帶貶義。",
+   "suggestion_zh": "改為「阿奎那所稱『違反自然之惡德』內部的輕重排序」，雞姦寫作「sodomy（舊譯雞姦）」。"
+  }
+ ]
+}

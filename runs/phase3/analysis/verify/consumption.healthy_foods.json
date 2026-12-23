@@ -1,0 +1,55 @@
+{
+ "concept": "consumption.healthy_foods",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "引用的主張與引文方向大致正確，筆數（22／猶太教 20）無誤，跨傳統衝突沒有憑空捏造，沒有使用 complementary。主要問題是範圍與理由的遺漏：《知識書》飲食規範明言只適合健康的人；健康目的之上還有認識上帝的理由；儒家部分未提語料中朱熹以傷人為由的飲食取捨，容易造成錯誤對比。另有食療衝突的化解線索未用、漏一組苦味食物的表面相反、分群與說明的小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism].scope_zh | comparison.summary_zh | cannot_claim",
+   "severity": "major",
+   "problem_zh": "漏掉《知識書》自己設定的總適用範圍。4:21（clm.mt-deot.4.21.a）明言前述做法只適合健康的人；病人、某器官有病者、多年習於壞習慣者另依病情調養。現在寫「多為一般人」，讀者會以為這些飲食限制也適用於病人。clm.mt-deot.4.22.a 又說沒有醫生處，病人也不宜偏離。",
+   "suggestion_zh": "scope_zh 加上「4:21 限定適用於健康的人；病人另依病情；沒有醫生處則病人也不宜偏離（4:22）」，引 clm.mt-deot.4.21.a、clm.mt-deot.4.22.a（此二筆未標本概念，需註明）。"
+  },
+  {
+   "where": "comparison.positions[judaism].reasons_zh | differences[reasons]",
+   "severity": "major",
+   "problem_zh": "理由只寫身體健康、不只為享受，讀來像純保健。同一文本把健康置於認識上帝的目的之下：3:2 開頭以「知道上帝」統攝飲食（clm.mt-deot.3.02.c 的知識庫註記也說本條是其舉例）；4:1（clm.mt-deot.4.01.a）說身體健康完整屬於上主之道，因為生病時無法認識造物主。漏掉後，與《薄伽梵歌》清明品性、朱熹「通神明」的理由對照會失真。",
+   "suggestion_zh": "reasons_zh 與理由差異寫成兩層：直接標準是對身體有益或有害；進一步目的是保持健康以認識上帝（引 clm.mt-deot.4.01.a，註明未標本概念）。"
+  },
+  {
+   "where": "comparison.positions[confucianism] | comparison.summary_zh | differences[reasons] | cannot_claim",
+   "severity": "major",
+   "problem_zh": "儒家只呈現用薑與非保健理由。知識庫另有朱熹注以傷人、不潔為由不食變質、失飪、不時之食與市售酒脯（clm.analects.10.08.s、10.08.w），只是標在 health.disease_prevention／health.hygiene，沒有標本概念。現在的總結會讓人以為儒家的飲食取捨不以健康為理由。",
+   "suggestion_zh": "不必把這些併入分群，但 summary_zh 或 notes_zh、cannot_claim 應註明：本概念只收到用薑一筆；語料另有朱熹以傷人為由的飲食取捨（列上述 id），不能說儒家選食不考慮健康。"
+  },
+  {
+   "where": "comparison.positions[confucianism].position_zh / scope_zh / internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「依朱熹注，進食時不撤去薑」把做法本身歸給朱注。「不撤薑食」是《論語》原文（clm.analects.10.08.k，標 consumption.dietary_laws）；朱注提供的是理由。本概念主張的對象標記為 junzi，scope_zh 卻只寫「原文未說適用對象」。",
+   "suggestion_zh": "改為「《論語》原文記不撤薑食；朱熹解釋理由是通神明、去穢惡」，scope_zh 說明是記孔子（篇中主語）的做法，讀作君子典範屬解讀。"
+  },
+  {
+   "where": "conflicts[conf.consumption.healthy_foods.restricted-foods-vs-remedy]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 沒用上文本自身的線索：4:10（clm.mt-deot.4.10.b）稱許完全不吃時明言「因治病而需要者除外」，魚滷汁（מורייס）正在該段所列；4:21 又區分健康者與病人。另外 4:13 喝的是甜菜或甘藍的「煮汁」，4:9 限的是吃甘藍，煮汁是否同受限原文未說，description 與 conditions 直接當作相遇。claims 未列 4.10.b。",
+   "suggestion_zh": "把 clm.mt-deot.4.10.b 加入 claims，resolution_zh 寫明治病例外（並註明該例外直接連在「全不吃」的稱許上），conditions_zh 註明「煮汁是否算吃甘藍」原文未定。"
+  },
+  {
+   "where": "conflicts (缺)",
+   "severity": "minor",
+   "problem_zh": "漏掉一組表面相反：3:2（clm.mt-deot.3.02.c）要吃有益的食物，不論苦甜，並舉喝苦的菊苣水為藥；4:9（clm.mt-deot.4.09.a）說一切極苦的食物宜永遠不吃。",
+   "suggestion_zh": "增一筆 no_conflict 或 contextual：前者指有益而味苦者（如藥用），後者把「極苦」列為有害食物；是否有例外原文在 4:9 未說。"
+  },
+  {
+   "where": "clusters[clu.consumption.healthy_foods.04]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫「所列對身體極有害的食物不吃」，成員卻含未熟樹果（4.11.e）與角豆（4.11.b）。角豆只說「始終有害」，沒有列在 4:9 的極有害一級，也沒說完全不吃；norm 也未提未熟果實。",
+   "suggestion_zh": "norm_zh 改為「不吃極有害的食物；未熟樹果、角豆亦被評為有害」，4.11.b 改為 peripheral，或移到少吃群並註明原文未寫吃法。"
+  },
+  {
+   "where": "comparison.positions[hinduism].internal_variation_zh | notes_zh",
+   "severity": "minor",
+   "problem_zh": "只說同段另述激情者所喜食物「歸在其他概念」，沒告訴讀者該筆（clm.gita.17.07-10.b）說那類苦酸鹹辣食物帶來苦與病等與健康直接相關的內容（該筆標在 consumption.sugar_salt_fat 與 proposed 概念）。讀者會以為《梵歌》在此只講正面偏好。",
+   "suggestion_zh": "補一句說明同段對激情者、幽暗者食物的描述並列其 id，註明屬偏好與效果的描述、非禁令。"
+  }
+ ]
+}

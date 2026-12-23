@@ -1,0 +1,109 @@
+{
+ "concept": "death.ancestor_rites",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "482 筆主張全部有歸群，引用的主張 id 都存在；本次沒有逐字檢查引文。主要問題：(1) cannot_claim 對猶太教、基督宗教、伊斯蘭教的說法會誤導，語料中有標在其他概念下的為亡者代禱、獻祭、供食主張；(2) 上座部回向者被縮成子女，印度教誤加「出家者敬祖」，《莊子》中遭拒斥的提議被當作道家立場；(3) 錫克—印度教衝突類型誤標為 logical，受食者親屬衝突與廟數衝突的描述和所引主張不符；(4) 分群 10 併入不同性質的規範。查核方式：看過全部主張的摘要欄位，對有疑點者查完整紀錄；分群成員只抽查，未逐筆核對。",
+ "issues": [
+  {
+   "where": "comparison.cannot_claim / systems / summary_zh",
+   "severity": "major",
+   "problem_zh": "cannot_claim 說「語料中未見猶太教、基督宗教、伊斯蘭教等在此概念上的主張」。這三個傳統的主張確實沒有標 death.ancestor_rites，但語料裡有直接相關的內容，只是標在別的概念下。例如：clm.trent-cat.3.04.p04.j（父母死後為其代禱、獻周年彌撒）、clm.2-maccabees.12.36-45.c（為死者獻贖罪祭）、clm.tobit.04.13-21.j（在義人墳上施放餅食）、clm.westminster-lc.Q183.b（不可為死者禱告）、clm.riyad.042.b／.h（父母死後為其禱告、求赦）、clm.deuteronomy.26.12-15.b（宣認未把聖物給死人）。讀者會以為這些傳統的語料對亡親供奉、代禱無話可說。",
+   "suggestion_zh": "改寫為「本概念的標記只收到八個傳統；猶太教、基督宗教、伊斯蘭教語料另有為亡者代禱、獻祭或墓前供食的相關主張（列 id），標在孝道、禱告、喪葬等概念，本比較未納入，不能推論其無立場」。也可補標概念後納入比較，並注意基督宗教內部（特利騰要理對西敏大要理問答）的相反立場。"
+  },
+  {
+   "where": "comparison.positions[theravada] / differences[population]",
+   "severity": "major",
+   "problem_zh": "differences 寫「上座部注釋以子女為回向者」，與主張不符。clm.pli.kp7.a 的對象是亡故的親屬、朋友、同伴。clm.pli-att.kp7.p03.a 說「子女、兄弟等」任何慈愍的親屬。clm.pli-att.kp7.p05.a 是善男子為親屬、朋友、玩伴布施。position 的 scope_zh「子女、在家者與聖弟子」也漏掉親友。另外 position_zh 只講布施回向，但所列 clm.pli.an5.41.d、clm.pli.an4.61.p02.d 講的是用正當財富作包含先亡者的五種供獻（pañcabali）。",
+   "suggestion_zh": "population 改為「上座部：亡者的親屬與朋友（子女為其中一類，另有子女奉侍父母五事）」。scope_zh 同步修改。position_zh 補上「以正當財富作包含先亡者的五種供獻」。"
+  },
+  {
+   "where": "comparison.positions[daojia] / clusters[clu.death.ancestor_rites.01] (clm.zhuangzi.29.03.e)",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.29.03.e 是敘事中的孔子勸盜跖的話（speech_act 為 narrative_character_speech，known_issues 註明不推廣為普遍義務）。同篇下文盜跖大怒並駁斥孔子的整套提議。現在記成道家的 recommend，並放進「子孫與家人的本分」群。internal_variation 只說出自「說客」，沒說是書中孔子，也沒說提議遭拒，容易讓人把被批駁的話讀成道家立場。",
+   "suggestion_zh": "從道家立場與 clu.01 移除，或明寫「《莊子・盜跖》敘事中孔子的提議，遭盜跖拒斥，不代表道家主張」。道家立場只保留注釋家的兩條。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "clm.daodejing.54.f、.k 分別是王弼、河上公的注，不是《道德經》本文的主張。position_zh 沒有標明這是注釋讀法。",
+   "suggestion_zh": "寫成「王弼、河上公注《道德經》54 章：子孫修道傳道，祭祀世代不絕」。"
+  },
+  {
+   "where": "comparison.positions[hinduism].scope_zh",
+   "severity": "major",
+   "problem_zh": "scope_zh 寫「出家、林居者亦敬祖」。支持的主張 clm.gautama.03.25-36.f、clm.manu.06.022-026.j 都只講林居者，沒有出家遊行者敬祖的依據。clm.manu.05.084-092.g 反而把出家者列在不為其行奠水的亡者中。",
+   "suggestion_zh": "刪去「出家」，改為「林居者亦敬祖」。"
+  },
+  {
+   "where": "conflicts[conf.death.ancestor_rites.sikh-hindu-shraddha]",
+   "severity": "major",
+   "problem_zh": "類型標 logical、狀態 settled，但 conditions_zh 自己寫兩邊適用對象（法典所說的家主、錫克教徒）不重疊。依規範，logical 要求相同條件下一方要求、另一方禁止。對象不同應是 contextual。「同一人同時接受兩套規範」是假設情境。",
+   "suggestion_zh": "type 改為 contextual，alternative_types 放 logical（僅在同一人同時自認受兩套規範時）。status 改為 provisional。"
+  },
+  {
+   "where": "conflicts[conf.death.ancestor_rites.guest-kin]",
+   "severity": "major",
+   "problem_zh": "description 把阿帕斯坦巴寫成一概要求受食者與自己無氏族、師徒關係，resolution 說「次一辦法」排序來自摩奴。但 clm.apastamba.2.17.01-13.b 的證據本身就有例外：他人德行不足時，德行完備的同母兄弟也應供食，弟子亦同（guṇahānyāṃ tu … sodaryo 'pi … etena antevāsino vyākhyātāḥ）。所以阿帕斯坦巴與摩奴都有遞補辦法。另外，側 b 的 clm.gautama.15.16-30.b 在 known_issues 註明梵文省略謂語，也可能是「禁止」，描述沒有交代。側 a 的摩奴證據（03.138）講的是朋友，不是弟子或親屬。",
+   "suggestion_zh": "改寫為：原則上避免有關係者，阿帕斯坦巴與摩奴都容許在缺少合格者時遞補；喬答摩的異說讀法有疑義。類型可考慮改為 no_conflict 或 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.death.ancestor_rites.temple-count]",
+   "severity": "major",
+   "problem_zh": "《祭法》（clm.liji.23.005.a 的原則）明說「庶士、庶人無廟」，在庶人能否立廟這點上與《王制》《荀子》一致，卻被放在側 b 當作對立方。真正的差異是：(1) 士的廟數（《王制》一廟；《祭法》適士二、官師一、庶士無）；(2)《近思錄》「家必有廟」以及本註「庶人立影堂」對古禮。側 b 引的《祭法》quote 只是總述句，沒有呈現任何數字。",
+   "suggestion_zh": "重寫 description 與側別：庶人立廟一題以《王制》《荀子》《祭法》為一方，《近思錄》為另一方；士的廟數另述。引文改用含「適士二廟」「庶士、庶人無廟」的原文。"
+  },
+  {
+   "where": "comparison.positions[confucianism].internal_variation_zh / conflicts[temple-count].resolution_zh（影堂、影祭）",
+   "severity": "minor",
+   "problem_zh": "寫「宋儒主張家廟與影堂變通」。本註確有「庶人立影堂」（clm.jinsilu.09.015.c），但同一段又引「今人以影祭…大不便」（clm.jinsilu.09.015.d）。現在的寫法漏掉這個張力，引用的主張也沒列 .c。",
+   "suggestion_zh": "補引 .c、.d，寫明：本註說庶人立影堂，同段又認為以畫像（影）祭祖不妥；是否為同一所指，語料不足以確定。"
+  },
+  {
+   "where": "clusters[clu.death.ancestor_rites.10]",
+   "severity": "major",
+   "problem_zh": "把兩類不同的規範併在一群：一類是以合宜供物、時日、信心行祭而祖先滿足、施者得福（摩奴、阿帕斯坦巴等）；另一類是修道或守道使祭祀世代不絕（王弼、河上公、韓非），後者要求的是修身守道，不是行祭方式。功過格誦經（clm.gongguoge.gong3.05.a）也不屬供獻果報。note 已承認差異，卻仍同群。",
+   "suggestion_zh": "拆出「守道使宗廟祭祀不絕」一群。功過格留在回向／為亡者修功德那一群。"
+  },
+  {
+   "where": "clusters[clu.death.ancestor_rites.20]",
+   "severity": "minor",
+   "problem_zh": "「以水供祖」的要求與「不得為某些死者奠水」「誓願未畢不奠水」的禁止併在一群（polarity mixed）。clm.manu.05.084-092.g 排除出家者、自殺者、異派婦女等，是重要的排除規範，現在只標 variant。",
+   "suggestion_zh": "禁止奠水另立一群，或併入排除類；differences 的 exceptions 面向補上哪些亡者不得受奠水。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "clm.apastamba.2.05.11-19.e 要求教師授課期間避 śrāddha，與按月必行祖祭的 clm.apastamba.2.16.01-14.a 表面相左，沒有記錄。該主張的 known_issues 指出 śrāddha 可能指「舉行祖祭」或「食用祖祭供食」。",
+   "suggestion_zh": "補一筆 intra_tradition／interpretive（狀態 contested），列出兩種讀法。"
+  },
+  {
+   "where": "conflicts[conf.death.ancestor_rites.grief-at-rite]",
+   "severity": "minor",
+   "problem_zh": "一側是《祭義》讚許文王的哀思（敘述典範），另一側是摩奴對祖祭行禮者的落淚禁戒，分屬不同傳統的不同儀式。兩邊原文也沒有說文王在祭時必須落淚。作為衝突偏弱。",
+   "suggestion_zh": "改標 no_conflict（檢查過、不構成），或移到 differences 的 form 面向。"
+  },
+  {
+   "where": "comparison.differences / positions[hinduism]（祭品含肉）",
+   "severity": "minor",
+   "problem_zh": "印度教立場只寫「以水、食物與飯團供祖」，漏掉法經與摩奴明列肉類供物及其使祖先滿足的期限（clm.apastamba.2.16.15-28.d、clm.manu.03.266-278.a）。這是跨傳統比較中重要的形式差異，也與同一傳統的不殺生、食肉限制有關。",
+   "suggestion_zh": "position 與 differences[form] 補上肉類供物及其限定條件（只就祭儀而言）。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "daojiao 只寫誦經記功。語料另有 clm.ganying.26.a（譴責輕慢先祖之靈，標在 family.ancestors）。",
+   "suggestion_zh": "internal_variation 或 cannot_claim 註明另有相關主張未納入本概念。"
+  },
+  {
+   "where": "comparison.cannot_claim（錫克教）",
+   "severity": "minor",
+   "problem_zh": "缺一條提醒：不能由此推出錫克教不為亡者祈禱或不紀念亡親。clm.srm.19.l 規定火化後為亡者誦讀經典並行阿爾達斯；clm.srm.16.ag 的 known_issues 也說不否定喪禮或守喪本身。",
+   "suggestion_zh": "新增 cannot_claim：「不能說錫克教反對一切紀念亡者或為亡者的祈禱；所收條文否定的是所列的特定祭祖與喪祭儀俗」。"
+  },
+  {
+   "where": "comparison.agreements[1]（先薦祖後食）",
+   "severity": "minor",
+   "problem_zh": "儒家所引 clm.liji.06.106.a 是天子嘗新先薦寢廟，印度教 clm.manu.03.116-123.b 是家主日常先敬奉再食。適用對象與頻率不同，agreement 沒有交代。",
+   "suggestion_zh": "statement_zh 加註對象與時機的差異，或改引儒家庶人薦新的主張（如 clm.liji.05.034.c）。"
+  }
+ ]
+}

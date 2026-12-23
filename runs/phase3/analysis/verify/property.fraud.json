@@ -1,0 +1,97 @@
+{
+ "concept": "property.fraud",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "檢查了全部分群、比較與四筆衝突；150 筆主張都有入群，所引 id 除兩筆刻意引自相鄰概念者外都在本概念內。整體方向敘述大致與主張相符。主要問題有五：討債衝突把未談討債的《重述妥拉》拉成對立一方；律部罪級差異不構成衝突；假貨群與共識漏掉猶太教（及共識漏列伊斯蘭教、大乘）；度量衡共識標為「理由不同」但多方沒有記錄理由；群 07 混合了性質不同的規範。另有數項較小的理由／後果混寫、例外轉述與 cannot_claim 缺漏。",
+ "issues": [
+  {
+   "where": "conflicts[conf.property.fraud.creditor-stratagem]",
+   "severity": "major",
+   "problem_zh": "跨傳統的張力沒有依據。《重述妥拉》的 clm.mt-deot.2.06.c 只談不可使人誤信（舉例是買賣與人情往來），沒有談討債；被標為 side b 後，像是猶太教與摩奴在討債上對立，resolution_zh 自己也承認所收主張沒有回答。真正相關的只有摩奴內部兩條（08.045-053.d 與 08.185-194.h），兩者對象不同（取回自己的財物／取走他人的財物）。",
+   "suggestion_zh": "移除 mt-deot 一方與 judaism，改為印度教內部紀錄：type 用 no_conflict（alternative_types 可列 interpretive、intra_tradition）。若要保留與禁止欺瞞的對照，移到 speech.deception 處理，並明寫是整理者的假設性推論。"
+  },
+  {
+   "where": "conflicts[conf.property.fraud.vinaya-deceptive-taking]",
+   "severity": "major",
+   "problem_zh": "類型不符。三條同屬僧團律、方向相同（都不許可），只是罪級依物的歸屬與取得方式不同，並沒有看似相反的要求；「罪級不同」不是規範指引中 contextual 所指的衝突。",
+   "suggestion_zh": "改為 type=no_conflict（記為「檢查過，不構成衝突」），或從 conflicts 移到 comparison 的 internal_variation／strength 差異。"
+  },
+  {
+   "where": "conflicts[conf.property.fraud.overcharge-without-deceit]",
+   "severity": "minor",
+   "problem_zh": "一邊是宗教誡命，一邊是阿奎那對人法處罰範圍的描述（claim 本身註明並非贊同），不是兩個相反的要求。阿奎那自己的道德判斷在 clm.aquinas-st.2-2.q077.a01.b（高於物值出售本身即不義），紀錄沒有引用。neg250 的主張只說不可使彼此受財物損害，沒有談定價。",
+   "suggestion_zh": "type 改為 no_conflict（contextual 放 alternative_types 即可），side b 補引 a01.b，並寫明 neg250 的所收主張未界定價差尺度。"
+  },
+  {
+   "where": "conflicts[conf.property.fraud.obvious-defect]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說阿奎那的例外「只及於明顯可見的瑕疵」，但 clm.aquinas-st.2-2.q077.a03.a 的例外是「瑕疵明顯，或商品雖對買方無用但對他人有用，且賣方已適當減價」，例外可能比所述寬。",
+   "suggestion_zh": "照主張原文列出例外的兩種表述與減價條件，不寫「只」。"
+  },
+  {
+   "where": "clusters[clu.property.fraud.04] / comparison.agreements[假貨、摻雜、劣質物]",
+   "severity": "major",
+   "problem_zh": "猶太教完全缺席。clm.amos.08.01-08.b（出售麥屑）與 clm.mt-deot.2.06.c（把未經屠宰的死畜肉當屠宰肉賣、死畜皮鞋當屠宰皮鞋賣）都是以劣充好或冒充，卻未入此群，共識 systems 也漏了猶太教。伊斯蘭教（04 群內有 quran.004.r01.d、riyad.276.c）與大乘（youposai.18.p01.m，以異物、賤物雜入欺人）已在群內，共識同樣沒列。",
+   "suggestion_zh": "把 amos、mt-deot 加入 04 群（可標 variant）；共識補 judaism、islam、east-asian-mahayana 及其主張，並註明各自的範圍（如古蘭經該條限於管理孤兒財物）。"
+  },
+  {
+   "where": "comparison.agreements[秤、尺、斗]",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但所引的上座部（mn27.p03.x）、耆那教、大乘（fanwang）、道教主張都沒有記錄理由，無從判定理由不同；上座部只有宣稱後果（無過失之樂）。引用的上座部主張又是比丘戒行，共識敘述沒有指出對象不同。",
+   "suggestion_zh": "改為 same_norm；理由差異只對有記錄理由的一方陳述（如申命記、古蘭經）。上座部另引在家人的 clm.pli-att.dhp.02.02.p03.b，或註明 mn27 僅及比丘。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "漏了兩項較基本的共通處：一般性的「不得以欺詐取得他人財物」（群 09：基督宗教、猶太教、伊斯蘭教、印度教、上座部、耆那教等），以及「不得虛假索求、虛報或假託名義取物」（群 11：trent p04.f、mt-matnot-aniyim、manu 08.054-060.c、youposai.24.p03.h、2-kings、上座部律與注釋）。",
+   "suggestion_zh": "補這兩項共識，kind 用 overlapping，並註明對象與情境不同。"
+  },
+  {
+   "where": "clusters[clu.property.fraud.07]",
+   "severity": "major",
+   "problem_zh": "一群混了不同規範：虛假競價（欺騙）、搶奪他人交易（nawawi40.35.e，不涉欺騙）、蓄乳（taṣriya，製造貨況假象，屬隱瞞或偽裝貨物）、施壓糾纏取得他人不願出售之物（neg266.b，不涉欺騙）。讀者無法從標籤看出差別。",
+   "suggestion_zh": "07 只留虛假競價；riyad.355.g（蓄乳）移入 05（或 04）；nawawi40.35.e 與 neg266.b 另立「不涉欺騙的不當取得或交易手段」群，或標為 peripheral 並註明。"
+  },
+  {
+   "where": "clusters[clu.property.fraud.02] / [clu.property.fraud.03]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.dn30.p10.a 是如來前世為人時的正命（pop=all_people），不是出家者戒行，卻放在標為「出家者遠離」的兩群，與群的對象定義不合。",
+   "suggestion_zh": "移到適用一般人的群（01、09 或另立在家正命群），或把 02、03 的標籤改為不限出家者。"
+  },
+  {
+   "where": "clusters[clu.property.fraud.01]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.sn56.94.a 解說秤詐、金盤詐、量器詐即是欺騙，對象是一般眾生，內容直接就是此群規範，標 peripheral 偏低；它還含金器仿冒，04 群卻沒有收。",
+   "suggestion_zh": "改為 core 或 variant，並加入 04 群。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh「交易依公平，不貪小利」其實是 youposai.19.p10.w 的要求內容，該主張沒有記錄理由（群內唯一理由是 24.p05.t 的「終身如此作」）。position_zh 說「禁止……抵賴寄託」，但 24.p05.t 是把受寄抵謾的國王、大臣等評為無戒、得大罪，不是對受戒者的戒條。",
+   "suggestion_zh": "reasons_zh 改為「多數所收主張未另述理由；24.p05.t 稱因終身如此作」；position_zh 把寄託一項寫成「評受寄抵賴者為無戒、得大罪」。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "「墮地獄、難得覺悟」出自 p06.l，是加在整組過惡生活上的後果；該主張的 known_issues 明說不宣稱任一單獨行為足以產生全部後果。立場欄未保留這個限定。",
+   "suggestion_zh": "consequences_zh 改為「整組過惡生活（含詐欺等）者墮地獄、難得覺悟」。"
+  },
+  {
+   "where": "comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "引 clm.pli.dn2.p07.z（戒行）與 clm.xunzi.11.20.c（政治秩序）作為理由差異，但兩條的理由欄是空的，所指內容是宣稱後果（無過失之樂；商賈不欺、政令行）。規範要求理由與後果分開。confucianism 立場的 reasons_zh「治理公平可使商賈不欺」同樣是後果。",
+   "suggestion_zh": "理由差異改引有記錄理由者（申命記 25 的神所厭惡、阿奎那 a03.a、路德敬畏並愛神、snp2.2 注的不淨可厭）；戒行樂與政治秩序移到 consequences。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "對象範圍只提猶太教與哥林多前書。伊斯蘭教主張也多以信士、穆斯林彼此為對象（quran.004.r05.a、nawawi40.35.b、riyad.315.a），另有對「人們」的表述（quran.004.r22.i、007.r11.b），未列。哥林多前書該條是強調受害者竟是弟兄，不足以讀成只限弟兄。",
+   "suggestion_zh": "補伊斯蘭教兩種表述；哥林多前書改寫為「特別指出對象是弟兄」，不與限定條款並列。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項需要擋住的推論：瑕疵揭露只在基督宗教與伊斯蘭教（及猶太教的誤信禁令）有直接主張；以信士或同胞為對象的條文不能推成「只禁欺詐自己人」，也不能推成都明文及於外人；道教、大乘、耆那教多條未記理由，不代表沒有理由；耆那教僅一段語料（目前只提儒、法兩家）。",
+   "suggestion_zh": "補上述 cannot_claim。另可註明 manu 8.203 的售貨禁令（摻雜、劣貨、短量）因只掛 property.fair_trade 而不在本概念，避免讀者以為印度教語料僅限本頁所列。"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "concept": "governance.remonstrance",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立複核：115 筆主張全部已分群，衝突所引引文在段落中可找到，各傳統立場大致與主張相符。需修正的重點有二：cannot_claim 把猶太教、佛教說成語料未收與知識庫不符；「死爭或退處」在對象與條件不同的情況下標為邏輯衝突。其餘為缺漏的內部分歧、類型與分群的小問題。",
+ "issues": [
+  {
+   "where": "comparison.cannot_claim[3]",
+   "severity": "major",
+   "problem_zh": "寫「佛教、猶太教等未列者為此概念語料未收」與知識庫不符。clm.micah.03.05-12.g（讚許直言指罪的先知，猶太教）直接相關，只是標在 proposed 概念；上座部也有恭敬規勸的主張（如 clm.pli-att.an10.44.c、clm.pli-att.an10.44.d，對象主要不是掌權者）。",
+   "suggestion_zh": "改為「本概念標籤下未收猶太教、佛教主張；相關內容可能標在其他或暫擬概念（如 clm.micah.03.05-12.g、speech.admonish、family.remonstrance），本分析未納入，不代表沒有立場」。"
+  },
+  {
+   "where": "conflicts[conf.governance.remonstrance.contend-unto-death-vs-withdraw]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但雙方對象與條件不同：《孟子》易位限貴戚之卿且為大過，《荀子》限大臣父兄且危及社稷，《莊子》泛指忠諫者；《荀子》13.01.f 的立場是稱許而非要求，選擇退處並未違反它，for_person_zh「無法兩全」說得過強。另外 a 方原文（zhuangzi.18.01）置於「吾未知善之誠善邪」的疑問段落，緊接著說子胥「不爭，名亦不成。誠有善无有哉？」，未必是單純的行為規範。",
+   "suggestion_zh": "改為 contextual（alternative_types 可列 interpretive、logical）；說明《莊子》該句的上下文是在質疑何謂善；for_person_zh 改為「若同時看重兩者，須先判斷自己的身分與事態輕重」。"
+  },
+  {
+   "where": "conflicts（缺漏：法家內部）",
+   "severity": "minor",
+   "problem_zh": "漏掉《韓非子》內部對強諫者的不同評價：25.05.b 以「拂耳，則子胥不失」為安國之術，44.04.a 則把子胥列入「疾爭強諫以勝其君」、先王不能忍的六人。現有韓非內部衝突只處理納諫與不通說諫，legalism.internal_variation_zh 也未提。",
+   "suggestion_zh": "新增一筆 intra_tradition（alternative_types: contextual，分別談君主聽忠言與臣下凌君的手段），或至少寫入 internal_variation_zh。"
+  },
+  {
+   "where": "conflicts（缺漏：《荀子》內部）",
+   "severity": "minor",
+   "problem_zh": "13.01.f 稱許危及社稷時的輔、拂（強矯、抗命），13.02.c 說事暴君「有補削，無撟拂」。兩者情境如何劃分值得記錄，目前只在儒家 internal_variation_zh 一語帶過。",
+   "suggestion_zh": "新增 intra_tradition 或 contextual 記錄，註明 13.02.e 楊倞的暗中匡救讀法。"
+  },
+  {
+   "where": "conflicts[conf.governance.remonstrance.forceful-remonstrance-legalism-confucian]",
+   "severity": "minor",
+   "problem_zh": "a 方證據用 06.03.f，但該句附有「詐說逆法，倍主」的條件，與《荀子》忠於社稷的強矯不是相同情況；較能構成直接對立的是 44.04.a。",
+   "suggestion_zh": "evidence 的 a 方改用或加上 clm.hanfeizi.44.04.a 的引文，conditions_zh 註明 06.03.f 另有詐說逆法的條件。"
+  },
+  {
+   "where": "conflicts[conf.governance.remonstrance.rebuke-publicly-christianity-liji]",
+   "severity": "minor",
+   "problem_zh": "說明本身指出《禮記》限人臣、約翰並非希律之臣，屬對象不同；主類型標 interpretive 不如 contextual 貼切。",
+   "suggestion_zh": "type 改 contextual，alternative_types 列 interpretive。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「居下位者見上有過應進言」標為 same_norm，掩蓋了差異：《孝經》限不義、《韓非子》不聽則退身且另禁強諫與兩諫、《墨子》部分主張擴及所有人並有微諫要求。",
+   "suggestion_zh": "改為 overlapping 或 same_norm_different_reasons，並在 statement_zh 註明方式與被拒後的安排不同。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "立場主要依注解層（郭象 04.01.p01.l、河上公 daodejing.20.l）與《莊子》寓言中對顏回的勸告，未說明；18.01 的勿爭出自對何謂善的疑問段落。",
+   "suggestion_zh": "在 scope_zh 或 internal_variation_zh 註明哪些是注家說法、哪些是特定情境的對話。"
+  },
+  {
+   "where": "clusters[clu.governance.remonstrance.06]",
+   "severity": "minor",
+   "problem_zh": "clm.xunzi.13.08.a 只說「爭然後善，戾然後功」，沒有提君有大過危及國家，也沒有死爭、強矯或易位；放在此群且未列入 01 群，分類偏強。",
+   "suggestion_zh": "移到 01 群（variant），或在 06 群改為 peripheral 並說明依據只是「戾」字與信陵君之例。"
+  },
+  {
+   "where": "clusters[clu.governance.remonstrance.05]",
+   "severity": "minor",
+   "problem_zh": "clm.mencius.4B.03.b 講的是君對去臣的禮遇與舊臣服喪，並非諫不聽則去；它涉及本概念的部分是「諫行言聽」，即君主納諫。",
+   "suggestion_zh": "移至 09 群（peripheral）。"
+  }
+ ]
+}

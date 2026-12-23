@@ -1,0 +1,61 @@
+{
+ "concept": "meta.relativism",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "十筆主張都已歸群，引用 id 存在，對各傳統的基本描述大致與主張相符，未見明顯虛構的衝突或無根據的互補。主要問題有二：莊子一方漏掉經文自身的判斷依據（合時順俗、天地之理）；金口若望的引述停在改口之前，未呈現舊律如今仍顯其優點。次要問題包括漏列耆那「目的不變」、未提知識庫中未標本概念的相關主張，以及幾處措辭與分類。本次只抽查了部分原文段落。",
+ "issues": [
+  {
+   "where": "comparison.positions[daojia] | clusters[clu.meta.relativism.03] | comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "莊子立場只寫成「貴賤不可定為常則、是非無定準」，理由只舉物性不同與爭讓興亡。clm.zhuangzi.17.04.a 另有理由「差其時，逆其俗者，謂之篡夫；當其時，順其俗者，謂之義之徒」，即行為的評價依是否合時順俗；clm.zhuangzi.17.04.b 也以「未明天地之理、萬物之情」批評只取一端者。兩者都顯示經文仍有判斷依據，現稿完全未提，讀者易讀成沒有任何判準。",
+   "suggestion_zh": "在 daojia 的 position_zh／reasons_zh 補上「合時順俗」與「明天地之理、萬物之情」；cannot_claim 加「不能說《莊子》否認任何判斷依據」；衝突 trent-zhuangzi、xunzi-zhuangzi 的 conditions 一併考慮。"
+  },
+  {
+   "where": "conflicts[conf.meta.relativism.christianity-old-law] | comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "description_zh 說金口若望「稱舊律的用處已過」，證據引文停在 when the time was calling for them。原段緊接著改口：Or rather, if thou wilt, even now: yea, for now also is their virtue shown（也可以說現在仍顯出其優點）。另外，原段說明舊律如此規定是因應受法者的軟弱，討論的是起誓、休妻等條文；這是區分兩筆範圍的關鍵，現稿未寫。",
+   "suggestion_zh": "描述改為「就更高誡命已頒布而言，舊律的某些用處已過，但其培育之功如今仍可見」；在 resolution 或 scope 說明他指的是起誓、休妻等因受法者軟弱而設的條文（以段落 chrys-mt.h017.p09 為據）。並註明《羅馬教理》該段的「法律」指山上頒給猶太人的誡命（十誡），不是全部舊律。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "第二項「都主張有不因時間而失效的東西」只列基督宗教與儒家，漏掉耆那：clm.uttaradhyayana.23.p01.b 明說兩種戒法追求同一目的，不變的是目的、改變的是形式。第一項又只把耆那歸在隨時代而異的一側。",
+   "suggestion_zh": "第二項加入耆那（所指為修行目的），或另立一項「形式可變而目的不變」，並說明與天主法律、孝、衡量尺度各不相同。"
+  },
+  {
+   "where": "comparison.agreements[0] | comparison.differences[reasons]",
+   "severity": "minor",
+   "problem_zh": "第一項把四種理由並列為各不相同，但耆那（各時代修行者的理解與持守能力）與金口若望（受法者的軟弱與德行進展）的理由結構相近：規定配合受持者的能力。《摩奴》則是時代衰減。這個異中之同未指出。",
+   "suggestion_zh": "在理由面向補一句兩者相近之處，同時說明耆那不是單向進步的教養階段（中間時代的人反而最能理解持守）。"
+  },
+  {
+   "where": "comparison.cannot_claim | notes_zh",
+   "severity": "minor",
+   "problem_zh": "「所收僅就孝與聖人衡量尺度立說」容易讓人以為知識庫的儒家材料只有這些。知識庫另有未標本概念但直接相關的主張，例如 clm.chuanxilu.1.011.p02.f（道一、設施政令因時而異）、clm.chuanxilu.1.052.a（須因時制宜、難預立規矩）、clm.mencius.7B.37.f（朱注：萬世不易的常道）。道家的《齊物論》兩行、是非諸條（如 clm.zhuangzi.02.03.a、02.04.e）也未標本概念。",
+   "suggestion_zh": "cannot_claim 改為「本概念標記的主張僅……；另有相關主張未標入」，並在 notes_zh 列出上述 id；建議回頭補標概念後重做分群。儒家「道不變而制度因時」是本題很重要的一種中間立場。"
+  },
+  {
+   "where": "conflicts[conf.meta.relativism.xunzi-zhuangzi]",
+   "severity": "minor",
+   "problem_zh": "question_zh「過去的準則能否用來衡量現在？」與 b 方內容不合：clm.zhuangzi.17.04.a 沒有討論能否用古代準則衡量今天，只說爭讓、堯桀之行的貴賤隨時而定。",
+   "suggestion_zh": "改為「對行為的評價（貴賤）是否古今一樣？」。"
+  },
+  {
+   "where": "conflicts | notes_zh",
+   "severity": "minor",
+   "problem_zh": "列了《摩奴》對《羅馬教理》、《荀子》的詮釋性衝突，卻未處理《禮記》「施諸後世而無朝夕」對《摩奴》四時代異法；兩者的對照結構相同。notes_zh 只交代《禮記》與《莊子》未列的理由。",
+   "suggestion_zh": "補列一筆 interpretive 衝突或 no_conflict，或在 notes_zh 說明未列理由（例如《禮記》僅就孝一項立說）。"
+  },
+  {
+   "where": "clusters[clu.meta.relativism.03].note_zh",
+   "severity": "minor",
+   "problem_zh": "「主張的整理註記指出不擴充為任何行為都同樣可取」並非四筆皆然：此句出自 clm.zhuangzi.17.03.g 的註記；17.04.b 的註記是「批評的是排除相反一端，不是要求作惡」，17.04.a、17.04.f 沒有這句。",
+   "suggestion_zh": "改為指明哪一筆的註記。"
+  },
+  {
+   "where": "clusters[clu.meta.relativism.02].norm_zh",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫成「判斷規範時須看時代或受持者」的要求，但 clm.manu.01.079-090.e 與 clm.uttaradhyayana.23.p01.b 是描述或解釋法、戒隨時代而異（stance 為 define），並非要求讀者如此判斷。",
+   "suggestion_zh": "改為「主張規範的內容、形式或評價隨時代、受持者而異」。"
+  }
+ ]
+}

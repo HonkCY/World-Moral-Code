@@ -1,0 +1,91 @@
+{
+ "concept": "sexuality.marital_relations",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場大致忠於所收主張，引用的主張 id 可查到。主要問題：(1) 漏掉兩個實質衝突（丈夫床上疏離對不得剝奪；以歡愛／快感為目的可否）；(2) 「限於配偶」的同點以首陀羅專屬條文代表印度教，且漏列基督宗教與猶太教；(3) 兩筆 same_norm_different_reasons 沒有理由可比；(4) 猶太教經期禁令、出埃及記 21:10、古蘭經 2:226 因標在他概念而未交代；(5) 聖訓章題的「無正當理由」限定遺漏；(6) 數筆衝突證據引文不支持所屬一方。",
+ "issues": [
+  {
+   "where": "conflicts（缺漏）：riyad.034.f 對 neg262／哥林多前書",
+   "severity": "major",
+   "problem_zh": "漏記衝突。clm.riyad.034.f 容許丈夫在妻子有「明顯醜行」時在床上疏離她；clm.sefer-hamitzvot.neg262.a 禁止以減少同房待遇折磨妻子，clm.1-corinthians.07.01-07.c 要求不可彼此剝奪（僅同意、暫時、為祈禱可例外）。分析把 riyad.034.f 放進伊斯蘭教 position 的代表主張，position_zh 卻未提，衝突也沒有檢查。",
+   "suggestion_zh": "新增一筆 contextual（或 interpretive）衝突，寫明條件為妻子有 fāḥishah mubayyinah、neg262 限於以折磨為目的；position_zh 補上這項有條件的床上疏離。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marital_relations.02]",
+   "severity": "major",
+   "problem_zh": "群的規範是「丈夫召喚時妻子應前往」，卻收入 clm.riyad.034.f（丈夫在床上疏離有明顯醜行的妻子）。兩者的行為人與內容都不同，標 peripheral 仍屬錯群。",
+   "suggestion_zh": "將 riyad.034.f 移出，另立「配偶有過錯時可暫停同房」的群（或放入暫停房事的群並註明），並在群 01 以 note 指出它是限制條件。"
+  },
+  {
+   "where": "conflicts（缺漏）：以快感／歡愛為目的",
+   "severity": "major",
+   "problem_zh": "漏記跨傳統衝突。clm.trent-cat.2.matrimony.p12.b 說婚姻不可為色慾或感官享樂而行房（阿奎那 q154.a02.p03.e 仍視為罪）；clm.manu.03.045-059.c 明許為歡愛（ratikāmyayā）與妻同房，clm.vidura.39.049-057.e 以歡愛為妻室的成果，clm.proverbs.05.15-23.a 勸人沉醉於妻的愛。這是「房事的目的」上最直接的分歧；現有衝突只處理適期內外（印度教對上座部）。",
+   "suggestion_zh": "新增一筆 interpretive 衝突（基督宗教對印度教，猶太教箴言可作第三方並註明讀法），並在 differences 加入目的面向。"
+  },
+  {
+   "where": "comparison.agreements[性關係應限於自己的配偶]／clusters[clu.sexuality.marital_relations.04]",
+   "severity": "major",
+   "problem_zh": "印度教只引 clm.gautama.10.55-67.a，該條是首陀羅的身分義務，不能代表印度教。基督宗教與猶太教未列入，但同一概念下有 clm.trent-cat.3.06.p03.d（通姦為重大不義）、clm.trent-cat.2.matrimony.p09.c（忠貞）、clm.proverbs.05.15-23.a（不與外人共享），群 04 也沒收，讀者會以為這兩個傳統沒有此要求。另 p09.c 與 3.06.p03.d 放在群 01「不得拒絕或剝奪房事」，規範內容是忠貞與通姦，不是拒絕房事。",
+   "suggestion_zh": "群 04 與該 agreement 加入上述三筆（基督宗教、猶太教）；p09.c、3.06.p03.d 自群 01 移至群 04；印度教改引 clm.manu.03.045-059.b（引文含 svadāranirataḥ sadā，並註明主張摘要未寫出），或註明 gautama 條僅限首陀羅。"
+  },
+  {
+   "where": "comparison.agreements[配偶不應疏忽房事／經期不行房]",
+   "severity": "major",
+   "problem_zh": "兩筆都標 same_norm_different_reasons，但沒有理由可比：neg262.a 與 manu.09.001-006.c、gautama.09.16-30.k 都沒有理由欄位。第一筆的規範也不相同：哥林多前書是雙向互負；neg262 只禁丈夫「以折磨方式」減少；摩奴只責丈夫且可能限於適時，卻寫成「相同規範」。",
+   "suggestion_zh": "第一筆改為 overlapping 並寫出三者差別；經期一筆改為 same_norm（或 overlapping，註明 gautama 限於 snātaka、只有古蘭經給出「不適」的理由）。"
+  },
+  {
+   "where": "comparison.agreements[經期不行房]／positions[judaism]／cannot_claim",
+   "severity": "major",
+   "problem_zh": "只列伊斯蘭教與印度教。語料其實收有猶太教的經期性禁令（clm.leviticus.18.17-30.c、clm.leviticus.20.10-21.h、clm.sefer-hamitzvot.neg346.a，另 clm.ezekiel.18.05-09.d），只是概念標在 proposed／worship.purity，未歸到本概念。現在的寫法會讓讀者以為猶太教沒有此規定。",
+   "suggestion_zh": "在 cannot_claim／notes_zh 明寫「猶太教經期禁房事見上述主張（未標本概念），不可據本比較說猶太教無此規定」，agreement 可引用並註明；同時回報標籤缺漏。"
+  },
+  {
+   "where": "comparison.cannot_claim／positions[judaism, islam]",
+   "severity": "major",
+   "problem_zh": "另有直接相關而未標本概念的主張沒有交代：clm.exodus.21.07-11.e（另娶時不可減少前妻的 ʿonah）與 clm.quran.002.r28.j（誓不近妻者以四個月為期）。兩者都是「丈夫停止房事的限度」，直接影響義務由誰承擔的比較；現稱伊斯蘭教只著重妻子回應、限制只列經期與宗教時段，會顯得丈夫一方沒有任何限制。",
+   "suggestion_zh": "cannot_claim 加「不能說伊斯蘭教只要求妻子、不限制丈夫停止房事」，notes_zh 列出這兩筆並建議補標概念。"
+  },
+  {
+   "where": "conflicts[wife-response-and-consent]／positions[islam]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 稱所收主張未呈現如何界定正當拒絕理由。但所收《義人之園》第 335 章章題即為「禁止妻子在沒有教法上正當理由時拒絕丈夫的床」(ولم يكن لها عذر شرعي)，clm.riyad.335.a 的 known_issues 也記了這點。漏掉此限定使聖訓立場顯得無條件，衝突被放大。",
+   "suggestion_zh": "在 position、description 與 resolution 寫明：章題（編者 Nawawī 層）以「無正當理由」為限，聖訓正文未列；理由的內容未界定。"
+  },
+  {
+   "where": "conflicts[*].evidence（season-only-or-anytime、always-permitted-vs-fast-day、quran-as-you-wish）",
+   "severity": "major",
+   "problem_zh": "多筆證據引文不支持所屬一方：an5.192.p02.a 引的是問句「Kathañca, doṇa, brāhmaṇo devasamo hoti?」，與適期行房無關；pos164.a 引「十日禁食」，沒有提房事；quran.002.r25.a 引「朝覲有固定月份」，沒有提 رَفَث。",
+   "suggestion_zh": "改引：an5.192.p02.a 用含「na anutuniṁ／gacchati」或「pajatthāva」的句子；pos164.a 用「...ובתשמיש המטה」；r25.a 用「فَلَا رَفَثَ وَلَا فُسُوقَ」。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marital_relations.05]",
+   "severity": "minor",
+   "problem_zh": "群標籤是「妻子適期親近以生育」，clm.deuteronomy.25.05-10.b（夫兄弟婚）完全沒有適期的要求；manu.09.056-070.i 是未婚夫亡故的特殊安排。兩者規範與一般夫妻適期義務不同。",
+   "suggestion_zh": "deuteronomy.25.05-10.b 移至特殊處境（群 14 已收）或另立「延嗣義務」群。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「出於快樂者仍有輕罪」：clm.aquinas-st.2-2.q154.a02.p03.e 只說這罪「比私通輕」，是比較級；「輕罪」在中文容易讀成 venial sin 這一專門分類，所引主張沒有這樣定性。",
+   "suggestion_zh": "改為「出於感官快樂的房事仍被視為罪，但輕於私通」。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "internal_variation_zh 說「所收僅一條」，未交代 clm.srm.16.al（錫克教女性守對丈夫的貞忠，標在 family.spouses／sexuality.chastity）。scope 只寫男性，容易讀成只約束男性。",
+   "suggestion_zh": "註明同段另有對女性的對應要求（語料收於他概念）。"
+  },
+  {
+   "where": "conflicts[marriage-debt-vs-vow]",
+   "severity": "minor",
+   "problem_zh": "兩邊對象本不相同，而「房事可有功德，但對誓願者應受譴責」是阿奎那同一句話（q040.a02.i），沒有實質衝突。question_zh「可以是功德也可以應受譴責嗎」像是製造出的對立。",
+   "suggestion_zh": "改列 no_conflict，或刪除。"
+  },
+  {
+   "where": "conflicts[always-permitted-vs-fast-day].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "「是指不因婚內而被禁」語意不通，無法看出如何化解。",
+   "suggestion_zh": "改為「是讓步句，指妻子的身分本身不在禁止之列；贖罪日是針對特定日期的禁令」。"
+  }
+ ]
+}

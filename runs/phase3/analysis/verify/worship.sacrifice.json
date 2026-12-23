@@ -1,0 +1,109 @@
+{
+ "concept": "worship.sacrifice",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場大體與主張相符，措辭中性，未發現憑空捏造的 complementary。主要問題：衝突清單漏掉「祭祀能否除罪」（耆那對印度教／猶太教）與印度教內部「求果而祭」兩組；律法對巴利的衝突用了無主張支持、且與 neg090.c 相反的化解理由；群 42、28 收入方向相反或不同的規範（墨子求延年、韓非）。另有一些共同點的證據主張與 systems 不符、上座部供塔出處說法不確等次要問題。本次讀過全部群成員的標題，主張正文與細節為抽查。",
+ "issues": [
+  {
+   "where": "conflicts（缺漏：祭祀能否除罪）",
+   "severity": "major",
+   "problem_zh": "漏掉一組直接相反的主張：耆那 clm.uttaradhyayana.25.p02.j 說吠陀與祭祀不能救有罪之人；印度教法經則把大祭、獻薪列為除罪方法（clm.manu.11.234-246.g、clm.gautama.25.01-10.f），猶太教並有大量贖罪祭規定（如 clm.leviticus.04.27-31.a）。現有衝突只涉及殺牲、對象、地點等，未處理儀式除罪的效力，耆那在整份衝突清單中完全缺席。",
+   "suggestion_zh": "新增一筆跨傳統衝突（耆那對印度教，可另列猶太教），型別建議 contextual 或 logical（alternative_types），寫明受話者是婆羅門、且耆那文本是對吠陀祭祀的直接回應。"
+  },
+  {
+   "where": "conflicts（缺漏：印度教內部，求果而祭）",
+   "severity": "major",
+   "problem_zh": "《薄伽梵歌》要求不著果報而祭，並把求果且炫耀的祭祀列為激情性（clm.gita.17.11-13.a、.b、clm.gita.18.04-06.a）；同傳統的法經卻教求增益者舉行特定祭祀（clm.apastamba.2.20.01-12.d），或稱依法行祭可滿足所欲（clm.manu.02.001-007.b）。這是明顯的 intra_tradition／interpretive 分歧，衝突清單與 positions[hinduism].internal_variation_zh 都沒有提。",
+   "suggestion_zh": "新增 intra_tradition（alternative: interpretive）衝突，並在印度教 internal_variation 加一句。注意 17.11-13.b 是「求果並炫耀」並舉，不要寫成一切求果之祭都被禁止。"
+  },
+  {
+   "where": "conflicts[conf.worship.sacrifice.torah-animal-offering-pali]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 寫「誡命書把獻祭限於聖殿原址，聖殿不存時不發生實際的牲祭」。後半句沒有主張支持，且與語料相反：clm.sefer-hamitzvot.neg090.c 明說即使沒有聖殿也可以獻祭（叢集 15 的註記讀作在原址獻祭），neg090.b 只禁止在院址之外焚獻。以此化解衝突不成立。",
+   "suggestion_zh": "刪去「聖殿不存時不發生實際的牲祭」；改為「誡命書限定在聖殿院址；依 neg090.c，聖殿不存時原則上仍可在原址獻祭，故不能單靠時代化解」，或只說今日實踐情形語料未收。"
+  },
+  {
+   "where": "clusters[clu.worship.sacrifice.42]",
+   "severity": "major",
+   "problem_zh": "群標籤是「祭祀不以求福、交換或炫耀果報為目的」（negative），卻收入要求相反的 clm.mozi.31.13.e（古人吉日祭社以延年壽）；本分析的 conf…seek-blessing 正是把它和 zhuangzi.28.18.a 列為相對。clm.mozi.25.07.a（厚葬久喪求福不可行）與 clm.hanfeizi.15.01.e（好祭祀卜筮為亡徵）也不是這條規範。",
+   "suggestion_zh": "把 mozi.31.13.e 移出（歸入群 48 已足，或另立「為福壽而祭」）；mozi.25.07.a、hanfeizi.15.01.e 另歸群或自成一群。"
+  },
+  {
+   "where": "clusters[clu.worship.sacrifice.28]",
+   "severity": "major",
+   "problem_zh": "「輕忽、傲慢或虛飾的祭祀受斥」收入 clm.hanfeizi.15.01.e。韓非批評的是人主依賴時日、鬼神、卜筮而好祭祀，不是祭得不敬；歸在此群會讀成法家也要求敬慎祭祀，意思相反。clm.mozi.12.08.c（讚祭祀不失時）也是正面要求，放在 negative 群不合。",
+   "suggestion_zh": "韓非該條自成一群（如「君主不應倚重祭祀鬼神治國」）；mozi.12.08.c 只留在群 14 或 48。"
+  },
+  {
+   "where": "comparison.agreements[0]（敬慎之心）",
+   "severity": "minor",
+   "problem_zh": "systems 列了儒家、印度教、墨家、猶太教、基督宗教，claims 只有 analects、mozi、2-maccabees，印度教與猶太教沒有任何證據主張。",
+   "suggestion_zh": "各補一筆（如 clm.gita.17.11-13.c 或 17.23-28.d；clm.malachi.01.01-14.b），否則從 systems 移除。"
+  },
+  {
+   "where": "comparison.agreements[1]（內在品質重於祭物）",
+   "severity": "minor",
+   "problem_zh": "systems 含耆那但 claims 沒有耆那主張；上座部所引 clm.pli.an4.39.b 是讚許無殺害的祭施，重點在不殺生，不是內在品質重於祭物。",
+   "suggestion_zh": "耆那補 clm.uttaradhyayana.12.p02.o；上座部改引 clm.pli.iti27.c 或 clm.pli.an8.1.b。"
+  },
+  {
+   "where": "comparison.agreements[3]（不認可殺生祭祀）",
+   "severity": "minor",
+   "problem_zh": "只列上座部與大乘，遺漏耆那：clm.uttaradhyayana.25.p02.j 把繫縛祭牲與祭祀一併否定。differences[norm] 同樣只提兩個佛教傳統。",
+   "suggestion_zh": "把耆那加入，註明其否定範圍更廣（整個吠陀祭祀，而非只否定殺生之祭），理由不同。"
+  },
+  {
+   "where": "comparison.agreements[5]（量力獻祭）",
+   "severity": "minor",
+   "problem_zh": "只列印度教與斯多葛，但語料中最具體的量力規定在猶太教（clm.leviticus.05.11-13.a、clm.leviticus.14.21-32.a、clm.sefer-hamitzvot.pos072.a）與儒家（clm.liji.05.034.b、clm.liji.02.013.a），大乘亦有 clm.youposai.17.s。讀者會以為只有兩個傳統如此。",
+   "suggestion_zh": "補入猶太教、儒家、大乘及代表主張。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "寫「供塔果報、佛像僧施多出自注釋」。所收供塔果報有大量經藏主張（如 clm.pli.vv33.p01.c、clm.pli.vv85.a 等多筆、clm.pli.dn16.p25.f、p31.b），不能說供塔果報多出自注釋。",
+   "suggestion_zh": "改為「經藏（如《天宮事》、《大般涅槃經》）與注釋都講供塔果報，注釋的敘事更多」。"
+  },
+  {
+   "where": "conflicts[conf.worship.sacrifice.animal-killing-manu-vs-pali]",
+   "severity": "minor",
+   "problem_zh": "型別為 contextual，resolution_zh 卻先說「對象或時間不能化解」；conditions_zh 說「直接相反」，但摩奴是准許（permit），增支部是不讚許（discourage），並非一方要求、一方禁止。",
+   "suggestion_zh": "統一說法：保留 contextual／contested，刪「直接相反」，寫成「准許與不讚許的對立」。"
+  },
+  {
+   "where": "conflicts[conf.worship.sacrifice.killing-islam-buddhism]",
+   "severity": "minor",
+   "problem_zh": "description_zh 寫上座部與優婆塞戒經「要求不以殺害生命祭祀」。上座部所引 clm.pli.sn3.9.a 是勸導（recommend），不是要求。",
+   "suggestion_zh": "改為「上座部經文勸人舉行不殺害的祭祀，優婆塞戒經說殺生祠祀不能得福」。"
+  },
+  {
+   "where": "conflicts（缺漏：先人後鬼神／先鬼神後人）",
+   "severity": "minor",
+   "problem_zh": "clm.analects.11.11.a（未能事人，焉能事鬼）與 clm.mozi.31.09.a（聖王先鬼神而後人）對先後次序的說法相反，兩筆分在群 45 與群 48，未記為衝突或檢查過。",
+   "suggestion_zh": "新增一筆 interpretive 或 no_conflict：前者是孔子答弟子問學，後者講建國營都的次第。"
+  },
+  {
+   "where": "conflicts／clusters[21]（耶弗他許願）",
+   "severity": "minor",
+   "problem_zh": "clm.judges.11.29-33.a（許願把出迎者獻為燔祭，stance=require）與禁獻兒女（群 23）的張力未被檢查；目前只處理了以撒一例，該條併在「許願須按時償還」。",
+   "suggestion_zh": "在 akedah 衝突中併入或另立一筆 no_conflict／interpretive，寫明是敘事中個人誓言，不是一般命令。"
+  },
+  {
+   "where": "clusters[clu.worship.sacrifice.67]",
+   "severity": "minor",
+   "problem_zh": "negative 群「特定身分者不得行祭或受限」內含相反的許可 clm.gautama.10.55-67.i（首陀羅可親行熟食祭），僅標 variant。",
+   "suggestion_zh": "群改為 mixed，或在該成員 note_zh 寫明方向相反（異說許可）。"
+  },
+  {
+   "where": "clusters[26、48、61、76、83]",
+   "severity": "minor",
+   "problem_zh": "數個群混入與標籤無關或僅沾邊的主張：群 26（讚美、屬靈祭）含耆那不執身的供獻 12.p02.o；群 48 含墨子批有命論的 35.07.a、37.04.a；群 61 含婦德教育 clm.liji.44.007.a；群 76 把兒子協助父親 clm.pli-att.dhp.26.33.p07.d 標為 core；群 83 把比丘尼不得表演歌舞、不以占相維生與供養限制併列。",
+   "suggestion_zh": "改標 peripheral 並加 note_zh，或移到群 86。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項限制：（1）儒家所收不少是鄭玄、朱熹注，上座部含大量注釋，不能一律當作經文立場；（2）猶太教、基督宗教計數含大量僅因誤犯須獻祭而掛到本概念的其他禁令（群 03，如性禁令），595 筆不等於 595 條祭祀規定。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

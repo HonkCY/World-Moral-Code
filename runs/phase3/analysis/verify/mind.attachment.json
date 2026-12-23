@@ -1,0 +1,91 @@
+{
+ "concept": "mind.attachment",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，各傳統立場大致與所收主張相符。主要問題有五項：朱熹一系被說成批評逃避人倫而無依據；一項共同點的上座部引文講的是福惡而非愛憎；一筆衝突的耆那引文不支持其內容；苦行削身的分歧漏掉上座部；嚮往天國與不求生天的對立沒有寫出。其餘為引文代表性與分群的小問題。上座部部分依群與作品抽查，未逐筆讀完全部 1530 筆。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh; comparison.positions[confucianism]",
+   "severity": "major",
+   "problem_zh": "總結說「王守仁與朱熹一系文本明確批評以逃避人倫求無累」。本概念所收批評逃避父子、君臣、夫婦的只有王守仁一筆（clm.chuanxilu.3.236.a）。朱熹一系（《近思錄》）的 clm.jinsilu.13.006.b 批評的是釋氏「愛身，放不得」與求枯木死灰，沒有談逃避人倫。儒家立場的「宋明儒…並批評以逃避人倫求無累」同樣把一人之說擴為宋明儒。",
+   "suggestion_zh": "改為「王守仁明確批評以逃避人倫求無累；《近思錄》另批評佛教愛身而放不下」，儒家立場一併分開寫。"
+  },
+  {
+   "where": "comparison.agreements[超越對可意與不可意的愛憎]",
+   "severity": "major",
+   "problem_zh": "上座部所引 clm.pli.dhp383-423.p02.c 講的是越過「福與惡」兩者的執著，與愛憎、可意不可意無關，這一項的上座部依據不成立。",
+   "suggestion_zh": "換成直接講愛憎或可意不可意的上座部主張（例如 clm.pli.snp4.6.d，或群 13 的核心成員，引用前核對原文）。"
+  },
+  {
+   "where": "conflicts[conf.mind.attachment.undertakings-gita-jain].evidence",
+   "severity": "major",
+   "problem_zh": "耆那一方的引文是 clm.sutrakritanga.1.03.3.b 段落中戰場勇士不回頭看的比喻句（“But famous warriors…what if all end with death?”），完全沒有「放下一切事業」的內容，不能支持衝突所述的一方要求。",
+   "suggestion_zh": "改引同一主張的另一段證據：“A monk who exerts himself in a similar way, should slip off the ties that bind him to his house. Putting aside all undertakings, he should wander about for the welfare of his soul.”"
+  },
+  {
+   "where": "conflicts[conf.mind.attachment.austerity-body]; comparison.positions[theravada]; comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉上座部。所收經文明確不以苦折磨自己、不以苦行為核心（clm.pli.mn101.p05.a、clm.pli.an4.196.b；另 clm.pli.sn1.38.d 說心未解脫則苦行不足），與耆那「制伏、懲治並削弱身體」（clm.acaranga.1.04.03.b）直接相對；MN 101 整部經還是針對尼乾陀苦行的辯駁。現有衝突只列耆那與《摩奴》，上座部立場與差異也都沒有提到苦行與中道。另外群 09 把 mn101.p05.a 當作「對受不貪著」，群 16、31 收了譴責損身苦行的 clm.gita.17.01-06.a（放在「不顧惜身體」與「不執著功德」兩個方向不合的群），使這個分歧在分群上也看不出來。",
+   "suggestion_zh": "把上座部主張加入此衝突（或另立 theravada–jainism 一筆，注意對象與目的），在差異中寫出對苦行削身的不同態度；另設「不以苦行自我折磨／不以苦行為究竟」群，移入 mn101.p05.a、an4.196.b、gita.17.01-06.a 等。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉一個很大的分歧：放下現世之後是否應嚮往天界或天國。基督宗教所收主張要人放下地上事物而追求天上的福分（clm.chrys-mt.h023.p14.e、clm.chrys-mt.h019.p07.c），伊斯蘭所收也以期望會見真主對照安於今世（clm.quran.010.r01.e）；上座部 an7.50 把為生天而修梵行視為染污（clm.pli.an7.50.g），耆那禁止出家者願求死後成神享樂（clm.sutrakritanga.2.01.p06.a），群 37 有近百筆「不求後有與生天」。現有「解脫目標不同」一句沒有寫出這個方向相反之處。",
+   "suggestion_zh": "在 differences 增列一條（aspect: assumptions 或 norm），註明世界觀與對象不同，不必定是邏輯衝突；cannot_claim 可加「不能說各傳統的離執都包含不嚮往死後福樂」。"
+  },
+  {
+   "where": "comparison.agreements[可以身在事務與關係中而內心不著]",
+   "severity": "minor",
+   "problem_zh": "錫克所引 clm.sukhmani.05.4.a 說身體、財富、家族等皆虛幻，沒有講身在關係中；漢傳大乘所引 clm.youposai.28.ae 是知外道聲論而不著，支持很弱。這一項也漏了最直接的《薄伽梵歌》（照行當行之事而不執著）。",
+   "suggestion_zh": "錫克改引 clm.sukhmani.09.6.c，大乘改引 clm.youposai.12.af，加入印度教（clm.gita.06.01-04.a 或 clm.gita.03.20-26.a）。differences[population] 引 youposai.28.ae 支持「不要求捨離世事」亦同樣改引 12.af。"
+  },
+  {
+   "where": "comparison.agreements[擁有或面對財富時不把心放在其上]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭引的 clm.quran.057.r03.a 說今世享受欺惑人，儒家引的 clm.xunzi.02.05.a 說修志則輕視富貴權勢，兩者都不是「擁有財富而心不繫」。",
+   "suggestion_zh": "伊斯蘭改引 clm.riyad.055.p02.d（譴責作金銀的奴僕）；儒家改引更貼近的主張或從此項移除。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "《薄伽梵歌》所收多處把離執與歸依黑天、把行動交託黑天或置於梵相連（clm.gita.03.30-32.a、04.09-12.b、05.07-12.c、11.51-55.b），立場與理由都沒有提到；differences[reasons] 也未列印度教。",
+   "suggestion_zh": "在立場的方法與理由中補上奉獻行動於神或梵，差異的理由一條加入印度教。"
+  },
+  {
+   "where": "comparison.positions[daojia]; cannot_claim",
+   "severity": "minor",
+   "problem_zh": "道家所收主張有很大一部分是郭象、王弼、河上公的注解；立場中「隨變化而行、無所藏」「聖人身在廟堂」等主要出自注。cannot_claim 未提醒不能把注解當作《莊子》《老子》本文。agreements 引 clm.zhuangzi.06.05.c、01.05.c 也是郭象注。",
+   "suggestion_zh": "立場中標明哪些是注家之說，cannot_claim 增列一條。"
+  },
+  {
+   "where": "conflicts[conf.mind.attachment.beyond-merit-vs-doing-good].evidence",
+   "severity": "minor",
+   "problem_zh": "b 方引文是捨身語意惡行的前半偈，沒有「多作善業」的字句。",
+   "suggestion_zh": "改引同一主張的 “Kāyena kusalaṁ katvā, vācāya kusalaṁ bahuṁ; Manasā kusalaṁ katvā, appamāṇaṁ nirūpadhiṁ.”"
+  },
+  {
+   "where": "conflicts[conf.mind.attachment.heaven-as-step] 與 [aspiring-to-heaven]",
+   "severity": "minor",
+   "problem_zh": "兩筆大部分重疊：clm.pli-vism.01.11.p01.c 是《清淨道論》轉述 an7.50 同一段（clm.pli.an7.50.g 已用於前一筆），同一批評被算成兩組衝突。",
+   "suggestion_zh": "合併為一筆（an7.50／清淨道論 對 sn55.54、dn33），或在兩筆中互相註明。"
+  },
+  {
+   "where": "clusters[clu.mind.attachment.47]",
+   "severity": "minor",
+   "problem_zh": "群名為「離執不是逃避行動與人倫」，但 clm.jinsilu.13.006.b 批評的是愛身放不下，與行動、人倫無關。",
+   "suggestion_zh": "移到不顧惜身體一群或邊緣群。"
+  },
+  {
+   "where": "clusters[clu.mind.attachment.46] 與 [54]",
+   "severity": "minor",
+   "problem_zh": "同一內容分在兩群：clm.pli-att.mn139.e（不固執方言稱謂）在 46，clm.pli.mn139.p03.f（同一教說的經文）在 54。46 群名講受用與感受，實際混入稱謂、所緣辨別等。54 是 41 筆的雜類，其中 clm.pli.mn66.p01.c（佛說捨的再小也要捨）等有明確規範內容。",
+   "suggestion_zh": "方言稱謂兩筆併到同一群；54 中可歸類者分入既有群。"
+  },
+  {
+   "where": "clusters[clu.mind.attachment.44]",
+   "severity": "minor",
+   "problem_zh": "群名為依止離執的師長與正法，clm.sutrakritanga.1.05.2.b 是聞地獄苦而不殺生，與此無關。",
+   "suggestion_zh": "移到僅部分相關一群。"
+  }
+ ]
+}

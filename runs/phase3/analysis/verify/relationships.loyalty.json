@@ -1,0 +1,79 @@
+{
+ "concept": "relationships.loyalty",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "133 筆主張全部有入群，整體措辭中性，衝突沒有誤標為 logical，也未發現明顯遺漏的衝突；沒有使用 complementary。主要問題兩項：僕人比喻與實際僕役義務併為一群；「小忠不壓過公共利益」的共識掩蓋了韓非與管仲案的差異及儒家內部的反對讀法。其餘為引用支持不足、群內雜糅與 cannot_claim 缺漏等次要問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.relationships.loyalty.09]",
+   "severity": "major",
+   "problem_zh": "把兩類不同的規範併成一群。路加 12:41-48、16:1-13、19:11-21 與馬太 24:45-51、25:14-25 是以僕人為喻、對門徒或聽眾講受託之事（主張自注為比喻，不據此制定僕役或營利規則），卻與路德、提多書、聖訓中對實際僕婢的服從要求同列 core；群的標準敘述「受僱、為僕或受託者」也看不出比喻與字面身分義務的差別。",
+   "suggestion_zh": "另立「以僕人比喻說明對所受託付忠信」一群，或至少把比喻各筆改為 variant 並註明「比喻，對象是門徒／聽者」。comparison.positions[christianity] 與 agreements 也應分開說明。"
+  },
+  {
+   "where": "clusters[clu.relationships.loyalty.09]",
+   "severity": "minor",
+   "problem_zh": "clm.vidura.37.020-028.a、.d 是要求主人如何對待忠僕，行為者與本群（僕人忠於主人）相反；.a 說的是主人不對忠僕發怒，雖標 peripheral 仍混入不同規範。",
+   "suggestion_zh": "移出本群，另立「主人應體恤、信任忠僕」。"
+  },
+  {
+   "where": "comparison.agreements[2 患難中不相棄]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，但各筆內容與強度不同：便西拉講對貧困鄰人守信相伴；DN31 是朋友受五事奉侍後的回應（有相互條件）；AN7.36 是擇友標準；《禮記》41.012 是描述儒者能以死相助（捨命程度、僅限儒者）。",
+   "suggestion_zh": "改為 overlapping，並寫明相互條件、對象與是否及於捨命的差別。"
+  },
+  {
+   "where": "comparison.agreements[5 小忠不壓過公共利益]",
+   "severity": "major",
+   "problem_zh": "把韓非的「小忠」（侍者因私愛進酒反害主將；官吏為故人行私）與孔子評管仲（不必守匹夫之諒而自經，以功業為重）說成同一方向的規範，掩蓋了兩者處理的問題不同（私恩與公法／對故主殉死與事功）。同時只引 14.18.a，未提同屬儒家的程朱讀法（clm.analects.14.18.b）認為若所輔為正，後功不能抵消害義。「公共利益」也不是 10.02.c 原文的說法。",
+   "suggestion_zh": "刪除此項，或改寫為：兩者都認為某種對個人的忠信不足以作為最後標準，但對象、理由與例外不同；註明儒家一方僅是《論語》原文讀法，程朱注另有限制，並引 14.18.b。clusters[clu.12] 的說明同步註明這三種情形不同。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「妻子忠於丈夫」，但所列 claims 沒有支持它的主張（對應的是 clm.pli-att.dn31.p06.p，且出自注釋書）。",
+   "suggestion_zh": "把 clm.pli-att.dn31.p06.p 加入 claims，並註明為注釋書對妻子本分的說明。"
+  },
+  {
+   "where": "comparison.positions[theravada].claims",
+   "severity": "minor",
+   "problem_zh": "把 clm.pli.an5.229.a（對女性的概括指控）列為代表性主張；notes_zh 自己也說不宜作為忠誠規範引用。",
+   "suggestion_zh": "自代表性 claims 移除；internal_variation_zh 若保留，寫明這是經文對女性的概括說法，不是忠誠規範。"
+  },
+  {
+   "where": "clusters[clu.relationships.loyalty.03]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.an5.229.a 列 core 且無註記，但它是同一黑蛇比喻的注釋（含「Mātugāmepi eseva nayo」，亦適用於女性），經文本身的 clm.pli.an5.229.a 卻列 peripheral 並加註，處理不一致。",
+   "suggestion_zh": "為注釋那筆加註出處脈絡（黑蛇比喻、亦施於女性），fit 改 variant。"
+  },
+  {
+   "where": "comparison.agreements[1 不背叛朋友或受託之人]",
+   "severity": "minor",
+   "problem_zh": "猶太教一方引 clm.proverbs.25.14-20.f，內容是患難時不可倚靠背信的人（關於信賴誰），不是禁止背叛；聖訓 086.d 談背棄託付而非朋友，合併敘述未點出對象差別。",
+   "suggestion_zh": "猶太教改引 clm.malachi.02.10-12.a；cluster 03 中 25.14-20.f 改 peripheral 或移到 cluster 07。"
+  },
+  {
+   "where": "conflicts[conf.relationships.loyalty.choose-friends-vs-keep-old]",
+   "severity": "minor",
+   "problem_zh": "衝突理由薄弱：朱注講擇友／求學的取友標準，18.10 是周公對魯公談任用故舊（Legge 譯為不免除官職），對象與事項都不同，且沒有主張說要與舊友斷交。evidence side a 引的是游氏「以勝己者輔之」，不足以顯示「禁止」這一讀法。",
+   "suggestion_zh": "type 改 no_conflict（alternative: contextual）；evidence 改引朱注「無、毋通，禁止辭也」。"
+  },
+  {
+   "where": "clusters[clu.relationships.loyalty.13]",
+   "severity": "minor",
+   "problem_zh": "clm.daodejing.23.g 的註寫「原文是說在上者誠信不足」，但主張紀錄明言「下」的身分未明、沒有補作臣民，且立場依王弼注讀法。",
+   "suggestion_zh": "改為「（依王弼注讀法）誠信不足於下則招致不信，對象身分原文未明」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少重要限制：許多主張是比喻（福音書）、敘事中人物的言行（約瑟、路得、約拿單）、人物指控（約伯）或對理想人物的描述（《禮記》儒行），不是普遍命令。",
+   "suggestion_zh": "增列「不能把比喻、敘事與人物言論直接當作該傳統對所有人的要求」。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "未呈現背師的譴責（clm.mencius.3A.04.p04.a，cluster 11 的核心之一），儒家在「對師門不背離」上的立場因此在比較中消失。",
+   "suggestion_zh": "position_zh 與 claims 補上不背師一項。"
+  }
+ ]
+}

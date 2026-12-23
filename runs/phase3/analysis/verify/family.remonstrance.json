@@ -1,0 +1,79 @@
+{
+ "concept": "family.remonstrance",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體忠於主張，引用的 id 與立場大致正確，未見把不同對象的衝突錯標為 logical。主要問題三項：上座部「語料只收一筆」的說法只對本概念標記成立；《孟子》4A.18 的父教子語境未交代；《弟子規》「號泣隨」的順從讀法被漏掉，且衝突紀錄未註明依賴特定讀法。其餘為衝突類型、分群併合、代表主張與 cannot_claim 的小修。",
+ "issues": [
+  {
+   "where": "comparison.cannot_claim / comparison.positions[theravada].internal_variation_zh / comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "寫「語料只收一筆相關主張」「本語料只收一筆」「上座部只收一筆」。其實只是 family.remonstrance 標記下只有一筆；語料另有子女引導、勸勉父母的上座部注釋材料未標此概念，例如 clm.pli-att.snp2.4.p08.k（使父母生淨信、勸其持戒為最上的奉養）、clm.pli-att.dhp.01.02.p02.c 至 .k（天子勸父親皈依、離殺生、不飲酒等，屬敘事人物言語）。",
+   "suggestion_zh": "改為「本概念標記下只收一筆」，並註明另有注釋與故事層的相關主張（列出上述 id，標明其層次），或將合適者補標概念。"
+  },
+  {
+   "where": "comparison.positions[confucianism] / conflicts[conf.family.remonstrance.zeshan-vs-zhengzi]",
+   "severity": "major",
+   "problem_zh": "《孟子》4A.18「父子之間不責善」的語境是公孫丑問「君子之不教子，何也」，主要談父親教子與父子相互責求；分析通篇把它當作子女勸父母的限制（衝突問題寫「子女到底能不能……指正父親」），沒有交代這個語境。該主張的對象是父子雙方（parents,children），也不涉及母親。",
+   "suggestion_zh": "在立場與衝突的說明中寫明原文語境是父親不親自教子、責善指父子之間（雙向），把「用於子女勸父」標為其中一層意思；問題改為「父子之間能否以善相督責，與子對父的爭是否同一件事」。"
+  },
+  {
+   "where": "conflicts[conf.family.remonstrance.wait-vs-press] / clusters[clu.family.remonstrance.04] / comparison.positions[confucianism]",
+   "severity": "major",
+   "problem_zh": "《弟子規》的兩處異讀沒有處理完整。「號泣隨」另有讀法二 clm.dizigui.1.06.d（哭著順從父母的決定），分析完全未提，卻把 1.06.c 列為群 04 核心，並在衝突的 resolution 中當作「接著也要求號泣相隨」的確定依據。「悅復諫」的讀法二（1.06.g，自己和顏悅色再勸）下，「等父母和悅」與「寧孰諫」的張力即不成立，衝突紀錄未說明。《曲禮》clm.liji.02.027.a 的「隨之」讀法不一也未註。",
+   "suggestion_zh": "群 04 為 1.06.c 加 note 指出另有順從讀法（1.06.d）；衝突紀錄註明只在 1.06.b 讀法下成立（可把 alternative_types 加 interpretive），resolution 引 1.06.c 時標為讀法之一；internal_variation_zh 補上此分歧。"
+  },
+  {
+   "where": "conflicts[conf.family.remonstrance.zeshan-vs-zhengzi].type",
+   "severity": "minor",
+   "problem_zh": "標為 contextual，但 4A.18.a 本身沒有條件限定；區分「責善」與「不義則爭」全靠朱注引王氏（4A.18.c），description 自己也說若責善包含爭則兩者相抵。這是讀法決定的衝突。",
+   "suggestion_zh": "type 改為 interpretive（alternative_types 放 contextual、intra_tradition），status 考慮 contested。"
+  },
+  {
+   "where": "comparison.positions[confucianism].claims",
+   "severity": "minor",
+   "problem_zh": "position_zh 與 scope 提到「承順為主」和《近思錄》談母親，代表主張清單卻沒有任何 clm.jinsilu；理由中的「保全父子之恩」主要依據的 clm.mencius.4B.30.g 也未列入。",
+   "suggestion_zh": "加入 clm.jinsilu.06.003.a、clm.jinsilu.06.003.b、clm.mencius.4B.30.g（可移出重複性較高者以維持約 12 筆）。"
+  },
+  {
+   "where": "clusters[clu.family.remonstrance.05]",
+   "severity": "minor",
+   "problem_zh": "把兩種不同規範併在一群：《孟子》的父子不相責善（雙向、限制督責），與《近思錄》及葉采注的事親承順、對母柔巽（單向、子對親，仍要求使事合理／合義）。標籤「父子之間不以善相責、事親以承順為主」又用「父子」涵蓋了以母親為對象的主張。",
+   "suggestion_zh": "拆成兩群，或在 note_zh 與成員 note 中寫明兩者的對象和要求不同。"
+  },
+  {
+   "where": "clusters[clu.family.remonstrance.04]",
+   "severity": "minor",
+   "problem_zh": "群標籤是「號泣相隨而不離去」，但 analects.04.18.e（寧熟諫，以免父母得罪鄉里）列為 core，其來源文句 liji.12.014.a 反而列 variant；「堅持再勸」與「號泣跟隨」是兩個不同的要求。",
+   "suggestion_zh": "標籤改為「仍不聽時懇切堅持（熟諫或號泣相隨）」，12.014.a 改 core 或兩者一致處理。"
+  },
+  {
+   "where": "clusters[clu.family.remonstrance.06] / [clu.family.remonstrance.03] 成員",
+   "severity": "minor",
+   "problem_zh": "有直接相關但未納入、也未提及的主張：clm.liji.24.036.p01.b（先意承志、諭親於道，與 4A.28.d 幾乎同一要求，且兼含承順）、clm.liji.12.014.b（杖打流血不敢疾怨，仍起敬起孝）、clm.analects.04.18.b／.c（又敬不違、勞而不怨，是 04.18 本文而非朱注）。這些未標 family.remonstrance。",
+   "suggestion_zh": "在 notes_zh 提及或建議補標；至少 conf…bu-ni-vs-zheng 應引 analects.04.18.b（不違何指原文未說），並交代 04.18.d 的朱注讀法（不放棄勸諫）。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "陳述為「使父母趨向所認定的善，而不只是供養」，但儒家所引 clm.dizigui.1.06.a 只說有過要諫，clm.mencius.4A.28.d 是朱注比較「得親」與「順親」，都沒有把它與供養對舉。",
+   "suggestion_zh": "刪去「而不只是供養」中對儒家的歸屬，或改引有對舉供養的儒家主張（如 clm.liji.24.036.p02.g 與 p01.b 一併說明，並註明其未標本概念）。"
+  },
+  {
+   "where": "conflicts[conf.family.remonstrance.chengshun-vs-zheng].for_person_zh",
+   "severity": "minor",
+   "problem_zh": "resolution 說本組主張沒有明說是否容許力爭，for_person 卻說「若不成，兩邊給的優先次序不同」，超出證據。另兩邊對象不同（《近思錄》事母，《孝經》子對父且限不義），宜列為主要類型之考量。",
+   "suggestion_zh": "改為「若不成，《孝經》要求爭父之不義；《近思錄》該段未說明下一步」；考慮以 contextual 為主類型。"
+  },
+  {
+   "where": "conflicts[conf.family.remonstrance.wuyan-vs-zheng].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "只採鄭玄讀法。同一主張的證據含 Legge 譯文「not openly or strongly remonstrate」，此讀法下「無犯」排除強諫，與「不可不爭」仍可能有張力。",
+   "suggestion_zh": "在 conditions／resolution 補上 Legge 的讀法，說明 no_conflict 是依鄭注。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少關於文本層次的提醒：本概念多筆是注釋讀法（朱熹 04.18.d/e、4A.18.c、4A.28.d；鄭玄 02.027.b、03.002.d；葉采 06.003.b），不能當作經文本身的要求；也不能把《孟子》不責善說成禁止一切勸諫（目前只在群 05 note 提到）。",
+   "suggestion_zh": "補兩條 cannot_claim。"
+  }
+ ]
+}

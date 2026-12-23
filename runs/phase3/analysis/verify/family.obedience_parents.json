@@ -1,0 +1,97 @@
+{
+ "concept": "family.obedience_parents",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分析大致依主張寫成，122 筆主張全部已分群，立場敘述沒有發現重大虛構。主要問題有三：兩個衝突的阿奎那引文與其立場方向相反；跨傳統的順從界限衝突缺漏；第 07 群把締婚與出妻併為一群。其餘為一致性類型、引文選擇、分群與出處標註的小問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.family.obedience_parents.christian-marriage-consent; conf.family.obedience_parents.virginity-consent-buddhist-aquinas].evidence",
+   "severity": "major",
+   "problem_zh": "兩個衝突中阿奎那一方（side b）的引文都是「a subject is bound to obey his superior within the sphere of his authority;」，內容是「在權限內須服從」，與該方主張的「結婚、守貞不必服從父母」方向相反，無法支持衝突。resolution_zh 雖提到要看例外欄，證據本身仍未更換。",
+   "suggestion_zh": "改用 clm.aquinas-st.2-2.q104.a05.a 例外欄的逐字引文：「servants are not bound to obey their masters, nor children their parents, in the question of contracting marriage or of remaining in the state of virginity or the like.」，並刪去 resolution_zh 中的權宜說明。"
+  },
+  {
+   "where": "comparison.conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "摘要稱主要分歧在順從的界限，但衝突清單沒有任何跨傳統的界限衝突：斯多葛「事事讓步、忍受打罵」（clm.enchiridion.30.b）、歌羅西書「凡事聽從」（clm.colossians.03.20-25.a）與《荀子》「從義不從父」及三種不從命（clm.xunzi.29.01.a/b）、《孝經》（clm.xiaojing.15.b）只在 differences 提到一部分，或完全未對照。",
+   "suggestion_zh": "新增至少一筆跨傳統衝突（型別 interpretive 或 logical，並說明對象與條件）。要註明《手冊》的「讓步」未說是否包括參與不義之事，歌羅西書本段未自述例外，因此宜標 contested。"
+  },
+  {
+   "where": "clusters[clu.family.obedience_parents.07]",
+   "severity": "major",
+   "problem_zh": "一群併了兩種不同的規範：締婚須告知或尊重父母意願，以及父母不喜或要求時須離棄妻子（clm.liji.12.015.c、clm.riyad.040.p03.n）。norm_zh「締婚須告知父母…；父母不喜的妻子應遣出」讓讀者以為同群的《特倫多教理》《孟子》《多俾亞傳》也有出妻要求。",
+   "suggestion_zh": "拆成「締婚依父母之意」與「依父母之意離棄妻子」兩群；後者的《禮記》與伊本・歐麥爾個案可另記為一項有限的相近處，並註明聖訓為個案命令。"
+  },
+  {
+   "where": "clusters[clu.family.obedience_parents.05]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.12.013.b、c、d（飲食先嘗、衣服先穿、代事暫讓）的對象是子與媳，卻只放在「婦女與媳婦依身分從屬聽命」群，兒子的同一義務被歸到性別從屬之下。這群還併了婦女終身從屬（Manu、《禮記》）與媳婦日常請示兩類規範。",
+   "suggestion_zh": "把 12.013.b–d 移到子女順從或承順群（註明子婦同受）；婦女終身從屬與媳婦侍舅姑可考慮分列。"
+  },
+  {
+   "where": "clusters[clu.family.obedience_parents.08]",
+   "severity": "minor",
+   "problem_zh": "標籤與 norm_zh 是「出家剃度或授戒須得同意」，但 clm.youposai.14.p01.g 是在家優婆塞戒，要求欲受戒者先稟告（且另須妻子、僮僕、國主聽許），不是出家，也不是授戒者的禁令。",
+   "suggestion_zh": "標籤改為「受戒（出家或在家戒）前須得親屬同意」，norm_zh 同步修改；或將此條只留在第 04 群。"
+  },
+  {
+   "where": "conflicts[conf.family.obedience_parents.ru-unconditional-vs-yi]",
+   "severity": "minor",
+   "problem_zh": "「順」的一方只用葉采注引朱熹的類比句（claim 的 known_issues 說明它是事天順命的前提、未談諫諍），沒有納入正面處理同一情境的原文主張，如《禮記》「父母有過，諫而不逆」（clm.liji.24.036.p04.e）或《近思錄》以承順為主諸條。",
+   "suggestion_zh": "在 claims 與證據中補上 clm.liji.24.036.p04.e 或 clm.jinsilu.06.019.b，並說明「諫而不逆」與「不義則爭」是否相容取決於「逆」「爭」的讀法。"
+  },
+  {
+   "where": "conflicts[conf.family.obedience_parents.christian-all-things-vs-god].evidence",
+   "severity": "minor",
+   "problem_zh": "clm.trent-cat.3.04.p02.f 的引文「Parents, no doubt, are to be highly loved and respected;」只說應敬愛父母，看不出神的命令優先。",
+   "suggestion_zh": "改用該主張例外欄的引文「Should, however, the injunctions of parents be at any time opposed to the Commandments of God,」及其後「children are, of course, to prefer the will of God to the desires of their parents,」。"
+  },
+  {
+   "where": "conflicts[conf.family.obedience_parents.virginity-consent-buddhist-aquinas].alternative_types",
+   "severity": "minor",
+   "problem_zh": "列出 logical 為候選型別，但佛教條文約束授戒者（比丘、比丘尼），阿奎那論的是子女的服從義務，對象與制度不同，resolution_zh 自己也這樣寫。",
+   "suggestion_zh": "刪去 logical，或改列 interpretive。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引 clm.liji.12.013.a 與 clm.pli.sn1.14.c 沒有記錄理由；規範也不相同（歌羅西書是凡事聽從，《箴言》是聽受訓誨，相應部偈是把聽從的兒子評為最勝）。",
+   "suggestion_zh": "kind 改為 overlapping，並寫明強度與範圍的差異。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，但《古蘭經》兩條的界限限於父母逼迫以物配主，且同段要求今世仍以善相伴；《特倫多教理》的界限是凡與天主誡命相反的命令，範圍較廣；金口若望說的是不虔敬。",
+   "suggestion_zh": "kind 改為 overlapping，statement_zh 寫出界限寬窄不同。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 的「父母的痛苦（羅睺羅事）、使未信者生信」分別出自 clm.pli-att.dhp.01.09.p01.b 與 clm.pli.vin.bi.pc80.origin.a，兩條都不在本立場的 claims；所列的 kd01.54.b、mn82 並未記錄理由。position_zh 也未提臨終父訓（已引 kd10.02）。",
+   "suggestion_zh": "補入上述兩條主張 id；position_zh 加上「不違父親臨終囑咐（長生王子敘事）」。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 的「使父母不擔憂」出自 clm.analects.04.19.d（朱注），該條不在本立場的 claims，且屬注釋理由。",
+   "suggestion_zh": "補入該 id 並註明為朱注。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position_zh 沒有寫出語料中方向相反的一條（clm.riyad.040.p03.n：依父意離婚的個案），只放在 internal_variation。reasons_zh 的「沒有知識根據」「終須歸向真主」在兩條《古蘭經》主張中未記為理由欄（前者是條件的一部分）。",
+   "suggestion_zh": "position_zh 補一句該個案並註明非通則；reasons_zh 註明取自經文語句。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]; comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "大乘「善受教誨與身相果報相連」出自佛陀轉述的「或復有人次第說言」，未註明是轉述他說。印度教 consequences_zh 的「順從的兒子列為人生幸福」不是順從帶給行為者的宣稱後果。",
+   "suggestion_zh": "前者註明為轉述之說；後者移到 position_zh，consequences_zh 寫「所引主張未述」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項容易誤推的限制：聖訓中的離婚命令與《法句經注》離婆多不必徵詢都是個案；許多主張只以兒子為對象。",
+   "suggestion_zh": "新增「不能由伊本・歐麥爾或離婆多個案推出一般規則」「不能把只對兒子說的條文當作同樣適用於女兒（語料未明言者）」。"
+  }
+ ]
+}

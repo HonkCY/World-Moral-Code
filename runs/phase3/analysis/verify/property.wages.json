@@ -1,0 +1,73 @@
+{
+ "concept": "property.wages",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "多數立場與引文和主張相符。主要問題有四處：一項同意用「不可虐待僕役」支持「供給生計」；一項「規範相同、理由不同」的四筆主張其實都沒有理由；傳授受酬的衝突與 cannot_claim 漏掉語料中其他「不索報酬、不為利養」的主張；分群 05 混入方向相反或性質不同的成員。另有數處次要問題。",
+ "issues": [
+  {
+   "where": "comparison.agreements[2]（主人或僱主應供給僕役、受僱者生計）",
+   "severity": "major",
+   "problem_zh": "引用 clm.sirach.07.15-26.f 支持「供給生計」，但該主張只說不可虐待忠實的僕人與受僱者，沒有要求供給食物或薪資。christianity 列入此項同意，目前僅靠這一筆。分群 04 也把它列為供給生計的成員。",
+   "suggestion_zh": "從此項移除 christianity 與該主張（改為只列上座部、印度教），或另寫「善待僕役」一項；分群 04 中移除該筆或改標 peripheral 並註明未提供給。"
+  },
+  {
+   "where": "comparison.agreements[3]（俸給按職位、工作或功績訂定）",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但所引四筆（clm.liji.06.047.m、clm.mozi.08.05.c、clm.manu.07.125-132.a、clm.pli-att.dn5.p01.d）都沒有收錄理由，「理由不同」沒有依據。",
+   "suggestion_zh": "改為 same_norm；若要保留理由差異，需改引有理由的主張並寫出各自理由。"
+  },
+  {
+   "where": "conflicts[conf.property.wages.paid-teaching] 與 comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "語料中有直接相關、但未標 property.wages 的主張沒有被提及：clm.matthew.10.05-15.c（無償得來也要無償給予，與同段 d 的「工人配得食物」並列）、clm.quran.026.r06.d 等與 clm.quran.006.r10.d、011.r03.f（使者聲明傳達使命不索報酬）、clm.pli-att.an5.159.d、clm.pli-att.an3.63.p02.d（說法不應為利養）。現在的寫法像是只有印度教對傳授受酬有所限制，基督宗教一方只有支持供養的主張。",
+   "suggestion_zh": "cannot_claim 加上「不能說只有印度教限制以傳授換取報酬」「不能說基督宗教所收主張只主張供養教導者」；衝突的 resolution 或 notes_zh 列出這些主張，註明對象與行為不同（使者聲明、差遣指示、說法動機），不必視為同一規範。"
+  },
+  {
+   "where": "clusters[clu.property.wages.05]",
+   "severity": "major",
+   "problem_zh": "成員混入不同規範。clm.manu.10.121-131.c 是婆羅門供給事奉他的首陀羅，方向與本群相反（分群自己的註記也寫「方向相反」），已在群 04。clm.pli-att.sn42.10.c 是在家施主付工錢給修住處的木匠，不是供養教導者或神職。",
+   "suggestion_zh": "兩筆移出本群；manu.10.121-131.c 只留在群 04，sn42.10.c 改歸群 03。"
+  },
+  {
+   "where": "comparison.cannot_claim[3]",
+   "severity": "minor",
+   "problem_zh": "只說明儒家、墨家未收直接處理欠薪的主張。上座部所收主張同樣沒有處理欠薪或支付期限；印度教所收主要是未完工、怠工的給付條件，也沒有一般性的欠薪禁令。",
+   "suggestion_zh": "補上「上座部、印度教所收主張未直接禁止欠薪，不等於贊成欠薪」。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "寫「較明顯的對立是能否以薪酬傳授經典」，但同一組衝突標為 contextual 且 contested，並說明一邊禁止受薪傳授、另一邊是供養任職長老。",
+   "suggestion_zh": "改為「看似最相左的是……，是否真正衝突取決於供養是否等同薪酬」。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「善於教導的長老應受供養」，主張原文是「善於帶領的長老，尤其勞苦於話語和教導者」。也沒有提到阿奎那許可收取適度服務費（stances 有 permit），internal_variation_zh「阿奎那分交換正義與可收適度費用」語意不清。",
+   "suggestion_zh": "改為「善於帶領（尤其勞苦於教導）的長老」；補「服務者可收適度費用」；內部差異改寫成可讀的句子。"
+  },
+  {
+   "where": "conflicts[conf.property.wages.pay-deadline]",
+   "severity": "minor",
+   "problem_zh": "只列猶太教；clm.tobit.04.13-21.d（基督宗教系統所收，立即支付、不可過夜）與期限問題直接相關卻未提。clm.sefer-hamitzvot.neg238.a 記錄的夜工期限文本差異（「整夜及整日」與「整日」）也未提。",
+   "suggestion_zh": "在 description 或 resolution 補充這兩點。"
+  },
+  {
+   "where": "conflicts[conf.property.wages.worker-eating]",
+   "severity": "minor",
+   "problem_zh": "resolution 說兩條合讀即是限定取食時點；但 clm.sefer-hamitzvot.neg267.a 的 known_issues 指出本段沒有解釋「作業完成階段」所指，也不宜解為工作結束後才可取食。",
+   "suggestion_zh": "resolution 加上「完成階段的界線在本段未說明」。"
+  },
+  {
+   "where": "conflicts[conf.property.wages.nuns-hired-help]",
+   "severity": "minor",
+   "problem_zh": "比丘尼戒與在家主人對待僕役的教導對象完全不同，《善生經》該條也沒有要求人去僱工，只是規定主人如何對待。列為衝突（contextual）容易讓讀者以為兩者相左。",
+   "suggestion_zh": "改為 no_conflict，或只保留在 differences 的 population 項。"
+  },
+  {
+   "where": "clusters[clu.property.wages.11]",
+   "severity": "minor",
+   "problem_zh": "把「強索過高費用」與「怠職或未盡勞務而領全薪」兩種不同行為併在一群。",
+   "suggestion_zh": "分成兩群，或在 note_zh 明說兩者是不同的規範。"
+  }
+ ]
+}

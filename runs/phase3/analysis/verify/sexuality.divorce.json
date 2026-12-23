@@ -1,0 +1,79 @@
+{
+ "concept": "sexuality.divorce",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "79 筆主張全部有分群，立場摘述大致與主張相符。主要問題：許可與禁止的對立被判為 logical 並稱無法同時遵守；漏掉古蘭經中妻子贖身離去的例外；以以斯得拉一書把基督教列入「要求遣離外族配偶」的同意而未提哥林多前書的反向指示；缺少離婚後再婚的跨傳統衝突。",
+ "issues": [
+  {
+   "where": "conflicts[conf.sexuality.divorce.indissoluble-vs-permitted]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，for_person_zh 並說同時接受兩者的人「無法同時照做」。但古蘭經兩條是容許（permit），不是要求離婚；接受兩者的人只要不離婚就都不違反。這與 remarry-former-wife 的 for_person_zh（不復合則兩邊都不違反）判法相反。另外 clm.quran.002.r31.a 只限「尚未親近、未定聘財」，不能代表「一般已婚者」。",
+   "suggestion_zh": "改寫為「一方說某行為可行、一方說不可行；不行使許可即可同時遵守，分歧在該行為是否容許」，型別改 contextual 或 interpretive（或註明是許可與禁止的對立），證據改用一般離婚的 clm.quran.002.r29.a。"
+  },
+  {
+   "where": "comparison.positions[islam] | clusters[clu.sexuality.divorce.08] | comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉妻方以財物贖身離去的規定：clm.quran.002.r29.b 的例外明載，雙方恐不能守真主界限時，婦女以財物贖身離去，二人無罪。分析只寫離婚由丈夫提出（clu08 norm_zh「多由丈夫提出」、islam scope「主要對丈夫」），讀者會以為所收語料中妻子沒有任何途徑。",
+   "suggestion_zh": "在 islam position、clu08 與 differences（exceptions 或 population）寫出此例外，引 clm.quran.002.r29.b。"
+  },
+  {
+   "where": "comparison.agreements[2]（要求解除與外人的婚姻）",
+   "severity": "major",
+   "problem_zh": "把 christianity 列為同意方的唯一依據是 clm.1-esdras.09.01-13.e，與以斯拉記是同一事件的另一文本（notes_zh 自己也說不應當作獨立佐證）；同時基督教的 clm.1-corinthians.07.12-16.a 要求不離棄願同住的不信配偶，這條同意沒有提到。以斯得拉一書也不是所有基督教群體都收為正典。",
+   "suggestion_zh": "移除 christianity，或在 statement_zh 註明依據僅為以斯拉記的平行文本、並非獨立佐證，且哥林多前書方向相反、各教會正典地位不同。position[christianity] 與 cannot_claim 也應同樣註明。"
+  },
+  {
+   "where": "conflicts（缺漏：離婚者再婚，跨傳統）",
+   "severity": "major",
+   "problem_zh": "summary 與 differences 把離後再婚列為重大分歧，但沒有對應的跨傳統衝突紀錄：clm.luke.16.14-18.b（娶被休者為通姦）、clm.mark.10.10-12.b 對 clm.quran.002.r30.a（不得阻礙復婚）、clm.quran.002.r29.d（須另嫁他人後方可與前夫復合）。相關的 clm.matthew.05.31-32.b、clm.matthew.19.03-09.c、clm.chrys-mt.h017.p07.b、clm.1-corinthians.07.08-11.d（離開後應保持未婚或和好）標在其他概念，分析沒有提及。",
+   "suggestion_zh": "新增一筆離婚後再婚的衝突（寫明適用群體不同、許可與禁止的關係），並在 notes_zh 列出上述未標本概念的主張。"
+  },
+  {
+   "where": "comparison.positions[christianity] | notes_zh | cannot_claim",
+   "severity": "minor",
+   "problem_zh": "語料中另有方向不同的德訓篇條文未提及：clm.sirach.25.16-26.f「若她不依你的指揮行動，就把她從你的肉身割開」（只標 family.spouses），與本概念引用的 clm.sirach.07.15-26.o 並看才完整；此句是否指離婚屬解讀。",
+   "suggestion_zh": "在 notes_zh 或 internal_variation_zh 註明此條未標本概念、可讀作容許休妻，避免讀者以為德訓篇只有勸留。"
+  },
+  {
+   "where": "conflicts（缺漏：父命離妻對基督教）",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.040.p03.n（先知命伊本・歐麥爾依父意離婚）與 clm.mark.10.01-09.a / clm.matthew.19.03-09.a（人不可拆開）的張力和 parents-vs-union 同型，但只記了《禮記》對基督教。",
+   "suggestion_zh": "併入 parents-vs-union（systems 加 islam）或另立一筆，註明聖訓是個案命令、未立通則。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.divorce.parents-vs-union]",
+   "severity": "minor",
+   "problem_zh": "描述與證據用 clm.matthew.19.03-09.b（休妻「並另娶」為姦淫），它不直接禁止只遣出而不再娶；與《禮記》「出」直接相對的主張沒有列入 claims。",
+   "suggestion_zh": "claims 與 evidence 改用 clm.matthew.19.03-09.a 或 clm.mark.10.01-09.a，19.09.b 作旁證。"
+  },
+  {
+   "where": "comparison.agreements[1]（父母之意）",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.040.p03.n 的已知限制是個案命令、未給父親厭惡的原因、未制定子女通則；《禮記》則是一般規則。同意敘述沒有寫出這個差別。",
+   "suggestion_zh": "statement_zh 補上「《禮記》作一般規則，聖訓僅為一個個案」。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.divorce.remarry-former-wife]",
+   "severity": "minor",
+   "problem_zh": "型別 logical，但一方是容許、一方是禁止，for_person_zh 自己也說不復合即可兩不違反。另有直接標示同一禁令的 clm.sefer-hamitzvot.neg356.a（不得重娶已改嫁前妻，標 sexuality.marriage）未提及。古蘭經一條的前提是第三次離婚，申命記還包括後夫死亡的情形。",
+   "suggestion_zh": "與 indissoluble 一筆用同一判型準則；conditions_zh 寫明兩邊前提差異，description 或 notes 補 neg356.a。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.divorce.foreign-wives-vs-keep]",
+   "severity": "minor",
+   "problem_zh": "問題是外族或不信配偶，卻沒有猶太教（以斯拉記），只以平行文本以斯得拉一書代表並算作 christianity；resolution_zh 也沒提哥林多前書 7:15「不信者要離去就由他離去」。",
+   "suggestion_zh": "systems 加 judaism、claims 加 clm.ezra.10.10-14.c，並寫出 7:15 的例外。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「分居者仍受繫絆」是規範內容，不是宣稱後果；clm.trent-cat.2.matrimony.p08.a 實際載明的後果（少爭執不和、分居者較易經調解復合）沒寫。",
+   "suggestion_zh": "依主張改寫 consequences_zh。"
+  },
+  {
+   "where": "clusters[clu.sexuality.divorce.08]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.004.r19.e 是描述分離後真主使雙方充足的條件句，permit 是推讀（該主張 known_issues 已註明）；分群與衝突都把它當明文許可。",
+   "suggestion_zh": "fit 改 variant 並加註「由條件句推讀」，衝突證據改用明文離婚條文。"
+  }
+ ]
+}

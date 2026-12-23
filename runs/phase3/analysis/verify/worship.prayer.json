@@ -1,0 +1,85 @@
+{
+ "concept": "worship.prayer",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場敘述大致與主張相符，未見不存在的成員 id 或漏分群的主張。主要問題：聖人呼求衝突用了間接證據而漏掉西敏的明文禁令；「奉基督之名」衝突把對方未談當成衝突；咒詛與敬奉諸神兩組標 logical 不合條件；分群有數筆明顯放錯。抽查範圍：小傳統的清單全讀，猶太清單大部分讀過，伊斯蘭與基督宗教以分群標題清單與衝突相關主張抽讀（未逐筆讀全文）。共 6 項 major、7 項 minor。",
+ "issues": [
+  {
+   "where": "conflicts[conf.worship.prayer.saints-invocation] | comparison.positions[christianity] | comparison.differences",
+   "severity": "major",
+   "problem_zh": "這組衝突以 clm.westminster-sc.Q051.a（不以未設立的方式敬拜，未提聖人）作對方證據，因而標為 interpretive。但語料中 clm.westminster-lc.Q105.ad 明文禁止向聖徒、天使或任何受造物祈禱，clm.westminster-lc.Q179.a 要求只向神禱告；與特利騰要理勸人呼求聖人、天使（trent-cat.3.01.p03.d、p04.a）是對同一行為的正面與反面要求。基督宗教立場段也沒有寫出西敏這項禁令。",
+   "suggestion_zh": "證據改用 Q105.ad、Q179.a，類型改為 intra_tradition（alternative 可列 logical），並在基督宗教 position_zh／internal_variation_zh 寫明西敏禁止向聖徒與天使祈禱；「向誰祈求」的差異也補引這兩筆（目前說「新教文本限於獨一神」卻沒有引任何新教主張）。"
+  },
+  {
+   "where": "conflicts[conf.worship.prayer.mediator-name]",
+   "severity": "major",
+   "problem_zh": "衝突不成立於所引主張：西敏要求奉基督之名，所引伊斯蘭主張（riyad.005.p01.l、riyad.250.p01.a）只要求向真主祈求，沒有任何一筆禁止或排除提基督之名。description 自己也寫「未設此中保」，conditions 卻推出「兩者不能同時照行」，等於把沒有談到當成衝突。",
+   "suggestion_zh": "改為 no_conflict（或刪除）；若要保留 interpretive，須明說是哪一種讀法（把奉他者之名視為 quran.072.r01.i 的並禱），並引出支持該讀法的主張；語料沒有就寫明沒有。"
+  },
+  {
+   "where": "conflicts[conf.worship.prayer.imprecation]",
+   "severity": "major",
+   "problem_zh": "類型標 logical，但三方的對象與情境不同：金口若望講的是針對自己私敵的祈禱；詩篇 104 是泛稱的罪人（conditions 自己也承認未必是私敵）；廣林奧義書是特定禮敬禱式內的用法。不符合「相同條件下一方要求正是另一方禁止」。另外漏了伊斯蘭的 clm.quran.003.r06.e（邀對方同祈真主咒詛說謊者），這筆直接涉及能否在祈求中求降禍於對方。",
+   "suggestion_zh": "類型改為 interpretive（alternative: contextual；可保留 logical 為次要讀法）；把 quran.003.r06.e 納入，並註明其條件（爭辯爾撒之事、雙方同祈、咒詛說謊者）與 riyad.252.b（勿詛咒自身子女財物）的範圍差別。"
+  },
+  {
+   "where": "conflicts[conf.worship.prayer.worship-of-gods]",
+   "severity": "major",
+   "problem_zh": "標 logical，但《摩奴法典》與《古蘭經》的受話者、前提不同（resolution 也寫「對象與前提不同，各傳統內部一貫」），與指南對 logical 的要求不一致；同檔的 monastic-bowing 對類似情形標 contextual。此外只列伊斯蘭為對方，語料中猶太與基督宗教的唯獨敬拜主張（如 exodus.23.20-33.b、westminster-lc.Q179.a、Q105.ad）是同一組張力，卻沒列入。",
+   "suggestion_zh": "改為 contextual（alternative: logical，僅限同一人同時接受兩套規範時）；systems 與 claims 補上猶太與基督宗教的禁令，或在說明中指向 worship.idolatry 的對應衝突。"
+  },
+  {
+   "where": "clusters[clu.worship.prayer.32]",
+   "severity": "major",
+   "problem_zh": "「專誠由心，不流於形式」群收入與此無關的印度教主張：apastamba.1.04.15-29.c（有師主張只在晚間禮火，且標為 core）、apastamba.1.31.13-23.h（不由小徑入村、入村須誦頌）、apastamba.2.06.01-10.e（自稱良善後念祝語再教導）。三筆都沒有要求專心或由衷。",
+   "suggestion_zh": "把三筆移出：晚間禮火歸入定時禮拜群（02），另兩筆歸入印度教儀式誦念群（26）。"
+  },
+  {
+   "where": "clusters[clu.worship.prayer.69]",
+   "severity": "major",
+   "problem_zh": "「為病人與臨終者祈禱」（positive）把 riyad.003.p03.h 與 riyad.067.a 當 core 成員；兩筆要求的是不可盼死、求死（只可用交託式祈詞），不是為病人或臨終者祈禱。",
+   "suggestion_zh": "另立「不可因困苦求死」的 negative 群，或併入合宜祈求群（33），並註明與 riyad.004.m 求殉道的條件差別。"
+  },
+  {
+   "where": "clusters[clu.worship.prayer.42] / clusters[clu.worship.prayer.80]",
+   "severity": "minor",
+   "problem_zh": "quran.003.r06.e（雙方同祈真主咒詛說謊者）放在「向神求助與祈求生活所需」為 core，使讀者看不出它是求降禍的祈求。",
+   "suggestion_zh": "移到容許祈願惡人受禍的群（80），標 variant 並註明條件。"
+  },
+  {
+   "where": "clusters[clu.worship.prayer.04] / clusters[clu.worship.prayer.27]",
+   "severity": "minor",
+   "problem_zh": "04「示瑪與禱告」群收入阿奎那司鐸舉行彌撒（aquinas-st.2-2.q079.a03.c）；27「官方按月令祈穀祭祀」收入招魂禱五祀（liji.04.013.p01.h）與撒迦利亞勸人求春雨（zechariah.10.01-02.a，非官方祭祀）。",
+   "suggestion_zh": "彌撒移到 86，招魂只留在 71，撒迦利亞只留在 42 或在群標籤放寬為「祈雨祈穀」。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "標 same_norm_different_reasons，但所列規範並不相同：向神認罪求赦、念誦與火供除罪（摩奴）、佛菩薩像前誦戒禮拜至見好相（梵網經）是不同的做法，也沒有寫出各自的理由。",
+   "suggestion_zh": "改為 overlapping，並在 statement_zh 分開說明認罪求赦與持誦／儀式除罪。"
+  },
+  {
+   "where": "comparison.agreements[1] / comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "「專心」一項引 quran.098.r01.a，該筆講的是專誠把宗教歸於真主（排他性），不是祈禱時專注；猶太的 avot.2.13.b 直接相關卻沒列。「行為不能由祈求代替」一項引 xunzi.17.13.a，該筆講雩祭無求得之效，不是行為與祈求須相稱。",
+   "suggestion_zh": "伊斯蘭改引較直接的專心主張或移除；補 avot.2.13.b 與猶太；荀子改引 xunzi.30.02.c。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh「讀本部分主張少述後果」語句不通。",
+   "suggestion_zh": "改為「所收主張少述後果」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只列耆那、墨家、斯多亞樣本極少，漏了漢傳大乘（僅 2 筆，皆《梵網經》）；上座部僅 6 筆也宜註明。另缺一項：不能由古蘭經的代求禁令推出伊斯蘭一概不為非穆斯林祈求。",
+   "suggestion_zh": "補上這幾項。"
+  },
+  {
+   "where": "clusters[clu.worship.prayer.95]",
+   "severity": "minor",
+   "problem_zh": "label_zh 寫「佛教對祭祀呼神的重解」，成員只有上座部（巴利及註釋）。",
+   "suggestion_zh": "改為「上座部文本」。"
+  }
+ ]
+}

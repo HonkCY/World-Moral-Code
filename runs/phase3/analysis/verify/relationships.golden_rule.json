@@ -1,0 +1,97 @@
+{
+ "concept": "relationships.golden_rule",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。所抽查的立場描述大致與主張相符，未使用 complementary。主要問題：漏掉語料中最核心的馬太 7:12、論語 15.23 與 14.36（未標立場而查不到）；「以所願待人」一致項遮住對象與證據層次差異；clu.07 混合不同方向的規範；漏掉期待回報與不期待回報的理由分歧；vidura–路加衝突不宜標 logical；cannot_claim 有缺漏。",
+ "issues": [
+  {
+   "where": "clusters[clu.01, clu.02] | comparison.positions[christianity, confucianism] | agreements",
+   "severity": "major",
+   "problem_zh": "漏掉語料中最核心的互惠主張：clm.mt0712.a（馬太 7:12「你們願意人怎樣待你們，你們也要怎樣待人」）、clm.an1523.a（論語 15.23「己所不欲，勿施於人（恕）」，可終身奉行之一言）與 clm.an1523.b（朱注推己及物）。這些是第一階段主張，沒有 stances，所以 --concept 查詢查不到；分析的分群、比較全部未收。阿奎那主張的理由本身就引馬太 7:12。",
+   "suggestion_zh": "把 mt0712.a 併入 clu.02 與基督宗教立場，an1523.a 併入 clu.01、an1523.b 併入 clu.04 與儒家立場；另請回補這三筆的立場標記。若流程不允許引用未標記主張，至少在 notes_zh 與 cannot_claim 明寫未納入。"
+  },
+  {
+   "where": "comparison.differences | conflicts",
+   "severity": "major",
+   "problem_zh": "漏掉回報原則上的儒家內部對照：clm.an1436.a（論語 14.36「以直報怨，以德報德」）直接回答「對方待我不善時如何回應」。目前把「依對方行為回應」呈現為只有《維杜羅之教》一例，summary_zh 稱之為最明顯分歧，會讓讀者以為其他傳統一律以自身所願為尺度。",
+   "suggestion_zh": "在 clu.09 加入 an1436.a（variant：對怨以直、對德以德，不是以詐應詐），在差異中寫明儒家也有區分對象的回報規範，並說明它與維杜羅、路加、以德報怨（語料中 liji.32 系列，標在他概念）的不同；可增一筆 interpretive 或 no_conflict 紀錄。"
+  },
+  {
+   "where": "comparison.agreements[2nd: 以自己希望受的對待去對待他人]",
+   "severity": "major",
+   "problem_zh": "同一句式遮住實質差異：耆那兩條（sutrakritanga.1.10.d、1.11.p02.i）對象是僧或修行者、客體是一切生命，內容指向不傷害；伊斯蘭是信徒對「人」；路加是聽者。且耆那證據只有英譯（scope 為 interpretive/translation）。kind 標 same_norm_different_reasons，但所引路加主張沒有理由，「理由不同」缺乏依據。",
+   "suggestion_zh": "改為 overlapping，並寫明說話對象、受待對象與證據層次的差別；理由不同處只就有理由的主張說（如 riyad.080.f 與火獄/樂園）。"
+  },
+  {
+   "where": "clusters[clu.07]",
+   "severity": "major",
+   "problem_zh": "混合不同規範。標籤是「要求別人的，自己先做到」、norm 說「先對父君兄友或上位者實行」，但 daxue.zhuan09.d 是君子先自有善惡之別才要求、非議下面的人（以身作則，方向相反）；daxue.zhuan10.p01.b 是不把厭惡的待遇轉施他人（同時又在 clu.01、clu.08）；mozi.16.07.a 是先愛利他人父母以求回報（自利理由），不是拿對別人的要求當自己的標準。",
+   "suggestion_zh": "clu.07 只留中庸 13.e–h、荀子 30.07、（variant）禮記 25.010.d；daxue.09.d 改歸以身作則或標 peripheral；zhuan10.p01.b 移出；mozi.16.07.a 改歸 clu.03 或另立「先施以期回報」群。"
+  },
+  {
+   "where": "comparison.differences[reasons] | clusters[clu.09]",
+   "severity": "major",
+   "problem_zh": "漏掉一個實質分歧：墨家以對方必回報作為先愛利他人的理由（mozi.16.07.a、16.07.c），而路加同段脈絡明說不期待償還、不只對善待自己者行善（clm.luke.06.32-36.a–c，語料中標在他概念）。目前理由差異只列舉名目，沒有指出「期待回報」與「不期待回報」的對立。",
+   "suggestion_zh": "在 differences(reasons) 新增此項，引 mozi.16.07.a/c 與 luke.06.32-36.c；註明規範相近、理由相左（justification_only），不是邏輯衝突。"
+  },
+  {
+   "where": "conflicts[conf.relationships.golden_rule.vidura-luke-deceit]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical 但條件不成立：logical 要求相同條件下一方要求的正是另一方禁止的。路加 6:31 本身沒有禁止欺詐，分析是靠「自己希望受的對待通常不包括被騙」推論；維杜羅該節沒有對象與情境（scope 未定），路加對象是聽耶穌說話的人。resolution_zh 的「（本主張 id 所在段落）」語句不通，且引用敵人脈絡卻沒有附主張 id。",
+   "suggestion_zh": "改 type 為 interpretive（alternative: logical, contextual）；若要強化對立面，改引 clm.luke.06.27-31.e（relationships.retaliation:prohibit）或 .b（善待恨你們的人），並改寫 resolution_zh。"
+  },
+  {
+   "where": "comparison.positions[christianity] | agreements[4th] | differences",
+   "severity": "minor",
+   "problem_zh": "猶太教的「愛人如己」主張納入本概念，而語料中基督宗教的愛鄰如己（如 matthew.22.34-40.b、mark.12.28-34.b、didache.01.b、westminster-lc.Q122.a）標在 relationships.benevolence，未提及；「把他人利益看得如自己的」一致項因此缺基督宗教，讀者可能以為基督宗教沒有。",
+   "suggestion_zh": "在基督宗教 position_zh 或 notes_zh 註明愛鄰如己主張歸在仁愛概念，或在該一致項列入一兩筆。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少重要限制：(1) christianity 的否定式與奴僕條目來自多俾亞傳、德訓篇等猶太第二聖殿時期文獻，不能由猶太教欄只有「愛人如己／看重同伴」推出猶太教沒有否定式；(2) 耆那與上座部條目多為不殺不害或僧團脈絡，不能直接當成一般人際的「金律」；(3) 維杜羅「以詐應詐」一節未標情境，不能說印度教整體主張如此；(4) 概念查詢未涵蓋未標立場的主張。",
+   "suggestion_zh": "逐條補入 cannot_claim。"
+  },
+  {
+   "where": "comparison.cannot_claim[3rd]",
+   "severity": "minor",
+   "problem_zh": "「不能由未收錄推論某傳統（例如道教、大乘）沒有類似教導」以道教、大乘為「未收錄」例子，但語料其實有相近主張只是標在他概念（clm.ganying.05.e 見他人得失如己之得失；clm.youposai.07.ai 視他苦如己）。",
+   "suggestion_zh": "改寫為「本概念未標記道教、大乘主張；語料中另有相近條目（列 id），未列入本比較」。"
+  },
+  {
+   "where": "comparison.agreements[1st: 不把自己厭惡的事加在別人身上]",
+   "severity": "minor",
+   "problem_zh": "漏列上座部：clm.pli.sn55.7.p01.c 的理由明言「不把自己厭惡的事加諸他人」。另印度教列入一致時未註明同一文本另有相反方向的 vidura.37.p。",
+   "suggestion_zh": "systems 加 theravada 並引 sn55.7.p01.c；印度教處加註見衝突紀錄。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh「所收條目中未以後果為主」偏離主張：pli-att.dn30.p04.a 宣稱遠離殺生對應大人相與長壽、殺害有身形果報；pli-att.dhp.10.01.a 有犯戒後果。",
+   "suggestion_zh": "改寫為「部分條目宣稱果報（大人相、長壽等，引 dn30.p04.a）或僧團罪責（dhp.10.01.a）」。"
+  },
+  {
+   "where": "clusters[clu.04]",
+   "severity": "minor",
+   "problem_zh": "群內混合定義、修養描述與推己方法：jinsilu.14.017.c/d（敬內恕外、敬恕之用）、analects.12.02.e（無怨自驗）只部分相關；sirach.31.12-24.b 是具體處境中的體察。",
+   "suggestion_zh": "14.017.c/d 與 12.02.e 改 peripheral，note 說明。"
+  },
+  {
+   "where": "clusters[clu.06]",
+   "severity": "minor",
+   "problem_zh": "pli.mn15.p03.a 是比丘以他人觀感檢視並去除自身惡習（多為心性項目），不屬群標籤「遠離偷盜、邪淫、惡語並勸他人遠離」，也沒有勸他人。",
+   "suggestion_zh": "改 peripheral 或移至 clu.04。"
+  },
+  {
+   "where": "clusters[clu.09].norm_zh",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫「行善得善報」，但 vidura.37.001-007.p 說的是以良善回應良善，是回應規範而非果報。",
+   "suggestion_zh": "改為「善者以善應、詐者以詐應」。"
+  },
+  {
+   "where": "clusters[clu.10].norm_zh",
+   "severity": "minor",
+   "problem_zh": "norm_zh 把理由寫進規範，且只寫高賣一面；主張是高於物值出售與低於物值購買都不義（附例外：賣方受損可計入）。",
+   "suggestion_zh": "改為「買賣價格應與物值相等，不高賣、不低買」，互惠理由移至 note_zh。"
+  }
+ ]
+}

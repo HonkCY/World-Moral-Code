@@ -1,0 +1,79 @@
+{
+ "concept": "mind.greed",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。非上座部主張全部瀏覽；上座部依群抽讀並另查若干筆完整紀錄，未逐筆讀完 864 筆。各傳統立場大體與主張相符，未見無正面證據的 complementary，也未見誤標為 logical 的衝突。重大問題兩項：一條 agreement 用孟子朱注支持它沒有說的內容；一組金銀受取的衝突，兩方回答的不是同一問題。其餘為分群錯置、例外與限制說明不足。共 major 2、minor 10。",
+ "issues": [
+  {
+   "where": "comparison.agreements[營生取財以生活所需…為度]",
+   "severity": "major",
+   "problem_zh": "clm.mencius.1A.01.d 不支持這句。它是朱熹引程子：「君子未嘗不欲利，但專以利為心則有害」，講人君行事不可以利為心，沒有說營生取財以生活所需或自然而得為度。阿奎那 q077.a04.b 則是就以利潤為目的的經商而言。三者併成一條「同一要求」，儒家部分並無依據。",
+   "suggestion_zh": "刪去 confucianism 與 mencius.1A.01.d，只留猶太教（mt-deot.3.02.b）與基督宗教（q077.a04.a／b，可加 hebrews.13.01-06.f）；儒家若要列，另寫「不以利為心」並說明它不涉及取財的限度。"
+  },
+  {
+   "where": "conflicts[conf.mind.greed.accepting-wealth]",
+   "severity": "major",
+   "problem_zh": "問題是「沒有貪求而送到面前的財物可否收」，但 b 方 clm.pli.thig13.5.a 說的是已經捨棄金銀的人回頭再取回不相宜（偈中須婆自述），不是「他人送來、未求而得」。兩邊回答的不是同一問題，這組對立是湊出來的；主題也偏向出家持金銀，與貪的關係間接。",
+   "suggestion_zh": "刪除此條；或改為 no_conflict 並照原文描述（聖訓談受領未求之財，偈頌談不取回已捨之財）。若要比較出家者受取金銀，須另找明說拒受他人所施金銀的主張。"
+  },
+  {
+   "where": "comparison.positions[confucianism] / differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "「士人仕進不應志在富貴」「求富貴是罪過」之外，同一批主張中有明確的可容情形：mencius.5B.05.f（朱注：為貧而仕可以，但只宜居卑位薄祿、不可苟取）。立場與例外都未提。analects.02.18.c「祿在其中」的不求自至讀法也可並列。",
+   "suggestion_zh": "在 internal_variation_zh 與 exceptions 差異中補上「為貧而仕」及其限度，引 clm.mencius.5B.05.f。"
+  },
+  {
+   "where": "comparison.agreements[貪求不會因所得增加而滿足]",
+   "severity": "minor",
+   "problem_zh": "這是對貪的描述，理由並無清楚的「同規範異理由」結構，kind 標 same_norm_different_reasons 不合。另漏列有正面主張的基督宗教（sirach.14.01-10.f、chrys-mt.h063.p03.c），上座部（立場欄已寫五欲與所得不能使人滿足）也未列入。道家所引是郭象注。",
+   "suggestion_zh": "kind 改 overlapping，補入基督宗教與上座部代表主張，註明道家為郭象的讀法。"
+  },
+  {
+   "where": "comparison.agreements[在上位者貪利會敗壞政事或使下民效尤]",
+   "severity": "minor",
+   "problem_zh": "印度教所引 clm.manu.07.045-058.q 的主張內容只是「國王應努力克服貪婪」，沒有說敗壞政事或使下民效尤。",
+   "suggestion_zh": "將 hinduism 移出此條，或把敘述放寬為「在上位者應克服貪欲」，後果只歸給有明說的儒、道、法家。"
+  },
+  {
+   "where": "conflicts[conf.mind.greed.first-movements]",
+   "severity": "minor",
+   "problem_zh": "兩方是同屬基督宗教的不同傳承（多瑪斯與改革宗）對同一誡命的讀法，conflict 類型只標 interpretive，未反映傳統內部分歧。",
+   "suggestion_zh": "在 alternative_types 加 intra_tradition（或以它為主類型）。可一併引 clm.trent-cat.3.09-10.p04.a（經意志同意總是有罪）作為天主教一方的佐證。"
+  },
+  {
+   "where": "clusters[clu.mind.greed.01 / 04]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.12.001-011.a（貪圖他人財物列為意的惡業）放在總括性的 01 群，它明指他人之物。",
+   "suggestion_zh": "移入 clu.mind.greed.04。"
+  },
+  {
+   "where": "clusters[clu.mind.greed.08]",
+   "severity": "minor",
+   "problem_zh": "多筆 peripheral 成員的規範內容與捨貪求解脫不同或根本未談捨貪：manu.08.066-077.g（不得以單獨一人作證，例外是無貪者可獨證）、gautama.28.41-53.f（遵行無貪者認可的做法）、uttaradhyayana.29.p03.j（不只在一地乞食）、uttaradhyayana.29.p01.a（渴求解脫）、sutrakritanga.1.01.4.e（避免傲慢）、sutrakritanga.2.04.p02.f／g／h（無憤怒、無驕慢、無欺詐）。",
+   "suggestion_zh": "manu.08.066-077.g 移至 46（證人須無貪）；乞食一條移 24；其餘另立「僅旁及、與貪無直接關係」的群或併入 55，並加說明。"
+  },
+  {
+   "where": "clusters[clu.mind.greed.53]",
+   "severity": "minor",
+   "problem_zh": "clm.acaranga.1.02.01.a 講的是因掛念供養父母親屬而貪求財物，方向與本群「不因貪財失養父母、侵害親屬」幾乎相反；clm.manu.05.158-169.b（婦女因求子而背離丈夫）也不是因貪財虧欠親屬。acaranga.1.02.03.d（不貪求財富）同樣不涉親屬義務。",
+   "suggestion_zh": "acaranga 兩筆移至 03 或 43；manu.05.158 移至 55 或另註為旁及。"
+  },
+  {
+   "where": "clusters[clu.mind.greed.46 / 47]",
+   "severity": "minor",
+   "problem_zh": "apastamba.1.20.01-08.e（效法不貪的阿利耶行為）不涉受賄枉法卻在 46；mozi.09.04.a（在上者任賢不可吝俸祿）是給予者的不吝，卻同時放在 47「士人不志在富貴利祿」。",
+   "suggestion_zh": "apastamba 一條改歸 38 或 55 類並註明；mozi.09.04.a 只留 31。"
+  },
+  {
+   "where": "comparison.positions[daojiao].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "寫「一為惡行條目，一為修養方法」，但道教所收三筆是《感應篇》惡行條目兩筆（ganying.21.d、24.e）加《了凡四訓》一筆。",
+   "suggestion_zh": "改為「兩筆為惡行條目，一筆為修養方法」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少文本層次的限制：儒家多條實為朱熹、葉采等注，道家多條為河上公、郭象、王弼注，上座部含大量後出注釋；另上座部與耆那多數要求對象是出家者。讀者可能把注文當成經文本身、把出家要求當成一般要求。",
+   "suggestion_zh": "加兩條：「不能把注釋家的讀法說成《論語》《老子》《莊子》或經藏本身的立場」「不能把出家戒律中的不貪標準說成對在家人的要求」。"
+  }
+ ]
+}

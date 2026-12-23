@@ -6,11 +6,12 @@ export const meta = {
     { title: 'Compare', detail: 'term families compared across traditions' },
   ],
 }
-// args: { date, systems: [...], families: [{id, question_zh, hint}] }
+// args: { date, model?, systems: [...], families: [{id, question_zh, hint}] }
 const REPO = '/run/media/honk/Data/SideProjects/world-moral-code'
 const DATE = (args && args.date) || '2026-11-19'
 const SYSTEMS = (args && args.systems) || []
 const FAMILIES = (args && args.families) || []
+const MOPT = (args && args.model) ? { model: args.model } : {}   // e.g. 'claude-sonnet-5-6' (the 'sonnet' alias is 5.5)
 const T = { type: 'object', properties: { system: { type: 'string' }, terms: { type: 'integer' }, check: { type: 'string', enum: ['OK', 'FAIL'] } }, required: ['system', 'terms', 'check'] }
 const C = { type: 'object', properties: { family: { type: 'string' }, comparisons: { type: 'integer' }, check: { type: 'string', enum: ['OK', 'FAIL'] } }, required: ['family', 'comparisons', 'check'] }
 
@@ -22,7 +23,7 @@ Tradition (comparison system): ${s}. Survey its claims (python3 -m cekb q --syst
 Write ${REPO}/runs/phase3/analysis/terms/${s}.json : {"system": "${s}", "model": "<your model id>", "terms": [...], "comparisons": []}. Term ids: term.${s}.<ascii-slug>.
 Check: python3 -c "import json,sys; sys.path.insert(0,'.'); from cekb import analysis as A; from cekb.kb import load; kb=load(); d=json.load(open('runs/phase3/analysis/terms/${s}.json')); an={k:{} for k in A.FILES}; an['terms']={t['id']:t for t in d['terms']}; e=A.check(kb, an); print('\\n'.join(e) or 'OK')"  until it prints OK.
 Return JSON: system, terms (count), check.`,
-  { label: `t:${s}`, phase: 'Terms', schema: T })))
+  { label: `t:${s}`, phase: 'Terms', schema: T, ...MOPT })))
 
 phase('Compare')
 const cmpRes = await parallel(FAMILIES.map(f => () => agent(
@@ -33,6 +34,6 @@ Pick the terms (from those files; only existing term ids) that belong to this fa
 Write ${REPO}/runs/phase3/analysis/term-comparisons/${f.id}.json : {"family": "${f.id}", "model": "<your model id>", "comparisons": [...]}.
 Check: python3 -c "import json,sys,glob; sys.path.insert(0,'.'); from cekb import analysis as A; from cekb.kb import load; kb=load(); an={k:{} for k in A.FILES}; [an['terms'].update({t['id']:t for t in json.load(open(p))['terms']}) for p in glob.glob('runs/phase3/analysis/terms/*.json')]; an['term_comparisons']={c['id']:c for c in json.load(open('runs/phase3/analysis/term-comparisons/${f.id}.json'))['comparisons']}; e=[x for x in A.check(kb, an) if x.startswith('tcmp')]; print('\\n'.join(e) or 'OK')"  until OK.
 Return JSON: family, comparisons (count), check.`,
-  { label: `c:${f.id}`, phase: 'Compare', schema: C })))
+  { label: `c:${f.id}`, phase: 'Compare', schema: C, ...MOPT })))
 
 return { terms: termRes.filter(Boolean), comparisons: cmpRes.filter(Boolean) }

@@ -1,0 +1,91 @@
+{
+ "concept": "speech.oaths",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "立場大體與主張相符。主要問題：兩筆衝突標成 logical，但對象或條件不同；同意項漏掉「合法誓言須履行」與「不以誓言行不義」；印度教的後果寫錯且漏掉徒然立誓的例外；上座部的後果欄填成誓詞形式；伊斯蘭漏掉 5:89 的贖償主張（未標本概念）；猶太教內何西阿與耶利米的張力未記。另有分群、摘要、引文與 cannot_claim 的小問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.oaths.never-vs-by-name]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但馬太一句的對象是門徒（pop=students），申命記與《誡命書》的對象是以色列人，對象與群體不同；該筆自己的 conditions_zh、resolution_zh 也說要看讀法才衝突。不符合「相同條件下一方要求、另一方禁止」。",
+   "suggestion_zh": "改為 interpretive（alternative_types 可列 contextual、logical）。"
+  },
+  {
+   "where": "conflicts[conf.speech.oaths.keep-or-do-better]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但兩邊是不同群體（猶太教文本與伊斯蘭聖訓），resolution_zh 自己也寫「兩邊各自對自己的群體說話」。條件也不同：詩篇 15 講起誓者自己受損（clm.psalms.015.01-05.f 的 known_issues 明說不擴及傷害他人），riyad.316 講另有更好做法、316.b 講關乎家人。question_zh 以「傷及家人」合併兩者，超出詩篇所說。",
+   "suggestion_zh": "改為 contextual（logical 留在 alternative_types），conditions_zh 分開寫「自己受損」與「另有更好做法／關乎家人」，不寫「傷及家人」為共同條件。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "漏掉所收語料中最主要的一項共同規範：合法的誓言、約定立了就要履行、背誓受責。分群 08 已含猶太教、基督宗教、伊斯蘭多筆（民 30:2、西敏 Q113.i、特倫多 p04.c、古蘭 5:89、16:91），比較的同意項卻沒有。另漏「不以誓言約束自己行不義或拒絕行善」（分群 09：clm.westminster-lc.Q113.j、clm.trent-cat.3.02.p05.a、clm.quran.002.r28.h、clm.quran.024.r03.b、clm.riyad.031.f）。",
+   "suggestion_zh": "新增兩項 agreements；前者註明猶太教與伊斯蘭各有解除或贖償途徑，後者註明各文本的適用情形不同。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "「所收這幾筆以程序規定為主」不符主張：clm.manu.08.109-118.b 明言徒然立誓者此世與死後皆遭毀滅。同一筆的例外（對所愛女子、婚姻中、牛的飼料、燃料、扶助婆羅門而立誓不構成重罪）完全未寫進立場、差異或 cannot_claim，使「智者不為小事徒然起誓」看似無例外。",
+   "suggestion_zh": "consequences_zh 改寫入徒然立誓的後果；internal_variation_zh 或 differences[exceptions] 寫入上述例外（依該筆 known_issues，不擴寫為一切謊言的許可）；cannot_claim 加「不能說所收傳統一律不容任何情形的不實或徒然之誓」。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh / reasons_zh",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫「故事中以自咒為誓」，這是誓詞形式，不是後果。主張所載後果是惡趣果報（如 clm.pli.pv6.b 食子肉、clm.pli.pv24.b 七百年遭犬吞食），且原文歸於原惡行與妄語兩者。reasons_zh「虛假否認已做的惡事」是行為描述，不是理由。",
+   "suggestion_zh": "consequences_zh 改為「故事中說話者受惡報，原文歸於原惡行與虛假誓言（妄語）共同所致」；reasons_zh 寫「所收主張未另列理由」。"
+  },
+  {
+   "where": "conflicts[conf.speech.oaths.islam-keep-vs-break] / comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "語料中 clm.quran.005.r12.d 記有意立定誓言的贖償（供食或供衣給十名貧者、釋奴、或齋戒三日），與所引「謹守誓言」clm.quran.005.r12.e 同屬 5:89。該筆未標 speech.oaths，分析因此漏掉，只舉聖訓與 66 章；resolution_zh 把「改行須贖償」讀成聖訓提供的例外，對古蘭經本身的贖償規定隻字未提。",
+   "suggestion_zh": "把 clm.quran.005.r12.d 引入立場、衝突的 claims 與 resolution_zh，並建議該主張補標 speech.oaths。"
+  },
+  {
+   "where": "conflicts（漏列：猶太教內指神永生起誓）",
+   "severity": "major",
+   "problem_zh": "clm.hosea.04.15-19.b 禁止說「耶和華永生」起誓，與 clm.jeremiah.04.01-08.b、clm.jeremiah.12.14-17.b、clm.deuteronomy.06.10-15.d 正面肯定奉神名／以「上主永活」起誓方向相反，沒有衝突紀錄；立場的 internal_variation 只順帶提到何西阿。",
+   "suggestion_zh": "新增 intra_tradition（alternative: contextual）紀錄：何西阿限於該段責備的受話者與情境（依 known_issues），耶利米以回轉、真實公義為條件；類型可判為 contextual 或 no_conflict。"
+  },
+  {
+   "where": "conflicts（漏列：跨基督宗教與伊斯蘭、猶太教的不當誓言）",
+   "severity": "minor",
+   "problem_zh": "keep-or-do-better 只比猶太教與伊斯蘭。基督宗教的合法誓言須守（clm.westminster-lc.Q113.i）、不合法者不可履行（Q113.j），與聖訓「另有更好做法即改行」（clm.riyad.316.a，門檻是更好而非不合法）及民 30:2 的守誓要求門檻不同，未被記錄。",
+   "suggestion_zh": "在該衝突加入基督宗教主張，或在 differences[exceptions] 寫明三種門檻：不合法、另有更好、經有權者解除。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「猶太教與伊斯蘭的文本准許或要求奉神名起誓」把分歧寫成基督宗教對另兩教，但特倫多、西敏同樣准許或要求，分歧也在基督宗教內部。末句列舉「其他傳統」時漏掉印度教的司法起誓。",
+   "suggestion_zh": "改為「部分基督宗教文本要求一概不起誓；另一些基督宗教文本與猶太教、伊斯蘭文本准許或要求」，並補「印度教的司法起誓」。"
+  },
+  {
+   "where": "clusters[clu.speech.oaths.01] / positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "clm.luther-sc.1.02.b 只說不可以神名起誓（原句與咒詛、行邪術、說謊欺騙並列），不能支持「不起任何誓」；quran.024.r07.c、hosea.04.15-19.b 是針對特定人與特定誓語，放在「一概不起誓」群即使標 peripheral 也會使讀者以為伊斯蘭、猶太教也有一概不起誓的文本。",
+   "suggestion_zh": "把兩筆特定情境者移出另立「特定情境下不要起誓」；路德一筆在 note 寫明不能據以推論一概禁誓。"
+  },
+  {
+   "where": "clusters[clu.speech.oaths.16]",
+   "severity": "minor",
+   "problem_zh": "clm.avot.4.07.a 是「遠離審判可免虛妄之誓」，沒有認罪、獻祭或贖罪的內容。",
+   "suggestion_zh": "移到 02 或 03（peripheral）。"
+  },
+  {
+   "where": "clusters[clu.speech.oaths.02 / 03]",
+   "severity": "minor",
+   "problem_zh": "clm.sefer-hamitzvot.neg062.a 的虛妄誓言是指違反已知事實、不可能之事、廢棄誡命或證實常識，不只是輕率或習慣性起誓。clm.riyad.273.h（指著真主斷言某人不蒙赦）不是假誓或以誓欺騙，放在 03 不合群名。",
+   "suggestion_zh": "neg062 在 note 寫明內容或另立「無意義／不可能內容的誓」；riyad.273.h 移出 03。"
+  },
+  {
+   "where": "conflicts[conf.speech.oaths.christian-all-oaths].evidence",
+   "severity": "minor",
+   "problem_zh": "西敏 Q108.i 的引文只取「The duties required in the second Commandement, are,」，沒有任何起誓字句，不能佐證 b 方。",
+   "suggestion_zh": "改用同一主張的另一段引文「swearing by the name of God」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：不能把猶太教寫成隨時要求起誓（《誡命書》限於有需要時，clm.sefer-hamitzvot.pos007.b 禁止無需要的誓）；不能說所收佛教故事禁止起誓本身（pv6 的整理註記只譴責妄語）。",
+   "suggestion_zh": "補入這兩條。"
+  }
+ ]
+}

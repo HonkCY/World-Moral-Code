@@ -1,0 +1,79 @@
+{
+ "concept": "self.conscience",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "159 筆主張都已分群，沒有漏筆；各傳統立場大體符合主張原文，未見被錯標為邏輯衝突或互補的情形。主要問題有三：比較未提印度教（摩奴有以內心滿意、內在見證者為依據的主張，但未標本概念）；基督教部分漏掉顧及他人軟弱良心等相關主張與羅馬書 2:14–15 段落；wang-xinti 衝突的證據引文不含爭點「無善無惡」。其餘為後果與理由欄位、衝突說明與分群歸屬的小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions / cannot_claim（印度教缺席）",
+   "severity": "major",
+   "problem_zh": "問題是「人心中是否有辨別善惡的依據」，但比較與 cannot_claim 完全沒提印度教。庫內有直接相關的主張，只是未標 self.conscience：clm.manu.02.008-016.d（吠陀、聖傳、善人行為及自己內心所喜，為辨識法的四種標誌）、clm.manu.02.001-007.c 與 .d（自身的滿意、善人內心認可）、clm.manu.04.150-163.j（做使自己內心滿意的事）、clm.manu.08.078-087.d（不可輕蔑作為見證者的我）。讀者會以為所收印度教文本沒有內心依據之說。",
+   "suggestion_zh": "在 cannot_claim 或 notes 寫明「摩奴法論有以內心滿意、內在見證者為依據或標準的主張（列出 id），本概念未標，故未列入比較」；較完整的做法是補標概念後加入立場，並註明 Manu 把內心滿意與吠陀、聖傳、善行並列，且啟示為最高判準（clm.manu.02.008-016.f）。"
+  },
+  {
+   "where": "comparison.positions[christianity] / cannot_claim",
+   "severity": "major",
+   "problem_zh": "基督教立場只寫「持守良善無虧的良心」。庫內另有未標本概念、但直接回答「怎樣對待良心」的主張：clm.1-corinthians.08.07-13.a（傷害弟兄軟弱的良心就是得罪基督）、clm.1-corinthians.10.23-30.b（不必為良心追問）、clm.romans.13.01-07.a（順服也因為良心）、clm.trent-cat.2.penance.p13.b（經常省察良心）。此外羅馬書 2:14–15（外邦人自己是自己的律法、良心作見證）在語料段落 romans.02.12-16 中，但沒有抽出關於良心的主張。現有寫法漏掉「他人的良心可能軟弱、需顧及」這一層。",
+   "suggestion_zh": "在 internal_variation_zh 或 cannot_claim 註明這些主張與段落未標或未抽為本概念；另加 cannot_claim「不能說新約所收段落認為良心本身足以判定是非」。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "minor",
+   "problem_zh": "「其他傳統所收主張沒有作同樣的人性論述」若只看標了本概念的主張可以成立，但讀者容易理解為其他傳統的文本沒有類似說法。羅馬書 2:14–15 的段落在語料中有相近論述（未抽成主張）。引用的 clm.1-peter.03.13-22.e 只是一句勸勉，不能作為「沒有」的證據。",
+   "suggestion_zh": "改為「本概念下其他傳統的主張未作同樣的人性論述」，並註明羅馬書 2:14–15 段落未抽為良心主張。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "只列提摩太前書的信仰船難，漏掉 clm.1-peter.03.13-22.e 明列的後果：使毀謗基督裡善行的人羞愧。",
+   "suggestion_zh": "補上彼得前書的後果。"
+  },
+  {
+   "where": "comparison.positions[islam] / conflicts[conf.self.conscience.heart-vs-sunna].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "riyad.068.e 所在的同一章（riyad.068）還有「捨棄令你疑慮的」（clm.riyad.068.a）、心的善惡關係全身（.b）、罪是內心不安又不願人知（.d）。resolution_zh 說化解讀法只是整理者的候選，沒有提到彙編者把向心求教置於審慎避開可疑事的脈絡，這是語料內可用的依據。立場的 scope 也只寫「回答瓦比薩」。",
+   "suggestion_zh": "在 resolution_zh 與 scope_zh 註明 riyad.068 的章節脈絡（引 clm.riyad.068.a、.d，以及 clm.nawawi40.11.a），同時保留「傳述本身未說明適用範圍」。"
+  },
+  {
+   "where": "conflicts[conf.self.conscience.wang-xinti].evidence",
+   "severity": "major",
+   "problem_zh": "本衝突的爭點是「無善無惡是心之體」，但 side a 的證據引文是「知善知惡的是良知，為善去惡是格物。」，不含「無善無惡」四字。讀者無法從證據看到所稱對立的一方。該主張 clm.chuanxilu.3.315.c 的證據中有「無善無惡是心之體，有善有惡是意之動」。",
+   "suggestion_zh": "side a 引文改為「無善無惡是心之體，有善有惡是意之動」。side b 的 clm.chuanxilu.1.092.a 是問者之語，宜一併引「先生曰：「大略亦是。」」。"
+  },
+  {
+   "where": "conflicts[conf.self.conscience.zhu-wang-gewu]",
+   "severity": "minor",
+   "problem_zh": "side a 引文只引朱注解「致知」的句子，而爭點在「格物／窮理」。resolution_zh 以 clm.mencius.7A.01.c（知理與履事不可偏廢）作為可能調和的依據，但該條談知與行，不是理在事物還是在心。語料中王守仁直接批評朱熹即物窮理的 clm.chuanxilu.2.135.b 也未引。",
+   "suggestion_zh": "side a 改引「格，至也。物，猶事也。窮至事物之理，欲其極處無不到也。」；刪去或改寫 7A.01.c 的調和說明；補引 clm.chuanxilu.2.135.b。"
+  },
+  {
+   "where": "comparison.positions[daojia].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 寫「無愧於心則獨行而不懼」，這是後果，與 consequences_zh 重複；該主張沒有列理由。上座部的 reasons_zh「與除去欲求、不貪著相連」同樣是經文脈絡，clm.pli.snp4.2.c 沒有列理由。",
+   "suggestion_zh": "兩處改為「所收主張未列理由」，脈絡另寫在 scope_zh。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 只寫良知善端、存養擴充與致良知，claims 與 agreements 卻引用《中庸》的「內省不疚、無惡於志」（clm.zhongyong.33.c）；自省無愧、謹獨這一支沒有寫出，而它正是與其他傳統最接近的部分。",
+   "suggestion_zh": "position_zh 補一句《中庸》與朱注的內省無愧、謹獨（clm.zhongyong.33.c、.j）。"
+  },
+  {
+   "where": "comparison.agreements / differences",
+   "severity": "minor",
+   "problem_zh": "agreements[2]（伊斯蘭與王守仁）只說理由與背景不同，沒有指出可由主張看出的差別：傳述以心的安寧或猶疑、不願人知為徵候；王守仁則說常人良知受私欲遮蔽、須下致知工夫（如 clm.chuanxilu.1.008.b），依良知而行。另 differences 中 aspect「scope」那條談的是內心判斷的地位，不是適用範圍。",
+   "suggestion_zh": "在該條或 differences 寫出上述差別；aspect 改為 assumptions 或 strength。"
+  },
+  {
+   "where": "clusters[clu.self.conscience.01]",
+   "severity": "minor",
+   "problem_zh": "把郭象注「幽顯無愧於心」列為 core，《中庸》同類的自省無愧卻列為 variant，標準不一。群的 norm 是「持守良心」（基督教 syneidēsis），郭象與《中庸》是自省無愧。",
+   "suggestion_zh": "郭象條改為 variant，或將無愧、不自責（含 clu.02 的上座部兩筆）另立一群。"
+  },
+  {
+   "where": "clusters[clu.self.conscience.06 / .12]",
+   "severity": "minor",
+   "problem_zh": "clm.analects.02.04.b（依進德次序、不可躐等）與存養本心、求放心的要求不同。clm.chuanxilu.3.293.a（良知同則見解可以有異）講容許各自為說，clm.chuanxilu.3.304.a（知過不及處即中和）講良知辨過不及，兩者都不是「不在良知上添加意思或執著」。",
+   "suggestion_zh": "3.293.a 移到依良知判斷或教學相關的群，3.304.a 移到 clu.09；02.04.b 另列或在 note_zh 寫明只是旁及。"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "concept": "work.forbidden_trades",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "194 筆主張全部有歸群。主要問題：漏掉喬達摩與摩奴在以物易物上的直接分歧；漁獵一組被標為 logical 但對象與前提不同；維杜羅一組漏用現有證據；總結把基督宗教與伊斯蘭的項目混寫；09 群併了兩種不同規範。另有若干次要的範圍與引證問題。本次抽查重點主張，未逐筆核對全部 194 筆的原文。",
+ "issues": [
+  {
+   "where": "conflicts[新增：gautama 與 manu 的以物易物]",
+   "severity": "major",
+   "problem_zh": "漏掉一組比現有 barter-exchange 更直接的印度教內部分歧。clm.gautama.07.14-26.d 說鹽、熟食、芝麻不得交換（na lavaṇakṛtānnayoḥ / tilānāṃ ca）；clm.manu.10.087-095.b 准許熟食換熟食、芝麻換等量穀物。兩者對象都是困厄中的婆羅門，對鹽的限制部分相同，對熟食與芝麻相反。",
+   "suggestion_zh": "新增 intra_tradition 衝突（或併入 barter-exchange），附兩邊引文；一併提到 clm.gautama.07.14-26.c 准調味品、牲畜同類互換，以及《阿帕斯坦巴》食物換食物的讀法（clm.apastamba.1.20.09-16.c 的例外）。"
+  },
+  {
+   "where": "conflicts[conf.work.forbidden_trades.fishing-duty-vs-cruel-trade]",
+   "severity": "major",
+   "problem_zh": "標為 logical 不妥。《摩奴》一句是依出身對尼沙陀的職業指派；MN51 一句是對「苦他者」這類人的描述與分類，主張立場是 condemn 而非戒條，對象與前提都不同。resolution 也自承兩邊以不同前提立論。依規範，對象或前提不同時不應直接判為邏輯衝突。",
+   "suggestion_zh": "改為 contextual 或 interpretive，status 設 contested；logical 至多列在 alternative_types，並寫明只有把 MN51 讀成對任何出身者的禁止時才衝突。"
+  },
+  {
+   "where": "conflicts[conf.work.forbidden_trades.vidura-vs-vaishya-trade]",
+   "severity": "major",
+   "problem_zh": "resolution 說限於婆羅門是整理者讀法、文本未說，但漏掉兩項現有證據：(1) clm.vidura.38.001-007.e 的 known_issues 記載 Ganguli 英譯作「婆羅門絕不可販賣……」；(2) clm.manu.10.073-086.t 的引文把這類貨物稱為 viṭpaṇya（吠舍的貨物），即採商業維生的婆羅門須在吠舍貨物中排除所列者，表示這些物品在該法典中並非對吠舍禁售。",
+   "suggestion_zh": "把兩項證據寫入 description 與 resolution；類型改以 interpretive 為主（只有讀成通用於吠舍時才衝突），contextual 列為備選。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "「基督宗教與伊斯蘭的所收主張指向性交易、占卜、非法職業等」把兩邊內容混在一起。基督宗教所收主張沒有占卜，主要是神職人員（及士兵）不經商、妓院、非法職業、烈酒；伊斯蘭沒有「非法職業」，而是售犬價金、賣淫收入、卜者報酬三項。",
+   "suggestion_zh": "分開敘述兩個傳統，各列自己的項目。"
+  },
+  {
+   "where": "clusters[clu.work.forbidden_trades.09]",
+   "severity": "major",
+   "problem_zh": "把兩種不同規範併在一群：荀子（及阿奎那所引人法對士兵的限制）是在位者或特定職分者自己不經營財利；韓非是君主以政策壓低商工、禁遊宦，約束的是他人的職業。兩者的行為人與要求內容都不同。clm.hanfeizi.13.03.e 的「禁遊宦」也不是「壓低商工」。",
+   "suggestion_zh": "拆成「在位者／特定職分者自身不營利」與「國家限制商工、遊宦等」兩群，並相應修改 label 與 norm。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "陳述比較《摩奴》指定殺魚為職業與巴利譴責漁獵，但 claims 只列 clm.pli.mn51.p03.b，《摩奴》一側沒有依據。",
+   "suggestion_zh": "加入 clm.manu.10.047-056.e（該主張不掛本概念，可在文字中註明）。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons「傷害他者」列在五種交易之後，但 AN5.177 的主張沒有給理由，傷害他者是殘酷行業段落的說法。position 與 scope 也漏掉比丘尼律另禁設酒肆、屠宰場、安排妓女營業與放貸（clm.pli.vin.kd20.10.j、k、l、n）。",
+   "suggestion_zh": "理由分項寫明各自依據，註明五種交易的原句未附理由；補上比丘尼的各項並加入代表主張。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "只寫神職人員不經商，讀者無法知道阿奎那同一節認為經商利潤導向養家、濟貧等目的時是合法的（clm.aquinas-st.2-2.q077.a04.c，掛在財富類概念）。這也是判讀金口若望一句時的重要對照。",
+   "suggestion_zh": "在 internal_variation 與 conflicts[christian-commerce-scope] 的 resolution 中補述並引該主張。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "「販賣人畜」合併了不同文本：梵網經列良人、奴婢、六畜與盛屍器具；優婆塞戒只說「賣生命」，原文未說是牲畜或人口。另漏掉梵網經的棺材板木等項，以及優婆塞戒「為身命亦不得酤酒」。",
+   "suggestion_zh": "分文本敘述並補上上述兩點。"
+  },
+  {
+   "where": "comparison.agreements[某些人不應販賣人口]",
+   "severity": "minor",
+   "problem_zh": "印度教一側的限制只針對婆羅門（困厄經商或任何時候），《阿帕斯坦巴》另有人換人的讀法（clm.apastamba.1.20.09-16.c 例外）；目前陳述與 cannot_claim 都沒有提醒這不是對買賣人口的一般禁止。",
+   "suggestion_zh": "在陳述中註明各自對象，cannot_claim 加「不能由這些主張推出各傳統一般地禁止買賣人口」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "列出收錄很少的傳統時漏掉基督宗教（本概念僅 7 筆，且金口若望、衛斯理各一筆）。",
+   "suggestion_zh": "把基督宗教加入該句或另寫一句。"
+  },
+  {
+   "where": "conflicts[conf.work.forbidden_trades.raising-animals]",
+   "severity": "minor",
+   "problem_zh": "description 說另一處把護牛列為如法營生，但所附 side b 引文只列五種非法交易，沒有提到護牛或農耕。",
+   "suggestion_zh": "改引同段中提到農耕、牧牛的原文句子。"
+  },
+  {
+   "where": "clusters[clu.work.forbidden_trades.01]",
+   "severity": "minor",
+   "problem_zh": "label 含酒，但同一部優婆塞戒經的不沽酒（clm.youposai.14.p03.e、major06.a）只歸在 02 群，而同組的 p03.b、c、d 歸入 01，歸群標準不一致。",
+   "suggestion_zh": "把不沽酒兩筆也列入 01（variant）。"
+  }
+ ]
+}

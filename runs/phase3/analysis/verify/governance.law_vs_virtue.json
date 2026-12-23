@@ -1,0 +1,103 @@
+{
+ "concept": "governance.law_vs_virtue",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。276 筆主張都已分群，沒有多出或漏掉的 id。主要問題：道家多為注釋讀法卻寫成道家主張；德禮群混入法家法術與道家無名之治；阿奎那與韓非的「相同規範」不成立；儒法主衝突的取材未交代「仁義惠愛」的限定義，並漏掉〈難一〉對德化的直接反駁；墨子的後果寫錯且被放進不合的群；差異欄未處理道家。重大 9 項，輕微 7 項。未逐筆回查全部原文，只抽查與上述判斷有關的主張。",
+ "issues": [
+  {
+   "where": "comparison.positions[daojia] / agreements[0] / agreements[3] / clusters[clu.governance.law_vs_virtue.01]",
+   "severity": "major",
+   "problem_zh": "道家立場所列的《老子》主張（daodejing.17.l、65.g、74.e 為河上公讀法；36.e、60.e 為王弼讀法）都是注釋讀法，立場與共通點文字卻直接寫成「道家主張」，只有 internal_variation_zh 提到兩家注。notes_zh 說注釋讀法「依主張標題所示」，但 17.l、36.e、60.e 的標題並未標出注釋者。",
+   "suggestion_zh": "position_zh 與 agreements 寫明「河上公讀法」「王弼讀法」，與《莊子》子高之語（人物對話）分開；cannot_claim 增列不能把這些讀法當作《老子》原文的立場。"
+  },
+  {
+   "where": "clusters[clu.governance.law_vs_virtue.01]",
+   "severity": "major",
+   "problem_zh": "hanfeizi.51.02.j（治人須用忠信之言與法術，不可恍惚）被放進「德禮教化為治本，先於政令刑罰」群。該筆沒有提德或禮，主旨是用法術、反對恬淡恍惚之學；note_zh 稱「只部分相關」仍會讓讀者以為法家有一筆支持德禮優先。",
+   "suggestion_zh": "移出 01 群，改歸 12（以法為準）或 16（法令須明確）。"
+  },
+  {
+   "where": "clusters[clu.governance.law_vs_virtue.01] / agreements[0]",
+   "severity": "major",
+   "problem_zh": "群的規範是「以德與禮引導」，卻收入 daodejing.17.l（河上公：太古無名之君為上，德惠次之，刑法又次）與 65.g（以道德教民質樸、不教智巧）。17.l 把可稱的德惠排在無名之治之下，65.g 沒有比較刑政，兩者都沒有主張以禮引導。agreements[0]「儒家與道家都把教化置於刑法之上」因此抹去道家與儒家在最高治理形態和教化內容上的差別。",
+   "suggestion_zh": "道家筆另立一群（不以刑法為上、以道使民質樸），或至少逐筆加 note_zh；agreements[0] 改寫為「都不把刑法列為最上」，並在 differences 說明儒家以德禮為本，而道家所收讀法把無名、質樸置於德惠之上。65.g 不應作為「置於刑法之上」的依據。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "major",
+   "problem_zh": "把阿奎那 q077.a01.h 與韓非 47.03.a 標為 same_norm_different_reasons 並不成立。阿奎那說的是人法不必禁止一切違德之事（限制法律處罰的範圍）；韓非說的是號令與法律要讓一般人能懂能行（法令的可知可行），不涉及放過哪些惡行，韓非同書反而主張多禁重罰。兩者要求的內容不同。",
+   "suggestion_zh": "改為 overlapping，明寫只共有「立法須顧及一般人的能力」這一前提，規範內容不同；或刪除。"
+  },
+  {
+   "where": "conflicts[conf.governance.law_vs_virtue.virtue-vs-punishment]",
+   "severity": "major",
+   "problem_zh": "b 方 hanfeizi.14.07.g 所否定的「仁義惠愛」，本段自行界定為「施與貧困」與「不忍誅罰」，主張的 known_issues 也註明不可推廣為否定一切仁愛；它沒有否定《論語》2.3 的以德、禮引導。以此作 logical 衝突的雙方，對象不完全對應；description_zh 也沒有交代這個限定用法。",
+   "suggestion_zh": "改用較直接的對照（hanfeizi.50.09.a 不接受以仁義教人而明法必罰、49.13.a 以法為教、36.04.a 否定舜的躬親德化），或保留本組但寫明「仁義惠愛」的限定義，type 改為 contested／contextual 候選。同一限定也應寫進 positions[legalism] 與 clusters[14]。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "韓非〈難一〉hanfeizi.36.04.a 明白主張以賞罰令天下必行，批評舜以身作則化民「無術」。這正面對立於 clusters[02]「為政者修身以德感化」（如 analects.12.19.b、02.01.a），是語料中針對儒家德化最直接的反駁，但沒有任何衝突紀錄涉及修身感化。",
+   "suggestion_zh": "新增一筆衝突：以身感化對以賞罰令下（36.04.a 對 analects.12.19.b 或 xiaojing／中庸相應主張），條件註明〈難一〉是論辯體。"
+  },
+  {
+   "where": "comparison.positions[mohism].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫「所收此筆未另述」與主張不符。mozi.35.05.j 的 claimed_consequences 列出：人們在家孝慈、在鄉弟長，出入有節、男女有辨，治官府不盜竊、守城不崩叛、君有難則死、出亡則送。",
+   "suggestion_zh": "補上這些宣稱後果（並可註明因果讀法有爭議）；reasons_zh 同時說明原文是對古聖王的敘述。"
+  },
+  {
+   "where": "clusters[clu.governance.law_vs_virtue.05] / [13]",
+   "severity": "major",
+   "problem_zh": "mozi.35.05.j 只說聖王發憲令、設賞罰以勸賢，卻同時歸入 05「禮義教化為先……教化無效後施刑」與 13「嚴厲必行的刑罰治民禁姦」。原文沒有禮義教化的先後，也沒有嚴刑或必罰。",
+   "suggestion_zh": "兩群都移出或標 peripheral；另立「以賞罰勸賢」群，或併入一個只說設賞罰的群。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "major",
+   "problem_zh": "差異幾乎只比較儒法（另有阿奎那、巴利各一），沒有任何一條處理道家與儒家、道家與法家、墨家與他家的差異。道家不以智、禮、刑名為治與儒家以禮教民的分歧（如 daodejing.58.c、65.g 對 liji.05.042.p01.b）是本概念的重要分歧，卻只出現在「共通」一側。",
+   "suggestion_zh": "增列道儒在 norm、assumptions 上的差異，以及道法在賞罰上的差異。"
+  },
+  {
+   "where": "comparison.agreements / positions[confucianism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "漏掉荀子 23.03.b（立法度、重刑罰以禁之）與法家的交集，也未指出它與程頤 jinsilu.08.009.a（不尚威刑）在刑罰輕重上的儒家內部差異。",
+   "suggestion_zh": "在 internal_variation_zh 寫明刑罰輕重的分歧；agreements 可加一筆儒法部分主張都用法度賞罰（overlapping，理由與主從不同）。"
+  },
+  {
+   "where": "conflicts[conf.governance.law_vs_virtue.ancient-law-vs-changing-law]",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但 conditions_zh 自己說若「先王之法」指原則則衝突縮小，屬讀法依賴。另韓非 hanfeizi.06.05.c「必以先王之法為比」與 54.02.a、49.13.a（無先王之語）之間的法家內部張力未記。",
+   "suggestion_zh": "type 改 interpretive（logical 作 alternative），狀態 contested；補記法家內部對先王之法的說法。"
+  },
+  {
+   "where": "conflicts[conf.governance.law_vs_virtue.wheel-king-vs-severity]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 已判定兩邊文類與情境不同、不宜視為相反命令，type 卻是 contextual 衝突；且 a 方引文只有「rājā daḷhanemi nāma ahosi cakkavattī dhammiko dhammarājā」，沒有本衝突依據的「不用刀杖」。",
+   "suggestion_zh": "type 改 no_conflict；引文改用「adaṇḍena asatthena dhammena abhivijiya ajjhāvasi」。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh / consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「不傷害有情」只來自注釋 mn91.p02.d 對「法」的解釋，不是經文給的理由；「大地受其統治」是敘述內容，不是宣稱後果。",
+   "suggestion_zh": "reasons_zh 寫「經文未給理由；注釋以五戒解釋『法』」，consequences_zh 寫「未另述」。"
+  },
+  {
+   "where": "clusters[02] / [08] / [09] / [12]",
+   "severity": "minor",
+   "problem_zh": "部分成員與群規範不合：xiaojing.08.a、08.b（不遺小國之臣、不侮鰥寡）不涉及不待刑賞的感化；jinsilu.09.006.e（鄉社科條）不是先王成法；daodejing.30.e（不用兵）不是刑賞或法網；hanfeizi.25.04.b（治世使人樂生愛身）沒有說以法為準。",
+   "suggestion_zh": "改標 peripheral 並加 note_zh，或移到較合適的群。"
+  },
+  {
+   "where": "clusters[clu.governance.law_vs_virtue.16]",
+   "severity": "minor",
+   "problem_zh": "同一群同時收「法固定不遷」（49.07.d、53.01.a）與「法隨時轉」（54.02.a），規範相反，且 conflicts 已把兩者記為衝突組。",
+   "suggestion_zh": "固定與隨時調整分群，或在 note_zh 明寫群內張力並連到該衝突。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：法家各筆幾乎全出自《韓非子》一書（含〈難〉篇等論辯體）；道家《老子》各筆是河上公或王弼讀法。另韓非所斥的「仁義惠愛」常有特定用法。",
+   "suggestion_zh": "增列「不能以《韓非子》代表所有法家」「不能把注釋讀法當作《老子》原文」「不能說韓非否定一切意義上的仁愛」。"
+  }
+ ]
+}

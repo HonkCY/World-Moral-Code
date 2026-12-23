@@ -1,0 +1,85 @@
+{
+ "concept": "monastic.alms",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "930 筆主張全部有歸群，引用架構大致可用。主要問題：一、耆那教「不受特備物」寫得過於絕對，漏掉語料中的例外，並連帶使轉給開緣的對照失實；二、兩處衝突證據引文單獨呈現時意思與所要支持的主張相反；三、漏列梵網經禁別請與四分律受請之間的內部分歧。其餘為措辭、分類與 cannot_claim 的小問題。抽查範圍為比較、衝突與部分分群，非逐筆核對全部主張。",
+ "issues": [
+  {
+   "where": "comparison.positions[jainism] | comparison.differences[norm] | comparison.summary_zh | clusters[clu.monastic.alms.01].note_zh",
+   "severity": "major",
+   "problem_zh": "分析把耆那教寫成一律不受特備物（群 01 註明「耆那教範圍是一切特備物」），漏掉語料中的例外：clm.acaranga.2.05.01.p01.e 明載衣物若已由另一人占有則可接受；clm.acaranga.2.01.01.h 依製備者、所屬與是否嘗食區分可受與不可受（例外欄有可受情形）；clm.sutrakritanga.2.05.f 說接受特備物有時招罪，經典允許時則不會。",
+   "suggestion_zh": "立場、差異與群註改為「原則上不受特為己備之物，但依所有權轉移、是否嘗食等有條件例外，另有經文稱經典允許時無過」，並引上述三筆；不要用「一切」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.alms.killed-for-monk-transfer] | conflicts[conf.monastic.alms.prepared-food-vs-invitation]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 稱耆那教所收主張「未見相同的轉給開緣」，並以此作兩傳統的對照。但耆那教有依所有權轉移而可受的主張（clm.acaranga.2.05.01.p01.e 的例外、clm.acaranga.2.01.01.h），且 prepared-food 一筆引了 p01.e 卻沒提它的例外。兩邊條件不同（耆那看占有與嘗食，上座部注釋看受者是否知情），但不能說耆那教沒有轉手開緣。",
+   "suggestion_zh": "改寫為：耆那教也有依占有人改變而可受的情形（限所引衣物、食物條文），與上座部以「知情與否、為誰而殺」劃界不同；並說明耆那例外未明言及於伴隨殺生的情形。"
+  },
+  {
+   "where": "conflicts[conf.monastic.alms.killed-for-monk-transfer].description_zh",
+   "severity": "minor",
+   "problem_zh": "描述「受者知情而轉給不知情的比丘食用，二人皆無犯」漏掉關鍵條件：知情的第一位比丘自己沒有吃（clm.pli-att.mn55.p02.c 的條件欄）。讀者會以為知情受用也無犯。",
+   "suggestion_zh": "補上「知情者未食用、僅轉給」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.alms.dhutanga-vs-optional].evidence[side b]",
+   "severity": "major",
+   "problem_zh": "side b 引文「Yāvajīvaṁ piṇḍapātikā assu; yo nimantanaṁ sādiyeyya, vajjaṁ naṁ phuseyya.」是提婆達多提出、被佛陀拒絕的要求（終身常乞食、受請即有過），意思正好與 claim clm.pli.vin.bu.ss10.origin.b（可自選受請）相反。",
+   "suggestion_zh": "改引同一主張的「yo icchati piṇḍapātiko hotu, yo icchati nimantanaṁ sādiyatu」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.alms.broken-precepts-vs-brief-metta].evidence[side a]",
+   "severity": "major",
+   "problem_zh": "side a 引文只截到「吞熱鐵丸……但不會因此墮地獄」（na tveva tappaccayā…nirayaṁ upapajjeyya），說的是對照的熱鐵丸，不是破戒受食；單獨呈現會讀成相反意思。",
+   "suggestion_zh": "改引同一主張的下一句「Yañca kho so … saddhādeyyaṁ piṇḍapātaṁ paribhuñjati … nirayaṁ upapajjati」。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] | conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "漏掉東亞大乘內部的分歧：梵網經 clm.fanwang.minor27.a 說「一切不得受別請利養入己」，同一 system 的四分律主張則預設比丘可受個別的請（clm.sifen-bhiksu.pc047.a 受供藥之請、clm.sifen-bhiksu.pd03.a 於學家「先受請」即可受食）。立場的 internal_variation_zh 只寫「聲聞律與菩薩戒的著眼不同」，沒說出這個差異；分析只把別請衝突記為大乘對上座部。",
+   "suggestion_zh": "新增 intra_tradition（alternative: contextual／interpretive，對象為菩薩戒與聲聞比丘律）衝突，並在立場與摘要中寫明四分律開許受請的情形。"
+  },
+  {
+   "where": "conflicts[conf.monastic.alms.dhutanga-vs-optional] | conflicts[conf.monastic.alms.penalised-monk-alms-practice]",
+   "severity": "minor",
+   "problem_zh": "兩筆依自身 resolution 都不是實際衝突（自願頭陀支與可自選受請相容；處分期間暫停受持是對象與時段不同），卻分別標為 intra_tradition、contextual。另 penalised 一筆 side a 引的是次第乞食支（sapadānacārika），但被禁的是常乞食支（piṇḍapātika）。",
+   "suggestion_zh": "考慮改標 no_conflict（或保留 contextual 並註明不構成衝突）；penalised 的 side a 改引 clm.pli-vism.02.03.a。"
+  },
+  {
+   "where": "conflicts[conf.monastic.alms.gifts-hindu-theravada] | comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "「不受贈與」的兩筆（clm.manu.06.001-010.p、clm.apastamba.2.22.01-12.f）都只針對林居者，衝突標題卻寫「出家遊行者」，描述與立場寫「林居者、遊行者不受贈物」。遊行者的相關主張是厭棄伴隨尊禮的所得（clm.manu.06.050-060.n），不等於不受贈。另外耆那教 clm.uttaradhyayana.06.f（一根草的禮物也不受）未納入；side b 引的是攝頌目錄句。",
+   "suggestion_zh": "對象改寫為林居者；遊行者另述。可加入耆那教主張，side b 改引受施衣的正文主張（如 clm.pli.vin.kd08.01.p07.a）。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "把梵網經的分配共享對照「耆那教按個人誓願決定是否分食」，容易讀成耆那教沒有共享義務。clm.acaranga.2.01.05.h 明定受贈給眾人的食物不得獨占，須告知他人分食。",
+   "suggestion_zh": "補引 2.01.05.h：對指明給眾人的食物必須共享；個人乞得之食是否分給同修才依誓願。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "「耆那教行乞者按病者所需乞取但不得假稱病者」失實。clm.kalpa-samacari.06.c 是：為病者乞食時，不得把施者多給的飲食假稱是為病者而受取。所引兩筆也限雨季安居。",
+   "suggestion_zh": "改為「不得假借病者名義多受飲食（安居期間規定）」。"
+  },
+  {
+   "where": "comparison.agreements[0] | comparison.positions[hinduism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "知量一條標為 same_norm_different_reasons，但所引耆那、印度教主張多未附理由；印度教理由寫「節制與不執著」，所查主張 justifications 為空，相關內容出自後果欄（執著乞食者亦執著感官對象、尊禮所得使人受束縛）。",
+   "suggestion_zh": "kind 改為 same_norm，或引出各方確有理由的主張；印度教理由註明「所收主張多未明說理由，僅由宣稱後果可見」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：耆那教只收白衣派系文獻的英譯（不能推及天衣派）；東亞大乘只收四分律與梵網經（不能推及漢傳實際僧制或禪門等）；不能說耆那教一律不受特備物；上座部大量主張出自注釋書與清淨道論。末兩條「未收基督宗教、伊斯蘭」宜限定為「本概念下未收」。",
+   "suggestion_zh": "補上述條目並修改措辭。"
+  },
+  {
+   "where": "clusters[clu.monastic.alms.19] | clusters[clu.monastic.alms.14] | clusters[clu.monastic.alms.01]",
+   "severity": "minor",
+   "problem_zh": "部分成員與群規範不符：19（開許受請與供養）含禁止求他人物永久讓與的 clm.pli-att.kkh.ss06.a、不宜往訪不敬之家的 clm.pli-att.dhp.04.03.p02.a、不隨佛赴請的 clm.pli-att.an1.219-234.p03.d；14（乞食維生）含不受眼藥催吐劑香料的 clm.sutrakritanga.2.01.p05.i、如來不以手受食的 clm.pli.vin.kd01.04.c；01（不受特備物，negative）含開許性的 clm.pli-att.mn55.p02.c 與不受異說者供助的 clm.acaranga.1.07.01.b。",
+   "suggestion_zh": "移至相符的群，或在 note_zh 逐筆註明與核心的差別（開許者尤須標明）。"
+  }
+ ]
+}

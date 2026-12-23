@@ -1,0 +1,61 @@
+{
+ "concept": "knowledge.learning",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體比較大致能由主張支持，措辭中性，cannot_claim 基本恰當。主要問題：儒家立場與相近點漏掉對異端、異術的限制；印度教師資衝突漏掉摩奴 2.241 的困境條件；傳道書／箴言衝突依賴未揭露的爭議讀法；一條禁止學世俗之學的戒被歸入正向科目群。另有數項次要的歸群與標示問題。大傳統（上座部、儒家、猶太等）以抽樣方式查讀，未逐筆檢查全部 1426 筆。",
+ "issues": [
+  {
+   "where": "comparison.positions[confucianism] / agreements[某些學問不應學習] / differences[scope]",
+   "severity": "major",
+   "problem_zh": "儒家立場完全沒有提到對「異端」「異術」及佛老之學的限制，但所收主張明確有（clm.analects.02.16.a/b/c、clm.xunzi.21.14.n、clm.xunzi.21.15.d、clm.mencius.3A.04.p04.b、clm.chuanxilu.1.124.a；分群 clu.37 也收了）。「某些學問不應學習」的相近點因此漏掉儒家，讀者會以為儒家對外部學說沒有界限。",
+   "suggestion_zh": "在儒家 position_zh 與 internal_variation_zh 補上異端、異術的限制（註明 02.16 有不同讀法、多出自注家，傳習錄中也有較寬的說法如 clm.chuanxilu.1.049.a），把 confucianism 加入該 agreement，並在 scope 差異中與錫克「可為一般知識讀他教典籍」對照。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.learning.hindu-teacher-source]",
+   "severity": "major",
+   "problem_zh": "描述只說摩奴許從出身較低者取善學（02.237-240），漏掉緊接的 clm.manu.02.241-249.a：向非婆羅門受學只在困境時允許，與高達摩 07.01 條件相同。缺了這條，摩奴與高達摩看似對立，resolution 也說「範圍界線文本未盡明」。該主張在分群 clu.39 中，衝突與比較的 exceptions 都沒有引用。",
+   "suggestion_zh": "把 clm.manu.02.241-249.a 加入 claims、evidence 與描述；改述為：兩書對向非婆羅門受學經典都限於困境，摩奴另許從各處取善言、技藝；分歧只剩阿跋斯檀跋所引論師「其餘的法」的範圍。依此調整類型與狀態。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.learning.ecclesiastes-proverbs-study]",
+   "severity": "major",
+   "problem_zh": "箴言一方用的 clm.proverbs.19.22-29.i 是爭議讀法：原文 חדל 是「停止」的命令式，該筆讀作反諷警告；另一筆 clm.proverbs.19.22-29.j 讀作「停止聽取使人偏離的訓誨」。衝突紀錄沒有揭露，把「不可停止聽訓誨」當成確定文義。",
+   "suggestion_zh": "在 description／conditions 註明此為反諷讀法並提及 .j 的另一讀法；或改用其他無爭議的勤學主張（如 clm.proverbs.23.15-28.h、clm.proverbs.04.01-09.b），或改列 no_conflict。"
+  },
+  {
+   "where": "clusters[clu.knowledge.learning.26]",
+   "severity": "major",
+   "problem_zh": "clm.pli.vin.bi.pc49.origin.a 是禁止比丘尼學世俗之學（tiracchānavijjā）的戒條，卻放在正向群「應學習特定科目（詩禮樂射等）」中，方向相反。",
+   "suggestion_zh": "移出此群，只保留在 clu.37（不學有害、不正之學）。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "世間學問只寫出家人禁學世論、畜生明與准學曆數；在家面向的 clm.pli.dn31.p03.e（弟子恭敬領受師長所授技藝）與 clm.pli-att.kp8.p01.a（技藝、學問列為一種伏藏）未反映，易讀成上座部整體不重世間技藝。注釋另有稱許無害技藝之條（如 clm.pli-att.kp5.p15.c），但標在其他概念。",
+   "suggestion_zh": "在 internal_variation_zh 補一句：在家倫理中弟子向師長學技藝受肯定；並註明稱許技藝的條目多標在 work.livelihood 等概念。"
+  },
+  {
+   "where": "conflicts[conf.knowledge.learning.theravada-worldly-lore]",
+   "severity": "minor",
+   "problem_zh": "禁學世間雜學與准許／要求學半月日數、星宿位置，所指事項不同；紀錄自己也說只有把曆數算作畜生明時才衝突，列 contextual（對象、時間不同）不合。resolution 又說「所收主張未直接說明界線」，但 clm.pli.vin.bi.pc49.origin.a 的語釋（外道的、無益的）與 clm.pli-att.kkh.bi.pc49.a 的列舉已提供部分界定。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，引用上述兩筆說明界線（並註明屬比丘尼戒的語釋與注釋）。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "「《道德經》《莊子》多主張絕學」中，《莊子》的絕學語句多是郭象注（clm.zhuangzi.13.09.b、13.10.b、22.08.c），不是本文；cannot_claim 也未提醒。",
+   "suggestion_zh": "改為「《道德經》本文與《莊子》部分本文及郭象、河上公等注」，分別標示本文與注，並在 cannot_claim 加一句不能把注家的「絕學」直接當作《莊子》本文。"
+  },
+  {
+   "where": "comparison.positions[islam].stances（及 clusters）",
+   "severity": "minor",
+   "problem_zh": "islam 的 stances 含 exempt，實際來自 clm.riyad.241.n／055.p03.b（學者與學習者不在塵世詛咒之列），並非學習義務的豁免，讀者會誤解為伊斯蘭有免學規定。",
+   "suggestion_zh": "自 stances 去掉 exempt，或在 scope_zh 說明其含義；並回報該主張的立場標記宜改為 praise。"
+  },
+  {
+   "where": "clusters[clu.knowledge.learning.07 / 34 / 35 / 02 / 03]",
+   "severity": "minor",
+   "problem_zh": "數筆歸群與群義不合：clm.pli.sn37.11.a（少聞等五法趣向惡趣）列為 07「向佛請問特定教說」core；clm.pli-att.dhp.14.08.a（聞法僧和之樂）列在 34「世間學問技藝」；clm.pli-att.dhp.04.03.p02.a/b（該不該往訪某家）列在 35；clm.quran.047.r01.a（拒信阻道者）列在 02；clm.pli-att.kp8.p01.a（技藝學問為伏藏）列在 03「研習本傳統教法」。",
+   "suggestion_zh": "sn37.11.a 只留 clu.36；dhp.14.08.a 改入 03；kp8.p01.a 改入 34 或 08；dhp.04.03 與 quran.047.r01.a 與學習無實質關係，另列說明或回報概念標記有誤。"
+  }
+ ]
+}

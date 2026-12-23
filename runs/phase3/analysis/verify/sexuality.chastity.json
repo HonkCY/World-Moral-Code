@@ -1,0 +1,115 @@
+{
+ "concept": "sexuality.chastity",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "共 7 項主要、11 項次要問題。主要問題：猶太教後果一句語意寫反；出家禁慾的共同點漏掉印度教出離者與林棲者；缺少「性行為限於許可關係」的跨傳統共同點與性別不對稱的差異；兩筆衝突在對象不同時仍標為 logical；第 12 群混入不同規範。364 筆主張均已歸群。查核以主張摘要、分群與衝突紀錄為主，僅抽查部分完整紀錄與引文。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫作「貞潔指控屬實者處死」，意思與原主張相反。clm.deuteronomy.22.13-21.d 說的是丈夫指控女子婚前不貞、且找不到貞潔憑據（指控屬實）時，該女子被石頭打死；不是「貞潔」的指控。",
+   "suggestion_zh": "改為「丈夫指控新婦婚前不貞、且查無貞潔憑據時，該女子處死（申命記所載）」。"
+  },
+  {
+   "where": "comparison.agreements[佛教與耆那教出家者皆須戒絕一切性交]",
+   "severity": "major",
+   "problem_zh": "漏掉印度教的出離者與林棲者。所收主張明確要求其守梵行（clm.apastamba.2.21.01-10.f、clm.apastamba.2.21.11-21.d、clm.gautama.03.01-12.f、clm.manu.06.022-026.h），且 clu.sexuality.chastity.01 已歸入同群。現行寫法讓讀者以為終身或出離階段的禁慾只見於佛教與耆那教。summary_zh 第二句也有同樣偏向。",
+   "suggestion_zh": "systems 加入 hinduism 並引上述主張，註明印度教是依人生階段進入出離／林棲後適用；summary_zh 一併修改。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "缺少本概念下跨傳統最明顯的相近要求：性行為限於許可的關係、不越界（clm.quran.023.r01.d、clm.srm.16.z、clm.pli.snp2.14.p02.f、clm.enchiridion.33.i、clm.westminster-lc.Q138.a）。現有第一條只說「稱許自制」，過於籠統，也沒有列錫克教與斯多葛。",
+   "suggestion_zh": "新增一條 overlapping（不用 same_norm）：各傳統要求性行為不越出其認可的界線；同時寫明界線不同，例如古蘭經包括右手所擁有者，上座部此處只言不侵他人之妻，愛比克泰德只言婚前盡力潔淨與合乎規範。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "major",
+   "problem_zh": "沒有寫出性別不對稱。守節、從一而終、婚時貞潔憑據與死刑等要求在所收主張中只針對或主要針對女性（clm.manu.05.158-169.a、clm.jinsilu.06.013.b、clm.jinsilu.06.013.c、clm.deuteronomy.22.13-21.d），另一些則男女並舉或只對男性說（clm.quran.024.r04.d、clm.srm.16.z、clm.srm.16.al、clm.chrys-mt.h059.p11.d）。這是本概念的重要差異。",
+   "suggestion_zh": "在 differences 增加一條 population 面向，分列只對女性、只對男性、男女並舉的主張；不作評價。cannot_claim 增加「不能說各傳統的貞潔要求對男女相同」。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.chastity.virginity-vs-rambam]",
+   "severity": "major",
+   "problem_zh": "標為 logical 不成立。clm.trent-cat.2.matrimony.p04.d 是推崇與勸勉（非要求），clm.mt-deot.3.01.a 是禁止以極端方式（含不娶妻）逃離嫉妒、貪欲、求榮；兩者對象是不同社群，動機與脈絡也不同。依指引，logical 須是相同條件下一方要求的正是另一方禁止的。for_person_zh「須先決定依哪一套權威」也超出分析所能支持。",
+   "suggestion_zh": "改為 interpretive（alternative_types: contextual）；description 寫明 Rambam 段落的動機脈絡；for_person_zh 改為條件式敘述，例如「若把該段讀作普遍禁止為虔敬而不婚，兩者才不能同時作為理想」。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.chastity.lifelong-celibacy-vs-riyad]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但紀錄自己寫「前者僅約束受具足戒者，後者對先知的信眾發言」「適用對象可分開」。對象不同，依指引應為 contextual。另 clm.riyad.014.p01.d 的立場是 discourage。",
+   "suggestion_zh": "type 改為 contextual，alternative_types 可留 logical（僅在假設同一人同受兩者約束時）。"
+  },
+  {
+   "where": "conflicts（遺漏：christianity 與 islam）",
+   "severity": "minor",
+   "problem_zh": "只記錄上座部比丘律與該聖訓的張力，沒有記錄或檢查特利騰教理推崇童貞（clm.trent-cat.2.matrimony.p04.d，亦可配 clm.matthew.19.10-12.a）與 clm.riyad.014.p01.d 不認可立志不娶之間的評價相反。這一組雙方都是對一般信眾發言，比比丘律一組更接近同一對象。",
+   "suggestion_zh": "新增一筆 interpretive 或 contextual 的衝突（或 no_conflict 並說明理由）。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.chastity.single-life-vows]",
+   "severity": "minor",
+   "problem_zh": "爭點是能否以誓願固定獨身，但 side a 的證據是 clm.trent-cat.2.matrimony.p04.d（童貞優於婚姻），該句沒有談誓願；claims 中談守貞誓願的 clm.aquinas-st.2-2.q154.a10.b 沒有出現在 evidence。",
+   "suggestion_zh": "side a 改用或加入 clm.aquinas-st.2-2.q154.a10.b 的引文。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.chastity.lay-brahmacariya].description_zh",
+   "severity": "minor",
+   "problem_zh": "寫「佛陀稱述行梵行的在家陶師」，但 clm.pli.mn81.p03.j 的主張是迦葉佛以此稱述陶師。",
+   "suggestion_zh": "改為「迦葉佛稱述」（由釋迦佛轉述亦可寫明）。可另引 clm.pli.an8.21.p01.e 作在家受持梵行的例子。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.chastity.sex-faulty-or-not]",
+   "severity": "minor",
+   "problem_zh": "巴利一側是注釋對「非梵行」一詞的釋義（非最勝之行、村俗之法），語境是布薩／梵行；《摩奴》一側說性交無罪過而戒絕有大果報。兩邊未必回答同一問題，容易讀成佛教主張性交一律有過。",
+   "suggestion_zh": "在 description_zh 寫明注釋句是詞義解釋、未就在家婚內性行為判為過失；可改 no_conflict 或保留 interpretive 並補此限定。"
+  },
+  {
+   "where": "clusters[clu.sexuality.chastity.12]",
+   "severity": "major",
+   "problem_zh": "「稱揚梵行並帶來果報」一群混入不同規範：uttaradhyayana.12.p02.k/.m/.n 是捨棄財產、驕慢、欺騙（與性自制只是並列）；.l 是要求離棄女性；pli.dn19.p07.a–c 是捨我所、獨一、專注於悲；yogasutra.2.30.d 是禁制（要求）而非稱揚；pli.mn8.p02.d 是立願行梵行。讀者無法由標籤看出差別。",
+   "suggestion_zh": "要求類（yogasutra.2.30.d、uttaradhyayana.12.p02.l、mn8.p02.d 等）移到要求群；與貞潔無直接關係的並列項移出或另成一群並註明「概念標記疑有誤」。"
+  },
+  {
+   "where": "clusters[clu.sexuality.chastity.22]",
+   "severity": "minor",
+   "problem_zh": "把寡婦／分居者不再婚，與丈夫在世時妻子的忠貞（manu.05.158-169.g、manu.09.025-030.b、srm.16.al）放在同一群；兩者是不同規範。",
+   "suggestion_zh": "拆成「喪偶或分居後不再婚」與「妻子對丈夫忠貞」兩群（後者可併入 17 並註明只對女性）。"
+  },
+  {
+   "where": "clusters[clu.sexuality.chastity.10]",
+   "severity": "minor",
+   "problem_zh": "pli.mil5.1.6.p02.b 的主體是林居苦行者 Dukūla 與 Pārikā，不屬「在家者自願受持梵行」（除非說明其為夫婦身分的修行者）。",
+   "suggestion_zh": "移群或在 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.sexuality.chastity.01]",
+   "severity": "minor",
+   "problem_zh": "yogasutra.2.30.d 是修瑜伽者的禁制，不限出家者，卻列在「出家者完全戒絕性行為」。",
+   "suggestion_zh": "移出該群，改入對一般修行者的要求群。"
+  },
+  {
+   "where": "clusters[clu.sexuality.chastity.17 / 23]",
+   "severity": "minor",
+   "problem_zh": "17 群標籤是性的節制，卻含 quran.066.r02.f（相信主的言語與經典）與 riyad.032.p02.b（嬰兒故事）；23 群「藉婚姻保全貞潔」含 pli.snp2.14.p02.f（不侵他人之妻），並非以婚姻守貞。",
+   "suggestion_zh": "前兩筆移到敘事群（18 已收）；snp2.14.p02.f 自 23 移除。"
+  },
+  {
+   "where": "clusters[clu.sexuality.chastity.20].note_zh",
+   "severity": "minor",
+   "problem_zh": "「Trent 40 則禁止立誓不遵行勸諭」指涉不明，所指應是 clm.trent-cat.3.02.p07.f。",
+   "suggestion_zh": "改用主張 id 或正確章節名。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "「分居者或寡婦宜不再婚」把兩種強度併為「宜」：離開丈夫的妻子是「應」保持不嫁或和好（clm.1-corinthians.07.08-11.d、clm.trent-cat.2.matrimony.p08.b），寡婦維持現狀才是「更有福」的勸勉。也未提不能自制者宜結婚（clm.1-corinthians.07.08-11.b，若未標本概念請註明），這是獨身推崇的重要限定。",
+   "suggestion_zh": "分開寫兩種強度，並在 scope 或 internal_variation 補上結婚的限定。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "未提醒：各傳統「貞潔」所許可的性關係範圍不同（例如含右手所擁有者），也未提醒暫時禁慾不等於推崇終身禁慾。",
+   "suggestion_zh": "補這兩條。"
+  }
+ ]
+}

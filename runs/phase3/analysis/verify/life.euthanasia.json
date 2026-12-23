@@ -1,0 +1,22 @@
+{
+ "concept": "life.euthanasia",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "6 筆主張都已分入分群，引用的 id 與罪名（波羅夷、突吉羅）和主張紀錄相符；只有上座部而不作跨傳統比較、未列衝突，可以接受。主要問題有二：沒有說明「安樂死」是整理者的分類，多數判例原文沒有動機，d、e 兩案的對象是受刑人；「其他傳統在此概念下語料未收」容易讓讀者以為語料中沒有相近規範，但四分律比丘、比丘尼波羅夷第三條（未標此概念）有「歎死、勸死」的戒文。另有分群標籤與範圍、cannot_claim 的次要問題。",
+ "issues": [
+  {"where": "notes_zh; clusters[clu.life.euthanasia.02]; clusters[clu.life.euthanasia.03]", "severity": "major",
+   "problem_zh": "分析沒有交代把這些判例歸入「加速死亡與安樂死」是整理者的分類。cases-p05.d、e、f、g 的 known_issues 都說原文沒有說動機（d 只有「不要折磨這個人」這句話；f、g 沒有說是否為了免於痛苦）；d、e 的對象是刑場上的受刑人（另標 justice.capital_punishment），不是病人。6 筆中只有 cases-p01.a 明說出於悲憫。讀者可能把這三群讀成律典對安樂死的直接規定。",
+   "suggestion_zh": "在 notes_zh 與群 note_zh 加上：「安樂死」是整理者的分類；除 cases-p01.a（悲憫、病比丘）外，原文未說明動機是為了解除痛苦；d、e 是處決情境；rule.b 是一般性的讚死、勸死戒條，不限於病人。d、e 可考慮標 fit=peripheral。"},
+  {"where": "notes_zh（「其他傳統在此概念下語料未收」）", "severity": "major",
+   "problem_zh": "語料中有相近規範，只是沒有標 life.euthanasia：clm.sifen-bhiksu.pj03.a、clm.sifen-bhiksuni.pj03.a（east-asian-mahayana，四分律）禁止斷人命、持刀授人及歎死、譽死、勸死；上座部注釋 clm.pli-att.kkh.pj03.p02.f 也解釋讚死、勸死。它們標在 life.killing_humans／life.suicide。寫成「語料未收」與語料現況不完全相符。",
+   "suggestion_zh": "改為「其他傳統沒有主張被標在本概念下」，並指出四分律有相近的歎死、勸死戒文（標在殺人與自殺概念），是否納入本概念待整理者決定；若補標，應重做分群並考慮建立比較紀錄。"},
+  {"where": "clusters[clu.life.euthanasia.01].label_zh; clusters[clu.life.euthanasia.03].label_zh", "severity": "minor",
+   "problem_zh": "標籤寫「出家眾」，但群內主張（rule.b、cases-p01.a、cases-p05.e）的對象只有比丘；norm_zh 也寫比丘。「出家眾」包含比丘尼及其他傳統的出家者，範圍較寬。",
+   "suggestion_zh": "標籤改為「比丘不得……」；若要涵蓋比丘尼，需引用相應主張。"},
+  {"where": "clusters[clu.life.euthanasia.02].norm_zh", "severity": "minor",
+   "problem_zh": "norm_zh 寫「比丘或比丘尼不得叫劊子手一擊殺死受刑人，也不得……指點致死方法」，但劊子手案只有比丘的主張，比丘尼只有指點親屬一案（cases-p05.g）。同群也把「請劊子手速殺受刑人」和「向傷者親屬指點飲品」兩種情境併在一起。",
+   "suggestion_zh": "改寫為分別說明各案對象（比丘：劊子手案與親屬案；比丘尼：親屬案），或把處決情境另立一群並與 03 群互相註明。"},
+  {"where": "notes_zh（不能推論的事項）", "severity": "minor",
+   "problem_zh": "缺少兩項界線：判罰取決於意圖與結果（例如 e 案劊子手不照話做只犯突吉羅；律文另有無致死意圖不犯的判例 cases-p05.c），不能概括為「凡與他人死亡有關的言行都犯波羅夷」；原文沒有比丘、比丘尼為自己求死或拒絕治療的裁決納入本組。",
+   "suggestion_zh": "在 notes_zh 補上這兩項 cannot_claim。"}
+ ]
+}

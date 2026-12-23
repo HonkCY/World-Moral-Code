@@ -1,0 +1,91 @@
+{
+ "concept": "consumption.waste",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的查核：所引主張大致存在且轉述多數相符，未發現邏輯衝突被誤標。主要問題有三：一、只依概念標記取材，漏掉上座部、耆那教中允許或指示依法丟棄食物、拾食掉落食物、事前不受多棄之食等主張，以及印度教、道家的相關主張；二、群 01 與第一項共識把「不撒落」「拾起吃掉」「收集餘餅」當成同一規範，並對未載理由的僧尼學處推定理由不同的同一規範；三、掉落飯粒一組衝突不成立。另有若干範圍與措辭的小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada] / conflicts[conf.consumption.waste.discard-exceptions] / summary_zh",
+   "severity": "major",
+   "problem_zh": "知識庫有直接回答「食物可否丟棄」但未標 consumption.waste 的上座部主張，分析完全未提：clm.pli.vin.kd15.26.a（布施時掉落的食物允許比丘自行拾取食用）、clm.pli.vin.kd18.05.p02.u（不願吃剩食時應棄於少草處或無生物的水中）、clm.pli.vin.kd06.26.c（餘糖照此方式丟棄）、clm.pli.sn7.9.e（祭餘食的棄置）。另有 clm.pli.mn3.p01.b 以「將被丟棄的剩食」設喻，稱讚不受用者。結果讀者會以為上座部只有「不撒落、不糟蹋」，看不到某些情況下依規定方式丟棄是被指示的。",
+   "suggestion_zh": "在上座部 positions、internal_variation_zh 與差異中補上「剩食在特定情況下依規定方式棄置」與「掉落食物允許拾食」，註明這些主張未標本概念、建議補標；summary 一併修正。"
+  },
+  {
+   "where": "comparison.positions[jainism] / clusters[clu.consumption.waste.02] / conflicts[conf.consumption.waste.eat-all-vs-israf]",
+   "severity": "major",
+   "problem_zh": "耆那教立場寫成「受得的飲食全部受用」，但語料另有 clm.uttaradhyayana.24.f（殘食、廢物應選無生命的適當地點排棄）以及 clm.acaranga.2.01.10.d、2.01.10.e（大部分須棄掉的食物一開始就不得接受）。前者顯示並非一切食物都不得丟棄，後者是與惜食相關的另一條規範（事前避免產生棄物）。兩者均未標本概念，分析也沒有提及。",
+   "suggestion_zh": "立場限定為「不因滋味挑棄、超量時不得未詢問同修就棄置」；補記殘食的棄置規則與不受多棄之食，或至少列入 notes_zh／cannot_claim。"
+  },
+  {
+   "where": "comparison.systems / cannot_claim",
+   "severity": "major",
+   "problem_zh": "語料中有本比較未列傳統的直接相關主張：印度教 clm.apastamba.1.03.34-45.c（不得留下餘食；對象為學徒）、道家 clm.daodejing.27.b（善救物而無棄物；語意偏政治與用人，需看脈絡）；儒家另有 clm.liji.05.027.b（田獵不依禮為暴天物）。summary 說「所收九個傳統」，容易讓人以為其他傳統沒有相關材料。",
+   "suggestion_zh": "在 cannot_claim 或 notes_zh 寫明「不能推論未列傳統沒有惜物教導；語料中有未標本概念的相關主張」並列出 id，建議補標後重做。"
+  },
+  {
+   "where": "clusters[clu.consumption.waste.01]",
+   "severity": "major",
+   "problem_zh": "把不同規範併成一群。四分律 sk040、巴利 sk48／kd18.04 只禁止進食時使飯食遺落（屬威儀與禮儀學處，也標 monastic.deportment／social.etiquette），沒有要求撿起、舔淨或收存；聖訓要求拾起去污食用、舔淨手指食盤；約翰福音是一次事件後收集餘餅。群的 norm_zh「掉落或殘留的食物應撿起、刮淨或收存」對佛教成員並不成立，且佛教成員同列 core。",
+   "suggestion_zh": "拆為「進食時不得撒落（僧尼學處）」與「掉落與殘餘食物要拾食或舔淨（聖訓）」兩群，約翰福音另列或標 variant 於「收存餘食」。"
+  },
+  {
+   "where": "comparison.agreements[0]（進食時不讓食物遺落或任其棄置）",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但各方要求的行為不同（不撒落／撿起食用／事後收集餘餅），約翰福音也不是進食時的規定。所引巴利與四分學處沒有記載理由（clm.pli.vin.bu.sk48.a 的資料註明制戒理由未載），無法說理由不同，也不能推定這些學處的目的是惜食。",
+   "suggestion_zh": "改為 overlapping，陳述限為「都涉及飯食散落或殘餘的處理」；註明佛教學處未載理由、歸在威儀類；cannot_claim 加「不能說眾學法不撒飯粒的目的是避免浪費」。"
+  },
+  {
+   "where": "conflicts[conf.consumption.waste.reasons-food]",
+   "severity": "minor",
+   "problem_zh": "description 說巴利經「以不令信施墮落、憐念在家人為由」。在 clm.pli.an5.235.f 中，「不令信施墮落」就是規範本身（憐念在家人的五項表現之一），不能當作自己的理由。證據引文只有經首句，沒有 saddhādeyyaṁ na vinipāteti；riyad.071.h 的引文也不含所述的「福分」理由。另外了凡與巴利兩筆都標 side b，三方比較的 side 含義不清。",
+   "suggestion_zh": "改寫為「巴利經把不糟蹋信施列為住寺比丘憐念在家人的表現」；證據改引含規範與理由的原文句段。"
+  },
+  {
+   "where": "conflicts[conf.consumption.waste.discard-exceptions]",
+   "severity": "major",
+   "problem_zh": "這組不構成看似相反的要求：一方禁止撒落飯粒，一方要求掉落後拾食，方向一致；例外只是某情形下不犯。標成 contextual 並以「掉落的飯粒可否丟棄」為題，像是虛構的對立。description 說「聖訓要求」，但所引 clm.riyad.109.c 的立場是 recommend。resolution 說比丘戒例外「並不禁止撿食」未引依據，而語料中其實有正面依據 clm.pli.vin.kd15.26.a（允許拾食施落食物）。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，引 kd15.26.a，並把聖訓寫成「要求或建議（依傳述）」。較值得記錄的對照是「剩食應全部受用或分食」（clm.acaranga.2.01.09.e/f）與「不願食用時依法棄置」（clm.pli.vin.kd18.05.p02.u），屬對象不同的 contextual。"
+  },
+  {
+   "where": "clusters[clu.consumption.waste.03].members[clm.pli-att.dhp.05.11.p01.b].note_zh",
+   "severity": "minor",
+   "problem_zh": "note 寫「出於嫉妒」，但該主張的資料註明原文未用「嫉妒」一詞，只說不能忍受對方受款待（擔心他因此留戀此地）。",
+   "suggestion_zh": "改為「比丘因不願對方受款待而丟棄受託轉交的飲食」。"
+  },
+  {
+   "where": "clusters[clu.consumption.waste.02] 與 [03]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.an5.235.e 與 .f 出自同一段、含同一句 saddhādeyyaṁ na vinipāteti，卻分在兩群；群 02 的「分給他人」對 235.e 也不成立（只說親自食用）。群 03 的 norm 限「出家人」，成員卻含在家女子倒掉供食的兩筆故事。",
+   "suggestion_zh": "235.e 併入群 03（或兩群都列並註明）；群 03 的兩筆在家故事另立群，或在 norm 中註明含在家人對受供者的行為。"
+  },
+  {
+   "where": "clusters[clu.consumption.waste.04]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.bu.pj02.analysis-p02.a 是毀壞他人財物（盜戒脈絡）；clm.acaranga.2.05.02.i 的重點是撕好衣使他人誤以為壞（同時標 speech.deception）；clm.pli.vin.bu.np22.analysis-p01.d 只限捨墮程序中領得的末鉢。歸為一般的「用盡其用」會擴大其範圍。",
+   "suggestion_zh": "pj02 改 peripheral；2.05.02.i 與 np22 在 note_zh 寫明條件。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "scope 寫「比丘、比丘尼」、position 寫「鉢尚可用不得另求好鉢」，但鉢的條文只有比丘尼 clm.sifen-bhiksuni.np12.a。",
+   "suggestion_zh": "註明「鉢一條所收僅見比丘尼戒」。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh / differences[strength]",
+   "severity": "minor",
+   "problem_zh": "「律典定突吉羅並列有例外」容易讀成所有律典條文都有例外，實際上所列例外只屬 sk48。differences[strength] 把突吉羅罪名、猶太鞭刑、了凡比同殺生並舉為較強，沒有說明突吉羅是律中輕罪（知識庫標 weak）。",
+   "suggestion_zh": "寫明例外僅見於眾學法 sk48（注釋 kkh.sk48 同）；強度分別寫明突吉羅為輕罪。"
+  },
+  {
+   "where": "comparison.agreements[3]（mohism／confucianism，same_norm）",
+   "severity": "minor",
+   "problem_zh": "墨子要求君主飲食節用、不重斂；孟子所引是批評君主出遊時隨行耗糧、虐民。關切相近但要求的行為不同。",
+   "suggestion_zh": "kind 改為 overlapping。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項必要限制：《了凡四訓》《感應篇》歸於 daojiao 是知識庫分類，不能當作道教整體；《朱子家訓》一筆原文只說思其不易，未直接禁止浪費；朱熹注分賜祭肉的重點含神惠與祭祀，不是一般惜食；君主節用不能直接當作一般人的要求。第一條「不能說所有宗教都要求吃掉掉落的食物」宜寫得更明確：本比較中要求或建議拾食的只有聖訓（巴利 kd15.26.a 是允許）。",
+   "suggestion_zh": "補上述條目。"
+  }
+ ]
+}

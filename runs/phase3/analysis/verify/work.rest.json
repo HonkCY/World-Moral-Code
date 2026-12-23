@@ -1,0 +1,79 @@
+{
+ "concept": "work.rest",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "100 筆主張皆已分群，主要立場大致依所收主張。需修正的大項有三：猶太後果把鞭刑套到安息日；cannot_claim 未交代救命例外的缺口，也沒說明安息日相關主張另歸 worship.holy_days；「農忙與損失」衝突的 b 方引文不支持所述例外，型別也偏重。其餘為引用遺漏、分群標籤與筆數等小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫成「干犯安息日有死刑、剪除、鞭刑等宣告」。所收主張中，安息日的制裁是死刑（clm.exodus.31.12-18.a、clm.exodus.35.01-03.a）、剪除、石刑與贖罪祭（clm.sefer-hamitzvot.neg320.a），沒有鞭刑；鞭刑出現在節期作工（neg323–328）與安息年／禧年農務（neg220、221、224）。制裁被套到錯誤的日子上。另外，耶利米書一筆除「城得以長存」外，也有違者城門被焚、宮殿燒毀的宣告（clm.jeremiah.17.19-27.a），只寫了正面一半。",
+   "suggestion_zh": "依日子分述：安息日為死刑／剪除／石刑（誤犯獻贖罪祭）；贖罪日為剪除；節期聖日與安息年、禧年農務為鞭刑。耶利米書的後果正反兩面都寫。"
+  },
+  {
+   "where": "comparison.cannot_claim / differences[exceptions]",
+   "severity": "major",
+   "problem_zh": "缺少一項必要的限制：本概念下的猶太主張沒有救命或危急情況的例外，讀者容易推成「猶太安息日停工沒有救命例外」。此外，知識庫中有直接相關、但只標在 worship.holy_days 的安息日主張（例如 clm.mark.02.23-28.b「安息日是為人設立的」、clm.mark.03.01-06.a「安息日可以行善救命」、clm.quran.004.r22.b、clm.quran.016.r16.b），本分析沒有納入也沒有交代；現有 cannot_claim 只說伊斯蘭在此概念下無主張，讀者可能以為語料沒有伊斯蘭的安息日內容。",
+   "suggestion_zh": "增列：「不能從本概念的主張推論安息日停工沒有救命或危急例外（相關裁定未收或未標在此概念）」；另註明安息日的部分主張（含馬可福音行善救命、古蘭經安息日經文）歸在 worship.holy_days，本比較未涵蓋。"
+  },
+  {
+   "where": "conflicts[conf.work.rest.harvest-and-loss]",
+   "severity": "major",
+   "problem_zh": "衝突的關鍵是特倫多的「不處理就會損失之物可照料」例外，但 side b 的引文是一般性的禁勞役工作句（all servile works are forbidden…），完全沒有支持這個例外，反而與出埃及記方向相同。另外，兩邊是不同群體、不同日子（第七日安息日與基督宗教節日／聖日），例外原文說的是 feast day，型別用 interpretive／contested 偏重，結構上與 sabbath-lords-day 的 contextual 相同。",
+   "suggestion_zh": "side b 改引例外本身的句子：「Neither are we to suppose that this Commandment forbids attention to those things on a feast day, which, if neglected, will be lost; for this is expressly permitted by the sacred canons.」；型別改為 contextual（或 no_conflict），並說明適用日子不同。阿奎那 p02.b 的「防止迫近損害」例外可一併提及。"
+  },
+  {
+   "where": "comparison.positions[hinduism] / cannot_claim",
+   "severity": "minor",
+   "problem_zh": "立場只寫「國王遊樂後應按時重理政務」，internal_variation 說重點在回到政務。但同一段《摩奴法典》另有主張 clm.manu.07.217-226.k「應就寢，並於適當時間起身而無疲勞」（以及 .f 進食後可遊樂），沒有標在 work.rest。讀者會誤以為所收印度教文本只要求回去工作、不談休息。",
+   "suggestion_zh": "在 internal_variation_zh 或 cannot_claim 註明：同段另有就寢休息的規定（未標在本概念），不能說印度教所收文本沒有談國王的休息。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh / differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "例外寬窄的描述只提「主日較寬」「西敏限必需與憐憫」「特倫多以勞役性工作為準」，略去最具體的差異：阿奎那明列飲食與健康、他人身體安好、防止迫近損害的工作不違反；特倫多明列敬拜布置與照料會損失之物。",
+   "suggestion_zh": "補入這兩組例外，並引 clm.aquinas-st.2-2.q122.a04.p02.b 與 clm.trent-cat.3.03.p06.a。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「忠實守誡者親近神；違者受罰」出自 clm.trent-cat.3.03.p08.b，但該主張不在本立場的 claims 清單，讀者無法由此查證。",
+   "suggestion_zh": "把 clm.trent-cat.3.03.p08.b 加入 claims。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引的墨子、《禮記》勞農、金口若望三筆在紀錄中沒有理由欄，「理由不同」缺正面依據。《禮記》勞農一筆另有讀法保留（Legge 視為祭祀的目的，未必是獨立政令），金口若望是譴責壓榨。三者的對象（人民、農人、雇工、僕役）與要求性質被併成同一句。",
+   "suggestion_zh": "改為 overlapping，或只在有理由欄的主張之間標理由不同；加註對象差異（為政者對人民、主人對僕役）與《禮記》的讀法保留。"
+  },
+  {
+   "where": "conflicts[conf.work.rest.christian-strictness].conditions_zh",
+   "severity": "minor",
+   "problem_zh": "以「從事合法娛樂」為衝突情境，但特倫多與阿奎那的所收文字沒有談娛樂，只寫「未必」，有把未談到當成分歧之虞；side b 引文也只談勞役性工作。",
+   "suggestion_zh": "明寫特倫多、阿奎那未就娛樂表態，可確定的差異限於判準（勞役性／是否妨礙敬拜 對比 連合法俗務與娛樂都停止）；status 維持 provisional 或改 contested。"
+  },
+  {
+   "where": "conflicts[conf.work.rest.sabbath-lords-day].claims",
+   "severity": "minor",
+   "problem_zh": "question_zh 問「停工日是哪一天」，但 side b 端所列的西敏小要理 Q058 只說每七日一整日，沒有指定哪一天；description 中的主日只由阿奎那支持。",
+   "suggestion_zh": "description 註明 Q058 本身未指定星期幾，指定主日的依據為阿奎那一筆（及 Q117 的「安息日或主日」）。"
+  },
+  {
+   "where": "clusters[clu.work.rest.12]",
+   "severity": "minor",
+   "problem_zh": "標籤「不應滯留休息，應回到職務」收入 clm.westminster-sc.Q061.b（不可藉懶散褻瀆安息日）。該條是要求在聖日不怠於敬拜義務，不是回到耕作或職務，與標籤方向不合；trent p05.f（平日完成工作）也是不同的規範。",
+   "suggestion_zh": "Q061.b 移出本群（已在 clu.work.rest.02）；p05.f 另加 note 說明是為了聖日能停工。"
+  },
+  {
+   "where": "clusters[clu.work.rest.01]",
+   "severity": "minor",
+   "problem_zh": "標籤寫「（猶太文本）」，卻含基督宗教主張 clm.luke.23.50-56.a。",
+   "suggestion_zh": "標籤改為「第七日安息日停止工作」，傳統差別留在成員 note。"
+  },
+  {
+   "where": "notes_zh",
+   "severity": "minor",
+   "problem_zh": "寫「共 99 筆立場主張」，實際查詢與分群成員為 100 筆（猶太 64、基督宗教 22、儒 8、上座部 3、印、道、墨各 1）。",
+   "suggestion_zh": "改為 100 筆。"
+  }
+ ]
+}

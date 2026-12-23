@@ -1,0 +1,79 @@
+{
+ "concept": "nature.environment",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "已對照本概念 45 筆主張。引用大體與主張相符。主要問題：巴利掘地戒理由把「人們認為地中有生命」寫成「地中有生命」；兩項跨傳統衝突（掘地與修堤、制伏大地與避免犁耕）缺乏成立基礎；牧地輪放出自譬喻脈絡卻當作土地規範；總述「不污染水」加入了原文沒有的目的。另有數項用詞、分群與 cannot_claim 的小問題。未發現遺漏的重大衝突。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada].reasons_zh | differences[reasons] | clusters[clu.nature.environment.05].note_zh | agreements[3]",
+   "severity": "major",
+   "problem_zh": "掘地戒的理由被寫成「地中有生命」。clm.pli.vin.bu.pc10.rule.a 的原文是「人們認為地中有生命」，其 known_issues 明記佛陀沒有自己主張地有生命。現寫法把俗人的看法寫成律典（傳統）本身的主張，並使「比丘不掘地與避免犁耕都涉及土中生命」的比較看似兩邊理由相同。",
+   "suggestion_zh": "各處改為「人們認為地中有生命（原文未說佛陀主張此點）；這樣做不能令未信者生信」。agreements[3] 註明巴利一側是顧及世人看法，《摩奴》一側是文本自己說鐵尖木器傷害土中生命。"
+  },
+  {
+   "where": "comparison.conflicts[conf.nature.environment.digging-vs-waterworks]",
+   "severity": "major",
+   "problem_zh": "此衝突是造出來的。比丘戒（受戒比丘不得掘地）與《荀子》司空職事（官員修堤通溝）對象不同、傳統不同，沒有同一問題上相反的要求；《荀子》一筆也不是對比丘或一切人說掘地應做。分析自己的 conditions_zh 也承認沒有直接衝突，卻列為衝突並標 status=settled。指引說方向相反不等於衝突。",
+   "suggestion_zh": "刪除此衝突；若要保留對照，放在 differences[population]。"
+  },
+  {
+   "where": "comparison.conflicts[conf.nature.environment.subdue-earth-vs-avoid-ploughing]",
+   "severity": "major",
+   "problem_zh": "此衝突缺乏文本基礎。《創世記》1:28 未提耕作或犁耕（claim 的 known_issues 說制伏的內容與界限未說明）；《摩奴》10.83 只限婆羅門與剎帝利在採吠舍生計時盡力避免農耕（勸阻，非禁止）。兩者受話對象不可能重合，所設條件「同一人同時屬兩者的受話對象」不成立。",
+   "suggestion_zh": "刪除；或至多在 differences 中並列兩者，並說明不構成衝突。"
+  },
+  {
+   "where": "clusters[clu.nature.environment.10] | comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.mn33.p02.b 出自《牧牛者經》注釋：牧牛者的知識是比喻比丘修行能力的素材（同段 p02.e、p02.f、p03.* 即轉為比丘事項）。分析把它當作對土地與草水的規範（「使草與水恢復」，立場 require），未說明是譬喻脈絡，容易讀成上座部有輪牧的環境要求。理由原文是就牛群覓食與飲水而言。",
+   "suggestion_zh": "在群集與立場中明記「出於譬喻比丘修行的經文注釋，描述善牧者的知識，非對信眾的土地規範」，fit 改為 peripheral；position 的 stances 不以此筆支撐 require。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "「印度教、伊斯蘭與佛教都有不污染水的規定」把目的加進了規範。所收佛教戒條的脈絡是威儀與令人生信（制戒緣起是譏嫌比丘像在家人），伊斯蘭與多數印度教條目未附理由；這與同一檔案的 cannot_claim（不能說律典水中排泄戒是為了保護生態）相牴觸。",
+   "suggestion_zh": "改為「都有限制向水中便溺或投入污物的規定」，不用「不污染水」。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「排水與焚林犯突吉羅」的「排水」是錯詞，指的應是向水中便溺吐唾；現寫法意思變成排放或疏導水。",
+   "suggestion_zh": "改為「水中便溺吐唾與焚燒林地犯突吉羅」。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh",
+   "severity": "minor",
+   "problem_zh": "水中排泄戒漏了成立條件「因不恭敬」，以及不只生病、失念與非故意等亦不犯；kd15.32 焚林戒有野火時可放迎火的例外，position 未提（只見於群集註記）。",
+   "suggestion_zh": "補上「出於不恭敬」與迎火例外。"
+  },
+  {
+   "where": "comparison.positions[hinduism].position_zh",
+   "severity": "minor",
+   "problem_zh": "「不得在水中與多種地點便溺」中，多種地點那一筆（clm.manu.04.039-045.i）依其 known_issues 只指排尿，不擴及糞便；水中不得投入糞便是另一筆（04.046-057.q）。",
+   "suggestion_zh": "分寫為「不得在多種地點排尿；不得把尿、糞、唾液、血、毒物等投入水中」。"
+  },
+  {
+   "where": "clusters[clu.nature.environment.07].norm_zh",
+   "severity": "minor",
+   "problem_zh": "norm 寫成「應避免傷害土地與土中生命的犁耕」，漏掉 claim 同列的另一理由「依賴他人」及善人責難，也把理由併進了規範。",
+   "suggestion_zh": "norm 改為「採吠舍生計的婆羅門與剎帝利應盡力避免農耕」，理由另列。"
+  },
+  {
+   "where": "clusters[clu.nature.environment.03]",
+   "severity": "minor",
+   "problem_zh": "群集混合兩種規範：不以堤防損鄰（6B.07、6B.11）與司空修水利使本國百姓能耕作（xunzi.09.24.b，未涉他國）。另 clm.mencius.6B.07.o 明說「曲防」所指原文未說，卻標為「不把水患推給別國」群的 core；該解讀實來自朱注（6B.07.w）。",
+   "suggestion_zh": "6B.07.o 改 peripheral 或 variant 並註明依朱注；09.24.b 另立或在 label、norm 中分列。"
+  },
+  {
+   "where": "comparison.conflicts[conf.nature.environment.war-felling-trees]",
+   "severity": "minor",
+   "problem_zh": "clm.2-kings.03.13-20.a 的 known_issues 寫「故不標 nature.environment」卻帶該立場；notes_zh 已指出，但仍以它建立群集 11、猶太教立場的 require 與本衝突，結論依賴一個待複核的標記。2 Kings 為對摩押的特定神諭，申命記講長期圍城的食用樹，類型較宜以 contextual 為主。",
+   "suggestion_zh": "先複核標記；本衝突歸到 nature.plants / war.conduct，type 考慮改 contextual。position[judaism].stances 的 require 註明部分來自此待複核條目。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項：(1) 不能說耆那教等未列傳統沒有相關教導；語料中有多筆（如 Ācārāṅga 2.10、Sūtrakṛtāṅga 不在植物間或播種地便溺），只是標在 nature.plants。(2) 伊斯蘭另有種植算施捨（clm.riyad.013.p02.m）及《古蘭經》「不可在大地上敗壞」諸筆，未標本概念，後者也不能逕讀為環境規範。(3) 漢傳、南傳另有生草上不得便溺的戒條（如 clm.sifen-bhiksu.sk049.a）未納入。(4) 不能說各傳統禁水中便溺是出於衛生或保護水質。",
+   "suggestion_zh": "補入上述 cannot_claim，或在 notes_zh 說明這些條目因概念標記而未納入比較。"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "concept": "sexuality.adultery",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場大致與所收主張相符。主要問題有四：猶太教《誡命書》的條文被讀成夫妻雙向忠貞；群 04 把忠貞與一夫一妻合併；摩奴委任生子的明文許可與禁止未被納入衝突；「離婚後再婚是否為通姦」的跨傳統衝突漏列。其餘為範圍描述、分群歸屬、衝突型別與 cannot_claim 的較小問題。部分主張只核對了原則欄，未逐筆核對原文引文。",
+ "issues": [
+  {
+   "where": "comparison.agreements[1]（夫妻雙方都應忠貞）",
+   "severity": "major",
+   "problem_zh": "猶太教唯一引用的 clm.sefer-hamitzvot.neg347.a 是「不得與有夫之婦性交，禁令同時約束行淫的男女」。男女同受罰不等於夫妻互負忠貞義務：已婚男子與未婚女子不在該條範圍內，本檔 conflicts[scope-of-adultery] 與 positions[judaism] 也是這樣寫的。這項同意抹去了實際差異。",
+   "suggestion_zh": "把 judaism 從此項移除（除非另找到明言丈夫忠於妻子的主張），並在 differences[population] 寫明：有的要求夫妻互相忠貞，有的禁令以女方是否有夫為界。"
+  },
+  {
+   "where": "clusters[clu.sexuality.adultery.04]",
+   "severity": "major",
+   "problem_zh": "群標籤「夫妻雙方都須忠貞、婚姻只限二人」把兩個不同規範合在一起。「只限二人」只有特倫多教理、金口若望等基督宗教文本支持；同群的摩奴、《誡命書》、上座部 dn31.p04、錫克條文並未要求一夫一妻（語料中上座部 snp1.6.i 還用複數「妻子們」）。《誡命書》neg347 的「男女皆不得」也不是配偶雙向忠貞；aquinas q065.a04.c 談的是妻子自願通姦仍傷害丈夫，不是雙向義務。",
+   "suggestion_zh": "標籤改為「夫妻互負忠貞」；trent-cat.2.matrimony.p07.c、chrys-mt.h062.p02.b 另立「婚姻只限一男一女」群，或標為 variant 並註明僅基督宗教；neg347.a 移回群 01/02；q065.a04.c 改列群 18。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.adultery.brothers-wife-distress]",
+   "severity": "major",
+   "problem_zh": "描述說危難例外只是條文「暗示」，且沒有引用語料中明文的另一方：clm.manu.09.056-070.c 明許斷嗣時經委任由夫弟等取得子嗣；clm.manu.09.056-070.h 又禁止再生族委任寡婦與他人生育。摩奴內部在委任生子上的直接張力（許可與禁止）因此漏掉。",
+   "suggestion_zh": "claims 與 evidence 加入 09.056-070.c 與 .h（可另立一筆「摩奴：委任生子許可與否」的 intra_tradition 衝突），description 改為明文許可、明文禁止與「非危難時」限定三者並列；cannot_claim 註明委任生子在本語料中不一律視為通姦。"
+  },
+  {
+   "where": "conflicts（漏列：離婚後再婚是否為通姦，跨傳統）",
+   "severity": "major",
+   "problem_zh": "群 09 與 differences[norm] 指出基督宗教條文把休妻另娶、娶離婦判為通姦；語料中伊斯蘭 clm.quran.002.r29.d 預設離婚婦女可另嫁他人，猶太教有以休書休妻的程序（clm.deuteronomy.24.01-05.c、clm.sefer-hamitzvot.pos222.a）。目前只記了基督宗教內部的例外問題（intra_tradition）。這些主張標在 sexuality.divorce 而非本概念，但問的正是「什麼算通姦」。",
+   "suggestion_zh": "新增一筆跨傳統衝突（interpretive 或 logical，須寫明條件為已依各自程序離婚後再婚），先以 --full 核對上述主張與申命記 24 章相關主張的內容；若判定不成立，以 no_conflict 記錄。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「不得與配偶以外的男女交合」，但 clm.srm.24.p02.j 的 known_issues 明說原文 par- 只是「別的／他人的」，沒有「配偶」一詞，有較寬與較窄兩讀，本主張不取定。scope_zh 寫「錫克信徒」，原主張對象是已受甘露入教者。",
+   "suggestion_zh": "改為「不得與『別的女子／男子』交合（通常讀作婚外性關係，亦可較窄讀）」，scope 改為已受甘露入教者。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "列舉邪婬範圍時漏掉 clm.youposai.24.p04.a 的「屬自身者」（自己的配偶在非時、非處等情形也算邪婬），這正是它與「通姦」範圍最大的不同；也未提條件欄的受守護者清單。",
+   "suggestion_zh": "補上「自己的配偶在不當時間處所亦在內」，並在 differences[scope] 加入此點。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "systems 漏掉 east-asian-mahayana（youposai 明列「他婦」）。kind 為 same_norm_different_reasons，但道教、錫克的引用主張沒有附理由，無法證明理由不同。",
+   "suggestion_zh": "加入大乘；kind 改為 same_norm，或只對有理由的傳統另寫理由差異。"
+  },
+  {
+   "where": "comparison.differences[scope]／positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "漏掉 clm.manu.08.352-363.d 條件欄的寬定義：在渡口、林中向他人之妻搭話、款待、觸衣飾、同坐床榻等都算通姦行為（saṃgrahaṇa），而且連到致命刑。這是本概念下很重要的界線差異，conflicts[hindu-penalty-severity] 也沒有反映。",
+   "suggestion_zh": "在 differences[scope] 與 positions[hinduism] 補上，並在刑罰衝突註明「通姦」在該條的範圍。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.adultery.keep-or-dismiss-spouse]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 列 logical，但金口若望是「許可」因淫亂休妻（並反對強令留住多人淫亂的妻子），摩奴是指示丈夫在家中拘束並令補贖，屬不同傳統的婚姻制度，沒有同一條件下一方要求、另一方禁止的證據；description 也沒說清金口若望一方是許可而非命令。",
+   "suggestion_zh": "刪去 alternative_types 的 logical，description 寫明「可休（非必休）」；主型可考慮 no_conflict 或 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.adultery.heart-adultery]",
+   "severity": "minor",
+   "problem_zh": "依本筆自己的 resolution，上座部四要素只界定身業道、不表示欲念無過，兩邊並非在同一問題上相反；且 side b 的引文只說邪行是卑劣行為，沒有顯示四要素。claims 也沒收 resolution 提到的阿奎那。同群另有上座部 an7.53（心中不背夫）。",
+   "suggestion_zh": "型別改 no_conflict（alternative: translation_granularity）；side b 換成含四要素的逐字引文，claims 補 aquinas q122.a06.h。"
+  },
+  {
+   "where": "clusters[clu.sexuality.adultery.01]",
+   "severity": "minor",
+   "problem_zh": "有些成員的原則根本不是性行為：ezekiel.33.23-29.d（倚仗刀劍）、ezekiel.33.23-29.f（泛稱可憎的事）、jeremiah.23.09-15.d/e/f 中的虛假行事與助長作惡等，列在「不可通姦」的 variant。",
+   "suggestion_zh": "d、e（虛假行事、助長作惡）等移到群 20，或標 peripheral 並註明僅因同段經文而帶此概念。"
+  },
+  {
+   "where": "clusters[clu.sexuality.adultery.03]",
+   "severity": "minor",
+   "problem_zh": "pli.dn31.p01.a（斷除殺生）、p01.b（斷除不與取）被列在「邪淫的範圍與成立條件」，note 自己寫是殺生、偷盜項。",
+   "suggestion_zh": "移到群 20（邊緣相關），並在 notes_zh 建議檢查其概念標記。"
+  },
+  {
+   "where": "clusters[clu.sexuality.adultery.09]",
+   "severity": "minor",
+   "problem_zh": "chrys-mt.h017.p06.a 記述舊律容許以休書休妻另娶，方向與本群禁令相反，卻以 variant 收在 negative 群。",
+   "suggestion_zh": "標 peripheral 並在 note 寫明是相反的容許（講者視為讓步），或移到衝突紀錄使用。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "clm.sutrakritanga.1.04.1.f 的「通姦者」是英譯者括號補字，經文只說「他們」，known_issues 說對象範圍待核對；position 未提。",
+   "suggestion_zh": "position 或 internal_variation_zh 註明此限制，cannot_claim 同步。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：（1）上座部、漢傳大乘的「邪淫」範圍不等於「通姦」；（2）王法描述、敘事、業報故事（如 an5.178、mn13、耆那經、上座部注釋故事）不能讀成該傳統要求施刑；（3）古代法典的刑罰不能推定為今日信徒的主張；（4）上座部許多材料出自注釋書，不能都當作經藏立場。",
+   "suggestion_zh": "補上這四項。"
+  }
+ ]
+}

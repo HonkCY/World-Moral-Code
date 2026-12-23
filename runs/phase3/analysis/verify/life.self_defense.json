@@ -1,0 +1,79 @@
+{
+ "concept": "life.self_defense",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場大致與主張相符。主要問題：猶太教《申命記》條的衝突忽略語料中《誡命書》對該節的讀法；兩筆 logical 衝突（出家人脫身、蓄意殺人）類型不當；不抵抗主張分在其他概念而未在 cannot_claim 交代。其餘為分群、引文與措辭的小問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.life.self_defense.deut-rescue] / comparison.positions[judaism].internal_variation_zh / clusters[clu.life.self_defense.06]",
+   "severity": "major",
+   "problem_zh": "此衝突把《申命記》25:11-12 寫成與《誡命書》救援義務不同的「手段限制」，並說兩者靠情境與手段不同而並存。但所收《誡命書》消極誡命第 293 條的原文（segment sefer-hamitzvot.neg293）引申命記 25:12「砍掉她的手，不可憐惜」及《西弗里》，把它當作必須制止追害者（必要時殺之）的經文根據，傷肢在先、不得已取命。語料中的傳統內讀法與本分析的框架相反，分析完全沒有提到；「界線依傳統內解釋」也沒指出這個解釋就在語料裡。《誡命書》把追害者讀法套在該節，是一種讀法，經文字面則是懲罰抓私處的妻子。",
+   "suggestion_zh": "改為 interpretive（或 intra_tradition）：一邊是經文字面（妻子以此手段救夫須受罰），另一邊是《誡命書》引《西弗里》把該節讀為「救被追害者的義務」的根據；引 neg293 原文作證據。猶太立場的 internal_variation_zh 同步改寫，clu.06 中 deut 的註記也應指出此讀法。"
+  },
+  {
+   "where": "conflicts[conf.life.self_defense.monastic-escape]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但不符合「相同條件下一方要求、一方禁止」。上座部的脫身條款只是免罪（不要求出手）；兩邊約束不同教團的成員；耆那教所引句子限於先開口請求後仍被拋入水中（另一筆是被軍人當間諜拖走），上座部條文是比丘戒中打受具足戒者的不犯條件。分析自己的 resolution 也說兩套戒不會同時約束同一人、不出手可同時符合兩邊。",
+   "suggestion_zh": "改為 contextual 或 no_conflict（alternative_types 可列 interpretive），description 寫成「一方對脫身之打不定罪，另一方要求不作暴力抵抗」；或移到 comparison.differences（已有 exceptions 一條）。"
+  },
+  {
+   "where": "conflicts[conf.life.self_defense.intent-to-kill]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但《摩奴》該頌是准許（主張的 stance 為 permit），沒有要求蓄意殺人；「毫不猶豫」是否等於「以殺死為目的」是解讀。兩邊的對象與前提也不同（阿奎那明言限私人，公共權力者為公益可蓄意；《摩奴》的 ātatāyin 構成未列明）。分析自己的 resolution 依賴特定讀法。",
+   "suggestion_zh": "改為 interpretive（alternative_types: contextual），question_zh 改為「對進襲者致死是否須受節制、不得蓄意？」，並在 description 註明《摩奴》句未談意圖。"
+  },
+  {
+   "where": "comparison.positions[christianity] / comparison.summary_zh / comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "不抵抗一線只以《馬太》26 收刀與阿奎那一筆代表，summary 因此說基督教的分歧是收刀與正當防衛的讀法。語料另有直接相關的主張標在 war.nonresistance 或未標概念：clm.didache.01.i、clm.chrys-mt.h018.p02.a、clm.trent-cat.3.05.p03.d（教理把不抵抗惡列為完善遵守第五誡，而分析引 trent p01.d 作自衛許可）、clm.john.18.01-14.b、clm.mt0538.a（太 5:39「不要抵抗惡人」，另有多種詮釋紀錄）。其他傳統亦有 clm.gita.01.45-47.b（寧可不抵抗而被殺）、clm.lamentations.03.28-30.a。cannot_claim 完全沒提這個缺口。",
+   "suggestion_zh": "cannot_claim 加上：「本比較只含標記 life.self_defense 的主張；不抵抗、轉另一頰等主張（見 war.nonresistance 與太 5:38-42 相關主張）未納入，不能由此推論基督教不抵抗傳統僅限收刀一段」。position_zh/internal_variation_zh 可點名這些主張 id 作交叉參照。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "漏掉手段限制上的張力：《摩奴》8.350 對進襲者「毫不猶豫」可殺、公開或暗中皆無罪（clm.manu.08.337-351.l），《誡命書》要求能傷肢制止就不得取命（clm.sefer-hamitzvot.neg293.a、pos247.a）。",
+   "suggestion_zh": "新增一筆 interpretive 衝突（《摩奴》該頌未列比例限制，是沉默還是否定限制須依讀法），或併入改寫後的 intent-to-kill。"
+  },
+  {
+   "where": "clusters[clu.life.self_defense.03]",
+   "severity": "minor",
+   "problem_zh": "群的標籤與規範是「個人」為保全性命用武力，卻收入 clm.daodejing.31.g（亂禍加於萬民時用兵自守），註記也承認屬群體層次。",
+   "suggestion_zh": "移到 clu.01（variant，註明僅許可、條件為逆亂災禍）。"
+  },
+  {
+   "where": "clusters[clu.life.self_defense.09]",
+   "severity": "minor",
+   "problem_zh": "標籤把耆那教的不因受害殺生與上座部注釋的「受持學處寧捨命不犯」合在一起；後者的例子是不斬蛇，前提是已受持學處。「寧捨性命」不是兩筆耆那教主張的內容，讀者會以為耆那教主張也如此說。",
+   "suggestion_zh": "標籤改為「不因受害而殺生（含上座部注釋：持戒者寧捨命不殺）」，norm_zh 分清各自內容。"
+  },
+  {
+   "where": "comparison.agreements[個人遇加害時抵抗乃至致死可以不算罪]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭的代表主張用 clm.riyad.235.c（命令讀法、拒交財物並交戰），其內容是護財且未說殺人無罪。",
+   "suggestion_zh": "改引 clm.riyad.235.g 並註明情境是財物遭奪且對方攻擊；「搶奪者在火獄」是後果陳述，不等同明言殺者無罪，可在 statement 中說明。"
+  },
+  {
+   "where": "conflicts[conf.life.self_defense.expected-harm]",
+   "severity": "minor",
+   "problem_zh": "question_zh「因為怕受傷害而殺死對方」把《阿帕斯坦巴》說成對恐懼或預期傷害的許可；該句限於為加害而進襲中的人。《經造》句則兼含已受、正受、將受傷害，重疊部分只有「正受」。",
+   "suggestion_zh": "問句改為「殺死正在加害自己的人是否有罪？」，並在 conditions_zh 寫明只有正在進行的加害才重疊。"
+  },
+  {
+   "where": "conflicts[conf.life.self_defense.sword-matthew].evidence",
+   "severity": "minor",
+   "problem_zh": "b 方引文只有「The duties required in the sixth Commandement」，看不出正當防衛。",
+   "suggestion_zh": "改引同一主張的另一段證據「by just defence thereof against violence」。"
+  },
+  {
+   "where": "conflicts[conf.life.self_defense.matthew-maccabees].title_zh",
+   "severity": "minor",
+   "problem_zh": "標題「基督教正典內」預設《瑪加伯上》屬基督教正典，與 conditions_zh 所說各教會地位不同相抵。",
+   "suggestion_zh": "改為「基督教所收經典中的武裝抵抗與收刀」。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "總結未提上座部（脫身不犯、捨命持戒）；「容許者之間的主要差別在能否蓄意殺死對方」把只見於《摩奴》與阿奎那對照、且《摩奴》未明言意圖的差異說成整體主要差別。",
+   "suggestion_zh": "補一句上座部立場；改為「容許者之間的差別包括手段是否受限、意圖是否受限、以及是許可還是義務」。"
+  }
+ ]
+}

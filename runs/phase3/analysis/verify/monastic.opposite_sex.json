@@ -1,0 +1,97 @@
+{
+ "concept": "monastic.opposite_sex",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "248 筆主張都已分群。主要問題：摘要稱三傳統都禁性交，超出本概念所收漢傳主張；巴利隱處獨坐條誤入露處群；Kalpa 的公開可見例外與露處群規範相反而未指出；漏掉僧尼身觸罪等的不對稱；對女性描寫的比較偏向一邊；「允許的往來」群混入禁制與自誓；兩則衝突的引文不支持所述內容。未逐筆核對全部主張的原文。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh / agreements[出家者不得行性交]",
+   "severity": "major",
+   "problem_zh": "摘要稱「三個傳統的主張都要求出家者禁絕性行為」，但本概念內漢傳大乘沒有任何禁性交的主張；同一檔的 agreements 也只列 theravada、jainism。摘要超出所引主張。",
+   "suggestion_zh": "改為「上座部與耆那的主張明文禁性交；本概念所收漢傳大乘主張未含此條（比丘尼淫戒 clm.sifen-bhiksuni.pj01.a 歸在 sexuality.* 概念）」，或把該主張補標本概念後再納入。"
+  },
+  {
+   "where": "clusters[clu.monastic.opposite_sex.05] / clusters[clu.monastic.opposite_sex.06]",
+   "severity": "major",
+   "problem_zh": "clm.pli.vin.bu.pc45.origin.a 是「隱處獨坐」（眼、耳皆不及），卻放在 06「露處／露天可見處」群，05「屏隱處」群反而沒有它。",
+   "suggestion_zh": "移到 05。06 若要收巴利比丘對應的露處條文，改用 clm.pli.vin.bu.ay02.rule.a（已在群內），不要用 pc45。"
+  },
+  {
+   "where": "clusters[clu.monastic.opposite_sex.06] / comparison.differences",
+   "severity": "major",
+   "problem_zh": "06 的規範是「即使露天可見處也不得」，但 clm.kalpa-samacari.13.f/g 明文以「該處路人可見或有門開向該處」為可同站的例外，方向相反，卻列為 variant；differences 也沒寫出這個差別。clm.uttaradhyayana.01.p01.aa（含屋內）、clm.pli.an5.55.b（未限露處）也不以露處為條件。",
+   "suggestion_zh": "Kalpa 兩筆移出 06（另立「同處須有第三者或公開可見」群）；差異中加一條：巴利比丘尼 pc13、四分律 pc030／pc045 在露處仍禁一對一，Kalpa 則以公開可見為許可條件（對象、時期不同）。"
+  },
+  {
+   "where": "comparison.agreements[不與異性單獨共處]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，所引卻是巴利「隱處」坐、四分律「露地」坐、耆那在特定場所站立交談，地點條件不同。",
+   "suggestion_zh": "改為 overlapping，或換成對應的屏處條文（clm.pli.vin.bu.pc44.rule.a、clm.sifen-bhiksu.pc026.a 或 ay01.a）並寫明地點差異。"
+  },
+  {
+   "where": "comparison.differences[population] / positions[theravada][east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "漏掉僧尼戒最明顯的不對稱：染心身觸，比丘犯僧殘（clm.pli.vin.bu.ss02.rule.a、clm.sifen-bhiksu.ss02.a），比丘尼犯波羅夷（clm.pli.vin.bi.pj05.rule.a、clm.sifen-bhiksuni.pj05.a），另有八事波羅夷（clm.pli.vin.bi.pj08.origin.a、clm.sifen-bhiksuni.pj06.a）。現在 population 只提禮敬、供侍，scope 只比身體範圍。",
+   "suggestion_zh": "新增一條 population／strength 差異並引上述主張；兩個佛教傳統的立場敘述也寫明。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "major",
+   "problem_zh": "只列耆那偈頌「女人善欺」，對照巴利的「視如母姊女」，形成一邊貶抑、一邊友善的印象。所收巴利主張也有負面描寫：clm.pli.iti109.b（以鱷魚、羅剎指女人）、clm.pli.thag20.1.p01.b（稱女身惡臭）、clm.pli.an10.72.d（親近女人為梵行之刺）。",
+   "suggestion_zh": "改寫為兩邊都有把女性描寫為危險、誘惑或障礙的文本，巴利另有親屬想的做法；各附主張，保持中性。"
+  },
+  {
+   "where": "clusters[clu.monastic.opposite_sex.24]",
+   "severity": "major",
+   "problem_zh": "「允許的往來與服務」群收入不是許可往來的主張：clm.pli.vin.kd16.13.e 的許可明文排除女人（該主張對本概念的立場是 prohibit）；clm.pli.mil5.1.6.p02.b 是苦行者拒絕生子的自誓；clm.pli.vin.kd20.27.i 是禁入男浴場。",
+   "suggestion_zh": "移除 kd16.13.e 與 kd20.27.i（已在 08）及 mil5.1.6.p02.b；觸臍一事另以例外說明，不作為出家者許可。"
+  },
+  {
+   "where": "clusters[clu.monastic.opposite_sex.13]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.mil5.1.6.p02.b 是夫婦苦行者拒絕生子，不是遠離異性的相伴（二人本來同住修行）。",
+   "suggestion_zh": "自成一群或註明僅與離欲相關、對象非受具足戒者。"
+  },
+  {
+   "where": "conflicts[conf.monastic.opposite_sex.avoid-vs-teach].evidence",
+   "severity": "major",
+   "problem_zh": "side a 的引文只是阿難的提問「Kathaṁ mayaṁ, bhante, mātugāme paṭipajjāmā」，不能支持「不見、不語」。",
+   "suggestion_zh": "改用同一主張的證據「Adassanaṁ, ānandā」與「Anālāpo, ānandā」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.opposite_sex.nun-male-care].evidence",
+   "severity": "major",
+   "problem_zh": "side a 引文是制許前的情形：比丘尼因顧慮而「不接受」（na sādiyanti）男子照料，單獨呈現時與所要支持的許可相反。",
+   "suggestion_zh": "改引「“Anujānāmi, bhikkhave, sāditun”ti.」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.opposite_sex.nun-male-care].conditions_zh",
+   "severity": "minor",
+   "problem_zh": "「臍下膝上（巴利），或未告知尼眾時（四分律）」讀起來像兩邊各只有一個條件；巴利 pc60 須同時是該部位、未告知、與男子一對一；四分律 pc147 不限部位。",
+   "suggestion_zh": "分兩句寫明各自的全部條件。"
+  },
+  {
+   "where": "conflicts[conf.monastic.opposite_sex.navel-touch]",
+   "severity": "minor",
+   "problem_zh": "兩段引文都沒有提到觸臍（side a 是帝釋請生子），無法支持本條描述；觸臍在該主張的 exceptions。故事人物非受具足戒比丘，作為衝突也偏牽強。",
+   "suggestion_zh": "side a 改引「dakkhiṇena hatthaṅguṭṭhena nābhiṃ parāmaseyyāsi」與「na tāvatakena amhākaṃ tapo bhijjati」，type 改 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.monastic.opposite_sex.jain-buddhist-speech]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 列 logical，但兩邊約束的對象不同，且佛教一側是許可而非要求，不符邏輯衝突。另 pc07／四分律 pc009 只規範「說法」的句數，不是一般交談的許可。",
+   "suggestion_zh": "刪去 logical（type 可改 no_conflict 或保留 contextual）；description 與 differences[norm] 改為「容許限度內說法」，不要引申為容許交談；並提及比丘尼 pc11–14 另禁與男子一對一交談。"
+  },
+  {
+   "where": "clusters[clu.monastic.opposite_sex.01]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.bi.pj05.analysis-p01.b 是較輕的摩觸（突吉羅），不是性行為；norm_zh 的「被迫而不同意者依律不犯」是巴利律的規定，卻寫進含耆那主張的跨傳統群。",
+   "suggestion_zh": "將該筆移出（02 已收）；律的不犯條件改放 note_zh 並標明只屬巴利律。"
+  },
+  {
+   "where": "clusters[clu.monastic.opposite_sex.02]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.kkh.pc52.a 是以搔癢逗笑觸受具足戒者，僧尼之間依未受戒者處理，不是染心觸異性。",
+   "suggestion_zh": "移出或改 peripheral 並註明。"
+  }
+ ]
+}

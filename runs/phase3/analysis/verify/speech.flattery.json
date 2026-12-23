@@ -1,0 +1,73 @@
+{
+ "concept": "speech.flattery",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張分群完整（所有標記本概念的主張都已入群），各傳統立場大致與主張相符，抽查的後果敘述有主張依據。主要問題有二：韓非遊說論與荀子等的衝突標為 logical，但對象與條件不同；儒家部分遺漏荀子事聖君、暴君及受迫脅時的不同做法（含隱惡揚善），使荀子與韓非的對比過於簡化。其餘為個別同意項目引證不足、分群歸屬、禮記引文未交代下半句，以及語料標記缺口。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.flattery.persuasion-vs-remonstrance]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但各方的對象與條件不同：hanfeizi.12.03.a/d 是給遊說者的技巧，xunzi.13.02.b／13.03.b 限於臣事「中君」，zhuangzi.31.02.p02.d 是對一般人列舉的疵病，mt-deot.2.06.a 針對信奉者的日常言語。紀錄自己的 conditions_zh 也說只有在飾美內容並非進言者本人判斷時才直接相反，resolution_zh 又指出可用先後次序化解。這些都不符合「相同條件下一方要求、一方禁止」。證據也只有韓非與荀子兩方，莊子與邁蒙尼德沒有引文。",
+   "suggestion_zh": "改為 interpretive（alternative_types 可列 contextual），在 conditions_zh 寫明各主張的對象；為莊子、邁蒙尼德補引文，或把它們移出本衝突。"
+  },
+  {
+   "where": "comparison.positions[confucianism] | conflicts[conf.speech.flattery.persuasion-vs-remonstrance] | differences[norm]",
+   "severity": "major",
+   "problem_zh": "遺漏荀子同篇依君主層次的不同做法：事聖君只聽從不諫爭（xunzi.13.02.a），事暴君只補削不撟拂（13.02.c、13.02.e），亂世受迫脅、居暴國無處可避時，推崇君主之美、隱其過失、只說其長處（13.02.d）。這與韓非「飾所矜、滅所恥」在內容上相近。現在的寫法（「臣事君當諫爭而不諂」、韓非「與多數主張相反」、衝突中荀子「是非直說」）只呈現事中君的一面。13.02.d 未標 speech.flattery，但直接影響比較結果。",
+   "suggestion_zh": "在儒家 internal_variation_zh 寫出聖君、中君、暴君（含受迫脅時）的差別並引 xunzi.13.02.a、c、d；衝突紀錄註明荀子的「是非直說」限於事中君，受迫脅時另有做法（是否算諂，原文未說）。"
+  },
+  {
+   "where": "comparison.agreements[0] | clusters[clu.speech.flattery.03]",
+   "severity": "minor",
+   "problem_zh": "「不應為利養、恩惠或食物而奉承他人」以 mencius.3B.07.d 代表儒家，但該主張只說脅肩諂笑比夏日耕作還辛苦，沒有提到利益、恩惠或食物；在群 03 列為 core 也缺依據。同群的 chrys-mt.h062.p08.a 談虛榮與圖謀害人，內容也不是為利奉承。",
+   "suggestion_zh": "儒家改引 jinsilu.08.004.c（曲從苟合以求親近）或 mencius.7A.19.c（阿諛事君求容悅）；3B.07.d 移到群 01 或標 variant 並註明未提利益；h062.p08.a 標 peripheral。"
+  },
+  {
+   "where": "conflicts[conf.speech.flattery.liji-distant-remonstrance]",
+   "severity": "minor",
+   "problem_zh": "只引「事君遠而諫，則讇也」，沒有交代同一段的下一句「近而不諫，則尸利也」（liji.32.037.b）。後者批評親近而不進諫，與墨子批評近臣緘默一致，省略後容易讀成《禮記》傾向不諫。",
+   "suggestion_zh": "在 description_zh 或 resolution_zh 補上 liji.32.037.b，說明兩者在「近臣應進言」上一致，分歧只在疏遠者。"
+  },
+  {
+   "where": "clusters[clu.speech.flattery.10]",
+   "severity": "minor",
+   "problem_zh": "romans.16.17-20.a 要求留意並避開製造分裂的人（理由中提到他們用奉承話欺騙人），不是關於傳道或進言者不迎合聽眾的要求；它已在群 07。",
+   "suggestion_zh": "從群 10 移除。"
+  },
+  {
+   "where": "clusters[clu.speech.flattery.07]",
+   "severity": "minor",
+   "problem_zh": "mencius.6B.13.a（為政者好善即足）與 hanfeizi.25.07.b（賞無功、誅無罪是失去是非）的主旨都不是「疏遠諂諛者」，諂諛只是附帶內容，卻列為 core。",
+   "suggestion_zh": "改標 peripheral 並在 note 說明。"
+  },
+  {
+   "where": "clusters[clu.speech.flattery.09]",
+   "severity": "minor",
+   "problem_zh": "zhuangzi.29.04.p01.b 是寓言中盜跖引俗語反駁孔丘的話（narrative_character_speech），併入本群時沒有註明說話者。",
+   "suggestion_zh": "加 note_zh 說明為盜跖之言，或改標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.speech.flattery.15]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫「不應誇大稱讚他人」，但 riyad.360.a 的另一則只是「稱讚他好」，沒有說過分，先知同樣斥責（該主張的 known_issues 已註明）。",
+   "suggestion_zh": "改為「不應當面稱讚或過譽他人，以免害了被稱讚者（同章另有可稱讚的條件）」。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "道家以 daodejing.20.m（河上公：應畏懼不肯絕學的君主）支持「掌權者受諂諛包圍是危險的」，主旨相距較遠；且依據是河上公注而非正文。",
+   "suggestion_zh": "改引 daodejing.20.l，並註明是河上公注。"
+  },
+  {
+   "where": "clusters / comparison（語料標記缺口）| cannot_claim",
+   "severity": "minor",
+   "problem_zh": "有數筆直接相關的主張沒有標 speech.flattery，分析因此未收：pli.mn91.p03.d（佛陀說法不奉承大眾；上座部在「說法不迎合」上目前只引注釋）、analects.03.18.a（事君盡禮反被人以為諂）、analects.16.04.f（便佞之友有損）、trent-cat.3.08.p04.b（應拒絕諂媚者）、proverbs.07.10-23.a（巧言引誘）、chuanxilu.1.128.d 與 jinsilu.08.024.b（遠佞人）。cannot_claim 也沒有提醒本比較只涵蓋已標記的主張。",
+   "suggestion_zh": "回報標記缺口並補標後納入；在 cannot_claim 加「本比較只含標為 speech.flattery 的主張，不代表各傳統在此題的全部材料」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項提醒：不能把恭敬、盡禮或一切使人喜悅的言行都算作諂媚（analects.03.18.a、liji.01.005.k 的「不以道」條件）；墨家所收只有同一段落的三筆，代表性同樣有限，現有的少量材料提醒未列墨家。",
+   "suggestion_zh": "補這兩項。"
+  }
+ ]
+}

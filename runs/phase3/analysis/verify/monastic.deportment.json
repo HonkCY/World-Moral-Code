@@ -1,0 +1,103 @@
+{
+ "concept": "monastic.deportment",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體比較的方向與保留語氣大致可取，沒有發現把情境差異標為 logical 的衝突。主要問題：Ācārāṅga 誤寫為《阿含那經》；三項共通點所引主張與陳述不符；戒臘次序衝突混用比丘尼與比丘條文並漏掉浴場的相反材料；鬚髮指甲比較漏掉耆那教主張；多個分群混入無關條目。重大 7 項、次要 9 項。分群以標題抽查為主，未逐筆核對 1075 筆引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.monastic.deportment.nudity].description_zh",
+   "severity": "major",
+   "problem_zh": "把 Ācārāṅga 寫成《阿含那經》。「阿含」是佛教 Āgama 的譯名，與耆那教這部經無關，讀者會以為出自佛典。",
+   "suggestion_zh": "改為《Ācārāṅga》（與本檔其他處一致）。"
+  },
+  {
+   "where": "comparison.agreements[1]（四分律與巴利眾學法對應）.claims",
+   "severity": "major",
+   "problem_zh": "所舉三對主張都不是對應條文：bu.sk02.a（齊整披上衣）配 sifen sk001.a（穿涅槃僧，即下衣）；bu.sk44.a（不拋飯團入口）配 sk038.a（不含飯說話）；bu.sk58.a（不為持杖者說法）配 sk052.a（不為反抄衣者說法）。結論大致成立，但證據不支持所列的對應。",
+   "suggestion_zh": "改配 bu.sk01.a↔sifen-bhiksu.sk001.a、bu.sk43.a↔sk038.a（或 sk44.a↔sk039.a）、bu.sk58.a↔sk096.a。"
+  },
+  {
+   "where": "comparison.agreements[0]（垂目、看地）",
+   "severity": "major",
+   "problem_zh": "陳述是「行走時注意前方或地面」，但 bu.sk08.a 是「垂目坐於俗家」，不是行走；aquinas q162.a04.e 是謙遜表於姿態的眼目低垂，也沒有講行走。標為 same_norm_different_reasons 會掩蓋兩種不同的規範：耆那教與《摩奴》要求看清地面以免傷生，巴利律與阿奎那是收攝視線的儀態。",
+   "suggestion_zh": "bu.sk08.a 換成 bu.sk07.a；拆成「行走看地（耆那、《摩奴》，另可舉巴利垂目行）」與「收攝視線（巴利、阿奎那）」兩項，或改為 overlapping 並寫明阿奎那不限行走、護生與收攝是不同的要求。"
+  },
+  {
+   "where": "comparison.agreements[3]（師長前收斂身體、依次就座）",
+   "severity": "major",
+   "problem_zh": "耆那教一方引 uttaradhyayana.01.p01.t，內容是師長召喚時起身回應，既非收斂身體，也沒有依次就座。所舉耆那主張中看不到「依戒臘次序就座」的正面證據。佛教一方的 kd18.08.f 是浴室內不擠近長老。",
+   "suggestion_zh": "耆那一方改引 uttaradhyayana.01.p01.s（不在師旁前後坐、不蹲坐伸腿等），陳述刪去「依次就座」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.deportment.seniority-order]",
+   "severity": "major",
+   "problem_zh": "(1) kd20.18.b「食堂以外不得阻擋戒臘次序」的適用對象是比丘尼（原文與 kd20.18.a 同段，pop=比丘尼），kd18.10.a 的廁所條是比丘；description 與 resolution 把前者當成律藏的一般規定、後者當其例外，跨了對象。(2) 漏掉浴場上真正的張力：kd18.08.j（不在長老前方或上游洗浴）、pli-vism.01.04.p02.h（水邊搶在上座前下水沐浴是不正行）與註釋「浴場依到達次序」。for_person_zh「在廁所與浴場不必讓戒臘高者先用」因此超出證據。",
+   "suggestion_zh": "寫明 kd20.18 為比丘尼條文；浴場部分納入 kd18.08.j 與 vism.02.h，列出「到達次序」與「不搶、不擋上座」兩面，for_person_zh 限定為廁所依到達次序，浴場保留 contested。"
+  },
+  {
+   "where": "conflicts[conf.monastic.deportment.hair-nails]；comparison.positions[jainism]；differences[norm]",
+   "severity": "major",
+   "problem_zh": "鬚髮指甲只比了《摩奴》與巴利律。語料中耆那教也有主張：kalpa-samacari.22.b（剃頭或拔髮，列有剃刀、剪刀、拔髮週期）；sutrakritanga.2.02.p07.p 與 acaranga.2.08.e（苦行中不修剪、不照料鬚髮指甲）。因此有漏掉的耆那教內部差異，以及剪刀剪髮（kalpa 列週期；巴利 kd15.27.j 禁止使人剪髮）的差異。耆那立場完全沒有提到剃拔頭髮。",
+   "suggestion_zh": "衝突納入耆那三筆（適用對象與條件不同，屬 contextual／intra_tradition），耆那立場與 differences 補上；巴利一方可併引剃除鬚髮出家的 kd01.54.a。"
+  },
+  {
+   "where": "clusters[08,10,15,18,20,22,23,25,29,31]",
+   "severity": "major",
+   "problem_zh": "多個分群混入與群名無關的主張，且不少標為 core（疑為索引指定錯位）。例：22「具念正知」含 bi.pc39.rule.a（雨安居不得遊行，core）；10「安居與出入時間」含 kd05.12.a（不得穿鞋入村）、bi.sk01.a（穿下衣）、pli-att.dhp.07.07.b（單手奉齒木）；20「不嬉戲觀戲」含 mn94.p04.k（結跏趺坐）、pj03.cases-p01.b（不察看座位）、bi.pc17（敷臥具）、snp1.8.p04.g（浴場次序）、snp1.3.p02.d（目光低垂）；24「臥姿睡眠」含 uttaradhyayana.17.z（坐家主座位）；31「禮貌」含 acaranga.2.03.01.p01.a（雨季住一處）、kd01.29.b（受戒三請）；15「戒臘座次」含 sn35.120.c（致力醒覺）；29 含 bi.pc20.a（捶打自己哭泣）。",
+   "suggestion_zh": "逐群覆核讀引文或至少讀 principle；不屬該群者移出或改群，不要以 variant／peripheral 容納無關條目。"
+  },
+  {
+   "where": "clusters[19].note_zh",
+   "severity": "minor",
+   "problem_zh": "稱「僅《摩奴》一筆」與耆那教方向不同，但 sutrakritanga.2.02.p07.p、acaranga.2.08.e 也有不修剪鬚髮指甲的苦行。",
+   "suggestion_zh": "把這兩筆列為 variant 或在註記中說明。"
+  },
+  {
+   "where": "clusters[33].note_zh；notes_zh",
+   "severity": "minor",
+   "problem_zh": "33 群註記寫「313-315 為棄衣示少欲之事」，是內部索引編號，讀者無法對應。",
+   "suggestion_zh": "改寫成主張 id（pli-att.dhp.10.08.p01.c、p02.f 等）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.deportment.silent-meal]",
+   "severity": "minor",
+   "problem_zh": "這是攝頌省略條件與正文的關係，不是衝突，也與翻譯顆粒度（translation_granularity）無關。side a 的證據引文「Mahantamaṇḍaladvāraṁ,」不支持「不應說話」。",
+   "suggestion_zh": "移出 conflicts（改放註記）；若保留，改型別並把引文換成該主張的「sabbahattho na byāhare;」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.deportment.excretion-reasons]",
+   "severity": "minor",
+   "problem_zh": "標為 justification_only（規範相同、理由不同），但規範不同：巴利 sk75 是不在水中便溺吐唾，acaranga.2.10.b 是不在有卵與生物的地面便溺；標題提到青草，證據卻沒有青草條。另 pli-att.kkh.sk74.a 把活樹露地根與貼地枝算作青草，巴利一方的考量未必與護生無關。",
+   "suggestion_zh": "改引 bu.sk74.a（附 kkh.sk74.a）與 acaranga.2.10.v，型別改為部分重疊／contextual，理由差異寫得保留些。"
+  },
+  {
+   "where": "conflicts[conf.monastic.deportment.nun-crosslegged].conditions_zh",
+   "severity": "minor",
+   "problem_zh": "「病比丘尼可半盤腿」沒有對應主張（kd20.27.b 的例外欄為空，查詢中也沒有半盤腿的主張），description 與 resolution 卻據此說「律條本身附有開緣」。",
+   "suggestion_zh": "補建主張並引用，或刪去該開緣，改註「語料主張未收」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.deportment.danger-route]",
+   "severity": "minor",
+   "problem_zh": "與「遇惡牛不因恐懼改道」最直接相對的是 acaranga.2.01.05.d（乞食時遇猛牛等、有旁路應繞行），本條未引，改引了擇路避人群地區的 p01.g。",
+   "suggestion_zh": "加入 2.01.05.d，並寫明乞食與遊行兩種情境的差別。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "漏列漢譯四分律的佛塔行儀（sk062 以下多條，如不著革屣入塔、不向塔伸足）與巴利眾學法的差別；「大量對應」的敘述掩蓋了這一點。",
+   "suggestion_zh": "新增一項 norm 差異，引 sifen-bhiksu.sk062.a、sk084.a，並註明巴利方面相近內容見於註釋主張而非眾學法。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 只寫菩薩戒犯輕垢罪，漏了所收四分律比丘尼波逸提條（如 sifen-bhiksuni.pc173.a）。《四分律》屬聲聞律（法藏部），歸在「漢傳大乘」之下容易讓人以為是大乘特有規定。",
+   "suggestion_zh": "補波逸提；position_zh 註明《四分律》是漢傳僧團所用的聲聞律。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項限制：耆那教材料所據為英譯（括號補字與解讀受譯者影響）；分群是依標題指定、未逐筆讀引文。另漢傳部分以《四分律》眾學法為主，不能代表漢傳僧團實際行儀或清規。",
+   "suggestion_zh": "補入上述三項。"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "concept": "meta.human_nature",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "50 筆主張都已歸入群，各傳統立場大致與主張相符，沒有無正面證據的 complementary。主要問題有四項：問答與孟子的衝突標成 logical，但條件並不相同；孟子與程朱「才」的衝突漏了朱注對兩個「才」所指不同的明文說明；基督教立場未提問答中靠恩典成聖、可逐步改變的主張；一條跨傳統「相同規範」把惡行責任與為學改變併為一談。另有 cannot_claim、分群與用語上的小問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.meta.human_nature.westminster-mencius]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但兩方的條件與對象並未相同：問答講亞當墮落後的狀態與對「屬靈的善」的能力；孟子沒有墮落前提，講的是就人之情「可以為善」（仁義）。紀錄自己的 conditions_zh 也說兩個「善」是否同指「需先確定」，resolution_zh 又說區分後衝突範圍縮小。這不符合 logical「相同條件下，一方要求的正是另一方禁止的」。for_person_zh「不作區分則無法同時成立」的判斷也依賴這個前提。",
+   "suggestion_zh": "改為 interpretive（logical 可列入 alternative_types），維持 contested；conditions_zh 刪去「兩者都指一切現實中的人」的等同，寫明墮落前提與兩種「善」是衝突成立的條件。"
+  },
+  {
+   "where": "conflicts[conf.meta.human_nature.mencius-qi-endowment]",
+   "severity": "major",
+   "problem_zh": "漏掉同一段朱注的關鍵說明：朱熹明言「程子此說才字，與孟子本文小異。蓋孟子專指其發於性者言之，故以為才無不善；程子兼指其禀於氣者言之」，並說「二說雖殊，各有所當，然以事理考之，程子為密」。現行 conditions_zh 寫「當『才』指同一件事時兩說不同」，沒有告訴讀者注家已指明兩個「才」所指不同；resolution_zh 只說以性本善調和，也沒提朱熹認為程子較密。clm.mencius.6A.06.e（朱熹：性善則才亦善）也未納入比對。",
+   "suggestion_zh": "conditions_zh／resolution_zh 補入上述原文：兩處「才」所指不同，朱熹認為各有所當而程子較密；型別考慮改為 translation_granularity（或 interpretive），intra_tradition 列為備選，並加引 clm.mencius.6A.06.e。"
+  },
+  {
+   "where": "comparison.positions[christianity]；comparison.summary_zh；cannot_claim",
+   "severity": "major",
+   "problem_zh": "比較問題包含「人能不能成為善的」，但基督教立場只呈現墮落敗壞與今生無人能完全守誡，讀者容易以為問答主張人不能變善。知識庫中同一問答另有成聖的主張（clm.westminster-lc.Q075.a、Q077.a、Q078.a、clm.westminster-sc.Q035.a：靠神的恩典更新、愈來愈能向義活，但今生不完全），只是標為 proposed:成聖，未掛在本概念下，分析完全沒有提及。這也影響與儒家「工夫可成善」的對照。",
+   "suggestion_zh": "在 internal_variation_zh 或備註補上成聖主張（註明未標本概念）：依問答，改變可能，但出於恩典且今生不完全；cannot_claim 加「不能說威斯敏斯特問答認為人完全無法變善」。"
+  },
+  {
+   "where": "comparison.agreements[2]（不可把惡或停滯歸於無法改變的天性）",
+   "severity": "major",
+   "problem_zh": "兩邊要求的內容不同，不宜標 same_norm_different_reasons。金口若望（clm.chrys-mt.h062.p05.d）反對的是說惡行出於本性、命運與必然，關乎惡行的責任；陽明與呂氏（clm.chuanxilu.1.109.a、clm.zhongyong.20.p03.h）說的是不可因天資而不肯改變或輟學，關乎為學與變化氣質。合併後的一句「惡或停滯」遮住了差別。",
+   "suggestion_zh": "改為 overlapping，statement_zh 分寫兩邊：一方不許把惡行推給本性或必然，一方不許以天資為由放棄學習與改變；differences 補一條說明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "「語料未收佛教、印度教等在本概念上的主張」說得不準：知識庫有相關主張但未掛本概念（例如 clm.gita.03.33-35.c 眾生隨本性、clm.gita.18.41-44.a/b 依本性的職分）。基督教方面也只用了威斯敏斯特與金口若望，阿奎那談理性本性與感官本性的主張（如 clm.aquinas-st.2-2.q025.a07.a）未納入，未加提示。",
+   "suggestion_zh": "改為「本概念標記下未收佛教、印度教等主張；其他概念下有涉及『本性』的主張，本次未比較」，並註明阿奎那等基督教文本未納入本概念。"
+  },
+  {
+   "where": "conflicts（缺漏）；comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary_zh 說最大分歧是「人憑自身能否向善」，但衝突只比了孟子與問答。荀子一系（clm.xunzi.04.06.k：人可以為堯禹，取決於形勢、注錯與積累）與問答的無能力之說（clm.westminster-lc.Q025.a）也直接涉及此問題，未記錄也未檢查。另外荀子並非單靠自身：clm.xunzi.04.06.o、23.02.a 強調師法與聖人之偽。",
+   "suggestion_zh": "增列一筆荀子與問答的 interpretive／contested 紀錄（或 no_conflict 並說明）；summary_zh 改為「人能否藉自身的工夫與教化成善，或須靠神的恩典」，避免把荀子寫成憑自身。"
+  },
+  {
+   "where": "conflicts[conf.meta.human_nature.mencius-xunzi].description_zh",
+   "severity": "minor",
+   "problem_zh": "寫「朱注與《近思錄》一系並指性惡說失其根本」，但所引的 clm.jinsilu.14.006.a 是《近思錄》所收程子語（primary_text），紀錄中沒有朱注主張支持。",
+   "suggestion_zh": "改為「《近思錄》所收程子語評荀子性惡說『大本已失』」。"
+  },
+  {
+   "where": "clusters[clu.meta.human_nature.07]",
+   "severity": "minor",
+   "problem_zh": "clm.mozi.05.03.c 標為 core，但群的要求是「天生材質大致相同、差異由環境積累造成」，墨子此筆只說民的仁良吝惡隨年歲豐凶而變，沒有說材質相同（note 自己也承認沒有說材性善惡）。clm.mencius.6A.02.a 與荀子、孟子並列時，性善與性惡的前提差別也只靠成員備註。",
+   "suggestion_zh": "clm.mozi.05.03.c 改為 peripheral 或 variant；群的 note_zh 說明成員對材性善惡的看法不同。"
+  },
+  {
+   "where": "clusters[clu.meta.human_nature.11]",
+   "severity": "minor",
+   "problem_zh": "群內混了不同規範：存養良心（6A.08.a）、踐形（7A.38.a）與 7B.24.a/b/d 的「君子不謂性／不謂命」（何者稱性、何者稱命，以及是否因命而停止努力）。後者不只是存養本性。",
+   "suggestion_zh": "把 7B.24.a/b/d 另立一群（例如「不以嗜欲為性、不以命推卸道德」），或在本群標為 variant。"
+  },
+  {
+   "where": "comparison.differences[reasons]（改善途徑）",
+   "severity": "minor",
+   "problem_zh": "荀子師法禮義與孟子存養擴充是改善的方式與所依前提的不同，標成 reasons 不合。",
+   "suggestion_zh": "aspect 改為 form 或 assumptions。"
+  }
+ ]
+}

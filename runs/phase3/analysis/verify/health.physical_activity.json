@@ -1,0 +1,73 @@
+{
+  "concept": "health.physical_activity",
+  "checker_model": "claude-sonnet-5-6",
+  "summary_zh": "已對照 27 筆主張與部分段落原文。立場大致忠於主張，未見虛構的衝突，衝突類型基本適當，未使用 complementary。未發現重大問題；有 11 項輕微問題，主要是總結對上座部用詞過強、猶太教理由缺 4:1 的宗教根據、分群 04 併入性質不同的規範、部分共同點掩蓋差異、飯後走動衝突的類型候選與所引主張，以及 cannot_claim 缺漏。",
+  "issues": [
+    {
+      "where": "comparison.summary_zh",
+      "severity": "minor",
+      "problem_zh": "「以健康為直接理由要求活動身體的，主要是猶太教與上座部的經行主張」中的「要求」對上座部過強：AN 5.29 是列舉經行五利益，Kd 15:14 是允許設經行處，注釋的食後經行以除昏沉、定心為理由。儒家《近思錄》4.3「動息節宣，以養生也」反而直接以養生為理由。",
+      "suggestion_zh": "改為「以健康為理由勸人活動身體的主要是邁蒙尼德；上座部提到經行的健康利益並允許設經行處，儒家有動息調節以養生一語」。"
+    },
+    {
+      "where": "comparison.positions[judaism].reasons_zh",
+      "severity": "minor",
+      "problem_zh": "只寫「維護身體健康」。同章 4:1（clm.mt-deot.4.01.a，未標本概念）說身體健康屬於上主之道，因為患病時無法理解或認識造物主；這是 4 章各項健康做法的總理由。缺了它，會讓人以為此處的理由只是世俗養生。",
+      "suggestion_zh": "補上「健康是為了能認識造物主（4:1）」，並註明 clm.mt-deot.4.01.a 未標本概念；differences[reasons] 中的「健康」同步說明。"
+    },
+    {
+      "where": "comparison.positions[theravada].reasons_zh",
+      "severity": "minor",
+      "problem_zh": "理由只列除昏沉、調身、坐修與比丘少病。孕婦照料一筆（clm.pli-att.snp1.3.p05.c）的理由是避免胎兒受搖動之苦，未列入；原文的「調身」是沐浴後讓身體適應冷熱的步驟，不是經行的理由。",
+      "suggestion_zh": "刪「調身」，補「護胎：避免胎兒受搖動之苦」。"
+    },
+    {
+      "where": "clusters[clu.health.physical_activity.04]",
+      "severity": "minor",
+      "problem_zh": "把放血當天禁止勞累運動，與孕婦護胎的適度活動併為一群。後者限制的是過度行走、站立、坐、臥（久坐久臥也在內），並讓她適量走動，屬各種姿勢都要適度，不是單純減少活動；兩者對象、強度、理由都不同，孕婦一筆又出自注釋敘事。polarity 標 negative 也不合。",
+      "suggestion_zh": "拆成「放血當天暫停運動」與「孕期各種身體活動適度（敘事中的護胎）」兩群，後者 polarity 用 mixed。"
+    },
+    {
+      "where": "clusters[clu.health.physical_activity.01]",
+      "severity": "minor",
+      "problem_zh": "群的規範是「應活動身體、不要安逸久坐以維持健康」，但 clm.pli.an5.29.a 只是列舉經行利益（少病、消化良好為五項之二），標 core 過強；clm.jinsilu.04.003.a 講動與息並重的節度，「不要久坐」並非其內容。",
+      "suggestion_zh": "clm.pli.an5.29.a 改為 variant；jinsilu 一筆的 note 寫明它兼重休息、未說不要久坐。"
+    },
+    {
+      "where": "comparison.agreements[身體鍛鍊不是最高的目標]",
+      "severity": "minor",
+      "problem_zh": "kind 標 same_norm_different_reasons，但兩邊規範不同：提前 4:8 承認身體操練有些益處，並比較它與敬虔的益處；《手冊》41 限制花在身體事務上的時間，視久耽其中為缺乏天資。此條敘述也未說明兩邊理由。",
+      "suggestion_zh": "kind 改為 overlapping，並補一句兩者的不同（益處比較 vs 時間比重的限制）。"
+    },
+    {
+      "where": "comparison.agreements[身體活動與心的狀態相關聯]",
+      "severity": "minor",
+      "problem_zh": "併述掩蓋差異：上座部是比丘個人經行以除昏沉、助禪定；《近思錄》11.16 說的是歌詩、禮、舞樂的群體教養使心志條暢，且是描述今已不存的古法。",
+      "suggestion_zh": "敘述中寫明活動形式、目的與對象不同。"
+    },
+    {
+      "where": "conflicts[conf.health.physical_activity.post-meal-walking].alternative_types",
+      "severity": "minor",
+      "problem_zh": "列了 logical，但兩邊對象不同（一般健康人 vs 日間精勤或除昏沉的比丘），一方是勸告、一方是注釋對做法的描述，不符合「相同條件下一方要求另一方禁止」。",
+      "suggestion_zh": "自 alternative_types 移除 logical。"
+    },
+    {
+      "where": "conflicts[conf.health.physical_activity.post-meal-walking]",
+      "severity": "minor",
+      "problem_zh": "經藏 AN 5.29（clm.pli.an5.29.a）說經行使飲食良好消化；邁蒙尼德 4:3 說食物消化前走動招致重病。這是兩邊對走動與消化、健康關係的相反說法（AN 5.29 未限定飯後），目前只在 resolution_zh 帶過，未列入 claims 與 evidence。conditions_zh 也未寫邁蒙尼德這些做法只適用健康的人（4:21）。",
+      "suggestion_zh": "把 clm.pli.an5.29.a 加入 claims／evidence（註明未限定飯後）；conditions_zh 改為「健康的一般人」。"
+    },
+    {
+      "where": "comparison.differences[strength]",
+      "severity": "minor",
+      "problem_zh": "把三件不同的事並列為強度：邁蒙尼德的「到身體發熱」是運動量，提摩太前書「有些益處」是價值評估，《手冊》是時間比重上限。",
+      "suggestion_zh": "分開寫規範力度（每日要做／僅承認有益／限制比重）與運動量。"
+    },
+    {
+      "where": "comparison.cannot_claim",
+      "severity": "minor",
+      "problem_zh": "缺兩項界限：邁蒙尼德的健康做法只適合健康的人（4:21），且不能代表整個猶太教；經藏中的經行利益與經行處許可是對比丘說的，不能直接推為在家人的要求（現有條目只提到注釋中的食後經行）。",
+      "suggestion_zh": "增列：「不能把邁蒙尼德的健康建議當成整個猶太教或對病人的要求」「不能把對比丘的經行教說推為在家人的規範」。"
+    }
+  ]
+}

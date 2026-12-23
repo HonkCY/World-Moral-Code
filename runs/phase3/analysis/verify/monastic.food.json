@@ -1,0 +1,97 @@
+{
+ "concept": "monastic.food",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，多數衝突標為 contextual 或 interpretive 合理，沒有發現虛構的 logical 衝突，也沒有使用 complementary。主要問題是缺漏：耆那《劫波經》安居規定中「不得經常」食肉飲酒的條文未納入；《四分律》以魚肉可受食為背景的條文未反映在肉食比較；不飲酒、分享飲食、兩部律的大量重合、專為出家者備食的差異等沒有進入比較或衝突；fine-food 衝突有一則無效引文。另有數處分群混雜與比較用語過度簡化。本次以主張陳述與部分引文查核，未逐筆核對全部 742 筆的原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.monastic.food.jain-meat] | comparison.positions[jainism] | comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "漏掉 clm.kalpa-samacari.05.a：雨季安居期間，健康強健的出家男女「不得經常」攝取九類飲食，其中包括酒與肉。這條文字上只限次數，與《蘇怛羅訖里當伽》尊者不食肉、不飲酒，以及阿耆蘭迦誓言不飲酒（clm.acaranga.2.15.vow4.g）形成直接的文本內對照。現行衝突只列兩段，cannot_claim 也沒有提醒不能說耆那出家者一律不食肉、不飲酒。",
+   "suggestion_zh": "把 clm.kalpa-samacari.05.a 加入 jain-meat（寫明安居、健康者、「不經常」三個限定，以及本語料為 Jacobi 英譯）；另記酒的 intra_tradition 對照；positions 的 internal_variation 與 cannot_claim 補上。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] | comparison.differences[norm：肉] | comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "肉食比較只寫上座部許三淨肉、耆那與印度教林居者不食肉，漏掉《四分律》所收條文：clm.sifen-bhiksu.pc040.a 禁的是「無病而為自己索求」乳、酪、魚、肉；clm.sifen-bhiksuni.pd07.a、pd08.a 只禁不病乞魚、肉；pc148.a 把魚、肉列為受食之物。這些條文以比丘、比丘尼可能受食魚肉為背景，漢傳立場中完全沒提。cluster 13「不食肉」把 pd08.a 列入，也容易讓讀者以為它是斷肉規定。",
+   "suggestion_zh": "漢傳 position 寫明：所收《四分律》條文沒有一般性斷肉規定，限制的是無病索求；差異與肉食衝突納入 pc040.a。cannot_claim 第二項保留，並說明這不等於漢傳僧團可食肉。pd08.a 移到 cluster 24，不放在「不食肉」。"
+  },
+  {
+   "where": "comparison.agreements / positions[theravada, east-asian-mahayana, jainism]",
+   "severity": "major",
+   "problem_zh": "不飲酒完全沒有進入比較：上座部（clm.pli.vin.bu.pc51.origin.a）、《四分律》比丘尼（clm.sifen-bhiksuni.pc036.a）、耆那（clm.acaranga.2.15.vow4.g）都有主張，cluster 15 已分出，但 summary、positions、agreements、differences 都沒提。不食蒜（clm.pli.vin.kd15.34.a、clm.pli.vin.bi.pc01.origin.a、clm.sifen-bhiksuni.pc070.a，耆那另限生蒜 clm.acaranga.2.01.08.k）也沒寫，上座部 position 甚至看不出有此規定。",
+   "suggestion_zh": "補兩項 agreement，並寫出對象與開緣差別（上座部病時可食蒜；耆那只就未處理的生蒜）。酒的部分同時註明 clm.kalpa-samacari.05.a 的文字。"
+  },
+  {
+   "where": "comparison.agreements / differences",
+   "severity": "major",
+   "problem_zh": "語料中份量很大的幾類規範在比較裡缺席：(1) 所得飲食與同修分享（cluster 31，耆那與上座部都有多條）；(2) 上座部與《四分律》的足食後不再食、別眾食、展轉食、施一食處不過受、無病不索美食（cluster 4、24、26；agreements 只寫非時、殘宿、未受三項，讀者會低估兩部律的重合）；(3) 不自行烹煮（耆那與上座部相近、理由陳述不同，與印度教林居者許火熟相對）；(4) 進食威儀。",
+   "suggestion_zh": "各補一項 agreement 或 difference，至少涵蓋前三類。"
+  },
+  {
+   "where": "conflicts（缺漏）| clusters[clu.monastic.food.30]",
+   "severity": "major",
+   "problem_zh": "漏掉一組清楚的差異：耆那所收條文拒受專為出家者備辦的食物（clm.sutrakritanga.2.06.p03.c、clm.acaranga.2.01.09.c、clm.uttaradhyayana.20.p02.g），上座部與《四分律》的受請、施食處規定則以接受為出家者備辦的供食為常（如 clm.pli.vin.bu.pc33.rule.a 展轉食學處所涉的受請）；上座部只就「知為己殺的肉」設限。這點未列衝突，也未寫進 differences。",
+   "suggestion_zh": "增列 contextual 衝突（不同僧團規定）或至少一項 difference；引用受請類主張時，以原文確實顯示受請為準。"
+  },
+  {
+   "where": "conflicts[conf.monastic.food.fine-food].evidence[3]",
+   "severity": "major",
+   "problem_zh": "clm.uttaradhyayana.30.p02.c 的證據引文是「4.」，只是偈號，不能支持任何內容。",
+   "suggestion_zh": "改用同段的逐字句「Abstention from dainty food means abstention from such highly nourishing food and drink as milk, curds, ghee, &c.」。"
+  },
+  {
+   "where": "comparison.summary_zh | comparison.differences[form]",
+   "severity": "minor",
+   "problem_zh": "把取食方式二分為佛教、耆那「乞食受施」與印度教林棲者「林野採食」。但所收印度教主張也有乞取：游行者僅取維生之食（clm.manu.06.050-060.l）、林居者可從村中受食八口（clm.manu.06.027-032.b）、較嚴者每日早晚以容器收取（clm.apastamba.2.23.01-12.a）。",
+   "suggestion_zh": "改為「印度教林棲者以林野採食為主，另有向村中受食的方式；游行者乞取維生之食」。"
+  },
+  {
+   "where": "comparison.differences[scope：非時/夜食] | conflicts[conf.monastic.food.evening-meal]",
+   "severity": "minor",
+   "problem_zh": "只比上座部的過午與耆那的夜食，以及法上法經的早晚取食；漏掉 clm.manu.06.011-021.j 明言可選在夜間或白日進食，這與耆那不夜食（clm.uttaradhyayana.19.p01.l）方向更直接相反。該項 aspect 標為 scope，內容其實是規範的時段不同。",
+   "suggestion_zh": "把 manu.06.011-021.j 加入比較與衝突（contextual），aspect 改為 norm。"
+  },
+  {
+   "where": "comparison.agreements[不積存] | conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "以「overlapping」合併佛教、耆那的不積存與印度教「一年內」，掩蓋了實質差異：clm.manu.06.011-021.i 許儲存一個月、半年或一年之食，上座部 clm.pli.vin.bu.pc38.rule.a 禁食隔夜貯食，屬同一行為一許一禁（對象不同）。",
+   "suggestion_zh": "在 differences 寫明儲存期限的差別，或另列 contextual 衝突。"
+  },
+  {
+   "where": "comparison.agreements[飲食節量]",
+   "severity": "minor",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但所引 clm.uttaradhyayana.02.p01.c 與 clm.manu.06.050-060.l 都沒有記理由，無法據此說理由不同。",
+   "suggestion_zh": "改為 same_norm 或 overlapping；若要保留，改引附有理由的耆那、印度教主張。"
+  },
+  {
+   "where": "comparison.agreements[飲水除生物]",
+   "severity": "minor",
+   "problem_zh": "只列漢傳與印度教，漏掉耆那（clm.acaranga.2.01.07.i 不受不當處所器皿取水；clm.uttaradhyayana.02.p01.d 不飲冷水）。另外「濾水」與「不飲明知有蟲之水」要求不同，標 same_norm 偏強。",
+   "suggestion_zh": "加入耆那並改為 overlapping，寫出三者嚴格度差別。"
+  },
+  {
+   "where": "clusters[clu.monastic.food.31, clu.monastic.food.34]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.bu.pc37.rule.a（不得非時食）被放進「與同修分享」和「進食威儀」兩群，內容無關。",
+   "suggestion_zh": "從這兩群移除。"
+  },
+  {
+   "where": "clusters[clu.monastic.food.35, .14, .08, .26, .37]",
+   "severity": "minor",
+   "problem_zh": "分群混入不同規範：「律典開許」群把禁令 clm.pli.vin.kd15.05.b（不得食芒果）列為 core；「不自行烹煮」群含 clm.pli.vin.kd06.34.p03.b（尋求旅途糧食）與 clm.manu.06.011-021.h（用石或齒處理食物）；「受請共食」群含 clm.sifen-bhiksuni.pd04.a（不病不乞黑石蜜）；「制戒目的」群的 clm.pli-att.kkh.np01.p01.d（敷衣後請僧隨喜，與飲食的關係只在受迦絺那後可別眾食）歸在該群並不貼切。kd15.05.b 之後有放寬（芒果片、整果），群註應說明。",
+   "suggestion_zh": "移出或改歸對應群；kd15.05.b 可歸肉類以外的「特定食物限制」並註明開緣。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] | cannot_claim[1] | notes_zh",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 與 notes 寫「本概念所收漢傳條文為《四分律》」，但另有《優婆塞戒經》的 clm.youposai.19.p08.i；position 寫「另有一條」也未指明出處。",
+   "suggestion_zh": "寫明「除一條《優婆塞戒經》外，均為《四分律》戒本」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.food.one-meal]",
+   "severity": "minor",
+   "problem_zh": "resolution 提到 MN65 稱一坐食為學處，但 claims 與 evidence 沒有 clm.pli.mn65.p01.a；該主張另有分兩處吃仍算一坐的開許，正與本問題直接相關。",
+   "suggestion_zh": "把 clm.pli.mn65.p01.a 納入 claims 與 evidence，寫出其例外。"
+  }
+ ]
+}

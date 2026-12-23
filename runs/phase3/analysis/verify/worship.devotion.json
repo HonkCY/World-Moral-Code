@@ -1,0 +1,97 @@
+{
+ "concept": "worship.devotion",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，立場與主張大致相符，檢查到 4 項主要問題、11 項次要問題。主要問題：上座部內部差異誤說注釋才把信的對象擴為三寶；基督宗教內部聖像敬禮的直接分歧未建衝突；神名群把許可誓言的主張併入禁止起誓的規範；共同點漏掉敬畏、信靠、逼迫中持守等最顯著的相近要求。抽讀方式：小系統（印度教、大乘、儒、墨、耆那、道、斯多葛）全讀，大系統按典籍抽樣。",
+ "issues": [
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "寫「注釋加上皈依的分類與破失條件，並把信的對象擴為三寶」，與主張不符。經藏本身的不壞淨（aveccappasāda）定型句就以佛、法、僧三者為對象（如 clm.pli.dn16.p09.b、clm.pli.sn55.30.a、clm.pli.dn33.p06.c，群 37 有百餘筆），kp1 的三皈依也是經文。只有「信根／信力」等以如來覺悟為對象的信（群 38），才有注釋解作信三寶的情形。",
+   "suggestion_zh": "改為「經典的皈依與不壞淨本以三寶為對象；經中作為根、力的信以如來覺悟為對象，注釋或解作信三寶；注釋另加皈依的分類與破失條件」。"
+  },
+  {
+   "where": "conflicts[conf.worship.devotion.images-veneration] / 缺漏的衝突（基督宗教內部聖像）",
+   "severity": "major",
+   "problem_zh": "基督宗教內部關於聖像的直接分歧沒有建衝突紀錄：《羅馬教理問答》明言製作並敬禮基督、聖母與聖人像不被第一誡禁止，且可在教堂設像敬禮（clm.trent-cat.3.01.p07.c、p08.a、p08.b）；《西敏》禁止以任何形像表現神，也不可藉形像敬拜神（clm.westminster-lc.Q109.c、clm.westminster-sc.Q051.a）。現有紀錄只用《彼勒與大龍》的敘事表白對《優婆塞戒經》，並以一句「基督宗教內部亦有不同讀法」帶過，沒有主張支持。positions[christianity] 寫羅馬教理問答「容許聖像的教導用途」，也低估了它對敬禮聖像的明文肯定。",
+   "suggestion_zh": "新增 intra_tradition 衝突（Trent p07.c/p08.a 對 Westminster Q109.c／Q051.a，註明西敏所禁者包括表現神與藉像敬拜，與 Trent 敬禮聖人像的範圍只部分重疊）；同時改寫基督宗教立場的內部差異為「肯定並可敬禮聖像」。"
+  },
+  {
+   "where": "clusters[clu.worship.devotion.66]",
+   "severity": "major",
+   "problem_zh": "標籤與規範寫「不可藉神名咒罵、起誓、行巫、欺詐」，但成員含 clm.trent-cat.3.02.p05.b（具備條件的誓言可安心立、值得稱許，require／permit），要求與群規範相反；conf.worship.devotion.oath-by-gods-name 又正是把它與路德的禁誓（clm.luther-sc.1.02.b）列為對立雙方。另有多筆僅是尊榮聖名的成員，並未涉及起誓。",
+   "suggestion_zh": "群標籤改為「尊敬神名（不妄用）」，禁以神名起誓者另立一群，Trent 的許可誓言另立或移出並註明條件。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "漏掉語料中最顯著的幾項跨傳統相近要求：敬畏神（群 02，213 筆，猶太、基督、伊斯蘭為主）、信靠投靠所奉者（群 05，猶太、基督、伊斯蘭、錫克、印度教、耆那）、苦難逼迫中持守不背棄乃至捨命（群 19、20，基督、伊斯蘭、錫克、漢傳大乘、猶太），以及向神祈禱、悔改歸向（群 07、11）。現有六條反而沒有一條處理其中任何一項（只有第 2 條順帶提到臨生命危險）。",
+   "suggestion_zh": "至少補「敬畏」「信靠」「逼迫中持守」三條 overlapping，各附每個所列傳統的主張，並註明對象與概念不等同。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「要求敬拜只歸一位神」只列猶太、基督、伊斯蘭，漏錫克教（clm.srm.24.p01.o、clm.sukhmani.19.8.a、clm.srm.16.c）。基督宗教所引 clm.bel-and-the-dragon.14.01-09.a 是敘事中的稱許表白，不是要求。",
+   "suggestion_zh": "加入錫克教；基督宗教改引 clm.matthew.04.05-11.b 或 clm.luke.04.05-08.a。"
+  },
+  {
+   "where": "comparison.agreements[4]",
+   "severity": "minor",
+   "problem_zh": "列了伊斯蘭與基督宗教，claims 卻沒有這兩方的主張；印度教歌中「一切時刻憶念黑天」（clm.gita.08.05-08.a、clm.gita.08.14-16.a）同屬反覆憶念而未列。",
+   "suggestion_zh": "補伊斯蘭（如 clm.quran.003.r20.a）、基督宗教（如 clm.tobit.04.01-12.c）主張，並加入印度教。"
+  },
+  {
+   "where": "comparison.agreements[5]",
+   "severity": "minor",
+   "problem_zh": "「內心或實行重於外在供奉」只列上座部、錫克、猶太，但群 13 中基督宗教主張不少（約翰福音以靈與真理敬拜 clm.john.04.16-26.b 等），印度教也有內在途徑的層次說法。",
+   "suggestion_zh": "補入基督宗教及其主張。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "第 2 條 aspect 標為 scope，內容是基督地位（對象／前提）。第 5 條「也有主張不言回報」沒有附支持的主張。整組未處理 exceptions：上座部注釋說出於親屬、畏懼、授藝向他人禮敬不破皈依（clm.pli-att.an2.11-20.p05.a），與他處寧死不拜他神、不另認導師的要求形成可比較的差別。",
+   "suggestion_zh": "第 2 條改為 assumptions；補不求回報的主張（群 17）；加一條 exceptions 差異。"
+  },
+  {
+   "where": "comparison.positions[islam].position_zh",
+   "severity": "minor",
+   "problem_zh": "未提服從、跟隨使者（clm.quran.003.r04.a「若愛真主就當跟隨」、群 74、群 72 的信使者）。這是與基督宗教「信基督、跟從他」對照時的重要面向。",
+   "suggestion_zh": "立場中加入「信使者並服從、跟隨使者」並附主張。"
+  },
+  {
+   "where": "comparison.positions[*].stances",
+   "severity": "minor",
+   "problem_zh": "多處 stances 與主張實際標記不符：daojiao 缺 require、condemn 而多 discourage（clm.liaofan.3.24.a 為 require，clm.gongguoge.guo4.06.b 為 condemn）；sikhism、hinduism 多 discourage；stoicism 多 require 缺 define；mohism 多 condemn；大乘多 prohibit；judaism、islam 等缺 rank／define。daojiao 立場文字「讚許敬修」也未反映 liaofan.3.24.a 是要求敬重修飭。",
+   "suggestion_zh": "依主張的 stance 欄重新彙整，道教文字改為「要求敬重修飭聖像廟貌經書」。"
+  },
+  {
+   "where": "conflicts[conf.worship.devotion.coerced-seeking]",
+   "severity": "minor",
+   "problem_zh": "以伊斯蘭作不強制的一方，只引宗教界限宣告與「責任僅是傳達」，漏了最直接的 clm.quran.002.r34.b（宗教之事沒有強迫）；同時本概念伊斯蘭主張另有稱許為主道作戰、先皈依再作戰等（clm.riyad.234.p01.b、p03.j），紀錄未交代，容易讀成整個伊斯蘭語料都指向不強制。",
+   "suggestion_zh": "加引 quran.002.r34.b，並在 conditions 註明語料另有作戰類主張，本紀錄不代表對強制問題的整體立場。"
+  },
+  {
+   "where": "conflicts（缺漏：以神名起誓的跨傳統對照）",
+   "severity": "minor",
+   "problem_zh": "申命記要求奉耶和華之名起誓（clm.deuteronomy.06.10-15.d、clm.deuteronomy.10.12-22.h），與路德小問答不可奉神名起誓（clm.luther-sc.1.02.b）未對照；oath 衝突也漏引金口若望「受逼迫也不可起誓」的正式主張 clm.chrys-mt.h017.p08.a。",
+   "suggestion_zh": "在本紀錄或 speech.oaths 概念補對照，並加引 chrys 主張。"
+  },
+  {
+   "where": "conflicts[conf.worship.devotion.lord-jesus-vs-god-alone]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 所述「依基督宗教自身讀法，信基督不是另奉一神」沒有主張支持；b 方主張 clm.quran.009.r05.b 標的概念是 one_god／idolatry，針對的是有經者的做法，a 方是對特定獄卒的回答，conditions 未說明。",
+   "suggestion_zh": "補上支持該讀法的主張或註明「語料未收」，並在 conditions 說明兩主張的受話者。"
+  },
+  {
+   "where": "clusters[clu.worship.devotion.29] / [clu.worship.devotion.81]",
+   "severity": "minor",
+   "problem_zh": "群 29（禮拜讚歎）含 clm.pli.sn40.10.p03.e（對法的不壞淨，應屬群 37）與 clm.pli-att.mn135.p03.h（家世高低由結生之業決定，與禮拜無直接關係）。群 81「僅部分相關」含 clm.riyad.325.b（譴責把降雨歸於星辰，屬只歸信獨一神的問題，可入群 03）。",
+   "suggestion_zh": "移到相應群或註記。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺一條關於禮敬他者的限制：不能說三皈依排斥一切向他人或他者的禮敬（上座部注釋明說某些世俗禮敬不破皈依）。",
+   "suggestion_zh": "補上並引 clm.pli-att.an2.11-20.p05.a。"
+  }
+ ]
+}

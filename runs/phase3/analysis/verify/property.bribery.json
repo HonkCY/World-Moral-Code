@@ -1,0 +1,91 @@
+{
+ "concept": "property.bribery",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "83 筆主張全部入群，衝突證據引文都能在對應主張中找到，整體立場與主張大致相符。需要修正的主要有三項：第二則共同點誤用了講送財物者的韓非子主張；「保命或保國可否行賄」一組衝突的存亡框架沒有主張依據；部分傳統的後果欄把整組戒條或罪行的後果寫成賄賂本身的後果。其餘為分群混併、理由歸屬與缺漏的 cannot_claim。",
+ "issues": [
+  {
+   "where": "comparison.agreements[1]（掌權任事者收取財物受譴責）",
+   "severity": "major",
+   "problem_zh": "法家的依據 clm.hanfeizi.14.02.a 說的是「行財貨以事貴重之臣者」身尊家富，是治國之失；主語是送財物、結交權臣的人，不是收取財物的掌權者。此筆不能支持這則共同點。",
+   "suggestion_zh": "移除 legalism 與該主張，改列 christianity 等確有受賄一方的主張；或把陳述改成「權勢者與財貨的私下往來受批評」，並分清收與送。"
+  },
+  {
+   "where": "conflicts[conf.property.bribery.giving-for-self-preservation]",
+   "severity": "major",
+   "problem_zh": "題目與 question_zh 設定「保命或保國、攸關存亡」，但 clm.hanfeizi.02.03.a 是向秦王建議聯韓伐趙、以重幣結交荊國權臣的攻勢策略，主張中沒有自保或存亡的條件。阿奎那談訴訟中的個人，兩者沒有共同情境，這組衝突是由整理者的框架造出來的。",
+   "suggestion_zh": "刪除，或改為 no_conflict，標題改成「死刑被告行賄與外交重幣」，拿掉「攸關存亡」「保國」。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh；positions[judaism].consequences_zh",
+   "severity": "major",
+   "problem_zh": "把整組戒條或整串罪行的後果寫成賄賂本身的後果。「比丘得無過失之樂」在 clm.pli.dn2.p07.aa 是整個戒蘊的結果；「生善趣」在 clm.pli.dn30.p10.a 是捨離含殺害、劫掠在內整組邪命的業。猶太教的「城邑荒廢、百姓分散」同樣來自彌迦書、以西結書對多項罪行的整體審判。",
+   "suggestion_zh": "註明「以下是包含賄賂在內的整組行為的後果」，或只列專指賄賂的後果（如 sn19.10 的枉判業報、申命記 27 的咒詛）。"
+  },
+  {
+   "where": "clusters[clu.property.bribery.04]",
+   "severity": "minor",
+   "problem_zh": "標籤與 norm_zh 寫「收受賄賂」，但 clm.westminster-lc.Q142.k（bribery）與 clm.sutrakritanga.2.02.p06.b（practise bribery）原文沒有分收或送。sutrakritanga.2.02.p06.c 是詐欺欺瞞，不是賄賂規範。",
+   "suggestion_zh": "標籤改為「一般性地譴責賄賂（含未分收送者）」；p06.c 移到第 13 群。並在 cannot_claim 註明這兩筆不能算作只禁收受。"
+  },
+  {
+   "where": "clusters[clu.property.bribery.09]；positions[confucianism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "clm.analects.05.19.b 的相關內容是朱注舉季文子替宣公出使齊國「納賂」，是送賄的例子，主張本身談三思與果斷；放在「君子不受收買、不受財貨請託」群，方向相反。",
+   "suggestion_zh": "移到第 13 群（間接相關），或第 8 群 peripheral；內部差異寫明是「朱注以納賂為私意之例」。"
+  },
+  {
+   "where": "clusters[clu.property.bribery.08]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.11.010.a 的主張是諸侯僭禮，「以利相賄」只出現在後果句；clm.sirach.35.12-20.a 是向神以不義祭物行賄，對象與人間賄求不同；norm_zh 列的對象不含神。",
+   "suggestion_zh": "liji 移到第 13 群；sirach.35 另成一群，或在 norm_zh 與 note_zh 明寫它是對神的行賄。"
+  },
+  {
+   "where": "clusters[clu.property.bribery.11]",
+   "severity": "minor",
+   "problem_zh": "clm.xunzi.10.19.a 是弱國以貨寶、盟誓、割地侍奉強國，clm.zhuangzi.28.18.d 是批評周取代殷的整組奪權手段；一為納財求安，一為奪取政權時行財貨，要求內容不同。",
+   "suggestion_zh": "拆成兩群，各自寫標籤。"
+  },
+  {
+   "where": "comparison.agreements[2]（不應以財物向官員或權貴圖取不當利益）",
+   "severity": "minor",
+   "problem_zh": "clm.aquinas-st.2-2.q069.a02.e 的行賄對象是訴訟對方（adversary），不是官員或權貴。",
+   "suggestion_zh": "陳述改為「不應以財物使他人（官員、權貴或訴訟對方）行不當之事」。"
+  },
+  {
+   "where": "comparison.agreements[0].kind",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但猶太教（代下 19：審判是為耶和華、神不受賄）與基督教（特倫多 3.08：審判是上帝的審判）的理由相近；所引 clm.trent-cat.3.07.p05.f 本身沒有列理由。",
+   "suggestion_zh": "改為 same_norm，或寫明理由差異只在上座部與一神傳統之間，並補 clm.trent-cat.3.08.p05.f。"
+  },
+  {
+   "where": "conflicts[conf.property.bribery.envoy-gifts-vs-state-ethics]",
+   "severity": "minor",
+   "problem_zh": "自身的 resolution 說莊子一段未立單項禁令、不能當作對外贈幣的禁止，雙方行為者與對象也不同，卻仍標 contextual。question_zh 的「保全」在韓非子該筆中沒有依據。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 可列 interpretive）；question_zh 去掉「保全」與「臣民」。"
+  },
+  {
+   "where": "conflicts[conf.property.bribery.just-verdict-payment]",
+   "severity": "minor",
+   "problem_zh": "resolution 已說注釋並未許可判決正確時收錢，因此較像 no_conflict。for_person_zh 的「依較寬的禁令」容易讀成較寬鬆的規定，意思相反。",
+   "suggestion_zh": "改 type 為 no_conflict；句子改為「依涵蓋範圍較廣（較嚴）的 Sefer ha-Mitzvot 禁令，即同時滿足兩邊」。"
+  },
+  {
+   "where": "comparison.positions[legalism].reasons_zh；positions[confucianism].reasons_zh；positions[hinduism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "法家寫「私賂分君主之威」，但 clm.hanfeizi.48.08.d 原文是「尊私行以貳主威，行賕納以疑法」，分威的是尊私行，賕納是動搖法令。儒家的「守道而不二心」在 clm.xunzi.22.12.c 是後果欄，不是理由。印度教的「保護眾生免於恐懼」只屬於不得縱放強暴者（manu.08），不是禁官吏索財的理由。",
+   "suggestion_zh": "依各主張的理由欄改寫，並註明各理由對應哪一條規範。"
+  },
+  {
+   "where": "comparison.positions[theravada].scope_zh；clusters[clu.property.bribery.06].note_zh",
+   "severity": "minor",
+   "problem_zh": "clm.pli.dn30.p10.a 敘述如來前世為人時的行為，主張沒有說是在家身分，也不是對一般謀生者下的要求；scope 寫「一般謀生者」、群註寫「在家謀生」超出主張。",
+   "suggestion_zh": "改為「如來前世為人時的行為敘述（經中作為善業舉出）」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩點：一、基督教在本概念下沒有任何新約主張，不能據此說新約沒有相關教導；二、上座部經文清單本身沒有說明 ukkoṭana 是收或送，「收賄」的界定來自注釋。另外部分直接相關的主張未標本概念（如 clm.1-samuel.12.01-05.a、clm.hanfeizi.48.03.o、clm.hanfeizi.49.17.b 的請託與買官）。",
+   "suggestion_zh": "補上前兩句；建議複查後三筆的概念標記。"
+  }
+ ]
+}

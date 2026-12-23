@@ -1,0 +1,79 @@
+{
+ "concept": "monastic.sangha_procedures",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "比較與群整體依主張撰寫，同源律典已提醒不作獨立印證；檢查程式確認沒有主張漏分群。主要問題四項：耆那教立場漏掉告誡後逐出的後果；憶念毘尼衝突漏掉律藏本身的限定條件；漏列注釋禁止在布薩、自恣會中舉罪與律藏遮止程序之間的張力；上座部理由欄留有「未逐筆檢視」。其餘為衝突歸類、平行條文漏列與少數群成員混置。本次逐條讀了耆那、基督宗教與漢傳全部主張，上座部依各群抽樣（超過 60 條）並查核衝突所引主張；未逐條讀完上座部 1349 條。",
+ "issues": [
+  {
+   "where": "comparison.positions[jainism] | clusters[clu.monastic.sangha_procedures.68]",
+   "severity": "major",
+   "problem_zh": "clm.kalpa-samacari.23.a 的後果欄依譯文記載：受告誡後仍口出惡言者，應逐出共同體。position 只寫「違者應受告誡」，consequences_zh 只寫「違犯者受告誡」，群 68 的 norm 也只寫告誡。漏掉的逐出正是僧團處分程序，也是本條最直接相關的部分。",
+   "suggestion_zh": "position、consequences_zh、群 68 補上「告誡後仍犯者應逐出共同體」，並註明依據為英譯、主張屬詮釋性讀法（Jacobi 對段落承接另有讀法）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.sangha_procedures.sativinaya-scope] | comparison.positions[theravada].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "記成「經文（MN104）以不記得為給予情形，注釋限於漏盡者」，好像對象限定只出自注釋。但律藏本身的 clm.pli.vin.kd14.14.p09.f（在本概念內）已規定：對遭無根據戒行敗壞指控、且憶念具足（sativepullappatta）的比丘給憶念毘尼。律典原文就有限定，衝突紀錄與 internal_variation 漏了它，分歧的位置因此被說錯。",
+   "suggestion_zh": "加入 kd14.14.p09.f 作第三方主張，改寫成「MN104 的簡述／律藏犍度的條件（無根指控、憶念具足）／注釋的漏盡者」三層；internal_variation_zh 同步改寫，並改 clusters[44] 的 note_zh。"
+  },
+  {
+   "where": "conflicts（漏列）| comparison.differences[form] | conflicts[conf.monastic.sangha_procedures.accuse-timing-vs-pavarana]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.dn33.p23.d（及 an5.167.a）說不可在眾中、布薩、自恣會中舉罪；律藏 clm.pli.vin.kd04.16.p01.c 卻允許對不給舉罪機會者在自恣日於僧中宣布其罪並遮止其自恣，犍度 19 的遮說戒也在會中當面宣告；clm.pli-att.kkh.ss08.p02.a 的例外並說遮布薩、自恣不須先取得許可。這是同一傳統內最直接的張力，現有衝突紀錄只拿自恣受邀指正（pc57）與梵網比較。differences[form] 又寫巴利注釋限制在集會中舉罪，未提正典程序正是在會中進行。",
+   "suggestion_zh": "新增 theravada 內部衝突（interpretive 或 contextual，候選 intra_tradition）：注釋的舉罪場合限制 vs 律藏的遮布薩、遮自恣程序；說明可能的化解（遮止是法定程序，注釋所指為一般私人舉罪），並在 differences[form] 註明。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh",
+   "severity": "major",
+   "problem_zh": "寫有「各主張的理由未逐筆檢視」，是分析過程的自述，表示前面列出的理由未經核對，讀者無法判斷哪些有主張支持。",
+   "suggestion_zh": "依代表主張的 reasons 欄實際核對後改寫，每類理由可附主張；做不到的理由刪去，並移除這句自述。"
+  },
+  {
+   "where": "conflicts[conf.monastic.sangha_procedures.suspend-or-refrain]",
+   "severity": "minor",
+   "problem_zh": "標題與問題是「舉不見罪者」，b 方主張 kd11.31.p01.b 卻是不懺罪舉罪（紀錄自己也承認事由不同）。同一概念內就有不見罪舉罪的 clm.pli.vin.kd11.25.b（車匿）。另外一般程序加上審酌例外，用 contested 偏重。",
+   "suggestion_zh": "b 方改用 kd11.25.b（及其引文），使事由一致；或改標題為涵蓋兩種舉罪。可考慮改為 provisional，或註明屬一般規定與例外。"
+  },
+  {
+   "where": "conflicts[conf.monastic.sangha_procedures.bhikkhu-acts-for-nuns]",
+   "severity": "minor",
+   "problem_zh": "同一段落中佛陀以後制明文取代前許，屬制度修訂，不是兩種並存的讀法或社群分歧；標成 intra_tradition 容易讓人以為傳統內現在仍有分歧。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 可留 contextual），description 保留「先許後禁」。"
+  },
+  {
+   "where": "comparison.agreements[overlapping：見犯戒不應默然]",
+   "severity": "minor",
+   "problem_zh": "巴利方代表主張是 ss12（勸不受諫者）與比丘尼 pj07（勸勿隨順被舉比丘），屬特定事由的勸諫，支持不了「見同修犯戒不應默然」的一般說法。更直接的是覆藏禁令 clm.pli.vin.bi.pj06.rule.a，以及《四分》clm.sifen-bhiksuni.pj07.a，後者未被引用。",
+   "suggestion_zh": "改引覆藏重罪的條文並限定範圍（比丘尼對他尼波羅夷）；勸諫條文另述為「特定事由須勸諫」。"
+  },
+  {
+   "where": "comparison.agreements（漏列）| positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "巴利律與《四分》在授戒須經僧團同意（bi.pc73／sifen pc124、pc130）、與欲後不得反悔（bu.pc79／sifen pc076）、不得容留不捨惡見者（bu.pc69／sifen pc069、pc053）等也有平行條文，未列。East-asian position 也沒提不得覆藏他尼重罪、不得隨順被舉比丘、不得容留惡見者、不得擅解被舉者等《四分》要項。",
+   "suggestion_zh": "補上上述平行條文（註明同源），position 補一句《四分》對覆藏、隨順、容留、擅解的禁止。"
+  },
+  {
+   "where": "conflicts（漏列：比丘尼自恣）",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.bi.pc57 要求比丘尼在二部僧中自恣，clm.pli.vin.kd20.19.c 卻禁止比丘尼與比丘一起自恣，表面相反，未記錄。kd20.19 其他主張（飯後、次日、選代表）顯示是分開舉行。",
+   "suggestion_zh": "補一筆 no_conflict，說明「二部僧中」指向兩僧團分別或依序行自恣。"
+  },
+  {
+   "where": "clusters[clu.monastic.sangha_procedures.21] | clusters[clu.monastic.sangha_procedures.69]",
+   "severity": "minor",
+   "problem_zh": "群 21 併了「不得向未受具者揭露比丘重罪」「誦戒限僧內」與阿奎那的「集會中不得公布損名之過」；阿奎那所限是修會內部集會的公開方式，和向僧外保密是不同規範。群 69 又反向收入 kkh.pc09（向未受具者告知）。兩群互相混入。",
+   "suggestion_zh": "阿奎那只留群 69，kkh.pc09 只留群 21；如需表示相關，寫在 note_zh。"
+  },
+  {
+   "where": "clusters[clu.monastic.sangha_procedures.64] | clusters[clu.monastic.sangha_procedures.55]",
+   "severity": "minor",
+   "problem_zh": "群 64（依僧次受供、不別請）收入 clm.pli-att.kkh.np03.p02.f，該條講施主指定衣物歸屬（群 63 已收）。群 55（特別許可或指定）把 kd15.24.p01.a「不得攜杖與網袋」列為 core，它是禁令，許可是 kd15.24.p01.b。",
+   "suggestion_zh": "群 64 移除 np03.p02.f；群 55 中 p01.a 改為 peripheral 並註明是許可的前提禁令。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要提醒：(1) east-asian-mahayana 的主張大多出自《四分》聲聞戒本（法藏部律），不能當作大乘特有教說；(2) theravada 主張混合律藏、經與後出注釋（如 Kaṅkhāvitaraṇī、各部義注），注釋的限定不能說成律典原文或所有上座部社群的做法。",
+   "suggestion_zh": "在 cannot_claim 加上這兩句。"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "concept": "knowledge.wisdom",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "比較與衝突紀錄大體依據主張、措辭中性，衝突多已標為語境或詮釋性，未見把不同對象的要求誤判為邏輯衝突。主要問題是《道德經》涉及棄智的主張因掛在其他概念而未納入，分析沒有揭露。其餘為次要問題：神賜智慧的分群與共同點漏了伊斯蘭、部分 agreement 漏列傳統或過度歸屬、幾個分群混雜或放錯、少數漏記的張力，以及 cannot_claim 未提譯文與注釋層次。抽查範圍：非上座部主張標題全讀並抽查部分全文，上座部約每五筆抽一筆。以上為整理者（AI）的檢查。",
+ "issues": [
+  {
+   "where": "comparison.positions[daojia] | comparison.cannot_claim | conflicts[seek-vs-abandon, sage-knowledge-governance]",
+   "severity": "major",
+   "problem_zh": "道家「棄智」一面在本分析中只靠 clm.zhuangzi.11.03.b 一筆。知識庫另有《道德經》第十九章「絕聖棄智」（clm.daodejing.19.a）、「智慧出而有大偽」（clm.daodejing.18.a）、「不以智治國」（clm.daodejing.65.b）及多筆注文，它們未掛在 knowledge.wisdom（19.a 掛在 proposed:聖智，理由是不能直接套用道德明辨意義的智慧概念），因此不在本次立場與衝突中。分析沒有告訴讀者這一點，讀者會以為語料中的道家保留態度僅見於《莊子》一句，《道德經》只有「自知、見微」的肯定。",
+   "suggestion_zh": "在 cannot_claim 與道家 internal_variation_zh 註明：《道德經》18、19、65 章等涉及聖智、以智治國的主張另掛於其他（提議中的）概念，本概念未納入，不能由此推斷《道德經》對智的態度只有肯定；不必把它們硬併入本概念。"
+  },
+  {
+   "where": "clusters[clu.knowledge.wisdom.54] | comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "「智慧由神所賜，應向神祈求」群沒有任何伊斯蘭主張：clm.quran.026.r05.b（祈求智慧）只放在 01，clm.quran.002.r37.b（獲賜智慧）也不在 54；伊斯蘭立場卻寫「智慧是安拉賜予、應祈求」。猶太與基督宗教（及伊斯蘭）在「神賜、祈求」上的重疊，也沒有任何一條 agreement。",
+   "suggestion_zh": "把兩筆加入 54（002.r37.b 可作 variant），並新增一條神賜／祈求智慧的 agreement（猶太、基督宗教、伊斯蘭；kind 用 overlapping，註明 quran.026 是易卜拉欣本人的祈禱）。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「把智慧看得高於財物等外在之善」列入伊斯蘭，但 clm.quran.002.r37.b 只說獲賜智慧者已獲賜豐富的善，沒有與財物或其他外在之善比較高下。",
+   "suggestion_zh": "從這條 agreement 移除伊斯蘭，或把陳述改成「把智慧看作重大的善，多數並置於財物之上」並註明伊斯蘭所收經句未作比較。"
+  },
+  {
+   "where": "comparison.agreements（親近智者、不知不裝知、智慧見於行為、分辨善惡）",
+   "severity": "minor",
+   "problem_zh": "agreement 的 systems 與分群成員不一致而漏列：親近智者（群 31）另有猶太、基督宗教、耆那教成員（如 clm.avot.4.01.a 屬邊緣）；不知不裝知（群 21）另有墨家與基督宗教；智慧見於行為（群 42）另有儒家與上座部；分辨善惡（群 22）另有耆那教與墨家。讀者會以為這些傳統沒有相應主張。",
+   "suggestion_zh": "逐群核對後補入有 core 成員的傳統及代表主張；只有 peripheral 成員者可不補。"
+  },
+  {
+   "where": "conflicts[planning-vs-no-planning] | clusters[clu.knowledge.wisdom.07/19/33/36]",
+   "severity": "minor",
+   "problem_zh": "clm.xunzi.17.05.a「大智在所不慮」與 clm.zhuangzi.23.07.e「至知不謀」形式幾乎相同，卻分在 07、33、36，未入 19，衝突紀錄也只寫成道家對墨家。這會讓「知不事謀慮」看似只有道家有；荀子本身另有「先事慮事」（clm.xunzi.27.023.b）。",
+   "suggestion_zh": "把 xunzi.17.05.a 列入 19（variant），在該衝突中補記荀子一句及其與「先事慮事」的 intra_tradition／interpretive 關係（荀子此句談的是不與天爭職、不妄慮，仍須依原文脈絡說明）。"
+  },
+  {
+   "where": "clusters[clu.knowledge.wisdom.32] | conflicts（漏記）",
+   "severity": "minor",
+   "problem_zh": "clm.analects.05.19.a「再，斯可矣」及程朱注 05.19.b「三思則私意起」是限制反覆思慮，卻以 variant 併在「行事前衡量利害、預見後患」群，方向上的差別沒有記錄；它與《中庸》慎思明辨、「人無遠慮」之間的張力也未列。",
+   "suggestion_zh": "在成員 note 註明此二筆是對思慮次數的節制，或另列；並增一筆儒家內部 contextual／interpretive 紀錄。"
+  },
+  {
+   "where": "conflicts（漏記）",
+   "severity": "minor",
+   "problem_zh": "「知者不博，博者不知」（clm.daodejing.81.c，支持層級 contested）與儒家博學、多聞要求（如 clm.zhongyong.20.p03.g）及上座部多聞增慧（clm.pli.thag2.11.a）看似相反，未檢查也未記錄；81.c 只出現在一條 agreement 中。",
+   "suggestion_zh": "補一筆 interpretive 或 no_conflict 紀錄，說明「博」是否指同一件事。"
+  },
+  {
+   "where": "clusters[clu.knowledge.wisdom.01]",
+   "severity": "minor",
+   "problem_zh": "群 01「應修習、尋求並增長智慧」混入只部分相關的主張，例如 clm.fanwang.major05.a（禁止酤酒）標為 variant；它要求的是不得賣酒，智慧只是理由。",
+   "suggestion_zh": "改為 peripheral 並加 note；同時抽查 01 中其他 variant（如施不擇怨親為般若、晝夜精進類）是否應降為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.knowledge.wisdom.31]",
+   "severity": "minor",
+   "problem_zh": "「親近智者、遠離愚者」群收了擇偶內容：clm.chrys-mt.h059.p11.c（父親應為兒子娶貞潔且有智慧的妻子，目的在防淫行）與 clm.sirach.25.01-15.l（與明智妻子同住有福）。前者不是向智者親近學習的規範。",
+   "suggestion_zh": "從 31 移除 chrys 一筆（保留於 47），sirach 一筆標 peripheral。"
+  },
+  {
+   "where": "clusters[clu.knowledge.wisdom.42]",
+   "severity": "minor",
+   "problem_zh": "clm.gita.04.16-18.b「於行動中見不行動」是一種對行動的洞察，並非「有智須以善行顯明」，放在 42（peripheral）會誤導。",
+   "suggestion_zh": "移至智慧的種類與特相（52）或分辨當行不當行（22）。"
+  },
+  {
+   "where": "clusters[clu.knowledge.wisdom.56]",
+   "severity": "minor",
+   "problem_zh": "群 56「明智者與愚昧者對舉的格言」是按文體而非規範內容分群，內含彼此不同的要求或描述（受教、遠惡、文士的智慧有賴閒暇、智慧先考驗人等），讀者看不出要求做什麼。",
+   "suggestion_zh": "依內容併回 05、27、40、38 等群，或在 note_zh 明說這是無法歸入單一規範的殘餘群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少資料層次的限制：耆那教主張依英譯本（如「不殺是智慧精髓」的 quintessence of wisdom 為譯文層）；儒家與上座部大量主張來自後世注釋（朱熹、王弼式讀法、覺音系），不等於經文本身的立場。",
+   "suggestion_zh": "增列兩項：不能把譯文中的 wisdom／knowledge 用詞當作原語概念的證據；不能把注釋層的界定當作經文本身的主張。"
+  },
+  {
+   "where": "comparison.positions[jainism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "理由寫「一切生命都感到痛苦；痛苦由行為而生」，前者是不殺害的理由（clm.sutrakritanga.1.01.4.g），不是何以要具智慧明辨的理由，讀來像整個立場的根據。",
+   "suggestion_zh": "改寫為「以不殺為智慧精髓的一段，其理由是一切生命都感到痛苦」，明示理由所屬的要求。"
+  }
+ ]
+}

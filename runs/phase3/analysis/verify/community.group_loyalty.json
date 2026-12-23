@@ -1,0 +1,73 @@
+{
+ "concept": "community.group_loyalty",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張 id 與分群覆蓋大致可用，但有五項主要問題：8:72 的衝突說明漏掉「未遷徙者因宗教求援仍須援助」（clm.quran.008.r10.d）；兩筆跨傳統衝突（轉換群體、路得與古蘭經）屬拼湊；上座部不向教團外尋求應供者的界線未呈現；mil4.6 分錯群，並使一項「彼此扶持」的共同點抹掉單向與互相的差別。另有數項次要問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.community.group_loyalty.islam-walaya-emigration] | comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "衝突說明只寫「對未遷徙的信士在遷徙前不負此責」，漏掉同一節 8:72 的下一句：未遷徙的信士若因宗教求援，仍有援助責任（對方是有盟約者時除外）。知識庫已有此主張 clm.quran.008.r10.d（未標 community.group_loyalty）。照現在的寫法，讀者會以為對未遷徙者沒有任何相助義務，兩段經文的寬窄差距被放大；positions[islam] 的 scope 也只寫「有限定」。",
+   "suggestion_zh": "在 description_zh、resolution_zh 與 positions[islam] 引 clm.quran.008.r10.d，寫明「不負 walāya，但因宗教求援時仍須援助，盟約對象除外」；可考慮為該主張補上本概念標記。"
+  },
+  {
+   "where": "conflicts[conf.community.group_loyalty.changing-community]",
+   "severity": "major",
+   "problem_zh": "衝突是拼湊出來的。《Mishneh Torah》一筆限於迫害禁令下、為利益投靠「拜偶像者」宗教的以色列人；律典一筆是僧團判斷曾為外道者是否合意的考察。conditions_zh 說「同一人由猶太群體轉入僧團時兩邊期待相對立」並不成立：這樣的人若非在迫害下為利益而轉，就不落在邁蒙尼德這筆的條件內；是否把佛教算作該段所指的宗教，主張中也沒有。question_zh「加入另一群體者應轉而忠於新群體嗎」邁蒙尼德這筆並未回答。",
+   "suggestion_zh": "刪除，或改為 no_conflict 並寫明適用條件不重疊，不要列在 comparison.conflicts。"
+  },
+  {
+   "where": "conflicts[conf.community.group_loyalty.outsider-ties-ruth-quran]",
+   "severity": "major",
+   "problem_zh": "路得記是一位摩押女子對婆婆的個人自願承諾（known_issues：require 僅指自我約束），並連同人民與神一起改換；古蘭經 5:51 是對信士的盟護禁令。兩者行為者、行為、對象都不同，analysis 自己也寫「不構成同一行為」，卻標為 contextual 衝突。question_zh「對他群體的人可否許下依附與保護的承諾」不是路得這筆主張所回答的規範；for_person_zh 的「歸屬改變是判斷的關鍵」是整理者自行推論。",
+   "suggestion_zh": "刪除；若要保留紀錄，改為 no_conflict，刪去 for_person_zh 的推論，且不列入 comparison.conflicts。"
+  },
+  {
+   "where": "comparison.summary_zh | comparison.differences[norm] | comparison.positions[theravada] | clusters[clu.community.group_loyalty.08]",
+   "severity": "major",
+   "problem_zh": "分析把限制對外關係的界線只歸給伊斯蘭與錫克，並說上座部「著重歸向僧團與三寶」。但本概念下的 clm.pli-att.mn4.p11.w 明言優婆塞「不向此教團之外尋求應供者」（同時帶 community.outsiders: discourage）；kd01.38 兩筆也把樂見舊派受批評列為合意標準。上座部同樣有對內外的區分，現在的寫法抹掉了這一點；「先在教團供養」也漏了「不向外尋求」這一半。",
+   "suggestion_zh": "positions[theravada] 補「不向教團外尋求應供者」，summary 與 norm 差異改為伊斯蘭、錫克與上座部（注釋書）各有不同範圍的對外界線；並註明 mn4 一筆出自注釋書、其要求是供養對象與次序。另可在 internal_variation 提及注釋書與經文中皈依後仍供食給原受施者的主張（clm.pli-att.an8.12.p02.b、clm.pli.mn56.p04.b），以免讀成禁止一切外施。"
+  },
+  {
+   "where": "clusters[clu.community.group_loyalty.07] | clusters[clu.community.group_loyalty.09] | comparison.agreements[1]",
+   "severity": "major",
+   "problem_zh": "clm.pli.mil4.6.a「與僧團同樂同苦」被放在「同信者互為保護與盟友」群。原主張沒有保護或結盟的內容，也不是互相的：是在家信徒對僧團的單向情感歸向。它正好符合群 09 的 norm（以教團榮辱為自己的喜憂）。agreements[1]「信仰群體成員應彼此扶持」又以它代表上座部，把單向的在家對僧團寫成成員互相扶持。",
+   "suggestion_zh": "mil4.6.a 移到群 09；agreements[1] 把上座部移出「彼此扶持」，或改寫為「與所屬信仰群體不分離」並註明上座部所收是在家對僧團的單向關係、古蘭經是互相的盟護、Avot 是不脫離公眾。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項重要限制：(1) christianity 立場幾乎全出自瑪加伯書、友弟德傳（猶太敘事，各教會對正典地位看法不同），新約只有希伯來書一筆敘述摩西，不能代表基督宗教對群體忠誠的一般教導；(2) 印度教、斯多亞各僅一筆，錫克兩筆出自現代 SGPC 行為準則，不能代表整個傳統。",
+   "suggestion_zh": "補入上述兩項，並在 positions[christianity].internal_variation_zh 註明。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 只列紛亂敗壞與真主發怒，漏掉正面後果：9:71 的慈憫與樂園（clm.quran.009.r09.b）、5:56 的真主之黨獲勝（clm.quran.005.r08.e）；也漏 5:52 的悔恨與功行落空（clm.quran.005.r08.b，該筆未列入 claims）。internal_variation 沒有提到 awliyāʾ 界線不等於禁止一切善待（clm.quran.060.r02.a 允許善待未交戰者，屬 community.outsiders）。",
+   "suggestion_zh": "補齊正面後果；加註 60:8 的主張作為讀法限定。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 寫「沉默者及父家將滅亡」，原主張只對以斯帖本人在該次危難中說，不是對一切沉默者。position_zh 用「要求」概括，其中約書亞各筆限特定支派與戰事、路得是個人自願承諾。",
+   "suggestion_zh": "改為「以斯帖若沉默，她與父家將滅亡」，並註明路得一筆為自願承諾。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh「願俱盧族幸福富足地生活」是祝願；該主張的 known_issues 明說未列為互保必然造成的後果。",
+   "suggestion_zh": "改為「所收主張未列後果（幸福富足是祝願）」。"
+  },
+  {
+   "where": "clusters[clu.community.group_loyalty.04]",
+   "severity": "minor",
+   "problem_zh": "clm.3-maccabees.02.21-33.c 的內容是堅守者如何看待並排斥離開者，敘述者是否贊同未明說，與群 norm「不可離棄或背叛」不是同一要求，卻標 core；clm.psalms.073.15-28.a 是關於說話的自制，沒有投向別教或另立祭壇。positions[christianity].claims 列了 3-maccabees，但 position_zh 完全沒提排斥離開者。",
+   "suggestion_zh": "3-maccabees 改為 variant 並註明敘述者未明示贊同；position_zh 補一句或自 claims 移除。"
+  },
+  {
+   "where": "conflicts[conf.community.group_loyalty.islam-inside-outside]",
+   "severity": "minor",
+   "problem_zh": "標題與描述談的是資料庫的「立場標記方向相反」，是內部標記問題，不是讀者會問的倫理衝突；標題「禁止與勸勉兩種立場標記」對讀者無意義。",
+   "suggestion_zh": "改用倫理內容下標題（如「盟護的內外界線」），或從 comparison.conflicts 移除。"
+  }
+ ]
+}

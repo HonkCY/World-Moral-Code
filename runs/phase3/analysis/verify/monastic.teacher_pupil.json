@@ -1,0 +1,97 @@
+{
+ "concept": "monastic.teacher_pupil",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "629 筆主張（上座部 562、耆那教 63、漢傳 4）全部有入群，各傳統立場大致符合主張。主要問題有三項：為師資格衝突漏掉律藏本身的無學五蘊條文，因而把律藏內部的張力寫成經律之別；「遵師命與隨師染污」這組跨傳統衝突缺乏根據；兩部比丘尼戒的相同規範被放在差異欄，相同點欄漏列。另有部分同異的類型偏強、數組衝突應為 no_conflict、少數分群混入無關條目。查核方式以標題、摘要與選取引文比對，未逐筆讀全部原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.monastic.teacher_pupil.teacher-qualification]",
+   "severity": "major",
+   "problem_zh": "衝突寫成「增支部要求無學五蘊」對「律典以熟練、滿十夏即可」，resolution_zh 只用注釋限定 AN 經文、並稱律典以並列條件列出資格。但律典本身就把無學五蘊列為條件：clm.pli.vin.kd01.36.p01.c（不具無學五蘊者不得授具足戒、依止、收沙彌）、kd01.37.p01.a／b（無學五蘊加滿十夏）。因此張力在律藏內部，不只是經藏對律藏；注釋「就成道初期漏盡者而說」針對 AN5.251 一組，語料中看不出它解釋了律藏這些條文。",
+   "suggestion_zh": "claims 與 evidence 加入 kd01.36.p01.c（或 kd01.37.p01.a），與 kd01.31.d／kd01.35.b 對照；description_zh 寫明律藏同時有無學條件與熟練十夏的許可；resolution_zh 註明注釋只就增支部三經立說，律藏各組條件應合取或擇一，依讀法而定。"
+  },
+  {
+   "where": "conflicts[conf.monastic.teacher_pupil.follow-teacher-vs-bad-teacher]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.mn5.p02.d 是關於心穢者在行醫者門下出家、逐步學染的比喻，沒有要求弟子不遵師命；clm.sutrakritanga.1.14.p01.b 是耆那教對初學者熟悉行止的勸告。兩邊所要求或禁止的行為沒有交集，又分屬不同僧團，這組衝突是拼接出來的。",
+   "suggestion_zh": "刪除，或改為 no_conflict。若要保留「師長行為是否都可效法」的問題，改用上座部內部的 clm.pli.vin.kd22.01.p04.g（師長慣行有可行、有不可行），並以 clm.sutrakritanga.1.09.ax 說明耆那教所勸服從的對象限於賢師。"
+  },
+  {
+   "where": "comparison.differences[population] / comparison.agreements",
+   "severity": "major",
+   "problem_zh": "列為「差異」的句子實際寫的是相同點（兩部比丘尼戒都有二年期），沒有指出任何對象差異。agreements 也漏了這項有明文的相同規範：clm.sifen-bhiksuni.pc129.a 與 clm.pli.vin.bi.pc69.origin.a（受具後隨和尚尼二年）；clm.sifen-bhiksuni.pc128.a 與 clm.pli.vin.bi.pc68.origin.a（度弟子後須教導攝受）。",
+   "suggestion_zh": "從 differences 移到 agreements（kind: same_norm，systems: theravada、east-asian-mahayana），並註明漢傳所收為法藏部《四分律》比丘尼戒。pc128 原文作「二歲學戒」，與巴利 pc68「受具後二年攝受」的內容差別（所教的是學戒，或受具後兩年的攝受）可另列為 differences。"
+  },
+  {
+   "where": "comparison.agreements[1]（弟子應受教並依從師長）",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，但強度與界限不同：上座部要求在師長言語近於犯戒時制止（kd01.25.p02.i），且師長慣行有不可遵行者（kd22.01.p04.g）；耆那教所收條文強調嚴厲教誨也應接受、不宣揚師長過失（uttaradhyayana.01.p02.a、p02.l），另有 sutrakritanga.1.09.ax 以賢師為服從對象。只寫「依從」會掩蓋差別。",
+   "suggestion_zh": "改為 overlapping，並在句中或 differences 寫出上述界限的差異，同時說明耆那教所收未見制止條文不等於不許。"
+  },
+  {
+   "where": "comparison.agreements[0]（師長負有教導責任）",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm，但三條引文的範圍不同：pc128 是比丘尼對所度弟子的二歲學戒與攝取；kd01.26.p01.a 是和尚對共住弟子；acaranga.1.06.03.e 以被動句說弟子應受晝夜教導，施教者未明。",
+   "suggestion_zh": "改為 overlapping，註明對象與施教者的差別。"
+  },
+  {
+   "where": "comparison.agreements[2]（行動或授受先經師長同意）",
+   "severity": "minor",
+   "problem_zh": "說耆那教所收涉及安居期間的行事，但 clm.uttaradhyayana.26.p01.d（自己要做的事須請許可）沒有雨季限制。",
+   "suggestion_zh": "claims 加入 uttaradhyayana.26.p01.d，文字改為「部分為安居期間規定（Kalpa Sūtra），部分為一般行儀（Uttarādhyayana 26）」。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「律文要求和尚與弟子彼此存如父子之心」是規範內容，不是理由。",
+   "suggestion_zh": "依 clm.pli.vin.kd01.32.p01.b 的引文改寫：如父子相待、彼此恭敬和合，可在法與律中增長；其他條目多未附理由。"
+  },
+  {
+   "where": "conflicts[conf.monastic.teacher_pupil.initiative-vs-permission]",
+   "severity": "minor",
+   "problem_zh": "一方是不待明令就應避免惡行，另一方是安居期間日常行事須請准，兩者對象行為不同，可以同時做到；resolution_zh 自己也說可以並行，卻標為 contextual。",
+   "suggestion_zh": "type 改為 no_conflict，status 改 settled 或 provisional。"
+  },
+  {
+   "where": "conflicts[conf.monastic.teacher_pupil.obey-or-restrain]",
+   "severity": "minor",
+   "problem_zh": "耆那教條文（不激怒師長、不宣揚其過失）沒有禁止私下或當下提醒，上座部條文也沒有要求冒犯或宣揚；衝突只靠「制止等於冒犯」的假設成立，語料沒有任一方這樣說。",
+   "suggestion_zh": "改為 no_conflict（或保留 interpretive 並明寫此假設在兩邊語料中都沒有根據）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.teacher_pupil.dependence-years]",
+   "severity": "minor",
+   "problem_zh": "只呈現十年與五年／終身，未提 kd01.53 同處另有多組以德行、知律為準的解除或不得解除依止條件（如 p01.c 至 p01.h），其中 p01.c 以無學五蘊為解除條件，和「熟練者依止五年」如何合讀並不明確。for_person_zh「依自身能力判斷」也過度簡化。",
+   "suggestion_zh": "description_zh、resolution_zh 補上多組條件，for_person_zh 改為「適用期限與能否解除，須合看年資、能力與各組條件」。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.kd01.73.a（需依止者不得無依止而住）與 clm.pli-att.mn118.p01.b（注釋允許在條件下暫無依止住到熱季末月）表面相反，未記錄。另 clm.pli.vin.kd18.uddana.p03.f（不應充當後隨沙門）與 kd01.25.p02.e（依和尚所欲作隨行者）字面相反，也未檢查。",
+   "suggestion_zh": "前者記為 contextual 或 intra_tradition（一般規則與例外）；後者記為 no_conflict 或 translation_granularity（攝頌缺主語與條件）。"
+  },
+  {
+   "where": "clusters[clu.monastic.teacher_pupil.06]",
+   "severity": "minor",
+   "problem_zh": "群的內容是「行事須先請准」，但 kd01.52.a（一比丘不得讓兩沙彌侍奉，屬收徒數量，已在群 18）與 kd18.uddana.p03.f（不應充當後隨沙門）都與請准無關。",
+   "suggestion_zh": "兩條移出群 06；p03.f 另置並註明條件不明。"
+  },
+  {
+   "where": "clusters[clu.monastic.teacher_pupil.07／10]",
+   "severity": "minor",
+   "problem_zh": "群 07（恭敬儀態）含 pli-vism.02.05.a（一坐食支的受持法）等與對師儀態關係很弱的條目；群 10（師長應教導弟子）含 dhp.02.01.p20.f（放逸與不放逸）、an6.11.p01.f（指定供養，已在群 19）、dn.intro 的結集交付敘事等，norm_zh 並未涵蓋。",
+   "suggestion_zh": "這些條目另成「附帶提及師長」的群或在 note_zh 說明為何收入；an6.11.p01.f 只留群 19。"
+  },
+  {
+   "where": "clusters[clu.monastic.teacher_pupil.16]",
+   "severity": "minor",
+   "problem_zh": "標籤用「驅出」，容易和群 17「不得逐人出僧房」以及僧團的驅出羯磨混淆；kd01.27 的 paṇāmeti 是遣退、終止受其事奉，比較段落自己用的是「遣離」。",
+   "suggestion_zh": "標籤改為「遣離事奉不當的弟子與求恕和解」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項需要的限制：(1) 只收到三個傳統，不能推論其他傳統（如基督宗教修會、道教等）沒有出家師徒規範；(2) 上座部 562 筆含律、經與注釋，不能把為師須無學或只須熟練十夏任一讀法說成全傳統定論。",
+   "suggestion_zh": "補上這兩項。"
+  }
+ ]
+}

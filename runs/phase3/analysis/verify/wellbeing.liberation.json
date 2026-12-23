@@ -1,0 +1,103 @@
+{
+ "concept": "wellbeing.liberation",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場描述多與主張相符。主要問題：總結把錫克教也算進「終極境地高於世間享用」；數個群混入不相干或他傳統的主張（群 10、31、36，另 34、22、07 較輕）；兩筆衝突證據不足（斷渴愛的願望、摩奴三債對巴利出家敘事）。另有少量缺漏與措辭問題。讀過猶太、錫克、印度教、大乘、耆那、基督宗教、伊斯蘭全部主張；上座部為跨典籍抽樣約百餘筆加上小群逐筆檢查，非全讀。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "總結稱八個傳統都有「把某一終極境地排在世間享用之上」的說法。錫克教所收 5 筆（clm.srm.18.as、clm.sukhmani.22.5.b、23.8.a、23.8.b、24.2.b）只說使人身得度、在世解脫、讚聖者、避地獄、在家主之道中與主合一，沒有一筆作此高下排序；23.8.a 反而以「富足、尊榮」稱讚心中有主者。同一比較的 agreements[0] 也未列錫克教。",
+   "suggestion_zh": "改為「七個傳統……」，或改寫成「八個傳統都有指向某一終極境地的主張」，排序只歸給有排序主張的傳統。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.liberation.31]",
+   "severity": "major",
+   "problem_zh": "群的規範是「歸依佛法僧、隨念與淨信」，卻把耆那教 clm.sutrakritanga.1.06.p02.b（大雄以知、德行、信達到最高圓滿）列為 core。該筆與歸依佛法僧無關，屬不同規範混群。",
+   "suggestion_zh": "移至依道修行（10）或解脫者讚頌（27）群；若保留「淨信」群，應改標籤使其不限佛法僧，並把耆那一筆降為 variant 且加註。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.liberation.10]",
+   "severity": "major",
+   "problem_zh": "標籤與規範限定八正道、戒定慧、四諦。clm.chrys-mt.h059.p12.a（父母保守青年貞潔）被收入（peripheral），與道次第無關；耆那 clm.sutrakritanga.2.02.p09.c（第十三種行為者終結諸苦）卻列為 core，clm.uttaradhyayana.28.p01.a（知、信、行、苦行）也在此群。群標籤使讀者以為這些傳統要求修八正道。",
+   "suggestion_zh": "移出 chrys 一筆（歸入 08，或註明與本概念僅間接相關）；耆那兩筆另立「依本傳統所立解脫道修行」群，或改群標籤為不限佛教的「依完整道次第修行」並把耆那改為 variant。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.liberation.36]",
+   "severity": "major",
+   "problem_zh": "群規範是「信神行善、使自己與家人免於死後懲罰」。其中 clm.westminster-lc.Q001.a（人的首要目的是榮耀神、以祂為樂）與 clm.chrys-mt.h063.p02.b（歸向神、把尊榮歸神）都沒有談懲罰、地獄或行善自救；Q001 放在這裡會讓讀者以為該定義是為免地獄。clm.2-esdras.07.127-140.a（選擇生命）也只是邊緣。",
+   "suggestion_zh": "Q001 與 h063.p02.b 只留在群 06（以神為最高目的）。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.liberation.craving-to-end-craving]",
+   "severity": "major",
+   "problem_zh": "這組衝突是造出來的。clm.pli-att.snp3.11.p05.d 的段落談的是對衣食等資具的欲求與貪（icchā、lobha），要少欲者再以阿羅漢道捨棄渴愛的貪求，並未否定求解脫的願望；與 an4.159.b 沒有相反要求。標為 contextual（適用不同對象、時間）也不相符。",
+   "suggestion_zh": "改為 no_conflict，說明第二筆的對象是資具上的貪求；或刪除。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.liberation.manu-debts-vs-going-forth]",
+   "severity": "major",
+   "problem_zh": "巴利一方 clm.pli-att.an1.188-197.p11.c 的適用範圍明載為「故事中的優波底沙與拘律陀」，是兩位青年在遇佛之前的決定（所尋的出家身分並非佛教僧團的要求），不是巴利傳統對「尚未償債者」的規範；以此和《摩奴法論》的通則構成衝突證據不足。",
+   "suggestion_zh": "改用對象與效力明確的巴利勸出家主張（例如群 18 中的通則或經文），或降為 no_conflict，並寫明該筆只是敘事人物的想法。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.liberation.34]",
+   "severity": "minor",
+   "problem_zh": "標籤「得救出於恩典與信心」，但成員含末世狀態的描述（westminster-lc.Q085.a、Q086.b、Q090.a、Q083.b）、入會條件 clm.wesley-gr.04.a（只要求渴望得救，未說恩典或信心）與祈禱 Q195.a，多半列為 core。",
+   "suggestion_zh": "群 34 只留稱義與藉子得生命的主張；末世狀態另立群或併入 01；wesley 移至 08 或降為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.liberation.22]",
+   "severity": "minor",
+   "problem_zh": "negative 群「不以天界、禪定或部分成就為究竟」收了耆那 clm.acaranga.1.02.05.m（知流轉之理者稱為勇者），該筆沒有說任何境地不足以停步。",
+   "suggestion_zh": "移至 27（讚揚解脫者）或 13（觀流轉過患）。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.liberation.07]",
+   "severity": "minor",
+   "problem_zh": "clm.uttaradhyayana.16.o 只說耆那教法不變永恆（藉此可達圓滿），沒有及時或不放逸精進的要求。",
+   "suggestion_zh": "移出群 07。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "把《衛斯理會規》「只以渴望得救為入會條件」列為與稱義論並列的內部讀法；該筆是入會資格，不是對得救方式的另一種主張，容易讀成衛斯理主張只要渴望即可得救。",
+   "suggestion_zh": "刪去，或寫明這只是入會條件，不代表得救條件。"
+  },
+  {
+   "where": "comparison.positions[theravada].stances",
+   "severity": "minor",
+   "problem_zh": "stances 未列 discourage 與 condemn，但本概念巴利主張中各有 1 筆（例如 clm.pli-att.mn81.p02.c 菩薩不為道果用功，且 position 有引用）。",
+   "suggestion_zh": "補上 discourage、condemn。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "「也應使他人得解脫或得救」未列伊斯蘭，但 clm.riyad.038.c 要求信士保護自己與家人免於火獄，屬同類要求（範圍限家人）。",
+   "suggestion_zh": "加入 islam 並註明對象限家人，或說明排除理由。"
+  },
+  {
+   "where": "comparison.differences[norm: 天界是否可作目標]",
+   "severity": "minor",
+   "problem_zh": "以 clm.matthew.13.44-46.a（天國值得賣掉一切）作為「要人競逐天界或天上賞報」的例證；該筆的天國未必是作為去處的天界，與巴利的梵天界不同類，且該筆是比喻。",
+   "suggestion_zh": "改引明言追求天上之事的主張（如 clm.chrys-mt.h069.p08.e），並註明各傳統的「天」所指不同。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.liberation.bodhisattva-vs-arahant-cross]",
+   "severity": "minor",
+   "problem_zh": "description 寫《優婆塞戒經》「要求」不以下乘成就為足，但 clm.youposai.07.ba 的立場是 praise，10.p01.a 是 rank，沒有 require。",
+   "suggestion_zh": "改為「讚許菩薩不以下乘為足，並把菩提道評為高於二乘」。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "未記上座部內部的可能分歧：注釋 clm.pli-att.an1.235-247.p03.a 說在家證阿羅漢者當日須出家或般涅槃，而經文主張（clm.pli.an6.119.a、clm.pli.an6.120-139.a、clm.pli.sn55.24.b）稱在家人具聖解脫或已解脫，未附此條件。比較與分群提到兩者，但沒有衝突紀錄。",
+   "suggestion_zh": "新增 intra_tradition（alternative_types: interpretive）紀錄，註明經文是否指阿羅漢果有讀法差異，status 用 contested。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "只提醒基督宗教與伊斯蘭的典籍有限；印度教（15 筆）、猶太（8 筆，僅《先賢篇》與《密西拿妥拉》）、錫克（5 筆）同樣極少，耆那多依舊英譯，均未提醒。",
+   "suggestion_zh": "補一條：這些傳統的筆數與典籍很少，立場不能代表其整體；耆那主張依英譯。"
+  }
+ ]
+}

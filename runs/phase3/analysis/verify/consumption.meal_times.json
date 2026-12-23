@@ -1,0 +1,103 @@
+{
+ "concept": "consumption.meal_times",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "145 筆主張全部有歸群，無重複或不存在的 id；立場大致與主張相符。主要問題：一筆虛構的儒家內部衝突；逾越節衝突的 b 方引文不能支持論點；一坐食群混入時段規範；漏記巴利律與《四分律》的相同戒條；「合宜時間」共識把不同意思的「時」併為一條。另有若干歸群、條件遺漏與 cannot_claim 的小問題。本次抽查部分主張全文，未逐筆核對全部引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.consumption.meal_times.children-timely-eating]",
+   "severity": "major",
+   "problem_zh": "此衝突屬虛構。clm.liji.09.039.c 是敘述聖王施政「用水、火、金、木、飲食必時」，紀錄本身註明並非普遍命令；其「時」指合於時宜，未指每日固定餐時。clm.liji.12.006.b 的「食無時」講幼童作息。兩者問的不是同一件事，卻列為 contextual 並標 settled，description 也把前者簡化成「飲食必合時」。",
+   "suggestion_zh": "刪除此衝突，或改為 no_conflict，寫明兩處「時」所指可能不同、主體不同。"
+  },
+  {
+   "where": "conflicts[conf.consumption.meal_times.passover-night-meal].evidence",
+   "severity": "major",
+   "problem_zh": "b 方唯一引文是「By abstaining」，看不出與夜間或飲食有任何關係，不能支持「夜間不食」。該主張 (clm.uttaradhyayana.30.p01.l) 立場為 discourage，且是六項禁制合述。theravada 一方 (clm.pli.snp2.14.p02.k) 沒有任何證據引文。",
+   "suggestion_zh": "b 方改引 clm.uttaradhyayana.19.p01.l（Not to eat at night any food of the four kinds），或至少引含「from eating at night」的句子；另補上座部布薩的引文。"
+  },
+  {
+   "where": "clusters[clu.consumption.meal_times.03] / clusters[clu.consumption.meal_times.01]",
+   "severity": "major",
+   "problem_zh": "03 群把兩種不同規範併在一起：一坐食（限制一次坐下進食）與離夜食（限制時段，clm.pli.mn70.p01.a）。同時，定義一座食的 clm.pli-att.mn21.p02.a 卻放在 01 群「過午不食」列為 core。標籤用「與」、norm 用「或」，讀者無法分辨要求。",
+   "suggestion_zh": "03 群只收一坐食（含 clm.pli-att.mn21.p02.a，可同時留在 01）；clm.pli.mn70.p01.a 移到 01 群。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "漏記本概念最直接的跨傳統相同規範：巴利律 pc37（clm.pli.vin.bu.pc37.rule.a）與《四分律》比丘、比丘尼非時食戒（clm.sifen-bhiksu.pc037.a、clm.sifen-bhiksuni.pc024.a）。cluster 01 已併為一群，comparison 卻沒有相應的 agreement。",
+   "suggestion_zh": "新增 theravada 與 east-asian-mahayana 的 same_norm（或 overlapping），註明《四分律》所收段落未界定「非時」起點，且兩者為部派律典的平行戒條。"
+  },
+  {
+   "where": "comparison.agreements[進食應在合宜的時間]",
+   "severity": "major",
+   "problem_zh": "這一條把不同意思的「時」合成一個共同規範：耆那教出家人依時適量；AN5.228 家庭供食不過晚；《傳道書》首領宴飲有節、不清早作樂；《禮記》聖王施政合時宜（敘述句）；阿奎那指貪食中搶先進食。對象與所指時間都不同，statement 卻寫成一條一般義務。",
+   "suggestion_zh": "在 statement 寫明各自的「時」指什麼，移除 clm.liji.09.039.c；或只保留確實講用餐時刻者。"
+  },
+  {
+   "where": "comparison.positions[hinduism] / comparison.summary_zh / clusters[clu.consumption.meal_times.11]",
+   "severity": "minor",
+   "problem_zh": "印度教立場未提節日齋戒 (clm.apastamba.2.01.01-12.c) 與祭儀期間只食根果 (clm.apastamba.2.19.11-20.d)；summary 列舉「特定日子的齋戒」時也漏掉印度教。12.c 的例外（於另一用餐時段進食仍算守齋，且可吃飽）在各處都沒寫出，使它看似與贖罪日的完全禁食相同。",
+   "suggestion_zh": "立場與 summary 補上 parvan 日齋戒，並寫出該例外；cluster 11 對 12.c 改標 variant 加註。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「避免夜間乞食的危險」主要出自 clm.pli.mn66.p01.b 中優陀夷的回憶（紀錄註明不是佛陀所給的理由）及注釋 clm.pli-att.mn66.p01.a，現與其他理由並列，看似戒條的制定理由。",
+   "suggestion_zh": "註明是優陀夷的陳述與注釋的解說。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh / clusters[clu.consumption.meal_times.07] / comparison.differences[exceptions] / conflicts[medicines-at-wrong-time]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.bu.pc37.rule.a 的例外是「有因緣時」服用夜分藥、七日藥、盡形壽藥才不犯；分析只寫「藥類可非時服」，漏掉條件。",
+   "suggestion_zh": "補上「有因緣（需要）時」。"
+  },
+  {
+   "where": "comparison.positions[jainism].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「離夜食得無漏」在原主張中是六項禁制整體的效果（clm.uttaradhyayana.30.p01.l），不是單由不夜食而得。",
+   "suggestion_zh": "改為「不夜食是使漏止息的六項禁制之一」。"
+  },
+  {
+   "where": "clusters[clu.consumption.meal_times.14]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.02.051-057.f 未指明對象（所在段落不在家主或畢業受浴者語境），且 etat 與 antarā 所指有疑義 (contested)，卻列為「在家婆羅門等」群的 core。",
+   "suggestion_zh": "改為 peripheral，註明對象與指稱不明。"
+  },
+  {
+   "where": "clusters[clu.consumption.meal_times.15]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.09.039.c 與 clm.mencius.7A.23.b 講施政、物資使用合時，且後者解讀有爭議，與每日用餐合時不是同一規範；前者列為 core。",
+   "suggestion_zh": "兩筆改為 peripheral 並註明「時」可能指時宜、時令。"
+  },
+  {
+   "where": "clusters[clu.consumption.meal_times.17]",
+   "severity": "minor",
+   "problem_zh": "norm 是「祭肉須在期限內吃完」，但 clm.sefer-hamitzvot.pos158.a 是逾越節夜吃無酵餅（明言有無羊羔皆適用），pos056、pos058 是指定時刻必須吃，屬「應在某夜吃」而非「不得逾期」。",
+   "suggestion_zh": "分成「指定夜晚應食」與「祭肉不得逾期」兩群，或改寫 norm 並加註。"
+  },
+  {
+   "where": "clusters[clu.consumption.meal_times.18]",
+   "severity": "minor",
+   "problem_zh": "此群是雜項：清晨取神諭、媳婦後食、薦新後食、天子與國王食制、工人不得取食作物，並無相同的要求內容；標籤語意不清。",
+   "suggestion_zh": "依指南拆成單筆群，或在 note_zh 明說是無法歸類的雜項。"
+  },
+  {
+   "where": "conflicts[conf.consumption.meal_times.hunger-vs-fixed-times]",
+   "severity": "minor",
+   "problem_zh": "三方只是建議或一般規範，description 自己也說可並行，沒有正面的衝突點；AN5.228 說的是不要過晚供食，並非不論飢餓都按固定時段吃。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "未檢查印度教家主與畢業受浴者的早晚兩餐 (clm.gautama.09.46-60.m、clm.apastamba.2.01.01-12.a) 與布薩、僧戒、耆那教不夜食之間看似相反的情形；分析已為猶太教、伊斯蘭記了同類衝突。",
+   "suggestion_zh": "補一筆 contextual（對象不同）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少本語料特有的界限：漢傳部分只有《四分律》兩條戒文，不能推論漢傳寺院或大乘的實際食制；不能說《四分律》的「非時」在所收段落中指過午；不能把《禮記》《孟子》的「時」當成固定餐時；道教僅《功過格》兩條、錫克教僅一條。",
+   "suggestion_zh": "逐項補入。"
+  }
+ ]
+}

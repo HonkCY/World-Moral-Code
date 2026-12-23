@@ -1,0 +1,67 @@
+{
+ "concept": "justice.rights",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "19 筆主張的立場、理由與後果大致與主張紀錄相符，唯一的衝突紀錄型別（no_conflict）恰當，未發現漏列的重要衝突，也沒有使用 complementary。主要問題是把使徒行傳中只及於羅馬人的法律保障與次經中的王令寫得像基督宗教的一般要求，影響 positions、agreements 與衝突的 for_person；cannot_claim 需補幾項。次要問題：漏記人的價值一項相近處與理由差異，部分分群以詞彙聚合或表述比成員寬。",
+ "issues": [
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "position_zh 把五筆性質很不同的材料併成基督宗教的立場。acts.25.13-22.a 是羅馬總督非斯都陳述的羅馬慣例（該主張 known_issues 明說本書沒有把它立為普遍命令）；acts.22.17-30.c 是保羅援引、只保護未定罪羅馬人的法律限制；1-esdras.04.47-57.b 與 2-maccabees.11.27-38.a 是大流士、安提阿哥王給猶太人的王令或書信。所收主張中直接以教導形式提出尊嚴義務的只有 westminster-lc.Q131.a。現行寫法「被告須先對質申辯」讀起來像基督宗教的要求。",
+   "suggestion_zh": "改為分層敘述：教理問答的義務（平輩彼此重視尊嚴）；敘事中記載的羅馬法保障（羅馬慣例，非本傳統的命令）；次經敘事中外邦君王給猶太人的授權。scope_zh 寫明說話者。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「受指控或受罰的人仍受某些限制保護，掌權者不可任意處置」把只適用於羅馬人的法律保障（acts.22、acts.25）當成基督宗教與猶太教的共同點，隱藏了對象與來源的差異，也與本檔 cannot_claim「不能把羅馬公民的法律特權當成基督宗教對所有人的教導」相抵觸。acts 兩筆講定罪前，申命記講定罪後，重疊面很窄。",
+   "suggestion_zh": "改寫為「兩邊文本都記載對施刑或定罪的某種限制：使徒行傳記的是羅馬人享有的定罪前保障，申命記定的是對有罪者鞭數的上限」，不寫成一般性的掌權者限制；或移到 differences。"
+  },
+  {
+   "where": "conflicts[conf.justice.rights.flogging-limit-vs-untried]",
+   "severity": "major",
+   "problem_zh": "for_person_zh 寫「可讀出施刑前須定罪、施刑時須有限度兩個不同問題」，把 acts.22.17-30.c 擴張成一般原則；該主張 known_issues 明說原文沒有說鞭打其他人是否合法，不擴張為一般刑罰原則。resolution_zh 的「一方反對定罪前的鞭打」也漏了羅馬人這個限定。型別 no_conflict 本身恰當。",
+   "suggestion_zh": "for_person_zh 改為「使徒行傳只涉及未定罪的羅馬人；這兩筆主張沒有回答其他人定罪前可否鞭打」；resolution_zh 補上「羅馬人」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少幾項本組材料容易誤推的限制：(1) 波斯與塞琉古王給猶太人的自由與保證不是基督宗教關於人權的教導；(2) 父輩倫理 3.14 原文沒有推出行為規範（該主張 known_issues）；(3) 血、財、名譽與誓言侵奪的聖訓表述對象是穆斯林，不能據此說對所有人如此，也不能反推非穆斯林沒有這些保障；(4) 非斯都所述羅馬慣例不是基督宗教的命令。",
+   "suggestion_zh": "在 cannot_claim 補上上述四項。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "漏掉一項較直接的相近處：westminster-lc.Q131.a（平輩重視彼此尊嚴與價值）與 avot.3.14.a（人按形像被造而蒙愛）都談人的價值，clusters[clu.justice.rights.01] 已併在一起，比較層卻沒有記錄兩者的同異。",
+   "suggestion_zh": "加一項 overlapping，並寫明差異：西敏限平輩、是義務、所收主張未附理由；父輩倫理指人、是宣示、以形像說為據。population 差異也補上西敏的「平輩」。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "沒有 reasons 面向。所收理由明顯不同：免弟兄受辱（deuteronomy.25）、按形像被造（avot.3.14）、真主將追問統治者（riyad.078.k）、有權利者有說話餘地（riyad.240.b）；基督宗教各筆未附理由。",
+   "suggestion_zh": "增加 aspect=reasons 一項。christianity 的 reasons_zh「多未附理由」可改為「均未附理由」。"
+  },
+  {
+   "where": "clusters[clu.justice.rights.04]",
+   "severity": "minor",
+   "problem_zh": "此群大致按「ḥaqq／權利」一詞聚合，規範內容不同：履行對主、自身、家人的責任；給統治者應得；不阻止債權人開口（許可）；返回者的座位優先權；夫妻權利義務相應。讀者無法從標籤看出各項要求什麼。",
+   "suggestion_zh": "拆成「兼顧並給付各方應得」、「容許權利人主張」、「座位等具體優先權」；統治者一筆可另立或在 note_zh 標明屬服從與納付脈絡。"
+  },
+  {
+   "where": "clusters[clu.justice.rights.02]",
+   "severity": "minor",
+   "problem_zh": "把定罪前的程序保障與定罪後的刑罰上限放在同一群；acts.25.13-22.a 的 note 未標明這是非斯都陳述的羅馬慣例、對象是羅馬審判者。",
+   "suggestion_zh": "拆成「定罪前的保障（羅馬法脈絡）」與「刑罰上限」兩群，或至少在群 note_zh 與成員 note_zh 寫明。"
+  },
+  {
+   "where": "clusters[clu.justice.rights.03]",
+   "severity": "minor",
+   "problem_zh": "label_zh 與 norm_zh 寫「他人」，但 riyad.027.p02.j 與 riyad.026.p02.d 明定被保護者是穆斯林，riyad.026.p03.f 是「兄弟」；群的表述比成員寬。",
+   "suggestion_zh": "改為「不得侵奪穆斯林同道的權利、生命、財產與名譽」。"
+  },
+  {
+   "where": "comparison.agreements[1] / clusters[clu.justice.rights.05]",
+   "severity": "minor",
+   "problem_zh": "exodus.21.07-11.d 處理的是被賣為女僕、又被許配給主人之子的女子，屬奴僕制度內的待遇規定（立場標記含 justice.slavery）；與古蘭經的婦女、孤女規定並列時沒有說明此前提，且經文未說明「女兒的規矩」內容。",
+   "suggestion_zh": "在 statement_zh 或 note_zh 寫明奴僕買賣的脈絡，以及所給待遇的內容未列明。"
+  }
+ ]
+}

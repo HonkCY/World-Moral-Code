@@ -1,0 +1,109 @@
+{
+ "concept": "monastic.asceticism",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場大致與主張相符，但分群有明顯錯置：猶太教禁止極端禁欲的主張被列為勸修苦行群的核心成員，出離欲樂群與遠離住處群混入反向或無關主張。衝突漏掉語料中最直接的上座部駁尼乾陀苦行消業說，以及出離時序、猶太教與伊斯蘭教對耆那教和上座部的組合；錫克—耆那衝突的引文未表達否定。分群抽查僅針對可疑項，未逐筆回讀 897 筆。",
+ "issues": [
+  {
+   "where": "clusters[clu.monastic.asceticism.14].members[clm.mt-deot.3.01.a]",
+   "severity": "major",
+   "problem_zh": "猶太教「不可走極端禁欲之路」（prohibit）被列為「勸修苦行與自制以滅業、求解脫」群的 core 成員，方向完全相反。同群的 clm.pli.mn14.p03.a（佛陀駁尼乾陀「樂須以苦得」）也是反對苦行。",
+   "suggestion_zh": "兩筆移出本群：前者留在 clu.21／clu.22，後者歸入 clu.23 或 clu.21。"
+  },
+  {
+   "where": "clusters[clu.monastic.asceticism.08]",
+   "severity": "major",
+   "problem_zh": "「出離欲樂」群混入多筆實為否定外道苦行或禁行的主張：clm.pli-att.kp6.p10.a、clm.pli-att.snp2.1.p10.c、clm.pli.an10.94.p02.b、clm.pli.an4.196.b、clm.pli.mn12.p09.a；clm.pli-att.sn46.1.a 則是覺支對治障難。這些要求的不是捨離感官欲樂。",
+   "suggestion_zh": "依內容移至 clu.23（苦行不能淨化）、clu.24（依善法增減）或 clu.21（中道）。"
+  },
+  {
+   "where": "clusters[clu.monastic.asceticism.06]",
+   "severity": "major",
+   "problem_zh": "「應住遠離僻靜處」群有反向或無關的主張被列為 core：clm.pli-att.sn6.13.b（林居不樂時應住僧團）、clm.pli.an4.262.a（有欲害心、無慧者不適合林居）是對獨處的限制；clm.pli.sn42.12.p04.a（自我折磨的苦行可責）與住處無關。variant 中的 clm.pli.sn1.38.d（心未解脫則苦行不足）同樣無關。",
+   "suggestion_zh": "sn6.13.b、an4.262.a 移至 clu.04（限制與次序）；sn42.12.p04.a 移至 clu.21；sn1.38.d 移至 clu.23。並全面回讀此群（分群僅依標題摘要）。"
+  },
+  {
+   "where": "conflicts（缺漏）| comparison.positions[theravada] | comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉語料中最直接的跨傳統衝突：上座部明文駁斥尼乾陀（耆那）以苦行消盡宿業之說（clm.pli.mn101.p04.a、clm.pli.mn14.p03.b、clm.pli-att.mn101.p03.a），耆那教主張苦行斷業（clm.uttaradhyayana.29.p03.e）。theravada 立場欄也完全沒寫上座部認為外在苦行不能淨化、解脫（clm.pli.dn8.p03.a、clm.pli.dhp129-145.f），只寫「拒絕自我折磨」與讚許頭陀行；differences 的 assumptions 只舉錫克教否定苦行除罪染。",
+   "suggestion_zh": "新增 theravada–jainism 衝突（苦行能否消業；對象相同的教理判斷，可標 logical，並註明尼乾陀是佛典所轉述的對方說法）；theravada 立場與 differences 補上此點。"
+  },
+  {
+   "where": "conflicts[conf.monastic.asceticism.austerity-efficacy-sikh-jain].evidence",
+   "severity": "major",
+   "problem_zh": "錫克方證據引的是「ਮਹਾ ਉਦਾਸੁ ਤਪੀਸਰੁ ਥੀਵੈ」（即使成為大出離者、大苦行者），只是讓步子句，沒有表達「仍不能除去自我之污」，讀者無法從引文看出否定。",
+   "suggestion_zh": "改引同段的「ਤਉ ਭੀ ਹਉਮੈ ਮੈਲੁ ਨ ਜਾਵੈ ॥」。"
+  },
+  {
+   "where": "conflicts[conf.monastic.asceticism.austerity-efficacy-sikh-jain].type",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但這不是同一條件下的要求與禁止（自身 conditions_zh 也承認），且所指對象不同：錫克文本說的是除「自我（haumai）之污」，耆那文本說的是斷「業」。",
+   "suggestion_zh": "改為 interpretive（或另註兩者對象概念不同），不用 logical。"
+  },
+  {
+   "where": "conflicts（缺漏：出家時序）",
+   "severity": "major",
+   "problem_zh": "《Uttarādhyayana》第14章是婆羅門父親（先學吠陀、養子嗣再出家）與欲立即出家之子的辯論，本概念收有該章主張（clm.uttaradhyayana.14.p02.d、.j、.l），而印度法典要求完成家居義務、無債後才出離（clm.manu.06.086-097.n、clm.vidura.37.029-037.g）。分析完全沒有處理「何時可出離」的衝突或差異。",
+   "suggestion_zh": "新增 jainism–hinduism 的衝突或差異條目（可先查 monastic.ordination 概念下第14章的子嗣辯論主張作為直接證據）。"
+  },
+  {
+   "where": "conflicts（缺漏：猶太教、伊斯蘭教對耆那教、上座部）",
+   "severity": "major",
+   "problem_zh": "猶太教禁常行禁食、禁不娶（clm.mt-deot.3.01.a、.c）與伊斯蘭教拒終身齋戒、不婚（clm.riyad.014.p01.d）只配對基督宗教；但語料中要求更強的是耆那教的禁食消瘦（clm.sutrakritanga.1.02.1.i）及耆那教、上座部的離家守貞生活，這些組合沒有記錄。",
+   "suggestion_zh": "新增或在現有衝突中擴列：禁食（judaism–jainism）、不婚出家（judaism／islam–jainism／theravada），型別 contextual。"
+  },
+  {
+   "where": "comparison.agreements[反對自我折磨或極端自禁]",
+   "severity": "minor",
+   "problem_zh": "漏了印度教：《薄伽梵歌》譴責自我折磨與非聖典所定的嚴酷苦行（clm.gita.17.14-19.f、clm.gita.17.01-06.a），本分析的 internal_variation 也有提及。",
+   "suggestion_zh": "systems 加入 hinduism，並註明限於《歌》的條件（愚昧固執、非聖典所定）。"
+  },
+  {
+   "where": "comparison.agreements（缺漏）| summary_zh",
+   "severity": "minor",
+   "problem_zh": "summary 稱多個傳統都認為外在苦行若內在未淨則不足，agreements 卻沒有這一條（第一條只談驕慢、求名利）。上座部、耆那教、印度教、錫克教皆有主張（clm.pli.dn8.p03.a、clm.uttaradhyayana.20.p02.j、clm.gita.17.23-28.d、clm.sukhmani.03.2.a）。",
+   "suggestion_zh": "補一條 same_norm_different_reasons 或 overlapping 的 agreement，列出主張。"
+  },
+  {
+   "where": "clusters[clu.monastic.asceticism.12]",
+   "severity": "minor",
+   "problem_zh": "「出家者不洗浴、不潔齒」群收了 clm.pli-att.mn40.c，該主張是說塗塵垢等外道行持「在此教法中根本沒有」，方向相反；clm.pli.mn124.k 僅是某人自述未在浴室洗浴的稀有事蹟。",
+   "suggestion_zh": "mn40.c 移出（歸 clu.21 或 clu.31）。"
+  },
+  {
+   "where": "clusters[clu.monastic.asceticism.17]",
+   "severity": "minor",
+   "problem_zh": "「苦行作為贖罪」群收了 clm.vidura.33.049-054.p（貧而不修苦行者應沉水），不是贖罪。",
+   "suggestion_zh": "移至 clu.14 或 clu.18。"
+  },
+  {
+   "where": "clusters[clu.monastic.asceticism.22]",
+   "severity": "minor",
+   "problem_zh": "群為「停止自苦誓願」，但含 clm.pli.vin.kd08.28.a（禁外道裸形行，非誓願自苦）與 clm.aquinas-st.2-2.q032.a06.c（施捨不宜使自己失去所需，非自苦）。",
+   "suggestion_zh": "兩筆移出（分別歸 clu.21、clu.28）。"
+  },
+  {
+   "where": "clusters[clu.monastic.asceticism.30]",
+   "severity": "minor",
+   "problem_zh": "群標為「燒身、捨身供養（大乘菩薩戒）」，卻含印度法典林居者直行至身倒的 clm.manu.06.027-032.e。",
+   "suggestion_zh": "移至 clu.13（臨終苦行）。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "「耆那教要求忍受至死」所引 clm.uttaradhyayana.02.p02.r 說的是忍受汗垢、帶著身上污垢直到死亡，容易被讀成要求苦行至死。",
+   "suggestion_zh": "改寫為「忍受寒熱與身垢，終身不迴避」；若要談至死的斷食，改引 clm.sutrakritanga.2.02.p07.q，並註明須請准（clm.kalpa-samacari.18.b）。"
+  },
+  {
+   "where": "conflicts[conf.monastic.asceticism.forest-vs-village]",
+   "severity": "minor",
+   "problem_zh": "兩筆回答的不是同一問題：sn16.5 注說現法樂住唯林住者得，mn5 注說斷惡欲者即使住村邊也值得讚揚；後者未說能得同樣成就，question_zh 超出證據。",
+   "suggestion_zh": "型別改 no_conflict／interpretive，問題改為「住處是否決定修行者受肯定」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：耆那教所收為英譯本（Jacobi）的白衣派經典，不能推論天衣派或全部耆那教（裸形衝突尤然）；上座部大量主張出自注釋與論書，不能都當作經律要求；上座部拒自我折磨不能推及全部佛教（本分析即有梵網經燒身）；基督宗教所收不含各修會會規。",
+   "suggestion_zh": "補入上述項目（先確認收錄典籍範圍）。"
+  }
+ ]
+}

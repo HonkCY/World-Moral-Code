@@ -1,0 +1,91 @@
+{
+ "concept": "relationships.reconciliation",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張皆有歸群，多數立場與引用主張相符。需修正的主要問題：東亞大乘漏掉《四分律》比丘尼戒並誤稱四筆皆出《優婆塞戒經》；儒家漏掉《孟子》一筆且 cannot_claim 誤稱僅一筆；《道德經》的 discourage 立場被歸入正向寬恕群，其保留未列入差異或衝突；「被求恕者應寬恕」的伊斯蘭證據不支持陳述；比丘作媒與兩家仲裁的衝突不成立。",
+ "issues": [
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "internal_variation_zh 寫「四筆皆出自《優婆塞戒經》」，但此傳統在本概念有五筆；漏掉 clm.sifen-bhiksuni.pc111.a（比丘尼受請須設法滅諍，不協助犯波逸提）。position_zh、scope_zh 因此只剩菩薩，律典的出家義務消失，stances 中的 require 也缺了它。",
+   "suggestion_zh": "改為五筆（四筆《優婆塞戒經》、一筆《四分律》比丘尼戒），scope 加比丘尼，claims 加入 pc111.a；可在 agreements 記它與 clm.pli.vin.bi.pc45.rule.a 要求相近。"
+  },
+  {
+   "where": "comparison.positions[confucianism] | comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "儒家有兩筆，不是一筆：除 clm.jinsilu.08.008.a 外還有 clm.mencius.6B.07.r（葵丘盟辭：同盟之後歸於和好，require，對象是與盟諸侯）。internal_variation_zh「語料僅一筆」與 cannot_claim「儒家、道家、墨家各僅一筆」都與語料不符，stances、scope 也漏了 require 與諸侯。",
+   "suggestion_zh": "position 補入《孟子》一筆；cannot_claim 改為「儒家僅兩筆、道家與墨家各僅一筆」。"
+  },
+  {
+   "where": "clusters[clu.relationships.reconciliation.03] | comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "clm.daodejing.79.a 在此概念的立場是 discourage，理由是「和解大怨仍必有餘怨，何以能算善」。它卻被放進「接受道歉、寬恕、願意和解」這個正向群（note 說是聖人持契不責人）。position_zh 也只寫不責求，沒有說經文認為事後和解大怨並不足稱善。",
+   "suggestion_zh": "移出群 03，另立一群（例如「事後和解仍有餘怨，宜先不責求以免結怨」，polarity 非 positive）；position_zh 寫明經文對事後和解的保留。"
+  },
+  {
+   "where": "conflicts（缺漏） | comparison.differences",
+   "severity": "major",
+   "problem_zh": "《道德經》79 對「和大怨」的保留，與多數傳統把和解列為要求或善行，兩者在 conflicts 與 differences 都沒有出現；只在 notes_zh 說「並非反對和解」。這是語料中少數方向不同的一筆。",
+   "suggestion_zh": "至少在 differences（norm 或 assumptions）記一條；或立一筆 interpretive／no_conflict，說明它評的是結怨之後才和解的成效，而不是禁止和解。"
+  },
+  {
+   "where": "comparison.agreements[被求恕的一方應接受、寬恕]",
+   "severity": "major",
+   "problem_zh": "伊斯蘭所引 clm.quran.042.r04.k 講的是受惡行、可同等回報時寬恕並修復者受肯定（praise），沒有「被求恕」的情境，也不是「應」。耆那教那筆是雙方互相求恕。",
+   "suggestion_zh": "伊斯蘭改引 clm.riyad.280.j（對方前來問安而不回禮者有過），或把陳述改寬並註明古蘭經一筆是嘉許、不是義務。"
+  },
+  {
+   "where": "conflicts[conf.relationships.reconciliation.go-between-marriage]",
+   "severity": "major",
+   "problem_zh": "虛構的衝突：律藏禁的是比丘替男女作媒傳話，古蘭經要的是夫妻親屬派仲裁者挽回既有婚姻，對象與行為都不同，沒有看似相反的要求。type 標 contextual，resolution_zh 自己卻寫「不構成實際衝突」。",
+   "suggestion_zh": "刪除；若要保留作紀錄，type 改 no_conflict，標題改清楚（現在的「比丘不得作婚姻傳話人與兩家仲裁者」會讀成比丘不得作仲裁者）。"
+  },
+  {
+   "where": "conflicts[conf.relationships.reconciliation.anger-timing]",
+   "severity": "minor",
+   "problem_zh": "clm.chrys-mt.h015.p17.a 是第三者上前制止毆鬥，不是向被自己得罪的人安撫求和，與《阿伯特》4:18 不是同一問題；conditions_zh 已承認這點，卻仍列為衝突一方。馬太 5 章一筆也沒有提到對方正在發怒，description 宜說明。",
+   "suggestion_zh": "移除 chrys p17.a 與其 evidence；衝突只留 avot 與 matthew，可考慮 alternative_types 加 no_conflict／interpretive。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "漏掉語料中伊斯蘭分量明顯的後果主張：有仇怨的兩人，其寬赦被擱置直到和解（clm.riyad.280.m、clm.riyad.269.f）。另外 quran.049.r01.g 在調解前含「攻打侵越一方直到其回歸」，position_zh 只寫可由調停修復，略去此條件。",
+   "suggestion_zh": "consequences_zh 補寬赦暫緩；position_zh 註明交戰群體一例中對侵越方須先制止（經文為交戰）。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 沒有提訴訟一支（庭前和解、寧可忍受不義、讓出財物，cluster 04），而這是本傳統與他者明顯不同之處。多項內容（受害者也應主動、分弟兄與一般人、寧可忍受不義）出自金口若望一人的講道，未在 position 或 internal_variation 標明。",
+   "suggestion_zh": "補一句訴訟和解；標明哪些是金口若望的讀法。"
+  },
+  {
+   "where": "clusters[clu.relationships.reconciliation.13]",
+   "severity": "minor",
+   "problem_zh": "把兩種不同規範併在一群：調解傳好話不算說謊（言語真實的許可）與對方盛怒時不要安撫（時機限制）；vidura.38.034-044.e（安撫攸關自身利害者）又是第三種。",
+   "suggestion_zh": "拆開；盛怒時機可併入和解方式另立一群，或標 norm 為兩項。"
+  },
+  {
+   "where": "clusters[clu.relationships.reconciliation.12] | clusters[clu.relationships.reconciliation.15]",
+   "severity": "minor",
+   "problem_zh": "群 12 併入了盟誓後歸好（mencius.6B.07.r）、抽籤止爭（proverbs.18）、親人分地（genesis.13）與忍辱省死；群 15 把 quran.042.r04.k、quran.004.r17.a 這類對寬恕、調解行為的嘉許與末世盼望（以賽亞、瑪拉基）併在一起。成員間要求內容差異大。",
+   "suggestion_zh": "mencius 移到和解義務類的群；群 15 分出「盼望的和好」與「稱許締造和平的行為」。"
+  },
+  {
+   "where": "comparison.agreements[調解他人爭端受到肯定]",
+   "severity": "minor",
+   "problem_zh": "systems 漏了同樣有調解主張的印度教（vidura.36.065-072.g）、儒家（jinsilu）、墨家（mozi.39.09.d）、猶太教（avot.6.06.ar）；theravada 只引一筆語業主張。kind 標 same_norm_different_reasons，但所引 didache、gongguoge 中 didache 沒有理由可比。",
+   "suggestion_zh": "補齊傳統與代表主張，或在陳述中說明只舉例。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺：不能把「調解傳好話不算說謊」當成各傳統共有（只有伊斯蘭文本，且基督宗教語料中阿奎那主張任何謊言都有罪）；不能把金口若望的講道當作整個基督宗教的要求；不能把佛陀故事或注釋敘事中的行為直接當作戒條。",
+   "suggestion_zh": "加入上列三項。"
+  },
+  {
+   "where": "clusters[clu.relationships.reconciliation.06].note_zh",
+   "severity": "minor",
+   "problem_zh": "note_zh 列舉有主張的傳統時漏了猶太教（該群含 clm.avot.6.06.ar）。",
+   "suggestion_zh": "補上猶太教。"
+  }
+ ]
+}
