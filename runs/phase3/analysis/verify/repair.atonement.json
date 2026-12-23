@@ -1,0 +1,85 @@
+{
+ "concept": "repair.atonement",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各立場與主張大致相符，用語中性。主要問題：「能否代贖」的對比失準且漏掉猶太教語料中的代贖主張；向受害者歸還賠償在比較部分幾乎缺席；漏列伊斯蘭小淨除罪與上座部水浴偈的衝突；故意殺婆羅門衝突的引文沒有包含關鍵句。另有數項分群、同意項目與 cannot_claim 的小問題。本次檢查以主張清單與抽查的完整紀錄為據，未逐筆核對所有分群成員與原文。",
+ "issues": [
+  {
+   "where": "comparison.differences[scope]; comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "差異寫成「天主教容許代作補贖；猶太《悔改律》著重本人悔改認罪」，兩端都有偏差。(1) trent p29.b 明言代替只限補贖，不能替人痛悔或告解，因此「本人須悔改」兩者並不相對。(2) 猶太教自己的主張中就有代人贖罪：isaiah.53.01-12.c（僕人擔多人的罪）、numbers.25.10-15.a（非尼哈為以色列人贖罪）、numbers.16.44-50.b，另有 2-samuel.21.01-14.c（交出掃羅子孫贖罪）。猶太教立場完全沒有提到代贖，容易讓讀者以為猶太教語料沒有或不容代贖。",
+   "suggestion_zh": "差異改為：天主教要理分開「補贖可代、痛悔告解不可代」；猶太教語料同時有《悔改律》的本人悔改認罪與經書中的代贖敘述，兩者層次不同。猶太教 position_zh／internal_variation_zh 補上代贖主張。"
+  },
+  {
+   "where": "comparison.positions / agreements / differences / summary_zh（歸還與賠償；clu.04）",
+   "severity": "major",
+   "problem_zh": "對受害者的歸還、賠償、求恕是本概念的核心問題之一（題目為「要做什麼才能贖罪或補救」），分群有 clu.04，但比較部分幾乎沒有寫：summary、agreements、differences 都沒有；基督宗教立場漏掉 trent-cat.3.08.p06.m（不修復名譽損害就不可期待罪得赦免），猶太教立場漏掉 mt-teshuvah.01.01.f（賠償後仍須認罪回轉），只有伊斯蘭提到血金。這是漏掉的重要跨傳統共同點與差異。",
+   "suggestion_zh": "新增一項 agreement（傷害他人時須向受害者補救：trent-cat.3.08.p06.m、mt-teshuvah.01.01.f、quran.004.r13.b 等），並新增差異：賠償是否足夠（《悔改律》認為還須認罪回轉；Trent 把修復作為得赦條件）。各立場補上相應主張。"
+  },
+  {
+   "where": "conflicts（漏列）; comparison.differences[assumptions]; clu.14 / clu.24",
+   "severity": "major",
+   "problem_zh": "漏列比現有 water-purification 更直接的一組：riyad.013.p02.g 說小淨時罪過隨洗臉、手、腳的水離去，pli.thig12.1.a 則駁斥藉水浴脫離惡業。比較中「水能否除過」只舉印度教對上座部，沒有提到伊斯蘭。",
+   "suggestion_zh": "新增 interpretive 衝突（riyad.013.p02.g vs pli.thig12.1.a），寫明條件：小淨是有意向、有信仰脈絡的禮儀，偈文所駁的是婆羅門的水浴除業說，是否涵蓋需看讀法；assumptions 差異補上伊斯蘭。"
+  },
+  {
+   "where": "conflicts[conf.repair.atonement.intentional-brahmin-killing].evidence[a]",
+   "severity": "major",
+   "problem_zh": "a 方引文是「誦吠陀行走一百由旬」，完全沒有顯示 description 所說的「限於非故意、故意殺婆羅門未制定贖罪法」。衝突的關鍵句沒有出現在證據裡。",
+   "suggestion_zh": "a 方引文改用同一主張例外欄的 \"iyaṃ viśuddhir uditā pramāpyākāmato dvijam kāmato brāhmaṇavadhe niṣkṛtir na vidhīyate //\"。"
+  },
+  {
+   "where": "conflicts[conf.repair.atonement.secret-penance-vs-concealment]",
+   "severity": "minor",
+   "problem_zh": "兩方是不同傳統、不同受眾（法經所涉之人／比丘僧團），且一方談未公開之罪可否私下贖，另一方是僧殘覆藏後的程序，resolution 自己也說分開適用即不衝突。標成 contextual 衝突近於虛構的對立。",
+   "suggestion_zh": "type 改為 no_conflict，或移除並改寫成 differences（私下贖與須向僧團陳述的程序差異；可一併對照 trent-cat.2.penance.p18.a 的隱密重罪也須告明）。"
+  },
+  {
+   "where": "agreements[施捨或供食可作贖罪]",
+   "severity": "minor",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但沒有寫出也沒有引出各方不同的理由。quran.005.r12.d 只是違誓的贖償；manu.11.227-233.e 限「困境中（āpadi）」布施，這個條件被省略。猶太教以外的適用範圍差別也沒有交代。",
+   "suggestion_zh": "kind 改為 overlapping，statement 寫明：伊斯蘭此條限違誓、Manu 此條限困境中、Didache／Sirach 為一般施捨。"
+  },
+  {
+   "where": "agreements[認罪或悔恨]",
+   "severity": "minor",
+   "problem_zh": "systems 漏掉語料中有相應主張的伊斯蘭（riyad.129.h 求赦悔改）與上座部（pli-att.dhp.26.33.p07.c 求寬恕；僧團程序須自陳）。",
+   "suggestion_zh": "補列並註明各自範圍（聚會喧談、對佛的不敬語、僧殘）。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "只說其他傳統未見以死贖罪的一般規定，但 mt-teshuvah.01.04.d 明言褻瀆神名者到死才得完全贖罪，4-maccabees.06.24-35.a 也以性命代贖。兩者與法經「施行或自行致死」不同，但不提會讓讀者以為只有印度法典把死亡與贖罪相連。",
+   "suggestion_zh": "補一句：猶太《悔改律》以死亡完成某類罪的贖罪，但不是指示人自行或受他人致死。"
+  },
+  {
+   "where": "comparison.positions[sikhism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「標為勸阻其他做法的立場（discourage）」沒有主張內容支持：sukhmani.02.1.a 只說「依古魯教導念誦神名」，沒有勸阻任何做法，也沒有提到贖罪。把資料標籤解讀成傳統的立場。",
+   "suggestion_zh": "刪去該解讀，註明此主張未提贖罪、stance 標記可能需覆核；clu.14 中的該筆改為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.repair.atonement.07]",
+   "severity": "minor",
+   "problem_zh": "quran.058.r01.b 是撤回 ẓihār（類似誓言的休妻語）前的贖償，不是性過失或失守梵行；aquinas-st.2-2.q154.a02.p01.a 只判定私通為大罪，沒有補贖內容。",
+   "suggestion_zh": "quran.058.r01.b 移到 clu.23（違誓與言詞約束的贖償）；aquinas 該筆移到禁令類或在 note 說明。"
+  },
+  {
+   "where": "clusters[clu.repair.atonement.05]",
+   "severity": "minor",
+   "problem_zh": "群的規範是「須贖罪」，卻把明言無須補贖的 gautama.22.25-36.c 列為 variant，方向相反。",
+   "suggestion_zh": "另立「明言免除補贖」群，或改為 peripheral 並在成員 note_zh 標明是例外。"
+  },
+  {
+   "where": "clusters[clu.repair.atonement.01]",
+   "severity": "minor",
+   "problem_zh": "mt-teshuvah.01.04.c、d 的要求是苦難、死亡才完成贖罪（悔改只使之暫懸），與「以悔改認罪為條件」不是同一規範，目前只標 variant、沒有說明。",
+   "suggestion_zh": "加 note_zh 說明，或另立「重罪須經苦難／死亡完成贖罪」群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：歸還賠償的許多主張（如 exodus.22、leviticus.06.01-07.b、numbers.05.05-10、mt-teshuvah.02.09）未掛在本概念下，儒家「改過」的主張在 repair.correcting_faults；不能由本概念未見就推論該傳統沒有賠償、向人求恕或改過的要求。",
+   "suggestion_zh": "增列一條上述說明。"
+  }
+ ]
+}

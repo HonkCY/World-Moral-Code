@@ -1,0 +1,97 @@
+{
+ "concept": "generosity.care_sick",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張已全部分群，比較的整體架構大致可用。主要問題：耆那行醫衝突的化解說得過滿；《優婆塞戒經》施藥段被誤稱為在家戒；子女照護的同意點把安居外出許可當義務；漏了《禮記》《荀子》君問臣疾次數的內部分歧；兩處分群併入性質不同的規範；路遇病人衝突的化解只採一種讀法。另有若干衝突類型偏向構造或標錯，以及少數分群與措辭問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.generosity.care_sick.medicine-practice] | comparison.positions[jainism] | cannot_claim",
+   "severity": "major",
+   "problem_zh": "化解理由寫「耆那僧人迴避的是行醫事務，不是照顧病人」，講得過滿。clm.uttaradhyayana.15.u 的同一句譯文（15.8）把「病人的哀訴與安慰（the patient's lamentation, and his consolation）」也列在真比丘應遠離的事項裡。作為反證的 clm.uttaradhyayana.15.z 依其 known_issues，「病僧」與否定判語是依注釋補入，原句字面甚至可能相反；分析沒有交代。",
+   "suggestion_zh": "化解改為主要依據 sutrakritanga.1.03.3.f（另一部經）；註明 15.u 的列舉含病人的哀訴與安慰，其範圍（是否限於行醫者的服務）所收文本未定；引用 15.z 處（含立場與 clu…09）標明是有爭議的英譯讀法。"
+  },
+  {
+   "where": "conflicts[conf.generosity.care_sick.medicine-practice].conditions_zh | comparison.positions[east-asian-mahayana].internal_variation_zh | comparison.differences[norm]",
+   "severity": "major",
+   "problem_zh": "寫成 youposai.19.p10.a／b 的對象是「在家受持者」、是「大乘在家戒」。這兩筆的 pop 為 adherents，出自布施的說明（「有智之人」「菩薩」），不是戒條；同段末尾還分在家、出家兩種菩薩。因此「對象不同即可分開」的依據不成立（雖然耆那出家眾與大乘受持者仍是不同傳統的對象）。同一內部差異句「《優婆塞戒經》面向在家者」套在整部經的方法段上也過寬。",
+   "suggestion_zh": "改為「對象是《優婆塞戒經》中修布施的菩薩（經中兼指在家與出家）」；differences 改「大乘《優婆塞戒經》要求…」，不稱在家戒；化解改以兩者分屬不同傳統的受眾來說明。"
+  },
+  {
+   "where": "comparison.agreements[子女應照料患病的父母]",
+   "severity": "major",
+   "problem_zh": "上座部的依據 clm.pli.vin.kd03.07.b 是雨安居中比丘「得」以七日事由外出照顧父母的許可（permit），對象是比丘，不是要求一般子女照料父母。把它列為與儒家、基督宗教相同的「子女應照料」，混淆了許可與義務，也隱藏了對象差異。",
+   "suggestion_zh": "把上座部移出此同意點，或另寫成「三方都容許或要求照顧患病父母」，並明說巴利律只是安居期間的外出許可。"
+  },
+  {
+   "where": "conflicts（漏列）| clusters[clu.generosity.care_sick.05]",
+   "severity": "major",
+   "problem_zh": "漏了同一傳統內的數字分歧：clm.liji.21.044.a 說卿大夫病，君問之「無筭」（不計次數），士一問；clm.liji.22.062.e 與 clm.xunzi.27.033.a 說大夫三問、士一問。分群把三者並為 core，比較中也未提。",
+   "suggestion_zh": "新增 intra_tradition 衝突（可附 interpretive：卿大夫與大夫是否同指、不同篇章所記禮制不同），evidence 引 21.044.a 與 22.062.e／xunzi.27.033.a。"
+  },
+  {
+   "where": "clusters[clu.generosity.care_sick.12]：clm.acaranga.2.01.11.a",
+   "severity": "major",
+   "problem_zh": "clm.acaranga.2.01.11.a 的內容是受託送食給病僧時，不得為了自己吃而遮掩、謊稱食物全不適合病者。它不是「不給病人有害或不淨的食藥」，歸入此群會讓讀者以為耆那也有同一禁令。",
+   "suggestion_zh": "移出 clu…12，改入供給病者食物的群（13，註明重點是不得欺瞞侵吞），或自成一群。"
+  },
+  {
+   "where": "clusters[clu.generosity.care_sick.07]：kd03.06.*、kd03.07.b、kd03.07.c",
+   "severity": "major",
+   "problem_zh": "本群規範是「同住、師徒、同修生病時必須照護，直到痊癒或終身」，卻收入安居期間外出的許可（permit），其中 kd03.07.b／c 的對象是父母、兄弟姊妹、親屬與依附者，並非師徒同修。義務與許可、僧團與俗家親屬被併在一起；note 只說列為變體，不足以看出差別。",
+   "suggestion_zh": "另立「安居中得以七日事由外出照護病者（含俗家親屬）」的許可群；kd03.07.b 同時可入子女照護父母群並標為許可。"
+  },
+  {
+   "where": "conflicts[conf.generosity.care_sick.parent-and-stranger].resolution_zh | comparison（youposai.14.minor28 的敘述）",
+   "severity": "major",
+   "problem_zh": "化解說《優婆塞戒經》「容許安置並託付他人後離開」，是把其中一種讀法當定論。clm.youposai.14.minor28.a 的 known_issues 明列句意未定：另一讀法是不親自停留照看、只安排託付就走也算犯；在該讀法下化解不成立。另外 minor03.a（不因污惡而不瞻視）與時間分配無關，不宜作本衝突的一方。",
+   "suggestion_zh": "化解寫出兩種讀法及各自結果，for_person_zh 的「靠安排他人接手」加上條件；alternative_types 加 interpretive；移除 minor03.a。"
+  },
+  {
+   "where": "conflicts[conf.generosity.care_sick.impartial-vs-own]",
+   "severity": "minor",
+   "problem_zh": "衝突成立條件是把「兼」讀成刻意壓低對親人的照顧，兩邊主張都沒有這個讀法，《近思錄》此條評的是第五倫而非墨家，屬構造出的衝突。另外 b 方引文「父子之愛本是公。才著些心做，便是私也。」是本段程頤正文，clm.jinsilu.06.012.e 是葉采注的讀法（description 也稱葉采注），引文與主張不對應。",
+   "suggestion_zh": "改為 no_conflict；b 方引文改用該主張的證據「著意安排卽是私矣」（葉采注），或改引以程頤正文為據的主張。"
+  },
+  {
+   "where": "conflicts[conf.generosity.care_sick.monk-parent-bedside]",
+   "severity": "minor",
+   "problem_zh": "一方是安居比丘的外出許可，一方是一般子女的侍疾要求，對象不同，且需假設一位比丘同時守《弟子規》才成立；七日限制並非照護的上限（分析自己也這樣說）。",
+   "suggestion_zh": "改標 no_conflict，或在標題與說明中明示是假設情境。"
+  },
+  {
+   "where": "conflicts[conf.generosity.care_sick.unclean].type",
+   "severity": "minor",
+   "problem_zh": "原文就是漢文，兩處「不淨」所指不同，不是譯文或切分造成的假衝突，主類型 translation_granularity 不合。",
+   "suggestion_zh": "type 改 no_conflict，移除 translation_granularity。"
+  },
+  {
+   "where": "conflicts[conf.generosity.care_sick.jain-vow-care].evidence",
+   "severity": "minor",
+   "problem_zh": "clm.acaranga.1.07.05.f 是立誓接受同修主動協助並主動協助病者，與 sutrakritanga 的照顧要求方向相同，卻列在 side a（不受照護的一方）。其中「即使因缺乏援助而死」是譯者括號補足，description 與 positions 未交代。",
+   "suggestion_zh": "side a 只留 .g；.f 移到 side b 或說明它顯示的張力僅在「不得請求協助」，並註明譯者補語。"
+  },
+  {
+   "where": "clusters[clu.generosity.care_sick.05]：clm.liji.22.062.b",
+   "severity": "minor",
+   "problem_zh": "22.062.b 是大夫、士「在殯」時君主前往弔臨的次數，對象是死者喪事，不是病人照護；放在 core 不當。",
+   "suggestion_zh": "改為 peripheral 並註明是臨喪，不是問疾。"
+  },
+  {
+   "where": "clusters[clu.generosity.care_sick.06].norm_zh",
+   "severity": "minor",
+   "problem_zh": "norm 寫「非有重大事故或疾病，不宿於外、不晝夜居內」，把兩條合併後誤使「疾病」成為宿外的例外；liji.03.041.a 只說非大故不宿於外，041.b 才是非齋非疾不晝夜居內。",
+   "suggestion_zh": "改為「非大故不宿於外；非致齊、非疾不晝夜居內」。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「侍病如侍佛」與原文不完全相同：clm.pli.vin.kd08.26.d 是「凡願侍奉我者，應侍奉病人」，沒有說把病人當佛侍奉；而「供養病人如佛」是《梵網經》的說法，容易混同。",
+   "suggestion_zh": "改為「願侍奉佛者應侍奉病人」。"
+  },
+  {
+   "where": "comparison.cannot_claim（缺項）",
+   "severity": "minor",
+   "problem_zh": "缺少兩項提醒：耆那的立場多依 Jacobi 英譯，且關鍵句含譯者或注釋補語（15.z、acaranga.1.07.05.f）；基督宗教的差遣醫治、復甦後給食，以及猶太的無花果敷瘡，是特定敘事中的指示，不能直接當成對一般人的照護義務。",
+   "suggestion_zh": "補入上述兩條。"
+  }
+ ]
+}

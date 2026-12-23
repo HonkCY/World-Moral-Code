@@ -1,0 +1,97 @@
+{
+ "concept": "governance.public_good",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "186 筆主張全部有入群，立場摘要大致與主張相符，未見 complementary 誤用。主要問題兩項：公私恩衝突誤定為 logical（對象與條件不同）；守喪與治事衝突漏掉〈喪大記〉卒哭後即服王事的主張，使差距被高估。其餘為分群混併、個別共識的證據偏弱或掩蓋差異、一處爭議讀法未在立場中標明、cannot_claim 缺注釋層次與道家樣本限制。本次抽查重點主張的全文，並非逐筆覆核全部引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.governance.public_good.private-favor]",
+   "severity": "major",
+   "problem_zh": "定型為 logical，但兩邊條件不同：韓非子 19.06 談人主在法制與賞罰上去私恩（人臣私義不能作賞罰依據）；朱注引吳氏談舜如何安置不仁的弟弟象，並以制度安排讓親愛與不害民兩全。並非「相同條件下一方要求另一方禁止」。條目自己的 resolution_zh 也寫衝突可能縮小。另外兩筆在 clusters[05] 又同群（不得以私害公），前後不一致。",
+   "suggestion_zh": "type 改為 interpretive（alternative_types 可列 logical、contextual），status 改 contested；寫明只有把「去私恩」讀作公職行為中完全不得顧念私恩時才衝突；clusters[05] 中 5A.03.d 加註與 19.06.a 的張力或移出。"
+  },
+  {
+   "where": "conflicts[conf.governance.public_good.mourning-vs-governing]",
+   "severity": "major",
+   "problem_zh": "把《禮記》一方寫成練祭（約一年）後才恢復政事，conditions_zh 又暗示語料未涵蓋練前安排。但語料有 clm.liji.22.053.b（君卒哭後服王事）與 22.053.c（大夫、士卒哭後不避金革之事），同屬〈喪大記〉前一段，只是未標本概念。這會高估墨家與禮記的差距。22.054.b 的「君謀國政」是練後的謀議，不是公務首次恢復。",
+   "suggestion_zh": "引入 clm.liji.22.053.a–c，改寫為：卒哭後已服王事、軍事，練後謀國政；刪去或改寫「不代表所收語料涵蓋練前」一句，並重新評估 status。"
+  },
+  {
+   "where": "conflicts[conf.governance.public_good.mourning-vs-governing].evidence[side b]",
+   "severity": "minor",
+   "problem_zh": "b 方引文只有「既練，」，看不出《禮記》要求或允許什麼。",
+   "suggestion_zh": "引文改為含「君謀國政，大夫、士謀家事。」的逐字段落（可分兩筆證據）。"
+  },
+  {
+   "where": "conflicts[conf.governance.public_good.popular-will]",
+   "severity": "minor",
+   "problem_zh": "標題與問題寫「不取眾議」，但 hanfeizi.18.05.b 只說「雖拂於民，必立其治」，沒有說不取眾議；語料另有 hanfeizi.47.06.b「明主審察謀計」。《近思錄》一方是集思盡議，也不等於順從民意。兩邊問的不是同一件事。",
+   "suggestion_zh": "標題改為「立治可否違拂民意」，刪去「不取眾議」，並在 description_zh 說明違民意與廣集議是兩個問題。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "未記法家與儒墨在「公共事務以什麼為準」上的直接對立：hanfeizi.49.10.b、49.18.a、47.03.b 要求不尊慈惠文學、除去以先王仁義議當世法者、息私學；mozi.19.01.c 要求為天下謀先慮義（儒家方面可另查治國以仁義為本的主張）。differences 也未提。",
+   "suggestion_zh": "新增一筆 interpretive 或 logical 衝突（人主／為政者是否應以仁義作施政與用人依據），或至少列入 differences(norm)。"
+  },
+  {
+   "where": "comparison.positions[daojia] / summary_zh / clusters[clu.governance.public_good.01]",
+   "severity": "minor",
+   "problem_zh": "「以四海共利共給為願」當作確定立場。clm.zhuangzi.12.13.f 的解讀標為 contested：受益者可能是四海之人，也可能是德人受四海供養；主詞是德人，不是掌權者。cluster 01 僅註「之」未定，仍歸入為政者應照顧公共福祉。",
+   "suggestion_zh": "position 與 summary 註明此句兩讀；cluster 01 中改為 peripheral 或移出。"
+  },
+  {
+   "where": "comparison.agreements[0]（掌權者應為人民利益行事）",
+   "severity": "minor",
+   "problem_zh": "部分證據撐不起「為人民利益行事」：mencius.5A.05.c 是天子不能私授天下（繼承問題）；sefer-hamitzvot.neg365.a 是限制君王私蓄，且有「為全以色列利益聚財則許可」的例外，並未正面要求為民行事。",
+   "suggestion_zh": "儒家改引 mencius.4B.02.a 或 xunzi.11.18.a；猶太一方改述為限制私蓄，或自此共識移出、另記為相關規範。"
+  },
+  {
+   "where": "comparison.agreements[2]（以私利損害公事受譴責）",
+   "severity": "minor",
+   "problem_zh": "liji.04.041.a 不是譴責私利，而是奉命出使不因叔父私事（忌）而廢公事。各方的「公」也不同（法家為君國、阿奎那為共同善），statement 未提。",
+   "suggestion_zh": "改為「私事私利不應妨害公事」，並加一句所指的公不同。"
+  },
+  {
+   "where": "comparison.agreements[3]（公共事務宜經共同商議）/ differences",
+   "severity": "minor",
+   "problem_zh": "掩蓋重要差異：上座部是跋耆諸人和合集會共同辦事（集體自治）；葉采注是任大事者集合他人謀議，決定者仍是任事者。differences 未列。",
+   "suggestion_zh": "statement 寫明兩種商議形式，differences 加一條（form 或 assumptions）。"
+  },
+  {
+   "where": "clusters[clu.governance.public_good.13]",
+   "severity": "minor",
+   "problem_zh": "把不同規範併為一群：自冒生命危險、作戰自衛、控告危害公益之罪、法官處死罪人、私人行公益不得傷人（限制性規範，方向相反）、商人取適度利潤。",
+   "suggestion_zh": "拆成「為公益犧牲或冒險」「為公益強制或處罰他人」；q064.a03.c 與 q077.a04.c 另置。"
+  },
+  {
+   "where": "clusters[clu.governance.public_good.16]",
+   "severity": "minor",
+   "problem_zh": "「孝友於家即是為政」與莊子「治身為主、治天下為土苴」是不同甚至相反的要求，標籤「齊家修身本身即是（或先於）政事」把兩者合併。",
+   "suggestion_zh": "分成兩群。"
+  },
+  {
+   "where": "clusters[clu.governance.public_good.12]",
+   "severity": "minor",
+   "problem_zh": "gita.03.20-26.a（為維繫世間不執著地行動）不是興辦地方公益；2-maccabees 兩筆是稱許大祭司敖尼雅的照管與求助君王，非一般人出力營建。",
+   "suggestion_zh": "gita 移至 cluster 11；2-maccabees 改列 cluster 01 或註明對象是任公職者。"
+  },
+  {
+   "where": "clusters[clu.governance.public_good.09]",
+   "severity": "minor",
+   "problem_zh": "群標籤「依實效興革」不涵蓋 analects.13.03（正名）與 mencius.3A.04.p04.c（反對齊一物價，是反對某項改革）。",
+   "suggestion_zh": "另立群或在標籤、norm 中擴充並註明。"
+  },
+  {
+   "where": "comparison.positions[judaism].reasons_zh / consequences_zh",
+   "severity": "minor",
+   "problem_zh": "理由寫「以社群存續與公共需要為主」，漏了耶利米書明說的理由：那城得平安，被遷者也得平安（自身利益）；consequences「城市平安與己相關」語意不清。",
+   "suggestion_zh": "直接寫出 jeremiah.29.04-09.c 的理由與尼希米記重建城牆後不再受辱。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項：(1) 不少儒家主張出自後代注釋（朱熹、葉采、鄭玄、王氏、吳氏），上座部亦有注釋，不能當作經文本身的立場；(2) 道家僅三筆且含爭議讀法，不能據 28.08 說道家主張不參與公共事務。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

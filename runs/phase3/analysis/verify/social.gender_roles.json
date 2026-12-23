@@ -1,0 +1,115 @@
+{
+ "concept": "social.gender_roles",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張歸群完整（347 筆皆有歸屬），但比較層有問題：兩個衝突缺乏依據（荀子與禮記先後、蒙頭與頭巾），再婚與妻財衝突誤用主張或類型不當；多個傳統的立場摘要略去對婦女的負面評斷；衣飾一致點併入了不同規範；部分群集混雜或收入方向相反的主張。重大 9 項、次要 9 項。未逐筆核對全部引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.social.gender_roles.xunzi-liji-precedence]",
+   "severity": "major",
+   "problem_zh": "衝突不成立。clm.xunzi.27.036.b「以男下女」講咸卦相感，同段脈絡（clm.xunzi.27.037.a「聘士之義，親迎之道，重始也」）指向親迎；clm.liji.11.040.e 的「男先於女」本身即男子親迎、主動先行，之後出大門才是男帥女從。兩者分屬不同儀節與面向，「男下女」與「男先於女」可指同一件事，現在寫成「誰居下、誰居先」的對立是整理者造出的。",
+   "suggestion_zh": "刪除，或改為 no_conflict，說明『親迎時男子先往、以下禮迎女』與『出門後男引女從』並不相反。"
+  },
+  {
+   "where": "conflicts[conf.social.gender_roles.head-covering] / clusters[clu.social.gender_roles.11]",
+   "severity": "major",
+   "problem_zh": "clm.srm.16.ad 是服飾規定（除短褲與頭巾外無其他限制），沒有提到禱告，也沒有提到性別區分；同段例外明言錫克女性戴不戴頭巾皆可。把它和林前『男人禱告不蒙頭』配成衝突沒有依據，也不能作為『服飾保持性別區分』的成員。",
+   "suggestion_zh": "刪除此衝突（或改 no_conflict 並寫明主張未涉禱告），並把 srm.16.ad 移出 clu.11。"
+  },
+  {
+   "where": "conflicts[conf.social.gender_roles.remarriage]",
+   "severity": "major",
+   "problem_zh": "clm.manu.05.146-151.b 只說婦女不得希望與父、夫、子分離，沒有談喪偶或再婚，不能作為『夫死不嫁』一方。描述中的『（或不得希望與夫分離）』把兩個不同規範併成一方；evidence 與 systems 因此讓印度教看似禁止寡婦再婚。",
+   "suggestion_zh": "移除 manu.05.146-151.b 與 hinduism。若要呈現印度教立場，需另找明確談寡婦再嫁且標入本概念的主張，否則寫入 cannot_claim。clu.23 中的同一成員也應移出。"
+  },
+  {
+   "where": "conflicts[conf.social.gender_roles.wife-property]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical 不當。兩方屬不同傳統與不同社群（摩奴的妻、子、奴所得歸屬；阿奎那的基督徒妻子施捨），適用對象與制度條件不同；Āpastamba 一筆又是分家脈絡中轉述的別說（首飾與親族財），不是勞作所得，作者未無條件接受。",
+   "suggestion_zh": "type 改為 contextual；Āpastamba 移出 side b 或註明是別說且所指財物不同。阿奎那一方補上『其他財物須丈夫同意、施捨須有節度』。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "漏掉本概念中對婦女的負面比較 clm.riyad.371.o（理智與宗教不足之說、兩名婦女證言抵一名男子），該筆只出現在 clu.17。position 只寫職分、權利與限制，讀者看不到這類評斷。",
+   "suggestion_zh": "position_zh 補一句『聖訓傳述中有稱婦女理智與宗教有所不足、並以證言份量與禮拜日數說明者』，claims 加入 clm.riyad.371.o；並照主張 known_issues 註明原文未據此給行為指引。"
+  },
+  {
+   "where": "comparison.positions[christianity] / positions[hinduism] / positions[theravada]",
+   "severity": "major",
+   "problem_zh": "多個傳統的立場摘要略去對婦女的負面評斷或資格排除：基督教的 aquinas q070.a03.a（婦女證言可因可靠性不足排除）、q026.a10.a、sirach.42.01-14.q；印度教的 manu.08.066-077.f（只列 id，文字未提）、vidura.38.034-044.f/g；上座部的 mil4.3.f（女人不能守密）。儒家也只列 analects.17.25.a 的 id，文字未提。這使 clu.17 的內容在比較層幾乎消失。",
+   "suggestion_zh": "在相應 position_zh 明寫這些評斷並標明層次（旁經、士林神學、注釋、史詩格言等），claims 補上代表 id；differences 或 summary_zh 也點出『是否對婦女的能力作負面評斷』。"
+  },
+  {
+   "where": "comparison.agreements[衣飾不應混同或模仿異性]",
+   "severity": "major",
+   "problem_zh": "clm.liji.12.012.e 只說『男女不通衣裳』，所在段落講內外隔離（不互通衣物、借貸、言語），沒有談模仿異性。猶太教與伊斯蘭教兩筆則是禁止穿戴異性服飾或仿效異性。以『同規範異理由』併列遮住了規範本身的差異（不共用衣物與不作異性裝扮）。",
+   "suggestion_zh": "儒家移出此項，或改 kind 為 overlapping 並寫明儒家是男女衣物不相通用（隔離之禮），非禁止仿效異性。"
+  },
+  {
+   "where": "clusters[clu.social.gender_roles.24]",
+   "severity": "major",
+   "problem_zh": "雜項群：男子生育義務、父親行割禮、宗子須有主婦、三十成家、贖罪期間不與女人和首陀羅交談、天子修男教、丈夫防護妻子、牟尼不為女人所縛，沒有共同規範；label/norm_zh『特定要求』無法據以比較。",
+   "suggestion_zh": "拆散：成家與生育併入婚姻或生育類，交往限制（manu.11.223-226.b、thag2.9.a）另立一群，其餘歸回 clu.02／07；或刪除本群。"
+  },
+  {
+   "where": "clusters[clu.social.gender_roles.13]",
+   "severity": "major",
+   "problem_zh": "clm.sefer-hamitzvot.neg166.a 禁的是男性普通祭司因死者受污穢，主張明言女性不受此禁令約束，與『限制婦女職事』方向相反；pos089.a 是男性祭司的食用義務，也不是對婦女職事的限制。",
+   "suggestion_zh": "移出 neg166.a、pos089.a（已在 clu.21）。"
+  },
+  {
+   "where": "clusters[clu.social.gender_roles.15]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.006.r16.e 譴責的是把食物禁令捏造為出自真主（男女食用限制是被批評的例子之一），不是說男女在成就或道德要求上同等。",
+   "suggestion_zh": "移出本群。"
+  },
+  {
+   "where": "clusters[clu.social.gender_roles.18]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.09.048-055.c『子宮比種子重要』接在產出歸田主的脈絡後，是生育歸屬的比較（以田喻婦女），不是稱許婦女的價值或能力。",
+   "suggestion_zh": "移出本群，保留在 manu-seed-womb 衝突。"
+  },
+  {
+   "where": "clusters[clu.social.gender_roles.01/03/09]",
+   "severity": "minor",
+   "problem_zh": "有不合群名的成員：01 的 liji.12.047.b、44.006.a 是一般聽從或順從舅姑；03『愛護尊重供養』收入 aquinas q154.a06.d（通姦標準男女相同）與 manu.11.179-188.h（處置墮落女性仍給衣食）；09 收入 riyad.194.f（禮拜排班優劣）與 xunzi.27.036.b（以男下女）。",
+   "suggestion_zh": "移出或改列更合適的群；09 不宜讓方向相反的『以男下女』當成員。"
+  },
+  {
+   "where": "conflicts[conf.social.gender_roles.women-officiate]",
+   "severity": "minor",
+   "problem_zh": "side a 中 clm.srm.24.p01.c 的引文只是『至少六位 Singh 到場』，看不出女性可任職；支持女性參與的是同段另一句。另外三方所指職事不同（主持婚禮與入教、教導與掌權、火供），question_zh 合併成一題。",
+   "suggestion_zh": "引文改用『ਇਨ੍ਹਾਂ ਵਿਚ ਸਿੰਘਣੀਆਂ ਭੀ ਹੋ ਸਕਦੀਆਂ ਹਨ।』，description 分列三種職事。"
+  },
+  {
+   "where": "conflicts[conf.social.gender_roles.honor-women-vs-not-bowing]",
+   "severity": "minor",
+   "problem_zh": "resolution 已說對象與行為不同（在家一般的尊敬與比丘的儀節敬禮），又跨傳統，卻標為 contextual 衝突。",
+   "suggestion_zh": "type 改為 no_conflict，或刪除。"
+  },
+  {
+   "where": "comparison.conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "漏掉繼承上的明顯對照：古蘭經規定子女中男女皆有份（男得二女之份，clm.quran.004.r02.a），民數記所收規定是無子才傳女（clm.numbers.27.01-11.a）。cluster.20 只說方向不一，conflicts 與 differences 都未呈現。",
+   "suggestion_zh": "加一筆 contextual 衝突或 differences 項：『有兒子時女兒是否得產業』，註明各自適用於本社群。"
+  },
+  {
+   "where": "comparison.agreements（遺漏）",
+   "severity": "minor",
+   "problem_zh": "婦女行動或自主受男性管束、出行須經同意，在印度法典、禮記、特利騰要理、聖訓中都有（manu.05.146-151.a、liji.11.040.h、trent p10.k、riyad.179.a），clu.05 已歸群，agreements 與 summary_zh 卻沒有。",
+   "suggestion_zh": "增列一項 overlapping，並寫明範圍不同（一切事務、人生階段從人、離家、旅行）。"
+  },
+  {
+   "where": "comparison.agreements[妻子應順從或事奉丈夫]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.004.r06.b 的 qānitāt 順服對象原文未明寫（該主張 known_issues 已註明）；錫克兩筆是敬愛與服事，不是服從；虔敬界限、丈夫無德是否仍事奉等差別只另放在 differences。",
+   "suggestion_zh": "statement_zh 加註各家強度與對象不同，伊斯蘭一筆註明順服對象的讀法。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少語料範圍限制：錫克教僅有二十世紀 SGPC《Rehat Maryada》，不能代表古魯格蘭特經的教導；上座部多項位次判斷出自注釋，不能當作經藏立場；伊斯蘭僅古蘭經與一部聖訓選集；寡婦再婚等相關主張有些未標入本概念，不能由本概念推斷各家婚姻規定。",
+   "suggestion_zh": "補入上述各條。"
+  }
+ ]
+}

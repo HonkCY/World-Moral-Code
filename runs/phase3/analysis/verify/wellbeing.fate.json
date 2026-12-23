@@ -1,0 +1,79 @@
+{
+ "concept": "wellbeing.fate",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "155 筆主張全部已入群，各傳統立場大致符合主張內容。主要問題在衝突與界限：漏了《了凡四訓》對儒家「命不可移」、墨家非命對前定信仰兩組較直接的對立；前定衝突把金口若望列為一方並不恰當；cannot_claim 缺少前定不等於不必努力、了凡四訓不代表道教等項。另有少數分群與一致點的小問題。",
+ "issues": [
+  {
+   "where": "conflicts（缺漏：了凡四訓 vs 儒家、莊子的命不可移）",
+   "severity": "major",
+   "problem_zh": "漏掉語料中最直接的一組對立。clm.liaofan.1.04.d 稱不生二心才可「立貧富、貴賤、生死之命」，clm.liaofan.1.02.d 稱「命由我作」；clm.analects.12.05.c（朱熹）稱死生富貴非人所能移、只應順受，clm.analects.07.11.b、clm.mencius.7A.03.b 稱富貴不能求而必得。現有 conf.wellbeing.fate.liaofan-anming 只拿《朱子治家格言》四字「守分安命」對照，是證據最弱的一方。",
+   "suggestion_zh": "新增（或改寫現有衝突為）以 liaofan.1.02.d／1.04.d 對 analects.12.05.c／07.11.b／mencius.7A.03 的衝突，類型 interpretive（備選 logical），說明「立命」與「安命」各指什麼；zhuzi-jiaxun.25.a 可降為附列。"
+  },
+  {
+   "where": "conflicts（缺漏：非命之說 vs 前定信仰）",
+   "severity": "major",
+   "problem_zh": "clm.mozi.39.03.a、clm.mozi.48.15.d 譴責「壽夭貧富、安危治亂已定、不可損益」之說；clm.riyad.005.p01.n、clm.nawawi40.02.f 要求認知利害已寫定、信前定。兩者對同一命題方向相反，卻只記了伊斯蘭對上座部（主宰者創造感受），沒有記墨家對伊斯蘭。錫克的 clm.sukhmani.15.4.a（所得是先前寫定）也涉及同一問題。",
+   "suggestion_zh": "新增 mohism–islam 衝突（interpretive，備選 logical），載明伊斯蘭主張未推出「人力無能為」（clm.riyad.005.p01.n 的 known_issues 明言不由前定推出不應努力），墨家所駁則明含「人之知力不能為」。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.fate.qadar-anti-determinism]",
+   "severity": "major",
+   "problem_zh": "金口若望（clm.chrys-mt.h062.p05.d）被列為其中一方，但他譴責的是「惡行出於本性、命運與必然」，不是神的前定；description 自己也寫兩者對象不同，且該筆沒有證據條目。同時，基督宗教中真正靠近前定一側的 clm.didache.03.ab（理由：離開神沒有任何事發生）未列入。讀者會以為基督宗教站在反前定一方。",
+   "suggestion_zh": "把 chrys 移出此衝突的 claims 與 systems（如要保留，另立 no_conflict 或 contextual 紀錄）；description 可註明《十二使徒遺訓》的理由也把一切發生之事繫於神。耆那教與墨家的反命定主張另按對象分列。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少幾條本概念最容易被誤推的項目：(1) 不能由伊斯蘭的前定主張推出不必努力或不需避險（clm.riyad.005.p01.n 的 known_issues 明言不作此推論）；(2) daojiao 所收僅《了凡四訓》，敘事中教「命由我作」的雲谷援引《詩》《書》與佛經（clm.liaofan.1.02.d），不能代表道教整體；(3) daojia 多數主張是郭象注，不能一概當作《莊子》原文。現有四條未涵蓋。",
+   "suggestion_zh": "補上以上三條，並在 positions[daojiao].internal_variation_zh 寫明敘事人物與所引權威跨儒佛道；positions[daojia] 註明以郭象注為主。"
+  },
+  {
+   "where": "comparison.positions[jainism] / summary_zh",
+   "severity": "minor",
+   "problem_zh": "語料另有 clm.sutrakritanga.1.01.2.a（事物部分取決於命運、部分取決於人的努力；把一切歸於命定是無知），因概念標記不同未收入本概念。只列 2.01.p04.b，看不出耆那教所收文本並非全盤否定命運。",
+   "suggestion_zh": "在 positions[jainism].internal_variation_zh 或 notes_zh 註明此筆（及本概念未標記的事實），或回頭補概念標記；避免只寫「僅一筆」。"
+  },
+  {
+   "where": "comparison.agreements[2]（不可把行為責任推給命）",
+   "severity": "minor",
+   "problem_zh": "clm.liaofan.1.05.c 說的是禍福應自求、全由天命是世俗之論，重點在禍福能否改變，不是行為責任；clm.sutrakritanga.2.01.p04.b 的理由是該說否認自他為苦因。儒家反而有更直接的例子（clm.mencius.7A.02.d 犯罪而死非天所為、clm.mencius.7B.24.d 道則責成於己）卻未列。",
+   "suggestion_zh": "改寫為「不把自己行為招致的結果或該盡的努力推給命」，移除或註明 liaofan，補入儒家兩筆。"
+  },
+  {
+   "where": "comparison.agreements[3]（儒墨 overlapping）",
+   "severity": "minor",
+   "problem_zh": "敘述只呈現相容的一面：clm.mozi.39.03.a 點名「儒者以為道教」，墨家直接以儒者為批評對象；clm.mencius.7A.02.a 稱「莫非命也」，與墨家非命並非同一規範。列為 overlapping 會淡化分歧。",
+   "suggestion_zh": "在 statement_zh 中寫明墨家點名批評儒者、兩者對是否有命看法相反，重疊僅限「仍須盡力」；並指向 conf.wellbeing.fate.mohism-confucianism。"
+  },
+  {
+   "where": "comparison.agreements[1]（接受不怨）",
+   "severity": "minor",
+   "problem_zh": "猶太教的 clm.2-samuel.15.21-26.c（任憑耶和華照祂看為好的待我）是此共同點的直接例子，卻未列入 systems。",
+   "suggestion_zh": "加入 judaism 與該主張。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.fate.02] / clusters[clu.wellbeing.fate.03]",
+   "severity": "minor",
+   "problem_zh": "clm.sukhmani.15.4.a 只說「愚昧的心何必哀號」，理由是所得先前寫定、苦樂由神給予，沒有提喪親；放在「喪失親人時忍耐」群不合，反而屬前定群卻未列入，使前定信念看似只見於伊斯蘭。",
+   "suggestion_zh": "移出群 03，改入群 02（及群 01）；differences 的前定一項補上錫克。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.fate.05]",
+   "severity": "minor",
+   "problem_zh": "clm.zhuangzi.05.02.g（不知命才嘲笑殘足者）的規範是不嘲笑他人，clm.zhuangzi.05.02.f 是對嘲笑發怒亦不知命；前者並非安然接受自己的遭遇。note_zh「不以他人身體殘缺嘲笑」也顯示內容不同。",
+   "suggestion_zh": "05.02.g 改為 peripheral 並註明，或另立小群。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.fate.07] / clusters[clu.wellbeing.fate.13]",
+   "severity": "minor",
+   "problem_zh": "clm.daodejing.59.b（王弼：治人事天如農人治田、重積德先本後末）沒有涉及待命或不計得失；clm.mencius.7B.24.b（不把仁義禮智推給命）是反對推諉於命，放在「敬畏天命並據以行事」群不合。",
+   "suggestion_zh": "59.b 標 peripheral 並註明僅「承天命」相關；7B.24.b 只留在群 10。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.fate.xunzi-mencius]",
+   "severity": "minor",
+   "problem_zh": "荀子 clm.xunzi.17.15.a 整段談的是對「天」與萬物的裁制利用，不是個人得失遭遇；conditions_zh 寫「兩者都泛對所有人」但對象事物不同，且「制天命」的讀法有分歧（該筆 known_issues：Dubs 讀為順應運用天命）。",
+   "suggestion_zh": "在 resolution_zh 加上此譯讀分歧；alternative_types 加 contextual。"
+  }
+ ]
+}

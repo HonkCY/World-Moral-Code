@@ -1,0 +1,97 @@
+{
+ "concept": "family.siblings",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "185 筆主張全部有分群，各傳統立場大體與主張相符，用語中性。主要問題：(1) 古蘭經與《摩奴》姊妹份被標為 logical，但群體與情境不同，且加了《摩奴》沒有的條件；(2) 收繼婚的 no_conflict 說《摩奴》未就兄弟死後下令，與同段主張不符；(3) 漏了利未記禁娶兄弟之妻與申命記收繼婚的衝突；(4) 遺產姊妹份的差異把母產規則混入而未說明。其餘為分群歸類、agreement 型別與 cannot_claim 的小問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.family.siblings.quran-manu-sister-share]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical 不成立。兩條規定的適用群體不同；情境也不同：《古蘭經》限 kalālah（死者無子女），《摩奴》9.211–212 是長兄或幼弟在分產時未獲份額或身故，主張本身沒有「無子女」條件，且分受者另含重新合產的兄弟。conditions_zh 的「死者無子女」是分析加上的，description 與 conditions 自己也寫「範圍未必重合」。for_person_zh 的「無法兩者都照做」因此說得過強。",
+   "suggestion_zh": "改為 contextual（alternative_types 可列 interpretive）。conditions_zh 寫明：只有當同一人、同一筆遺產同時落入兩邊定義時才會衝突，而語料不能確認兩邊情境重合；「無子女」標明只出自《古蘭經》。"
+  },
+  {
+   "where": "conflicts[conf.family.siblings.brothers-wife-levirate]",
+   "severity": "major",
+   "problem_zh": "說《摩奴》「未就兄弟死後無子的情形下令」，與語料不符。所引 manu.09.056-070 同一段有 clm.manu.09.056-070.c（斷嗣時經委任可由夫弟生子）、.b（非危難時兄弟與彼此之妻交合即墮落）、.h（再生族不得委任寡婦與他人生育）、.i（口頭婚約後未婚夫死，由其親弟迎娶）；另有 clm.gautama.18.01-11.d/.e。這些與《申命記》處理同一問題，「本語料中不能認定兩者相反」的結論只是因為只取了 .a 一筆。",
+   "suggestion_zh": "以 .c/.h/.i 與 clm.deuteronomy.25.05-10.b 重做比較（型別宜為 contextual 或 interpretive）；另立《摩奴》同段准許與禁止委任生育的 intra_tradition。若這些主張因概念標記不在本概念，至少改寫 conditions_zh，不得說《摩奴》未下令。"
+  },
+  {
+   "where": "conflicts（漏列：收繼婚與禁娶兄弟之妻）",
+   "severity": "major",
+   "problem_zh": "漏了最直接的一組：clm.leviticus.20.10-21.k（不可娶兄弟之妻）、clm.leviticus.18.12-16.e，對 clm.deuteronomy.25.05-10.b 與 clm.sefer-hamitzvot.pos216.a（無子而死時應娶）。另有 clm.mark.06.14-24.a、clm.matthew.14.01-12.a（不可娶兄弟的妻子）。這些主張標在 sexuality 類概念，本分析沒有查到或沒有提。",
+   "suggestion_zh": "補一筆猶太教內部的 contextual（一般禁令對無子身故時的例外；讀法上的依據需註明語料是否有收），並註記新約兩條的情境（敘事中指責希律）。"
+  },
+  {
+   "where": "comparison.differences[scope]（遺產中姊妹份）",
+   "severity": "major",
+   "problem_zh": "並列《古蘭經》兄弟姊妹繼承與《摩奴》「均分、四分之一」，但所引 clm.manu.09.187-199.g 是母親去世後分母產（兄弟與姊妹平分），不是兄弟的遺產，也不是父產；句中未說明，讀者會以為《摩奴》在同類遺產上男女均分。四分之一一條則是兄弟從各自份額撥給未婚姊妹。",
+   "suggestion_zh": "逐條寫出財產來源與條件：母產均分（187-199.g）、父產分割時兄弟撥四分之一給未婚姊妹（111-119.f）、未獲份或身故兄弟之份由同母兄弟姊妹等均分（204-214.h）；《古蘭經》為 kalālah 情形男得二女之份。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「《摩奴》則讓長兄的身分優待隨其行為而定」被拿來與斯多噶、《近思錄》「不以對方行為為條件」對照，但省略了《摩奴》同一主張（9.103-110.e）仍要求對行為不合的長兄以親族之禮尊敬，以及 2.225 即使受苦也不可輕慢兄長。",
+   "suggestion_zh": "改為「《摩奴》讓長兄如父母般的優待隨其行為而定，但仍要求以親族之禮尊敬」，並考慮把這兩筆列入 agreements[3] 或分群 08。"
+  },
+  {
+   "where": "comparison.agreements[1]（弟妹應敬重兄長）",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引 clm.mozi.16.08.g、clm.yinzhiwen.03.j 沒有任何理由紀錄，positions 也寫道教條目少附理由；「理由不同」缺少依據。此外《摩奴》要求「如子事父」，強度高於其他幾筆的「敬重」。",
+   "suggestion_zh": "改為 overlapping，並在 statement_zh 註明強度不同；或只對有理由紀錄的傳統另立一筆並寫出各自理由。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "「不可殺害兄弟」與理由「兄弟是自己的骨肉」出自創世記 37 章猶大在敘事中的話（接著提議把約瑟賣掉），「見哀求不顧」是兄長事後自責；position_zh 把它們寫成一般禁令。scope_zh 只提希伯來經卷，漏了《誡命書》《密西拿妥拉》等拉比文獻。consequences 也漏了拒行收繼婚的脫鞋程序（申命記）。",
+   "suggestion_zh": "註明「敘事人物之言」；scope 加上拉比律法文獻。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "漏掉兄弟之讎（clm.liji.01.043.b、.e 要求恆備兵器）與貧乏時分財（clm.zhuzi-jiaxun.10.a），兩者是與其他傳統差異明顯的行為要求。",
+   "suggestion_zh": "position_zh 補上這兩項並加入 claims；differences 可另列復仇一項。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：(1) 語料中手足主張多指兄弟（男性），姊妹多在分產、婚配、歸寧等條文中出現；「婦人從父兄」（clm.liji.11.040.h）的性別不對等也未在差異中指出。(2) 許多手足內容標在其他概念（如 clm.genesis.04.01-14.c、clm.leviticus.19.13-19.j、clm.quran.005.r05.c、clm.quran.012.r10.e），不能把某傳統在本概念的條目少或缺，讀成該傳統沒有相關教導。現有第 3 項只處理基督教。",
+   "suggestion_zh": "增列這兩項；agreements[2]（不可傷害手足）註明伊斯蘭、基督教的相關主張未標入本概念。"
+  },
+  {
+   "where": "clusters[clu.family.siblings.09]",
+   "severity": "minor",
+   "problem_zh": "群的要求是患難匱乏時扶助，但 clm.pli-att.dhp.01.01.p02.c 是出家前先告知弟弟（與扶助無關）；clm.pli-att.kp8.p03.b 是長兄作為功德所寄的對象，也不以貧病受困為條件。前者同時被 positions[theravada] 引用。",
+   "suggestion_zh": "dhp.01.01.p02.c 移到稟告／商議類（如群 18）或自成一群並說明；kp8.p03.b 移到群 01 作 peripheral。"
+  },
+  {
+   "where": "clusters[clu.family.siblings.02]",
+   "severity": "minor",
+   "problem_zh": "clm.1-maccabees.02.61-70.d 是要兄弟聽從西滿、以他為父（聽從一方），不是兄長照顧弟妹；clm.manu.09.158-167.d 是親生子（相對於其他類別的兒子）承產並供養，依據是子嗣類別而非長幼。clm.gautama.28.01-14.b 放在本群，卻未列入群 13（長子分產優待），而該群正是此條的主要內容。",
+   "suggestion_zh": "前者移到群 01 或 18；158-167.d 標 peripheral 並註明依子嗣類別；gautama.28.01-14.b 加入群 13。"
+  },
+  {
+   "where": "clusters[clu.family.siblings.12] / [13]",
+   "severity": "minor",
+   "problem_zh": "群 13 是長子優待及限制，但 clm.manu.09.148-157.d（先給長子額外份）、204-214.g（重新合產後長子無優先權）、204-214.k（長兄不得先據為己有）都放在群 12。",
+   "suggestion_zh": "三筆移入或兼列群 13。"
+  },
+  {
+   "where": "clusters[clu.family.siblings.08]",
+   "severity": "minor",
+   "problem_zh": "群的要求是對方不回報或行不義仍盡本分；clm.mencius.2B.09.a/.d 講的是兄惡尚未顯露時的信任（claim 條件明言與惡已著相對），不屬此情形。較貼切的 clm.manu.09.103-110.e、clm.manu.02.225-236.a 未列入。",
+   "suggestion_zh": "2B.09 標 peripheral 或移出；兼列上述兩筆《摩奴》主張。"
+  },
+  {
+   "where": "conflicts[conf.family.siblings.zhougong-killing-brother] / [younger-marries-first]",
+   "severity": "minor",
+   "problem_zh": "兩筆依自己的 conditions_zh 與 resolution_zh 都不構成相反要求：孟子句處理私怨而荀子處理天下存亡的政治處境；《喬達摩》是兄長外出不歸時的等候例外。標為 contextual 尚可，但讀者容易看成實質衝突。",
+   "suggestion_zh": "考慮改為 no_conflict（alternative_types 保留 interpretive），或在標題註明「情境不同」。"
+  },
+  {
+   "where": "conflicts[conf.family.siblings.eldest-sole-heir]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 說《阿帕斯坦巴》仍容許分產前先給長子一份，但沒有引用依據（clm.apastamba.2.14.01-10.f 的條件欄），同章生前平分的要求也未納入 claims。",
+   "suggestion_zh": "把 clm.apastamba.2.14.01-10.f 加入 claims 與 evidence。"
+  }
+ ]
+}

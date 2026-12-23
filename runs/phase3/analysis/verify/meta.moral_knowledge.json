@@ -1,0 +1,115 @@
+{
+ "concept": "meta.moral_knowledge",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體引用與立場大致依主張而寫。主要問題：一筆衝突誤標為 logical；「內心反應」一致點與果報群、審慎群併入了不同甚至相反的規範；漏掉印度教以傳承習俗為法源的分歧，以及摩奴反對以論理否定聖典的材料；猶太的 cannot_claim 與語料不符，基督宗教與伊斯蘭缺少代表性限制。",
+ "issues": [
+  {
+   "where": "conflicts[conf.meta.moral_knowledge.wang-vs-manu-authority]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但兩邊對象與權威不同：clm.chuanxilu.2.173.a 是對學者的論學書信，談孔子與常人之言；clm.manu.02.008-016.b 談的是吠陀與法論。紀錄自己也寫「兩者所指的權威不是同一批文本」，不符合「相同條件下一方要求的正是另一方禁止的」。與同樣結構的 kalama-vs-manu（contextual）判法也不一致。",
+   "suggestion_zh": "改為 contextual（alternative_types 可留 logical，並寫明只在抽象成「任何權威文本」時成立），status 改 contested。"
+  },
+  {
+   "where": "comparison.agreements[以內心的反應作為辨善惡的一項線索]",
+   "severity": "major",
+   "problem_zh": "把不同的東西併成一項。clm.pli.dhp60-75.g 說的是做了之後是否後悔、如何承受果報，屬事後果報判準；clm.chuanxilu.3.288.a 說良知即是非之心，是最終準則而非一項線索；clm.manu.02.008-016.d 的自心所喜是四標誌之一；聖訓的不安是當下辨罪，且 clm.nawawi40.27.b 為對特定提問者的答語。四者的地位與時點差異被掩蓋。",
+   "suggestion_zh": "移除 dhp60-75.g（或另寫為事後判準）；把王陽明與聖訓、摩奴分開寫，註明心的反應在各文本中的權重（唯一準則、四源之一、面對他人裁定時的自問）。clu.meta.moral_knowledge.11 中的 dhp 成員改 peripheral 並註明。"
+  },
+  {
+   "where": "clusters[clu.meta.moral_knowledge.07]",
+   "severity": "major",
+   "problem_zh": "群的規範是「依所導向的果報或趨向辨善惡」，卻收入方向相反的主張：clm.jinsilu.03.067.a（批評以成敗定是非）、clm.pli-att.mn136.p02.d/e（不可由單一投生結果判業善惡）；clm.pli-att.mn104.p05.d 是依法準裁決諍事，並非看果報。此外「修行趨向」（AN8.53 等）與「受持後的利樂苦」「單次果報」也混在一起。",
+   "suggestion_zh": "移出 jinsilu.03.067.a 與 mn136 兩筆，另立「不可僅以成敗或單一果報判是非」群；mn104.p05.d 只留在 clu.04。比較中可把此反向主張列為對後果判準的差異。"
+  },
+  {
+   "where": "comparison.agreements[祖傳做法…不足以證明] / comparison.differences / summary_zh",
+   "severity": "major",
+   "problem_zh": "漏掉重要分歧：所收印度教法典把傳承的習俗與善人行為正面列為法的依據（clm.manu.02.017-024.a、clm.manu.02.001-007.c、clm.apastamba.1.20.01-08.d、clm.gautama.11.12-22.g），但有不違聖典或聖傳的限制（clm.apastamba.2.23.01-12.c）。摘要只寫「對傳統與習俗的保留見於多個傳統」，differences 沒有這一項。另外基督宗教兩筆（mark.07、matthew.15）要求的是人的傳統不得凌駕神的誡命（優先次序），不是傳統本身不足為憑；clm.liaofan.3.09.a 講的是世俗對人物的評價，不是祖傳做法。",
+   "suggestion_zh": "differences 增一項「傳承習俗是否為規範來源」並引上述主張；agreements 的敘述改為「傳統或習俗不能單獨凌駕各自的最高標準」，kind 改 overlapping。"
+  },
+  {
+   "where": "conflicts（遺漏）/ conf.meta.moral_knowledge.kalama-vs-manu",
+   "severity": "major",
+   "problem_zh": "clm.manu.02.008-016.c（依論理之學輕蔑啟示與聖傳者應受排斥）是與卡拉瑪經「不要僅依推理、典籍」直接相對的材料，但它沒有標 meta.moral_knowledge，分析也完全未引。現有衝突只處理「典籍」一面，未處理「推理能否用來否定聖典」。",
+   "suggestion_zh": "在 kalama-vs-manu 的 claims、evidence、description 中補入 008-016.c（或另立一筆 contextual 衝突），Hinduism 立場一併提及；並建議整理者補上該主張的 meta.moral_knowledge 標記。"
+  },
+  {
+   "where": "comparison.cannot_claim[語料未收的猶太口傳律法…]",
+   "severity": "major",
+   "problem_zh": "與語料不符。猶太部分已收 avot（米示拿〈先賢篇〉）與 Mishneh Torah 的部分篇章（mt-deot、mt-teshuvah、mt-matnot-aniyim），以及《誡命之書》，不能說口傳律法未收。",
+   "suggestion_zh": "改為：「塔木德等大部分口傳律法文獻未收；已收的 Avot 與 Mishneh Torah 部分篇章在本概念下沒有主張，不能由本比較推斷其立場」。"
+  },
+  {
+   "where": "comparison.cannot_claim（缺項）",
+   "severity": "major",
+   "problem_zh": "缺少最容易被讀者誤推的限制：「聖經唯一準則」的主張只來自衛斯理與西敏文件（更正教），不能說基督宗教整體如此；另伊斯蘭部分主要來自聖訓選輯（瑙威系）與一段經文，不能代表各法學派或各宗派。agreements 第二項與 christianity position_zh 目前容易被讀成整體立場。",
+   "suggestion_zh": "cannot_claim 增列兩句；christianity position_zh 改為「衛斯理與西敏文件以聖經為唯一準則」。"
+  },
+  {
+   "where": "clusters[clu.meta.moral_knowledge.19]",
+   "severity": "major",
+   "problem_zh": "把不同規範併為一群：《莊子》對能否分辨是非的懷疑、《手冊》45 不急於以好壞評他人、注釋書指外道誤判業果（其前提是正確知見可得，並非主張審慎）、羅馬書律法行為不能稱義（與道德知識的限度無關）。群標籤會讓讀者以為四者同主張審慎或懷疑。",
+   "suggestion_zh": "拆為「是非能否確知的懷疑」（莊子）、「不急於評斷他人」（斯多亞）；mn136 移到反向後果群；romans 自成一群並註明僅部分相關。"
+  },
+  {
+   "where": "comparison.agreements[以某一經典或啟示為最高依據]",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但所引三筆並沒有給出可比較的理由；且各指不同文本，Westminster 說「唯一」，摩奴列多重來源，clm.riyad.018.a 限於爭議情境。猶太（clm.isaiah.08.16-22.c 在 clu.01）未列入。",
+   "suggestion_zh": "kind 改 overlapping，敘述註明「唯一／最高／爭議時歸屬」三者不同；考慮列入 judaism 並註明讀法。"
+  },
+  {
+   "where": "comparison.cannot_claim[兩筆道家注文…] / positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "兩筆道家主張並非都是注文：clm.zhuangzi.02.09.e 是《莊子》正文中王倪的話，只有 02.09.b 是郭象注。另該主張的已知問題指出，原文是否為懷疑或相對主義未定，且郭象「所同之知」原指一般的知，歸入善惡之知是整理者推廣。",
+   "suggestion_zh": "改為「一筆郭象注與一筆正文寓言對話」，position_zh 註明上述限定。"
+  },
+  {
+   "where": "conflicts[conf.meta.moral_knowledge.common-assent]",
+   "severity": "minor",
+   "problem_zh": "未揭露 a 方（clm.zhuangzi.02.09.b）原文指一般認知，套用到善惡判斷是整理者推廣；衝突的成立依賴此推廣。",
+   "suggestion_zh": "在 conditions_zh 或 resolution_zh 註明，alternative_types 加 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.meta.moral_knowledge.zhuxi-vs-wang-li]",
+   "severity": "minor",
+   "problem_zh": "status 標 settled，但紀錄本身列 interpretive 為替代型別，並說分歧在主次與根據；a 方是程子語（id 卻用 zhuxi），該主張只說逐物窮理，未直接說理不在心。",
+   "suggestion_zh": "status 改 contested 或 provisional；description 註明陽明批評的是朱熹的說法，可補引朱熹本人或明示以程子語代表。"
+  },
+  {
+   "where": "conflicts[conf.meta.moral_knowledge.knowledge-before-action]",
+   "severity": "minor",
+   "problem_zh": "alternative_types 用 translation_granularity 不當：兩筆同為中文，分歧在「知」的用法，不是譯文或切分造成。for_person_zh「可以邊學邊做」是替讀者下建議。",
+   "suggestion_zh": "替代型別改 interpretive；for_person_zh 改為只描述需要分清兩種「知」以及次序主張不同。"
+  },
+  {
+   "where": "conflicts[conf.meta.moral_knowledge.reasoning-reliance]",
+   "severity": "minor",
+   "problem_zh": "一邊是能否以純推理立說的教法作修行依歸，一邊是國王斷案用推理，問題不同；resolution 也說不構成同一條件下的相反要求，卻標 contextual。真正相關的推理張力在卡拉瑪經與 clm.manu.02.008-016.c、clm.manu.12.103-116.d。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.meta.moral_knowledge.xunzi-vs-wang]",
+   "severity": "minor",
+   "problem_zh": "漏引更直接的材料 clm.xunzi.22.17.a（離道而內自擇則不知禍福所託），它正面處理「以內心自行選擇」；現引的王制句主要針對辯說。",
+   "suggestion_zh": "claims 與 evidence 補入 22.17.a。"
+  },
+  {
+   "where": "clusters[clu.meta.moral_knowledge.03]",
+   "severity": "minor",
+   "problem_zh": "收入與「請教有德有學者」無關的主張：clm.apastamba.1.04.01-14.b/c（教師給食限制）、1.11.27-38.j（誦習細則），以及以「不作微惡」為內容的注釋（kp9.p05.a、snp1.8.p04.k）。註記已承認只屬邊緣，但仍混淆群義。「向任何人取善」（manu.02.237-240.b、apastamba.2.29.09-15.b）也與「有德有學」的標籤不同。",
+   "suggestion_zh": "無關者移出自成一群；向婦女、各種姓、孩童、敵人學習者另立一群。"
+  },
+  {
+   "where": "clusters[clu.meta.moral_knowledge.01]",
+   "severity": "minor",
+   "problem_zh": "clm.apastamba.2.23.01-12.f 是「吠陀所載儀式必須施行」的行為規定，不是判斷善惡的依據主張。",
+   "suggestion_zh": "改 peripheral。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「對僧團強調以法、律為準」不足：clm.pli.an8.53.a、clm.pli.vin.kd20.05.a、clm.pli.an7.83.a 是要比丘尼、優波離以教說的導向來判定何者是法與律，並非以既定法律為準。",
+   "suggestion_zh": "改寫為僧團材料兼有「依法、律裁諍」與「以導向判定何者為法」兩類。"
+  }
+ ]
+}

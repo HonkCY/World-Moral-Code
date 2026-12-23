@@ -1,0 +1,73 @@
+{
+ "concept": "life.cruelty",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統的立場摘述大致與所收主張相符，未見明顯捏造。主要問題：宰牲衝突被標成 logical，且把耆那教 Ācārāṅga 寫成「阿含經」；漏了上座部殘酷行業主張與伊斯蘭宰牲條文的張力；役畜的共通點超出所引主張。另有分群、範圍與 cannot_claim 的次要問題。共 major 4、minor 7。",
+ "issues": [
+  {
+   "where": "conflicts[conf.life.cruelty.slaughter-mercy-vs-no-harm].type",
+   "severity": "major",
+   "problem_zh": "標為 logical，但不符合「相同條件下一方要求的正是另一方禁止的」。nawawi40.17.c 只說宰牲時要善待（適用情境為宰牲時，未命令宰牲），riyad.074.m 同；耆那條文禁止殺害與折磨。conditions_zh 自己也寫不宰殺即可同時遵守，兩邊的對象（聖訓的受話者／耆那經文所說的一切人）也不同。",
+   "suggestion_zh": "改為 contextual（alternative_types 可列 interpretive）。若要主張 logical，需另引伊斯蘭要求獻牲的主張（如 clm.quran.108.r01.b，life.killing_animals），並說明那是與不殺之要求的衝突。"
+  },
+  {
+   "where": "conflicts[conf.life.cruelty.slaughter-mercy-vs-no-harm].description_zh",
+   "severity": "major",
+   "problem_zh": "把 Ācārāṅga 寫成「阿含經（Ācārāṅga）」。阿含經在中文通常指佛教的 Āgama，讀者會誤以為這是佛教經典的立場；claims 與 systems 實為耆那教。",
+   "suggestion_zh": "改為「耆那教《阿耆羅伽經》（Ācārāṅga Sūtra，《行為支》）」。另 conf.…deterrent-punishment 的「蘇特拉經」也宜改為「耆那教《蘇特羅克利坦伽經》（Sūtrakṛtāṅga）」，目前的寫法看不出是哪部經。"
+  },
+  {
+   "where": "conflicts（缺漏）／comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏了上座部與伊斯蘭在宰牲上的張力。clm.pli.mn51.p03.b、clm.pli.mn94.p01.b（及 clm.pli.an4.198.p01.b、clm.pli-att.snp2.2.p05.c）把屠羊、屠豬、捕鳥、捕魚、屠牛等列為折磨他者的殘酷行業；clm.riyad.074.m、clm.nawawi40.17.c 則認為宰牲可以善待的方式進行。分析只讓耆那代表「不許」一方，summary 與 scope 差異讀起來像只有耆那不容許宰殺。",
+   "suggestion_zh": "新增上座部對伊斯蘭的衝突紀錄（contextual 或 interpretive：屠業者的職業評斷與一般人宰牲時的行為規範，對象不同），或併入 slaughter 衝突並加入上座部主張；differences 的 scope 一併補上。"
+  },
+  {
+   "where": "comparison.agreements[1]（役畜或動物挨餓、過勞受打）",
+   "severity": "major",
+   "problem_zh": "所引主張不足以支持五傳統同有「不可挨餓、過勞受打」。clm.proverbs.12.01-15.i 只說義人體察牲畜的需要、惡人的憐憫是殘酷；clm.sutrakritanga.2.02.p04.e 講的是因怒割傷牲畜、焚燒獸廄，不涉挨餓或過勞；clm.manu.04.058-071.w 只說畢業婆羅門（snātaka）不得過度用刺棒。上座部有虐牛、餓困蜥蜴的主張（clm.pli-att.dhp.09.11.p01.a、p02.b）卻未列入。",
+   "suggestion_zh": "把陳述放寬為「不應虐待牲畜」並標 overlapping，逐傳統寫明內容（挨餓勞累：伊斯蘭；強役鞭打：道教；過度刺戳：印度教；割傷焚燒：耆那、上座部；體察需要：猶太），補入上座部。"
+  },
+  {
+   "where": "clusters[clu.life.cruelty.08]",
+   "severity": "minor",
+   "problem_zh": "群名是「刑罰與審訊」，但 clm.quran.020.r02.f（法老不可折磨以色列人）是對一個民族的壓迫，不是刑罰審訊規範；clm.riyad.282.h 泛指折磨他人；clm.liji.04.068.a 是暴曬病人求雨。quran.044.r02.a 的「羞辱刑罰」同樣是壓迫情境。",
+   "suggestion_zh": "quran.020.r02.f、quran.044.r02.a 移到 clu.09；riyad.282.h 移到 clu.01 或 02；liji.04.068.a 移到 clu.11（苛待弱者）。"
+  },
+  {
+   "where": "clusters[clu.life.cruelty.11]",
+   "severity": "minor",
+   "problem_zh": "clm.sefer-hamitzvot.neg232.a 是不得拒絕救濟窮人（施捨義務，附帶提到養成殘酷品性），與「不可苛待僕役、家人」的行為內容不同，卻標 variant。",
+   "suggestion_zh": "改標 peripheral。"
+  },
+  {
+   "where": "comparison.differences[form]",
+   "severity": "minor",
+   "problem_zh": "「上座部多從害尋、害意等心念入手」與語料分布不符：上座部 53 筆中，心念群（clu.03）只占十餘筆，另有大量殺生、殘酷行業、血祭、刑訊與虐畜的行為主張。阿奎那的主張也從內在情感論殘酷。",
+   "suggestion_zh": "改為「上座部除行為評斷外，另有一組以害尋、害意為對象的心念修習」。"
+  },
+  {
+   "where": "comparison.positions[islam]／agreements[0]",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.274.b 是不可向「弟兄」幸災樂禍，position_zh 寫成一般性的「禁止幸災樂禍」；agreements[0] 也未指出各方對象不同（伊斯蘭：弟兄；韓非：君主；優婆塞戒：菩薩；Obadiah 所引為對以東的話；金口若望：包括受公正懲罰者與得罪自己的人）。",
+   "suggestion_zh": "position_zh 寫明「對弟兄」，並在 differences 增一條幸災樂禍之戒的對象差異。"
+  },
+  {
+   "where": "conflicts[conf.life.cruelty.animal-care-reasons].evidence",
+   "severity": "minor",
+   "problem_zh": "上座部一方引文 “Tadā, bhikkhave, tena kākena taṃ pāpakammaṃ kataṃ.” 只說那烏鴉當時造了惡業，看不出是虐牛。兩邊行為也不完全相同（使駱駝挨餓勞累／因怒燒死耕牛）。",
+   "suggestion_zh": "改引同一主張的 “palālena tassa gīvaṃ paliveṭhetvā aggimadāsi, goṇo tattheva jhāyitvā mato.”，description 註明行為類型不同。"
+  },
+  {
+   "where": "conflicts（缺漏，次要）",
+   "severity": "minor",
+   "problem_zh": "金口若望以身體刑罰威懾為仁愛（clm.chrys-mt.h016.p09.a），上座部注釋把刑訊射殺、刺樁處置盜賊評為招苦或殘酷（clm.pli-att.sn19.7.a、clm.pli-att.sn3.25.d），未檢查是否構成解讀上的衝突。",
+   "suggestion_zh": "加一筆 interpretive 或 no_conflict 紀錄（對象與刑種不同），或併入威懾刑罰那一筆。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項重要限制：(1) 不能由反對殘忍推出反對宰殺或一切刑罰（或反向推出）；(2) 基督宗教主張來自次經／第二正典、金口若望、阿奎那、特利騰要理，未含新約，不能當作基督宗教全貌；(3) 許多主張是敘事中的譴責、業報故事或注釋個案，不等於該傳統的普遍誡命。",
+   "suggestion_zh": "補上這三項。"
+  }
+ ]
+}

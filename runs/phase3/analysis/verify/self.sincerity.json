@@ -1,0 +1,103 @@
+{
+ "concept": "self.sincerity",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "296 筆主張都已歸群，整體立場描述大致與主張相符，比較中也分開了《中庸》的「誠」與「質直」。主要問題三項：一項跨傳統共識抹去了奴僕服從與一般修身動機的對象差異；墨家引書被寫成墨家的立場，與該主張的已知問題相反；古蘭經「合宜的話」被歸為「說真實話」。其餘為注文層次未提醒、少數分群與衝突型別、cannot_claim 缺漏等。本次以主張欄位全覽加部分完整紀錄抽查，未逐筆核對所有原文。",
+ "issues": [
+  {
+   "where": "comparison.agreements[0]（不只做給人看或只求名聲）",
+   "severity": "major",
+   "problem_zh": "把兩種對象與內容不同的要求併成 same_norm_different_reasons。基督宗教一側引的是 colossians.03.20-25.c、ephesians.06.05-09.a，都是奴僕服從主人時不可只在人眼前服事；儒家一側的 daxue.zhuan06.e、zhuzi-jiaxun.21.a 講的是修身者好善惡惡、行善不求人見。敘述沒有提到前者附帶服從主人的義務與奴僕這個對象，「只求名聲」在所引基督宗教主張中也沒有。",
+   "suggestion_zh": "改為 overlapping，寫明「基督宗教所引兩條是對奴僕服事主人的要求；儒家所引是一般修身與行善的動機」，並把「不求名」限於儒家一側。若要保留跨傳統的一般性對照，需另引對象更廣的基督宗教主張。"
+  },
+  {
+   "where": "comparison.positions[mohism] | clusters[clu.self.sincerity.01]",
+   "severity": "major",
+   "problem_zh": "立場寫成墨家「引《商書》，以共允則天下和合」，stances 列 praise，並列出宣稱後果。該主張的 known_issues 明說：墨子引此段只為證明《商書》有鬼，沒有要求或稱讚「共允」，不作墨子直接的主張；「共允」解作誠信也是依 Mei 譯文的字義判讀。現在的寫法（internal_variation 只說「僅一條，屬邊緣」）會讓讀者以為墨家對真誠有立場。",
+   "suggestion_zh": "在 position_zh 直接寫明「僅一處引書，引用目的是論鬼神，並非墨子對真誠的主張；『允』解作誠信依譯文判讀」；或從 systems、positions 移除墨家，只在 notes_zh 與 cannot_claim 說明。summary_zh 的「十二個傳統」隨之調整。"
+  },
+  {
+   "where": "clusters[clu.self.sincerity.12] 成員 clm.quran.047.r03.b",
+   "severity": "major",
+   "problem_zh": "「戰事當前說合宜的話」（قول معروف）被歸入「言辭立誠、說真實話」。該主張的 known_issues 明說「合宜的話」未界定為柔和語、真話或承諾，不應硬套；47:21 另有讀法認為這句不是勸勉。原文沒有「真實」或「不修飾浮誇」的內容。",
+   "suggestion_zh": "移出此群，改自成一群或放入以對主真誠為內容的 clu.14（peripheral），並在 note_zh 註明讀法爭議。"
+  },
+  {
+   "where": "comparison.cannot_claim | positions[confucianism] | positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "儒家與道家的大量代表主張是注釋者讀法（朱熹、程子、謝氏、尹氏、葉采、郭象、河上公），比較中沒有提醒不可把它們當作《論語》《莊子》《老子》經文本身。道家 internal_variation 只提郭象解「誠」，未說 zhuangzi.06.07.h 是郭象注、daodejing.30.j 是河上公注。",
+   "suggestion_zh": "cannot_claim 加「不能把朱注、郭象注、河上公注的讀法當作經文本身的要求」，道家立場註明哪些條目出自注文。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項限制：(1) 基督宗教的「服事出於真心」多為對奴僕的要求，不能脫離該對象引申；(2) 王陽明與程朱對誠意次序、是否添「敬」有分歧，不能寫成單一的「儒家做法」。",
+   "suggestion_zh": "補上這兩條。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 寫「蒙福、不算為有罪」。詩 32:2 中「耶和華不算他有罪」與「心靈裡沒有詭詐」是並列描述蒙福者，不是無詭詐所帶來的後果；該主張也沒有 claimed_consequences。",
+   "suggestion_zh": "改為「經文稱這樣的人有福（與『耶和華不算他有罪』並列）」，或把後果欄留空。"
+  },
+  {
+   "where": "comparison.agreements[2]（內心真切比形式或數量重要）",
+   "severity": "minor",
+   "problem_zh": "道家代表 zhuangzi.31.04.a 只說真是精誠之至、內有真則表現於外，沒有比較內外輕重。三者所比的對象也不同：布施財物多寡、禮貌文飾、內外表現。",
+   "suggestion_zh": "道家改引 zhuangzi.06.07.h 或 31.04.f（注明前者是郭象讀法），並在敘述中分別說明各自比較的是什麼。"
+  },
+  {
+   "where": "comparison.agreements（遺漏）",
+   "severity": "minor",
+   "problem_zh": "沒有列出兩組有直接主張支持的對照：說話出於真心（trent-cat.3.08.p06.h、westminster-lc.Q144.c 與 jinsilu.02.016.a、chuanxilu.3.233.b）；無人看見時同樣真實（colossians.03.20-25.c 的「不只在人眼前」與 daxue.zhuan06.d 的慎獨，理由與對象不同）。",
+   "suggestion_zh": "增列為 overlapping，寫明理由與適用對象的差異。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「分歧主要在誠如何達成（用力或自然、次序）及禮文與真情的關係」所指的衝突多在儒家內部或依賴郭象注，不是十二個傳統之間的主要分歧。跨傳統較明顯的差異是「誠」的涵蓋範圍與所對的對象（人、己、神、天道）。",
+   "suggestion_zh": "改寫為：跨傳統差異主要在範圍與對象；次序、用力與否主要是儒家內部及注文層次的討論。"
+  },
+  {
+   "where": "conflicts[conf.self.sincerity.effort-or-spontaneity]",
+   "severity": "minor",
+   "problem_zh": "郭象注說的是「大人之誠」（zhuangzi.24.10），chuanxilu.1.119.a 說的是初學工夫，對象不同；條件欄自己也說要加兩個假定才相衝，偏向 contextual 或 no_conflict。side a 證據引「為學工夫有淺深」，這句是化解衝突的理由，沒有呈現「要切實用意」的要求。chuanxilu.1.101.e 是儒家主張，description 的「另一邊」未說明它與郭象分屬兩個傳統。",
+   "suggestion_zh": "型別改為 contextual（alternative interpretive）；side a 引文改用「初時若不著實用意去好善、惡惡，如何能為善、去惡？」；description 分開寫王陽明與郭象。"
+  },
+  {
+   "where": "conflicts（遺漏或 form-or-substance 範圍）",
+   "severity": "minor",
+   "problem_zh": "禮文與真情的張力只寫了法家對《禮記》，沒有納入道家主張（zhuangzi.06.07.h 郭象：知禮意者稱情而行、不受形制牽制；31.04.f 不拘於俗），而道家立場欄已說它反對矜持形制。",
+   "suggestion_zh": "在 conf.self.sincerity.form-or-substance 加入道家主張（注明注文層次），或另立一筆 interpretive 紀錄。"
+  },
+  {
+   "where": "clusters[clu.self.sincerity.10] 成員 clm.daodejing.30.j",
+   "severity": "minor",
+   "problem_zh": "「果敢至誠而非被迫」是河上公對《老子》30 章（用兵脈絡）的注，主客未明，內容不是以誠為修身根本與工夫；卻列為 variant，且被用作道家立場的代表主張。",
+   "suggestion_zh": "降為 peripheral 或另歸群，note_zh 註明是河上公注與脈絡；道家代表主張改用其他條目。"
+  },
+  {
+   "where": "clusters[clu.self.sincerity.14]",
+   "severity": "minor",
+   "problem_zh": "群名「在神與信仰面前內心真誠」、norm「悔改、守律、祈禱與服從」包含 uttaradhyayana.29.p03.aa 與 youposai.08.u；耆那與大乘這兩條並非對神，內容是修行真實。",
+   "suggestion_zh": "群名改為「宗教實踐與對神的真誠」，或把這兩條移到 clu.10／clu.01。"
+  },
+  {
+   "where": "clusters[clu.self.sincerity.03] 成員 clm.zhongyong.33.m",
+   "severity": "minor",
+   "problem_zh": "朱熹此條講感格神明時極其誠敬、無言而人自化，是效驗，不是獨處無人知時的戒慎，卻列為 core。",
+   "suggestion_zh": "改為 peripheral，或只留在 clu.07／clu.11。"
+  },
+  {
+   "where": "clusters[clu.self.sincerity.07] 成員 clm.liji.11.001.b、c；clusters[clu.self.sincerity.01] 成員 clm.uttaradhyayana.29.p04.k",
+   "severity": "minor",
+   "problem_zh": "天子不食孕牲、祭帝不用孕牲、克服驕慢的內容與真誠沒有可見關係，放在真誠的規範群裡（雖標 peripheral）會擴大群的內容。",
+   "suggestion_zh": "依規範自成一群並說明是概念標記可疑，或回報主張標記。"
+  },
+  {
+   "where": "clusters[clu.self.sincerity.01] 成員 clm.sukhmani.08.0-salok.c",
+   "severity": "minor",
+   "problem_zh": "此條只在另一讀法下成立，卻列為 core。",
+   "suggestion_zh": "改為 variant，note_zh 寫「依另一讀法」。"
+  }
+ ]
+}

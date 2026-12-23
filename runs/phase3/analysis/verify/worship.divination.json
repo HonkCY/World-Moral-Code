@@ -1,0 +1,103 @@
+{
+ "concept": "worship.divination",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場大多能對回所收主張，239 筆主張的分群與引用大體可循。主要問題：兩筆衝突標為 logical，但對象不同；求問占者的衝突用錯證據；漏掉菩薩戒卜筮禁令與儒家卜宅、法家與《禮記》決疑兩組相反主張；分群把求問耶和華併入卜筮、把菩薩戒併入出家邪命；上座部一處把律藏敘事寫成注釋；基督宗教立場混入蒙頭規定。",
+ "issues": [
+  {
+   "where": "conflicts[conf.worship.divination.consult-diviners]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical（相同條件下一方要求另一方所禁），但四方對象不同（以色列人、信士、禮制中人、斯多葛學生），本條的 resolution_zh 自己也這樣寫。另外，a 方證據 clm.sefer-hamitzvot.neg031.a 禁的是施行占卜向人預告，其條件欄明言鞭刑不針對詢問者；它不能支持「求問占者」這一爭點。b 方「疑而筮之」是用筮決疑，原文未說是向占者求問。",
+   "suggestion_zh": "改為 contextual（logical 放在 alternative_types，並寫明只有同一人受兩套規範時才衝突）。a 方證據改用 clm.deuteronomy.18.09-13.d、clm.riyad.303.b 或 clm.sefer-hamitzvot.neg031.b；question_zh 改為「可否以占卜或占者決疑」，涵蓋自行占筮與求問他人。"
+  },
+  {
+   "where": "conflicts[conf.worship.divination.choosing-days]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但錫克教徒、猶太信眾、印度教命名禮、儒家禮制的對象各不相同。《誡命書》neg032 禁的是依星相定吉凶時日；《禮記》liji.01.047.h 是依卜筮所得之日行事，方法不同，不能直接當作正反兩面（要連到 neg031 或 neg033 才有依據，且仍屬對象不同）。",
+   "suggestion_zh": "改為 contextual。分開寫兩組：星相擇時（neg032、srm.16.af、srm.18.g 對 manu.02.025-038.d 的吉星宿時刻）；卜筮擇日（liji 對 srm.16.af 不信擇日擇時）。說明《禮記》卜日不是星相。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "major",
+   "problem_zh": "把《禮記》「有疑則筮、依日行事」與《誡命書》neg032、neg033「不得依星相與徵兆決定行動」並列，沒有指出前者是卜筮、後者是星相與偶見徵兆；讀者會以為兩者針對同一做法。",
+   "suggestion_zh": "《誡命書》一方改引 neg031.a（占卜預告）或明寫兩者方法不同；同時註明對象不同。"
+  },
+  {
+   "where": "conflicts（缺漏：東亞大乘 × 儒家卜宅）",
+   "severity": "major",
+   "problem_zh": "《梵網經》輕戒 clm.fanwang.minor33.d 禁佛子用蓍草等作卜筮（不限出家）；《孝經》《禮記》《荀子》要求葬前卜宅、卜日（clm.xiaojing.18.i、clm.liji.43.001.e、clm.xunzi.19.11.c）。六筆衝突都沒有收這一組。divining-as-office 的 for_person_zh 說在家任職者不在所收邪命條目的直接對象內，只看上座部與耆那邪命條目，容易讓人以為在家人不受任何佛教文本約束。",
+   "suggestion_zh": "新增一筆 contextual 衝突（受菩薩戒者同時行儒家喪禮時），證據取 fanwang.minor33.d 與 xiaojing.18.i；for_person_zh 補上菩薩戒的卜筮禁令。"
+  },
+  {
+   "where": "conflicts（缺漏：法家 × 禮制決疑）",
+   "severity": "major",
+   "problem_zh": "《禮記》以卜筮使君民決嫌疑、天子問卜斷志（clm.liji.01.047.f、clm.liji.24.049.a），《韓非子》說龜筮不足以決勝、倚恃是愚（clm.hanfeizi.19.01.a、15.01.e）。兩者對象同為治國者、問題相同，是本概念中對象較一致的相反主張，卻未列衝突；agreements 只寫韓非與荀子的相近。",
+   "suggestion_zh": "新增跨傳統衝突（儒家《禮記》× 法家），型別可用 logical 或 contested（韓非語境偏重用兵與恃之慢法，需寫明）。"
+  },
+  {
+   "where": "clusters[clu.worship.divination.08]",
+   "severity": "major",
+   "problem_zh": "把《禮記》卜筮、經烏陵或先知求問耶和華（numbers.27.15-23.c、1-kings.22.01-12.a、2-chronicles.18.01-11.a）、《手冊》問占、《瑜伽經》依死兆知死期併成一群「依卜筮、神意決斷」。這與 comparison.cannot_claim「不能把向耶和華求問、受命預言與占卜術視為同一做法」以及 inquiry-vs-ban 的結論不一致。",
+   "suggestion_zh": "把求問耶和華三筆另立一群（經授權管道求問神意）；yogasutra.3.22.a 移至邊緣群。"
+  },
+  {
+   "where": "clusters[clu.worship.divination.05]",
+   "severity": "major",
+   "problem_zh": "群名為「出家修行者不得行占卜相術」，卻收了《梵網經》兩條對佛子、菩薩（含在家）的戒。其中 minor33.d 是不論是否藉以維生的卜筮禁令，放在出家邪命群會掩蓋它及於在家者；占相女受報敘事也非出家者。",
+   "suggestion_zh": "minor33.d 改入 clu.01（或另立「受菩薩戒者不得卜筮」群）；minor29.a 可留作 variant，但群名或 note_zh 需寫明對象。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "「佛教與耆那文本的重點在出家者不以占術謀生」不符東亞大乘所收主張：三筆中兩筆對佛子、菩薩（含在家），一筆專對優婆塞；minor33.d 是一般性卜筮禁令，與謀生無關。最大分歧一句也沒有反映這點。",
+   "suggestion_zh": "改為：上座部與耆那多就出家者謀生立說；東亞大乘的菩薩戒禁令及於受戒在家者。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫「注釋敘事中占相者受惡報」，但依據 clm.pli.vin.bu.pj04.cases-p04.g 出自律藏（巴利正典 pli.vin.bu），不是注釋書。",
+   "suggestion_zh": "改為「律藏敘事中占相女受惡報」。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "stances 的 require 與 position_zh「另有禱告或說預言時蒙頭的規定」、claims 中的兩筆哥林多前書蒙頭主張，都不是關於占卜的立場（clu.14 自己也標為邊緣相關）。列在此處會讓讀者以為基督宗教在占卜上有「要求」的立場。",
+   "suggestion_zh": "從 position 的 stances、position_zh、claims 移除蒙頭兩筆（scope_zh 一併刪「蒙頭規定按男女分列」），只在 notes_zh 說明概念標記問題。"
+  },
+  {
+   "where": "conflicts[conf.worship.divination.hindu-diviners]",
+   "severity": "major",
+   "problem_zh": "喬答摩所指是研究天象災異者（daivotpātacintaka）；摩奴 9 章該段是在列舉公開欺民者，所指為靠吉兆指示為生者與相者（maṅgalādeśavṛtta、īkṣaṇika）。兩邊用詞與對象不同，語料看不出是同一類人；加入的 manu.06 遊行者乞食戒更是另一身分的規範。內部衝突的成立依據薄弱。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive，標題寫成「兩類占者是否同指」；刪去 manu.06，或註明它不屬本爭點。positions[hinduism] 的 internal_variation_zh 同步改成較保留的說法。"
+  },
+  {
+   "where": "comparison.agreements[2]（不得施行占卜或求問術士）",
+   "severity": "minor",
+   "problem_zh": "四筆代表主張各說不同動作：申命記與《遺訓》禁施行，riyad.303.b 禁求問，錫克 srm.16.af 是不信受，並無求問術士的文字。理由欄「猶太、基督……」把偶像崇拜配給基督宗教，但所引 didache.03.h 一筆本身未在此列出理由主張。",
+   "suggestion_zh": "statement_zh 改為「不得從事或信從占兆術法」，註明錫克為不信受；各理由附上對應主張。"
+  },
+  {
+   "where": "comparison.agreements[0]（欺人或牟利）",
+   "severity": "minor",
+   "problem_zh": "sn28.10.b 是沙門婆羅門以星占邪命（未言欺人），liji.05.044 是惑眾（未言牟利），「欺人或牟利」合併了兩種不同理由與對象。",
+   "suggestion_zh": "拆成「藉占術謀生／收酬」與「藉卜筮惑眾欺人」兩句，或在 statement_zh 中分別註明。"
+  },
+  {
+   "where": "clusters[clu.worship.divination.04]",
+   "severity": "minor",
+   "problem_zh": "群名標「（信業）」，但 youposai.22.p02.j 講的是奉事外道、深信星宿，uttaradhyayana.36.p06.f 是常怒並信占兆的心行，兩筆都未提業。",
+   "suggestion_zh": "群名改為「不以吉兆星宿為依靠」，或把這兩筆標 peripheral 並註明未涉業。"
+  },
+  {
+   "where": "clusters[clu.worship.divination.06]",
+   "severity": "minor",
+   "problem_zh": "sutrakritanga.2.02.p03.e 說的是為飲食衣服等欲樂研習施行邪術，未言欺人或惑眾，卻標為 core。",
+   "suggestion_zh": "改入 clu.05 或標 variant，note_zh 寫「為求享用而行」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項容易誤推的話：(1) 禁占卜的文本並非排斥一切預兆（聖訓喜好兆 faʾl，《德訓篇》保留至高者差來的夢）；(2) 佛教的禁令不只及於出家者（菩薩戒）；(3) 受命預言的「要求」只對特定先知，不是一般信眾的義務。",
+   "suggestion_zh": "補入這三項。"
+  }
+ ]
+}

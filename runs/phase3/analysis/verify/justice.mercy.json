@@ -1,0 +1,79 @@
+{
+ "concept": "justice.mercy",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "引用的主張大致與比較敘述相符，主要問題有：一項共同點把不同的不赦理由併成「不可因憐憫」；以敘事中的外邦王敕令代表基督宗教規範；印度教法經衝突漏掉《喬達摩》自身的相反方向條文；漏記伊斯蘭內部張力與最大分歧（寬仁對法家不赦）的衝突紀錄；儒法小過衝突標為 logical 過強。共 6 項重大、6 項次要。",
+ "issues": [
+  {
+   "where": "comparison.agreements[2]（某些重罪或明定之刑不可因憐憫而免）",
+   "severity": "major",
+   "problem_zh": "句子說「不可因憐憫而免」，但所引三個傳統的主張沒有這個理由：clm.manu.08.337-351.i 講的是不得因朋友關係或大量財利釋放強暴者；clm.liji.04.058.a 只說弒君者殺無赦；clm.hanfeizi.49.07.c 只說重罰必行無赦。只有 Deut 19 與 Q 24:2 明說不可憐惜／不可因憐憫。合併後把不同的排除理由（憐憫、私交財利、弒逆重惡、法必行）說成同一件事。",
+   "suggestion_zh": "改為「某些重罪或明定之刑不得寬免」，並註明排除的理由各不相同；「不可因憐憫」只歸猶太教與伊斯蘭（另可引 sefer-hamitzvot.neg279.a）。"
+  },
+  {
+   "where": "comparison.agreements[0]、comparison.positions[christianity]、clusters[clu.justice.mercy.01]",
+   "severity": "major",
+   "problem_zh": "clm.2-maccabees.11.27-38.c 與 clm.1-maccabees.13.31-42.c 是敘事中收錄的外邦君王文書（塞琉古王給猶太人的敕令，一次性、限截至當日或所指事項），不是對信眾的規範。agreements[0] 卻用它代表基督宗教，和《論語》「赦小過」並列為「輕微過失或出於無知的過失可予寬赦」；且 1 Macc 13 赦免的是「過失與罪行」，不限小過。這與本檔 cannot_claim「敘事中某人被赦，不等於通則」不一致。",
+   "suggestion_zh": "刪去 agreements[0]，或改寫為「《論語》主張赦小過；馬加比書敘事記載王令不追究過去之事」且不列為共同規範；position 中把敕令標為敘事個案；cluster 01 中兩筆改列 cluster 02（具體事件）。"
+  },
+  {
+   "where": "conflicts[conf.justice.mercy.pardoning-thief-hindu-law]",
+   "severity": "major",
+   "problem_zh": "衝突把《喬達摩》呈現為准許赦免、與《阿帕斯坦巴》相對，但同一段《喬達摩》另有 clm.gautama.12.40-52.d（對自陳的竊賊國王應施以擊打；原文 12.45「不打則罪歸於王」，立場含 justice.responsibility condemn），這與《阿帕斯坦巴》「赦者擔罪」方向相同。12.52 的學者集議赦免接在一般量刑規定（clm.gautama.12.40-52.h）之後，是否適用於該竊賊，原文未明。另原文 12.44 說被殺或被釋竊賊皆得淨。",
+   "suggestion_zh": "加入 clm.gautama.12.40-52.d 作為證據並說明兩部法經在自陳竊賊上相近；類型改為 interpretive（status contested），寫明只有把 12.52 讀作也適用於自陳竊賊時才有分歧；並檢查 positions[hinduism].internal_variation_zh。"
+  },
+  {
+   "where": "conflicts（缺漏）：伊斯蘭 clm.quran.004.r03.b 與 clm.quran.024.r01.a／clm.riyad.350.a",
+   "severity": "major",
+   "problem_zh": "漏記同一傳統內的張力：Q 4:16 說兩人犯猥褻之事應懲治，若悔改改正就停止追究；Q 24:2（及 riyad.350.a）說姦淫者各鞭一百、不可因憐憫妨礙。兩者都處理性方面的過犯，寬嚴方向不同。positions[islam] 只以「限特定情形」帶過。",
+   "suggestion_zh": "新增 intra_tradition／interpretive 衝突（contested），寫明兩節所指行為是否相同有不同讀法可能，語料未收注釋或廢止說，不代為裁定。"
+  },
+  {
+   "where": "conflicts（缺漏）：基督宗教寬仁 vs《韓非子》不赦",
+   "severity": "major",
+   "problem_zh": "summary_zh 把法家反對赦罪與阿奎那的依理減刑列為最大分歧，differences[norm] 也這樣寫，但十筆衝突中沒有任何一筆處理它。例如 clm.aquinas-st.2-2.q065.a02.c（威脅的處罰應有時寬赦）、clm.aquinas-st.2-2.q157.a02.b 與 clm.hanfeizi.05.03.c／clm.hanfeizi.49.07.c。儒家寬刑（liji.05.044.p01.j、jinsilu.14.017.q）與法家之間也只記了「小過」一項。",
+   "suggestion_zh": "新增衝突紀錄（建議 contextual 或 interpretive，註明對象：主人／施罰上位者與君主治國法；阿奎那限「適當時地」）。"
+  },
+  {
+   "where": "conflicts[conf.justice.mercy.small-faults-confucian-legalist].type",
+   "severity": "major",
+   "problem_zh": "標為 logical，但本身的 conditions_zh 與 resolution_zh 已指出兩邊情境不同（《論語》是孔子答仲弓為季氏宰的用人為政，韓非是君主的國法刑罰），且所收《論語》原文沒有界定「小過」是否含法定之罪（朱注只分大小）。依規範，logical 需在相同條件下一方要求另一方禁止。",
+   "suggestion_zh": "改為 contextual 或 interpretive（status contested），把 logical 放入 alternative_types。"
+  },
+  {
+   "where": "clusters[clu.justice.mercy.12]",
+   "severity": "minor",
+   "problem_zh": "標籤是「刑罰必行、不以恩惠寬赦」，卻收入不屬此規範的主張：aquinas q068.a04.a／.c（誣告反坐與失譽刑，不是關於赦免；且 a04.a 含應寬恕的例外）、esther.04.01-12.c（未奉召入內院處死的宮廷法令敘述）、hanfeizi.19.04.b（用人）、hanfeizi.44.11.d（臣下不得藉赦擅權）。讀者會以為基督宗教與猶太教文本也主張不以恩惠寬赦。",
+   "suggestion_zh": "這幾筆另立群（如「刑罰規定，附帶涉及寬免」「赦免權不得由臣下操弄」），或自清單中說明後分開。"
+  },
+  {
+   "where": "clusters[clu.justice.mercy.10]",
+   "severity": "minor",
+   "problem_zh": "norm 寫「經典明定的罪刑或命令……不可因憐憫、代求而減免」，但 clm.analects.20.01.c 是湯自誓「有罪不敢赦」，未言憐憫或代求；clm.joshua.11.10-23.a 是戰爭滅絕命令，非審判量刑；clm.quran.005.r05.f 列有多種處分且未言憐憫。",
+   "suggestion_zh": "norm 放寬為「受命或明定之罰不得寬免」，或把 joshua 移出另述為戰爭命令（peripheral）。"
+  },
+  {
+   "where": "conflicts[conf.justice.mercy.intercession-for-the-accused]",
+   "severity": "minor",
+   "problem_zh": "三方處理的事不同：僧團羯磨的內部求情、功過格勸人止訟（gong4.05.a 是「勸人官門鬪訟」）、ḥadd 不得代求；並未對同一處分提出相反要求，屬於看似相反而不構成。另漏掉功過格 clm.gongguoge.gong1.04.a 的條件「依法定罪，則不計功」，這正影響是否與 ḥadd 相衝。",
+   "suggestion_zh": "類型考慮改為 no_conflict，conditions_zh 補上功過格的依法定罪例外。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「猶太教與伊斯蘭的所收文本同時有神的寬赦與不得因憐憫免刑的條文」：本概念下神的寬赦主張（cluster 04）只有猶太教與基督宗教，伊斯蘭沒有以神的寬赦為內容的主張，僅在 quran.004.r03.b、005.r05.f 的附句提到真主寬恕。",
+   "suggestion_zh": "改為「伊斯蘭所收文本有悔改停止追究（附句稱真主寬恕）與不得因憐憫免刑的條文」。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「褻瀆聖靈者不得赦免」列為「宣稱後果」，但它是關於神赦免界限的陳述（clm.matthew.12.22-32.b），不是寬赦或不寬赦他人的後果，與同列的人間施罰立場混在一起。",
+   "suggestion_zh": "移到 internal_variation_zh 或 scope，標明是神的赦免限度。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項限制：上座部所收多為僧團處分程序與個案敘事，不能推為一般的寬恕教義；大乘、錫克各僅一筆（錫克為 SGPC 行為守則層次）、道教僅《功過格》；本概念下沒有某類主張（如伊斯蘭的神之寬赦、各傳統對受害者寬恕的教導可能歸在其他概念）不代表該傳統沒有。",
+   "suggestion_zh": "補入上述 cannot_claim。"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "concept": "life.saving_life",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分群與立場大致能對上主張。主要問題集中在「為救命說謊」衝突：喬答摩的引文與所代表的立場相反、摩奴的補贖要求遺漏、阿奎那最直接的禁止主張未引用、上座部的相反主張漏列；另「罪人性命」衝突類型標錯，且韓非段落中的角色理解錯誤。查核以主張紀錄和相關段落抽查為主，未逐筆核對全部 147 筆的原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.life.saving_life.lie-to-save].evidence[clm.gautama.13.01-11.f]",
+   "severity": "major",
+   "problem_zh": "所引引文「avacane 'nyathāvacane ca doṣiṇaḥ(doṣa-) syuḥ」意思是不作證或不如實作證有罪，和它被放在的 a 方（容許為救命作不實陳述）相反。救命例外出自 13.24–25（gautama.13.22-31）。該主張的 principle 與標題也只講如實作證，比較表與分群直接用它代表「可說謊」，讀者點進去會看到相反的話。",
+   "suggestion_zh": "證據改引 segment gautama.13.22-31 的「nānṛtavacane doṣo jīvanaṃ cet tadadhīnam」與「na tu pāpīyaso jīvanam」，並在各處註明例外記在該主張的 exceptions 欄。"
+  },
+  {
+   "where": "conflicts[conf.life.saving_life.lie-to-save]；comparison.positions[hinduism]；agreements（不實陳述）",
+   "severity": "major",
+   "problem_zh": "漏掉摩奴 8.105：作了救命不實證言的人仍須向薩拉斯瓦蒂獻供或獻火補贖，原文稱之為罪（enas），見 clm.manu.08.103-108.a。現在寫成摩奴只是容許，for_person_zh 的「盡義務、無罪，或較輕的過失」把摩奴歸為無過，與原文不符。8.104 用 vaktavyam（應說），「容許」也偏弱。",
+   "suggestion_zh": "加入 clm.manu.08.103-108.a，寫明摩奴是「應說不實語，不因此失天界，但仍須補贖」；同步修改 description_zh、for_person_zh、立場與共同點，並在 cannot_claim 加「不能說摩奴認為救命的不實證言完全沒有過失」。"
+  },
+  {
+   "where": "conflicts[conf.life.saving_life.lie-to-save]",
+   "severity": "major",
+   "problem_zh": "阿奎那一方只引「依所圖之善減輕」的 q110.a02.a，引文是「害人的意圖加重謊罪」，不能支持「救命的謊言仍是罪」。知識庫另有直接相反的 clm.aquinas-st.2-2.q110.a03.a（即使為了使他人脫離任何危險也不可說謊），以及 q110.a03.h（可以審慎保留、不透露真相），都沒有引用。resolution_zh 說另一選項「本概念主張未詳述」，因此不完整。",
+   "suggestion_zh": "b 方改以 q110.a03.a 為主要主張與引文，a02.a 作罪責輕重的補充；resolution_zh 引 a03.h。cluster 09 的 peripheral 註也一併參照。另外各方語境不同（喬答摩、摩奴限作證，利雅得、阿奎那為一般情形），type 宜在 conditions_zh 說清楚，或改列 interpretive。"
+  },
+  {
+   "where": "conflicts（缺漏：上座部 vs 救命不實語）；comparison.differences[norm：救命可否說謊]",
+   "severity": "major",
+   "problem_zh": "上座部有直接相反的主張未納入：clm.pli-att.snp1.7.p02.m（注釋書：為自己或他人的性命，在受問作證時說謊者，應知為賤民）；另有 clm.pli.sn17.13-20.a 把即使為性命也不妄語作為例子（該筆重點在利養名聲，只宜作旁證）。這兩筆掛在 speech.lying，不在本概念，但直接回答本衝突的問題。現在讀者會以為反對方只有阿奎那。",
+   "suggestion_zh": "在 lie-to-save 衝突與差異中加入上座部 snp1.7.p02.m，註明是注釋書、語境為作證；cannot_claim 加「不能說所收傳統普遍容許為救命說謊」。"
+  },
+  {
+   "where": "conflicts[conf.life.saving_life.condemned-offender]",
+   "severity": "major",
+   "problem_zh": "類型標 logical，但兩邊條件不同：一邊是彌蘭王問經類比中對救命者的評價（以斷肢代死刑），另一邊是《難一》對一件軍中斬人事的條件判斷，也沒有「一方要求、另一方禁止同一行為」。conditions_zh 又寫差別在「求情的旁人／處置案件的官員」，這是錯的：hanfeizi.36.13–14 中執斬的是韓獻子，「不可救」針對的是趕去營救的郤獻子，也是第三者。",
+   "suggestion_zh": "改為 contextual 或 interpretive（alternative 可保留 logical）；更正角色：雙方都是第三者出面救將死者。差別在於情境（譬喻中的王法死刑／軍中斬人的史事辯難）以及替代刑罰是否在考慮之列。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 寫「處置案件的官員」，但原文評的是前往營救的郤獻子。同段另說若非罪人則不可勸以徇（clm.hanfeizi.36.14.b），立場只寫「罪人不可救」，也沒說明這是《難》篇「或曰」的駁難。",
+   "suggestion_zh": "scope_zh 改為「出面營救受斬者的第三方官員（本例為郤獻子）」，並註明是對一則史事的條件式駁論。"
+  },
+  {
+   "where": "comparison.agreements[有能力時不應旁觀；統治者保護人民；不實陳述]",
+   "severity": "minor",
+   "problem_zh": "前兩項標 same_norm_different_reasons，但 clm.sefer-hamitzvot.neg297.a、clm.gautama.21.12-22.f、clm.gongguoge.guo1.10.a、clm.gautama.10.01-14.h、clm.manu.07.133-146.m 的主張都沒有記錄理由（justifications 為空），理由不同沒有依據。「不應旁觀」只列三個體系，但基督宗教（chrys-mt.h015.p16.b）與大乘（youposai.19.p10.t）也有相同要求。",
+   "suggestion_zh": "改為 same_norm（或 overlapping），或補上有理由記錄的主張；第一項加入基督宗教與大乘。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "阿奎那 q031.a02.c 只寫「急迫需要仍須救」，漏掉原文的但書「除非依正義秩序」，以及剝奪施惠限於能阻止其作惡的範圍。這個但書和「罪人是否應救」直接相關。",
+   "suggestion_zh": "補上兩項限制。"
+  },
+  {
+   "where": "comparison.positions[theravada]；clusters[clu.life.saving_life.13]",
+   "severity": "minor",
+   "problem_zh": "「律中要求抬病比丘到場但不得危及病情」（kd02.22.b、23.b）是布薩、羯磨的出席程序，不是救命規範；列為上座部在救人上的立場容易讓人誤解。「不得危及病情」也不在所引主張的 principle 中。",
+   "suggestion_zh": "從立場摘要移除，或註明僅為僧團程序的旁涉內容。"
+  },
+  {
+   "where": "clusters[clu.life.saving_life.06] clm.joshua.06.12-25.b；clusters[clu.life.saving_life.14] clm.pli.kp6.b",
+   "severity": "minor",
+   "problem_zh": "joshua.06.12-25.b 的主張內容是耶利哥全城歸為禁物（毀滅），放在「庇護、藏匿」群會讓規範內容混淆；kp6.b 是要求眾生守護供養的人類，並非以祈禱、祭儀救人脫離災厄。",
+   "suggestion_zh": "前者改引只講保全喇合一家的主張，若無則移出並在說明中交代；後者移到保護類的群，或自成一群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少與本次發現相關的限制：上座部注釋對為救命說謊的否定、摩奴的補贖要求；也缺少「敘事中的救人事例不代表該傳統在律法上要求」以外、對伊斯蘭「必須說謊」的來源限定（它是聖訓集中的注解文字，不是聖訓本文）。",
+   "suggestion_zh": "加入上述三項；positions[islam] 的說謊義務註明出自《利雅得聖訓》所收的注解。"
+  }
+ ]
+}

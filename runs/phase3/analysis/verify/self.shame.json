@@ -1,0 +1,67 @@
+{
+ "concept": "self.shame",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "分析大體忠於主張，立場與引文未發現嚴重誤述，措辭中性，沒有濫用 complementary。主要問題有兩處：clu.self.shame.12 把 12 筆與端莊無關的 SN37 女性五法清單併入「端莊與男女分際」群；beating-servant 衝突是靠假設建立的。另有數個輕微問題：shaming-others 衝突牽強、漏記一組財物多寡與貧富之恥的表面相反、第一項一致點漏列傳統、幾個群混入性質不同的規範、cannot_claim 不足。檢查範圍：全部群與衝突、比較紀錄，以及爭議主張的抽查，未逐筆核對全部 364 筆。",
+ "issues": [
+  {
+   "where": "clusters[clu.self.shame.12]",
+   "severity": "major",
+   "problem_zh": "群的要求是「女子或夫妻應有知羞、端莊、節制」，但 pli.sn37.5.a–13.a、15.a–17.a 共 12 筆（此群成員多數）只是把信、慚、愧、不瞋怒、智慧等五法（或其反面）列為女性趣向善趣或惡趣的品性組合，內容與端莊、男女分際無關。只因對象是女性就併入此群。群的 note_zh 為空，peripheral 成員也沒有說明。",
+   "suggestion_zh": "把 SN37 各筆移到 clu.self.shame.02（慚愧為善法與善趣條件），對象是女性一事用 variant 註記；本群只留知羞、端莊、節制的條目。differences[population] 引 pli.sn37.15.a 時寫明它是「專對女性的法數清單」，不要和男女分際混寫。"
+  },
+  {
+   "where": "conflicts[conf.self.shame.beating-servant]",
+   "severity": "major",
+   "problem_zh": "此衝突缺乏依據。pli.an10.211.p02.a 是離殺生、放下刀杖、有慚且悲憫眾生，沒有談主僕管教，也沒有談責打他人該不該羞恥；其中的 lajjī 是不殺生者的心態。說明本身以「若……涵蓋傷害性的責打」假設出對立。真正相反的是傷害與不傷害的規範，屬暴力或僕役概念，不是知恥。alternative_types 列 logical 也不成立，兩邊對象與條件不同。",
+   "suggestion_zh": "刪除此衝突，或改為 no_conflict 並說明增支部該句未談主僕與羞恥，拿掉 logical。sirach.42.01-14.j 的內容應在 christianity 立場中如實寫出。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "「不應以……為恥」只舉律法、信仰、認罪、公平交易。sirach.42.01-14 同一清單還包括不必以把惡僕打到出血為恥（j）、多加管教子女（i）。只列溫和項目會讓讀者低估這份清單的內容。另外，立場的條目多出自便西拉智訓（天主教、正教列為正典，新教多不列入），文中未提醒。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 補上「清單也包括責打惡僕等項」，並註明便西拉智訓的正典地位因教派而異。"
+  },
+  {
+   "where": "conflicts[conf.self.shame.shaming-others]",
+   "severity": "minor",
+   "problem_zh": "sirach.41.14-24.q 是「應以對朋友說羞辱的話為恥」，談的是自己在朋友間的言語；帖後 3:14 是團體為使人改正而停止往來。兩者對象、行為、目的都不同，看不出相反的要求，卻標為 contextual。標題「可否使人蒙羞」超出便西拉該筆的內容。",
+   "suggestion_zh": "改為 no_conflict 並把標題限定為「團體懲戒與朋友間的辱罵」，或刪除。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "漏記一組跨傳統的表面相反：sirach.42.01-14.g 說不要以所取得的財物多或少為恥；analects.08.13.e／f 說邦有道時貧賤、邦無道時富貴是恥。現有的 poverty 衝突只在儒家內部比較。",
+   "suggestion_zh": "加一筆 contextual 或 interpretive：便西拉的上下文是交易與分配中的取得，《論語》的判準是世道與自身是否有可行可守。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「知恥是約束惡行的正面品質」的傳統清單沒有基督宗教、斯多亞、法家，但所收主張（如 sirach.26.13-29.d、sirach.41.14-24、enchiridion.24.b、hanfeizi.27.04.b）都有肯定知恥的內容。讀者可能以為這些傳統不同意。kind 標 same_norm_different_reasons，但敘述沒有指出各自理由。",
+   "suggestion_zh": "補入這三個傳統與代表主張，並用一句話寫出理由的差別（信仰、善趣、羞惡之心、治理等），或改標 overlapping。"
+  },
+  {
+   "where": "clusters[clu.self.shame.10]",
+   "severity": "minor",
+   "problem_zh": "nawawi40.20.b、riyad.370.p05.b 是「不令人羞恥的事可以去做」，屬以羞恥心判斷行為可否（許可），不是「不可為正當的事感到羞恥」的禁令。併入後 norm_zh 與成員不符。",
+   "suggestion_zh": "移到 clu.self.shame.01 作 variant（和同一聖訓的 .a 讀法並列），或在 note_zh 註明此兩筆是許可讀法。"
+  },
+  {
+   "where": "clusters[clu.self.shame.07]",
+   "severity": "minor",
+   "problem_zh": "mencius.7A.20.c／e／f、zhongyong.33.e 講的是做到無可愧（不愧不怍之樂、慎獨），不是「應以何事為恥」；和荀子「恥不修不恥見汙」、《表記》所恥各事是不同的規範。",
+   "suggestion_zh": "另立「行事求無愧於天、人與獨處」一群，或在本群以 variant 加註差別。"
+  },
+  {
+   "where": "clusters[clu.self.shame.17]",
+   "severity": "minor",
+   "problem_zh": "pli-att.mn56.p09.a 是母親勸兒子供食沙門（以自家供養的無慚愧者作對比），不是用使人知恥作教導或懲戒；trent-cat.2.penance.p14.e 是告罪制度的社會益處，kd14.12.p01.a 是對無慚比丘羯磨的合法條件，重點也不在使人知愧。前兩筆標 peripheral，但沒有說明。",
+   "suggestion_zh": "mn56.p09.a 移到 clu.self.shame.14（無慚者受斥）或自成一群；其餘補 note_zh 說明與本群的關聯有限。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：(1) 上座部條目多數是固定法數清單與注釋定義，不能當成各自獨立的知恥教導（notes_zh 有提，cannot_claim 沒列）；(2) 基督宗教的主張多出自便西拉智訓，不能代表全部基督宗教，特別是新約或各教派的整體看法。",
+   "suggestion_zh": "在 cannot_claim 補上這兩項。"
+  }
+ ]
+}

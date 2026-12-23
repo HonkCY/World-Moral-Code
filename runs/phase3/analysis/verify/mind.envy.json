@@ -1,0 +1,103 @@
+{
+ "concept": "mind.envy",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分布（多數貶斥嫉妒、聖訓有兩種可羨慕情況、各傳統著眼點不同）與主張大致相符。需修正的主要問題：上座部衝突的一筆引文支撐不了論點；羨慕與不稱羨的衝突多半是造出來的（manu 一筆無關）；兩條 agreement 的證據不支持其敘述（荀子不談分裂、林前 13 的同喜對象是真實而非他人好事）；聖訓例外群的標籤加了原文沒有的「布施」；瑙威的嫉妒定義未標明說話者；猶太教立場漏掉一般性禁令。另有分群依對象而非規範、幾筆歸群錯置等次要問題。未發現明顯漏掉的衝突。本次核對以主張清單為主，只抽查部分主張的完整紀錄。",
+ "issues": [
+  {
+   "where": "conflicts[conf.mind.envy.theravada-degrees].evidence[side b]",
+   "severity": "major",
+   "problem_zh": "side b 的引文（Aggāsananti saṅghattherāsanaṃ…）只是上座、上水、上食的詞語注解，沒有「過失大小」的內容，撐不起本衝突所說的輕重區分。",
+   "suggestion_zh": "改引 clm.pli-att.mn5.p04.a 的另一段證據：「Tattha ahameva labheyyanti icchā nātimahāsāvajjā. Na añño bhikkhu labheyyāti pana atimahāsāvajjā.」"
+  },
+  {
+   "where": "conflicts[conf.mind.envy.admire-vs-not-count-happy]",
+   "severity": "major",
+   "problem_zh": "這組衝突多半是造出來的。clm.manu.10.121-131.i 只說首陀羅宜不存嫉妒地效法善行（sadvṛtta），沒有容許羨慕任何人的地位或財富，與《手冊》19 並無相反方向。《手冊》19.b 講的是不要因權勢名望認定某人幸福，riyad.180.d 講的是善用經文與財富的人可羨慕；description 與 conditions 中「依賴不由自己掌握之物時才相反」沒有主張依據。",
+   "suggestion_zh": "刪去 manu 主張與 hinduism；其餘兩筆改為 no_conflict（保留為檢查紀錄），或整筆刪除。"
+  },
+  {
+   "where": "comparison.agreements[嫉妒引起群體紛爭或分裂]",
+   "severity": "major",
+   "problem_zh": "儒家的證據 clm.xunzi.27.048.a 說的是士有妒友則賢友不親、君有妒臣則賢人不至，沒有說紛爭或分裂。另外，這一條是關於後果或因果的陳述，不是規範，kind 標 same_norm_different_reasons 不合。",
+   "suggestion_zh": "儒家改用確實談結黨、蔽君的 clm.xunzi.25.03.g，並如實寫成「爭寵、結黨」；或把儒家移出。kind 改 overlapping。"
+  },
+  {
+   "where": "comparison.agreements[不嫉妒之外，可為他人的好事歡喜]；clusters[clu.mind.envy.07]",
+   "severity": "major",
+   "problem_zh": "基督宗教的證據 clm.1-corinthians.13.04-07.a 是「不因不義而歡喜，卻與真實同喜」，對象是真實（或真理），不是他人的好事或所得。用它支持「為他人的好事歡喜」是誤述。",
+   "suggestion_zh": "從這條 agreement 移除 christianity，並把該主張移出 clu.07（留在 clu.02）。另註明《手冊》25 有「若是好事」的條件，《優婆塞戒經》針對的是他人的善業、得利與勝己。"
+  },
+  {
+   "where": "clusters[clu.mind.envy.14].label_zh",
+   "severity": "major",
+   "problem_zh": "標籤寫「以財布施者」。clm.riyad.180.d 的原文只說日夜支出（ينفقه），其 known_issues 明言支出用途未說，不可限定為救濟或宗教捐獻。「布施」是主張沒有的內容。",
+   "suggestion_zh": "改為「可羨慕的例外：日夜持守經文者與日夜支出所賜財富者」。"
+  },
+  {
+   "where": "comparison.positions[islam]；conflicts[conf.mind.envy.islam-hasad-two-cases]",
+   "severity": "major",
+   "problem_zh": "「嫉妒是希望恩惠消失」（riyad.270.c）是編者瑙威在章首的界定，不是經文或聖訓的話（該主張 known_issues 明載）。positions 與衝突的 resolution 把它當作傳統或聖訓本身的定義，並據此化解 ḥasad 兩種用法，沒有標明說話者。",
+   "suggestion_zh": "兩處都寫明「瑙威（al-Nawawī）的界定」，resolution 說明化解依據的是後世編者的讀法。cannot_claim 補上「不能說此定義出自先知」。"
+  },
+  {
+   "where": "comparison.positions[judaism].position_zh",
+   "severity": "major",
+   "problem_zh": "立場只寫「不嫉妒惡人或強暴者；嫉妒損害人自身」，漏了一般性的要求：clm.mt-deot.2.07.d 明說人不要做好嫉妒的人，clm.mt-deot.3.01.d 稱嫉妒為惡道。讀者會以為猶太教材料只禁止嫉妒惡人。該兩筆中 3.01.d 也未列入 claims。",
+   "suggestion_zh": "改為「不要做好嫉妒的人（嫉妒是惡道），也不要嫉妒惡人、強暴者；嫉妒損害人自身」，claims 加入 clm.mt-deot.3.01.d。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "an3.10.a／b 的地獄與生天是破戒、嫉妒、慳吝三者（或其反面）合起來的後果；an3.129.a 也是慳、嫉、欲三者俱備。寫成嫉妒單獨導致惡趣、不嫉妒即生天，超出主張。部分後果只對比丘或婦女而說。",
+   "suggestion_zh": "寫明「與破戒、慳吝等並具時」；少勢力與大勢力（mn135）才是單就嫉妒而說。"
+  },
+  {
+   "where": "clusters[clu.mind.envy.12]",
+   "severity": "minor",
+   "problem_zh": "這一群依對象（女性、家庭）而不是依規範內容分，混合了不以嫉妒言語惱丈夫、丈夫不猜忌妻子、老年男子對少妻的嫉妒、比丘尼在俗家生嫉妒，以及對女性性情的描述（an4.80 的 known_issues 明言不是禁令）。norm_zh「受勸阻；部分文本以嫉妒描述女性」也不是一條規範。",
+   "suggestion_zh": "拆成「配偶與同夫之妻之間的嫉妒（含性嫉妒）」與「描述性陳述（非規範）」，其餘歸回 clu.01 或 clu.02。"
+  },
+  {
+   "where": "clusters[clu.mind.envy.10]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.mn10.p03.a 是長老不嫉妒、接受有理由的見解（方向是長者對後學），clm.vidura.33.016-029.u 是智者不怨嫉有益之事，clm.pli.snp2.9.a 只說敬重長者、未提嫉妒。三者都不是「不嫉妒尊長、在上者」。",
+   "suggestion_zh": "前兩筆移到 clu.02；snp2.9.a 若保留，註明其文字不含嫉妒。"
+  },
+  {
+   "where": "clusters[clu.mind.envy.02], [clu.mind.envy.04]",
+   "severity": "minor",
+   "problem_zh": "mt-deot.2.07.e（貪欲）、2.07.f（追逐榮譽）的要求內容不是嫉妒，clm.pli.mn3.p02.o 是「慳是惡」，卻標為 core。",
+   "suggestion_zh": "改為 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[不應因他人得到利益或尊榮而不悅]",
+   "severity": "minor",
+   "problem_zh": "kind 寫 same_norm_different_reasons，但道教主張的理由欄本身寫「未述理由」，無法主張理由不同。所引 yinzhiwen.09.b 是不妒他人技能，不是利益或尊榮。也沒有提到聖訓的兩種可羨慕例外。",
+   "suggestion_zh": "kind 改 same_norm；道教改引 clm.ganying.18.a／b；statement 註明伊斯蘭另有例外。"
+  },
+  {
+   "where": "conflicts[conf.mind.envy.islam-hasad-two-cases].type",
+   "severity": "minor",
+   "problem_zh": "這是同一阿拉伯語原文中 ḥasad 一詞兩種用法，不是譯文或切分造成的假衝突（translation_granularity）。",
+   "suggestion_zh": "改 interpretive，alternative_types 保留 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.mind.envy.respond-to-envious]",
+   "severity": "minor",
+   "problem_zh": "《大學》是為政者處置妨害賢能之臣，古蘭 2:109 是信士群體暫時寬恕想使其背教的有經者；兩者對象、行動者都不同，方向相反不構成衝突。標 contextual 且 settled 偏強。",
+   "suggestion_zh": "改 no_conflict。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少一項重要差異：「嫉妒／羨慕」的對象並不相同（他人的所得恩惠、作惡者的順遂、賢能者、配偶的性嫉妒、僧團中獨佔利養的欲求）。這正是能否跨傳統比較的前提，目前只在 notes_zh 與 cannot_claim 零星提到。",
+   "suggestion_zh": "增列 aspect=scope 的一條並附各類主張 id。「不羨作惡者」在基督宗教所收的 sirach.09.01-13.k 也有，不宜只歸希伯來智慧文學而不註明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少兩項限制：不能把「不嫉妒」等同於「隨喜」（多數主張只禁止或貶斥嫉妒）；不能把上座部中三惡並列條件下的後果說成嫉妒單獨的後果。",
+   "suggestion_zh": "補上這兩條。"
+  }
+ ]
+}

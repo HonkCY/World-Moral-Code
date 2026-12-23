@@ -1,0 +1,97 @@
+{
+  "concept": "health.medical_care",
+  "checker_model": "claude-sonnet-5-6",
+  "summary_zh": "198 筆主張都有分群，各傳統大意多與主張相符。主要問題：(1) 伊斯蘭部分稱語料未收其他相關教導，實際上其他概念下有療禱、忍病、探病主張；(2) 兩組衝突在對象不同時仍標 logical，療禱／咒語的衝突有遺漏；(3) 耆那內部衝突有經典歸類錯誤並漏掉雨安居限定；(4) 三個群混入不同或相反的規範；(5) 第一條共識掩蓋照護對象的差別。本次未逐字核對所有引文。",
+  "issues": [
+    {
+      "where": "comparison.positions[islam] / cannot_claim / summary_zh",
+      "severity": "major",
+      "problem_zh": "伊斯蘭立場寫成只有發燒降溫、松露水兩個療方，cannot_claim 並稱「語料未收其他相關教導」，與知識庫不符。其他概念下另有：clm.riyad.145.a（以塵土與唾液為傷病者療禱）、clm.riyad.145.g（為病人誦念 ruqya）、clm.riyad.145.c/f（為病人祈求治癒）、clm.riyad.003.p03.f（病者可選擇忍耐或請求祈禱康復）、clm.riyad.007.p01.c（涉及祛病誦咒的勸阻）、clm.riyad.144.a（應探望病人）。這些主張未標 health.medical_care，但語料確實有收。",
+      "suggestion_zh": "改寫為「本概念下僅兩筆；療禱、忍病與探病的主張列在其他概念，本比較未納入」；或補標概念後納入立場、分群與衝突。positions[islam].reasons_zh、internal_variation_zh 一併修改。"
+    },
+    {
+      "where": "conflicts（遺漏：療禱／咒語治病）",
+      "severity": "major",
+      "problem_zh": "charm-healing 只比猶太與道教。漏掉：(1)《優婆塞戒經》clm.youposai.19.p10.a 明列以醫方、呪術為人治病；(2) 聖訓 clm.riyad.145.a/g 的療禱，以及 clm.riyad.007.p01.c 對求人誦咒的勸阻（伊斯蘭內部張力）；(3) 巴利禁以此類術為生計（clm.pli.dn2.p10.b）與《彌蘭王問經》肯定護誦（clm.pli.mil5.2.4.p01.a）的層次差異。後者只寫在 description_zh，沒有列入 claims、systems、evidence。",
+      "suggestion_zh": "擴充 charm-healing 的 claims、systems、evidence，或另立衝突；注意區分向神祈禱、誦經護持與念咒，是否同類屬讀法問題。"
+    },
+    {
+      "where": "conflicts[conf.health.medical_care.charm-healing]",
+      "severity": "major",
+      "problem_zh": "類型標為 logical，但兩方約束不同信眾（猶太信徒與功過格奉行者），conditions_zh 也說「符法」與所禁咒術是否同類取決於讀法。條件與對象不同，不符 logical 的定義。",
+      "suggestion_zh": "改為 interpretive（alternative_types 可列 contextual）。"
+    },
+    {
+      "where": "conflicts[conf.health.medical_care.jain-theravada-sick-monastic]",
+      "severity": "major",
+      "problem_zh": "類型標為 logical，但對象是兩個不同僧團的出家者，conditions_zh 自己也說各只約束自己的僧團。另外 clm.pli.an5.123.c 是描述「易照護病人」的條件，clm.pli.mn2.p02.f 是受用藥物時應省察，兩者都不是「必須服藥」的要求，稱「要求方向相反」過強。",
+      "suggestion_zh": "改為 contextual；description_zh 寫成「巴利經肯定並容許病比丘服藥」，不寫成要求。"
+    },
+    {
+      "where": "conflicts[conf.health.medical_care.jain-intra-treatment]",
+      "severity": "major",
+      "problem_zh": "description_zh 寫「《阿含》類的阿耆蘭伽」，是錯誤歸類：阿耆蘭伽（Ācārāṅga）是耆那教經典，《阿含》一詞在中文會讀成佛教阿含經。另外 clm.kalpa-samacari.18.a 的適用條件是雨季安居（Paggusan）期間，conditions_zh 寫成「同為耆那出家男眾生病時」，漏掉此限定；阿耆蘭伽 1.8.4 是對大雄行誼的描述。",
+      "suggestion_zh": "改寫為「《阿耆蘭伽經》與《優多羅陀耶那經》」；conditions_zh 補上雨安居限定與典範敘述／規則的差別。jainism 立場的 internal_variation_zh 同步註明。"
+    },
+    {
+      "where": "clusters[clu.health.medical_care.16]",
+      "severity": "major",
+      "problem_zh": "群的規範是「不以念咒求治傷病」（negative），卻收入立場相反的 clm.pli.mil5.2.4.p01.a（護誦與藥療並非無用）。note 雖說明相反，peripheral 仍表示部分相符，會讓讀者以為南傳支持此規範。以呪術治病的 clm.youposai.19.p10.a 也沒有對應的群。",
+      "suggestion_zh": "移出 mil5.2.4，另立「護誦、呪術可用於治病」群（可含 youposai.19.p10.a）。"
+    },
+    {
+      "where": "clusters[clu.health.medical_care.19]",
+      "severity": "major",
+      "problem_zh": "把三種不同規範併成一群：藥器材質限制（金銀灌鼻器、煙管）、身體部位的治療禁制、病癒後藥物處置。群規範寫「病癒後不得儲藥或續用」，卻收入結論相反的 clm.pli-vism.01.08.p02.f（病癒後仍可用）。",
+      "suggestion_zh": "拆成器具限制、部位禁治、病癒後處置三群；p02.f 另列為開許，或在群規範中寫明兩說。"
+    },
+    {
+      "where": "clusters[clu.health.medical_care.10]",
+      "severity": "major",
+      "problem_zh": "傷人者負擔醫療費、不得任意截肢、惡心出佛身血、以藥致死是不同的規範，合成一群後，norm_zh 只能並列；出佛身血屬傷害佛陀的重罪，與醫療照護關係很遠。",
+      "suggestion_zh": "至少拆成「傷人者負擔治療」與「以醫療或藥物致傷亡的禁制與責任」；出佛身血另立並註明只屬旁涉。"
+    },
+    {
+      "where": "comparison.agreements[0]",
+      "severity": "major",
+      "problem_zh": "把對象不同的規範合為一條「照護病人或救治病人」：孝親嘗藥與探視（父母）、僧團看顧病比丘、不分對象的救治施藥。南傳同時禁比丘行醫醫治他人（clm.pli.snp4.14.aa、clm.pli.dn2.p10.b），這條一致性掩蓋了「照顧誰」的差別。",
+      "suggestion_zh": "拆成「照料所屬關係中的病者」與「對一般求治者施治」兩條，或在 statement_zh 寫明各自的對象。"
+    },
+    {
+      "where": "comparison.cannot_claim",
+      "severity": "minor",
+      "problem_zh": "缺一項重要提醒：探病、看護病人的主張多標在 generosity.care_sick（伊斯蘭有十餘筆，基督宗教、印度教也有），本比較的 systems 與立場未涵蓋；question_zh 卻問「誰該照顧病人」。",
+      "suggestion_zh": "加上「不能因本概念未列，就說某傳統沒有要求照護或探望病人」，並指向 generosity.care_sick。"
+    },
+    {
+      "where": "comparison.agreements[1]",
+      "severity": "minor",
+      "problem_zh": "clm.uttaradhyayana.15.u 是真比丘不從事一切醫療事務，不限於以此為業或維生；南傳 dn2 禁的是邪命。statement_zh 寫成兩者同為「不以行醫為業」，縮小了耆那文本的範圍。",
+      "suggestion_zh": "寫明重疊處是出家者不行醫，耆那不分是否營利，南傳 dn2 重在生計（snp4.14 另有一般性的不行醫治）。"
+    },
+    {
+      "where": "comparison.agreements[2]",
+      "severity": "minor",
+      "problem_zh": "標為 same_norm，但出埃及記要賠誤工並使傷者痊癒，摩奴法典 clm.manu.08.285-294.c 可付治療費「或」付全額罰金，內容不完全相同。",
+      "suggestion_zh": "改為 overlapping，或在 statement_zh 註明差異。"
+    },
+    {
+      "where": "comparison.positions[jainism]",
+      "severity": "minor",
+      "problem_zh": "「對他人施治不喜不阻」容易讀成出家者對他人施治；acaranga.2.13/2.14 講的是他人對出家者（或相互之間）施作。reasons_zh 的「身體不潔」出自不修飾清潔身體的段落（acaranga.1.08.04.b），不是不求醫的理由。",
+      "suggestion_zh": "改為「他人為出家者治療時，不歡喜也不制止」；理由分開敘述。"
+    },
+    {
+      "where": "clusters[clu.health.medical_care.01 / .08]",
+      "severity": "minor",
+      "problem_zh": "01 群收入政治譬喻 clm.hanfeizi.47.06.e；08「用藥與擇醫須謹慎」收入君王飲食防毒的 clm.manu.07.217-226.b，兩者都不是該群的規範。",
+      "suggestion_zh": "在 note_zh 註明僅為旁涉，或另立單獨群。"
+    },
+    {
+      "where": "conflicts[conf.health.medical_care.bloodletting-age]",
+      "severity": "minor",
+      "problem_zh": "一方是對病比丘放血的開許，一方是對五十歲以上者的養生勸阻，對象、性質都不同，resolution_zh 也說並非互斥；標為 contextual 衝突等於列出不存在的衝突。",
+      "suggestion_zh": "改為 no_conflict 或刪除。"
+    }
+  ]
+}

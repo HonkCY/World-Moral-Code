@@ -1,0 +1,115 @@
+{
+  "concept": "governance.benevolent_rule",
+  "checker_model": "claude-sonnet-5-6",
+  "summary_zh": "整體措辭中性，立場概述大致能對上主張。主要問題有八項：「救助貧乏」的共同點用了伸冤與供養婆羅門的主張；群 19、17、15 混入方向或內容不同的主張；群 01 註記稱墨家有父母比喻而無依據；伊斯蘭立場把祈願寫成宣稱後果；開倉賑貧的衝突在條件不同時標為 logical；漏列道家（河上公）與儒家在教化上的分歧。另有次要問題。檢查方式是讀分析全文與本概念 524 筆主張的摘要，並抽查部分主張的完整紀錄與原文，沒有逐筆核對全部引文。",
+  "issues": [
+    {
+      "where": "comparison.agreements[1]（對貧乏、無依者應給予供養或救助）",
+      "severity": "major",
+      "problem_zh": "猶太教的依據 clm.jeremiah.22.11-19.b 說的是施行公義、為貧窮困乏者伸冤，屬審斷，沒有給予供養或物資。印度教所引 clm.gautama.10.01-14.j 只限通曉聖典與無力營生的婆羅門，不是一般貧者（一般性的依據是 apastamba.2.25.01-15.g）。此條把不同規範併成同一規範。",
+      "suggestion_zh": "移除 jeremiah.22 與猶太教（或另立「保護、伸冤貧弱」一條）。gautama.10.01-14.j 移除，或註明僅限婆羅門。kind 改為 overlapping。可考慮補墨家 clm.mozi.37.02.d。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.19]",
+      "severity": "major",
+      "problem_zh": "群名把「施惠不望報、不彰顯」和「恩出於君」放在一起，兩者方向不同：河上公注要施惠者不求回報、不使下知；clm.hanfeizi.09.02.e 要恩惠明確歸於君主、不讓臣下據有。另外 clm.mencius.2B.04.a（邑宰不可坐視民死）與施惠方式無關。",
+      "suggestion_zh": "hanfeizi.09.02.e 移出另立「恩賞之權歸君」（或併入備荒群並註明）。mencius.2B.04.a 移至群 11。群 19 只留河上公注的不望報、不彰顯。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.17]",
+      "severity": "major",
+      "problem_zh": "群為否定極性「反對以施惠賞無功治國」，卻收 clm.hanfeizi.09.02.e。該主張是 require，肯定開倉利民之惠，只要求出於君。歸在此群會把它讀成反對施惠，也和衝突 legalist-granary 把它列在濟貧一側相反。",
+      "suggestion_zh": "從群 17 移除 hanfeizi.09.02.e。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.15]",
+      "severity": "major",
+      "problem_zh": "clm.quran.018.r11.a 是敘事中准許雙角者「懲罰或善待」；r11.c 是對信而行善者的善待宣告，與上句懲罰行不義者相對。兩者都沒有要求省刑寬政或不陷民於罪。r11.a 的 known_issues 也註明這是特定授權。",
+      "suggestion_zh": "兩筆移出群 15，另立敘事性群組（依行為賞罰）或併入秉公審斷並標 peripheral。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.01].note_zh",
+      "severity": "major",
+      "problem_zh": "註記稱「墨家」有類似父母比喻。群內墨家主張（mozi.01.06.c、13.09.a、21.01.a）以及本概念其他墨家主張都沒有把治理者比作父母，屬語料以外的敘述。",
+      "suggestion_zh": "從註記刪去「墨家」，可改列上座部注（pli-att.mn140.p01.a）與以賽亞書（isaiah.22.15-25.b）。"
+    },
+    {
+      "where": "comparison.positions[islam].consequences_zh",
+      "severity": "major",
+      "problem_zh": "寫「以溫和待人者蒙溫和對待」為宣稱後果。clm.riyad.078.i 是祈願，紀錄的 claimed_consequences 為空，known_issues 明言不是對必然賞罰的斷言。",
+      "suggestion_zh": "consequences_zh 留空，或寫「另有祈願：溫和待民者蒙溫和對待（非斷言的後果）」。"
+    },
+    {
+      "where": "conflicts[conf.governance.benevolent_rule.relief-reward]",
+      "severity": "major",
+      "problem_zh": "標為 logical，但 conditions_zh 自己指出條件不同：儒家注一側限凶年散發，韓非子批評的是賞賜無功的發倉賜貧。條件不同時不宜標 logical。conditions_zh 也沒交代上座部 dn26 是不限凶年的給財。另外 37.04 是《難二》對管仲建議齊桓公遺冠後發倉的駁難，脈絡未寫出。",
+      "suggestion_zh": "主類型改 contextual 或 interpretive。若要保留 logical，限縮為上座部 dn26.p02.c 對韓非子 37.04.b，並寫明兩邊對象與條件。補上《難二》的脈絡。"
+    },
+    {
+      "where": "conflicts（漏列：是否以政教施於民）",
+      "severity": "major",
+      "problem_zh": "clm.daodejing.38.p（河上公：上德之君不以德教民；施教令政事屬下德）與 clm.analects.13.09.a、clm.mencius.3A.03.p02.a（富而後教、設庠序明人倫）方向相反。現有衝突只處理愛民之名，未處理教化；differences[assumptions] 也沒有引 38.p。",
+      "suggestion_zh": "增列 interpretive 衝突（daojia 對 confucianism），註明河上公所指是否為有意立名的教令，雙方道德教化的含義是否相同。"
+    },
+    {
+      "where": "comparison.agreements[3]（父母比喻）",
+      "severity": "minor",
+      "problem_zh": "systems 漏了同概念中使用父母比喻的上座部注（pli-att.mn140.p01.a「處在世人父母的地位」）與猶太教（isaiah.22.15-25.b）。",
+      "suggestion_zh": "補入兩個傳統與主張。"
+    },
+    {
+      "where": "comparison.differences[reasons]",
+      "severity": "minor",
+      "problem_zh": "句首是「保護與徵稅的關係」，但所引 mencius.7B.14.a 是民貴君輕，jeremiah.22.11-19.b 是伸冤審斷，都沒有談稅。",
+      "suggestion_zh": "儒家改引 analects.12.09.a 或 mencius.3A.03.p01.d 等；猶太教只留 nehemiah.05.09-19.d，或把面向改為「善待人民的根據」。"
+    },
+    {
+      "where": "comparison.differences[form]",
+      "severity": "minor",
+      "problem_zh": "只舉儒家給出具體制度，稱猶太教多為原則勸誡。語料中印度法論有定率（gautama.10.15-28.g–j、manu.10.109-120.m），猶太教有分地與繼承規定（ezekiel.45.01-08.c、46.16-24.b），創世記有五分之一積糧建議（genesis.41.25-36.a）。",
+      "suggestion_zh": "補入印度教的稅率，並註明猶太教亦有少量制度性條目。"
+    },
+    {
+      "where": "conflicts[conf.governance.benevolent_rule.handout-vs-institution]",
+      "severity": "minor",
+      "problem_zh": "resolution 說不構成直接衝突，主類型卻標 intra_tradition，no_conflict 放在 alternative_types。",
+      "suggestion_zh": "主類型改 no_conflict。"
+    },
+    {
+      "where": "conflicts[conf.governance.benevolent_rule.impartial-vs-graded]",
+      "severity": "minor",
+      "problem_zh": "mozi.35.04.c 的「與其百姓兼相愛」是敘述湯、文王與自己百姓互愛；b 側朱注講親親、仁民、愛物的次序。兩段引文本身沒有顯示「愛的次序理由不相容」。",
+      "suggestion_zh": "改引墨家明言反對差等的主張（若語料有），否則把 resolution 改為「所引兩段著眼不同，是否相斥未定」。"
+    },
+    {
+      "where": "conflicts[conf.governance.benevolent_rule.legalist-granary]",
+      "severity": "minor",
+      "problem_zh": "漏了同段的 clm.hanfeizi.37.04.a（若發倉賑貧合義，就不應等到失冠後才做）。它顯示 37.04 是兩面駁難。語料另有 clm.hanfeizi.50.03.a（反對徵富施貧，未掛本概念）與此題直接相關。",
+      "suggestion_zh": "claims 與 description 補 37.04.a；50.03.a 列為相關主張或建議補掛本概念。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.12]",
+      "severity": "minor",
+      "problem_zh": "apastamba.2.26.13-24.f 是防護涉事婦女免於性交，不是扶助供養；liji.06.018.f（省察監獄）、06.133.a（令民入室）、pli.dn26.p04.f（貧窮引起惡行的因果敘述）與群名只有部分關係，有些未標 peripheral。",
+      "suggestion_zh": "apastamba…f 移至保護群 22（它已在該群），其餘改標 peripheral。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.16]",
+      "severity": "minor",
+      "problem_zh": "hanfeizi.20.21.b（治民務本而禁奢）沒有明法嚴刑的內容。",
+      "suggestion_zh": "移出群 16，保留於節儉群 26。"
+    },
+    {
+      "where": "clusters[clu.governance.benevolent_rule.21]",
+      "severity": "minor",
+      "problem_zh": "總括群收入 xunzi.19.19.a（臣民為君服喪三年，方向是民對君）、xiaojing.18.b（居喪三日而食）、mencius.7B.04.a（善陳善戰是大罪），與「行仁政」關係很弱。",
+      "suggestion_zh": "移出或標 peripheral 並加註。"
+    },
+    {
+      "where": "comparison.cannot_claim",
+      "severity": "minor",
+      "problem_zh": "缺少幾項必要限制：敘事、頌詞、祈願（馬加比、雙角者、約瑟、riyad.078.i）不能當作各傳統的普遍命令；莊子與郭象的批評不能讀成道家反對人民受益；儒家筆數含大量朱熹等注釋與制度記述，不等於經文要求；印度法論的保護與稅率限於國王、剎帝利身分。",
+      "suggestion_zh": "補上述四項。"
+    }
+  ]
+}

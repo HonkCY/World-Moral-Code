@@ -1,0 +1,109 @@
+{
+ "concept": "social.harmony",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場摘要大致忠於主張，未見嚴重杜撰。主要問題：多個分群說明殘留內部列號；耆那教立場漏掉主張中記載的理由與後果；「逐出惡行者」的跨傳統呈現不完整（基督教語料另有除去惡人的主張）；漏掉《近思錄》不棄絕乖異者與逐出惡行者的張力，以及羅馬書 14 對意見差異的接納。另有少數衝突類型、一致項標記與分群混雜的小問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.social.harmony.03,08,09,10,15].note_zh",
+   "severity": "major",
+   "problem_zh": "群的說明文字殘留內部列號，讀者無法理解：03「294 是提起諍事前的審察條件」、08「5 為信徒彼此和睦；4、160 的經句…」、09「91（御注讀為和順從眾）」、10「113、114 是道家…」、15「12 為節制、161 為觀看正直人的結局」。",
+   "suggestion_zh": "改用主張 id 或內容描述，例如 03 寫「clm.pli.vin.kd19.04.a 是提起諍事前的審察條件」，其餘比照。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "major",
+   "problem_zh": "clm.kalpa-samacari.24.a 記有宣稱後果（平息者在自制上有所成就，未平息者不成就）與理由（和平是出家生活的本質，屬譯文層的詮釋讀法），但 consequences_zh 留空，reasons_zh 只寫「以平息自身與和解為旨」。這等於表示耆那教文本沒有宣稱後果。",
+   "suggestion_zh": "reasons_zh 寫「依所收英譯，和平是出家生活的本質」；consequences_zh 寫「平息者得以成就，未平息者不成就」。並註明依據為英譯。"
+  },
+  {
+   "where": "comparison.differences[exceptions] / conflicts[conf.social.harmony.peace-with-all-vs-expulsion].resolution_zh",
+   "severity": "major",
+   "problem_zh": "只把「逐出惡行者」呈現為上座部特色，基督教一側只有「若有可能」的限定。語料其實收有 clm.1-corinthians.05.09-13.b「從共同體中除去惡人」與 clm.1-corinthians.05.09-13.a「勿與作惡的弟兄交往同食」，只是未標 social.harmony。「本概念下未收」字面正確，但讀者容易以為基督教語料沒有類似處置。",
+   "suggestion_zh": "在 resolution_zh 與 differences 註明：基督教語料另有除去惡人的主張（clm.1-corinthians.05.09-13.b，標在其他概念下，經文本身未以和合為理由）；cannot_claim 加「不能說只有上座部容許為共同體而除去成員」。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉比 hebrews／an8.10 更直接的張力：clm.jinsilu.10.015.a 主張乖異者眾多時不應棄絕、應含弘化之使其和合，理由是棄絕有失含弘、招致凶咎；clm.pli.an8.10.a 要求和合地逐出敗壞者。兩者都處理「對共同體內外的惡人是否排除以求和」。另 clm.xunzi.06.03.n（盡道而仍不服者可施刑）與 jinsilu.10.015.a 在儒家內部也值得記錄。",
+   "suggestion_zh": "新增一筆 contextual（對象：儒家就君子治世、上座部就比丘僧團）的衝突紀錄，並考慮一筆儒家 intra_tradition 或在 internal_variation_zh 說明。"
+  },
+  {
+   "where": "comparison.differences[norm] / conflicts[conf.social.harmony.difference-vs-same-view] / positions[christianity]",
+   "severity": "major",
+   "problem_zh": "「和睦是否要求見解一致」只以哥林多前書 1:10 代表基督教，漏掉同語料的 clm.romans.14.01-04.a（接納信心軟弱者，不為爭辯意見），這是容許意見差異而仍接納的正面材料。internal_variation_zh 只寫內外兩個範圍，未提此點。",
+   "suggestion_zh": "在 internal_variation_zh 與差異、衝突紀錄中加入 romans.14.01-04.a，說明基督教語料一面要求同心同意，一面要求接納意見不同的軟弱者（兩者所涉事項不同）。"
+  },
+  {
+   "where": "conflicts[conf.social.harmony.rites-vs-spontaneous-harmony]",
+   "severity": "minor",
+   "problem_zh": "衝突近於構造出來的：河上公注描述的是大道之世德名不顯，並非主張不以禮或任何方法修睦；clm.daodejing.18.h 的 known_issues 明言不是貶抑孝慈忠臣。問題句「和睦需要靠禮與德名來維持嗎」把河上公沒有回答的問題加給它。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 可留 interpretive），問題改為「兩者談的是否同一件事」。"
+  },
+  {
+   "where": "conflicts[conf.social.harmony.peace-with-all-vs-expulsion].type/status",
+   "severity": "minor",
+   "problem_zh": "描述本身已說明對象與行為不同、是兩個問題，卻標為 contextual 且 settled；這比較是檢查後不構成衝突。",
+   "suggestion_zh": "改 no_conflict，或保留 contextual 但 status 改 provisional。"
+  },
+  {
+   "where": "comparison.agreements[團結使共同體不易受外力侵害].kind",
+   "severity": "minor",
+   "problem_zh": "此條陳述的是雙方相同的理由或後果（和合則難被乘隙），卻標 same_norm_different_reasons，與內容相反；兩邊的規範對象（治民用兵、部族止爭）反而不同。",
+   "suggestion_zh": "改為 overlapping。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "漏了家庭和睦（clm.sirach.25.01-15.a、.c）與 4 馬加比的手足和睦，但 agreements「家庭親屬之間應和睦」把基督教列入；特倫多要理要求對仇敵友善和睦（clm.trent-cat.3.05.p01.e）這一最寬的範圍也未寫。「教理與講道中與蒙悅納、蒙應允相連」不準確：蒙悅納出自經文 clm.romans.14.13-26.e。",
+   "suggestion_zh": "position_zh／scope_zh 補上家庭與仇敵兩個範圍；consequences_zh 改「經文與講道中與蒙悅納（羅 14）、祈求蒙應允（金口若望）相連」。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "代表主張多為注文（13.02.h、25.01 相關為郭象或敘事人物語，15.k、18.g、18.h 為河上公），position_zh 只對《老子》一處標明注文，「順天以應人」等容易被讀成《莊子》正文。clm.zhuangzi.25.01.e 原為王果對彭陽的話。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 註明哪些出自郭象、河上公注。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "clm.mozi.39.09.d 是《非儒下》敘事中晏子的答語（主張的 known_issues 已註明作者未以自己口吻申述），position 直接當作墨家立場。",
+   "suggestion_zh": "加註「含《非儒下》所引晏子語」。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「和合者生福」之外，語料中更具體的是「使分裂僧團恢復和合者生崇高福德」（clm.pli.an10.40.a、clm.pli.vin.kd17.05.p02.b），claims 未列。position_zh「以離離間語促成和合」語句不通順。",
+   "suggestion_zh": "補上復和生福與對應主張；改為「也以捨離離間語來促成和合」。"
+  },
+  {
+   "where": "comparison.agreements[爭端應避免或及早止息].systems",
+   "severity": "minor",
+   "problem_zh": "漏掉基督教（clm.romans.13.11-14.d 不可爭競）與耆那教（clm.kalpa-samacari.24.a 爭執後和解），易讓人以為兩者無此要求。",
+   "suggestion_zh": "將兩者及主張加入。"
+  },
+  {
+   "where": "clusters[clu.social.harmony.08] 與 [01]",
+   "severity": "minor",
+   "problem_zh": "「信徒彼此和睦」分置兩群：clm.mark.09.42-50.c 在 01，clm.1-thessalonians.05.12-22.b、clm.2-corinthians.13.11-14.g 在 08「與人和睦（含對所有人）」。08 混合了對內和睦、對所有人、對仇敵以及 avot.1.18 的世界原理。",
+   "suggestion_zh": "對內和睦移入 01；08 限於對外或一般性的追求和平，avot.1.18.a 移到 15。"
+  },
+  {
+   "where": "clusters[clu.social.harmony.09]",
+   "severity": "minor",
+   "problem_zh": "「不爭、止息爭端」混入不同規範：clm.xunzi.06.03.n 是對不服者施刑（方向不同）、clm.pli-att.mn140.p01.b 是住處不宜收回、clm.vidura.36.047-055.e 講分裂的後果。",
+   "suggestion_zh": "xunzi.06.03.n 改為 peripheral 並加 note，或另立群；vidura.36.047-055.e 移入不分裂或親族和睦群。"
+  },
+  {
+   "where": "clusters[clu.social.harmony.14]",
+   "severity": "minor",
+   "problem_zh": "群規範為「不苟同、不放棄原則」，卻收入方向相反的 clm.xiaojing.10.g（和順從眾），且 clm.zhuangzi.24.13.e（親疏不過）、clm.analects.13.28.c（對朋友與兄弟態度有別）與「和而不同」關係很弱。",
+   "suggestion_zh": "移出 xiaojing.10.g（衝突紀錄已供對照）；另兩筆移出或標 peripheral。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：(1) 東亞大乘部分主要是《四分》戒本（漢譯部派律），不能代表大乘整體的和合觀，它與巴利律的平行也不是兩個獨立傳統的印證；(2) 注疏（巴利注、朱注、郭象、河上公、御注）的讀法不能當作經文立場；(3) 少數主張清單漏了耆那以外同樣很少的道教、大乘、印度教；(4) 不能由本比較推出和睦要求受害一方忍受不義。",
+   "suggestion_zh": "補入上述各句。"
+  }
+ ]
+}

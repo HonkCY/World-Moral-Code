@@ -1,0 +1,103 @@
+{
+ "concept": "health.sleep",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張引用與分群覆蓋完整（240 筆皆已入群），各傳統立場大致與主張相符。需要修正的主要問題：側臥共識把儒家算進去而原主張只說不趴睡；側臥衝突誤標為 logical；跨三傳統的睡眠資源衝突不成立；一則分群註解補入原文沒有的理由；耆那「停止睡眠」被當作限時臥息的核心例證；「適度睡眠」群混入多種不同規範。另有立場標籤、遺漏與 cannot_claim 的次要問題。",
+ "issues": [
+  {
+   "where": "agreements[側臥而不俯臥，多指右側]",
+   "severity": "major",
+   "problem_zh": "列入儒家，但所引 clm.liji.01.025.k 只說「寢毋伏」，沒有要求側臥，更沒有指右側；儒家在本概念下沒有側臥主張。猶太主張（clm.mt-deot.4.05.a）是先左後右，並同時不許仰臥，「多指右側」把它蓋過。上座部所引為比丘中夜臥息，對象也未註明。",
+   "suggestion_zh": "拆成兩條：「不俯臥」（儒家、伊斯蘭、猶太）與「右側臥」（上座部比丘、伊斯蘭信從者）；另註明猶太為夜初左側、夜末右側。"
+  },
+  {
+   "where": "conflicts[conf.health.sleep.side-lying]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊對象不同（Mishneh Torah 對一般人，Riyāḍ 對信從者）、性質與強度不同（身體保養的建議 vs 作小淨後的就寢指示，127.b 為 require、249.g 為 recommend），不是同一條件下一方要求而另一方禁止。只有同一人同時接受兩者時，夜初臥向才無法兼行。",
+   "suggestion_zh": "改為 contextual（或 contested 並列 contextual／logical 兩種候選），conditions_zh 寫明只在同一人同時接受兩套規定時成立。"
+  },
+  {
+   "where": "conflicts[conf.health.sleep.night-time-load]",
+   "severity": "major",
+   "problem_zh": "資源衝突沒有成立。所給估算是夜長 12 小時、睡 8 小時、餘 4 小時，沒有顯示超出負擔。合併的是在家妻子的義疏規定、齋月末十夜的先知典範（recommend）與猶太養身常度，幾乎沒有人同時承擔；家務與敬拜時間原文也沒有給數字。「合於一人則睡眠時間不足」缺乏依據。",
+   "suggestion_zh": "刪除，或改為 no_conflict；若要保留資源型，限於同一傳統、同一身分內能算出時間的組合。"
+  },
+  {
+   "where": "clusters[clu.health.sleep.12] clm.liji.13.008.b",
+   "severity": "major",
+   "problem_zh": "note_zh 寫「出於敬天變」，但該主張的 known_issues 明寫「不補入畏天或避災的理由」，原文沒有給理由；疾風雷雨時夜起正坐也不是敬拜、誓願或守夜。",
+   "suggestion_zh": "刪去理由說明，移出本群；另立「遇天變夜起」或併入起居儀態群。"
+  },
+  {
+   "where": "clusters[clu.health.sleep.04] clm.uttaradhyayana.26.p01.q／p02.o；comparison.positions[jainism]",
+   "severity": "major",
+   "problem_zh": "把「第三時分停止睡眠」當作「僅限定時段臥息」群的核心成員，方向與群規範不合：第一、二、四時分已排研讀與冥思，若第三時分又停止睡眠，整夜便沒有睡眠時段。英譯 leave off sleep 的意思應屬未定（依一般知識、語料外：原文術語多解作在此時分讓自己入睡，須回查原典才能採用）。耆那立場欄也完全沒有交代出家者何時睡。",
+   "suggestion_zh": "兩筆改為 peripheral 或註明「譯文語意未定」，耆那 position_zh 加上同樣說明；回查 Uttarādhyayana 26.18／26.44 原文後再修主張。"
+  },
+  {
+   "where": "clusters[clu.health.sleep.14]",
+   "severity": "major",
+   "problem_zh": "「適度睡眠以養身（視為義務或善事）」混入不同規範：gita.18.29-35.f 是批評不肯放下睡眠；vidura.33.040-048.g 是眾人睡時不獨醒；liji.12.006.b 是孺子作息從欲；aquinas q153.a02.d 只是用入睡作類比說明理性暫停不違德性；ecclesiastes 是對富人與勞工睡眠的觀察。這些都不主張「應適度睡眠以養身」。",
+   "suggestion_zh": "群內只留 gita.06、westminster、mt-deot.4.04／3.03、sutrakritanga 等；其餘移到對應群或自成一群。aquinas 的 note 改為「以入睡為類比，認為合理的理性暫停不違德性」。"
+  },
+  {
+   "where": "comparison.positions[].stances（hinduism、theravada、islam）",
+   "severity": "minor",
+   "problem_zh": "hinduism 漏列 recommend（gita.06）；theravada 漏列 condemn、prohibit、permit、define、rank、exempt；islam 列了 permit，但本概念下伊斯蘭沒有 permit 主張。",
+   "suggestion_zh": "依查詢結果改正。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "沒有提到 Vidura 勸人棄睡眠、Yogasūtra 三昧中止息睡眠、摩奴將睡眠列為女性敗壞因素之一；理由欄只列師生次序、潔淨、修習，漏了求興盛（vidura.33.062-072.d）與災禍離身（vidura.33.094-104）。",
+   "suggestion_zh": "補入 position_zh 與 reasons_zh，並註明各自對象。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "「不可每夜通宵」語氣比主張強：clm.riyad.014.p02.b 標為 recommend，known_issues 記有阿布杜拉稱之為寬免（rukhṣa），強度原文未給。另漏了「睡過主命禮拜受譴責」「不喜宵禮前睡覺」兩點。",
+   "suggestion_zh": "改為「勸人不要每夜通宵」，並補兩點。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "只說「未直接談睡眠時數」，沒說說話者是雲谷禪師（敘事人物）、對象是袁了凡；該主張的理由欄另以整理者推定連到「好徹夜長坐」，這是它與睡眠的唯一關聯。傳統歸屬也需複核。",
+   "suggestion_zh": "position_zh 加上說話者與推定性質。"
+  },
+  {
+   "where": "conflicts[conf.health.sleep.awake-while-others-sleep]",
+   "severity": "minor",
+   "problem_zh": "衝突多半是推出來的：vidura 該句出於「不獨自做某事」的一串格言；摩奴要求學生早於師長起身，是服侍次序；衝突只在對前者作最廣讀法時成立。",
+   "suggestion_zh": "改為 no_conflict，保留檢查紀錄。"
+  },
+  {
+   "where": "conflicts[conf.health.sleep.prone-reasons] evidence",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭一方的引文只到「我在清真寺俯臥著」，看不出不許或厭惡。",
+   "suggestion_zh": "引文改用「إن هذه ضجعة يبغضها الله」。"
+  },
+  {
+   "where": "conflicts（漏記）",
+   "severity": "minor",
+   "problem_zh": "Gītā 6.16 明言貪睡與〔過度〕醒寤都不成瑜伽，與 Vidura 稱讚少睡、上座部六分之五時間醒寤、常坐不臥之間有張力，只在 internal_variation 輕帶，沒有衝突或 no_conflict 紀錄。",
+   "suggestion_zh": "加一筆 contextual 或 interpretive（對象分別為修瑜伽者、比丘、自持者）。"
+  },
+  {
+   "where": "clusters[clu.health.sleep.15]",
+   "severity": "minor",
+   "problem_zh": "標籤為「少睡以勤學、勤事」，但 avot.3.10.b 只說晨睡使人離世，apastamba.1.04.15-29.g 是教師醒著時避睡（原文未給勤學理由），vidura.33.094-104.k／m 談分食與施予，與睡眠無關（主張的 health.sleep 標記本身可疑）。",
+   "suggestion_zh": "k、m 移出或回報標記問題；其餘加註原文未明說勤學。"
+  },
+  {
+   "where": "clusters[clu.health.sleep.01]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.snp1.6.p03.h 是因嫉妒而不眠，方向與「不貪睡」相反；clm.pli.thag1.84.a 談的是何時能終結苦，與貧窮、敗家無關。",
+   "suggestion_zh": "前者另立或註明非本群規範；後者移到 clu.health.sleep.02。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：不能說各傳統對臥向一致；不能說耆那出家者整夜不睡；基督宗教僅 5 筆，不能據此推論其守夜或修道作息；伊斯蘭右側臥的主張沒有給健康理由。第三條括號內「伊斯蘭部分本概念下未收相關主張」語意不清。",
+   "suggestion_zh": "補上述各條；第三條改為「本概念下未收伊斯蘭關於午睡的主張，不能說其贊成或反對」。"
+  }
+ ]
+}

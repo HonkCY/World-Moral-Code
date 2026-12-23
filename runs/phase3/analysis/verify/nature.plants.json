@@ -1,0 +1,97 @@
+{
+ "concept": "nature.plants",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分層清楚、用語大致中性，出家與在家的區分有交代。主要問題：漏掉《古蘭經》59:5 與《申命記》20:19 的對照；印度教『取薪』衝突把財產規定當成對植物的許可；漢傳《四分律》鬼神村戒因概念標記未收入，造成涵蓋缺口且未在 cannot_claim 說明；上座部立場漏掉聖樹、寺林與焚林的禁止；戰事一致句高估獨立性與相同程度；clu.19 併入方向相反的規範。",
+ "issues": [
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉《古蘭經》59:5 與《申命記》20:19 的對照。clm.quran.059.r01.c 說圍逐事件中砍倒或留下棕櫚（結實的食用樹）出於真主允許；clm.deuteronomy.20.10-20.g 禁止長期圍城時砍可食的樹。這是所收語料中最直接的方向相反組合之一，目前 7 筆衝突和 differences 都沒有提。",
+   "suggestion_zh": "新增衝突，type 建議 contextual（不同受眾；古蘭經主張限於特定事件，known_issues 明言不推廣為一般許可；申命記限長期圍城），可列 interpretive 為備選；在比較的戰爭部分一併說明。"
+  },
+  {
+   "where": "conflicts[conf.nature.plants.hindu-fuel]",
+   "severity": "major",
+   "problem_zh": "兩條問的不是同一件事。clm.gautama.12.27-39.b 在第 12 章竊盜相關規定中，說的是牛草、燃料、未圍起的花果『可如自己之物般取用』，屬取他人所有物是否算盜；沒有許可砍活樹。clm.manu.11.064-070.a 說的是砍未枯的樹取薪為墮罪。以此立為『取薪柴可否』的衝突缺乏依據。",
+   "suggestion_zh": "刪除，或改為 no_conflict，寫明一條是財產／竊盜問題、一條是傷害活樹問題。"
+  },
+  {
+   "where": "clusters[clu.nature.plants.07] 與 comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "把 clm.gautama.12.27-39.b 當作『取用植物生命是許可的』及『在限定條件下可取草、薪、花果』，漏了它是關於未經物主授予而取用的所有權例外。",
+   "suggestion_zh": "在 scope／note_zh 寫明是『取用他人之物不算盜的範圍』；clu.07 中改列 peripheral 或移出。"
+  },
+  {
+   "where": "comparison.cannot_claim 與 positions[east-asian-mahayana]（語料涵蓋）",
+   "severity": "major",
+   "problem_zh": "知識庫收有《四分律》比丘、比丘尼『毀壞鬼神村，波逸提』（clm.sifen-bhiksu.pc011.a、clm.sifen-bhiksuni.pc011.a），是壞生戒（bhūtagāma）的漢譯對應，但因只標了 proposed:毀壞鬼神村，沒有進入本概念。結果漢傳出家戒看起來只管便溺、不禁損草木，clu.nature.plants.01 也只列佛教上座部、耆那、印度教。",
+   "suggestion_zh": "覆核這兩筆的概念標記；併入前，至少在 internal_variation 與 cannot_claim 寫明『不能說漢傳出家戒不禁損草木；四分律鬼神村戒未列入本概念』。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "立場摘要只寫不損活植物、不在青草上便溺、種樹為福、聖樹可修剪；漏掉所收主張中的幾項重要禁止：砍菩提樹是近似無間業的重業（clm.pli-att.an1.268-277.p02.d、mn115.p03.e）、不得為護屋而剪菩提枝、不伐寺院林木（an7.21.p02.d、dn16.p03.a）、比丘不得焚燒林地（kd15.32.a）、不得令人砍受崇敬的支提樹。只提『聖樹可修剪』會讓讀者以為對聖樹較寬。",
+   "suggestion_zh": "position_zh 補上聖樹與寺院林木的保護及焚林禁令，consequences_zh 補上『如無間業的重業』，claims 加入 an1.268-277.p02.d。"
+  },
+  {
+   "where": "comparison.agreements[戰事中應保護可食的樹木或莊稼]",
+   "severity": "major",
+   "problem_zh": "三者不相同也不全獨立。《馬加比四書》clm.4-maccabees.02.01-14.h 明說是『律法』約束仇恨，即引摩西律法，列為猶太教與基督宗教兩傳統的一致會高估獨立性。《荀子》clm.xunzi.15.16.d 只說不踐踏莊稼，沒有說果樹。此一致句也未提《古蘭經》59:5 的相反方向。",
+   "suggestion_zh": "註明馬加比四書為希臘化猶太文本、依據同一律法（在此按語料歸屬列入基督宗教）；荀子改述為『不踐踏莊稼』的相近要求，勿併作同一規範。"
+  },
+  {
+   "where": "clusters[clu.nature.plants.19]",
+   "severity": "major",
+   "problem_zh": "群內放了方向相反的兩種規範：禁止在祭壇聖殿旁『植樹』（deut.16、neg013），以及不以『砍樹割草』作儀節（srm.18.l、dn5.p07.e）。群自身的 note_zh 也承認方向不同，違反依規範內容分群。",
+   "suggestion_zh": "拆成兩群。錫克一筆另註明其理由是斥為私意習俗（manmat），不是保護草木。"
+  },
+  {
+   "where": "comparison.differences（exceptions 面向缺漏）",
+   "severity": "minor",
+   "problem_zh": "differences 沒有 exceptions 一項，但語料中例外很具體：野火時放迎火（kd15.32.a）、蛇咬取藥時可砍濕木（clm.pli-att.kkh.pc40.p02.c）、淨語請人處理（kkh.pc11.a）、病比丘不受青草便溺戒限制（sk74.a）、非食用樹可砍築工事（deut.20）、枝根害塔可剪菩提樹。",
+   "suggestion_zh": "加一項 aspect=exceptions。"
+  },
+  {
+   "where": "comparison.agreements[不應無故或出於惡意毀壞草木或作物]",
+   "severity": "minor",
+   "problem_zh": "各條限定不同：《感應篇》clm.ganying.19.b『用藥殺樹』沒有『無故／惡意』限定（同篇另說草木不可傷）；《古蘭經》2:205 是在地上作亂、毀田作與生類；《聖戒書》的範圍擴及衣物器皿。合成一句『無故或惡意』會抹掉差異。",
+   "suggestion_zh": "kind 改 overlapping，或在 statement_zh 說明各條限定不一。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh『違禁者鞭刑』寫得像通則；所收主張只就部分禁令（混種、嫁接、安息年與禧年部分條目、植樹、無益毀損的延伸例）載鞭刑，申命記各條未載。",
+   "suggestion_zh": "改為『《聖戒書》就部分禁令載鞭刑』。"
+  },
+  {
+   "where": "comparison.differences[population]",
+   "severity": "minor",
+   "problem_zh": "寫『禁損活植物在佛教明言只約束出家人』，依據是《彌蘭王問》（上座部）；同一比較中漢傳 clm.youposai.24.p05.ac 對在家受戒者有不折蔭樹枝葉的要求。",
+   "suggestion_zh": "把『佛教』改為『上座部（《彌蘭王問》）』。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺一項重要限制：上座部律緣起給的理由是『人們認為樹有生命』（pc11.rule.a、ss07、kd05.07），原文未說佛陀主張樹有生命；也不能反推其否認。differences[assumptions] 雖提到，cannot_claim 未列。",
+   "suggestion_zh": "加入『不能說上座部律主張（或否認）植物是有情生命』。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "三種取向的概括把耆那教歸為『出家規範』，但所收耆那主張有對一切人的譴責（sutrakritanga 1.07、2.02）；道教、印度教對無故傷草木的譴責也未在三類中出現。",
+   "suggestion_zh": "改述為『耆那教（出家與一般人兩層）、上座部出家規範……』，並提到對一般人的無故毀傷譴責。"
+  },
+  {
+   "where": "clusters[clu.nature.plants.02]",
+   "severity": "minor",
+   "problem_zh": "peripheral 中 clm.sutrakritanga.2.02.p01.e 是誤傷（非故意），p01.d 是因受害或預想受害而殺，都不屬『無故、享樂、惡意』，與群規範不合。",
+   "suggestion_zh": "移到 clu.nature.plants.03 或另立『傷害動機與過失』說明。"
+  },
+  {
+   "where": "clusters[clu.nature.plants.06]",
+   "severity": "minor",
+   "problem_zh": "把種桑養民、供棺槨木、驅獸護穀與約書亞的開墾森林併為『種植、採收』；開墾毀林與種植供應是不同的行為。",
+   "suggestion_zh": "約書亞一筆改列清除草木類（如 clu.08）或自成一群。"
+  }
+ ]
+}

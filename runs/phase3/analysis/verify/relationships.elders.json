@@ -1,0 +1,73 @@
+{
+ "concept": "relationships.elders",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場與衝突型別大致依主張，未見虛構的邏輯衝突，也未發現相同條件下的明顯漏列衝突。主要問題三項：猶太教「對年輕人和氣」只依整理者的另一讀法卻當成定論；基督宗教的後果與理由漏述且有一句與所引主張不符；兩條 same_norm 把僧臘次序與年齡併為同一規範。其餘為分群、型別與註記上的小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism] | clusters[clu.relationships.elders.14]",
+   "severity": "major",
+   "problem_zh": "「另勸對年輕人和氣」與 internal_variation 的「《Avot》講對年輕人」只依 clm.avot.3.12.c。該主張的 known_issues 說這是整理者依字根提出的另一讀法，英譯不採；與 clm.avot.3.12.b（在強迫勞役之下要溫順，未標本概念）互為替代讀法。分析把它當成猶太教的確定立場，並在群 14 列為 core。",
+   "suggestion_zh": "刪去或明寫「另一讀法（英譯讀作強迫勞役）」；群 14 改為 variant 或 peripheral 並加註。summary_zh 的「要求長者對年幼者…和氣」改以禮記 liji.09.024.g 等為依據。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh / reasons_zh",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫「所收代表主張未突出特定後果」，但所列代表主張 clm.sirach.08.01-09.h 有宣稱後果（學會教養、服事顯要者、明辨、在需要時作答）。reasons_zh 只寫阿奎那，漏了同一批主張中的便西拉理由：我們也會老（08.01-09.f）、長者曾從父輩學習（08.01-09.h）。",
+   "suggestion_zh": "補上便西拉的兩項理由與學得明辨的後果。"
+  },
+  {
+   "where": "comparison.agreements[以起身、迎接或問候表示敬意] | agreements[長者在場時晚輩不搶先或插話]",
+   "severity": "major",
+   "problem_zh": "兩條標 same_norm，但把不同的「長者」併為同一規範：clm.pli-att.sn22.87.a、clm.pli-att.sn16.3.p02.a 是比丘之間依僧臘的次序；clm.youposai.14.minor05.a 是向比丘、比丘尼、長老與先受戒者起迎，依受戒身分與先後，不是年齡。利未記、Manu、禮記則指年歲。這與本分析自己的 cannot_claim「不能把戒臘意義的長老等同年齡意義的長者」不一致。",
+   "suggestion_zh": "改標 overlapping，在 statement_zh 寫明上座部與大乘所指為僧臘／受戒次序。"
+  },
+  {
+   "where": "comparison.positions[hinduism].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "只寫天界長壽（Āpastamba）與友誼穩固（Vidura），漏了所列首要主張 clm.manu.02.120-133.a 的後果：壽命、正法、名聲、力量增長，以及起迎使年輕人重新取得生命氣。Āpastamba 那條是「可行」的許可性問候（permit）。",
+   "suggestion_zh": "補 Manu 2.120–121 的後果；註明天界長壽是許可性的額外問候。此與上座部 dhp100-115 的四法增長相近，可列為可比之處。"
+  },
+  {
+   "where": "comparison.positions[daojiao].position_zh",
+   "severity": "minor",
+   "problem_zh": "「功過格對不依或反叛尊長者計過」改寫了原主張：clm.gongguoge.guo3.05.b/c 是不依師長教旨、反叛師長計過，另附「尊長父母同此論」。",
+   "suggestion_zh": "改為「對不依或反叛師長者計過，並說尊長父母同此論」。"
+  },
+  {
+   "where": "clusters[clu.relationships.elders.09] / clm.riyad.096.g | comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.096.g 是一批年齡相近的青年中任一人喚禮，沒有長者，不是為長者服勞；放在群 09 會使讀者以為是晚輩代長者喚禮。同一段的最年長者領拜（clm.riyad.096.m）才與本概念有關，但未標本概念（屬標記問題）。",
+   "suggestion_zh": "自群 09 移出，另成一群或註明為誤標；回報標記：096.g 的 relationships.elders 應改標到 096.m。"
+  },
+  {
+   "where": "clusters[clu.relationships.elders.01] | clusters[clu.relationships.elders.15]",
+   "severity": "minor",
+   "problem_zh": "群 01 收了 clm.leviticus.19.23-32.n（敬畏上帝）與 clm.pli.snp2.9.b（不嫉妒），兩者不是敬長規範。群 15（不得侮辱、欺凌長者）收了 clm.pli.an3.36.p01.e、clm.pli.mn130.p01.c，其內容是「不敬長者受罰」，規範是應敬長而非不得戲弄；收 clm.gongguoge.guo3.05.b（不依師長教旨）也不屬侮辱欺凌。",
+   "suggestion_zh": "前兩筆另成「附帶條目」群；an3.36、mn130 移到群 01（variant）；05.b 移出群 15。"
+  },
+  {
+   "where": "conflicts[conf.relationships.elders.sick-vs-old-exemption]",
+   "severity": "minor",
+   "problem_zh": "型別標 contextual，但 resolution 自己說不構成直接衝突；兩條的對象（病比丘向更年長比丘示敬／老者本人行禮）不同。另 resolution_zh「兩邊都不以體弱者完成完整動作為前提的部分，可並行理解」語意不通。",
+   "suggestion_zh": "型別改 no_conflict，resolution 改寫為：義疏只要求作起身的姿態，禮記說老者行禮不以筋力，兩者對象不同，可並行。"
+  },
+  {
+   "where": "conflicts[conf.relationships.elders.age-vs-merit] | cannot_claim | notes_zh",
+   "severity": "minor",
+   "problem_zh": "語料中有直接針對此問題的 clm.wisdom.04.01-09.d（可敬的老年不以年歲多寡衡量），因未標本概念而未納入；基督宗教一方只呈現阿奎那「年長者仍應敬重」，看不到傳統內另一說法。另 analects.14.46.a 是孔子對原壤一人的責備，知識庫註明推廣屬讀者推論。",
+   "suggestion_zh": "在 resolution_zh 或 notes_zh 註明智慧篇 4:8–9 為相關但未標本概念的主張（可建議補標），並視情況加一筆基督宗教內部對照。"
+  },
+  {
+   "where": "clusters[clu.relationships.elders.14] | comparison.agreements / differences",
+   "severity": "minor",
+   "problem_zh": "長幼雙向的要求呈現不全：伊斯蘭同一句聖訓的另一半「應憐憫幼小者」（clm.riyad.044.p02.c）、道家河上公「愛養幼少」（clm.daodejing.54.n，只放群 01）、荀子「對年幼者慈愛」（clm.xunzi.27.015.a，只放群 01）都未在雙向這一點上指出。",
+   "suggestion_zh": "群 14 加入 daodejing.54.n、xunzi.27.015.a（peripheral/variant），伊斯蘭立場註明同句並提憐幼（引 044.p02.c 為相關主張）。"
+  },
+  {
+   "where": "comparison.positions[islam] | cannot_claim",
+   "severity": "minor",
+   "problem_zh": "「年輕時敬老者老時得回報」所依的 clm.riyad.044.p02.i，知識庫註明瑙威記提爾密濟評為 غريب（罕有傳述），分析未提；044.p02.b 的對象限白髮的穆斯林，立場的 scope_zh 只寫「信眾」，未寫清受敬者範圍。",
+   "suggestion_zh": "consequences_zh 加註傳述評語；scope_zh 寫明 044.p02.b 所敬者為白髮穆斯林，044.p02.d 為「我們中」的長者。"
+  }
+ ]
+}

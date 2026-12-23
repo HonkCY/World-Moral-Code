@@ -1,0 +1,103 @@
+{
+ "concept": "family.kin_priority",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體引文與立場大致依主張而寫。主要問題：猶太教 MT 8:18 被誤讀成學識壓過親屬（影響衝突、立場與分群）；三個 logical 衝突的對象或條件不同；漏列父母先後的衝突；兩條一致掩蓋差異；群 08 混入相反方向的主張。共 9 項重大、7 項次要。",
+ "issues": [
+  {
+   "where": "conflicts[conf.family.kin_priority.judaism-kin-vs-learning] / comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "衝突是誤讀造成的。MT 濟貧律 8:18 限定的是 8:17 的身分／出身順序（祭司、利未、以色列人、瑪姆澤爾等），不是 7:13 的親屬優先。clm.mt-matnot-aniyim.08.18.a 的例外還明說：有學識的老師或父親仍優先於學識更高者。positions[judaism].internal_variation_zh「濟貧次序在學識不等時改以學識優先」把 8:18 當成已定的事實推翻親屬優先，也和本衝突自己寫的「原文未直接說明」不一致。",
+   "suggestion_zh": "改為 no_conflict（或刪除），寫明 8:18 修正的是出身身分順序，並保留父親／老師優先的例外；positions[judaism] 改為「依出身身分的次序，在學識不等時以學識優先；父親或老師有學識時仍居先」。"
+  },
+  {
+   "where": "clusters[clu.family.kin_priority.10]",
+   "severity": "major",
+   "problem_zh": "clm.mt-matnot-aniyim.08.18.a 被歸入「信仰、律法、修道與師長先於親情」。此主張比較的是不同出身者之間的學識高低，沒有要求學識先於親屬；其例外反而保護父親的優先。",
+   "suggestion_zh": "移出此群（可放到親屬次序群 04 並標 variant，註明父親／老師例外）。"
+  },
+  {
+   "where": "conflicts[（缺）父母先後]",
+   "severity": "major",
+   "problem_zh": "漏列父母孰先的衝突：阿奎那（clm.aquinas-st.2-2.q026.a10.a）主張嚴格就生育根源應愛父親勝於母親；聖訓（clm.riyad.040.p01.n）把善待的優先權三次給母親，之後才是父親。這是本概念下方向最直接相反的一組，differences 也沒提。",
+   "suggestion_zh": "新增基督宗教—伊斯蘭的衝突，type 用 interpretive 或 contextual（一方講愛德之愛的次序，一方講善待與陪伴；阿奎那另有德性差異的例外），並在 differences 補一條。"
+  },
+  {
+   "where": "conflicts[conf.family.kin_priority.conceal-vs-law]",
+   "severity": "major",
+   "problem_zh": "type=logical 不成立。《論語》《孟子》的主體是作子女或父親的親屬（舜的例子是棄位後以兒子身分負父逃走）；韓非的對象是人君、官吏的執法與「枉法曲親」。對象與角色不同，resolution_zh 自己也承認職分前提不同。",
+   "suggestion_zh": "改為 contextual（可列 logical 為候選），status 可標 contested；說明真正相反的是兩邊對「為親屬規避法律」的評價。"
+  },
+  {
+   "where": "conflicts[conf.family.kin_priority.conceal-vs-testimony]",
+   "severity": "major",
+   "problem_zh": "type=logical 過強。clm.analects.13.18.a 講的是兒子主動出面指證父親；《古蘭經》4:135 與毘度羅講的是作證、被問時不可偏親或說謊。resolution_zh 已指出《論語》未說可以作偽證，不主動告發與說假話可以分開，因此不是相同條件下一方要求、一方禁止。",
+   "suggestion_zh": "改為 interpretive（候選 logical、contextual）。"
+  },
+  {
+   "where": "conflicts[conf.family.kin_priority.enemy-or-kin-first]",
+   "severity": "major",
+   "problem_zh": "type=logical 不成立：三條比較的對象與主體都不同。《優婆塞戒經》是菩薩在怨家與親友（「親」含朋友）之間；王陽明是至親與路人；阿奎那是關係遠近，且限「其他條件相同」，其例外容許極匱乏的陌生人先於父親。只有王陽明與《優婆塞戒經》都是「苦等／不能兩全」的情境，而比較對象仍不同（路人不是怨家）。description_zh 未提阿奎那的例外。",
+   "suggestion_zh": "改為 contextual 或 interpretive；description_zh 寫清三者比較的兩端，補上阿奎那的急需例外。"
+  },
+  {
+   "where": "comparison.agreements[不可棄置或薄待自家親人]",
+   "severity": "major",
+   "problem_zh": "把上座部列入「不可」的禁令：clm.pli.snp2.4.o 只是把照顧親族稱為吉祥，不是禁止；同一傳統的 clm.pli.thig13.3.a 還稱智者捨子與親族出家。此一致掩蓋了傳統內的差異。",
+   "suggestion_zh": "把敘述改為「照顧自家親人受到肯定或要求」，註明上座部僅為在家脈絡的稱許；或移除 theravada。"
+  },
+  {
+   "where": "comparison.agreements[分配公共資源、裁判或作證]",
+   "severity": "major",
+   "problem_zh": "把三種不同規範併成一條。所引主張中，印度教只談作證（毘度羅），墨家只談任官與賞罰（mozi），基督宗教談分配，各系統並非都涵蓋「分配、裁判或作證」。另外 clu.08 收了儒家（analects.20.01.g、mencius.1B.07.g），此處卻沒有儒家。阿奎那與荀子容許同等條件下先親，也未註明。",
+   "suggestion_zh": "拆成「作證不偏親」與「任官分配不因親屬偏私」兩條，各列實際有主張的傳統（後者補儒家，並註明同等適任可先親的例外）。"
+  },
+  {
+   "where": "clusters[clu.family.kin_priority.08]",
+   "severity": "major",
+   "problem_zh": "標籤是「不得偏私」、polarity=negative，卻收了 clm.aquinas-st.2-2.q063.a02.c（同等適任可優先親屬）與 clm.xunzi.10.16.c（賢能相等先親故）。這兩條是正面容許或稱許先親，與群的規範方向相反，不只是 variant。",
+   "suggestion_zh": "另立「能力相等時可先任親故」一群，或改標 peripheral 並在群註寫明方向相反。"
+  },
+  {
+   "where": "clusters[clu.family.kin_priority.11]",
+   "severity": "minor",
+   "problem_zh": "混合了不同規範：救怨者先（youposai）、宴請無力回報者（路加）、僕役食份不可減（apastamba g）、可減自己與妻兒食份（h）、祭供須請無親屬關係的婆羅門（儀式資格）。",
+   "suggestion_zh": "把祭供資格一條分出或標 peripheral；其餘在 note_zh 寫明各自內容。"
+  },
+  {
+   "where": "conflicts[（缺）師長／父母]",
+   "severity": "minor",
+   "problem_zh": "clm.sefer-hamitzvot.pos209.c（師長優先於父親）與《孟子》4A.19「事親為大」、阿奎那「必要時先供養父母」之間的次序差異沒有記錄。",
+   "suggestion_zh": "補一筆 contextual／interpretive，或在 differences 列出。"
+  },
+  {
+   "where": "comparison.positions[theravada] / clusters[clu.family.kin_priority.13]",
+   "severity": "minor",
+   "problem_zh": "「律中對贈衣、縫衣以親屬為例外界線」不精確：贈衣戒（pc28）的不犯是父母（及暫借；註疏另排除五種同法者），不是一般親屬；只有縫衣戒（pc26）以親屬比丘尼為界。",
+   "suggestion_zh": "分開寫：贈衣例外是父母，縫衣限制只及非親屬比丘尼。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh「任用親故則與沒有正長無異」把批評說成凡任用親故皆如此；衝突紀錄自己的讀法是批評不問治民能力、只因親近而任用。",
+   "suggestion_zh": "改為「只因親近任人為正長而不以治民為準，則與沒有正長無異」。"
+  },
+  {
+   "where": "comparison.agreements[施捨或救濟]",
+   "severity": "minor",
+   "problem_zh": "kind=same_norm_different_reasons，但猶太與印度教的 positions 都寫「未附理由／多為規定本身」，無法支持「理由不同」。阿奎那有急需者可越過親屬的例外；《優婆塞戒經》另一條是怨者先救，也未在敘述中限定。",
+   "suggestion_zh": "改為 overlapping，並註明限於供養／施捨財物，不含救苦次序。"
+  },
+  {
+   "where": "conflicts[conf.family.kin_priority.deut-vs-conceal]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 認定兩者對象與罪類不同、不能推成相反立場，這是 no_conflict 的情形，type 卻標 contextual。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項：東亞大乘在本概念只有《優婆塞戒經》兩條，不能代表整個傳統（目前只提道教、法家）；不能把「怨親」的「親」等同血親。另 summary_zh「儒家把差等本身當作仁與禮的內容，其他傳統的次序多附條件」容易讀成只有儒家以次序為本質（阿奎那也把次序視為愛德本身的秩序，墨家稱厚親為分）。",
+   "suggestion_zh": "補上兩項，並把 summary_zh 該句改成只陳述各自說法，不作對比性的獨有宣稱。"
+  }
+ ]
+}

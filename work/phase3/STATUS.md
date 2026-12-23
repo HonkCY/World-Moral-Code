@@ -252,3 +252,14 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   justice.capital_punishment and consumption.fasting (window ended at 5h ≈ 95 %, weekly 41 %).
 - Queue for the next runs (scratchpad list, rebuild with the same ranking): 160 ontology concepts left; 17 concepts have
   more than 1,200 claims and need a split plan before analysis.
+
+## 2026-12-23 Claude 5-hour window (Sonnet 5.6): per-concept analysis 62 → 138 concepts
+
+- The user asked for Sonnet 5.6: the workflow alias 'sonnet' still resolves to claude-sonnet-5-5, so `analyze.js` runs with
+  model/checkModel "claude-sonnet-5-6" (the first 5.5 launch was stopped before it wrote anything).
+- 19:27–20:45, 76 concepts (analyse + check + revision), 0 failures, all pass check-concept. 5h window 24 → 87 %,
+  weekly 18 → 26 %; ≈ 0.85 % of the window per concept, ≈ 1 %/min with 30–65 agents.
+- Large concepts (> 1,200 claims, 17 of them): `curation/phase3/big_concept.py` (parts by work ≤ 800 claims, part
+  coverage check, assembler that builds the concept file from a synthesis plan) + `workflows/analyze_big.js`
+  (parts → synthesis → check → revision). 82 ordinary concepts and the 17 large ones remain.
+- `merge_analysis.py`: clusters 3471, comparisons 138, conflicts 1618, terms 0, term comparisons 0, burden 0, topics 0; problems 0; check errors 0

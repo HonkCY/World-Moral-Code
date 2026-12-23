@@ -1,0 +1,109 @@
+{
+ "concept": "governance.loyalty_ruler",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "306 筆主張均已入群，引用的整體方向大致符合主張。主要問題：三組衝突型別不當或由未談及處推出（leave-vs-stay、depose、allegiance-vs-depose）；《韓非子》「強諫不算忠」漏掉詐說違法、背主的條件；「有犯而無隱」被放進婉轉進諫群；儒家忠的相互條件未進入比較；cannot_claim 未說明服從限度的主張另在 governance.obedience_state。其餘為分群混雜、內部編號外漏與引文未支撐描述等小問題。檢查方式為通讀主張清單與分析檔，僅對少數主張查看完整紀錄，未逐筆核對引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.governance.loyalty_ruler.leave-vs-stay]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但兩邊條件不同：《禮記》是三諫不聽後離去（clm.liji.02.026.b 只說「逃之」，沒有說另擇君主）；《韓非子》06.03.e 貶抑的是「輕爵祿、易去亡以擇其主」。description 與 resolution 自己也說限於輕率離去時衝突會縮小，且同書 36.10.a 明說善諫不聽則遠身。question_zh「可以另擇君主嗎」也超出《禮記》此句。",
+   "suggestion_zh": "改為 interpretive（alternative_types 可列 contextual），status 用 contested；question_zh 改為「諫不聽時的離去，是否包括另投他主？」"
+  },
+  {
+   "where": "conflicts[conf.governance.loyalty_ruler.depose]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但 side b（clm.hanfeizi.51.02.k）禁止的是人臣「稱、譽、言」堯舜湯武與烈士（言論），side a（clm.mencius.7A.31.a）談的是有伊尹之志者可否放君（行為）。所引兩筆並非同一行為的要求與禁止；而且《孟子》一側有身分與志意的條件。",
+   "suggestion_zh": "side b 改用或加入直接涉及行為的 clm.hanfeizi.51.02.a（忠臣不危君、事君非取國）或 51.01.b，並寫明伊尹放君是否在其列屬推讀；型別改 interpretive，或在證據換成行為層面後保留 logical 但寫明條件。"
+  },
+  {
+   "where": "conflicts[conf.governance.loyalty_ruler.allegiance-vs-depose]",
+   "severity": "major",
+   "problem_zh": "這是由「沒有談到」造出的衝突：clm.riyad.080.g 處理的是另有他人爭奪已受效忠者之位，沒有談領袖有大過時可否改立；clm.mencius.5B.09.a 是貴戚之卿對足以亡國的大過。resolution 已承認前提不同、聖訓此段未談，question_zh 卻仍問「已效忠的領袖有大過時可否改立」。",
+   "suggestion_zh": "改為 no_conflict（記錄檢查過但不構成），或刪除；question_zh 不要暗示聖訓對領袖大過有立場。"
+  },
+  {
+   "where": "comparison.positions[legalism].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "寫成「輕爵易去不算廉、強諫不算忠」。clm.hanfeizi.06.03.f 原意是「以詐說違法、背叛君主而強諫」不算忠，刪掉條件後變成否定一切強諫，且與同段引的「善諫不聽則退」製造出不存在的張力。",
+   "suggestion_zh": "改為「以詐說違法、背主強諫不算忠」。cluster 15 對 06.03.f 的說明也照此寫明條件。"
+  },
+  {
+   "where": "comparison.cannot_claim / positions[christianity] / positions[islam]",
+   "severity": "major",
+   "problem_zh": "比較的問題包含「君主有錯時該怎麼辦」，但知識庫中服從與其限度的重要主張掛在 governance.obedience_state（如 clm.acts.05.27-32.a 順從神過於人、clm.1-peter.02.13-17.a、clm.quran.004.r08.h、clm.riyad.080.b 在能力內服從、clm.2-maccabees.07.30-42.a），不在本概念。目前基督宗教只呈現《瑪加伯三書》與《特倫多要理》、伊斯蘭只呈現效忠誓約三筆，cannot_claim 只泛稱少數敘事文本，讀者會以為語料沒有相關教導。",
+   "suggestion_zh": "cannot_claim 加一條：「本概念所收不含各傳統關於服從掌權者及其限度的多數主張（另見 governance.obedience_state），不能據此說基督宗教、伊斯蘭、猶太教沒有違命或服從限度的教導」；summary 也點明。另可註明佛教（含上座部）在本概念下無主張，不代表沒有相關教導。"
+  },
+  {
+   "where": "clusters[clu.governance.loyalty_ruler.06] / clusters[clu.governance.loyalty_ruler.05]",
+   "severity": "major",
+   "problem_zh": "clm.liji.03.002.b「事君有犯而無隱」是要求犯顏直言，卻只被放在「諫諍應婉轉、暗中或從明處」的 06 群（variant），與群的規範相反；05「君有過應諫諍匡正」反而沒有收它。",
+   "suggestion_zh": "移出 06，列入 05（core 或 variant）；若要呈現與「不顯諫」的對照，在 note_zh 說明。"
+  },
+  {
+   "where": "comparison.positions[confucianism] / agreements / differences",
+   "severity": "major",
+   "problem_zh": "儒家立場與比較中沒有寫出「忠以君之相待為條件或相互關係」這一支（clm.analects.03.19.c 尹氏、clm.mencius.4B.03.c/d、clm.daxue.zhuan10.p03.l、clm.mencius.1A.05.i；cluster 03 已分出），只寫「君臣以義合」。這是儒家與《韓非子》「順上待令」最重要的差別之一，position_zh 反而把盡忠寫成單向。",
+   "suggestion_zh": "position_zh 或 internal_variation_zh 加上「部分經文與注把臣之忠與君之禮、仁政相連；被視如寇讎者不為舊君服喪」，differences 增一條（assumptions 或 scope），並註明哪些是注者之說。"
+  },
+  {
+   "where": "conflicts[conf.governance.loyalty_ruler.dao-vs-obey].evidence",
+   "severity": "minor",
+   "problem_zh": "description 說《荀子》容許為安國而抗君命，但 side a 引文只有諫、爭（進言，用則可、不用則去或死），沒有抗命。",
+   "suggestion_zh": "引同段「有能抗君之命，竊君之重，反君之事，以安國之危」一句；conditions_zh 註明《荀子》此段限大臣父兄、社稷危殆。"
+  },
+  {
+   "where": "conflicts[conf.governance.loyalty_ruler.tyrant].evidence",
+   "severity": "minor",
+   "problem_zh": "side a 引的是諫、爭部分，看不出與「無撟拂」相對的強矯抗命；且 13.01.f 的條件是「君有過謀過事將危國家」，不等同「暴君」。",
+   "suggestion_zh": "改引輔、拂的句子；description 說明「事暴君」是 13.02 的分類，13.01 的條件是社稷危殆。"
+  },
+  {
+   "where": "clusters[clu.governance.loyalty_ruler.15].note_zh / clusters[clu.governance.loyalty_ruler.24].note_zh",
+   "severity": "minor",
+   "problem_zh": "note_zh 出現「260 立場相反」「294 為墨家報天之說」，是內部編號外漏，讀者無法辨識。",
+   "suggestion_zh": "改用主張 id 或文字（clm.hanfeizi.06.03.f、clm.mozi.27.05.a）。"
+  },
+  {
+   "where": "clusters[clu.governance.loyalty_ruler.08]",
+   "severity": "minor",
+   "problem_zh": "clm.trent-cat.3.01.p02.g（愛神高於君王）放入「君無道或濫殺時可退、可不事」，內容與君無道、離去無關。",
+   "suggestion_zh": "自 08 移除，保留在 24 即可。"
+  },
+  {
+   "where": "clusters[clu.governance.loyalty_ruler.02]",
+   "severity": "minor",
+   "problem_zh": "clm.xunzi.23.05.b（爵祿滿足則忠衰）與 clm.mozi.35.05.i（非命：有命之說敗德）並不主張忠出於孝、心性或德，與群規範不合。",
+   "suggestion_zh": "改列 22 或另立小群。"
+  },
+  {
+   "where": "clusters[clu.governance.loyalty_ruler.01] / clusters[clu.governance.loyalty_ruler.22]",
+   "severity": "minor",
+   "problem_zh": "clm.mencius.1A.01.c「義者不後其君」是直接的事君要求，只放在評價忠臣名號的 22（peripheral）；01 收的卻是同章較不相關的 1A.01.a。clm.analects.14.22.b（弒君事必告）放在 22 也不合。",
+   "suggestion_zh": "1A.01.c 移入 01；14.22.b 改列 17 或 20。"
+  },
+  {
+   "where": "clusters[clu.governance.loyalty_ruler.04] / [clu.governance.loyalty_ruler.12] / [clu.governance.loyalty_ruler.17]",
+   "severity": "minor",
+   "problem_zh": "混入與群規範無關者：04 的 clm.mozi.05.01.f（信任失當）、clm.hanfeizi.14.07.d（忠臣界定）不是以賞罰求效死；12 的 clm.mencius.4B.24.c/d（庾公之斯私恩與君命）不是君危難時相從；17 的 clm.xunzi.15.05.a（用兵）與弒君無關。",
+   "suggestion_zh": "移至較合適的群（如 22、14），或在 note_zh 說明為何列 peripheral。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引三筆中 03.19.b、09.03.b 沒有提供可比較的理由；「不懷二心」出自《韓非子》06.03.a，不是所引儒、墨兩筆的內容（墨家一筆以「得明君而事之」為條件）。",
+   "suggestion_zh": "改為 overlapping，敘述改「事君應盡力盡忠」，或補入帶理由的主張。"
+  },
+  {
+   "where": "comparison.agreements[4]",
+   "severity": "minor",
+   "problem_zh": "併列時沒有指出差別：以西結是被立的藩王對外邦宗主的起誓，clm.riyad.078.j 是多位哈里發並立時信眾應守先立的效忠。",
+   "suggestion_zh": "statement_zh 補上兩者對象與情境不同。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "minor",
+   "problem_zh": "「其他傳統多視忠為正面德目」沒有提到《盜跖》篇貶忠臣（clm.zhuangzi.29.04.p02.e）與《韓非子》貶無實益的忠名（clm.hanfeizi.14.07.e）；且「把忠臣之名視為失序徵兆」應區分原文與河上公注。",
+   "suggestion_zh": "限定為「所收多數主張視忠為正面」，並列出上述例外。"
+  }
+ ]
+}

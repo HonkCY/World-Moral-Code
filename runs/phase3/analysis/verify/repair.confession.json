@@ -1,0 +1,97 @@
+{
+ "concept": "repair.confession",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場敘述大致與主張相符，用語中性，沒有發現把不同人群的要求誤標為 logical 衝突。主要問題有三：clu.19 把不同規範併在一起，且與阿奎那「在告解中」的說法不合；「國王 vs 僅向神」的衝突漏掉阿奎那的脈絡與特利騰要理的受訊承認要求；東亞佛教在家立場依賴一筆文意不明的主張。另有兩組跨傳統衝突近似虛設（重認舊罪、意念之過），以及若干條件省略、分群與 cannot_claim 的小缺漏。本次逐筆看了主張摘要，只對部分主張查閱完整紀錄，未逐字核對全部引文。",
+ "issues": [
+  {
+   "where": "clusters[clu.repair.confession.19]",
+   "severity": "major",
+   "problem_zh": "群標籤「不必對他人陳述：僅向神告明…」把三種不同規範併在一群。(1) clm.aquinas-st.2-2.q062.a06.g 說須「在告解中」向神承認；同節 a06.e 明言是向聽告解的司鐸，本分析也把 a06.g 放進 clu.04（向神職告明），所以「不必對他人陳述／僅向神」與原主張不合。(2) 邁蒙尼德 02.05.b 仍要求向眾人概括認罪。(3) clm.pli-att.mn61.p02.e 只處理乞食時生起的欲、貪、瞋。",
+   "suggestion_zh": "拆群或改標為「細節不必向一般人公開（各有不同的陳述對象）」。註明 a06.g 仍向司鐸告解、02.05.b 仍向眾人概括認罪，mn61 注釋另列。"
+  },
+  {
+   "where": "conflicts[conf.repair.confession.king-vs-god-only]",
+   "severity": "major",
+   "problem_zh": "標題與 id 寫成「向國王 vs 僅向神」。阿奎那的主張出自歸還財物的脈絡，認罪是在告解中向司鐸為之。同傳統另有 clm.trent-cat.3.08.p05.g：受司法訊問時，自知有罪的被告應承認真相（本概念內、已入 clu.14），本衝突沒有提及，讀者會以為基督宗教文本容許對掌權者不承認。兩邊也沒有同一受眾。",
+   "suggestion_zh": "改述為「是否須主動向他人自陳」，在 conditions／resolution 加上阿奎那限於歸還脈絡、特利騰要理另要求受訊時承認；或改為 no_conflict。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "major",
+   "problem_zh": "以 clm.youposai.23.p02.o 作為「受戒的在家信徒」承認過失的依據。該主張只說受戒後「為他作罪」也應說「如是所作實非是道」，其 known_issues 明記「為他作罪」意義不明，對自己或對他人說也未說明，不能確定是認罪。clu.08 收它、internal_variation 稱「在家戒經僅一筆」，同樣有此問題。",
+   "suggestion_zh": "立場改為只述《四分律》僧尼程序；youposai 註明「文意不明，是否屬向人認過未定」，scope 刪去或限定在家信徒。"
+  },
+  {
+   "where": "conflicts[conf.repair.confession.repeat-old-confession]",
+   "severity": "minor",
+   "problem_zh": "猶太贖罪日的重認與上座部注釋「已懺說之罪視為無罪、誦戒時默然」分屬不同人群與儀式，不會落在同一人身上。後者是界定誦戒時何謂「無罪」，並非禁止重認。這是虛設的衝突。",
+   "suggestion_zh": "改為 no_conflict，或移到 differences（form／assumptions）。"
+  },
+  {
+   "where": "conflicts[conf.repair.confession.inner-desire]",
+   "severity": "minor",
+   "problem_zh": "兩邊事類不同：特利騰要理限於重罪（包括只違反貪戀誡命者）；《中部》注釋說的是乞食時生起的欲、貪、瞋，且依注釋意行本非應發露的事類。兩者人群也不重疊，稱為衝突過度。position 與 summary 中「意念之過在注釋中只需心中決意」也把單一情境推成通則。",
+   "suggestion_zh": "改為 no_conflict 或 differences；上座部文字改為「注釋就乞食時生起的欲、貪、瞋說只需心中決意」。"
+  },
+  {
+   "where": "conflicts[conf.repair.confession.completeness].conditions_zh",
+   "severity": "minor",
+   "problem_zh": "條件寫成「已省察出多項重罪，或並不覺得有重擔」。路德 conf.d 的「一兩件即可」只適用於不覺得被這類或更大的罪所壓的人，兩個情況不能用「或」並列為同一衝突條件。路德的一般要求是向聽告解者認自己知道、感覺到的罪（conf.a）。positions[christianity].internal_variation 與 clu.05 的 note 也省去了這個前提。",
+   "suggestion_zh": "寫明分歧在「是否須逐一告明所有重罪」；「一兩件」一律附上「不覺得重罪壓身時」。"
+  },
+  {
+   "where": "conflicts[conf.repair.confession.confess-on-trust]",
+   "severity": "minor",
+   "problem_zh": "description 用「可基於信任而說罪」，主張是「應說罪」（require）。a 方證據引文只是前提句（自認無犯），沒有引到規範句。for_person 漏掉「有破僧之虞」這個必要條件。",
+   "suggestion_zh": "改「可」為「應」；引文改用 paresampi saddhāya āpatti desetabbā；for_person 補上破僧之虞。"
+  },
+  {
+   "where": "conflicts[conf.repair.confession.publicize-sins-against-god]",
+   "severity": "minor",
+   "problem_zh": "只拿錫克 srm.25.a 對照邁蒙尼德。語料中更直接要求公開自陳宗教性過犯的還有破貞戒學生向七家宣告（clm.gautama.23.13-23.c、clm.manu.11.116-122.b），以及《遺訓》04.r 的會眾認過，這些沒有納入。",
+   "suggestion_zh": "把上述主張列入 claims／description，或在 differences[scope] 註明。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "「出家者對大誓的違犯終身懺悔、向師長告白」把兩件事接成一件。《阿耆達摩》(acaranga 2.15) 五誓主張是心、口、身的認罪自責，沒有說向師長；向師長告白出自 Uttarādhyayana。clu.09 把五筆 acaranga 列為「向師長、僧團發露」的 variant 也因此偏寬。",
+   "suggestion_zh": "分開敘述，acaranga 各筆另成一群或標為 peripheral，並指出未指定陳述對象。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "寫成「特定重罪的贖罪方法」，但 clm.manu.11.227-233.a 是一般性的說法（作惡者藉自陳、悔恨、苦行等脫罪）；claims 有收，文字沒有反映。",
+   "suggestion_zh": "補一句「《摩奴法論》另有一般性說法，把自陳列為作惡者脫罪的方法之一」。"
+  },
+  {
+   "where": "comparison.positions[confucianism] / clusters[clu.repair.confession.17]",
+   "severity": "minor",
+   "problem_zh": "clm.chuanxilu.1.043.b 是王陽明對衛輒受感化後會怎麼做的推想，主張的 known_issues 明記沒有給出規範分量；與稱許實際認過的事例並列，沒有區分。",
+   "suggestion_zh": "internal_variation 註明此筆是推想，clu.17 加 note 或改為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.repair.confession.15]",
+   "severity": "minor",
+   "problem_zh": "群規範是向受虧負者承認並賠償，但收入 clm.aquinas-st.2-2.q062.a06.e，該筆是為了不暴露罪行而經司鐸歸還，方向與「向對方承認」相反（雖標 peripheral）。numbers.05.05-10.b 只說賠償。",
+   "suggestion_zh": "移出 a06.e，或加 note 說明它是「賠償但不向對方認罪」。"
+  },
+  {
+   "where": "clusters[clu.repair.confession.04] / [08]",
+   "severity": "minor",
+   "problem_zh": "clu.04（向神職告明）含 clm.trent-cat.3.06.p06.c（常領聖體，不是告解；知識庫的 repair.confession 標記本身可疑）。clu.08（一般倫理）含 clm.trent-cat.2.penance.p23.a，它講的是告解聖事中因羞怯不肯告明。",
+   "suggestion_zh": "p06.c 回報為標記錯誤並註明不屬本群規範；p23.a 移到 clu.04 或 05。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條：(1) 道教唯一一筆 clm.liaofan.1.04.a 是在「佛前」發露，不能說道教有認罪制度，也不能當作道教特有做法。(2) 伊斯蘭所收多為向真主的祈詞與敘事，不能據此說伊斯蘭不要求或禁止向人認過。(3) 印度法典的自陳是特定贖罪法的一部分，不能等同一般的認錯義務。",
+   "suggestion_zh": "補入上述三條。"
+  },
+  {
+   "where": "comparison（涵蓋範圍）",
+   "severity": "minor",
+   "problem_zh": "本概念的標記有缺口：clm.uttaradhyayana.26.p02.m（認罪後誦懺悔經）、29.p02.d/e（自責與師前懺悔）、clm.sifen-bhiksuni.pd07.a、pd08.a（同 pd01–06 的向比丘尼懺悔）、clm.youposai.13.p01.j（勸弟子懺悔）都標在別的概念。其中耆那教的 nindā／garhā 之分直接關係到「向誰承認」。",
+   "suggestion_zh": "在 notes_zh 註明，或回頭補標 repair.confession 後納入分群。"
+  }
+ ]
+}

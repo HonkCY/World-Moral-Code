@@ -1,0 +1,79 @@
+{
+ "concept": "self.self_examination",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "386 筆主張都有歸群，各傳統主張 id 與系統相符，十二個傳統齊全。主要問題有三：道教立場誤稱所收主張均出自《功過格》（實際 14 筆中 11 筆出自《了凡四訓》）；「固定時刻回顧」的同意點與分群把沒有時點要求的古蘭經文併入；「先省察自己」的同意點把可糾正他人與不觀他人併為一項。其餘為理由欄誤置、立場與差異的遺漏、兩則衝突的類型與少數分群歸屬。檢查以主張摘要為主，僅對部分主張讀了完整紀錄，未逐筆核對原文。",
+ "issues": [
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "major",
+   "problem_zh": "internal_variation_zh 寫「所收主張均出自《功過格》」，與語料不符：本概念的 daojiao 主張共 14 筆，其中 11 筆出自《了凡四訓》（clm.liaofan.*），且多為 recommend／praise。position_zh、stances（只列 require）、scope、reasons、claims 都只反映功過格，漏掉反躬內省、日日知非改過、受謗自反、謙虛自反、真善須根於心等。",
+   "suggestion_zh": "改寫立場：分出《功過格》的簿冊記功過與《了凡四訓》的改過、反躬、自察兩層；stances 補 recommend、praise；claims 加入 clm.liaofan.1.06.g、clm.liaofan.2.03.d、clm.liaofan.3.08.d 等；註明《了凡四訓》為融合儒釋道的家訓，歸類於 daojiao 不代表道教經典立場。"
+  },
+  {
+   "where": "comparison.agreements[1]（固定時刻回顧當日或為日後清點）；clusters[clu.self.self_examination.01]",
+   "severity": "major",
+   "problem_zh": "以「固定時刻回顧當日『或』為日後清點」把兩種不同要求併成一項相同點。clm.quran.059.r03.b（及引同一節經文的 clm.riyad.019.c）只說察看為「明日」預先做了什麼，沒有固定時刻、每日頻率或回顧當日的要求，卻列入同意點，並放進標籤為「每天定時回顧自己當日的言行」的 clu01。耆那教一筆的日夜程序與功過格的睡前記錄則確有時點。",
+   "suggestion_zh": "agreements[1] 移除 islam 及 clm.quran.059.r03.b，只保留有明確時點者；兩筆伊斯蘭主張移出 clu01，改入面向死後／清算的 clu15，或另立「為來日清點所作所為」群。"
+  },
+  {
+   "where": "comparison.agreements[0]（先省察自己，再（或而不）評斷他人）",
+   "severity": "major",
+   "problem_zh": "括號「再（或而不）」把相反的兩種下一步併為相同點：馬太、路加是先除自己的梁木，然後可以去掉弟兄的木屑（仍可糾正）；法句經 50 頌與四分律戒偈是只看自己、不看他人作不作。這正是同一檔案中兩則衝突要處理的差異。kind 標 same_norm_different_reasons，但所引 sifen 與 dhp 主張沒有理由欄，「理由不同」沒有依據；相同的只是「省察自己」這一部分。",
+   "suggestion_zh": "改為「都要求把檢查的對象先放在自己身上」，kind 用 overlapping，並在 differences 增列一項：之後是否過問他人（可糾正／有資格條件後舉罪／不觀他人）。"
+  },
+  {
+   "where": "comparison.positions[theravada].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「生計依賴他人」列為自省的理由，但 clm.pli.an10.48.b 中它是出家人要省察的內容（十事之一），該主張沒有任何 justification。",
+   "suggestion_zh": "自理由中刪除，改在 position_zh 說明出家人常省十事（身分、生計依賴他人、離別、業等）。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "stances 漏 permit（clm.jinsilu.04.054.a）。另外未提語料內對自責的限度：clm.chuanxilu.1.106.a（悔悟貴在改過，不可留滯）、clm.jinsilu.05.023.b（不可長留悔恨，與要求「不可無自責」的 05.023.a 同段）。這兩筆掛在別的概念，但直接限定本概念的自省自責。",
+   "suggestion_zh": "stances 補 permit；internal_variation_zh 加一句「自責不可缺，但所收注家與王守仁也有不可長留悔恨的限定」，並引上述主張。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "「所收四筆方向一致」未說明 clm.riyad.019.c 是《利雅德聖訓園》引用與 clm.quran.059.r03.b 相同的經節，獨立內容少於四筆；「為死後預備」的理由來自聖訓一筆（clm.riyad.005.p02.c），經文主張本身只用「明日」。",
+   "suggestion_zh": "註明兩筆為同一經文，理由欄標出所依主張。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺少「省察結果是否要向他人說出」的差異：有只在心中（clm.analects.05.26.a 內自訟）、向導師或智者發露（clm.pli.mn61.p02.b、clm.pli.mn20.p02.b）、向聽告解者承認（clm.luther-sc.conf.b）、向教讀據實回答（clm.chuanxilu.2.196.a）。summary 提到「向人發露」，differences 沒有對應項目。另 reasons 一項漏了伊斯蘭與道教。",
+   "suggestion_zh": "增列 aspect=form 或 norm 的差異並附上述主張。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項：(1) daojiao 的內容只來自《功過格》與《了凡四訓》，不能推為道教整體立場；(2) 儒家與上座部大量主張出自朱熹、葉采與上座部注釋，不能當作經文本身的要求。",
+   "suggestion_zh": "補上這兩項。"
+  },
+  {
+   "where": "conflicts[conf.self.self_examination.meditation-or-constant-scrutiny]",
+   "severity": "minor",
+   "problem_zh": "兩筆出自同一段、同一人的話，原文已自行說明先後次第（resolution 也這樣寫、狀態 settled），不屬適用對象不同的衝突。side a 的引文「教人為學，不可執一偏。」也沒有顯示靜坐、暫緩省察的內容。",
+   "suggestion_zh": "type 改 no_conflict（可列 alternative interpretive）；side a 換成同段中講初學且教靜坐的原句。"
+  },
+  {
+   "where": "conflicts[conf.self.self_examination.observe-others-failings]",
+   "severity": "minor",
+   "problem_zh": "標 contextual，但兩筆的差別主要靠「觀察的目的」這一讀法化解（resolution 自承是整理者讀法），不是對象、時間或前提的明文區分。另外兩筆對象不同（法句經偈為一般人，增支部為比丘），conditions_zh 未提。",
+   "suggestion_zh": "type 改 interpretive（alternative contextual），conditions_zh 寫明對象差異。"
+  },
+  {
+   "where": "clusters[clu.self.self_examination.07]",
+   "severity": "minor",
+   "problem_zh": "標籤為「領聖事或告解之前（及之後）省察良心」，但 clm.2-corinthians.13.05-10.a（察驗自己是否在信仰中）與聖事、告解無關；clm.trent-cat.2.penance.p23.d、.e、.g 主要是聽告解者如何對待未準備者的職責。",
+   "suggestion_zh": "2-corinthians 移至 clu06 或 clu17；三筆聽告解者主張改標 peripheral 並加 note。"
+  },
+  {
+   "where": "clusters[clu.self.self_examination.15]、clusters[clu.self.self_examination.03]、clusters[clu.self.self_examination.17]",
+   "severity": "minor",
+   "problem_zh": "部分成員與群的規範不合：clu15 的 clm.chrys-mt.h070.p08.c（到修道者處學習）、h020.p07.a（反覆聽訓誡）不是思惟業果、死亡或審判，clm.pli.mn101.p05.c 是以苦行策勵；clu03 的 clm.mt-deot.1.04.b（時常衡量品性調向中道）與 clm.chuanxilu.3.291.a（百倍用功盡孝）不是念頭起時當下對治；clu17 的 clm.2-esdras.04.13-25.a 講人理解力的限度，不是認識自己的過失。",
+   "suggestion_zh": "改標 peripheral 並加 note_zh 說明差別，或另行歸群。"
+  }
+ ]
+}

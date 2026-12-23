@@ -1,0 +1,103 @@
+{
+ "concept": "war.peacemaking",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭平實，多數主張的條件與讀法有註記，沒有發現虛構的主張。需要修正的主要是：申命記「先提和平」漏掉適用範圍，並連帶影響亞捫、摩押衝突；〈盜跖〉中遭拒斥的勸說被當作道家材料；上座部護親族敘事被寫成親族相殘；一條一致陳述的上座部依據不成立且抹去《古蘭經》49:9 的作戰要求；孟子與〈初見秦〉的衝突誤標為 logical。未發現明顯遺漏的重大衝突。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism] | clusters[clu.war.peacemaking.04]",
+   "severity": "major",
+   "problem_zh": "clm.deuteronomy.20.10-20.a 的條件是「對遠方、非所列各族的城邑作戰時」，立場、scope_zh 與群的 norm_zh 都寫成一般的「攻城前先提和平」。同一段落（20:11、20:15–17）另顯示：接受和平者要服勞役，所列各族不適用此做法。漏掉條件會讓讀者以為是對一切敵人的對等和議。",
+   "suggestion_zh": "scope_zh 與 norm_zh 註明《申命記》限遠方、非所列各族的城；《誡命書》另排除亞捫、摩押。cannot_claim 加「不能說猶太文本要求對一切敵人先提和平，或所提的和平是對等和約」。"
+  },
+  {
+   "where": "conflicts[conf.war.peacemaking.ammon-moab-exception]",
+   "severity": "major",
+   "problem_zh": "conditions_zh 說「僅在對象是亞捫或摩押時兩者指向相反」，並把申命記列為其中一方；但 clm.deuteronomy.20.10-20.a 只及於遠方城邑，沒有主張顯示它涵蓋亞捫、摩押。實際形成「一般規則與例外」的是 neg056.b（主張本身的 exceptions 已載）與 neg056.a。",
+   "suggestion_zh": "改型為 no_conflict（或保留 contextual，但 alternative_types 不用 intra_tradition），說明申命記的範圍本不重疊，例外是《誡命書》就自己重述的一般規則所列。"
+  },
+  {
+   "where": "clusters[clu.war.peacemaking.03] | comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.29.03.c 是〈盜跖〉中孔子對盜跖的勸說，同篇盜跖隨即全盤拒斥，並斥孔丘之道為詐偽（clm.zhuangzi.29.04.p01.a、p02.d）。分析把它列為遊說群的 core 成員，又放進道家立場的主張清單而未作任何說明，容易讀成《莊子》或道家贊同這項勸告。",
+   "suggestion_zh": "自道家立場移除，或明寫「敘事人物孔子的勸說，同篇遭盜跖拒斥，不代表道家主張」；群內改為 peripheral 並加同樣註記。"
+  },
+  {
+   "where": "comparison.positions[theravada] | clusters[clu.war.peacemaking.01]",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.dhp.04.03.p05.d 所記是毘琉璃王（Viṭaṭūbha）率軍攻打釋迦族，佛陀為護親族前往阻止；不是親族內部相殘。position_zh 寫「勸止為水源、舍利或親族相殘而起的爭鬥」失實，群 01「同一親族、民族或信仰群體內部不應交戰」也不涵蓋此事。同段敘事後文佛陀第四次未再前往，軍隊仍出兵，分析未提。",
+   "suggestion_zh": "改為「阻止外來軍隊進攻自己的親族（敘事）」，自群 01 移出，改歸調停群；如提及此事，註明其結局與業報解釋出自同一敘事段落。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「同一親族、民族或信仰群體內部應停止相殘並和解」列入上座部，所引 clm.pli-att.sn1.37.p01.a 的規範與理由是「勿為價值低的水毀掉人命」，沒有以親族或同群體身分為要求。另外 clm.quran.049.r01.g 要求先對侵越一方作戰直到其回歸，再行調解，與其他各方的「停手」不同；一致陳述抹去了這個差別。",
+   "suggestion_zh": "移除上座部（或改寫為不含「同群體」的「勸止眼前的交戰」）；陳述或 differences 中寫明《古蘭經》49:9 包含對侵越方作戰。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "position_zh 只寫「信士內戰應調解」，省去主張本身的內容：一方侵越時要與之作戰，直到它回歸，之後公正調解（clm.quran.049.r01.g 的證據引文；群 01 註記已提及，立場與摘要未反映）。",
+   "suggestion_zh": "改為「信士兩群交戰應調解；若一方侵越，須與之作戰至其回歸，再公正調解」。"
+  },
+  {
+   "where": "conflicts[conf.war.peacemaking.conquest-withdraw]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但依規範 logical 須是相同條件下要求相反。本條自己寫明兩者情境不同：孟子答的是齊已取燕、諸侯將謀救燕；〈初見秦〉是進言者回顧秦對荊、魏的戰事。「同樣是強國占軍事上風」不足以視為相同條件。",
+   "suggestion_zh": "改為 contextual（alternative_types 可列 logical 並說明需假設的條件），resolution_zh 相應調整。"
+  },
+  {
+   "where": "conflicts[conf.war.peacemaking.no-peace-vs-vision]",
+   "severity": "minor",
+   "problem_zh": "兩邊對象不重疊：禁令針對亞捫、摩押與引述命令中的當地外族，異象談埃及、亞述與列國，時間又一在當下一在將來。這是檢查後不構成衝突，標 contextual 偏重。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.war.peacemaking.yi-to-end-war]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 說「公開標舉仁義時兩者評價相反」；孟子章是教遊說者以仁義而非利向君主進言，沒有說公開標舉；徐無鬼否定的是君主自己以愛民、為義偃兵之策。兩邊的行動者與做法不同。alternative_types 列 logical 缺少依據。",
+   "suggestion_zh": "conditions_zh 寫明行動者差異與「須把孟子的進言讀成標舉仁義之名」這一讀法前提；刪去 logical 或改列 contextual。"
+  },
+  {
+   "where": "conflicts[conf.war.peacemaking.superiority-future]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 已說不構成同一條件下的相反要求（將來佔優對當下佔優），type 卻是 contextual、no_conflict 只列備選。",
+   "suggestion_zh": "主型改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.war.peacemaking.hanfeizi-peace]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh 同一句先說「面對已結怨且可取勝的鄰國時兩者方向不同」，又說〈解老〉講的是平時不結怨；所收〈解老〉主張沒有談已結怨且可取勝的情況。",
+   "suggestion_zh": "刪去前半，寫明兩者所設情境不同，〈解老〉對已結怨的情況未表態。"
+  },
+  {
+   "where": "clusters[clu.war.peacemaking.05]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 是回應對方停手或願和的一方該怎麼做，但 clm.quran.008.r02.d 是直接對敵對一方說「停止較好」，行為者與要求不同；clm.quran.002.r25.r 沒有「對方停止敵對」的條件。",
+   "suggestion_zh": "norm_zh 改為包含「勸告敵方停止」，或把 002.r25 只留在群 09。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "「勝後撤兵偃兵」讀成儒家一般主張；孟子 1B.11 是對齊宣王特定危局的建議，《荀子》08.06 是伐紂後的敘事，該主張的已知問題明說未提出為普遍原則。",
+   "suggestion_zh": "改為「就齊取燕之事建議撤兵還俘；敘述伐紂後偃兵」。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 只寫「戰爭關乎大國存亡」，這是〈初見秦〉進言者除敵主張的前提，不是〈解老〉以禮義待鄰、少用兵的理由。",
+   "suggestion_zh": "分篇寫理由；〈解老〉部分依 clm.hanfeizi.20.21.a，未給理由則直說。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "「止兵救世」出自〈天下〉篇對宋鈃、尹文一派的述評（clm.zhuangzi.33.06.e），立場句直接當作道家的肯定。",
+   "suggestion_zh": "寫明「〈天下〉述宋鈃、尹文之學」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：上座部五筆中多數出自注釋敘事（僅 clm.pli.dn16.p33.a 標為原典），不能當作佛陀對一般戰爭的普遍教誡；以賽亞、彌迦等將來景象不能當作現行的締和命令。",
+   "suggestion_zh": "補入上述兩項。"
+  }
+ ]
+}

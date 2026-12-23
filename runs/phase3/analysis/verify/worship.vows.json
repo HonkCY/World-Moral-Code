@@ -1,0 +1,91 @@
+{
+ "concept": "worship.vows",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "474 筆主張都已分群，整體立場摘要大致符合主張。主要問題在衝突紀錄的證據：breach-scope 的 b 方引文講的是沙彌，與所述立場相反；兩條佛像前／自受八齋的紀錄，引文沒有包含構成對立的句子。另外，「內容不正當的誓願」這項共同點漏了猶太教；耶弗他衝突沒有提猶太教自己的解除與撤銷規定。其餘是分群混雜、限定詞省略、例外與 cannot_claim 不全等次要問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.worship.vows.breach-scope].evidence(side b)",
+   "severity": "major",
+   "problem_zh": "b 方要表達的是「在家人破一戒只破一戒」，但引文是「sāmaṇerānañcettha ekasmiṃ bhinne sabbānipi bhinnāni honti」，講的是沙彌破一戒即全破，和 b 方立場相反。",
+   "suggestion_zh": "改引 clm.pli-att.kp2.p03.b 的「Gahaṭṭhānaṃ pana ekasmiṃ bhinne ekameva bhinnaṃ hoti」。"
+  },
+  {
+   "where": "conflicts[conf.worship.vows.eight-precepts-self-undertaking]",
+   "severity": "major",
+   "problem_zh": "兩段引文都撐不起所述的對立。a 方只引「從他三受」，沒有引「不得佛像邊受，要當從人」。b 方只引「應在比丘、比丘尼或優婆塞、優婆夷面前出聲受持」，沒有引找不到他人時可自受的句子。只看證據，兩邊反而都要求從人受。",
+   "suggestion_zh": "a 方加引「是故不得佛像邊受，要當從人。」；b 方改引「Aññaṃ alabhantena attanāpi adhiṭṭhātabbaṃ, vacībhedo pana kātabboyeva.」。另外，type 標 contextual 的理由只是「兩個傳統各自適用」，並非對象或條件不同；在 conditions_zh 所設的情境下，可改列 logical（跨傳統），或寫明 contextual 指的是傳統歸屬。巴利側可補 clm.pli-att.kp2.p03.a（優婆塞自受亦算）。"
+  },
+  {
+   "where": "conflicts[conf.worship.vows.self-vow-before-image].evidence(side a)",
+   "severity": "major",
+   "problem_zh": "衝突問的是佛像前可否受戒，a 方引文「若有從他三受三歸，三受八戒……」完全沒提佛像。",
+   "suggestion_zh": "改引或加引 youposai.21 的「是故不得佛像邊受，要當從人。」（clm.youposai.21.b 的第二段證據）。"
+  },
+  {
+   "where": "comparison.positions[judaism] / agreements[1]",
+   "severity": "major",
+   "problem_zh": "「違逆神命的誓願不應立或不應履行」只列基督宗教、印度教、伊斯蘭教，漏了猶太教。語料中有 clm.sefer-hamitzvot.neg014.a（不得以偶像之名起誓許願）、clm.jeremiah.44.24-25.a（向天之女王還願受斥責）、clm.deuteronomy.23.17-20.b（特定所得不可用於還願）。猶太教的 position_zh 也沒提內容或方式不正當的誓願，讀者容易以為猶太教只講一經出口必須履行。",
+   "suggestion_zh": "agreements[1] 加入 judaism 與上述主張；position_zh 與 claims 補「指向偶像或以不潔所得還願者受禁」。也可考慮加入 sikhism（clm.srm.16.g），並註明那是對他教權威與還願的排斥。"
+  },
+  {
+   "where": "conflicts[conf.worship.vows.irrevocable-vow]",
+   "severity": "major",
+   "problem_zh": "標題與 systems 把猶太教放在「出口之願不可收回」一方，依據只有耶弗他父女在敘事中的話。resolution_zh 沒有提語料內猶太教自己的解除與撤銷規定（clm.sefer-hamitzvot.pos095.b 智者可解除、clm.sefer-hamitzvot.pos095.c 與 clm.numbers.30.10-16.c 父、夫可撤銷），會讓人以為猶太教要求履行害人之願。另外，clm.mark.07.01-13.e（奉獻宣告不免除對父母的責任）和猶太教「言語所承擔者須履行」（clm.sefer-hamitzvot.pos094.a、neg157.a）正好碰到同一問題，也沒有處理。",
+   "suggestion_zh": "resolution_zh 補猶太教內部的解除與撤銷路徑（並註明語料未說這些能否適用於耶弗他之例），列為 intra_tradition 的候選型別；Korban 段可併入本條或另立 interpretive 紀錄。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "把向神許的願（neder、nadhr）和受持戒行（sīla、vrata、大誓）合為 same_norm_different_reasons，和 cannot_claim「不能把 vrata、neder、nadhr、sīla 視為同一概念」有張力，也蓋掉了猶太教可解除、可撤銷，與他傳統補贖方式的差別。錫克教有違犯守則須受處分的主張（clm.srm.24.p01.m），卻未列入。",
+   "suggestion_zh": "kind 改為 overlapping，statement_zh 註明對象不同（許願／受戒）且部分傳統另有解除或例外；可加入 sikhism。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "statement_zh 說「佛典與耆那在家戒以受持範圍界定邊界」，claims 裡沒有任何佛典主張。同時漏了語料中明確的豁免：clm.riyad.264.c（對不擁有之物的誓願不負義務）、clm.manu.05.084-092.h（送葬不破誓）、clm.vidura.39.049-057.n（八事不破誓）。",
+   "suggestion_zh": "補 clm.pli-att.dn5.p04.f 或 clm.youposai.14.p03.w，並加一句伊斯蘭與印度教的豁免情形。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "「守貞或獨身誓願受讚許或被禁止」省掉了威斯敏斯特原文的限定 intangling（使人受纏累的），讀起來像全面禁止獨身誓願。conf.worship.vows.christian-celibacy 的 conditions_zh 說兩邊給出相反指引，同樣說得太滿。",
+   "suggestion_zh": "改為「守童貞願受讚許；使人受纏累的獨身誓願被禁止」，conditions_zh 加「若威斯敏斯特的限定涵蓋該願」。"
+  },
+  {
+   "where": "conflicts（漏記）/ conflicts[conf.worship.vows.silence-vow]",
+   "severity": "minor",
+   "problem_zh": "clm.yogasutra.2.32.f 把「兩種默行」列在苦行之內並加以勸勉，與巴利律禁受默然戒（clm.pli.vin.kd04.01.p02.a）是更直接的對照。現有紀錄只拿耆那英譯的 Vow of Silence 來比，也沒有提到這一筆。",
+   "suggestion_zh": "在本衝突加入該主張，或另立 contextual 紀錄（對象、傳統不同），並註明默行的具體形式以原文為限。"
+  },
+  {
+   "where": "clusters[clu.worship.vows.19]",
+   "severity": "minor",
+   "problem_zh": "標籤是「耆那出家大誓與出家誓願」，成員卻含印度教文本 clm.yogasutra.2.31.a、2.31.b、2.30.j。2.31 講不受種類、地點、時間、情況限制的大誓，主張本身沒有限定耆那出家者。",
+   "suggestion_zh": "標籤改為「全面持守的大誓（耆那出家誓；瑜伽經大誓）」，或把瑜伽經主張另立一群。"
+  },
+  {
+   "where": "clusters[clu.worship.vows.21]",
+   "severity": "minor",
+   "problem_zh": "印度教誓行群收了上座部的 clm.pli-att.sn11.20.e（善持行者的定義），不屬於 vrata 與補贖的規範。",
+   "suggestion_zh": "自本群移除（它已在 clu.worship.vows.17）。"
+  },
+  {
+   "where": "clusters[clu.worship.vows.17]",
+   "severity": "minor",
+   "problem_zh": "標籤寫波羅提木叉律儀，成員含天主教修會的服從範圍（clm.aquinas-st.2-2.q104.a05.c、d）。這兩筆談的是服從上級的界限，規範內容不同。",
+   "suggestion_zh": "另立「修會服從誓願的範圍」一群，或改列 peripheral 並在標籤註明。"
+  },
+  {
+   "where": "clusters[clu.worship.vows.04] / [clu.worship.vows.05]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.04.072-081.w（不向首陀羅指定誓行）是限制誰可受指導，不是誓願內容不正當，卻放在 04；05 的「效力、撤銷與解除」又混入「哪些行為不破誓」（manu.05.084-092.h、vidura.39.049-057.n）。",
+   "suggestion_zh": "前者移出 04（可歸受持資格）；不破誓的豁免另立一群。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "沒有提醒讀者：起誓（oath）另屬 speech.oaths。語料有 clm.matthew.05.33-37.a、clm.james.05.07-12.c 的「不可起誓」，本比較未納入；讀者可能由基督宗教「合法誓願應履行」推成基督宗教文本一概贊成起誓許願。",
+   "suggestion_zh": "加一條：「本概念不含起誓的可否；新約另有不可起誓的主張（見 speech.oaths），不能由本比較推論基督宗教對起誓的立場」。"
+  }
+ ]
+}

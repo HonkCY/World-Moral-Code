@@ -1,0 +1,67 @@
+{
+ "concept": "self.mean",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體忠於主張，用語中性，各傳統的「中」所指不同也有分開說明。主要缺漏是《品性律》1:5（極端謙卑屬虔敬者的加碼標準）與 2:3（驕傲上禁止守中）的內部張力沒有列出。其餘為次要問題：法家立場語句易誤讀、少數分群併入不同規範或未註明譯者腳註、個別一致點概括過寬、不可主張清單不全。檢查方式為通讀主張摘要並抽查部分完整紀錄，並非逐筆核對引文。",
+ "issues": [
+  {
+   "where": "conflicts（缺：邁蒙尼德 1:5 與 2:3 論謙卑）／comparison.positions[judaism].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "漏列傳統內部的張力。clm.mt-deot.1.05.a 說遠離傲慢到另一端、極其謙卑是「虔敬者」的標準（超出一般要求），只到中間的「謙和」就是智者的標準；clm.mt-deot.2.03.a 卻說驕傲上禁止守中，只做謙和的人並非善道。一處是加碼的虔敬，一處是所有人的要求。現有衝突只處理了憤怒（1:4 對 2:3）；謙卑衝突只拿 2:3 去對基督教與耆那，judaism 的 internal_variation_zh 也只寫「智者居中、虔敬者略偏一端」「第二章另立要求」。該主張的 known_issues 另記有 1:5 本身「稍微偏離」與「直到另一端極點」的不一致。",
+   "suggestion_zh": "新增 intra_tradition 衝突（備選 interpretive），claims 列 clm.mt-deot.1.05.a、clm.mt-deot.2.03.a，狀態 contested；並在謙卑衝突與 internal_variation_zh 中註明：以 2:3 代表猶太立場時，1:5 的讀法不同。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "「另有一條批評行為適中者反被貶稱」語句不通，容易讀成法家批評行為適中的人。clm.hanfeizi.45.03.b 的意思相反：批評守法聽令、言行適中的人反而被貶稱；該批評之意也是由對照推得（interpretive），重點是臣民服從，不是取中。",
+   "suggestion_zh": "改為「另一條批評守法聽令、言行適中的臣下反被貶為『不肖』等（批評之意由對照推得，重點在服從，不在取中）」。"
+  },
+  {
+   "where": "clusters[clu.self.mean.16]",
+   "severity": "minor",
+   "problem_zh": "clm.hanfeizi.45.03.b 不是為政者執中或聽政中和，而是臣下服從者受貶，列入「治理與政事執中」會把不同規範併在一起。",
+   "suggestion_zh": "移出本群，或改標 peripheral 並以 note_zh 說明。"
+  },
+  {
+   "where": "clusters[clu.self.mean.08]、clusters[clu.self.mean.19]",
+   "severity": "minor",
+   "problem_zh": "clm.mt-matnot-aniyim.04.08.c、04.16.c 是現代譯者 Meszler 的腳註，不是邁蒙尼德原文；分群中沒有任何註記。04.08.c 在第 19 群標為 variant，會被讀成猶太原典主張宗教實踐不可過度。",
+   "suggestion_zh": "標為 peripheral，並在 note_zh 註明是現代譯者腳註。"
+  },
+  {
+   "where": "clusters[clu.self.mean.12]",
+   "severity": "minor",
+   "problem_zh": "clm.mozi.25.11.b 以節用定葬埋上限（薄葬），理由與儒家依禮定「中」、過與不及皆不可不同；併為「禮樂喪祭的分寸」的 variant 會遮住差異。differences[form] 也只從「具體數目」上把兩者並列。",
+   "suggestion_zh": "note_zh 註明墨家條文只定節儉的限度、理由是節用，或另立一群；differences 補一句理由不同。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh",
+   "severity": "minor",
+   "problem_zh": "「中道指……八支道以及離常斷二見」漏了語料中另有的界定：clm.pli.an3.156-162.c、.d、.e 把四念處、四正勤、四神足等也稱為中道（已收在第 21 群 variant，但立場摘要與 internal_variation_zh 沒有反映）。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 補上：增支部另以念處、正勤、神足等道品界定中道。"
+  },
+  {
+   "where": "comparison.agreements（飲食與身體需要要有度）",
+   "severity": "minor",
+   "problem_zh": "「不過量也不至傷身」超出部分引用主張：clm.dizigui.3.04.b 只說不可超過限度，沒有下限或傷身的考慮；薄伽梵歌與清淨道論則明確連斷食、自苦一併排除。一句話合併後遮住「只設上限」與「兩端都排除」的差別。同樣設限的 clm.mt-deot.1.04.d（只欲求身體所需）未列。",
+   "suggestion_zh": "改為「飲食等身體需要不可過量」，另註明部分傳統同時排除過度節制。"
+  },
+  {
+   "where": "conflicts[conf.self.mean.anger-judaism-christianity]／comparison.differences",
+   "severity": "minor",
+   "problem_zh": "漏掉很接近的對照：clm.chuanxilu.3.235.a 說怒人時心仍廓然、不曾動一點氣，與 2:3「外表顯怒、內心平靜」相近，又與阿奎那「怒得少於理性所要求也可能有惡」形成對比。現在憤怒問題只呈現猶太與基督教，該主張僅放在第 4 群 variant。",
+   "suggestion_zh": "在差異或衝突說明中加入王陽明此條（保留其「忿懥不能沒有，只是不可有」的限定），並列入第 5 或第 6 群為 variant。"
+  },
+  {
+   "where": "conflicts（缺）／comparison.differences：固定的中與道家注解的居中",
+   "severity": "minor",
+   "problem_zh": "孟子、近思錄反對執一定之中（clm.mencius.7A.26.a、clm.jinsilu.01.029.b），郭象注主張「立其中央」、忘善惡而居中（clm.zhuangzi.19.05.b、.e、clm.zhuangzi.03.01.f），與儒家以天理、正為中不同。differences 三項衡量方式完全沒有提道家。",
+   "suggestion_zh": "在 differences[assumptions] 補道家注解一方；是否構成衝突可標為待定。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "漏列印度教（本概念只有 3 條），卻列了法家、墨家、斯多葛、耆那。也沒有提醒：猶太材料以邁蒙尼德《品性律》為主、道家多為注文（只寫在 notes_zh）、上座部平衡條文多出自注釋書，不能當作各傳統整體的看法。",
+   "suggestion_zh": "把印度教加入資料過少的清單，並補上述語料偏向。"
+  }
+ ]
+}

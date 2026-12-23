@@ -1,0 +1,97 @@
+{
+ "concept": "social.custom",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，衝突類型大多考慮了對象與條件。主要問題：印度教後果欄與所引主張不符；錫克教條目被當成「異地從當地俗」；漏掉猶太教與基督教對人所傳傳統的張力；中庸「生今反古」被歸入「制度可隨時變通」；居他國衝突漏掉原典自帶的三世例外。另有若干分群、同意類型、缺漏衝突與 cannot_claim 的次要問題。抽查了關鍵主張，未逐條核對全部成員與引文。",
+ "issues": [
+  {
+   "where": "comparison.positions[hinduism].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫「所收主張多未列後果」，但所引首條 clm.manu.04.150-163.h 列有明確後果：善行帶來壽命、子嗣、不竭財富並消除不祥；惡行者受譴責、受苦、多病短壽。clm.manu.04.175-184.n 也說行父祖之路便不受損害。這樣寫會讓人以為印度教所收條目幾乎沒有以後果支持遵行善行。",
+   "suggestion_zh": "改為照主張列出後果（長壽、子嗣、財富、免於譴責與疾病、不受損害），再註明地方慣行效力的條目多未列後果。"
+  },
+  {
+   "where": "comparison.summary_zh | comparison.agreements[0] | clusters[clu.social.custom.01]",
+   "severity": "major",
+   "problem_zh": "總結稱「到異地從當地俗」錫克教也有條目。clm.srm.11.a 只說全經誦讀結束處（Mundāvaṇī 或 Rāgmālā）依當地沿用慣例，沒有身在異地或從當地俗的情境。分群 01 又把它列為 core（norm 為「到某地或住在某地時…照當地通行的做法」）。",
+   "suggestion_zh": "從總結的「到異地」清單移除錫克教；分群中改為 variant 或 peripheral 並註明「僅指儀節依本地沿用慣例，不涉旅居」；agreements[0] 註明各條情境不同。"
+  },
+  {
+   "where": "conflicts[conf.social.custom.apostolic-and-human-tradition] | conflicts（缺漏） | comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉猶太教與基督教對「人所傳的傳統」的評價張力：clm.avot.3.13.b 稱傳統（מָסֹרֶת）是妥拉的籬笆，clm.mark.07.01-13.b、clm.matthew.15.01-09.c 記耶穌斥責法利賽人和文士為傳統廢棄神的誡命。比較中只處理基督教內部（保羅與福音書），兩邊的關係完全沒有寫。",
+   "suggestion_zh": "新增一組衝突（type 建議 interpretive 或 contextual，status contested）：註明 avot 未說「傳統」指什麼，福音書所責的是特定做法（Korban），不可推成基督教否定猶太傳統或猶太教以傳統凌駕誡命；至少在 differences 中記錄。"
+  },
+  {
+   "where": "clusters[clu.social.custom.11].members[clm.zhongyong.28.c]",
+   "severity": "major",
+   "problem_zh": "clm.zhongyong.28.c 被列為「制度風俗可隨時代損益變通／不必照搬古代」的 core。原文同段是「愚而好自用，賤而好自專，生乎今之世，反古之道」，接著說非天子不議禮、不制度、不考文，歸結為從當今所用之周禮。要求的是遵從現行王制、無位無德者不得自行改作，不是制度可依時勢調整。",
+   "suggestion_zh": "移出 core：改入「遵從現行王制／不自行改作」的群（可與 clm.zhongyong.28.f、clm.xunzi.27.104.a 對照），或保留為 peripheral 並在 note_zh 說明。"
+  },
+  {
+   "where": "conflicts[conf.social.custom.abroad-home-or-local].resolution_zh",
+   "severity": "major",
+   "problem_zh": "化解方式漏掉 clm.liji.02.005.a 本身附的例外：去國三世、本國朝廷已無爵祿位列且不再通告者，被起用之日起改從新國之法。這是原典對「守故俗或從當地俗」的直接處理，只舉事項區分與鄭玄說明並不完整。",
+   "suggestion_zh": "在 resolution_zh 與 conditions_zh 補上此例外，並註明 Legge 與鄭玄對「爵祿有列」一句的讀法不同。"
+  },
+  {
+   "where": "conflicts（缺漏）：法家逆俗 vs 儒家順俗",
+   "severity": "minor",
+   "problem_zh": "clm.hanfeizi.14.05.c、clm.hanfeizi.18.05.b 要求治國者必要時逆世俗、違民意；clm.xunzi.27.053.c 說政教與習俗相順而後行，clm.liji.05.040.a 要求不易其俗。對象同為治國者，現有衝突只處理「法古或依今」，沒有處理「順俗或逆俗」。",
+   "suggestion_zh": "新增一組衝突（contested），或併入 former-kings 衝突時明確分成兩個問題。"
+  },
+  {
+   "where": "conflicts[conf.social.custom.ancient-or-present].claims",
+   "severity": "minor",
+   "problem_zh": "clm.xunzi.31.01.a（生今之世，志古之道，居今之俗，服古之服）與 clm.zhongyong.28.c（生今反古招災）字面對照最直接，未納入。31.01.a 同時說「居今之俗」，也有助於化解。",
+   "suggestion_zh": "加入 claims 與 evidence，並在 resolution_zh 說明。"
+  },
+  {
+   "where": "conflicts[conf.social.custom.zhuangzi-follow-or-not]",
+   "severity": "minor",
+   "problem_zh": "同一段經文的原文讀法 clm.zhuangzi.12.15.c（媚俗從眾而不自知為愚）與郭象讀法 clm.zhuangzi.12.15.f（隨時從俗）方向不同，且是主張紀錄中互列的 alternatives，衝突中只收郭象一方。",
+   "suggestion_zh": "把 12.15.c 納入，寫明這是原文與注解在同一段上的分歧。"
+  },
+  {
+   "where": "conflicts[conf.social.custom.keep-or-reshape-local-custom].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "「文本未視為矛盾」沒有依據；clm.liji.05.042.p01.d 的紀錄寫明「原文沒有說明兩者如何調和」。「生活習性保留、道德教化齊一」是整理者的讀法。",
+   "suggestion_zh": "改為「原文沒有說明兩句如何調和；一種讀法（整理者推論）是…」。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，實際要求不同：clm.mozi.25.11.a 是說沿行習俗不能證明合於仁義（判斷問題）；clm.ezekiel.20.13-26.a 是禁止遵行先祖與偶像相關的特定律例；古蘭經是責難以祖傳拒絕啟示。",
+   "suggestion_zh": "kind 改為 overlapping，statement 寫出三者差別；Ezekiel 註明不是泛指一切祖傳風俗。"
+  },
+  {
+   "where": "clusters[clu.social.custom.17].members[clm.ezekiel.20.13-26.c, .d]",
+   "severity": "minor",
+   "problem_zh": "群的要求是「不可因祖先如此而拒絕啟示或神的律例」。20.13-26.c（遵行神的律例典章）是另一條正面命令，本身不涉祖先做法，卻列為 core；該主張紀錄也把它與 26.a 分開。",
+   "suggestion_zh": "26.c 改為 peripheral 並加註（與 26.d 同樣處理），或移出此群。"
+  },
+  {
+   "where": "clusters[clu.social.custom.14].members[clm.xunzi.08.08.e]",
+   "severity": "minor",
+   "problem_zh": "列在「順應世俗、不標新立異」。主張紀錄的 known_issues 明言「慎習俗」是謹慎對待習俗，不等於一律遵從風俗；這條講的是積習成人的修養。",
+   "suggestion_zh": "改列 peripheral 並在 note_zh 引此限制，或另歸「慎擇所習」。"
+  },
+  {
+   "where": "comparison.positions[islam].position_zh",
+   "severity": "minor",
+   "problem_zh": "「命令捨棄祖先的教說」只依 clm.riyad.040.p03.b 一條，內容是阿布・蘇福揚向他人轉述先知的命令，未列所指教說內容；併入概述後看似經文直接的普遍命令。",
+   "suggestion_zh": "寫明「聖訓中阿布・蘇福揚轉述…，內容未列」，不擴及一切祖傳生活習俗。"
+  },
+  {
+   "where": "comparison.positions[judaism].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "只寫不潔淨與污染，漏掉 clm.sefer-hamitzvot.neg030.a 的明確後果：違者受鞭刑。",
+   "suggestion_zh": "補上鞭刑（依《誡命之書》）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項本概念容易誤推的限制：猶太條目的禁令針對偶像崇拜者與迦南、埃及之俗，不能說猶太教禁止一切外族習俗；不能說儒家一律復古（zhongyong.28.c、liji.16.004.b、analects.02.23.b）；不能說道家一致反對從俗或一致主張從俗；拉班之言與以斯帖記、瑪加伯書的王令是敘事，不是傳統的普遍規範（目前只寫在 notes_zh）。",
+   "suggestion_zh": "加入上述條目。"
+  }
+ ]
+}

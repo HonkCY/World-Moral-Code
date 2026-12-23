@@ -1,0 +1,97 @@
+{
+ "concept": "sexuality.misconduct",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場大致對得上主張，措辭多屬中性，各傳統語料稀少處多有說明。主要問題：（1）「限於合法配偶」的共識抹掉了古蘭經「右手所擁有者」的許可，相應的跨傳統衝突也漏列；（2）有一條共識引用的猶太主張支撐不了內容；（3）07 群把自願、無暴力的情形放進禁止強迫，10 群把性侵害兒童與亂倫、同性等混為一群；（4）道家立場把河上公注寫成《道德經》；（5）漏了性別不對稱的差異，以及印度教贖法、佛教邪淫成立要件兩組內部衝突。本次逐群看過主張摘要，只對部分主張查了完整紀錄與引文。",
+ "issues": [
+  {
+   "where": "comparison.agreements[性行為應限於合法的配偶關係]；comparison.positions[islam]；summary_zh；differences",
+   "severity": "major",
+   "problem_zh": "古蘭經 clm.quran.023.r01.d（及 070.r01.g）明列許可範圍為「配偶與右手所擁有者」（奴隸身分者），並非「配偶」。這條共識把它當作限於配偶的證據，islam 立場只寫「婚姻及經文許可的關係」，differences 全無交代。這是本概念最明顯的範圍差異之一，被共識蓋掉了（只有 clusters[03] 的 note 提到）。同一條也把上座部「滿足於自己的妻子」與上座部另一套以對象守護界定的定義並列。",
+   "suggestion_zh": "把共識改寫為「若干文本勸人把性行為限在各自認可的關係內，認可範圍不同」，或把 islam 移出；islam 立場與 differences(scope) 明寫右手所擁有者。"
+  },
+  {
+   "where": "conflicts（漏列）：islam × christianity／judaism",
+   "severity": "major",
+   "problem_zh": "clm.quran.023.r01.d 說與配偶或右手所擁有者不受責備；clm.trent-cat.2.matrimony.p08.l 說婚姻以外的性交有罪；clm.sefer-hamitzvot.neg355.a 禁止無婚約與婚姻締結的性交。就主人與女奴的情形，一方許可、另一方禁止，conflicts 沒有任何紀錄。",
+   "suggestion_zh": "新增衝突（interpretive 或 logical，視「婚姻」與奴隸身分的讀法及時代適用而定，status 用 contested），並註明語料未收各傳統對今日適用的說明。"
+  },
+  {
+   "where": "comparison.agreements[不應侵犯他人的配偶]",
+   "severity": "major",
+   "problem_zh": "引用的 clm.sefer-hamitzvot.neg353.b 內容是「不得發生各種被禁止的性關係」（埃及、迦南做法的總括），沒有提到他人的配偶，支撐不了 judaism 列入此共識。",
+   "suggestion_zh": "改用語料中直接禁止與他人之妻性交的猶太主張（通姦概念下若有，先查證）；否則把 judaism 移出。"
+  },
+  {
+   "where": "clusters[clu.sexuality.misconduct.07]",
+   "severity": "major",
+   "problem_zh": "群的要求是「不得強迫、脅迫」，卻收入明寫沒有使用暴力或女方自願的主張：clm.manu.08.364-370.g（侵辱同等且自願少女）、clm.aquinas-st.2-2.q154.a01.f（無暴力誘姦）、q154.a06.a（婚前侵犯處女，未以強迫為要件）。讀者會以為這些在禁強迫。clm.judges.19.16-30.b（stance=permit，提議交出女子）方向相反，也不該是「禁止強迫」的成員。反之，強行玷污比丘尼的 clm.pli-att.dhp.05.10.a（蓮華色比丘尼制止仍強行）在 05 群，沒有進本群。",
+   "suggestion_zh": "把 manu.08.364-370.g、a01.f、a06.a 移出（09 群已收）；judges.19.16-30.b 移出或另成一群並說明是敘事人物言行；dhp.05.10.a 加入本群（mn101.p02.b 查明是否強迫後再定）。"
+  },
+  {
+   "where": "clusters[clu.sexuality.misconduct.10]",
+   "severity": "major",
+   "problem_zh": "一群混合亂倫、人獸、同性（雞姦）、非陰道射精、兄弟婚寡婦限制與性侵害兒童（clm.didache.02.c）。這些是不同的規範；把對兒童的侵害與同性性行為、「非常規方式」並列，既誤分又有非中性的暗示。",
+   "suggestion_zh": "拆成親屬／師長配偶禁忌、人獸、同性與非生殖方式等群；didache.02.c 移到侵害類（07 群 variant 或另立侵害兒童群）。群名避免「非常規」。"
+  },
+  {
+   "where": "clusters[clu.sexuality.misconduct.09]",
+   "severity": "minor",
+   "problem_zh": "clm.sutrakritanga.2.07.p03.l 只有譯文括號中的「(unlawful) sexual intercourse」，沒有說婚外、婚前或未婚，放進「未成立婚姻的性交不得為」是過度解讀。quran.004.r04.g（娶女奴的許可）與 trent-cat.2.matrimony.p11.c（提醒婚姻效力條件）也不是此禁令的主張。",
+   "suggestion_zh": "sutrakritanga 改入 01 群並註明僅譯文讀法；另兩筆移到 03 群或標明僅旁及。"
+  },
+  {
+   "where": "clusters[01, 12, 16, 18] 個別成員",
+   "severity": "minor",
+   "problem_zh": "01 把 clm.pli.an5.178.e（主題是飲酒導致邪淫等而受王法處罰）列 core；12（時間、處所、身體狀態）收了按對象區分的 youposai.24.p02.i（母、阿羅漢尼）與 trent-cat.2.matrimony.p06.c（聖事恩寵）；16（刑罰處置）收了沒有提刑罰的 leviticus.21.01-09.h；18（勸他人遠離邪淫）收了講克服醉酒的 chrys-mt.h070.p06.c 與講傳授教義對象的 h023.p04.a。",
+   "suggestion_zh": "移出或改為 peripheral；h070.p06.c 併入 19 群覆核其概念標記。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "寫成「所收《道德經》相關條目主張治者遠離鄭聲與美人」，但 clm.daodejing.03.l、03.v 的證據是河上公注（reading.basis=interpretation），不是《道德經》經文。理由中的「使民不邪淫」也應標明出自注文。",
+   "suggestion_zh": "改為「所收河上公注（注《道德經》第三章）主張……」，並註明經文本身未收直接的性規範主張。"
+  },
+  {
+   "where": "comparison.differences（缺性別面向）",
+   "severity": "major",
+   "problem_zh": "許多主張對男女規定不對稱，比較中完全沒有列出：上座部注釋的不可交合對象按男、女行為者分列；摩奴與喬達摩按女方身分、種姓分罰；申命記的貞潔指控只處置女方；另一方面 clm.quran.024.r01.a 男女同罰，clm.sefer-hamitzvot.neg347.b 明說禁令同樣約束女子。",
+   "suggestion_zh": "新增 population 差異一條，引 pli-att.mn9.p02.c、deuteronomy.22.13-21.d、gautama.23.13-23.b、quran.024.r01.a、sefer-hamitzvot.neg347.b。"
+  },
+  {
+   "where": "conflicts（漏列）：hinduism 贖法",
+   "severity": "major",
+   "problem_zh": "同一行為的贖法差距很大而未記：clm.manu.11.164-178.o 對再生族與首陀羅女子一夜交合要求三年乞食誦念；clm.apastamba.1.26.01-14.k 與 clm.gautama.25.01-10.c 對在首陀羅女子處射精只要求以水潔淨、誦頌。這比已收的 lowcaste-penance（兩部所指身分名稱未必相同）更明確。",
+   "suggestion_zh": "新增 intra_tradition 衝突，註明行為描述（一夜交合／射精）與反覆程度可能影響輕重。"
+  },
+  {
+   "where": "conflicts（漏列）：佛教內部邪淫成立要件",
+   "severity": "major",
+   "problem_zh": "clm.pli-att.mn9.p02.c 以不可交合的「對象」界定欲邪行；clm.youposai.24.p04.a（及 youposai.14.minor20.a）把非時、非處等也算邪婬，含自身所屬配偶。對同為在家眾的人，這會使同一行為一邊成立、一邊不在定義內。另 clm.fanwang.major03.a（佛子一切行淫皆禁，該筆註明未分在家出家）與優婆塞戒只禁邪淫之間，也只在 positions 的 internal_variation 一句帶過。",
+   "suggestion_zh": "新增 interpretive／intra_tradition 衝突（theravada × east-asian-mahayana），並為梵網與優婆塞戒的適用對象另記一筆（contextual 或 contested）。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.misconduct.scope-of-misconduct].alternative_types",
+   "severity": "minor",
+   "problem_zh": "列 logical 為候選，但上座部一方並未要求或明文許可阿奎那所禁的行為（resolution 與 cannot_claim 自己也這樣說），不符合「一方要求的正是另一方禁止的」。",
+   "suggestion_zh": "刪去 logical，保留 interpretive（可加 contextual）。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.misconduct.forced-vs-virginity]；conf.…levite-offer",
+   "severity": "minor",
+   "problem_zh": "前者標題「同章中對女子的處置相反」，但一為婚前行淫認定、一為受強迫，事實情形不同，不構成衝突。後者把士師記的提議與利未記「不可使女兒賣淫」配對，兩者處理的不是同一行為。",
+   "suggestion_zh": "前者改為 no_conflict 並改中性標題（「兩種情形的不同處置」）；後者改配直接禁止侵害的主張。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "「禁止……婚姻以外的性交」主要依邁蒙尼德 neg355；申命記 22 章對抓住未許配女子同寢者的處置是付銀、娶她且不得休（clm.deuteronomy.22.22-30.d、e），這一點及其與強迫罪的關係，在立場與內部差異中都沒有說明。摩奴 08.364 對侵犯不願意少女者處刑，與此處置的差異也未列入 differences。",
+   "suggestion_zh": "internal_variation 補上申命記的婚配處置，differences(consequences) 補跨傳統對照。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項重要限制：不能把各傳統的「配偶／合法關係」當作同一範圍（含奴婢、妾等）；不能把古蘭、妥拉、法經的刑罰條文當作今日實踐（現只提種姓刑罰）；不能把出家戒當作該傳統對所有人的要求；道家僅有注文、道教僅兩筆，不足以概括。",
+   "suggestion_zh": "依上述補入。"
+  }
+ ]
+}

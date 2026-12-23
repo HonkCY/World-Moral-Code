@@ -1,0 +1,85 @@
+{
+ "concept": "speech.false_witness",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場大致與主張相符，未見明顯的評價用語。主要問題 4 項：處罰衝突誤標為 logical；喬達摩救命例外的引文引成相反的一般義務；喬達摩 21.17–18（指控屬實亦有罪責）被併入一般禁誣告群、差異未記；禁誣告的共識漏列猶太教與印度教。另有 9 項次要問題。抽查範圍為全部主張的摘要列表與部分主張的完整紀錄。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.false_witness.penalty-for-false-witness]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但三方約束的是各自社群的裁判者與法庭，對象與管轄不同，紀錄自己的 conditions_zh 與 resolution_zh 也這樣寫，不符合「相同條件下一方要求的正是另一方禁止的」。罪行也不同：古蘭經 24 章罰的是提不出四名證人的邪淫指控，申命記是經查明的偽證，摩奴是依動因的偽證。",
+   "suggestion_zh": "改為 contextual（logical 至多列在 alternative_types），description_zh 寫明三者所罰行為不同。"
+  },
+  {
+   "where": "conflicts[conf.speech.false_witness.life-saving-testimony].evidence；conflicts[conf.speech.false_witness.manu-lie-penance].evidence",
+   "severity": "major",
+   "problem_zh": "喬達摩一方（claims 為 gautama.13.01-11.f，side a）引的是「不作證或不實陳述有罪」（avacane 'nyathāvacane ca doṣiṇaḥ syuḥ），這是一般義務，內容與所要證明的救命例外相反。例外的原文在該主張 exceptions 的證據裡。",
+   "suggestion_zh": "兩處都改引 gautama.13.22-31 的「nānṛtavacane doṣo jīvanaṃ cet tadadhīnam |」，並可加上「na tu pāpīyaso jīvanam |」。"
+  },
+  {
+   "where": "clusters[clu.speech.false_witness.03]；comparison.differences",
+   "severity": "major",
+   "problem_zh": "clm.gautama.21.12-22.e 引的 21.17–18 是：指控婆羅門犯罪，指控者即得與該罪相等的罪責，若對方無辜則加倍。也就是指控屬實仍有罪責。它被列為「不得以不實罪名指控」的 core，抹掉了一項實質差異（依指控對象的身分，連屬實的指控也受譴責），比較紀錄的 differences 也沒有提到。",
+   "suggestion_zh": "在 03 群改為 variant 或另立一群，加註「指控屬實亦有罪責，限婆羅門為被指控者」；differences 增列 norm 或 population 一項，cannot_claim 加「不能說各傳統只責備不實的指控」。"
+  },
+  {
+   "where": "comparison.agreements[不可以不實的罪名指控他人]",
+   "severity": "major",
+   "problem_zh": "systems 只列基督教、伊斯蘭、上座部、大乘、道教，漏掉語料中明確有同類主張的印度教（gautama.21.01-11.p、manu.11.050-063.u 誣指師長）與猶太教（deuteronomy.22.13-21.b、c 誣指妻子不貞；19.15-21.d），儒家（xunzi.14.01.b）與法家也有相關句。讀者會以為猶太教和印度教沒有禁誣告。",
+   "suggestion_zh": "補入印度教、猶太教及代表主張，註明印度教所收例子限師長或婆羅門等特定對象；儒家、法家可註明只部分相關。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "minor",
+   "problem_zh": "只以特利騰與阿奎那作為不設例外的一方，漏了上座部注釋 pli-att.snp1.7.p02.m。它明說為自己或他人性命而在作證時說謊者是賤民，是語料中最直接回應救命情境的反方文句，摘要與衝突紀錄都有列。",
+   "suggestion_zh": "statement_zh 與 claims 加入上座部注釋。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 只談證人與例外，沒有提對誣告的立場，但 claims 列了 gautama.21.01-11.p；另有 gautama.21.12-22.e、manu.11.050-063.u。",
+   "suggestion_zh": "補一句：誣指師長列為等同大罪；指控婆羅門者負罪責，無辜時加倍。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "「為幫助親人或仇敵之分都不成為例外」語意不通。特利騰說的是兩件事：不可因對方是仇敵而作假證，也不可為幫助親族或同教者而作偽證。",
+   "suggestion_zh": "改為「不因對方是仇敵而可作假證，也不為幫助親族或同教者而可作偽證」。"
+  },
+  {
+   "where": "comparison.agreements / differences[consequences]",
+   "severity": "minor",
+   "problem_zh": "猶太教與基督教文本（deuteronomy.19.15-21.d、susanna.13.59-64.a、aquinas q068.a04.c）都有「以所圖之害反加於誣告者」的反坐原則，這項具體的相同點沒有記下；處罰衝突紀錄也沒有納入基督教。",
+   "suggestion_zh": "增一條 agreements（猶太教、基督教），或在 differences[consequences] 與處罰紀錄中註明。"
+  },
+  {
+   "where": "conflicts[conf.speech.false_witness.same-ban-different-grounds]",
+   "severity": "minor",
+   "problem_zh": "systems 與 claims 包含印度教，description_zh 卻沒有寫摩奴的理由（伐樓拿繩索、百生不自主、因真實得清淨等）；「要求相近」也沒註明 manu.08.078-087.c 本身帶有救命例外。",
+   "suggestion_zh": "補寫摩奴的理由，並註明要求相近僅限一般情形。"
+  },
+  {
+   "where": "conflicts[conf.speech.false_witness.proof-threshold].evidence",
+   "severity": "minor",
+   "problem_zh": "description_zh 主張「依自己所認知而舉罪者不犯」，上座部一方卻只引戒條本文，沒有支持這句的不犯條款。",
+   "suggestion_zh": "改引或加引 pc76 不犯分中含 tathāsaññī 的句子。"
+  },
+  {
+   "where": "clusters[clu.speech.false_witness.06]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.08.103-108.a 是依例外作救命不實證言後的補贖，並非對查明的偽證者或誣告者施罰，與群的 norm_zh 不同類。",
+   "suggestion_zh": "改為 peripheral，或移到 09 群並註明。"
+  },
+  {
+   "where": "clusters[clu.speech.false_witness.03]",
+   "severity": "minor",
+   "problem_zh": "core 混入只是順帶列舉或性質不同的主張：chrys-mt.h024.p06.a（泛論作惡勞苦無益，誣告只是舉例）；riyad.266.d、326.a、367.g（稱人為不信者或敵主，屬宗教身分的指稱，不是罪行指控）。",
+   "suggestion_zh": "前者改 peripheral，後三者改 variant 並加註。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項界限：猶太教、伊斯蘭等在本概念所收主張中未見救命例外的討論，不能據此說它們禁止或容許；阿奎那與特利騰所引文句沒有直接討論「如實作證會使人喪命」的情境（阿奎那談的是阻止不義審判，特利騰談的是幫助親族與同教者）。",
+   "suggestion_zh": "把這兩項加入 cannot_claim。"
+  }
+ ]
+}

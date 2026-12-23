@@ -1,0 +1,103 @@
+{
+ "concept": "justice.fairness",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體可用：443 筆主張全部入群，各傳統立場大致與主張相符，用詞中性，沒有把衝突誤標為 logical，也沒有無證據的 complementary。主要問題：「按均等」分群納入按比例及「各得其分」讀法的主張；比較漏掉度量交易誠實與作證不偏親屬兩項明顯共同點；寬嚴衝突偏於構造且引文不支持；上座部果報被誤歸為注釋。另有若干遺漏與引文、分群的小問題。",
+ "issues": [
+  {
+   "where": "clusters[clu.justice.fairness.22]",
+   "severity": "major",
+   "problem_zh": "群標籤與規範是「分配：按均等／均分或求均平」，但 core 成員含非數量均分者：clm.liji.06.048.a 是按桑樹多寡徵繭稅（同一標準、按比例，繳多少並不相等）；clm.analects.16.01.d 的「均」在主張中標為 contested，朱注讀法為「各得其分」，Legge 亦同，與第 23 群的意思相近。群的 note 雖提到均不必指數量相等，fit 仍列 core，會讓讀者以為《論語》《禮記》主張均分。另 clm.liaofan.3.02.e（縣吏守法公平）與分配無關。",
+   "suggestion_zh": "把 analects.16.01.d 改為 variant/peripheral 並註明兩讀（或同列第 23 群）；liji.06.048.a 改 variant，註明是「同一標準按比例」；移除 liaofan.3.02.e。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "漏掉兩項語料中很清楚的跨傳統共同要求：(1) 度量衡與交易誠實（clm.quran.006.r19.g、clm.quran.055.r01.a、clm.leviticus.19.33-37.d、clm.westminster-lc.Q141.a），第 20 群整群在比較中沒有反映；(2) 作證、陳述不因親屬而偏（clm.quran.004.r20.a、clm.quran.006.r19.h、clm.vidura.35.016-023.a）。positions 與 summary 也幾乎只談裁判、分配、治理。",
+   "suggestion_zh": "各加一條 agreement；summary 補上交易度量與作證兩個面向。"
+  },
+  {
+   "where": "conflicts[conf.justice.fairness.leniency-vs-strict-reward-punishment]",
+   "severity": "major",
+   "problem_zh": "衝突偏於構造：一邊是《以斯帖記》希臘文本中波斯王詔書對特定事件後的行政自述（ἐπιεικεστέρας，較寬和地審察處理），另一邊是《韓非子》批評多赦無罪、濫賞無功。前者沒有說赦免有罪者或賞無功，描述自己也承認只有把「寬平」讀成赦免才相反。兩條證據引文也不支持各自立場：a 方「καὶ προσέχειν εἰς τὰ μετὰ ταῦτα」只是「今後留意」，沒有寬和之意；b 方「仁者，慈惠而輕財者也」只是定義，沒有任何批評或赦賞內容。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，a 方引文改用含 μετʼ ἐπιεικεστέρας ἀπαντήσεως 的句子，b 方改用「不忍則罰多宥赦，好與則賞多無功」。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫「注釋連到生天或業報」。生天／地獄的說法出自經藏本文（clm.pli.an4.20.a，另 clm.pli.dn31.p01.e、clm.pli.dn30.p06.a），不是注釋；注釋中相關的是 clm.pli-att.sn19.10.a 的業報敘事。這樣寫會讓讀者以為果報只是後代注釋所加。",
+   "suggestion_zh": "改為「經文稱不偏行的分僧食者如置天界、偏行者如置地獄；注釋另以業報敘事說明收賄枉斷」，並列入對應 claim id。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "只寫律藏與經注的適用場合，漏了分配尺度的內部差異：律藏有「給同等一份」（clm.pli.vin.kd08.24.d），經注有「按各人應得」（clm.pli-att.an5.33.h、clm.pli-att.dn30.p07.d、clm.pli-att.an2.42-51.p01.b）。",
+   "suggestion_zh": "補上並註明對象（比丘分衣／家主、德行差別）。"
+  },
+  {
+   "where": "comparison.positions[confucianism] / differences[norm]",
+   "severity": "minor",
+   "problem_zh": "儒家立場只寫「均平」，沒有提到語料中依貴賤分取（clm.liji.25.019.a）與親屬避嫌問題（clm.jinsilu.10.048.c）；differences 的分配尺度只舉阿奎那、撒母耳記、喬答摩，儒家的兩種尺度只出現在衝突紀錄。",
+   "suggestion_zh": "在 internal_variation 與 norm 差異中補上《禮記》的兩種「均」。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "漏了阿奎那許可同等配得時優先親屬（clm.aquinas-st.2-2.q063.a02.c），這是本概念中最明顯的例外，只在 differences 出現。",
+   "suggestion_zh": "補入內部層次與 claims。"
+  },
+  {
+   "where": "comparison.agreements[0]（不因好惡親疏偏向）",
+   "severity": "minor",
+   "problem_zh": "systems 漏墨家：clm.mozi.16.06.b 明言賞賢罰暴不偏袒親戚兄弟。claims 中也混合裁判、分僧物、賞罰，未說明對象不同。",
+   "suggestion_zh": "加入 mohism 與該主張，並註明場合。"
+  },
+  {
+   "where": "comparison.agreements[2]（用人以才德功績）",
+   "severity": "minor",
+   "problem_zh": "漏儒家：clm.jinsilu.08.017.c、clm.jinsilu.08.017.e、clm.mencius.1B.07.i 已在第 26 群。agreements[3]（為政公正）也漏了已在第 15 群的 legalism 與 christianity。",
+   "suggestion_zh": "補上傳統與代表主張。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "漏兩項差異：(1) 利害親近者的處理：《摩奴》排除親近者、有利害者作證（clm.manu.08.061-065.c），《古蘭經》要求即使不利親屬仍須作證（clm.quran.004.r20.a）；(2) 慈惠與賞罰：《韓非子》反對多赦及期待慈惠之賜（clm.hanfeizi.47.06.c、46.06.e），與以有餘補不足的均平（clm.2-corinthians.08.08-15.b）取向不同，但對象不同。",
+   "suggestion_zh": "列入 differences（population/norm），不必列為衝突。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "把阿奎那「正義涉及他人」與王陽明「省察私意」對比為範圍差異，但阿奎那同樣以意志為正義的主體（clm.aquinas-st.2-2.q058.a04.a），王陽明那條也是處理訟案（涉及他人）。兩者是界定與修養工夫的不同著眼，不是範圍互異。",
+   "suggestion_zh": "改列 form/assumptions，或改寫為「著眼點不同，並非互相排除」。"
+  },
+  {
+   "where": "conflicts[conf.justice.fairness.noble-mean-equal-vs-ranked]",
+   "severity": "minor",
+   "problem_zh": "b 方引文「俎者，所以明祭之必有惠也」沒有顯示貴賤分取。",
+   "suggestion_zh": "改用「貴者取貴骨，賤者取賤骨，貴者不重，賤者不虚，示均也」。"
+  },
+  {
+   "where": "conflicts[conf.justice.fairness.bribe-reasons]",
+   "severity": "minor",
+   "problem_zh": "類型是「理由不同」，但上座部一方 clm.pli-att.sn19.10.a 沒有理由欄，只有業報後果；理由與後果需分開。",
+   "suggestion_zh": "改寫為「猶太經文給出理由（蒙蔽、扭曲），上座部注釋給的是後果敘事」，或換一筆有理由的主張。"
+  },
+  {
+   "where": "clusters[clu.justice.fairness.31] / [clu.justice.fairness.03]",
+   "severity": "minor",
+   "problem_zh": "第 31「其他」群把彼此無關的主張多標為 core（如君王不飲酒 clm.proverbs.31.01-09.b、阿奎那正義中道 clm.aquinas-st.2-2.q058.a10.a），後者其實屬定義群。第 3 群混入愛上帝、菜蔬十一奉獻、敬拜詩等與公正無涉者（已標 peripheral）。",
+   "suggestion_zh": "第 31 群一律標 peripheral，阿奎那定義類移入第 1 群，保羅／律法交易類各歸本群。"
+  },
+  {
+   "where": "clusters[clu.justice.fairness.27]",
+   "severity": "minor",
+   "problem_zh": "群為「舉用親屬」，但 core 成員 clm.analects.05.01.d 講的是為女兒擇配不必避嫌，不是任官舉用。",
+   "suggestion_zh": "改 peripheral 並加註。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：不能從「裁判不看身分」推出各傳統主張身分平等（阿奎那分配按地位、《禮記》分取有貴賤）；上座部多筆為注釋書，不能當作經律本文；讚述神審判公正者不等於對人的命令；道家僅三筆也未列入。",
+   "suggestion_zh": "補入上述各條。"
+  }
+ ]
+}

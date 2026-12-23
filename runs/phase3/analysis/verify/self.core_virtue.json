@@ -1,0 +1,79 @@
+{
+ "concept": "self.core_virtue",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。385 筆主張全部有分群，沒有多出的 id。比較與衝突大體符合所查主張，措辭中性。主要問題三項：伊斯蘭的內部差異把古蘭 2:177 說成以信仰內容界定善，漏掉同節的多項行為；漏掉「仁義之上是否另有道與德」的分歧；阿奎那與孟子一組衝突的證據不足。其餘為分群混入、缺一項相似點與若干說明不足。查核以分群標籤、主張摘要與抽查完整紀錄為主，未逐筆讀全部原文。",
+ "issues": [
+  {
+   "where": "comparison.positions[islam].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "寫「古蘭 2 章以信仰內容界定善人，聖訓多以品格界定」，形成經文重信仰、聖訓重品格的對照。但 clm.quran.002.r22.a 所在的 2:177 同一節除信仰外，還列施財給親屬、孤兒、貧者、旅人與求助者、贖奴、禮拜、納天課、守約、在困苦與戰時堅忍。該主張只摘了信仰部分，不能據此說經文以信仰內容界定善人。",
+   "suggestion_zh": "改為「古蘭 2:177 以信仰與多項行為（施財、禮拜、天課、守約、堅忍）描述善；本概念所收主張只摘錄信仰部分」，刪去與聖訓的對立。position_zh 的「善也包含信仰內容」可保留。另建議回頭補收或修訂該節的行為部分。"
+  },
+  {
+   "where": "conflicts（缺漏）／comparison.differences",
+   "severity": "major",
+   "problem_zh": "漏掉「仁義是否最根本」的分歧。clm.hanfeizi.20.06.a（解老）把仁、義排在道、德之後，「失德而後失仁，失仁而後失義」；這和以仁為眾德之總、善之本（clm.jinsilu.01.006.c、clm.jinsilu.01.011.a）或以仁義為人之正路（clm.mencius.7A.33.a）的主張在「何者居首」上相左。現有十組衝突與 differences 都沒有處理，differences[norm] 列舉居首者時也沒有道／德。",
+   "suggestion_zh": "新增一組衝突或 differences（建議 interpretive 或 contested）：道與德居仁義之上，對上仁為善之本。註明明文排序出自《韓非子．解老》，道家一側本概念只有王弼對「德」的界定與相關注文，不可把解老的話直接算作《道德經》主張（如知識庫另有 38 章「失道而後德」的主張而未標此概念，列入 cannot_claim 或備註）。"
+  },
+  {
+   "where": "conflicts[conf.self.core_virtue.true-virtue-charity-innate]",
+   "severity": "major",
+   "problem_zh": "兩邊問的不是同一問題：阿奎那談德性的完善條件；clm.mencius.6A.06.b 只說仁義禮智之心人人本有（引文是四端之心皆有），沒有說本有即是完備的德，也沒有說不需任何外在條件即成真德。所收主張中沒有一方否定另一方要求的內容，conditions_zh 也自承兩者未直接回應彼此。列為衝突（並以 logical 為候選型別）證據不足；兩方對象與前提也不同。",
+   "suggestion_zh": "改為 no_conflict 或 justification_only／前提差異，刪除 alternative_types 的 logical；或移到 differences[assumptions]。"
+  },
+  {
+   "where": "clusters[clu.self.core_virtue.01]",
+   "severity": "minor",
+   "problem_zh": "clm.chrys-mt.h016.p13.b（信徒彼此以愛聯結、保持合一）與 clm.chrys-mt.h019.p06.e（祈禱要包括弟兄）講的是群體關係與代禱，不是愛統攝或完成諸德；後者與本群規範幾乎無關。",
+   "suggestion_zh": "移出本群，改歸他群或自成一群並說明。h016.p13.b 若保留，note_zh 註明其理由句稱愛為一切善之母，原則句本身是彼此合一。"
+  },
+  {
+   "where": "clusters[clu.self.core_virtue.04]",
+   "severity": "minor",
+   "problem_zh": "clm.mencius.4A.27.a 原文是「仁之實，事親是也」，不是「孝弟是行仁之本、不是仁之本」；clm.mencius.1A.01.b（仁者不遺其親）也沒有作此區分。放入本群（即使標 peripheral）容易讓讀者以為孟子支持程子之說。",
+   "suggestion_zh": "自本群移除這兩筆（4A.27.a 已在群 03），或在 note_zh 註明其並未區分行仁之本與仁之本。"
+  },
+  {
+   "where": "clusters[clu.self.core_virtue.17]／positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "clm.hanfeizi.36.12.a 是〈難一〉中「或曰」論辯者對仁義的界定，屬論辯語境中被引述的一方；歸入「仁義並舉為人應居應行之道」群，會被讀成法家認同此規範。position_zh 只說「記論辯者」，未說明〈難一〉體例。",
+   "suggestion_zh": "自群 17 移出或加 note_zh；position_zh 註明此為〈難一〉設論中的一方說法，不能當作韓非的立場。"
+  },
+  {
+   "where": "clusters[clu.self.core_virtue.05]",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.073.g（敬畏真主與好品格使人入樂園）與 clm.jinsilu.05.040.g（學者先須溫柔）都沒有說某德是其他德性的根基，與「謙遜、敬畏或好心作為諸德的根基」不同。",
+   "suggestion_zh": "移出本群（riyad.073.g 留在群 16；jinsilu.05.040.g 歸入修學次第或自成一群）。"
+  },
+  {
+   "where": "clusters[clu.self.core_virtue.12]／[13]／[02]",
+   "severity": "minor",
+   "problem_zh": "群 12「身語意行善」把所多瑪人邪惡、以賽亞與智慧書對善惡人的敘述、末日分別善惡等也列入（與群 13 重複）；群 02「仁為眾德之總」列入 clm.analects.02.23.a（三綱五常為禮之大體），內容並非仁統諸德。",
+   "suggestion_zh": "群 12 移除只屬敘事評斷的聖經主張；群 02 移除 analects.02.23.a。"
+  },
+  {
+   "where": "comparison.agreements（缺漏）",
+   "severity": "minor",
+   "problem_zh": "漏掉一項明確的相似：以謙遜為德行根基，見 clm.chrys-mt.h015.p03.a、clm.aquinas-st.2-2.q161.a05.c（除障意義上）與 clm.chuanxilu.3.339.c（謙是一切善的基礎）。",
+   "suggestion_zh": "新增 agreement（overlapping 或 same_norm_different_reasons），並註明理由與對象不同、阿奎那另以信德為直接趨向神的根基。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "只寫「世代終結時善惡各得結果（馬太）」，所列 claims 中沒有馬太主張；且漏掉與德行直接相關的後果，例如 clm.chrys-mt.h064.p08.a（忽略一項德行或做得不足，天國關閉）。",
+   "suggestion_zh": "把 clm.matthew.13.36-43.a 加入 claims 或改寫後果，並補 h064.p08.a 的後果。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "未提醒本概念中大量主張出自注疏與後世著作（朱注、郭象、王弼、阿奎那、金口若望、覺音及義注），不能當作各傳統原典的直接說法；theravada 的 internal_variation_zh 也沒有區分經與注。",
+   "suggestion_zh": "cannot_claim 加「不能把注疏或神學家的主張當作原典本身或整個傳統的立場」；theravada 註明經藏與注釋、清淨道論的層次。"
+  },
+  {
+   "where": "conflicts[conf.self.core_virtue.minor-lapses].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "寫儒家內部的其他讀法「本概念所收主張未呈現」。實際上 clm.analects.19.11.a 的已知問題欄記有朱注引吳氏「此章之言，不能無弊」，即注家對此章有保留。",
+   "suggestion_zh": "改為指出朱注所引吳氏對此章的保留，並把 clm.analects.19.11.a 列入 claims。"
+  }
+ ]
+}

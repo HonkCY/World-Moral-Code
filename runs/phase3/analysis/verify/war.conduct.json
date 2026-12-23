@@ -1,0 +1,133 @@
+{
+ "concept": "war.conduct",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分布描述大致可用、用語中性。主要問題：兩個群（作戰命令、慎戰節制）併入不同規範；部分衝突型別偏向 logical 而對象條件不同；砍樹衝突誤把荀子列為禁樹方；梵與王故事省略有條件出兵；猶太立場省略和議條件與拒和後果；漏列毀壞祭祀設施的對立；cannot_claim 缺語料未收的說明。查核以主張清單與抽查紀錄為據，未逐筆核對全部引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.war.conduct.total-destruction-noncombatants]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但對象與條件不同：滅盡命令限於指定民族與神命；荀子講王者之軍，摩奴講戰士規則，《禮記》是大宰嚭轉述的古代侵伐之法。conditions_zh 自己也寫「若後一類被當作普遍規範」才衝突，屬讀法相依。另 clm.liji.04.024.c 是「不俘獲二毛」，不是禁止殺害。",
+   "suggestion_zh": "type 改為 interpretive（alternative: contextual、logical）；description_zh 把《禮記》的「不俘獲」與「不殺」分開。"
+  },
+  {
+   "where": "conflicts[conf.war.conduct.palm-felling]",
+   "severity": "major",
+   "problem_zh": "問題是「可否砍果樹」，卻把 clm.xunzi.15.16.d 列為禁止方；該主張只說「不獵禾稼」（不踐踏莊稼），沒有談樹。description_zh「猶太誡命與荀子禁止毀樹或踐踏莊稼」併成一項，使儒家看似有砍樹禁令。",
+   "suggestion_zh": "移除荀子主張，systems 去掉 confucianism；如要保留儒家，另以「毀壞敵方農作與設施」立題，並引 clm.mozi.28.06.b（砍樹）時註明是墨家。"
+  },
+  {
+   "where": "conflicts（漏列：毀壞敵方祭祀設施）",
+   "severity": "major",
+   "problem_zh": "clm.deuteronomy.07.01-06.e 命令拆祭壇、焚雕像；clm.liji.04.024.a（不斬祀）、clm.mencius.1B.11.b（不可毀宗廟）方向相反，clm.mozi.28.06.b 也譴責焚祖廟。這是本概念中清楚的對立，未列衝突，differences 也未提。",
+   "suggestion_zh": "新增衝突，類型 contextual 或 interpretive（申命記限七族與其地），並在 differences 加一條；clu.06 與 clu.11 互相註記。"
+  },
+  {
+   "where": "conflicts[conf.war.conduct.pursuit]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.04.039.a 是追擊潰退的吳師並射殺數人，只是有所節制；它容許擊殺退逃者，與摩奴及 clm.apastamba.2.10.09-16.c（不殺轉身逃走者）相反。現在的寫法把《禮記》放在與摩奴同一側，漏了這組對立；也漏引 Āpastamba。另墨子針對暴殘之國、摩奴是戰士通則，條件不同，不宜標 logical。",
+   "suggestion_zh": "重寫 description_zh 為三種立場（不殺逃者／可追殺但節制／不追即不義）；加入 apastamba.c；type 改 contextual 或 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.war.conduct.king-fight-or-yield]",
+   "severity": "major",
+   "problem_zh": "description_zh 說梵與王「命令交城而不作戰」，省略了同一主張的後半：大臣請戰後，王在「不殺、不打、不掠」條件下同意出兵（clm.pli-att.snp1.3.p06.e）。因此並非單純拒絕應戰。又前者是剎帝利通則，後者是注釋中的過去世故事，不宜標 logical。",
+   "suggestion_zh": "改寫為「王先令交城，後有條件同意出兵」；type 改 contextual（alternative: interpretive）；question_zh 改為「應戰時可否以殺傷為手段」。"
+  },
+  {
+   "where": "conflicts[conf.war.conduct.lying-to-enemy].evidence",
+   "severity": "minor",
+   "problem_zh": "聖訓一側的引文只有「調解者不算說謊」一句，沒有出現戰爭，無法支持「戰時許可」。同一主張另有含 الحرب 的引文。",
+   "suggestion_zh": "改用 «ولم أسمعه يرخص في شيء مما يقول الناس إلا في ثلاث: تعني: الحرب…» 那一句。"
+  },
+  {
+   "where": "conflicts[conf.war.conduct.infants].evidence",
+   "severity": "minor",
+   "problem_zh": "b 側引文「神人就哭了」看不出涉及嬰孩；claims 中另有 clm.amos.01.13-15.a（剖開孕婦）。又兩側受害者分屬巴比倫與以色列／基列，對象不同。",
+   "suggestion_zh": "b 側改引含摔碎嬰孩的句子；description_zh 註明受害者身分不同。"
+  },
+  {
+   "where": "conflicts[conf.war.conduct.aquinas-holyday-sabbath]",
+   "severity": "minor",
+   "problem_zh": "阿奎那談基督徒為保衛公益在聖日作戰；瑪加伯下斥責的是敵方刻意於安息日進攻。行為者、日子與行為（防衛／主動進攻）都不同，看不出真正的衝突。",
+   "suggestion_zh": "改為 no_conflict 並保留說明。"
+  },
+  {
+   "where": "conflicts（漏列：圍城與抵抗者）",
+   "severity": "minor",
+   "problem_zh": "clm.xunzi.15.16.i（城守不攻，兵格不擊）與 clm.deuteronomy.20.10-20.c（拒和則圍城）方向相反；荀子內部 15.16.i 與 15.16.f（格者不舍）也需說明。兩者均未記錄。",
+   "suggestion_zh": "新增 contextual／interpretive 衝突，或至少在 differences 記一條。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.21]",
+   "severity": "major",
+   "problem_zh": "「應戰、不退、以戰士之法作戰」混入不同規範：戰士臨陣不退（摩奴、喬達摩、古蘭 8 章）與命令攻擊或擊殺特定對象（quran.009.r01.d、009.r16.a、004.r12.c/d、jeremiah.51.01-14.a）、自衛許可（esther）、依行家指示作戰（apastamba.b）。norm_zh「戰場殺敵不視為過失」套不到多數成員。",
+   "suggestion_zh": "拆成「臨戰不退／戰士之職」與「受命攻擊特定敵對者（附條件）」兩群；後者逐筆註明對象與停止條件。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.18]",
+   "severity": "major",
+   "problem_zh": "把道家、孟子的「不得已、不以勝為美、善戰為罪」與 quran.002.r24.e（對交戰者作戰時不可越限）、002.r24.h（按同等程度回擊的許可）併為一群；norm_zh 的「只在不得已時用兵、勝後以喪禮處之」並非古蘭經主張的內容。",
+   "suggestion_zh": "拆為「慎戰、不好戰」與「作戰不越限、對等回應」兩群。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.06]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.002.r24.f 是把敵人逐出其驅逐己方之地，不是毀壞資源、設施或器物。",
+   "suggestion_zh": "移出 clu.06，歸入受命作戰或另立「驅逐」群。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.15]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.008.r07.d 是以嚴厲打擊毀約者警戒他人，不是「自己守約、不以虛假欺敵」的規範。",
+   "suggestion_zh": "移出本群，改歸作戰命令群。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.02] 與 [19]",
+   "severity": "minor",
+   "problem_zh": "clm.apastamba.2.10.09-16.c 與 clm.manu.07.087-098.e（不殺棄械、合掌、自稱歸屬、退逃者）在 agreements 作為「對降服者停手」的證據，clu.02 卻沒有收；apastamba.c 也不在 clu.19。",
+   "suggestion_zh": "兩筆加入 clu.02（variant），apastamba.c 加入 clu.19。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.13]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.047.r01.c（重創後才綁縛俘虜）與 008.r09.c 是同一時機限制，未收入本群。",
+   "suggestion_zh": "加入 047.r01.c（variant）。"
+  },
+  {
+   "where": "clusters[clu.war.conduct.05]",
+   "severity": "minor",
+   "problem_zh": "deuteronomy.20.10-20.d、sefer-hamitzvot.pos190.b 是一般遠城拒和時只殺成年男子，婦幼另作戰利品，與「滅盡指定群體、含非戰鬥者」是不同規範。",
+   "suggestion_zh": "另立「拒和城邑殺其成年男子」群。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "只寫「先提和議、保全交城者」，省略和議的條件是納貢服役、臣服（deut.20.10-20.b、pos190.a），以及遠城拒和時殺成年男子、取婦幼財物（20.10-20.d/e、pos190.b/c）。讀者會以為這是單純的保護規範。",
+   "suggestion_zh": "position_zh 補上臣服條件與拒和後果。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "問題包含如何對待俘虜，position_zh 卻未提俘虜施恩或取贖、供食（047.r01.c、076.r01.d），也未提戰中可用計與傳述中的戰時說謊許可、不得對降者背信（claims 已列部分）。",
+   "suggestion_zh": "補入這幾項。"
+  },
+  {
+   "where": "comparison.agreements[戰時不應毀壞果樹或莊稼]",
+   "severity": "minor",
+   "problem_zh": "clm.4-maccabees.02.01-14.h 是在說猶太律法約束仇恨，與申命記同源同理由，不是另一傳統的獨立理由；荀子只談莊稼，主張也未給理由。same_norm_different_reasons 依據不足。",
+   "suggestion_zh": "改為 overlapping，註明瑪加伯四書轉述的是摩西律法。"
+  },
+  {
+   "where": "comparison.differences[詐敵]",
+   "severity": "minor",
+   "problem_zh": "「只許隱藏意圖者」引的是 a03.a（禁說假話），許可隱藏意圖的是 a03.c。",
+   "suggestion_zh": "claims 加入或改為 clm.aquinas-st.2-2.q040.a03.c。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少重要限制：本概念所收伊斯蘭主張沒有明文的婦孺非戰鬥者保護，不能因此推論伊斯蘭文本容許或未設此類保護（語料未收）；agreements 第一項也不含伊斯蘭。另基督教僅收次經與阿奎那，未含新約；上座部多為注釋故事。",
+   "suggestion_zh": "增列三條 cannot_claim：語料未收伊斯蘭婦孺禁殺明文、基督教不代表新約立場、注釋故事與敘事不等於戰爭規範。"
+  }
+ ]
+}

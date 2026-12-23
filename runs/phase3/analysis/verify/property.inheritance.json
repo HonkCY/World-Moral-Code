@@ -1,0 +1,139 @@
+{
+ "concept": "property.inheritance",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，205 筆主張都已入群。主要問題：漏列兩組衝突（無子有女時猶太教與古蘭經的份額；印度教無子者繼承次序）；兩條一致性陳述掩蓋差異；『排除繼承人』的差異敘述漏了上座部注釋；伊斯蘭教與印度教的後果欄不符主張；猶太－伊斯蘭長子衝突類型與引文證據不當。",
+ "issues": [
+  {
+   "where": "conflicts（漏列：猶太教－伊斯蘭教，無子有女）",
+   "severity": "major",
+   "problem_zh": "民數記 27（clm.numbers.27.01-11.a）規定無子時產業給女兒，沒有女兒才給兄弟；古蘭經（clm.quran.004.r02.a）規定獨女得一半、兩名以上得三分之二，不是全部（clm.riyad.001.p01.l 的情境也是只有一女繼承）。兩者對同一親屬情形給出不同份額，沒有列為衝突。",
+   "suggestion_zh": "新增一筆 contextual（適用對象不同）衝突，說明『獨女得全部』與『獨女得一半、餘額另有歸屬』的差別；餘額歸誰若所收主張未明說，照實寫。"
+  },
+  {
+   "where": "conflicts（漏列：印度教內部，無子者的繼承次序）",
+   "severity": "major",
+   "problem_zh": "各文本次序不同：clm.apastamba.2.14.01-10.a 為 sapiṇḍa、老師、弟子、或女兒、國王；clm.gautama.28.15-27.f 為 piṇḍa／gotra／ṛṣi 親屬或妻子；clm.manu.09.178-186.h 為父親與兄弟；clm.manu.09.215-219.c 為母親、祖母；clm.manu.09.130-142.c 為外孫取全部。配偶、女兒能否承受差別很大，只有『歸不歸國王』被列為衝突。",
+   "suggestion_zh": "新增 intra_tradition（兼 interpretive）衝突，列出各次序，特別是妻子、女兒、外孫、父兄的位置。"
+  },
+  {
+   "where": "comparison.agreements[沒有兒子時依次序承受]",
+   "severity": "major",
+   "problem_zh": "此條掩蓋了上述實質差異。另外所引 clm.quran.004.r02.e 是 kalāla 情形下兄弟姊妹的份額，不是『沒有兒子時的承受次序』；古蘭經所收主張是按固定份額分配，沒有猶太教、印度教那樣的遞補序列。",
+   "suggestion_zh": "把陳述限縮為『死者無子嗣時仍有規定的承受者』，註明次序與份額（含女兒、妻子）差異很大；伊斯蘭教改用能支持此點的主張並說明是份額制。"
+  },
+  {
+   "where": "comparison.agreements[子女對父母遺產有承受或執行的責任]",
+   "severity": "major",
+   "problem_zh": "用『承受或執行』併合不同規範：clm.trent-cat.3.04.p04.k 是忠實執行遺囑；clm.pli.dn31.p03.c 是奉事父母項目之一；clm.gautama.28.01-14.a 的立場是 permit（諸子『可』分產），不是責任。",
+   "suggestion_zh": "刪除此條，或改寫為『子女是父母遺產事務的當事人』並寫明三者分別是義務、奉事項目、許可。"
+  },
+  {
+   "where": "comparison.differences[exceptions]",
+   "severity": "major",
+   "problem_zh": "稱所收其他傳統少見因行為排除繼承的主張，但 clm.pli-att.dn31.p05.h（上座部注釋）明載父母可經裁決斷絕不從教誨、行為不正的子女，使其不具繼承資格；clm.genesis.21.08-21.a 亦有排除婢女之子的敘事。另外 clm.manu.08.158-168.b（兒子免負某些債務）這類例外也未提。",
+   "suggestion_zh": "改寫為印度教清單最詳，上座部注釋亦有因行為喪失繼承資格的說法；猶太教敘事另有個案。並把上座部此點寫入 positions[theravada]。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "漏掉所收最直接的排除規定：clm.pli-att.dn31.p05.h 的宣稱後果是行為不正的子女可被裁決斷絕、不具繼承資格。現文只寫互相義務與奉事吉祥，讀者會以為上座部的承受沒有條件。",
+   "suggestion_zh": "在 position_zh／consequences_zh 加入此點（標明是注釋），claims 納入 clm.pli-att.dn31.p05.h。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫『所收份額主張以遵守界限為框架』，沒有寫出 clm.quran.004.r02.g 的明確宣稱後果：服從者入樂園永居，違抗越界者入火永居受辱。",
+   "suggestion_zh": "照主張寫出這兩項後果。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 所列『失份並受王罰、外孫須奉祭丸』是規範內容，不是主張的 claimed_consequences；實際收有的後果未寫：clm.gautama.28.01-14.a 分產使 dharma 增長、clm.manu.09.111-119.f 拒給姊妹份額者成為 patita、clm.manu.09.200-203.a 分割婦女首飾者失格。",
+   "suggestion_zh": "改列這三項；reasons_zh 可補 clm.manu.09.103-110.b（長子使父親免祖債故值得全得）。"
+  },
+  {
+   "where": "conflicts[conf.property.inheritance.firstborn-judaism-islam]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但兩邊適用對象不同（以色列人／信士），規範所要求的『相同條件』不存在；conditions_zh 靠假設某人同時受兩套約束來成立。且古蘭經一側的 evidence 引文只有『يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَـٰدِكُمْ』，完全不支持份額主張。",
+   "suggestion_zh": "type 改為 contextual（alternative_types 可留 logical）；引文改用 clm.quran.004.r02.a 證據中的『لِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ』。"
+  },
+  {
+   "where": "conflicts[conf.property.inheritance.undivided-estate]",
+   "severity": "minor",
+   "problem_zh": "《近思錄》條限於一二大家試行宗子法，與古蘭經的對象、情境都不同，且一人主持是否影響份額原文未說，衝突不清楚；古蘭經引文同樣不支持分割。同傳統內更直接的對照是 clm.gautama.28.01-14.a（分產使 dharma 增長）與 clm.manu.09.103-110.b（長子可全承）。",
+   "suggestion_zh": "改為 no_conflict 或 interpretive；換用份額經文引句；考慮在 firstborn-hindu 加入分產與總承的理由對照。"
+  },
+  {
+   "where": "conflicts[conf.property.inheritance.daughters-with-sons]",
+   "severity": "minor",
+   "problem_zh": "systems 與 claims 含印度教（clm.manu.09.178-186.h），evidence 卻只有伊斯蘭教與猶太教兩側。",
+   "suggestion_zh": "補 Manu 的逐字引文（putrā rikthaharāḥ pituḥ）。"
+  },
+  {
+   "where": "conflicts[conf.property.inheritance.hereditary-rank-confucian]",
+   "severity": "minor",
+   "problem_zh": "對象（大夫／士）與事項（爵祿／官職與祿）不同，本身不構成衝突，標 contextual 偏強。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.property.inheritance.sons-classes-hindu]",
+   "severity": "minor",
+   "problem_zh": "conditions_zh『死者只有後一類兒子或僅與前類兒子並存時』語意不清。description 提到承嗣女之子的地位差異（Gautama 列後組，Manu 09.130-142 使其取全部），但 claims 未納入相關主張。",
+   "suggestion_zh": "改寫條件為『死者有後一類兒子時（是否另有親生子等影響結果）』；納入 clm.manu.09.130-142.c 或另立一筆。"
+  },
+  {
+   "where": "comparison.agreements[長子得較多]",
+   "severity": "minor",
+   "problem_zh": "kind 標 same_norm_different_reasons，但份額不同（雙份；二十分之一先取、兩份等多種方案），Manu、Gautama 所引主張也未載理由，無法證明理由不同。",
+   "suggestion_zh": "改為 overlapping。"
+  },
+  {
+   "where": "comparison.agreements[祭司支派或出家眾財物另立一套]",
+   "severity": "minor",
+   "problem_zh": "把『祭司／利未不分土地』與『亡故比丘遺物歸僧團』併為一致，兩者是不同規範（生者不承受土地／死者遺物的歸屬）；基督宗教一側僅有 clm.sirach.45.15-26.d 重述亞倫傳統，不是獨立的第二個例子。",
+   "suggestion_zh": "寫明只是『宗教專職身分另有規定』，內容不同，並註明基督宗教與猶太教同源。"
+  },
+  {
+   "where": "comparison.differences／summary_zh",
+   "severity": "minor",
+   "problem_zh": "比較未處理配偶與父母的份額：古蘭經給夫、妻、父母固定份額（clm.quran.004.r02.b–d），Gautama 有妻承無後者遺產，clm.manu.09.178-186.h 稱有子時父兄不承。這是明顯分歧。",
+   "suggestion_zh": "在 differences[scope] 增列配偶與父母。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh『佛陀認為世間父產隨順輪迴』出自注釋敘事（clm.pli-att.dhp.01.09.p01.a），未標明層次。",
+   "suggestion_zh": "改為『注釋敘事稱佛陀心想…』。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "『士可世祿不世官』是朱熹讀法（clm.mencius.6B.07.t），position_zh 未標明。",
+   "suggestion_zh": "加『朱熹注』。"
+  },
+  {
+   "where": "clusters[clu.property.inheritance.02]",
+   "severity": "minor",
+   "problem_zh": "『諸子均分』群混入相反或無關的規範：clm.gautama.28.01-14.e（按長幼依次選取，同時又在 03）、clm.gautama.28.15-27.b（按母親分組給特別份額）、clm.manu.09.215-219.b 與 clm.gautama.28.28-40.b（分產後生子承父產）、clm.manu.09.204-214.k。",
+   "suggestion_zh": "移出這些成員，改入 03、13 或另立『分產時點』群。"
+  },
+  {
+   "where": "clusters[clu.property.inheritance.17]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.09.187-199.h 是從外祖母財產酌給外孫女，不是分產時周濟在場的弱者。",
+   "suggestion_zh": "移至 06／07。"
+  },
+  {
+   "where": "clusters[clu.property.inheritance.19]",
+   "severity": "minor",
+   "problem_zh": "clm.leviticus.25.25-34.c 是城內房屋逾期永歸買主（permit），方向與『祖產留在家族』相反，標 variant 不當。",
+   "suggestion_zh": "改標 peripheral 並保留例外說明。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺一項：希伯來聖經的繼承律法也在基督宗教正典內，本比較只歸於猶太教，基督宗教『語料零散』不代表其傳統沒有相關經文。",
+   "suggestion_zh": "增列此句。"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "concept": "work.livelihood",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "427 筆主張全部有分群。傳統立場大致與主張相符。主要問題：mn98「以德不以出身」被歸入種姓職業群，方向相反；漏列耆那教對摩奴殺生職業、猶太教對宗教身分受供養兩組衝突；帖後 3:9 已自行化解卻仍列為衝突；兩項 agreements 有對象差異被抹平或引證不支持。",
+ "issues": [
+  {
+   "where": "clusters[clu.work.livelihood.14] clm.pli-att.mn98.p02.a",
+   "severity": "major",
+   "problem_zh": "此筆是上座部義疏「婆羅門由德行成立、不由出生」，被放進「依種姓、身分分配的職業」（norm：各種姓以指定職業維生，polarity positive），要求內容正好相反，會讓讀者以為上座部也支持按種姓分工。fit=peripheral 且無說明。",
+   "suggestion_zh": "移出本群，另立「身分由德行而非出身決定」的單筆群（或註明它其實不是在談生計）；differences[assumptions] 可引它作為對出身前提的明確反對，但須註明它談的是誰配稱婆羅門、不是誰可做何業。"
+  },
+  {
+   "where": "conflicts（漏列：耆那教與印度教法典的殺生職業）",
+   "severity": "major",
+   "problem_zh": "clm.sutrakritanga.2.02.p04.c 將牧養、狩獵、捕魚、屠牛等情況中傷殺動物取食列為使自己墮落的惡行（對象 all_people），與 clm.manu.10.047-056.e/g/h 指定某些群體以殺魚、獵獸、捕殺穴居動物為業直接相對。現有 assigned-killing-trades 只比印度教與上座部注釋。",
+   "suggestion_zh": "把耆那教納入 conf.work.livelihood.assigned-killing-trades（claims、systems、evidence），或另立一筆；型別仍可用 contextual，alternative logical，並說明出身前提。"
+  },
+  {
+   "where": "conflicts（漏列：受供養的身分權利）",
+   "severity": "major",
+   "problem_zh": "clm.mt-matnot-aniyim.10.18.a 明說受尊敬的賢者即使貧困也應做卑微技藝，不以賢者或祭司身分要求供養；這與 clm.1-corinthians.09.08-14.a（傳福音者靠福音維生）、clm.manu.10.073-086.f（婆羅門受贈為生計）處理同一問題而方向相反。現有衝突只拿猶太教對比丘乞食，且 resolution 只說「兩邊……看法仍不同」，沒有對上真正相對的文本。",
+   "suggestion_zh": "新增「宗教學者／職事能否憑身分受供養」衝突（contextual，對象分屬不同傳統的職事），或併入 teaching-for-support 並加上 Mishneh Torah 與摩奴。"
+  },
+  {
+   "where": "conflicts[conf.work.livelihood.paul-right-and-self-work]",
+   "severity": "major",
+   "problem_zh": "帖後 3:9（即 clm.2-thessalonians.03.06-15.b 的引文之一）明說「並非我們沒有權柄，而是要給你們作榜樣」，文本自己化解了張力。分析只說「可讀作有權利但可放棄」，像是整理者的讀法；型別列 contextual／intra_tradition 也讓讀者以為兩段真的相抵。",
+   "suggestion_zh": "type 改為 no_conflict；resolution 直接引 3:9 原文 οὐχ ὅτι οὐκ ἔχομεν ἐξουσίαν；evidence 的 b 側改用或加上這句。"
+  },
+  {
+   "where": "comparison.agreements[2]（避免以傷害他人或眾生的方式維生）",
+   "severity": "major",
+   "problem_zh": "遮蔽了實質差異：clm.manu.04.001-014.b 只對婆羅門且限非危難時（少害即可），同一部法典又指定其他群體以殺魚、獵獸為業（clm.manu.10.047-056.e、g、h）。把印度教無條件列入「應避免傷害性生計」會誤導。上座部所引又限在家弟子，耆那教、孟子的範圍也各不相同。",
+   "suggestion_zh": "statement 註明各自對象；印度教改寫為「對婆羅門在非危難時要求無害或少害，但另指定某些出身群體從事殺生職業」，或把印度教移出此 agreement 並在 differences 說明。"
+  },
+  {
+   "where": "comparison.agreements[4]（營生不應壓倒修學或只為聚財）",
+   "severity": "major",
+   "problem_zh": "基督教所引 clm.chrys-mt.h022.p02.a 只說「停止憂慮不等於停止耕種或工作」，沒有說營生不可壓倒修學，也沒有說不可只為聚財，不支持這個共同點。",
+   "suggestion_zh": "改引有正面內容的基督教主張（例如 clm.trent-cat.3.04.p07.c：不可只顧留財富而不顧虔敬與正當職業，並註明對象是父母），或把基督教移出此項。"
+  },
+  {
+   "where": "clusters[clu.work.livelihood.11] clm.manu.04.001-014.d",
+   "severity": "minor",
+   "problem_zh": "此筆列舉拾穗、受贈、乞食、耕作、經商等婆羅門維生方式，並非「以宗教職分受供養」。",
+   "suggestion_zh": "移到 clu.14 或 clu.15，或在本群標 peripheral 並註明含農商。"
+  },
+  {
+   "where": "clusters[clu.work.livelihood.09] clm.pli.an4.50.d、an4.50.a、an4.50.b",
+   "severity": "minor",
+   "problem_zh": "an4.50.d 是「沙門婆羅門不戒邪命是污染」，與「離買賣、不受金銀」不是同一規範；a、b 是飲酒與性行為。",
+   "suggestion_zh": "d 移到 clu.01（或 06）；a、b 若保留，另立或在 note 說明為何歸此（依其概念標記本身可能有誤）。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "上座部所引 clm.pli-att.an2.32-41.p05.e 是「活命清淨」的資具取得（出家戒脈絡，位於 clu.07），與他傳統一般人的正當生計並列而未註明對象；錫克教所引主張沒有理由，「理由不同」對它沒有依據。",
+   "suggestion_zh": "上座部改引 clm.pli-att.dhp.02.02.p03.b（在家人如法活命）；註明婆羅門、出家等對象限制。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "「在家人捨五種不當交易」在本概念下只來自注釋書（an2.11-20、snp2.14、dn2、mn4 義疏），未標明層次；經文 AN 5.177 的五種買賣收在 work.forbidden_trades，本分析沒有交代，讀者可能以為只是注釋說法。",
+   "suggestion_zh": "註明此處引的是注釋，並指向 work.forbidden_trades 的 clm.pli.an5.177.a–e。"
+  },
+  {
+   "where": "conflicts[conf.work.livelihood.medicine-as-livelihood]",
+   "severity": "minor",
+   "problem_zh": "一方是菴婆瑟吒群體的指定職業，一方是比丘的邪命，對象完全不重疊，分析自己也說推不出衝突；標 contextual 偏重。",
+   "suggestion_zh": "type 改 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.work.livelihood.self-reliance-and-alms]",
+   "severity": "minor",
+   "problem_zh": "resolution 說上座部在家者「同樣被要求以農耕、商業等自養」，但 claims 沒有列任何支持此句的上座部主張。",
+   "suggestion_zh": "補上 clm.pli-att.dhp.02.02.p03.b 或 clm.pli-att.sn11.18.d。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項明顯限制：印度教法典按出身與身分的規定不能當作對所有人的要求；上座部注釋與《清淨道論》的細目不能當作經文本身的規定；錫克教、伊斯蘭、墨家各只有二到三筆，也不足以概括（現只提道家、法家）。",
+   "suggestion_zh": "補上這三項。"
+  }
+ ]
+}

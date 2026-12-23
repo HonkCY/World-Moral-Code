@@ -1,0 +1,109 @@
+{
+ "concept": "worship.scripture",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "797 筆主張全部有分群，各傳統立場大致符合主張內容。主要問題：把南傳僧團內部誦戒寫成公開宣讀；群 08 混入荒廢誦習、群 27 把《薄伽梵歌》吠陀比喻當排他主張；兩組 logical 衝突（排他經典、吠陀效力）的引文不足以支持該類型；梵網戒說戒對象的衝突漏引關鍵主張、化解過度。另有若干分群錯置與表述過寬。共 6 項 major、11 項 minor。",
+ "issues": [
+  {
+   "where": "comparison.agreements[定期向會眾公開誦出規範文本] / clusters[clu.worship.scripture.05]",
+   "severity": "major",
+   "problem_zh": "把南傳戒本半月誦出列為「向會眾公開」宣讀。所收主張相反：波羅提木叉限於比丘內部、對其餘人隱閉（clm.pli.mil5.4.2.a），不得在有在家眾的會眾中誦（clm.pli.vin.kd02.16.g）。妥拉宣讀則明列男女、幼兒與寄居者（clm.deuteronomy.31.07-13.b）。現行敘述抹去了聽眾範圍的差異。",
+   "suggestion_zh": "改為「定期在聚會中誦出規範文本」，並寫明聽眾不同：戒本限僧團內部，妥拉及於全體。群 05 的標籤也去掉「公開」，或註明此限制。"
+  },
+  {
+   "where": "clusters[clu.worship.scripture.08]",
+   "severity": "major",
+   "problem_zh": "本群規範是「不得嘲弄、拒斥、背棄、毀謗經典」，卻混入「荒廢、遺忘、不誦習」的主張：clm.apastamba.1.21.01-10.g（疏廢吠陀）、clm.manu.11.050-063.v（棄失吠陀）、clm.vidura.36.022-033.b（廢棄吠陀）、clm.vidura.39.058-070.j（不誦習是吠陀之垢，與群 01 的 clm.pli-att.dhp.18.04.a 同型）。疏廢學誦與毀謗是不同規範。",
+   "suggestion_zh": "另立「不可荒廢、遺忘已學經典」群，收上述主張及 clm.pli-att.dhp.18.04.a 類；群 08 只留嘲弄、否認、毀謗、交易。"
+  },
+  {
+   "where": "clusters[clu.worship.scripture.27]",
+   "severity": "major",
+   "problem_zh": "clm.gita.02.42-46.c 列為「排他或否定他經效力」的 core。該頌談的是吠陀對有知婆羅門的用處，與他傳統經典無關；主張紀錄並註明有兩種讀法、其一未必貶低吠陀（interpretation_status=contested）。",
+   "suggestion_zh": "自群 27 移除；改歸群 26（最終須超越文字）作 peripheral 或保留於群 25，並註明讀法有爭議。"
+  },
+  {
+   "where": "conflicts[conf.worship.scripture.exclusive-scripture]",
+   "severity": "major",
+   "problem_zh": "定為 logical，但 b 方 clm.quran.029.r05.a 只要求誦讀降示給受話者的經典，沒有談是否信受他經，也沒有要求任何 clm.srm.16.g 所禁之事以外的排他立場；引文不能支持「直接衝突」。兩方對象也是不同傳統的信徒。",
+   "suggestion_zh": "改為 contested 或 interpretive，說明只有在「誦讀古蘭經即視為以之為依歸（信受）」的讀法下才衝突；或換用語料中明確要求信受、持守古蘭經的主張（如 clm.quran.043.r04.b、clm.quran.002.r11.e）並寫明此推論步驟。"
+  },
+  {
+   "where": "conflicts[conf.worship.scripture.veda-efficacy]",
+   "severity": "major",
+   "problem_zh": "定為 logical，但兩主張並非一方要求、另一方禁止同一事：clm.manu.04.150-163.m 是「不可貶斥吠陀」的行為要求，沒有斷言吠陀能使人脫罪；clm.uttaradhyayana.25.p02.j 是耆那對話中對祭祀觀的評價。question_zh 問「能否使人脫罪」，a 方引文並未回答；對象、語境也不同。",
+   "suggestion_zh": "改為 interpretive（alternative: logical）。若要保留「脫罪效力」的問題，a 方改用明說誦吠陀脫罪的主張（如 clm.manu.11.256-265.f 或 clm.manu.11.234-246.f）；若問應否貶抑，description 明寫耆那段是否構成貶斥屬讀法問題。"
+  },
+  {
+   "where": "conflicts[conf.worship.scripture.audience-of-precepts]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 稱以「戒本／一般經律」及動機區分即可相容，但同一梵網經結語要求受持者把「菩薩戒卷」向三世一切眾生流通教化（clm.fanwang.concl.p01.a），此區分對它不成立；本衝突未引。另 clm.fanwang.minor42.a 自身註明「邪見人前亦不得說」等句是否限於為利養，原文未定。",
+   "suggestion_zh": "加入 clm.fanwang.concl.p01.a，resolution 改為：只有把 minor42 讀作限於「為利養」或限於惡人、邪見人時才能相容，其餘讀法下張力仍在；type 用 intra_tradition 或 interpretive，status 用 contested。"
+  },
+  {
+   "where": "clusters[clu.worship.scripture.03]",
+   "severity": "minor",
+   "problem_zh": "clm.gautama.16.26-37.a（閃電後整夜不得誦吠陀）是停誦規定，放在「特定場合與儀式中的誦讀」。clm.pli-att.mn20.p02.c、clm.pli-att.sn51.20.c、clm.pli.an7.61.p01.c 是以誦法除散亂或昏睡，也不屬群 norm 所列的護身、治病、喪葬等場合。",
+   "suggestion_zh": "gautama.16.26-37.a 移出（群 12 已收）；三筆禪修對治另立小群或歸群 01 並註明。"
+  },
+  {
+   "where": "clusters[clu.worship.scripture.04]",
+   "severity": "minor",
+   "problem_zh": "clm.apastamba.1.12.01-15.b 是雷風時以短誦完成日課，不是懺悔、贖罪或淨化。",
+   "suggestion_zh": "自群 04 移除（群 02、13 已收）。"
+  },
+  {
+   "where": "clusters[clu.worship.scripture.09]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.009.r02.c 是以啟示換取小利、阻擋道路，沒有談增刪或歪曲經文。",
+   "suggestion_zh": "自群 09 移除，只留群 08。"
+  },
+  {
+   "where": "comparison.agreements[經文不得任意增刪]",
+   "severity": "minor",
+   "problem_zh": "只列基督宗教、猶太教、錫克教並標 same_norm。伊斯蘭的不得歪曲、假造經文（clm.quran.002.r09.d、clm.quran.003.r08.e）與南傳的傳誦不增不減（clm.pli-att.an1.198-208.p11.a）未列。三者範圍也不同：啟示錄限「本書預言」，clm.srm.11.b 只限不得刪去《拉格瑪拉》一篇，猶太教含口傳妥拉。",
+   "suggestion_zh": "補列伊斯蘭（必要時南傳），kind 改 overlapping，並寫明各自保護的文本範圍。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "「其他傳統所收主張多要求持續誦讀」容易讓人以為只有吠陀有停誦或限誦。所收另有：不得每日誦戒本（clm.pli.vin.kd02.04.a）、不合資格者在座不得誦戒（clm.pli.vin.kd02.36.a）、未問年長者不得誦習（clm.pli.vin.kd18.07.p02.l）、誦讀困難時宜躺下（clm.riyad.212.p02.j）。「喪事時反而安排誦經」也只有三個傳統的主張支持。",
+   "suggestion_zh": "改為「吠陀的停誦時機數量多且按天象、地點、喪事列舉；其他傳統也有限誦情形，但類型不同」，喪事一句限定為伊斯蘭、錫克教與梵網戒。"
+  },
+  {
+   "where": "conflicts[conf.worship.scripture.veda-stop-vs-mourning]",
+   "severity": "minor",
+   "problem_zh": "description 稱「錫克準則與聖訓注家勸在死者身旁或有人去世時誦經」。clm.riyad.161.c 是法學家沙斐儀建議安葬後在墳旁誦讀；clm.srm.19.e 是使心順應神意的誦念，原文不是「為亡者」。兩者文本不同、行為不同，也較接近 no_conflict。",
+   "suggestion_zh": "分別如實寫出時間與目的；type 考慮改 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.worship.scripture.patimokkha-frequency] / conflicts[conf.worship.scripture.teaching-unordained] / conflicts[conf.worship.scripture.melody]",
+   "severity": "minor",
+   "problem_zh": "三組的文本或行為不同：僧團布薩儀式對個人讀誦；逐句同聲誦對一般教人誦法；不同經典的聲調且雙方都容許某種音調。按所收主張並不構成衝突。teaching-unordained 的 for_person 說「教誦在家人」，但「未受具足戒者」也包括沙彌等。",
+   "suggestion_zh": "改標 no_conflict；「在家人」改為「未受具足戒者」。"
+  },
+  {
+   "where": "conflicts[conf.worship.scripture.japa-vs-renounce-veda]",
+   "severity": "minor",
+   "problem_zh": "未交代 Āpastamba 2.21.12 起是敘述他人說法（eke），14–16 條隨即批駁「知道自我即得安穩」（clm.apastamba.2.21.11-21.c 的 known_issues）；13 條是否亦屬被引述的意見有讀法空間。internal_variation 的同一說法同樣未加保留。",
+   "suggestion_zh": "resolution 與印度教 internal_variation_zh 註明此段的引述與批駁脈絡，以及同章仍要求出離者誦習時才開口。"
+  },
+  {
+   "where": "comparison.positions[theravada] / positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "position_zh 只寫要求、稱許與程序，未寫對誰能聽誦的限制：戒本限比丘內部（clm.pli.mil5.4.2.a）、不得與未受具足戒者逐句誦法（clm.pli.vin.bu.pc04.origin.a）；漢傳所收四分比丘尼律有同型規定（clm.sifen-bhiksuni.pc006.a），漢傳立場與衝突都未提。stances 也漏列 condemn 等。",
+   "suggestion_zh": "兩個立場各補一句限制與主張 id。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh「行為（業）的力量大於祭祀與吠陀」是「吠陀不能救罪人」的理由，不是誦懺悔經或肯定聖典誦讀的理由，寫法會被讀成誦讀的根據。",
+   "suggestion_zh": "寫明此理由只針對吠陀與祭祀的效力；誦讀聖典的理由在所收主張中未見。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項與本頁內容直接相關的界限：不能說戒本誦讀是公開的；不能說各傳統都認為誦得越多越好或單靠誦讀即足（clm.pli-att.sn9.10.a、clm.riyad.014.p02.c）；語料偏窄（耆那僅《優多羅經》數筆、道教主要是功過格類善書、基督宗教規範多出自特定教派問答），不能代表整個傳統。摘要與差異表也未呈現「限量／不以誦讀為足」這一面。",
+   "suggestion_zh": "補上述 cannot_claim，differences 增一項 strength：誦讀的上限與實踐要求（群 26）。"
+  }
+ ]
+}

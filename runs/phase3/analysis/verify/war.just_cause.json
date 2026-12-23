@@ -1,0 +1,121 @@
+{
+ "concept": "war.just_cause",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "249 筆主張全部已入群，引用的群組成員 id 均存在。主要問題：猶太立場與自衛共識漏掉防衛、拯救類主張；一條共識把墨家天命之誅併入「救受害者」；兩個 logical 衝突的對象與條件其實不同，其中一側引文沒有規範內容；伊斯蘭作戰群把終止條件不同的經文併在一起；cannot_claim 缺基督教等的語料限制。抽查了關鍵主張，未逐筆查核全部 249 筆。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "立場寫成「神對特定戰事的命令或禁止」、告誡與滅除誡命，完全沒提所收的防衛與拯救主張：受命出戰拯救正被非利士人攻打的基伊拉（clm.1-samuel.23.01-05.a）、基甸拯救以色列脫離米甸（clm.judges.06.11-19.a）、巴拉抗西西拉（clm.judges.04.01-12.b）、耶弗他指責亞捫侵戰（clm.judges.11.12-28.a，雖列於 claims，內文未述）。讀者會以為猶太語料沒有因受攻擊、受壓制而戰的內容。",
+   "suggestion_zh": "position_zh 補上「敵人攻打或壓制時出戰拯救（多為敘事中的特定命令），並指責侵戰」，claims 加入上述主張。"
+  },
+  {
+   "where": "comparison.agreements[受攻擊或亂禍加身時可以用兵自衛]",
+   "severity": "major",
+   "problem_zh": "systems 只列道家、基督教、伊斯蘭，漏掉猶太（clm.1-samuel.23.01-05.a、clm.judges.06.11-19.a，前者已在 clu.04 core）；clu.04 也收有猶太多筆，與此處不一致。",
+   "suggestion_zh": "把 judaism 加入並附主張；註明猶太部分多為敘事中的受命行動。印度教、儒家若無直接自衛主張則維持不列。"
+  },
+  {
+   "where": "comparison.agreements[可對暴虐者用兵以救受害者]",
+   "severity": "major",
+   "problem_zh": "以 clm.mozi.19.04.a 代表墨家「救受害者」。該筆的根據是天命或神令（有苗大亂天命殛之、湯受命誅夏），不是救民；其 known_issues 明言只限所舉三事，不推為一般開戰許可。這個共識把不同根據併成同一規範。",
+   "suggestion_zh": "把墨家移出此條，或改寫為「三者都容許某些針對有罪者或壓迫者的用兵，但墨家限於天命之誅的三個舊例，不以救受害者為理由」。"
+  },
+  {
+   "where": "conflicts[conf.war.just_cause.expansion-vs-nonaggression]",
+   "severity": "major",
+   "problem_zh": "定為 logical，但對象與條件不同：墨家、孟子禁的是大攻小、攻無罪之國、為奪地殺人；《摩奴法典》的對象是「敵（ripu）」，條件是敵弱我強，clm.manu.10.109-120.k 只說征服是職分；「對方未先加害」是整理者自加的條件，摩奴與韓非主張都沒有說。韓非 clm.hanfeizi.01.03.b 說的是除敵患。且 clm.manu.07.195-203.h 要求先用非戰手段。",
+   "suggestion_zh": "type 改為 contested 性質的 interpretive（候選 logical），description／conditions 寫明只有在「敵」包括未加害、無罪之國時才直接相反，語料未說明。"
+  },
+  {
+   "where": "conflicts[conf.war.just_cause.expansion-vs-nonaggression].evidence[b]",
+   "severity": "major",
+   "problem_zh": "墨家一方引文是「曰：義正者何若？曰：」，只是問句開頭，不含任何規範內容，無法支持該側主張。",
+   "suggestion_zh": "改引同一主張證據中的「大不攻小也」（mozi.28.05）。"
+  },
+  {
+   "where": "conflicts[conf.war.just_cause.rebellion-vs-praying-rulers]",
+   "severity": "major",
+   "problem_zh": "定為 logical，但兩邊條件與對象不同：聖訓是對臣民說「統治者仍立行禮拜就不可與之作戰」；荀子限於聖王沒、天下無君時，由有德明威積的諸侯誅暴國之君，孟子 1B.11 是湯以一國之君征伐他國。荀子該主張的 known_issues 也說原文是論證湯武不算弒君，非一般授權臣下誅君。description_zh「一方肯定誅伐暴虐之君」省掉了這些限制；「能否推翻」的提問不是儒家這兩筆的問題。",
+   "suggestion_zh": "改為 contextual（候選 interpretive），description_zh 寫出主體（臣民／諸侯）與「天下無君」條件；不宜標 logical。"
+  },
+  {
+   "where": "clusters[clu.war.just_cause.11]",
+   "severity": "major",
+   "problem_zh": "群標籤「對不信者或拒守宗教義務者作戰直到信仰、納貢或履行」套在多筆並無此終點的主張上：clm.quran.002.r32.a（只說為真主之道作戰）、002.r26.g、004.r10.c、009.r14.a、009.r16.a 沒有歸信／納貢／履行的條件；004.r12.c 的對象是轉身背離的偽信者，立場標為 prohibit，且附盟約與求和例外；008.r05.b 的終點是 fitna 止息並有「若停止」的條款，讀法不一。這會讓讀者以為這些經文都要求戰至歸信。",
+   "suggestion_zh": "拆成：(a) 明示以見證／禮課／天課或納貢為終點者（riyad、nawawi、009.r04.b）；(b) 一般性的「為主道作戰」命令；(c) 附停止、盟約、求和條件的戰鬥命令（008.r05.b、004.r12.c、009.r01.d）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少重要的語料限制：基督教在本概念只有瑪加伯、猶滴、德訓篇、以斯帖希臘文版、阿奎那、特利騰與威斯敏斯特要理，沒有任何新約或反戰、和平主義文本，而 position 與 summary 容易讓人以為這就是基督教立場。印度教僅《薄伽梵歌》與《摩奴法典》，猶太僅希伯來經卷與《誡命書》。",
+   "suggestion_zh": "加入「不能由所收語料推論基督教沒有非戰或和平主義的教導（新約相關主張未收於本概念）」，並註明猶太、印度教所收範圍。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "記了猶太受命滅族與墨家非攻的張力，卻沒有對稱地記錄伊斯蘭「戰至歸信或納貢」的命令（clm.quran.009.r04.b、clm.riyad.049.b）與不攻無罪之國、仁者不奪地（clm.mozi.28.06.b、clm.mencius.6B.08.c）的張力；目前只有伊斯蘭內部衝突一筆。",
+   "suggestion_zh": "補一筆 interpretive／contested 衝突，寫明取決於對象是否限於交戰或毀約者。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "minor",
+   "problem_zh": "「最大的分歧在於主動征伐」只舉《摩奴法典》與法家依實力利害出兵，沒提以神令或宗教義務為根據、不以對方先攻為條件的命令（猶太滅除誡命、伊斯蘭部分經文與聖訓），而後者是本頁衝突的主要部分。",
+   "suggestion_zh": "加一句中性說明，並註明其讀法與適用範圍有爭議。"
+  },
+  {
+   "where": "clusters[clu.war.just_cause.07]",
+   "severity": "minor",
+   "problem_zh": "把阿奎那的開戰三條件與孟子「不教民而用之謂之殃民」（6B.08.a/b）放在同一群；後者是用兵前須先教民，不是正當理由或意圖的條件，兩者要求不同。6B.08.a/b 的 prohibit 也與本群 positive 極性不符。",
+   "suggestion_zh": "6B.08.a/b 另立一群或移為 peripheral 並在 note 說明不等同正義戰爭條件。"
+  },
+  {
+   "where": "clusters[clu.war.just_cause.13]",
+   "severity": "minor",
+   "problem_zh": "clm.sefer-hamitzvot.neg046.a 立場為 permit，主旨是禁止定居埃及，經文旁及時反而說可為征服返回；放在「不可攻打同胞、盟友」的 negative 群方向不符。",
+   "suggestion_zh": "移出本群，自成一群並註明關聯薄弱。"
+  },
+  {
+   "where": "clusters[clu.war.just_cause.02]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.07.099-109.l 是智者稱許懷柔「與武力」，不是要求不輕易動兵；標為 variant 偏高。",
+   "suggestion_zh": "改為 peripheral。"
+  },
+  {
+   "where": "clusters[clu.war.just_cause.05]",
+   "severity": "minor",
+   "problem_zh": "clm.analects.03.25.b 是朱注認為以征誅得天下「未盡善」，帶保留意味，放在「可討伐暴虐之君」的 positive 群易被讀成支持；clm.mozi.19.06.e、31.13.c 的重點是名義正當與奉天罰，不是救民除害。",
+   "suggestion_zh": "在 note_zh 註明方向與根據的差別，或移出。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "「佛教與道家所收以『不宜』勸阻為主」不準確：大乘 clm.fanwang.minor11.a 是戒律禁止（prohibit），道家也有 clm.zhuangzi.24.02.o 的 prohibit。",
+   "suggestion_zh": "改為「上座部與道家多數主張」並註明例外。"
+  },
+  {
+   "where": "comparison.agreements[不應為奪取土地或利益攻打他人]",
+   "severity": "minor",
+   "problem_zh": "基督教的依據 clm.trent-cat.3.09-10.p07.r 是譴責軍人個人渴戰以掠奪致富，不是禁止政權為土地攻打他國；與墨、儒的規範層次不同。",
+   "suggestion_zh": "kind 改 overlapping，或在 statement 中註明基督教部分只及於軍人的掠奪動機。"
+  },
+  {
+   "where": "comparison.agreements[應先以他法]",
+   "severity": "minor",
+   "problem_zh": "猶太語料另有攻城前先求和的主張（clm.sefer-hamitzvot.neg056.b、clm.deuteronomy.20.10-20.a），因標在 war.peacemaking／war.conduct 而未出現，讀者可能以為猶太沒有先求和的要求。",
+   "suggestion_zh": "在 cannot_claim 或此條註明相關主張見和談／戰爭行為概念。"
+  },
+  {
+   "where": "conflicts[conf.war.just_cause.deut-provoke]",
+   "severity": "minor",
+   "problem_zh": "兩主張對象不同，描述本身也說不構成同條件矛盾，卻標為 contextual。",
+   "suggestion_zh": "type 改 no_conflict（候選 contextual）。"
+  },
+  {
+   "where": "conflicts[conf.war.just_cause.zhu-vs-gong].evidence[b]",
+   "severity": "minor",
+   "problem_zh": "孟子一方引文「臣聞七十里為政於天下者，湯是也」沒有呈現征伐或誅君弔民。",
+   "suggestion_zh": "改引「誅其君而吊其民，若時雨降，民大悅」。"
+  }
+ ]
+}

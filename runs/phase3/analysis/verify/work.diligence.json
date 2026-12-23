@@ -1,0 +1,103 @@
+{
+ "concept": "work.diligence",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "208 筆主張都已入群，各傳統立場大體與主張相符。主要問題：(1) 衝突型別偏高或拼湊：喪期、樂教兩筆標 logical 但對象與條件不同，掘地戒一筆並無共同對象；(2) 印度教立場與一項共同點超出主張內容；(3) 基督宗教把傳道僕役的賞賜當成一般後果；(4) 伊斯蘭「只有一筆」未說明其他概念下另有親手勞作主張；(5) 自養群混入乞食與賠償；(6) 漏記韓非與重學傳統的張力。",
+ "issues": [
+  {
+   "where": "conflicts[conf.work.diligence.mourning-vs-resume-work]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊條件與強度不同。mozi.25.08.b 是對一切生者的要求（不得久喪、速從事）；liji.21.032.a 是對服喪而任政者的許可（該主張自註：依「可以從此時起從政」讀為許可），談的是「從政」而非一般勞作。一方禁止久喪、另一方容許到某時點才復職，不是同條件下的要求對禁止。紀錄自己的 resolution_zh 也承認《禮記》未涵蓋一切勞作。",
+   "suggestion_zh": "改為 contextual 或 interpretive。可補引 liji.05.049.c（父母之喪，三年不從政），並說明該處是豁免，且「政」可能指力役，屬另一種讀法。墨、儒在久喪本身的直接對立宜歸在 death.mourning。"
+  },
+  {
+   "where": "conflicts[conf.work.diligence.farming-vs-digging-ban]",
+   "severity": "major",
+   "problem_zh": "衝突是拼出來的：an8.76.a 是對在家族姓子說的，掘地戒只約束比丘，德訓篇與比丘戒之間更沒有任何共同對象。紀錄自己寫「只在把對在家者的勸勉套到比丘身上時才衝突」。型別 contextual 加上 settled，讀者會以為上座部與基督宗教在此有張力。evidence 的 a 方只引德訓篇，沒有引同傳統的 an8.76.a。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，只列上座部內的 an8.76.a 與 pc10（在家與出家分工），移除基督宗教與 sirach.07.15-26.a。differences[population] 中「不得掘地」仍可保留。"
+  },
+  {
+   "where": "conflicts[conf.work.diligence.music-vs-work]",
+   "severity": "major",
+   "problem_zh": "liji.05.042.p02.c 說的是樂正依季節以詩書禮樂教士，沒有主張任事時間可用於樂，也沒有 work.diligence 立場；mozi.32.08.e 批評的是王公、士君子、農夫、婦人「好樂而聽」廢事。對象與情境不同，標 logical 不成立（紀錄自己也說時間上可錯開）。",
+   "suggestion_zh": "改為 contextual（alternative: resource）。若要記墨家非樂與儒家樂教的直接對立，應寫明那是關於「樂」本身的衝突，並另掛樂舞相關概念。differences[exceptions] 中把「以樂教士」當作暫停工作的例外，也應刪去。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "position_zh 說「各種姓與國王各勤其職」。所收本概念主張涉及身分職分的只有吠舍（manu.09.324-336.b/e）和國王（manu.07、09.292），沒有婆羅門或首陀羅的勤勉要求。",
+   "suggestion_zh": "改為「吠舍專注生業、國王勤於事務」，另述《毗都羅箴言》對一般人、家主、僕人的說法。"
+  },
+  {
+   "where": "comparison.agreements[各身分各勤其職，社會因此得以維持]",
+   "severity": "major",
+   "problem_zh": "印度教所引的 manu.09.324-336.b 只說吠舍完成儀式、娶妻後應經常專注生業，沒有附理由，未說社會因此得以維持。",
+   "suggestion_zh": "移除 hinduism 與該主張，或把陳述分成「職分依身分分配」（含摩奴）與「社會因此維持」（僅儒、墨，依有明說的主張）。"
+  },
+  {
+   "where": "comparison.positions[christianity].consequences_zh",
+   "severity": "major",
+   "problem_zh": "「按勞苦得賞賜」出自 1-corinthians.03.05-09.b，該主張明言「各人」指栽種與澆灌的僕役（傳道者），是否推及一般信徒本段沒有說。放在一般勤勞立場的後果欄，擴大了原意；此主張也不在該立場的 claims 內。clu.01 把它列為 core 有同樣問題。",
+   "suggestion_zh": "改為「傳道僕役按各人勞苦得賞賜（是否推及一般信徒未明說）」並列入 claims；clu.01 中改為 peripheral。matthew.25 是比喻、推及對象未明，也宜標 variant。"
+  },
+  {
+   "where": "comparison.positions[islam] / cannot_claim",
+   "severity": "major",
+   "problem_zh": "「所收主張中只有一筆」不正確：僅是掛 work.diligence 標記的只有一筆。語料另有 riyad.059.c（親手勞作而食最好，標在 work.livelihood、property.wealth_acquisition）與 riyad.013.p03.g（親手工作以自益並施捨）。讀者會以為語料沒有伊斯蘭關於勞動的其他內容。summary_zh 同此。",
+   "suggestion_zh": "改為「本概念標記下僅一筆；相關的親手勞作主張列在其他概念（riyad.059.c、013.p03.g）」，cannot_claim 同步改寫，並建議覆查這兩筆的概念標記。"
+  },
+  {
+   "where": "clusters[clu.work.diligence.03]",
+   "severity": "major",
+   "problem_zh": "群名是「做工自養，不白吃」，卻收了性質不同的主張：pli-att.dhp.25.05.b 要求比丘不捨依次乞食（禁的是不正當求取），不是以勞動自養，方向近於相反；apastamba.2.28.01-13.a 是怠耕者賠償應有收成，屬對地主或他人的責任，也不是自養。",
+   "suggestion_zh": "將 dhp.25.05.b 移出（另立「比丘以如法乞食維生」群）；apastamba 另立「受託耕作怠忽須賠償」群，或改列 peripheral 並說明。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏記韓非與重視學習傳統之間的張力：hanfeizi.32.04.b 主張不禮遇無事不出力、有難不披甲的居學之士，hanfeizi.50.04.b 批評重稅耕者而多賞學士；另一邊 avot.4.10.a、mt-deot.2.07.b 要求減少營生以研讀，jinsilu.08.005.c 以士修學待舉為得分。這正是 summary 說的「研讀可否讓工作暫停」的分歧，目前只有猶太教內部一筆。",
+   "suggestion_zh": "新增一筆 contextual／interpretive 衝突（韓非談君主用人賞罰，拉比與儒家文本談個人或士的本分，層面不同需寫明）。"
+  },
+  {
+   "where": "conflicts（缺漏：安息日）",
+   "severity": "minor",
+   "problem_zh": "沒有處理每日不懈的要求（mozi.32.08 早出晚歸、ecclesiastes.11 早晚不停手）與定期停工規定（work.rest 中的安息日主張）的關係。",
+   "suggestion_zh": "至少記一筆 no_conflict 或 contextual，或在 differences[exceptions] 列出定期休息日。"
+  },
+  {
+   "where": "conflicts[conf.work.diligence.self-support-vs-alms] / clusters[clu.01 thig13.2 註]",
+   "severity": "minor",
+   "problem_zh": "寫「偈中以修行為沙門的最上工作」。thig13.2.a 只說沙門做最上的工作（kammaseṭṭha），該主張明註「指什麼，原文沒有說明」。theravada position 以此支持「勤於修行」亦然。",
+   "suggestion_zh": "改為「沙門做最上的工作（本段未說明內容）」；若後續偈頌有說明，引該段主張。"
+  },
+  {
+   "where": "conflicts[conf.work.diligence.desert-vs-sharing]",
+   "severity": "minor",
+   "problem_zh": "韓非談君主徵斂重分配，以弗所書談個人自願分享，韓非的條件也排除因災病而貧者；沒有任何人會同時面對兩個相反要求。標 contextual 偏高，且兩邊都不是在回答「人應多勤勞」。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "clusters[clu.work.diligence.14]",
+   "severity": "minor",
+   "problem_zh": "把節儉（wesley-gr.05.i）、減少營生以研讀（mt-deot）、為安息日及早辦妥俗務（Q117.c）、勤籌劃不躁進（proverbs.21）併在一群，要求內容並不相同；群名含「節制、預備、更高目標」三事。",
+   "suggestion_zh": "拆開或將 wesley 節儉改列 peripheral；減少營生以研讀可單獨成群（與 business-vs-study 對應）。"
+  },
+  {
+   "where": "clusters[clu.work.diligence.08 / 09 / 12]",
+   "severity": "minor",
+   "problem_zh": "sirach.33.25-33.a 是要主人使奴僕工作，不是僕役忠勤事主；xunzi.25.04.m 是臣下節用，不是勤於職守，卻列 core；mozi.39.10.a 是晏子就是否封孔丘的用人勸諫，只部分涉及怠事。",
+   "suggestion_zh": "三者改列 peripheral 或另註。"
+  },
+  {
+   "where": "comparison.agreements[懶惰招致貧乏或衰敗]",
+   "severity": "minor",
+   "problem_zh": "只列猶太、上座部、墨、儒；印度教（vidura.33.030-039、049-054）亦批評不行動與拖延，但其中部分主張講的是愚行或不光彩，未必講貧乏。基督宗教則主要是規範而非後果。",
+   "suggestion_zh": "視引文補入印度教，或註明各傳統後果陳述的差別。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要保留：不少條文是對奴僕、僕婢、妻子、媳婦說的（clu.07、08），不能推為一般勞動倫理；箴言等多為智慧式勸戒與後果觀察，不能一概說成誡命。theravada、judaism 的 position 也併用了敘事人物的自述。",
+   "suggestion_zh": "補上這兩項。"
+  }
+ ]
+}

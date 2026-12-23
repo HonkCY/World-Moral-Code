@@ -1,0 +1,97 @@
+{
+ "concept": "community.proselytizing",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體歸納大致貼合主張，衝突多有條件說明，所有主張都已分群。主要問題三項：「不索報酬」的共同點忽略保羅主張傳道者有受供養的權利；猶太偶像誘惑禁令與基督教差遣的衝突缺乏正面證據；普傳與限定對象一組在內容、對象不同時仍列邏輯衝突。另有若干次要問題。共 3 項重大、12 項次要。引文逐字性未逐條全查。",
+ "issues": [
+  {
+   "where": "comparison.agreements[傳講不應以索取報酬或利養為目的]",
+   "severity": "major",
+   "problem_zh": "這條把四個傳統併成一個禁止性規範，基督教所依的 clm.1-corinthians.09.15-18.b 卻是稱讚保羅自願放棄自己的權利，不是說傳道者不應受供養。知識庫另有 clm.1-corinthians.09.08-14.a：「主已吩咐傳福音的人，靠福音維生」（未掛本概念），方向正好限定這個歸納。分析完全沒有提到。",
+   "suggestion_zh": "從此條移出基督教，或改寫為「肯定不以利益為動機」，並明寫：保羅主張傳道者有靠福音維生的權利（引 clm.1-corinthians.09.08-14.a），他本人放棄使用。cannot_claim 可加「不能說各傳統禁止傳道者受供養」。"
+  },
+  {
+   "where": "conflicts[conf.community.proselytizing.no-payment-reasons]",
+   "severity": "minor",
+   "problem_zh": "description_zh 只寫出基督教與耆那的理由，伊斯蘭（clm.quran.025.r05.e）與上座部（clm.pli.an5.159.d）的理由沒有寫出，卻把整組定為「理由不同」。resolution_zh 說「可同時遵行」，但保羅處只是個人放棄權利，強度與其他三者的要求不同。status 不宜為 settled。",
+   "suggestion_zh": "寫明哪些主張沒有給理由；註明基督教一方是自願放棄權利，連到 clm.1-corinthians.09.08-14.a；狀態改 provisional。"
+  },
+  {
+   "where": "conflicts[conf.community.proselytizing.mission-vs-inciting-idolatry]",
+   "severity": "major",
+   "problem_zh": "沒有正面證據。clm.sefer-hamitzvot.neg016.a 禁止誘使以色列人拜偶像，clm.matthew.28.16-20.a 要門徒使萬民作門徒。兩者的受命者不同，也沒有任何主張把基督教敬拜認作偶像崇拜。衝突完全靠語料外的假設成立；把兩者並列，等於暗示基督教傳教可能屬誘人拜偶像，有失中性。",
+   "suggestion_zh": "刪除此衝突。如要保留提醒，只在 cannot_claim 寫「本語料不能判斷某傳統的傳教是否落入另一傳統的偶像崇拜禁令」。"
+  },
+  {
+   "where": "conflicts[conf.community.proselytizing.universal-vs-restricted-audience]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 自己說兩者「各指自己的教導，對象內容不同」，卻仍列 alternative_types=logical。所傳內容、受命者（可 16 的門徒；薄伽梵歌中對阿周那）都不同，不可能是邏輯衝突。claims 與 systems 含耆那（clm.uttaradhyayana.10.g），description_zh 與 evidence 卻只寫兩方，耆那一方沒有交代。",
+   "suggestion_zh": "移除 logical；type 改 no_conflict，或改寫成「傳授對象是否設限」的跨傳統差異，放在 differences。耆那主張要在描述與證據中交代，否則移出。"
+  },
+  {
+   "where": "conflicts[conf.community.proselytizing.not-compel-vs-chains]",
+   "severity": "minor",
+   "problem_zh": "clm.riyad.370.p04.k 是艾布・胡萊勒對經文（كنتم خير أمة，3:110）的解說，不是先知的話，分析未說明。resolution_zh 說「主張文字未交代背景」、戰俘讀法只是推測；其實同一段落 riyad.370.p04 的下一則（1840）附有「معناها يؤسرون ويقيدون ثم يسلمون」（意為被俘、被縛，之後歸信），是語料內可引的線索。該解說附在 1840，不是 1839，引用時要註明。",
+   "suggestion_zh": "description_zh 標明說話者與所解經文；resolution_zh 引用同段的解說並註明它附在相鄰一則。comparison.positions[islam].internal_variation_zh 的「聖訓中…讚許」也改為「聖門弟子的解說」。"
+  },
+  {
+   "where": "conflicts[conf.community.proselytizing.spirit-forbids-region]",
+   "severity": "minor",
+   "problem_zh": "使徒行傳的一次行程指示與馬可福音的普遍差遣，語料中沒有任何文本或讀法把兩者當作對立，屬自行構成的衝突。",
+   "suggestion_zh": "改為 no_conflict，或刪除，把時地限定併入 clu.13 的說明。"
+  },
+  {
+   "where": "conflicts[conf.community.proselytizing.women-word-limit-vs-fourfold]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.sn47.12.a 是對舍利弗說應常向四眾講某一法門，不涉及單獨向女性說法，與語數戒沒有實際張力。systems 列了大乘並引四分律 pc009，但另一方沒有大乘主張；question_zh 與描述只寫比丘，四分比丘尼戒的對向限制（clm.sifen-bhiksuni.pc009.a）未寫入。「回答提問」的例外出自律分別（clm.pli.vin.bu.pc07.analysis.a），不是戒條本身，卻寫成「戒條自帶」。",
+   "suggestion_zh": "改為 no_conflict 或刪除；若保留，補上比丘尼一方，並把例外的出處分清楚。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "minor",
+   "problem_zh": "耆那「誰有資格說法」的張力沒有列：clm.sutrakritanga.2.06.p03.g 譴責未具完全知而教導自立之法者；clm.sutrakritanga.2.06.p03.k 允許經覺者教導而圓滿的僧人說法；clm.sutrakritanga.1.13.r 說向他人學得法後即應教導。",
+   "suggestion_zh": "加一筆 intra_tradition 或 no_conflict，說明 p03.g 的對象是「自立之法」、p03.k 與 1.13.r 是傳述所受之法。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 只寫述說神的作為、引人親近妥拉和禁止鼓動偶像崇拜，漏了最直接的兩項義務：clm.sefer-hamitzvot.pos003.b（勸召所有人事奉並相信神）與 pos009.a（公開宣揚信仰，公開脅迫下寧死不否認）。clm.avot.1.12.b 的 known_issues 說原文未指皈依，分析也沒有帶出。consequences_zh 說少述後果，但 clm.psalms.051.13-19.a 有「罪人將歸向神」。",
+   "suggestion_zh": "position_zh 補上 pos003 與 pos009，並註明這是邁蒙尼德誡命書的解釋層；註明 avot 一句不必讀作招人改宗；後果欄補詩篇 51。"
+  },
+  {
+   "where": "comparison.positions[mohism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 寫「所收主張未詳述」有誤：clm.mozi.48.02.a 記有後果「仁義相同時，出行勸說他人的善功更多」，理由還有「不勸說，人便不會知道」。",
+   "suggestion_zh": "依該主張填寫。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 寫「所收主張未詳述」有誤：clm.sukhmani.19.6.c 有解脫的後果（詮釋層）。clm.srm.05.l 是 SGPC 行為準則的許可，層次與偈頌不同，internal_variation_zh 卻留空。",
+   "suggestion_zh": "補上後果，並註明準則與偈頌的層次差異。"
+  },
+  {
+   "where": "comparison.agreements[肯定把教導傳給他人]",
+   "severity": "minor",
+   "problem_zh": "systems 漏了 hinduism：clm.gita.18.67-72.b 明確稱讚向信徒講說的人。",
+   "suggestion_zh": "加入 hinduism，並註明限於信徒。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "「僅對願聽、虔信者或所憐憫的親友」把 clm.pli.an3.75.a 寫成限定對象。該主張是要求勸導親友，沒有說只能勸導他們；上座部另有向各類聽眾、不分貴賤說法的主張（clm.pli-att.sn42.7.a、clm.pli-att.dhp.18.09.e）。",
+   "suggestion_zh": "刪去「僅」字涵蓋上座部的部分，改為「有些主張特別指向親友中願聽者」。"
+  },
+  {
+   "where": "clusters[clu.community.proselytizing.08]",
+   "severity": "minor",
+   "problem_zh": "併入了性質不同的規範：fanwang.major06（不得宣說四眾罪過）、luke.05.27-32.b（與罪人同席）、fanwang.minor46（座次）、dn18（記說亡者去處）都不是同一條「說法方式」規範；norm_zh 也沒有涵蓋。",
+   "suggestion_zh": "把這些移出，或併到相應分群（minor46 入 clu.14）。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：上座部注釋書、金口若望注釋、SGPC 準則等詮釋層的主張不能當作該傳統經典的直接教導；猶太教的宣揚神名、引人親近妥拉（avot.1.12）不能直接讀作招募改宗。",
+   "suggestion_zh": "補上這兩項。"
+  }
+ ]
+}

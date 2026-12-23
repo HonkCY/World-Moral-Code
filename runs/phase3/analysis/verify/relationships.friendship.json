@@ -1,0 +1,97 @@
+{
+ "concept": "relationships.friendship",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統立場與主張大體相符，338 筆主張都已入群，未見以「互補」虛增的條目。主要問題：一筆衝突在對象與條件不同的情況下標為 logical；耆那／上座部的結交衝突近於虛構；漏掉《禮記》朋友之仇所涉的張力，以及以財物結交和以德或敬虔為唯一根據之間的分歧；儒家立場漏寫限制性主張；第 17 群混合了不同規範。查核依主張摘要與條件，加上部分完整紀錄，未逐筆重讀全部原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.relationships.friendship.advice-stop-or-persist]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊的對象與條件不同：《論語》12.23 是一般交友之道；04.26.d 是胡氏加上的「導友向善不納則當止」；屈梭多模 h059.p09 是對信眾談如何對待教會弟兄。指引要求 logical 須為相同條件。紀錄自己的化解欄也承認「止」可能只指停止勸說而不斷交。",
+   "suggestion_zh": "改為 interpretive 或 contextual（alternative_types 可列 logical），維持 contested；條件欄寫明對象不同，以及「止」是停止勸說還是斷交有不同讀法。"
+  },
+  {
+   "where": "conflicts[conf.relationships.friendship.householder-friendship-jain-theravada]",
+   "severity": "major",
+   "problem_zh": "這組衝突近於無中生有。clm.pli-att.sn10.12.p07.c 是注釋在說明布施的效果（施予能結交朋友），沒有要求出家者與在家人結交；另一方是耆那教對耆那出家者的描述。紀錄自己也寫「非要求出家者必須與家主為友」，type 卻是 contextual。",
+   "suggestion_zh": "刪除；或改為 no_conflict，並在說明中寫清楚一方是規範、一方是效果描述，且分屬不同教團。"
+  },
+  {
+   "where": "conflicts（缺漏：朋友之仇）",
+   "severity": "major",
+   "problem_zh": "漏掉語料中最明顯的張力之一。clm.liji.01.043.c 要求不與朋友的仇人同國，clm.liji.01.043.f（鄭注）讀為仇人不避就殺之。同一概念內另有愛敵較好（clm.aquinas-st.2-2.q027.a07.b），他概念下還有不殺等要求。八筆衝突和 differences 都沒有提到。",
+   "suggestion_zh": "新增一筆衝突（交友義務與不傷害、愛敵之間），依對象與讀法標 contextual 或 interpretive，分開經文與鄭注；differences 的 norm 面向也加一句。引他概念主張前先查證。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "major",
+   "problem_zh": "position_zh 只寫輔仁、擇友、守信、勸善與喪禮，漏掉儒家語料中三項限制性或強要求的內容：「無友不如己者」（analects.01.08.c、09.24.b）、寡婦之子非有見不與為友（liji.01.027.r、30.037.a）、朋友之仇（liji.01.043.c、.f）。讀者看不出儒家有這些主張，代表性主張清單也沒收。",
+   "suggestion_zh": "在 position_zh 與 claims 補上這三項，註明哪些是經文、哪些是鄭注或朱注讀法。summary_zh 可提及朋友之仇。"
+  },
+  {
+   "where": "comparison.differences / agreements（缺漏：財物與利益在友誼中的地位）",
+   "severity": "major",
+   "problem_zh": "agreements 第 5 條與 differences 的 reasons 只寫以德、道、信仰為基礎，沒有呈現另一面：多筆主張明確以布施、財物結交或維繫朋友（manu.03.138-146.b、vidura.39.058-070.q、pli.snp1.10.i、pli.sn10.12.h、pli.dn31.p04.c、luke.16.01-13.a、youposai.14.p01.d）。屈梭多模 h059.p08.f 則主張敬虔是唯一根據，並責備因親緣、舊識、利益、鄰近而結交。這個分歧沒有記錄，容易讓人以為各傳統一致排除利益因素。",
+   "suggestion_zh": "differences 新增一條：物質往來是友誼的正當成分，還是應排除的根據。agreements 第 5 條註明限於哪些主張，而且不等於否定饋贈往來。可考慮加一筆 interpretive 衝突。"
+  },
+  {
+   "where": "clusters[clu.relationships.friendship.17]",
+   "severity": "major",
+   "problem_zh": "把不同規範併成一群，只因形式相似：耆那出家者不與家主結交、辟支佛不求同伴、不藉祭宴結友、寡婦之子、友人不在不入門（拜訪禮節，不是限制交友）、不結黨比周；manu.03.138-146.b 是 require「以財物維繫友誼」，卻放在 negative 的限制群。note_zh 也承認只是形式相近。",
+   "suggestion_zh": "拆開：liji.30.037.b 移到 14（相處守禮）；manu.03.138-146.b 只留在 08；zhuangzi.28.11.c 移到 15 或 18；其餘依出家者限制、祭祀場合、特定身分對象分群。"
+  },
+  {
+   "where": "clusters[clu.relationships.friendship.10]",
+   "severity": "minor",
+   "problem_zh": "vidura.36.013-021.m、.o（不作任何人的朋友、排拒朋友屬下等品格）講的是拒絕友誼本身，不是對既有朋友的忠誠，卻列為 core。另外 .m 在知識庫中的 stance 是 recommend，方向與內容相反。",
+   "suggestion_zh": "移到 16（友誼可貴、排拒友誼是缺失）；回報抽取層檢查這兩筆的 stance。"
+  },
+  {
+   "where": "clusters[clu.relationships.friendship.07]",
+   "severity": "minor",
+   "problem_zh": "pli.dhp197-208.h（可信賴是最好的親屬）與急難相助或分財無關，卻列 core；pli.sn1.53.c（母親是家中的朋友）與 sn1.53.b 是關於誰算朋友，列在相助群偏寬。",
+   "suggestion_zh": "dhp197-208.h 移到 19；sn1.53.* 改為 peripheral 或只留在 19。"
+  },
+  {
+   "where": "clusters[clu.relationships.friendship.16]",
+   "severity": "minor",
+   "problem_zh": "liji.18.006.d 的主張內容只講君子於學藏脩息遊，沒有朋友的內容；pli.an4.47.a 只說善者相交長久、不善者易散。放在「友誼可貴、有友可樂」群內，看不出它們為何屬於此群。",
+   "suggestion_zh": "liji.18.006.d 加 note 說明關聯來自經文下文「樂其友而信其道」而主張本身未收，或回報概念標記；an4.47.a 標 peripheral。"
+  },
+  {
+   "where": "comparison.positions[daojia].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「甘如醴者易絕（郭象讀法一系）」歸屬有誤。「君子淡以親，小人甘以絕」是《莊子·山木》正文（zhuangzi.20.05 段）；郭象的讀法是 clm.zhuangzi.20.05.c 的無利而以道相合。",
+   "suggestion_zh": "刪去括號中的郭象，改為《莊子》正文。"
+  },
+  {
+   "where": "comparison.positions[legalism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "寫成「〈解老〉與〈五蠹〉類」，但 hanfeizi.47.01.e 出自第 47 篇〈八說〉，不是〈五蠹〉。",
+   "suggestion_zh": "改為〈解老〉與〈八說〉。"
+  },
+  {
+   "where": "comparison.positions[daojiao].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「《功過格》以記過約束；《陰騭文》列為善行條目」是規範的形式，不是理由。",
+   "suggestion_zh": "改為「所收兩筆主張未另述理由」，形式另寫。"
+  },
+  {
+   "where": "conflicts[conf.relationships.friendship.not-inferior-friends]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 寫「語料中 1.08 的其他讀法請查原條目」，是未完成的工作備註。description 只提 01.08，沒提同樣內容的 09.24.b。另外上座部 snp1.3.p01.d、dhp60-75.b（親近勝己或相等者）也有同類問題。",
+   "suggestion_zh": "寫出實際查到的讀法或刪去該句；claims 補 09.24.b，並在說明中提到上座部的相近條目。"
+  },
+  {
+   "where": "conflicts（缺漏：傳統內部分歧）",
+   "severity": "minor",
+   "problem_zh": "兩處內部張力未記：(1) 阿奎那 q025.a06.b 說對不可挽救者停止友善，屈梭多模 h017.p05 說無法改正者斷絕，但 h059.p09 說屢勸不聽也不放棄；阿奎那與屈梭多模在停止條件上的差別沒有呈現。(2) 儒家 liji.04.063.a（原壤有失當行為仍不失故舊）與「不可則止」「不如己者不友」的關係。",
+   "suggestion_zh": "補為 intra_tradition 或 interpretive，或寫入 internal_variation_zh。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項容易被誤推的話：不能說各傳統一致反對以財物結交；不能說上座部普遍主張獨處（偈頌以沒有賢伴為條件）；不能把這些條目推到女性之間的友誼（多數對象是比丘、君子、士、男子）。第五條列出筆數很少的傳統時漏了墨家（3 筆）、法家（2 筆）；道家也只有 8 筆。",
+   "suggestion_zh": "補上述各條。"
+  }
+ ]
+}

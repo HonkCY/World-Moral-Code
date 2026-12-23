@@ -1,0 +1,109 @@
+{
+ "concept": "social.hierarchy",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "比較紀錄整體措辭中性，各傳統立場大致可由主張支持，未發現無正面證據的 complementary。主要問題：兩筆 logical 衝突型別不當（出身與品行、墨家與首陀羅職分）；上座部戒臘與比丘尼的衝突漏掉同段「女人不應禮」；上座部注釋以出身作受敬理由的內部張力與出家／在家位階軸未呈現；分群有數筆方向相反的歸類（clu.42、45、22、17）。大群（喪葬、禮節等）僅抽查標題，未逐筆核對。",
+ "issues": [
+  {
+   "where": "conflicts[conf.social.hierarchy.birth-rank-vs-conduct]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical，但三筆不是在相同條件下一方要求、一方禁止：clm.apastamba.1.01.01-17.b 講四種姓的位次；clm.pli.mn96.p01.c 講出身高貴是否使人「更好或更差」（經文理由是高低出身者中都有行惡與行善者）；clm.quran.049.r02.j 講在安拉看來誰最尊貴。紀錄自己的 resolution_zh 也指出三者可分屬不同問題。",
+   "suggestion_zh": "改為 interpretive（或 contextual），logical 至多列為 alternative_types；question_zh 分開寫明「社會／儀禮位次」「品行評價」「在神前的尊貴」。"
+  },
+  {
+   "where": "conflicts[conf.social.hierarchy.mohism-merit-vs-shudra-duty]",
+   "severity": "major",
+   "problem_zh": "型別標為 logical 且構造出衝突：clm.mozi.08.05.a 是對為政者說「農與工肆之人」有能即舉（職業身分，非種姓）；clm.manu.09.324-336.g 是對首陀羅本人說其最高職責（naiḥśreyasa）是服事婆羅門，並未禁止任何人舉用首陀羅任官。question_zh 把「農工」與「低種姓」並為一類；for_person_zh 的「難以一面依才舉人、一面要求某出身者以服事為最高職責」超出兩筆內容。",
+   "suggestion_zh": "改為 contextual 或 interpretive（條件：把摩奴該句讀為排除首陀羅出任他職時才衝突），刪去「農工或低種姓」的併稱；若無主張支持「禁止任官」，也可改記為 no_conflict 或只列在 differences。"
+  },
+  {
+   "where": "conflicts[conf.social.hierarchy.theravada-seniority-vs-nuns]",
+   "severity": "major",
+   "problem_zh": "clm.pli.vin.kd16.06.p02.e 所在段落（pli.vin.kd16.06.p02，Kd 16:6.5.2）的十種不應禮者中，同一串就有「mātugāmo avandiyo」（女人不應禮）。也就是戒臘條文本身已排除向女性（含比丘尼）禮敬，與比丘尼敬法一致；resolution_zh 只推說「戒臘條文的對象是比丘」，漏掉這項直接文字依據。另外 side a 兩筆 evidence 的 quote 只是標題句（Dasayime… avandiyā— / Tayome… vandiyā—），看不出所主張的內容。",
+   "suggestion_zh": "改為 no_conflict（或保留 contextual 但在 resolution_zh 寫明同段的 mātugāmo avandiyo）；quote 改用「pure upasampannena pacchā upasampanno avandiyo」「pacchā upasampannena pure upasampanno vandiyo」。該「女人不應禮」目前似未抽成主張，宜在 cannot_claim 或 note 註明。"
+  },
+  {
+   "where": "conflicts / comparison.positions[theravada].internal_variation_zh",
+   "severity": "major",
+   "problem_zh": "漏掉語料中最直接的內部張力：注釋 clm.pli-att.an3.64.p03.a（如來因生於最上家族而堪受最上座）與 clm.pli-att.mn56.p02.a（出身極高貴，即使在家也應受禮敬）把受敬直接建立在出身上，與 clm.pli.mn96.p01.c（出身不使人更好或更差），以及依戒臘給上座（clm.pli.vin.kd16.06.p02.c）的依據不同。現有 theravada-clan-rank 只收族姓排名與投生高低，其 resolution 不能涵蓋這兩筆。",
+   "suggestion_zh": "把這兩筆併入 theravada-clan-rank（或另立 interpretive／intra_tradition 紀錄），並在上座部 internal_variation 寫明注釋有以出身作為受敬理由之處。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh / comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "position_zh 只寫戒臘、受處分者末位、比丘尼禮比丘與出身問題，漏掉「出家高於在家」這條位階軸：clm.pli-att.snp1.12.p08.e（在家不還者仍應禮敬當天出家的沙彌）、clm.pli-att.mn71.b（在家身相低劣）、clm.pli-att.mn140.p02.d；也漏掉 clm.pli.vin.bu.veranja.p01.a 的內容（如來不向任何人禮敬，雖列在 claims）。summary_zh 與 differences 的「排序依據」清單同樣沒有出家／在家身分。",
+   "suggestion_zh": "position_zh 補上出家／在家與佛陀的位次（標明何者出自注釋），排序依據清單加入「出家身分」。"
+  },
+  {
+   "where": "clusters[clu.social.hierarchy.42]",
+   "severity": "major",
+   "problem_zh": "群標為「取消或不分身分等差」，卻收入主張明確分等的條文：clm.xunzi.19.20.a（天子七月、諸侯五月、大夫三月）、clm.xunzi.27.002.a（天子外屏、諸侯內屏），方向相反；clm.xunzi.27.064.a（天立君以為民；設爵祿非只為尊大夫）也不是取消等差。",
+   "suggestion_zh": "19.20.a 移至 clu.02、27.002.a 留在 clu.04（已在其中則由 42 移除）、27.064.a 移至 clu.39 或 40 並自 42 移除；同群其他 variant／peripheral 成員逐筆複查（如 liji.01.031.p01.j）。"
+  },
+  {
+   "where": "clusters[clu.social.hierarchy.45] / clusters[clu.social.hierarchy.22]",
+   "severity": "major",
+   "problem_zh": "clm.xunzi.17.17.c 是《荀子》批評「有詘而無信，則貴賤不分」，主張應分貴賤，卻列為「忘卻或相對化貴賤」的 variant。clm.zhuangzi.29.07.c（成者為首、不成者為尾，反駁以行為定貴賤）被放進「以德行、敬畏或行為為準」（clu.22），方向相反。",
+   "suggestion_zh": "17.17.c 自 clu.45 移除（留在 clu.34）；29.07.c 自 clu.22 移除，於 note 標明是對話中反方的描述性說法。"
+  },
+  {
+   "where": "clusters[clu.social.hierarchy.17]",
+   "severity": "major",
+   "problem_zh": "群標為「超越世俗位階的宗教地位」，core 卻包含 clm.pli-att.an3.64.p03.a（堪受最上座的理由正是生於最上家族），variant 包含 clm.pli-att.mn56.p02.a（出身極高貴故應受禮敬）。這兩筆以世俗出身為依據，與群標相反。",
+   "suggestion_zh": "移至 clu.19（出身定尊卑），或在本群以 note 明說注釋以出身為理由，不可歸為超越世俗位階。"
+  },
+  {
+   "where": "clusters[clu.social.hierarchy.18]",
+   "severity": "minor",
+   "problem_zh": "「宗教位階高於王權」群收入 clm.sefer-hamitzvot.pos173.d（君王位階高於同時代先知，方向相反）與 clm.liji.24.047.d（君對高年者先揖讓，與宗教位階無關）。",
+   "suggestion_zh": "兩筆移出（分別歸 clu.08、clu.09）。"
+  },
+  {
+   "where": "clusters[clu.social.hierarchy.20] / clusters[clu.social.hierarchy.43]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.11.179-188.e（墮落長兄的長子份轉給弟弟）列在「首陀羅與下位者的奉事職分」，內容無關；clm.mencius.4B.02.b（政事公平時可令行人迴避）列在「不自高、不僭居人上」，方向不合。",
+   "suggestion_zh": "manu.11.179-188.e 只留 clu.29；mencius.4B.02.b 移至 clu.07。"
+  },
+  {
+   "where": "conflicts[conf.social.hierarchy.judaism-king-vs-torah] / [confucian-age-vs-office] / [seating-sikh-vs-sangha]",
+   "severity": "minor",
+   "problem_zh": "三筆依紀錄本身的描述都不構成衝突：比較對象不同（君王對先知／妥拉對職位）、文本自己按場合分開、各只約束自己社群。",
+   "suggestion_zh": "type 改為 no_conflict（檢查過、看似相反而不構成），與規範的定義一致。"
+  },
+  {
+   "where": "conflicts[conf.social.hierarchy.hindu-virtue-vs-birth]",
+   "severity": "minor",
+   "problem_zh": "clm.vidura.39.031-038.m 的 duṣkulīna／kulīna 講的是家世（kula），且以守分際重新界定何為「高貴」，並非直接比較四種姓位次；description 與 question 把它當成種姓高下的對立。另漏了同樣相關的 clm.manu.10.064-072.b（雅利安父所生可因德成雅利安）與 clm.manu.02.144-156.g。",
+   "suggestion_zh": "寫明 vidura 講家世非 varṇa，型別以 interpretive 為主，並補上述兩筆。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "minor",
+   "problem_zh": "「設官須立名分」引 clm.daodejing.32.d，該筆依據是注文（reading.basis=interpretation）而非《道德經》本文；internal_variation_zh 只提郭象注。",
+   "suggestion_zh": "position_zh 標明此為《道德經》注家的讀法。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 只寫禮儀分等，未提依德能授位（clm.xunzi.09.01.d、clm.liji.05.060.a）、禮與刑依身分適用（clm.liji.01.040.r/s），也未明說男女、夫婦位次（如 clm.liji.11.040.k），雖然這些是其他傳統比較時的關鍵點。",
+   "suggestion_zh": "各補一句。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但所引 clm.ganying.26.b、clm.gautama.11.01-11.i 沒有記理由，無法呈現理由不同；各筆要求也不同（奴僕凡事順服、臣民坐下座、少事長且不肖事賢），且 gautama 有婆羅門例外、基督教另有以上帝為先的限制（clm.aquinas-st.2-2.q105.a02.a）。",
+   "suggestion_zh": "kind 改為 overlapping，statement_zh 註明對象與限度不同。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「尊貴不只看出身」的基督教證據 clm.sirach.10.19-31.a 比的是敬畏主與權位，未談出身；各筆所指又分屬品行評價、神前尊貴與授官。上座部注釋另有以出身受敬者。",
+   "suggestion_zh": "基督教改引 clm.chrys-mt.h058.p05.b；statement_zh 加上「在某些文本、就某種高下而言」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "「僅一至兩筆」未列東亞大乘（兩筆），伊斯蘭僅三筆也未提示；缺少易被誤推的句子：不能說佛教（或上座部）否定一切出身高下（注釋仍有）；不能說墨家的尚賢等於否定尊卑（另有自上而下的位序 clm.mozi.28.02.b）。",
+   "suggestion_zh": "補上述項目。"
+  }
+ ]
+}

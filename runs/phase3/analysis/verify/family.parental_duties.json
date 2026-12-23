@@ -1,0 +1,79 @@
+{
+ "concept": "family.parental_duties",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體上各傳統立場大多有主張支持，類型標記保守。主要問題：道家後果寫成「未見」與主張不符，且未標明注家與故事人物的說話者；漏了急難中可否捨棄子女的跨傳統分歧；「不得遺棄、傷害子女」群混入方向相反與保護父母的條目。其餘為聘金、體罰、分群標記與摘要遺漏等次要問題。本檢查是抽查關鍵主張，未逐筆核對全部 279 筆引文。",
+ "issues": [
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫「語料未見具體後果」，與主張不符：clm.daodejing.54.m 明載「其德如是，乃有餘慶及於來世子孫」（餘慶延及後世子孫）。另外，internal_variation_zh 只說三筆「分屬《道德經》注解脈絡與《莊子》」，沒有說明 54.m 是河上公注、24.05.b 是郭象注（評寓言人物），29.01.a 是〈盜跖〉中孔子之言，且主張註記指出柳下季隨即反問、不能視為本書認可。position_zh「父應能教子」因此把故事人物的話當成道家立場。",
+   "suggestion_zh": "補上餘慶的宣稱後果；標明三筆依序為河上公注、郭象注、《莊子》敘事中孔子之言；position_zh 改為「注家文字列父慈為齊家之道；〈盜跖〉中人物孔子主張父應能教子（書中隨即受到反問）」。"
+  },
+  {
+   "where": "comparison.agreements[子女應受教導／不應拋棄或損害子女]",
+   "severity": "minor",
+   "problem_zh": "道家的支持主張為 clm.zhuangzi.29.01.a（故事人物之言、書中受反問）與 clm.zhuangzi.24.05.b（郭象評語，主張註記說明並非獨立禁令），沒有附這些限定。「不應拋棄或損害子女」又漏列伊斯蘭（clm.quran.016.r07.f 斥責盤算埋女嬰），而此條收在 clu.03 core。",
+   "suggestion_zh": "道家加註說話者限定；「不應拋棄或損害」加入伊斯蘭與 clm.quran.016.r07.f。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉一組跨傳統分歧：clm.aquinas-st.2-2.q031.a03.f 允許在極端急難中捨棄子女而不捨父母；clm.pli-att.dhp.02.01.p03.a 的例子正是饑荒逃難、抱不動孩子而棄子，注釋書判為惡業並有果報（另有 clm.manu.08.386-389.c、clm.ganying.26.i 禁止棄子或損害子女）。現有 children-before-parents 只做基督宗教內部比較（積蓄方向），判為 no_conflict，沒有處理這一點。",
+   "suggestion_zh": "新增 conf（interpretive 或 contextual，contested）：急難中可否捨子。須寫明阿奎那談的是父母與子女二擇一，上座部例子是為自身逃難而棄子，情境未必相同。"
+  },
+  {
+   "where": "clusters[clu.family.parental_duties.03]",
+   "severity": "major",
+   "problem_zh": "標為「不得遺棄、拋棄或傷害子女」的禁止群混入方向不同或無關的條目：clm.quran.002.r30.d 是「不得因孩子而使母親或父親受害」，保護對象是父母；clm.proverbs.19.10-21.k 是要求管教；clm.vidura.39.001-006.d（勸王捨子）、clm.aquinas-st.2-2.q031.a03.f（急難可捨子）、clm.liji.12.013.g（可放逐子、出婦）是相反方向的允許，卻放在 negative 群。",
+   "suggestion_zh": "移出 quran.002.r30.d（留在 clu.02）；捨子或放逐的三條另立「特定情況下可捨棄、放逐子女」群；proverbs.19.k 只留在管教群。"
+  },
+  {
+   "where": "clusters[clu.family.parental_duties.22] / comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "clm.hanfeizi.10.07.b 放進「君王對王室子弟與臣屬的照料與傳承」並註為「論用人」。此筆在本概念的立場是 condemn，理由是管仲指易牙蒸其子是不愛其子（連子女都不愛，怎能愛君），與王室照料傳承無關。法家 position_zh 也沒有提到這項對不愛子女的負面評價。",
+   "suggestion_zh": "移到慈愛群（clu.10，peripheral）；法家立場補「以不愛其子、不親父母作為不可任用的理由（管仲之言）」。"
+  },
+  {
+   "where": "clusters[clu.family.parental_duties.16] / comparison.agreements[嫁女不收價金]",
+   "severity": "minor",
+   "problem_zh": "clm.zhuzi-jiaxun.12.c「毋索重聘」只是不索取豐厚聘禮，沒有禁止收聘；列為 core，並併入「嫁女不應收取價金」的 same_norm，擴大了原文。agreement 標 same_norm_different_reasons，但錫克條文語料沒有提出理由。",
+   "suggestion_zh": "zhuzi 改為 variant；agreement 寫成「嫁女不應收價金（摩奴、錫克）或不索厚聘（朱子家訓）」，kind 改 overlapping。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "「嫁給相稱者而不收聘金」沒有呈現語料內部分歧：clm.gautama.04.12-22.b 記有人認為阿修羅式（以財物取得女子）合法；clm.manu.03.022-035.b 讚許吠舍、首陀羅行阿修羅式，同段 c 又稱其非法。這些未標本概念，但直接影響該句。另外，摩奴容許為管教打兒子（clm.manu.04.164-174.a）也未寫入立場。",
+   "suggestion_zh": "internal_variation_zh 補上婚價問題的內部分歧與管教打子的例外；cannot_claim 加「不能說印度法典一致禁止收聘金」。"
+  },
+  {
+   "where": "conflicts[conf.family.parental_duties.corporal-discipline] / comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "只列猶太與基督宗教。本概念內的 clm.riyad.038.i（十歲不禮拜可打）沒有納入；語料另有 clm.manu.08.295-300.b（兒子犯錯可用繩或竹片打背，不可打頭；未標本概念）。伊斯蘭的條目只在 position 提到。",
+   "suggestion_zh": "claims 與 systems 加入 riyad.038.i；resolution 或備註提及摩奴限定部位的體罰規定。"
+  },
+  {
+   "where": "clusters[clu.family.parental_duties.09]",
+   "severity": "minor",
+   "problem_zh": "clm.manu.04.164-174.a 與 clm.mt-deot.2.03.b 在本概念的立場是 permit（分別是為管教可打兒子、可佯裝發怒管教），卻放在「管教須有節制」的 negative 群。主張原則句與本概念所指的例外條款未分開，讀者看不出它們在本概念是許可。",
+   "suggestion_zh": "在 note_zh 寫明本概念取的是例外許可，或移到 clu.08 作 variant。"
+  },
+  {
+   "where": "conflicts[conf.family.parental_duties.daughters-warmth]",
+   "severity": "minor",
+   "problem_zh": "type 標 contextual，但兩條的對象相同（父母對女兒），conditions_zh 也沒有指出不同對象、時間或前提，只說取決於「善待」是否包含和顏悅色，這屬於讀法問題。「兼讀者」一詞語意不清。",
+   "suggestion_zh": "type 改 interpretive，alternative_types 放 contextual；「兼讀者」改為「同時接受兩者的人」。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "立場摘要沒有提對女兒的看守與嚴肅態度（clm.sirach.07.15-26.l、.m、clm.sirach.42.01-14.n），也沒有提婚配安排與通婚限制；這些在衝突與分群中都有，摘要只呈現養育、不激怒一面。",
+   "suggestion_zh": "position_zh 補一句德訓篇對女兒的防範與婚配要求。"
+  },
+  {
+   "where": "comparison.cannot_claim / notes_zh",
+   "severity": "minor",
+   "problem_zh": "錫克語料有 clm.srm.16.s「不得殺害女兒」（只標 life.killing_humans），與本概念直接相關，比較中未提，讀者可能以為錫克文本只談信仰教育與婚價。",
+   "suggestion_zh": "notes 或錫克 internal_variation 註明此條收在其他概念。"
+  }
+ ]
+}

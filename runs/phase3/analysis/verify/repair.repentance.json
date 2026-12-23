@@ -1,0 +1,115 @@
+{
+ "concept": "repair.repentance",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體摘要與各傳統立場大致有主張支持，用詞中性。主要問題：兩筆衝突在對象不同時標為 logical；臨終悔改一項漏掉聖訓『喉間作響以前仍接納』；《遺訓》衝突漏查同段的彼此勸戒；《特利騰要理》的死罪限定被抹去；道家、道教的後果欄漏掉或誤稱未詳；群 13 混入設限與無關條目；群註留有無法對應的內部序號。抽查範圍為全部群成員摘要及衝突相關主張全文，未逐筆重讀 496 筆原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.repair.repentance.deathbed]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但兩側分屬不同宗教、各向自己的群體陳述（可蘭經並涉及不信者），依規範不應在對象與前提不同時標 logical。另外 resolution_zh 說伊斯蘭側另有的條目『不涉及臨終』，漏掉 clm.riyad.002.p01.b 的後果：『只要尚未臨終喉間作響，真主便接納僕人的悔改』。伊斯蘭側的期限因此不是單純否定臨終悔改，該條目與猶太側的距離比分析所述小。",
+   "suggestion_zh": "type 改為 interpretive（alternative_types: contextual）。claims 加入 clm.riyad.002.p01.b，說明『死亡臨頭』與『喉間作響以前』的關係依讀法而定，並列為伊斯蘭內部需對讀的兩條。cannot_claim 加『不能說伊斯蘭一概不接受臨終前的悔改』。"
+  },
+  {
+   "where": "conflicts[conf.repair.repentance.deathbed].evidence[b]",
+   "severity": "minor",
+   "problem_zh": "b 側引文（mt-teshuvah.01.03：現今沒有聖殿，只剩悔改）本身沒有說到臨終或最後才悔改，無法支持衝突點。",
+   "suggestion_zh": "改用 clm.mt-teshuvah.02.01.b 的原文（直到死日才悔改並在悔改中死去仍獲赦），或 01.03 中說明一生作惡、最後悔改的句子。"
+  },
+  {
+   "where": "conflicts[conf.repair.repentance.shun-or-instruct]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但《遺訓》針對得罪他人的團體成員，《梵網經》針對菩薩見犯戒者，沒有人在同一身分下同時受兩者約束。resolution_zh 說《遺訓》是否容許為勸悔而說話『未明言』，但同一段 clm.didache.15.c 要求以和平態度彼此勸戒（該筆未標本概念，分析漏查）。",
+   "suggestion_zh": "type 改為 contextual 或 no_conflict；加入 clm.didache.15.c 說明《遺訓》同段要求彼此勸戒，其與 15.d 停止交談的先後、範圍依讀法而定。"
+  },
+  {
+   "where": "conflicts[conf.repair.repentance.penance-necessity]",
+   "severity": "major",
+   "problem_zh": "description_zh 把《特利騰要理》說成一切受洗後的罪只能藉懺悔聖事得赦。clm.trent-cat.2.penance.p06.c 本身區分：該句是針對重大死罪說的，輕罪需要『某種懺悔』，未說必須是聖事。question_zh 與描述抹去了這個限定。",
+   "suggestion_zh": "問題改為『受洗後的重罪……』，描述補上死罪／輕罪之分與 p05.b 的完全痛悔例外；金口若望條目未指明罪的輕重，需一併註明。"
+  },
+  {
+   "where": "comparison.positions[daojia]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫『語料未詳』，但 clm.daodejing.58.g 明載後果：禍患消去、福分到來（原文『則禍去福來』）。reasons_zh『依《道德經》58 章條目的讀法』也沒有給出理由。",
+   "suggestion_zh": "consequences_zh 改為『禍去福來』；reasons_zh 改為禍福相因（依河上公注），並註明是注釋讀法。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 只寫『轉變受肯定』，漏掉條目明載的賞罰：《感應篇》『久久必獲吉慶、轉禍為福』；《了凡四訓》不及時改則惡名、幽冥受報（clm.liaofan.2.02.c），專心懺悔有過消罪滅的徵象（clm.liaofan.2.05.b）。reasons_zh 也漏掉『生命無常、一息不屬欲改無由』。",
+   "suggestion_zh": "補入上述後果與理由。"
+  },
+  {
+   "where": "clusters[clu.repair.repentance.13]",
+   "severity": "major",
+   "problem_zh": "『罪重者仍可悔改、不應絕望』群混入方向不同或無關的條目：chrys-mt.h060.p04.c（罪未悔改求憐憫不得）、quran.004.r03.c（限定及早悔改、臨終不受）、quran.004.r21.a、019.r04.e、024.r01.c、041.r01.c（主旨為譴責偽信、廢禮拜、誣告、配主）。把設限條目列為同一規範的成員，掩蓋了期限上的分歧。",
+   "suggestion_zh": "移出 quran.004.r03.c 與 h060.p04.c（歸入趁早悔改或不悔改後果群）；譴責類改入 17 或 20。"
+  },
+  {
+   "where": "clusters[*].note_zh (01, 08, 19)",
+   "severity": "major",
+   "problem_zh": "note_zh 留有分析代理的內部序號（『367、369、370』『309 原文未限修行者』『146、147』『145、89、480』），讀者無法對應任何主張，內容等於無法查證。",
+   "suggestion_zh": "全部改為主張 id 或文字描述（例如 clm.jinsilu.05.023.b/d、clm.chuanxilu.1.106.a、clm.trent-cat.2.penance.p02.d、clm.pli.an2.98-117.f）。"
+  },
+  {
+   "where": "clusters[clu.repair.repentance.07]",
+   "severity": "minor",
+   "problem_zh": "群規範是向受害者認錯求恕並補償，但收入 trent-cat.2.penance.p12.d（寬恕他人加於自己的傷害，方向相反）、hosea.14.01-09.g（向神禱告與還願）、pli-att.mn22.p01.d（毀謗聖者為障礙，未要求認錯）、mt-teshuvah.04.03.a–e（列舉難以完全悔改的過失）。",
+   "suggestion_zh": "移出或在 note_zh 逐項說明差別。"
+  },
+  {
+   "where": "clusters[clu.repair.repentance.01]",
+   "severity": "minor",
+   "problem_zh": "群標籤為『歸向神』，但含 daodejing.58.g、ganying.32.c 等不以歸向神為內容的改過條目，易使讀者以為道家、道教條目也在呼召歸向神。",
+   "suggestion_zh": "另立『改過遷善（不以神為對象）』群，與儒家改過條目並列比較。"
+  },
+  {
+   "where": "clusters[clu.repair.repentance.15]",
+   "severity": "minor",
+   "problem_zh": "『以禁食、哭泣、施捨、苦行表達悔改』群含 mencius.7B.26.b（寬待來歸者）與 aquinas-st.2-2.q079.a03.b（受侵犯者不犯失職），與該規範無關。",
+   "suggestion_zh": "移至群 20 或相關群。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "『依法補救（常指請求寬恕）』的解釋來自注釋書（pli-att）條目，經文定型句本身沒有這樣說明；positions 未標出層次。",
+   "suggestion_zh": "寫明『注釋書解作請求寬恕』，claims 加入 clm.pli-att.an3.91.a。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "『須停止所犯並防止再犯』只列四個傳統；所收的耆那教（clm.sutrakritanga.2.02.p03.a）、漢傳大乘（clm.youposai.23.p01.p）、道教（clm.ganying.32.c）、印度教（clm.manu.11.227-233.b 原文含『不再如此』的決意）也有正面依據。",
+   "suggestion_zh": "補入這些傳統與主張，或註明列舉非窮盡。"
+  },
+  {
+   "where": "comparison.positions[islam].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "只說『經文條目有接納悔改的時限說法』，聖訓條目同樣有時限（喉間作響以前、太陽自西方升起以前，clm.riyad.002.p01.b、clm.riyad.051.p04.f）。",
+   "suggestion_zh": "補上聖訓的時限。"
+  },
+  {
+   "where": "conflicts[conf.repair.repentance.confession-audience]",
+   "severity": "minor",
+   "problem_zh": "b 側引文只說應恪守聖事禮儀，沒有顯示向司鐸列舉罪過；description_zh 也漏掉猶太側『向眾人只概括認罪』。",
+   "suggestion_zh": "改引同段『casts himself humbly and sorrowfully at the feet of the priest』及列舉罪過之句，並補上概括認罪。"
+  },
+  {
+   "where": "conflicts (missed)",
+   "severity": "minor",
+   "problem_zh": "漏記兩處可討論的張力：(1)《Mishneh Torah》02.08 要求已認過的罪次年贖罪日再認（clm.mt-teshuvah.02.08.b），對照《近思錄》不長留悔恨（該筆未標本概念）；(2) 悔改是否單獨足以完成贖罪：clm.mt-teshuvah.01.03.a 與 01.04.c（重罪尚需苦難）、特利騰要理的補贖（p04.d）。",
+   "suggestion_zh": "(1) 併入 dwelling-on-past 並說明重認與懊悔心境未必相同；(2) 在 differences 增列『悔改是否足夠』一項。"
+  },
+  {
+   "where": "conflicts[conf.repair.repentance.who-must-repent]",
+   "severity": "minor",
+   "problem_zh": "同一問題在儒家條目也出現：clm.analects.07.34.b 朱注說聖人未曾有過、無善可遷；現被歸入『旁及悔改』群，未在比較中提及。",
+   "suggestion_zh": "在 who-must-repent 或 differences(population) 中註記。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：不能說各傳統都認為悔改本身即足以免除一切後果（猶太側重罪尚需苦難、涉他人權利須清償、天主教有補贖）；不能把受戒者的懺悔程序推及一般在家人；不能把上座部注釋書的求恕解釋當作經文本身的說法。",
+   "suggestion_zh": "補入這三項。"
+  }
+ ]
+}

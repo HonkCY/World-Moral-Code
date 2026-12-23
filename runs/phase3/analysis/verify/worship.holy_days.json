@@ -1,0 +1,91 @@
+{
+ "concept": "worship.holy_days",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，猶太傳統安息日救命一事正確標為語料未收。主要問題：(1) 停工的例外條款漏收或漏寫（威斯敏斯特的必要與憐憫之工、猶太節日的飲食工作），使主日寬嚴衝突被放大、例外比較失衡；(2) 錫克與印度、耆那定日齋戒對象不同卻標為 logical；(3) clu.03、clu.07 併入不同性質的規範。另有數項次要的分群與描述問題。檢查範圍：各傳統主張以清單摘要比對，關鍵條目看完整紀錄；大型群（08、11、14、21 等）只抽看標題，非逐筆核對原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.worship.holy_days.lords-day-strictness]",
+   "severity": "major",
+   "problem_zh": "description_zh 說威斯敏斯特要求整日停止連平日合法的世俗職務與娛樂，漏掉同一主張明列的例外「必需與憐憫的工作所需時間除外」（clm.westminster-lc.Q117.a、Q117.b、westminster-sc.Q060.a/b 的 exceptions 欄）。漏掉後，與阿奎那（clm.aquinas-st.2-2.q122.a04.p02.e：因必要可豁免、烹調等可做）的差距被放大，resolution 的「無法只靠適用範圍化解」與 status settled 也因此站不住。",
+   "suggestion_zh": "補上必要與憐憫之工的例外，把分歧限定在娛樂、一般家務（如烹調是否屬必要）的寬嚴與禁令根據上；status 改為 contested 或 provisional。"
+  },
+  {
+   "where": "comparison.differences[exceptions] | comparison.positions[judaism] | comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "例外的比較只舉福音書、阿奎那（治病、飢餓、防衛）與伊斯蘭病旅補齋。語料中猶太教明載節日停工的例外是為飲食所需的工作（clm.exodus.12.15-20.d、clm.sefer-hamitzvot.neg323.a～neg328.a、pos159.a、pos167.a），不潔或遠行者可補守逾越節（clm.numbers.09.09-14.a）；基督教的威斯敏斯特（必要與憐憫之工）、特倫多（clm.trent-cat.3.03.p06.a：會受損失的事物可照料）也有例外。目前寫法讓讀者以為猶太教停工沒有任何變通。",
+   "suggestion_zh": "在 exceptions 差異與兩個傳統的 position／internal_variation 補上這些例外，並註明猶太的飲食例外限節期聖日、不及於安息日；救命例外仍維持「語料未收」。"
+  },
+  {
+   "where": "clusters[clu.worship.holy_days.03]",
+   "severity": "major",
+   "problem_zh": "群名是「人的急需、治病救人與危難時可以工作或變通」，成員卻混入多種不同規範：clm.mt-matnot-aniyim.10.18.a（寧可讓安息日像平日一樣過，也不向人求助；談的是救濟依賴，不是安息日可工作）、半日布薩（pli-att.an1.258-267.p10.b、dn7.p01.b、mn48.p01.b）、初一方可不給和合（pli.vin.kd02.34.p01.c）。反而缺少同類的例外主張：westminster-lc.Q117.a、westminster-sc.Q060.a、trent-cat.3.03.p06.a、aquinas-st.2-2.q122.a04.p02.b。",
+   "suggestion_zh": "本群只留急需、治病、救命、防衛、必要與憐憫之工；半日布薩與僧事程序移回 clu.18／21；mt-matnot-aniyim.10.18.a 改列 peripheral 的獨立說明或移出；病旅補齋、補守逾越節可另立「不能按時守者補行」群；補入上述例外主張。"
+  },
+  {
+   "where": "clusters[clu.worship.holy_days.07]",
+   "severity": "major",
+   "problem_zh": "「不以聖日曆法論斷人或視之為必守」把不同規範併在一起：clm.srm.05.k（會堂內不得慶祝他教節日）、clm.srm.16.aj（禁止信受特定日齋戒，是禁令）與保羅書信的不受論斷、羅馬書 14:5-9（守與不守皆可）要求不同；clm.aquinas-st.2-2.q122.a04.p01.a 本身是要求分出時間奉獻（stance require）。",
+   "suggestion_zh": "錫克兩條另立「不採行其他信仰的節日與定日齋戒」群；aquinas p01.a 留在 clu.05，或註明只取其禮儀性部分。"
+  },
+  {
+   "where": "conflicts[conf.worship.holy_days.sikh-vs-fast-days]",
+   "severity": "major",
+   "problem_zh": "標為 logical 且 settled，但對象不同：法經對印度教家主夫妻、耆那文本對在家信徒、錫克準則對錫克教徒，各自只約束自己的信眾；resolution_zh 自己也說「以所屬傳統區分可避免衝突」。依指南，對象不同不能用 logical。另 clm.apastamba.2.01.01-12.c 的例外載明在另一用餐時段進食仍算守齋、且可吃飽，與「齋戒」的一般理解不同，描述未提。",
+   "suggestion_zh": "type 改 contextual（alternative_types 可列 logical，限同一人兼受兩者時），status 改 provisional；補述法經齋戒的寬鬆定義。"
+  },
+  {
+   "where": "comparison.positions[daojiao] | clusters[clu.worship.holy_days.25] | comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "「齋日、節辰、朔晦不得歌舞怒罵行刑、食肉飲酒」把各有專屬日期的條目混成一套：歌舞在晦臘、號怒在朔旦、行刑在八節、食肉飲酒在齋日；飲酒條（clm.gongguoge.guo4.04.d）是「飲酒至醉」計過。",
+   "suggestion_zh": "按日期分列，飲酒寫成「齋日飲酒至醉」。"
+  },
+  {
+   "where": "conflicts[conf.worship.holy_days.two-rest-days-time]",
+   "severity": "minor",
+   "problem_zh": "估算寫兩個整日「不可安排工作與家務」，未扣除威斯敏斯特的必要與憐憫之工、猶太節日的飲食工作等例外；另外 Q116 主張聖日已由第七日改為第一日，同守兩日在該文本內並非其要求。",
+   "suggestion_zh": "在 assumptions_zh 註明例外與此情境是假設性的兼守。"
+  },
+  {
+   "where": "conflicts[conf.worship.holy_days.bed-precept]",
+   "severity": "minor",
+   "problem_zh": "resolution_zh 斷言偈頌的 mañca「指一般低床」並標 settled，但 clm.pli.an8.42.p02.h 的 known_issues 寫明偈頌本身沒有「小／低」的限定，低床是依同經散文讀出的。",
+   "suggestion_zh": "改寫為「依同經散文（an8.42.p01）理解則一致」。"
+  },
+  {
+   "where": "conflicts[conf.worship.holy_days.mandatory-attendance-vs-daily-purity]",
+   "severity": "minor",
+   "problem_zh": "mn7 偈是對婆羅門以沐浴、節日求淨的回應，未處理僧團出席義務；兩者不構成相反要求，resolution 也說對象與問題不同。",
+   "suggestion_zh": "type 改 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.worship.holy_days.sabbath-war]",
+   "severity": "minor",
+   "problem_zh": "同一問題的相關主張 clm.2-maccabees.06.01-11.d（稱許安息日不出手自救）未列入；resolution_zh「基督徒語料中的聖日與馬加比的安息日並非同一制度」不易懂，也未說明馬加比敘事中的當事人是猶太人（本庫歸在基督教次經）。",
+   "suggestion_zh": "補入 2-maccabees 6 章主張，改寫該句並註明歸類方式。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "minor",
+   "problem_zh": "寫歌羅西書「認為猶太節期或安息日日期不再約束」是定論式讀法，與衝突 holy-days-binding-christian 把同一段列為 interpretive／contested 不一致。",
+   "suggestion_zh": "改為「歌羅西書說不可因節期、安息日受人論斷」，廢止之說只歸於特倫多。"
+  },
+  {
+   "where": "clusters[clu.worship.holy_days.10] | clusters[clu.worship.holy_days.22] | clusters[clu.worship.holy_days.20] | clusters[clu.worship.holy_days.27]",
+   "severity": "minor",
+   "problem_zh": "部分成員與群規範不符：10（歡宴分享）含 westminster-lc.Q117.b（以整日敬拜為樂，該傳統同時停娛樂）；22（曆法界定）含 mt-teshuvah.03.04.a（新年吹角）、trent-cat.3.03.p05.b（節日隆重次第）、kd02.34.p01.b（給和合）；20（讚許布薩功德）含 pli.vv31.b（隨順丈夫）等僅附帶相關者卻標 variant；27 含 quran.004.r22.a（叩拜進門）。",
+   "suggestion_zh": "移到合適的群或改標 peripheral 並說明。"
+  },
+  {
+   "where": "clusters[clu.worship.holy_days.18] | clusters[clu.worship.holy_days.13]",
+   "severity": "minor",
+   "problem_zh": "18 群名為八支（九支）布薩，耆那條目（不飲不食、不沐浴、不用床椅）與梵網 minor30.c 並非八支內容；耆那的定日斷食未出現在 13「固定齋日齋戒」群。apastamba.2.01.01-12.c 的寬鬆齋法與齋月封齋同列而無註記。",
+   "suggestion_zh": "耆那條目同時列入 13 或另立定日斷食說明，並在 note_zh 標出齋法差異。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "大乘（5 筆）、道教（主要出自功過格與感應篇）收量也很少，只點名儒、錫克、耆那；未提醒例外條款的缺收不等於沒有例外。",
+   "suggestion_zh": "補：「大乘、道教所收條目有限」「某傳統條目未載例外，不代表該傳統沒有例外」。"
+  }
+ ]
+}

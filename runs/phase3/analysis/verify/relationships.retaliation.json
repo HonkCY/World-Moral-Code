@@ -1,0 +1,73 @@
+{
+ "concept": "relationships.retaliation",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "本概念的 210 筆主張都已分群，整體措辭大致中性。主要問題：(1) 漏掉《論語》14.36「以直報怨」（未標概念），以及《禮記》32.012「以德報怨」的並存說法，使儒家立場與《老子》的對照失真；(2) 父母被殺的衝突漏了上座部長生王子的例子；(3) 上座部「多數是對比丘說」與對象標記不符；(4) 禮與法家的衝突誤標為 logical。另有若干分群混合與缺漏的次要問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[confucianism] | comparison.summary_zh | conflicts（缺）",
+   "severity": "major",
+   "problem_zh": "漏掉知識庫裡直接回答本題的《論語・憲問》14.36：clm.an1436.a「用『直』回報怨，用『德』回報德」與朱注 clm.an1436.b。這兩筆沒有概念標記，所以概念查詢查不到。缺了它，儒家立場只剩「親仇應報／犯而不校／以怨報怨」，明確拒絕以德報怨的主張完全不見。",
+   "suggestion_zh": "把 clm.an1436.a、.b 納入儒家 positions、differences 與相關分群（並回報補概念標記）；另立與 clm.daodejing.63.c（以德報怨）的衝突或詮釋衝突。注意朱注把「直」讀為至公無私，不可直接寫成「以怨報怨」。"
+  },
+  {
+   "where": "conflicts[conf.relationships.retaliation.daodejing-liji] | comparison.positions[confucianism]",
+   "severity": "major",
+   "problem_zh": "只引《禮記・表記》32.011 的「以怨報怨則民有所懲」，沒有提同篇下一段 clm.liji.32.012.a「以德報怨」是「寬身之仁」（標在 enemies／benevolence）。讀者會以為《禮記》否定以德報怨。另外 clm.liji.32.011.b 的 known_issues 說明原文並非明言勸人報怨，肯定之意是推得的，衝突描述沒有寫出。",
+   "suggestion_zh": "在描述、resolution_zh 與儒家 internal_variation_zh 中加入 clm.liji.32.012.a；註明 32.011.b 的勸勉語氣是推讀；衝突可改列 interpretive 並一併處理 clm.an1436.a。"
+  },
+  {
+   "where": "conflicts（缺：上座部 vs 儒家，父母被殺） | comparison.summary_zh | differences[norm]",
+   "severity": "major",
+   "problem_zh": "父母被殺的衝突只舉《梵網經》。上座部語料也有同一情境：長生王子有機會殺死殺父母的梵授王，依父親臨終囑咐收劍不報（clm.pli.vin.kd10.02.p03.c、p04.a），與《禮記》父仇必報（clm.liji.03.051.a）正面相對。summary 說「《梵網經》則連父母被殺也不許報復」，讀者會以為只有大乘處理到。",
+   "suggestion_zh": "新增上座部與儒家的衝突（可列 contextual 或 interpretive：kd10 是敘事中的示範，不是戒條），並在 positions[theravada]、summary、differences 中提到這個例子。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "「多數是對比丘說」與主張的對象標記不符：本概念 41 筆上座部主張中，pop 為 bhikkhus 的只有 10 筆（連 monastics、renunciants 共 12 筆）；all_people 10 筆、未標 13 筆，其餘是婆羅門、王子、君王。",
+   "suggestion_zh": "改為「有對比丘的教誡，也有對一般人、天神、婆羅門、王子的說法和未限定對象的偈頌」，不要說多數。"
+  },
+  {
+   "where": "conflicts[conf.relationships.retaliation.liji-legalism]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical，但兩邊條件不同：《禮記》claim a（03.051.a）是子女對父母之仇的義務；《韓非子》49.08.b 是對君主說不應尊崇為兄弟、知友報仇的私行。對象（子女／人主）、行為（自己復仇／君主褒賞）、仇的類別都不同，description 與 resolution 自己也寫「不是對子女的禁令」。不符合「相同條件下一方要求的正是另一方禁止的」。",
+   "suggestion_zh": "改為 contextual 或 interpretive；儒家一側改用對應的兄弟、朋友之仇主張（clm.liji.03.051.b、clm.liji.01.043.f）。"
+  },
+  {
+   "where": "comparison.positions[islam] | agreements | differences",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭只呈現對等回應、忍耐較好與不為己報復；同一段《古蘭經》42 章的寬恕主張（clm.quran.042.r04.k、.m、.e）與聖訓「為傷害自己的族人求寬恕」（clm.riyad.003.p03.g）標在 forgiveness／enemies，沒有被提到。同樣地，基督教的愛仇敵（clm.luke.06.27-31.a）也在鄰近概念。",
+   "suggestion_zh": "至少在 internal_variation_zh 註明寬恕與愛仇敵的主張收在鄰近概念，引 clm.quran.042.r04.k 作為與 042.r04.j 並列的同段內容。"
+  },
+  {
+   "where": "clusters[clu.relationships.retaliation.10] | comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.01.043.a「父之讎弗與共戴天」（只標 enemies）是父仇義務最直接的一句，沒有納入，群裡反而只有其兄弟、鄭注等相鄰句。clm.liji.04.049.c 講軍隊戰敗當報，不是親友被殺，放在本群不合群標籤。",
+   "suggestion_zh": "加入 clm.liji.01.043.a（並註明概念標記缺漏），把 04.049.c 移出本群（它已在 clu.09）。"
+  },
+  {
+   "where": "clusters[clu.relationships.retaliation.12]",
+   "severity": "minor",
+   "problem_zh": "同一群混合了許可（《古蘭經》）、要求（毘度羅訓、摩奴、以怨報怨）、敘事人物自辯（參孫）與孟子「君勿歸咎於民」（是對君主說不要懲罰百姓，不是受害者應回報的規範）。群標籤「可作對等回應」蓋不住這些差異。",
+   "suggestion_zh": "把「許可且以所受為限」與「應當相應回應」分成兩群；參孫與 mencius.1B.12.b 標 peripheral 並加註。"
+  },
+  {
+   "where": "clusters[clu.relationships.retaliation.13]",
+   "severity": "minor",
+   "problem_zh": "司法同態償付群裡混入阻人任職的補償（aquinas q062.a02.d）、分配正義不用報償（q061.a04.d）與傷害君主、私人的比例定義（q058.a10.b），和「以眼還眼作為處罰尺度」不是同一規範。",
+   "suggestion_zh": "這幾筆維持 peripheral 並一律加 note_zh（q058.a10.b 目前標 variant 且無說明），或另立「報償／補償的算法」群。"
+  },
+  {
+   "where": "conflicts（缺：基督教與猶太教內部）",
+   "severity": "minor",
+   "problem_zh": "同一傳統內的並存說法只在 summary／internal_variation 帶過，沒有衝突紀錄：《瑪加伯上》臨終囑咐為民報仇（clm.1-maccabees.02.61-70.g）對 clm.romans.12.09-21.q「不可親自報復」；猶太教 clm.proverbs.20.16-30.g「不要說要報復」對耶利米、詩篇的求報（求神施報是否違反）。zeal 一則只處理阿奎那與脫利騰。",
+   "suggestion_zh": "各補一則 contextual／interpretive 的 intra_tradition 紀錄（集體戰爭與私人報復；自己下手與求神下手）。"
+  },
+  {
+   "where": "clusters[clu.relationships.retaliation.16] | comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "群標籤「……的報復是惡」用整理者口吻下判斷。cannot_claim 也沒有提醒：上座部對比丘的教誡不能一概視為在家人義務；《禮記》的復仇義務分親疏且有君命、孝的限制，不能說成儒家一般容許私下報復。",
+   "suggestion_zh": "標籤改為「違理、懷恨或暗中的報復受譴責」；cannot_claim 補上述兩條。"
+  }
+ ]
+}

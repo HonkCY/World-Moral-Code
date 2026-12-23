@@ -1,0 +1,85 @@
+{
+ "concept": "relationships.gratitude",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分群完整（306 筆皆已歸群），衝突多以保守類型處理。主要問題三項：漏掉《摩奴法典》親恩百年難償的理由；上座部生天／墮地獄的後果被寫成僅由知恩與否決定；儒家「敬養」缺乏所收主張支持（所引〈祭義〉是祭祀脈絡），影響奉養父母的共識。其餘為分群、衝突分類、引文與 cannot_claim 的次要修正。查核者為 AI，本次抽查部分主張全文，非逐筆核對原文。",
+ "issues": [
+  {
+   "where": "comparison.differences[strength] | comparison.positions[hinduism] | clusters[clu.relationships.gratitude.05] | comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "漏掉印度教的關鍵內容：已引用的 clm.manu.02.225-236.b，其理由明言父母生育子女所受的辛苦「即使百年也無法償還」（na tasya niṣkṛtiḥ śakyā kartuṃ varṣaśatair api）。分析只在大恩能否報盡上舉上座部等，clu05 未收摩奴，印度教立場寫成「理由較少」「以品格列舉呈現」，也未提該筆的親恩理由、天界果報與不敬則儀式無果的後果。這是明顯的跨傳統「異中之同」（與 AN 2.32）。",
+   "suggestion_zh": "將 clm.manu.02.225-236.b 加入 clu05（variant：以侍奉回應，雖不能償盡）及大恩差異的 claims；印度教立場的理由與後果補上該筆內容，摘要改為上座部與印度教都有親恩難以報盡之說。"
+  },
+  {
+   "where": "comparison.positions[theravada].consequences_zh",
+   "severity": "major",
+   "problem_zh": "寫成「知恩報恩者生天、不知恩不報恩者墮地獄」。AN 4.213 的果報是以身、語、意善（惡）行加上知恩（不知恩）四法整組為條件；clm.pli.an4.213.b 的 known_issues_zh 明言未說單一項足以致此果報。",
+   "suggestion_zh": "改為「具身、語、意善行並知恩報恩四法者生天；具三惡行並不知恩者墮地獄」。印度教的「知恩的家主得天界」同樣是十項左右德目合說（vidura.37.008-013.d），宜一併註明。"
+  },
+  {
+   "where": "comparison.positions[confucianism] | comparison.agreements[2] | clusters[clu.relationships.gratitude.04]",
+   "severity": "major",
+   "problem_zh": "「親恩以敬養回報」缺乏所收主張支持。clm.liji.24.031.a 出自〈祭義〉，前後段（24.029–030、24.032）講宗廟祭祀、反古復始與藉田供祭，「竭力從事以報其親」在此脈絡是祭祀報本；clu04 其他儒家成員（13.047.a 受賜稱父、24.036 父母愛之而喜）也不是奉養。因此共識「應以奉養、敬事回報父母」把儒家的祭祀報親併入在世奉養。",
+   "suggestion_zh": "儒家立場改為「不忘生命所由，盡敬盡力以報親（〈祭義〉祭祀脈絡）」；共識改寫為「以敬事回報父母（形式含奉養或祭祀）」，或將儒家自奉養共識移出。同一共識中的 riyad.040.p01.h 只說感謝真主與父母，未言奉養，也應註明。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「忘恩或以惡回報施恩者受否定」把對人忘恩與對神、天忘恩合併：伊斯蘭只引 quran.100.r01.a（對主忘恩），墨家引不報天。這與 cannot_claim「不能未經區分就把向神感恩與人際報恩視為同一件事」不一致。",
+   "suggestion_zh": "在敘述中註明對象包含人與神／天兩類，或拆成兩條。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「受人恩惠應記住並回報」未列猶太教，但所收猶太主張（genesis.21.22-34.a、2-samuel.10.01-14.b、1-kings.02.01-10.d）直接支持。印度教（vidura.36.034-041.e）也有相近內容。",
+   "suggestion_zh": "systems 補 judaism（並視需要補 hinduism）及對應主張。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "把 chrys-mt.h061.p03.a（欠神的恩債還不盡）與人際大恩（AN 3.24、riyad.319.e）放在同一比較，未說明對象不同；且「回報或祈禱到一定程度即算報答」針對一般恩惠，不是大恩。",
+   "suggestion_zh": "分開陳述向神的恩債與對人的恩惠，並註明 riyad.319.e 未限定為大恩（同一傳統的 riyad.040.p01.j 另說父恩僅在解放為奴之父時方能報答）。"
+  },
+  {
+   "where": "conflicts[conf.relationships.gratitude.greatest-benefactor-vs-parents-first]",
+   "severity": "minor",
+   "problem_zh": "阿奎那談回報的先後，AN 3.24 談誰的恩惠最大、難以回報；後者未規定先供養誰，沒有相反要求，描述自己也承認是不同問題。標為 contextual 容易讓讀者以為兩傳統有衝突。",
+   "suggestion_zh": "type 改為 no_conflict（alternative_types 可列 contextual）。"
+  },
+  {
+   "where": "conflicts[conf.relationships.gratitude.return-measure]",
+   "severity": "minor",
+   "problem_zh": "evidence 的分邊有誤：q078.a02.d（回報多取決於施惠心意而非恩惠大小）與《優婆塞戒經》「小恩大報」同列 side a，兩者並非同一主張；實際是三種衡量方式，其中兩種是阿奎那對不同友誼的區分。",
+   "suggestion_zh": "把阿奎那內部（心意／效用）與《優婆塞戒經》（超量回報）分清楚；side a 只放 youposai，阿奎那兩筆放 side b，或改列 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.relationships.gratitude.support-parents-reasons].evidence",
+   "severity": "minor",
+   "problem_zh": "上座部一側引文只有「Tasmā santo sappurisā,」（因此善人們），看不出所稱理由（憶念父母先前的恩惠）。",
+   "suggestion_zh": "改引 clm.pli.an5.39.a 證據中的「pubbe katamanussaraṁ;」或「yathā taṁ pubbakārinaṁ.」。"
+  },
+  {
+   "where": "clusters[clu.relationships.gratitude.17]",
+   "severity": "minor",
+   "problem_zh": "把「生者為亡者布施」與「非人眾守護供奉者」併為一群；行動者、行為與受者都不同，僅共有「回應所受之惠」這一抽象點，群標籤也只能並列兩件事。",
+   "suggestion_zh": "拆成兩群。"
+  },
+  {
+   "where": "clusters[clu.relationships.gratitude.14]",
+   "severity": "minor",
+   "problem_zh": "「在不尋常的情境中感謝或知足」把向下比較以免輕看恩賜、感謝欠債者、為節欲賞報感謝神併在一起，沒有共同的規範內容。",
+   "suggestion_zh": "riyad.055.p02.c 併入感謝神恩的群（08 或 11），chrys-mt.h062.p04.b 併入 08，h015.p18.c 單獨成群。"
+  },
+  {
+   "where": "clusters[clu.relationships.gratitude.03]",
+   "severity": "minor",
+   "problem_zh": "vidura.33.062-072.h 列為 core，但該筆取自校勘記星號段（異本材料），原文只描述六種人輕視施恩者，勸勉是整理者反向讀出，且驗證紀錄為 flagged。",
+   "suggestion_zh": "fit 改為 variant 或 peripheral，並加註。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少層次上的限制：上座部許多定義與「以精進回應施食」等主張出自注釋書（pli-att），儒家部分出自鄭玄、朱熹注，道家僅郭象注；上座部立場與 internal_variation 未區分經文與注釋。",
+   "suggestion_zh": "補一條「不能把注釋層的說法當作經典本文的要求」，並在上座部 internal_variation_zh 註明哪些出自注釋。"
+  }
+ ]
+}

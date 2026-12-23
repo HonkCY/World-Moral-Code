@@ -1,0 +1,109 @@
+{
+ "concept": "wellbeing.suffering",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立檢查。346 筆主張全部已歸群，引用的 id 與知識庫一致；整體語氣中性。主要問題有兩類：一是四處衝突證據的引文沒有包含所要支持的內容（增支部 5.49、邁蒙尼德、中部 44 注，另傳道書較輕）；二是苦難的正面意義（除罪、得賞、苦行、磨練）分布寫得不完整，伊斯蘭與印度教幾乎被略去，相關分群也漏收 romans.05 與 riyad.322。另猶太欄的贖罪說漏了適用條件。其餘為分群偏雜、衝突型別與 cannot_claim 的小修。",
+ "issues": [
+  {
+   "where": "conflicts[conf.wellbeing.suffering.cry-vs-no-grief].evidence",
+   "severity": "major",
+   "problem_zh": "b 方引文（pli.an5.49）只是敘事句（佛陀見王憂惱，便對他這麼說：），不含任何關於悲泣的規範，無法支持衝突的 b 方。",
+   "suggestion_zh": "改引 clm.pli.an5.49.b 證據中「不以悲傷哀泣得益」的偈句，或改用 clm.pli.an5.48.a 的對應引文。"
+  },
+  {
+   "where": "conflicts[rejoice-vs-end] 與 conflicts[death-better-vs-good-in-suffering].evidence（clm.mt-deot.2.03.e）",
+   "severity": "major",
+   "problem_zh": "兩處引文都只有「וְדֶרֶךְ הַצַּדִּיקִים」（義人之道），沒有「在苦難中喜樂」，看不出主張內容。",
+   "suggestion_zh": "改引同一主張證據中的「וּשְׂמֵחִים בְּיִסּוּרִים」。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.suffering.theravada-grief-worthy].evidence",
+   "severity": "major",
+   "problem_zh": "a 方引文講的是此憂因求不得而生（pihāpaccayā），沒有「應親近的憂（sevitabbaṃ domanassaṃ）」或「適當（vaṭṭati）」，無法支持衝突所指的說法。",
+   "suggestion_zh": "改引 clm.pli-att.mn44.p06.b 證據中含 sevitabbaṃ／vaṭṭati 的句子，並保留「有人說」的轉述語氣。"
+  },
+  {
+   "where": "conflicts[death-better-vs-good-in-suffering].evidence（ecclesiastes）",
+   "severity": "minor",
+   "problem_zh": "引文只是傳道書 4:1（受壓者流淚無人安慰），沒有「已死者勝過活人」的比較。另外，哀歌只比較兩種死法，分析自己也說不涉及生死選擇，列為衝突一方偏弱。",
+   "suggestion_zh": "改引含 4:2 比較的句子；把 lamentations 移出 claims。可考慮改用 clm.sirach.30.14-25.d（基督宗教欄所收的「死勝苦生」）另記其與書信「患難中誇耀」的內部張力，目前此張力只寫在 internal_variation，未檢查是否構成衝突。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "漏掉伊斯蘭所收主張中苦難有正面意義的部分：clm.riyad.322.a 明說發熱除去罪過（如風箱除鐵渣）；clm.riyad.003.p04.c 說賞報隨考驗而大、真主愛一群人便考驗他們，滿意者得喜悅、怨憤者得惱怒；clm.quran.003.r16.d 說愁苦有其目的。現在的立場只寫忍受與表達界線，reasons/consequences 也缺這些。",
+   "suggestion_zh": "在 position_zh、reasons_zh、consequences_zh 補上除罪、考驗與賞報；clm.riyad.322.a、003.p04.c 同時列入 clu.08（或另立「苦難除罪／得賞」群）。"
+  },
+  {
+   "where": "comparison.differences[assumptions]、agreements[苦難可使人成長或學習]、summary_zh",
+   "severity": "major",
+   "problem_zh": "「苦有益」只歸給基督宗教、猶太文本與儒家，漏掉伊斯蘭（riyad.322.a、003.p04.c 的除罪與賞報）以及印度教 clm.brhadaranyaka.5.11.a（病苦是最高苦行、得最高世界）。這是本概念最大分歧點，分布寫得不完整。同意條目的基督宗教證據用 2-corinthians.07.05-16.a（引人悔改的憂愁，主張本身說不是以憂愁為可喜），而最直接的 clm.romans.05.01-05.c（患難生忍耐、品格、盼望）未用。",
+   "suggestion_zh": "差異與總結補上伊斯蘭與印度教；另立「苦難除罪、得賞或視為苦行」的同異條目；成長／學習條目改引 romans.05.01-05.c。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.suffering.08] 與 [clu.07]",
+   "severity": "major",
+   "problem_zh": "clm.romans.05.01-05.c 的要求內容含「患難產生忍耐、品格、盼望」，只放在 clu.07，未入「苦難可磨練」群；riyad.322.a（除罪）只放 clu.09「不怨不驚」，遺失贖罪內容，而 clu.08 的標籤明寫「或贖罪」。clm.1-peter.04.01-11.a 的理由（在肉身受苦的已與罪斷絕）也相近。",
+   "suggestion_zh": "把 romans.05.01-05.c、riyad.322.a 加入 clu.08（可雙重歸群）；視需要加 1-peter.04.01-11.a 為 variant。clm.pli-att.mn44.p06.b（求證未得之憂）不是苦難磨練的主張，宜移出或另立。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "「苦難可贖罪」「完全贖罪」寫成一般性主張；clm.mt-teshuvah.01.04.c 只適用犯應受剪除或法庭死刑之罪且已悔改者，且褻瀆神名者例外（到死才完全贖罪）。",
+   "suggestion_zh": "改為「對某些重罪的悔改者，苦難完成其贖罪（褻瀆神名者另論）」，scope_zh 一併註明。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「瑜伽經視一切為苦」，漏掉條件「對有辨識力者而言」。claims 列了 brhadaranyaka.5.11.a 與 manu.06.061-065.a，但文字完全沒說病苦被稱為最高苦行、遁世者應觀察輪迴諸苦，consequences 也漏「得最高世界」。",
+   "suggestion_zh": "補上條件與這兩項，internal_variation 註明奧義書對病苦的正面稱述。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh 只寫基督榜樣與將來榮耀，漏掉患難生忍耐與品格（romans.05）、災禍是管教（2-maccabees）、遭災反省己罪（chrys h019）。",
+   "suggestion_zh": "補上並加引相應主張。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana／jainism／sikhism]",
+   "severity": "minor",
+   "problem_zh": "漢傳「生死力大而眾生不得自在」是所觀內容而非主張給出的理由；耆那 consequences「不受激情支配」是規範內容的一部分而非宣稱後果；錫克 reasons 漏 sukhmani.15.4.a 的「所得先前寫定、苦樂皆神所給」。",
+   "suggestion_zh": "沒有理由或後果就寫「所引主張未說明」，錫克補上理由。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.suffering.wine-vs-sense-pleasure]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.sn36.6.c 是讚許聖弟子遇苦不欣求感官快樂，沒有談酒；箴言對象是將亡與愁苦者、由王給酒。兩者對象、強度（描述性讚許對勸告）與問題都不同，列為 contextual 衝突偏勉強；「對一個愁苦的修行者兩者指向不同」也超出兩筆主張的對象。",
+   "suggestion_zh": "改為 no_conflict（已檢查），或在 description 明寫酒屬感官快樂是整理者推論。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.suffering.islam-buddhist-weeping]",
+   "severity": "minor",
+   "problem_zh": "resolution 自己說「不相排斥」，型別卻標 contextual；按指引，檢查後不構成衝突應標 no_conflict。",
+   "suggestion_zh": "改型別為 no_conflict。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.suffering.02]",
+   "severity": "minor",
+   "problem_zh": "群名是「觀身心現象為苦」，但含只談無常、無我或不淨而不以苦為內容的主張（如 an4.49.a、an4.49.c、an4.49.d、sn22.15.a、sn22.16.a），卻多標 core。",
+   "suggestion_zh": "改為 peripheral 並註明。"
+  },
+  {
+   "where": "clusters[clu.12]、[clu.13]、[clu.01]",
+   "severity": "minor",
+   "problem_zh": "clu.12 把「何者最苦」、榮耀勝過現苦、死勝苦生、寧受苦不犯罪混在一群，要求內容不同；clu.13 混合給酒、除愁、比丘尼取較輕之苦、佛陀度提婆達多、解答弟子提問；clu.01 的 sn56.26.a 是勸導親友通達四諦（對他人），與自己了知不同。",
+   "suggestion_zh": "拆分或改標 variant／peripheral 並加 note_zh。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "minor",
+   "problem_zh": "漏掉一項有明確文字依據的相近處：clm.pli.an5.48.a（老病死失去非只發生在自己身上）與 clm.sutrakritanga.1.02.1.h（不只自己受苦，世間生命皆苦）都以「苦是共有的」支持承受。",
+   "suggestion_zh": "新增 same_norm_different_reasons 或 overlapping 條目。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少：(1) 南傳多數主張對象是比丘且含大量注釋書說法，不能直接當作對在家人的要求；(2) 本概念所收主張很少談減輕他人之苦，不能推論各傳統不重視（相關教導可能歸在其他概念或未收）；(3) 不能把除罪、得賞之說推成「受苦者必然有罪」或一切苦都能贖罪。",
+   "suggestion_zh": "補入上述三條。"
+  }
+ ]
+}

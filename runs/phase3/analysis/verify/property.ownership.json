@@ -1,0 +1,85 @@
+{
+ "concept": "property.ownership",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "318 筆主張都已歸群。主要問題有四：寶藏歸屬衝突因漏讀 Gautama 紀錄中的婆羅門例外而不成立；「在上位者亦受限」的共同點引證不支持陳述；伊斯蘭的財物不可侵犯主張被併入「以信仰、守令為條件」一群；漏掉印度教內部「須先得許可」與「可自取草木」的分歧。另有數項較小的漏列與歸群問題。引文未逐筆全部複核，只查核了本檔所列的相關主張與段落。",
+ "issues": [
+  {
+   "where": "conflicts[conf.property.ownership.treasure]",
+   "severity": "major",
+   "problem_zh": "此衝突不成立。clm.gautama.10.42-54.b 的紀錄本身附有例外「合格婆羅門所發現的寶藏例外」（原文 10.44 brāhmaṇasyābhirūpasya，緊接 10.43「寶藏歸國王」）。分析只引前半句，稱兩法典在博學婆羅門發現時相抵，並在 resolution_zh 寫「對婆羅門未明說」，與原文相反。Gautama 與摩奴 8.37（clm.manu.08.027-037.k）在這一點上方向一致。",
+   "suggestion_zh": "改為 no_conflict 或刪除，並可在比較中記為兩部法典都對有學行的婆羅門設例外；同步修改印度教 internal_variation_zh 的「寶藏歸屬在文本間不一」。若要保留寶藏分歧，可改比較國王份額（clm.manu.08.038-044.b 的半數與 clm.manu.08.027-037.i 的六分之一或十二分之一），並先確認兩者所指是否相同。"
+  },
+  {
+   "where": "comparison.agreements[1]（不可侵奪他人或人民的財產，在上位者亦受限）",
+   "severity": "major",
+   "problem_zh": "clm.manu.09.187-199.c 只說國王不得取「婆羅門」的財產，同頌後半還說其他種姓無繼承人時國王可取，不能支持「人民的財產」。clm.trent-cat.3.07.p03.a 只講保障正當佔有與偷盜是罪，未提在上位者受限。三者中只有以西結 46:18 明說君王不得奪人民產業。",
+   "suggestion_zh": "拆開：「不可奪取他人財物」可用猶太、基督宗教、伊斯蘭（clm.nawawi40.35.l，限穆斯林之間）等主張；「在上位者亦受限」只保留以西結與西敏圈地條（clm.westminster-lc.Q142.m，且該條未點名統治者），摩奴此條須註明只保護婆羅門財產，列為差異。"
+  },
+  {
+   "where": "clusters[clu.property.ownership.31] / clusters[clu.property.ownership.02]",
+   "severity": "major",
+   "problem_zh": "31 群把三種不同規範合在一起：穆斯林彼此財物不可侵犯（clm.nawawi40.35.l、clm.riyad.271.m）、以信仰與禮拜天課為條件的生命財產保障（clm.nawawi40.08.b 等）、違反詔令者財物充公（clm.1-esdras.06.23-34.f）。前兩筆是伊斯蘭語料中禁止侵奪財物的主要規範，卻不在 02 群，使 02 群看似沒有伊斯蘭。",
+   "suggestion_zh": "把 nawawi40.35.l、riyad.271.m 移入 02（variant，註明對象為穆斯林之間）；31 群只留以信仰為條件的保障；1 Esdras 充公條另立或歸入懲罰類。"
+  },
+  {
+   "where": "conflicts（漏列：Hārīta 的先求許可 vs 可自取草木）",
+   "severity": "major",
+   "problem_zh": "Āpastamba 1.28.3 舉例說豆莢、役牛草料等物主不應阻止，1.28.5 引 Hārīta 說任何情況都須先得許可；Gautama 12.28（clm.gautama.12.27-39.b）也准把未圍的草木花果如己物取用。這是印度教內部明確的分歧，分析未記；現有的 brahmin-shudra 衝突反而拿 Hārīta 的話去對照身分條款。",
+   "suggestion_zh": "新增 intra_tradition 衝突：clm.apastamba.1.28.01-11.c 對 clm.gautama.12.27-39.b（可一併引 clm.apastamba.1.28.01-11.b，先確認其內容）。"
+  },
+  {
+   "where": "conflicts（漏列：失主不明財物的保存期限）",
+   "severity": "minor",
+   "problem_zh": "clm.gautama.10.29-41.h 是保管一年後拾得者得四分之一、餘歸國王；clm.manu.08.027-037.c 是國王保存三年，逾期可取。同一問題、數字不同，未記。",
+   "suggestion_zh": "新增 intra_tradition 衝突或在差異中列明期限與分配不同。"
+  },
+  {
+   "where": "conflicts[conf.property.ownership.dependents-property] / conflicts[conf.property.ownership.sons-self-acquired]",
+   "severity": "minor",
+   "problem_zh": "摩奴 8.416（子無財，clm.manu.08.410-420.f）與 9.206（學識所得歸本人，clm.manu.09.204-214.c）是摩奴內部對兒子能否有私財的直接張力；分析只把 9.206 拿去對《禮記》。",
+   "suggestion_zh": "在 dependents 衝突中加入兒子部分，或另立一筆傳統內衝突。"
+  },
+  {
+   "where": "comparison.agreements（漏列）",
+   "severity": "minor",
+   "problem_zh": "漏掉幾項明顯的共同點：家中子、媳（或妻、子、僕）不另持私產（clm.liji.12.017.g 與 clm.manu.08.410-420.f）；不可挪移地界（clm.deuteronomy.19.11-14.b、clm.westminster-lc.Q142.g）；田宅不得出賣或不得永久賣斷（clm.liji.05.038.a 與 clm.leviticus.25.18-24.b，理由與贖回制度不同）。",
+   "suggestion_zh": "補列，kind 用 overlapping，並註明條件差異。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "用 clm.pli.vin.kd16.15.a（五類僧物不得讓渡）對 clm.sifen-bhiksu.np30.a（知是僧物而自求入己），兩者行為不同。語料中有更對應的 clm.pli.vin.bu.np30.origin.a（明知已許僧團的利養而迴轉給自己）。",
+   "suggestion_zh": "改引或併引 clm.pli.vin.bu.np30.origin.a，並註明「已是僧物」與「已許給僧團」的差別。"
+  },
+  {
+   "where": "comparison.agreements[3]",
+   "severity": "minor",
+   "problem_zh": "clm.westminster-lc.Q141.c 是歸還非法扣留的財物，不是受託或代管之物，也不涉幼弱者財產。",
+   "suggestion_zh": "陳述改為含「非法扣留之物」，或移除該筆。"
+  },
+  {
+   "where": "clusters[clu.property.ownership.02]",
+   "severity": "minor",
+   "problem_zh": "上座部不與取的界定（clm.pli-att.dn1.p17.e、clm.pli-att.kp2.p02.c）正是「不得取他人之物」，卻標為 peripheral。",
+   "suggestion_zh": "改為 core 或 variant（定義性主張）。"
+  },
+  {
+   "where": "clusters[clu.property.ownership.16]",
+   "severity": "minor",
+   "problem_zh": "群規範寫「可贖回並於禧年歸還原主」，《禮記》「田里不粥」（clm.liji.05.038.a）沒有贖回或禧年，卻標 core。",
+   "suggestion_zh": "改為 variant 並註明只有不得出賣一點相同。"
+  },
+  {
+   "where": "clusters[clu.property.ownership.04] / clusters[clu.property.ownership.20]",
+   "severity": "minor",
+   "problem_zh": "04 群的 clm.manu.08.143-157.a（收益質物不得另收息）、.b（久持質物不得處分）不是「使用他人物先求許可」。20 群的 clm.gautama.12.27-39.b 是個人可有限取用未圍草木，不是山澤公共資源或不分封。",
+   "suggestion_zh": "質物兩條移到質押或處分限制的群（至少 .a 移出）；Gautama 12.28 移到 23 群（有限取用他人園田）。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺一條：伊斯蘭語料中的財物不可侵犯條文多限穆斯林之間或以信仰條件為前提，不能據此說保護所有人，也不能反過來說非穆斯林財物不受保護（語料未收）。摩奴的身分條款（婆羅門取首陀羅財物、國王不取婆羅門財產）亦不能推及整個印度教。",
+   "suggestion_zh": "補列上述兩句。"
+  }
+ ]
+}

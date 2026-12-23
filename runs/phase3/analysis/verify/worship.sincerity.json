@@ -1,0 +1,97 @@
+{
+ "concept": "worship.sincerity",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體立場與總結大致合乎主張，引用 id 皆存在、各主張都有歸群。主要問題：(1) 差異段把《妥拉再述》施濟等第寫成匿名要求；(2) 賞報衝突的 a 方引文不含賞報內容；(3) 頭陀行一筆以動機即可分開，不是傳統內部衝突；(4) 群 12 把佛陀一次自述功德寫成一般允許；(5) 耆那的後果欄與主張不符。另有數項次要的分群、型別與措辭問題。本次未逐筆核對全部主張的原文。",
+ "issues": [
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "major",
+   "problem_zh": "「有要求施受雙方匿名」不合主張原意。clm.mt-matnot-aniyim.10.08.a 是施濟等第中的一級（低於扶助人免於乞求），屬分級與稱許（stance 為 praise），並未要求施受雙方必須匿名。同句「只要求不為人看而容許公開禮拜」所引的 clm.riyad.001.p02.d 只說集體禮拜品級較高，沒有「不為人看」的要求，且主題是禮拜而非施捨。",
+   "suggestion_zh": "改為「猶太文本把施受雙方互不知道列為較高（非最高）的施濟等級」；第三項改引能同時表明專誠與公開禮拜的主張（如 clm.riyad.001.p02.e 加 clm.riyad.288.a），或刪去。cluster 01 中該筆也宜由 core 改為 variant，note 註明是等第而非禁令。"
+  },
+  {
+   "where": "conflicts[conf.worship.sincerity.reward-motive]",
+   "severity": "major",
+   "problem_zh": "證據撐不起 a 方「以神的賞報相勸」。馬太的引文只到 6:5「他們已得了報酬」，沒有 6:6「你父必回報你」；金口約翰 h071.p04 的引文只是「關上門」，沒有「愛神的讚譽」或天上賞報。讀者從兩段引文看不出與《妥拉再述》、《清淨道論》有何相對之處。",
+   "suggestion_zh": "馬太改引 καὶ ὁ πατήρ σου ὁ βλέπων ἐν τῷ κρυπτῷ ἀποδώσει σοι；h071.p04 改引 \"set our love on God’s praise alone\"。可加 clm.chrys-mt.h020.p02.a（明白以將來更豐盛的榮耀相勸）。另外伊斯蘭文本同時有「只求真主面容」與償還、賞報的說法（如 clm.quran.002.r37.e），宜列入或在 resolution 說明。"
+  },
+  {
+   "where": "conflicts[conf.worship.sincerity.ascetic-practice]",
+   "severity": "major",
+   "problem_zh": "不構成衝突，型別也錯。兩邊主張本身都以動機為條件（為利養而受持受譴；為解脫受持、不欲人知受稱許），條件不同，描述與 resolution 也這樣說。也看不出是兩種文本或社群互相分歧，標 intra_tradition、status settled 會讓讀者以為上座部內部對頭陀行有爭議。問句「值得敬重還是染污」是製造出來的對立。",
+   "suggestion_zh": "改為 type: no_conflict（說明「檢查過，差別在動機」），title 改為「頭陀行的評價依動機而定」。clm.pli-att.snp3.11.p05.h 只說不欲人知，不要寫成它稱頭陀行可敬。"
+  },
+  {
+   "where": "clusters[clu.worship.sincerity.12]",
+   "severity": "major",
+   "problem_zh": "norm_zh「不以求榮為目的時……也可為利益對方而自述功德」寫成一般允許。唯一依據 clm.pli.mil5.3.10.b 只辯護佛陀那一次的動機，主張的 known_issues 明說「沒有把自讚功德說成一般的義務或允許」。",
+   "suggestion_zh": "norm_zh 改為「德行自然顯明或在人前行善本身不受責；另有佛陀一次出於悲憫自述功德的辯護（不推及一般人）」，並把 mil5.3.10.b 標 variant、加 note。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "major",
+   "problem_zh": "consequences_zh 寫「語料中後果記述有限」，與主張不符：clm.sutrakritanga.1.07.p02.l 有「為食物出家、諂媚者不久將遭損害」，clm.uttaradhyayana.20.p02.d 有「受有明辨者輕視」「長期陷入苦境」，clm.uttaradhyayana.29.p03.aa 有正面後果。",
+   "suggestion_zh": "照上述主張寫出後果。"
+  },
+  {
+   "where": "conflicts[conf.worship.sincerity.public-worship]",
+   "severity": "minor",
+   "problem_zh": "檢查結果是兩邊可並存（金口約翰明說教會祈禱仍屬應當；聖訓也要求專為禮拜），雙方並無不同的適用對象或時間，標 contextual 不貼切。詩篇 111 是詩人稱謝，不是對祈禱場所的要求。",
+   "suggestion_zh": "改為 no_conflict（或 interpretive 並保留 alternative no_conflict）。"
+  },
+  {
+   "where": "conflicts[conf.worship.sincerity.hide-or-shine].evidence",
+   "severity": "minor",
+   "problem_zh": "a 方的 h019.p03 引文 \"but He hath put the thing hyperbolically.\" 是限定語氣的話，不能顯示「要求盡力隱藏」，反而像在緩和。",
+   "suggestion_zh": "改引 \"He hath here commanded that it should be concealed from all.\""
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "clm.joel.02.01-14.b（全心歸回並禁食、哭泣、哀慟，屬全民公開的悔改）與 clm.matthew.06.16-18.a（禁食不可讓人看出）表面相反，沒有檢查紀錄。",
+   "suggestion_zh": "補一筆 contextual 或 no_conflict：公共悔改禁食與個人自願禁食，場合不同。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "reasons_zh「戒法不應成為求利工具」是整理者的概括，相關主張沒有記理由（reasons 欄皆空）；consequences_zh 只寫「有限」，漏了主張中明載的「自欺欺人、犯輕垢罪」（clm.fanwang.minor41.a、minor48.a）。",
+   "suggestion_zh": "reasons 改為「主張未另述理由（優婆塞戒經只說至心）」；consequences 補「犯輕垢罪」。"
+  },
+  {
+   "where": "comparison.positions[islam] 與 clusters[clu.worship.sincerity.11]",
+   "severity": "minor",
+   "problem_zh": "「不可輕指他人為偽」「不可指控他人的信仰表白為偽」兩筆依據（clm.riyad.051.p02.a、255.e）是先知制止對特定一人的指控，051.p02.a 的 known_issues 明說不推出普遍禁令。",
+   "suggestion_zh": "標籤與立場加上限定，例如「聖訓中先知制止指稱某位已表白者為偽信者」。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「理由分別是神的賞報、解脫或少欲」沒有涵蓋耆那所引主張（clm.sutrakritanga.1.07.p02.o 本身未述理由）；伊斯蘭的「只求真主面容」也不等於賞報。猶太主張（clm.mt-teshuvah.10.04.a、clm.avot.4.05.c）同樣符合卻未列。",
+   "suggestion_zh": "理由改寫為「神的回報、只求真主喜悅、出於愛神、解脫與少欲等」，並納入 judaism。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「外在形式不能代替內心」漏了伊斯蘭（clm.quran.107.r01.d、clm.quran.004.r21.a）。",
+   "suggestion_zh": "systems 與 claims 加入 islam。"
+  },
+  {
+   "where": "clusters[clu.worship.sincerity.02]",
+   "severity": "minor",
+   "problem_zh": "混入與「不為人看」無關或方向不同的主張：clm.avot.2.13.b 說禱告不可流於固定程式（note 自己也承認未涉他人觀看）；clm.chrys-mt.h020.p01.a 是不可不禁食而裝作禁食；clm.chrys-mt.h019.p05.a 主要是不喧嚷。",
+   "suggestion_zh": "avot.2.13.b、h020.p01.a 移出本群（已分別在 08、06）。"
+  },
+  {
+   "where": "clusters[clu.worship.sincerity.08]",
+   "severity": "minor",
+   "problem_zh": "「全心、專一、真誠」一群混入一般宗教義務與賞報敘述：clm.quran.098.r01.b、r01.c（守禮拜、納天課）、clm.riyad.217.a／b（齋戒規定與賞報）、234.p02.a（勉勵出征）、clm.trent-cat.2.penance.p06.b（懺悔聖事效果）。其中 098.r01.b／c 標 variant，實際只部分相關。",
+   "suggestion_zh": "一律標 peripheral 並加 note，或另立「僅附帶提及」群；098.r01.b、c 改 peripheral。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項限制：印度教僅六筆、耆那僅兩部經典，且印度教、耆那、儒家、錫克所收主張幾乎不涉施捨是否隱匿；部分主張只是敬拜規定、被標入本概念，不能當作該傳統專論真誠的教導。",
+   "suggestion_zh": "補上這幾句。"
+  }
+ ]
+}

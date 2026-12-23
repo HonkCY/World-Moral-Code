@@ -1,0 +1,103 @@
+{
+ "concept": "mind.fear",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "360 筆主張全部有歸群，各傳統立場大致符合主張。主要問題三項：錫克立場誤稱沒有理由；differences 中「有無敬畏神決定『畏』是否正面」與上座部、儒家主張不符；衣食不焦慮的一致項未標出比丘與一般受教者的對象差異。另有若干次要問題：部分立場的後果或範圍漏寫、clu.26／30／15 併類不當、兩筆跨傳統衝突偏勉強、一處荀子內部張力漏記、cannot_claim 可補。",
+ "issues": [
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "major",
+   "problem_zh": "寫「所收主張僅陳述勸勉」「語料未詳」，但 clm.sukhmani.17.5.a 的紀錄有明確理由：神是一切眾生的守護者，沒有別者能殺或保全（原文證據）。這是錯述語料。",
+   "suggestion_zh": "reasons_zh 改為「神是一切眾生的守護者，殺與保全不由他者（照主張）」；刪去「僅陳述勸勉」。consequences 可維持未詳。"
+  },
+  {
+   "where": "comparison.differences[assumptions]",
+   "severity": "major",
+   "problem_zh": "「是否設定一位應被敬畏的神，影響『畏』有無正面地位」與本概念的主張不符：上座部（clm.pli.mn66.p04.a 應畏欲樂、clm.pli-att.sn51.20.a 以惡趣之怖警策）、儒家（clm.xiaojing.03.c 戰戰兢兢）不以敬畏神為前提，也給『畏』正面地位。所引 clm.pli.sn22.55.b 不能支持這個推論。",
+   "suggestion_zh": "改為「應畏的對象不同：神（猶太、基督、伊斯蘭）、欲樂與惡趣（上座部）、過失與亡國之鑑（儒家、《了凡四訓》）」，並引對應主張。"
+  },
+  {
+   "where": "comparison.agreements[對衣食資具不焦慮]",
+   "severity": "major",
+   "problem_zh": "併列馬太（受教者）與相應部 16.1（僅比丘的資具：衣、食、住處、藥），statement 未寫對象，讀者會以為兩傳統對同一群人提出同一要求；differences 也沒指出這一對的對象差異。叢集中已分開（clu.11 與 clu.23）。",
+   "suggestion_zh": "statement 改為「馬太要受教者、相應部要比丘，面對衣食資具不焦慮」，kind 改 overlapping；在 differences[population] 加上此對，並在 cannot_claim 加「不能說上座部要求在家人同樣不為生計籌慮」。"
+  },
+  {
+   "where": "comparison.agreements[畏懼可導向防止過失]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.sn51.20.a 是心陷低沉時以惡趣之怖策勵、重新起欲作意業處，對治的是低沉，不是防止過失。",
+   "suggestion_zh": "從此條移除該主張，或把 statement 改為「畏懼可用來防過失或策勵修行」。"
+  },
+  {
+   "where": "comparison.agreements[不因懼怕他人威勢而放棄應做之事]",
+   "severity": "minor",
+   "problem_zh": "列為 same_norm_different_reasons，但馬太與古蘭 5 章的依據都是改畏神；各條的對象與情境（審判者、受逼迫門徒、進言者）也不同，norm 並非完全相同。",
+   "suggestion_zh": "kind 改 overlapping，註明對象不同；理由分為「敬畏神」與孟子的「在彼者皆我所不為」。"
+  },
+  {
+   "where": "comparison.positions[jainism]",
+   "severity": "minor",
+   "problem_zh": "consequences 只寫「受讚許為正行」，漏掉 clm.acaranga.2.15.vow2.f 所記的重要後果：受恐懼推動的人可能說假話（這也是該誓願要求離懼的脈絡）。",
+   "suggestion_zh": "補上「受恐懼推動可能妄語（《阿含伽經》第二大誓，依譯文）」。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana]",
+   "severity": "minor",
+   "problem_zh": "scope_zh 是原始標籤「adherents 」，實際主張對象為「菩薩」；consequences 寫「語料未詳」，但 clm.youposai.11.p02.b 有「具足四法，不為諸苦、一切煩惱之所傾動」。",
+   "suggestion_zh": "scope 改「菩薩」，consequences 照主張補上。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "reasons「歸依黑天、行其職分」與 consequences「得黑天所喜」只適用《薄伽梵歌》；維杜羅（對求興盛者）、喬答摩（學生戒）的主張不是以此為依據。《鵂鶹》句 bhiyā deyam 寫成「畏敬之心」也超出主張的「以畏懼施予」。",
+   "suggestion_zh": "理由分書敘述（加上維杜羅的求興盛），並用「以畏懼施予（語義可有不同讀法）」。"
+  },
+  {
+   "where": "clusters[clu.mind.fear.26]",
+   "severity": "minor",
+   "problem_zh": "clm.romans.13.01-07.b 的要求是行善即可不必懼怕掌權者（作惡才當懼），不是常懷戒懼；與敬慎修德、懼怕地憐憫人、施予以畏等混為一群，且多數列 variant，規範內容差異大。",
+   "suggestion_zh": "romans.13 改列 peripheral 並註明為條件句；或拆成「修身治事的戒慎」與「特定行為時帶懼」兩群。"
+  },
+  {
+   "where": "clusters[clu.mind.fear.30]",
+   "severity": "minor",
+   "problem_zh": "此群按語境（婦女、僕役）而非規範內容分：林前 7（奴隸身分不掛慮）、彼前 3（不懼恐嚇）、路德（妻子順服，幾乎與恐懼無關）沒有共同要求，違反分群規範。前兩筆已分屬 clu.07、clu.11。",
+   "suggestion_zh": "撤銷此群；路德一條單獨成群並註明概念標記可疑。"
+  },
+  {
+   "where": "clusters[clu.mind.fear.15]",
+   "severity": "minor",
+   "problem_zh": "clm.psalms.049.13-20.a（看見人富有不要畏懼）沒有「求諸己」的內容；群標籤是儒家式框架，套到詩篇與比丘條會多加內容。",
+   "suggestion_zh": "標籤改為「不因名位、知名與貧富而憂懼」，「求諸己」移到 note 並限定《論語》。"
+  },
+  {
+   "where": "conflicts[conf.mind.fear.daodejing-isaiah-others-fear]",
+   "severity": "minor",
+   "problem_zh": "兩句所指的「人之所畏／這百姓所畏」不是同一事，條件欄自己也說只有抽離語境才衝突；列為 interpretive 近於製造衝突。",
+   "suggestion_zh": "type 改 no_conflict（alternative: translation_granularity 或 interpretive），保留讀法說明。"
+  },
+  {
+   "where": "conflicts[conf.mind.fear.tomorrow-vs-statecraft]",
+   "severity": "minor",
+   "problem_zh": "對象（受教者的衣食／國君的政務）與所憂之事都不同，且荀子句是描述國君思憂，沒有要求與馬太相反的行為；沒有實際的相同條件。",
+   "suggestion_zh": "改 no_conflict，或註明僅為詞面相反。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "荀子內部更直接的張力未記：clm.xunzi.21.16.b「不慕往、不憂未來」與 clm.xunzi.31.04.b/d 要國君思憂思懼（亂之端、亡國之墟）。現有記錄只用《論語》對照。",
+   "suggestion_zh": "併入 conf.mind.fear.confucian-ruler-worry 或另立 intra_tradition／contextual 一筆。"
+  },
+  {
+   "where": "conflicts[conf.mind.fear.qing-vs-renounce]",
+   "severity": "minor",
+   "problem_zh": "resolution 說王陽明反對「所不當懼」，但該依據是 clm.chuanxilu.1.040.b，未列入 claims／evidence；另外兩邊對象（一般人／出家者）不同，應明寫在 conditions。",
+   "suggestion_zh": "補引該主張，conditions 寫明對象差異。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺：(1) mind.fear 主張少不代表該傳統少講敬畏（如伊斯蘭的 taqwā 主張如 clm.nawawi40.18.a、28.a 不在本概念下）；(2) 不能把僧尼的資具、林野無畏要求推到在家人；(3) 道家、上座部多條是郭象、王弼、河上公或注釋書的讀法，不能當作經文本身。",
+   "suggestion_zh": "增列這三條。"
+  }
+ ]
+}

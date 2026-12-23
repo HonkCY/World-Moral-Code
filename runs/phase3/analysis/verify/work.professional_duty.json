@@ -1,0 +1,103 @@
+{
+ "concept": "work.professional_duty",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "471 筆主張皆已分群，抽查的比較與衝突大多有主張支持，未見把不同對象誤標為 logical 衝突。主要問題一項：《禮記》居喪與公事的衝突把「懿伯之忌」（忌日或私怨，對象是副使的叔父）誤作當事人身有喪事。其餘為次要：數組衝突配對偏勉強或措辭超出主張、遺漏基督宗教內部關於律師協助義務的差異、部分共識引證不當或漏列傳統、若干分群混雜、cannot_claim 可補。查核方式：看過全部主張摘要，僅對部分爭點讀取完整紀錄與引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.work.professional_duty.liji-mourning-official-duty]",
+   "severity": "major",
+   "problem_zh": "此衝突的前提不成立。clm.liji.04.041.a 說的是「懿伯之忌」：懿伯是副使惠伯的叔父，「忌」有兩讀（Legge 讀忌日；鄭玄注「忌，怨也」，即私怨），該主張的 known_issues 已載明；兩讀都不是敬叔或惠伯「身有喪事」。分析把它寫成「有喪時仍須辦公事嗎」、條件「受命時身有喪事」，並稱兩者是「叔父之忌與三年之喪」不同親等的喪，且未提鄭玄讀法。與 clm.liji.09.016.a（三年之喪、新婚者一年不使）並無同一問題上的對立。",
+   "suggestion_zh": "刪除此衝突，或改為 no_conflict 並如實寫：一段是「不以叔父私事（忌日或私怨，讀法有二）廢公事」，一段是免派規定；移除「身有喪事」的敘述。"
+  },
+  {
+   "where": "conflicts[conf.work.professional_duty.born-duty-vs-leave-office]",
+   "severity": "minor",
+   "problem_zh": "《薄伽梵歌》18.48 談本性所生的行為，《孟子》2B.05 談受任官職或言責不得行使時去職；問題「應留任還是離開」預設前者也是一種可留任的官職。分析自己的 conditions_zh 承認只有把兩者泛化才相反，卻仍列為 contextual。",
+   "suggestion_zh": "改為 no_conflict（alternative_types 可列 interpretive），question_zh 改為不預設兩者同屬職位的問法。"
+  },
+  {
+   "where": "conflicts[conf.work.professional_duty.remonstrate-vs-office-bounds]",
+   "severity": "minor",
+   "problem_zh": "聖訓 riyad.082.a 講的是近臣、大臣本職內的提醒，與韓非禁止越官不對立（resolution_zh 已承認）。語料中更直接的對照未列：clm.liji.04.027.c（師曠身為大師不告君而受罰）、clm.analects.14.22.b（曾忝大夫之列，不敢不報告）與 clm.hanfeizi.38.15.b（知而不越職發言）。",
+   "suggestion_zh": "改以或增列上述儒家與法家的配對；現有一組可改標 no_conflict。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "基督宗教內部有一組未列：clm.trent-cat.3.08.p06.a（他人需要時律師不應拒絕提供法律援助）與 clm.aquinas-st.2-2.q071.a01.b（辯護人並非總有義務為窮人辯護，看不出別處可得幫助時才有義務）。position 的 internal_variation 只帶過「協助義務有條件」。",
+   "suggestion_zh": "增列一筆 intra_tradition（alternative_types: contextual, interpretive），說明 Trent 的「需要要求時」是否即阿奎那的有條件義務。"
+  },
+  {
+   "where": "conflicts[conf.work.professional_duty.confession-seal-vs-restitution-report]",
+   "severity": "minor",
+   "problem_zh": "clm.aquinas-st.2-2.q062.a07.a 的歸還責任完全未提告解；其「不告發、不阻止」僅在職務上負此義務時才須賠償。問題寫成「告發的責任」、情境寫成聽告解者得知正在進行的不義，是整理者自行拼合；resolution_zh 把兩處文字說成「作者另把告解所知排除」，且 status 標 settled。",
+   "suggestion_zh": "說明這是整理者構想的情境，改用「阻止不義取物的責任」措辭，status 改 provisional。"
+  },
+  {
+   "where": "conflicts[conf.work.professional_duty.healing-fee]; comparison.differences[norm]; clusters[clu.work.professional_duty.15]",
+   "severity": "minor",
+   "problem_zh": "clm.youposai.22.p02.n 的 known_issues 明言「治已賣物」語義未全明、不擴大為禁止一切醫療收費；分析的題目「行醫者可以向病人收錢嗎」與「把計價…視為過失」未帶出此限制，且該條只對受戒優婆塞。",
+   "suggestion_zh": "在 description_zh / resolution_zh 註明此限制與對象，題目改為「受戒在家人可否計價治病」一類的範圍。"
+  },
+  {
+   "where": "conflicts[conf.work.professional_duty.general-refusal-vs-obey]",
+   "severity": "minor",
+   "problem_zh": "兩條主張同屬儒家，型別標 contextual，alternative_types 為空；與同檔《禮記》一組標 intra_tradition 的作法不一致。標題「君命可否不受」也比內容寬：荀子只限將領用兵的三事。",
+   "suggestion_zh": "alternative_types 加 intra_tradition（或改為主型別），標題寫明「將領」。"
+  },
+  {
+   "where": "comparison.agreements[教師或宗教師應完整、用心地傳授]",
+   "severity": "minor",
+   "problem_zh": "所引 clm.liji.18.016.a 說的是「聽語」：先聽學者之問，學者無力發問才告訴他，不支持「完整傳授」。各方傳授的對象限制（例如祭司、講道者的資格與受教者範圍）也未寫出。clm.westminster-lc.Q159.c 是講道須使人知神全部旨意，與師徒技藝傳授的範圍不同。",
+   "suggestion_zh": "改引直接支持用心教導的主張或移除該筆；statement_zh 註明各家的傳授內容與對象不同。"
+  },
+  {
+   "where": "comparison.agreements[盡力忠實履行]",
+   "severity": "minor",
+   "problem_zh": "systems 只列五個傳統，語料中伊斯蘭（clm.riyad.081.g）、上座部（clm.pli.dn31.p04.f「把工作做好」）、法家（clm.hanfeizi.27.01.d「盡力任事」）都有直接支持的主張；kind 標 same_norm_different_reasons 卻沒有寫出各自理由。",
+   "suggestion_zh": "補列上述傳統與主張，並用一句寫出理由差異。"
+  },
+  {
+   "where": "comparison.agreements[只做自己受命的職事]",
+   "severity": "minor",
+   "problem_zh": "漏掉印度教 clm.gita.18.45-49.b（自己的法勝過履行他人的法），這是此規範很直接的一例，理由也不同（本性所生，而非官制）。",
+   "suggestion_zh": "加入 hinduism 與該主張，並註明《摩奴》另有困境時的變通是否收錄。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "缺一項語料中明顯的差異：裁斷有錯時的評價。clm.riyad.370.p06.f 肯定盡力裁斷而判錯的法官；clm.manu.09.227-237.h 對處理不當者罰款；clm.gongguoge.guo1.04.b 對入人罪記過（後兩者是否涵蓋無心之錯，原文未明）。",
+   "suggestion_zh": "增列 consequences 或 norm 差異，寫明「盡力而錯」與「處理不當」條件不同，不直接列為衝突。"
+  },
+  {
+   "where": "comparison.positions[daojia]; positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "莊子兩筆的讀法有爭議（「致命」另有捨命一讀，主張標 contested），position 寫成確定的「應只傳實情」而未註明。上座部 position_zh 只寫師長與主人的回報義務，漏掉同一經中受雇者、僕役對主人的職責（clm.pli.dn31.p04.f），雖然 scope 列了受雇者。",
+   "suggestion_zh": "道家註明讀法有爭議且為人物對話；上座部改寫為雙向義務。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要限制：大量主張是敘事記載（歷代志、尼希米記等聖殿事奉），不能當作普遍戒命（只寫在 notes_zh）；上座部多為注釋與譬喻（牧牛者、商人先察看），不能說成該傳統的職業戒條。另外道家、伊斯蘭、漢傳佛教筆數極少，不能由某項規定未收推論其傳統沒有。",
+   "suggestion_zh": "補入 cannot_claim。"
+  },
+  {
+   "where": "clusters[clu.work.professional_duty.28]",
+   "severity": "minor",
+   "problem_zh": "同一群混合受雇者違約與賠償、僕役乘車禮儀（clm.liji.17.022.b）、女性侍奉國王（clm.manu.07.217-226.d）、佛陀令難陀出家前還牛（clm.pli.sn35.241.f）、以及收割工人須為窮人留地角（clm.mt-matnot-aniyim.02.14.a，是濟貧規定，不是對雇主的盡責或賠償）。",
+   "suggestion_zh": "群內只留照管、服事、違約賠償；其餘移出或另立群。"
+  },
+  {
+   "where": "clusters[clu.work.professional_duty.17]; clusters[clu.work.professional_duty.33]",
+   "severity": "minor",
+   "problem_zh": "群17是按「官名／時令列舉」湊合的四十多條，內容從祭犧數目、檢查舟船到「百官不得施行刑罰」，不是一個共同規範。群33把不同的界限混在一起，並含與界限／免除無關的 clm.liji.06.067.c、d（時令靜事，已在群35）。",
+   "suggestion_zh": "群17依事務類型拆分或明標為彙整而非規範群；群33移除 06.067.c、d。"
+  },
+  {
+   "where": "clusters[clu.work.professional_duty.22]",
+   "severity": "minor",
+   "problem_zh": "把出身決定的本分（clm.gita.18.41-44.c、d，clm.manu.09.324-336.g）與依能力、分工的職分放進同一規範，note_zh 雖有說明，但 cannot_claim 已說兩者不可等同；另把批評王公為樂、有命論的墨子條目列為 variant，非同一規範。",
+   "suggestion_zh": "出身本分另立一群；墨子批評條目歸群36。"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "concept": "justice.retribution",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "134 筆主張全部已分群，positions 引用的 id 均屬本概念。主要問題：身分分級衝突標為 logical，且忽略猶太教自身依身分區別的奴僕條文；上座部、墨家、猶太教的後果敘述與主張紀錄不符；業報敘事被併入神聖報應群；cannot_claim 缺少相應限制。另有寬免、意圖兩個面向未比較，以及若干分群與立場欄位的小問題。抽查重點主張，未逐筆核對全部引文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.justice.retribution.status-graded-vs-uniform]",
+   "severity": "major",
+   "problem_zh": "類型標為 logical 並不合適。摩奴的條文適用於種姓身分之間，利未記的條文適用於以色列共同體，兩者對象與社群不同；利未記 24 章該傷害條文也沒有明文禁止依身分分級。另外，說明把猶太教呈現為不分身分的一方，並稱所收段落未討論奴隸等例外；但知識庫中猶太教本身就有依身分區別的條文：打壞奴僕的眼或牙是釋放奴僕，而非以眼還眼（clm.exodus.21.26-27.a）；牛觸死奴僕賠三十舍客勒（clm.exodus.21.28-32.c）；奴僕過一兩天才死則不追究（clm.exodus.21.17-21.c 的例外）。這些掛在其他概念，但直接影響本衝突的判斷。反向地，clm.leviticus.24.10-23.g（寄居者與本地人同一法）可支持同一法的讀法，卻只涉及寄居者與本地人。",
+   "suggestion_zh": "改為 contextual（logical 至多列為候選）；description/resolution 加入出埃及記 21 章的奴僕條文，註明猶太教內部也有身分區別（可另立 intra_tradition 紀錄），並說明利未記 24:22 的「同一法」只明言寄居者與本地人。"
+  },
+  {
+   "where": "comparison.positions[theravada|mohism|judaism].consequences_zh",
+   "severity": "major",
+   "problem_zh": "多處後果敘述與主張紀錄不符。上座部寫「所收主張多未述後果」，但 clm.pli-att.an7.21.p01.e 與 clm.pli-att.dn16.p02.c 明言守舊法或不經審查施刑的社會後果（人民是否怨恨、為盜、國土受擾），clm.pli.pv51.a 明言業報。墨家寫「所收主張未述後果」，但 clm.mozi.10.06.a 有百姓懈怠、飢者不得食等後果，clm.mozi.17.01.a 有查獲受罰與受譴責。猶太教寫「多未就報應另述後果」，略去 clm.deuteronomy.19.15-21.d 的嚇阻後果與 clm.genesis.09.01-07.d 的追討。",
+   "suggestion_zh": "依主張的 consequences 欄重寫這三欄；印度教可一併補上 clm.manu.07.012-021.c 的後果（正當施刑使人民喜悅，不施刑則強者欺弱）。"
+  },
+  {
+   "where": "clusters[clu.justice.retribution.13] / comparison.positions[theravada]",
+   "severity": "major",
+   "problem_zh": "群 13 的規範是「神（或終末審判）按行為施報」，卻收入上座部的 clm.pli.pv51.a。該筆是業報（karmic_rebirth，行為人生於餓鬼界受擊），沒有神為施報者，附註只寫「出於對話者的評語」，漏掉原主張明列的業報。clm.avot.2.06.a 同樣未指明由神執行。這樣併群會抹除神聖審判與業報的差別，comparison 也完全沒提到業報。",
+   "suggestion_zh": "將 pv51（可連同 avot 2.06）移出，另立「行為招致同類果報（未指明由神施行）」群；上座部立場寫明這是業報敘事，differences.assumptions 加上業力與神聖審判者的前提差異。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "缺少兩項重要限制：(1) 不能依本概念資料說猶太教的傷害處分不分身分（出埃及記 21 章的奴僕條文掛在其他概念）；(2) 不能說上座部或其他傳統沒有業報式的報應觀，本概念只收少量相關主張（業果主張多在別的概念）。現有第四條只提到寬恕與不抵抗。",
+   "suggestion_zh": "補上這兩條；並可加上「這些刑罰條文是文本中的規定，不代表各傳統今日的實踐或認可」。"
+  },
+  {
+   "where": "comparison.differences[exceptions] / conflicts（漏列）",
+   "severity": "minor",
+   "problem_zh": "能否寬免是明顯的分歧軸，但未列比較或衝突：clm.deuteronomy.19.15-21.d 明言對偽證者「不可憐惜」，clm.quran.002.r22.g、clm.quran.005.r07.d 容許受害方寬免，clm.analects.13.02.d 主張小過可赦。犯行不同，屬 contextual 而非 logical。",
+   "suggestion_zh": "在 differences.exceptions 加入申命記的「不可憐惜」；視需要新增一筆 contextual 衝突或 no_conflict 紀錄。民數記 35 章不得以贖金免死（clm.numbers.35.22-34.e）掛在其他概念，可在附註提及。"
+  },
+  {
+   "where": "conflicts（漏列：故意與否是否影響處分）",
+   "severity": "minor",
+   "problem_zh": "clm.manu.08.285-294.d 規定毀物不論有意無意都賠償並繳等額罰金；clm.aquinas-st.2-2.q061.a04.g 說出於意願的侵害應受更重刑罰，q068.a04.a 對非惡意的不實控告免反坐。這是量刑是否看意圖的差異，comparison 未提。",
+   "suggestion_zh": "在 differences 加一條意圖面向；或新增 contested／contextual 紀錄。"
+  },
+  {
+   "where": "conflicts[conf.justice.retribution.execution-of-offenders]",
+   "severity": "minor",
+   "problem_zh": "兩段犯行不同（殺人與偷盜），且分屬不同社群的規定與問答；本紀錄自己也說只有外推時才對立。標為 interpretive 可以保留，但 question_zh「對犯重罪者處死」把偷盜與殺人併為一類，擴大了對立。",
+   "suggestion_zh": "考慮改為 contextual 為主，question_zh 改為分別指明殺人者與盜賊。"
+  },
+  {
+   "where": "comparison.agreements[0]（相稱）",
+   "severity": "minor",
+   "problem_zh": "漏列伊斯蘭（clm.quran.006.r20.g、clm.quran.016.r16.e）與墨家（clm.mozi.17.01.a），雖然摘要與群中都顯示其有相稱要求。kind 標為 same_norm_different_reasons，但法家、道教所收主張並未述理由，不能證明理由不同。",
+   "suggestion_zh": "補上伊斯蘭與墨家；statement 註明部分傳統理由未述。"
+  },
+  {
+   "where": "comparison.agreements[1]（傷害與殺人可回報）",
+   "severity": "minor",
+   "problem_zh": "基督宗教以阿奎那（司法的交換正義）與金口若望解說舊法為證，未註明限於司法或舊法解說；知識庫另有 clm.chrys-mt.h079.p08.a（以眼還眼不是要人彼此這樣做）與 clm.mt0538.a（不要與惡人作對），掛在其他概念。",
+   "suggestion_zh": "statement 或附註寫明基督宗教部分限於司法制裁與對舊法的解說，不是私人回報的許可。"
+  },
+  {
+   "where": "comparison.positions[*].stances",
+   "severity": "minor",
+   "problem_zh": "stances 與主張紀錄不全：猶太教漏 define，基督宗教漏 recommend（瑪加伯上的祈求），伊斯蘭漏 exempt，儒家漏 define、rank。基督宗教 position_zh 也未提祈求神報應。",
+   "suggestion_zh": "補齊 stances；基督宗教立場加一句瑪加伯書中的祈求。"
+  },
+  {
+   "where": "clusters[clu.justice.retribution.14]",
+   "severity": "minor",
+   "problem_zh": "clm.trent-cat.2.penance.p15.b 只要求向司鐸告明每一罪，沒有提到接受按罪情裁定的補贖，列為 core 不合群的規範。",
+   "suggestion_zh": "改為 peripheral 並加註。"
+  },
+  {
+   "where": "clusters[clu.justice.retribution.12]",
+   "severity": "minor",
+   "problem_zh": "clm.psalms.137.01-09.b 稱許向巴比倫回報的人，沒有向神祈求，與群標籤「祈求神…」不同。",
+   "suggestion_zh": "改為 peripheral，或移至群 11。"
+  }
+ ]
+}

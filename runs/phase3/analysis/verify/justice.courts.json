@@ -1,0 +1,115 @@
+{
+ "concept": "justice.courts",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張 574 筆都有歸群，衝突所引主張的傳統標籤一致。主要問題在比較與衝突層：身分與性別的證人資格差異寫得偏向只有印度教；漏掉不經審判處死、私力救濟、作證豁免三類明顯分歧；一條衝突把證人義務當成被告義務；猶太神判的敘述會誤導；一條 complementary 缺正面證據；慎刑的共同點和猶太偏向免罪的規則沒有呈現；status-in-procedure 的 logical 類型偏強。未逐筆核對全部分群成員與引文原文。",
+ "issues": [
+  {
+   "where": "comparison.differences[population] | comparison.summary_zh | comparison.positions[islam]",
+   "severity": "major",
+   "problem_zh": "差異條目把《摩奴》的種姓區分，對比為「猶太與伊斯蘭條目要求不分貴賤貧富」。實際上所收伊斯蘭主張在證人資格上分性別（clm.quran.002.r39.d：兩男，或一男兩女；clm.riyad.371.o：兩名婦女的證言抵一名男子）。基督教的 clm.aquinas-st.2-2.q070.a03.a 也可因不信、婦女、窮人、奴隸等身分排除證言；clm.aquinas-st.2-2.q070.a02.f 對控告特定聖職者要求更多證人。猶太側則排除親屬與違犯誡命者（neg286、neg287）。《摩奴》另有性別規定（08.066-077.a、.f）。現行寫法讓讀者誤以為只有印度教依身分區分。伊斯蘭立場也完全沒有提到性別與證人的規定。",
+   "suggestion_zh": "把「裁判時不偏貧富貴賤」和「證人資格依身分（種姓、性別、宗教、親屬、地位）而異」分成兩條。後者列入印度教、伊斯蘭、基督教、猶太的主張，並在伊斯蘭 position 與 internal_variation 補上 quran.002.r39.d（註明其脈絡是債務與買賣）。"
+  },
+  {
+   "where": "conflicts（缺漏：身分與證人資格、身分與處分）",
+   "severity": "major",
+   "problem_zh": "證人性別與身分資格是本概念明顯的跨傳統分歧，但沒有任何衝突記錄。儒家的身分差別處理（clm.liji.01.040.v 八議、clm.liji.08.025.c 公族三宥）也沒有和 deuteronomy.01.09-18.b、neg275 等「尊卑一樣」的主張對照。",
+   "suggestion_zh": "新增 contextual 或 interpretive 衝突，分別處理證人資格（quran.002.r39.d、aquinas q070.a03.a、manu.08.066-077.f）和身分影響處分（liji.01.040.v 對 deuteronomy.01.09-18.b、leviticus.19.13-19.g），寫明適用對象與案件類型。"
+  },
+  {
+   "where": "conflicts（缺漏：不經審判的處死）| comparison.positions[confucianism] | clusters[clu.justice.courts.16] | clusters[clu.justice.courts.08]",
+   "severity": "major",
+   "problem_zh": "clm.liji.05.044.p03.a、.b 明說四類人處死「不以聽」（不經聽訟審理）。這和「未經審判不得處刑」（neg292、acts.22.17-30.c）以及儒家自身的慎審條目直接相關。分析把它們歸入「依罪量刑」群的 core；儒家立場只寫盡心查實、覆核、哀矜，完全沒有提到這個例外；衝突也沒有收。同類材料還有 3-maccabees.07.10-23.a（毋須審查）對 07.01-09.a，以及 neg052.b（當場擊殺）對 neg292。",
+   "suggestion_zh": "儒家 position 與 internal_variation 補上「《王制》另列不經審理即誅的類別」。新增 intra_tradition 衝突（liji p03 對 p01／p02、mencius.1B.07.e），並視條件新增跨傳統衝突。在第 08 群加註例外，或另立「特定情形可不經審判處死」群。"
+  },
+  {
+   "where": "conflicts（缺漏：私力救濟／自行制裁）| comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "clm.manu.08.045-053.d、.e 允許債權人用計策、慣行乃至武力取回財物，國王不追究。clm.manu.11.028-038.b 說知法婆羅門不應向國王申告，應以自身力量制裁加害者。這與 neg239（不得自行扣押，須經法官）、aquinas q066.a05.e（自行取回自有物仍有罪）、trent-cat.3.08.p05.c（不得僭取司法權）相反，是本概念很清楚的分歧，分析沒有記錄。印度教立場只寫依法審案。",
+   "suggestion_zh": "新增衝突「可否不經法庭自行取償或制裁」（按對象與條件定為 logical 或 contextual），印度教 position 補上這兩類主張。"
+  },
+  {
+   "where": "conflicts（缺漏：作證義務與豁免）",
+   "severity": "major",
+   "problem_zh": "clm.sefer-hamitzvot.pos178.a 要求就所知向法院作證，即使證詞會使人受死刑。clm.aquinas-st.2-2.q070.a01.g 說在使人被定罪的事項上，除非上級依正義秩序強制，沒有作證義務；a01.c、.e、.f 另有告解、受託秘密、祭壇服事者的豁免。分析只在第 10 群註記裡提到限制，沒有列衝突，比較部分也沒有這項差異。",
+   "suggestion_zh": "新增衝突或 differences（exceptions）：pos178.a、quran.002.r39.e 對 aquinas q070.a01.c、.f、.g，寫明「受上級強制時」兩邊趨於一致。"
+  },
+  {
+   "where": "conflicts[conf.justice.courts.withhold-truth]",
+   "severity": "major",
+   "problem_zh": "clm.trent-cat.3.08.p05.i 的對象是「證人」受法官合法訊問，不是被告。這一條拿它和阿奎那關於「被告」的兩條主張對照，標題又寫「被告可否不說出全部真相」，對象不同，衝突是拼出來的。",
+   "suggestion_zh": "改用 clm.trent-cat.3.08.p05.g（自知有罪的被告在司法訊問時應承認真相）作為對照方並更新證據；p05.i 移出，或另記為證人與被告義務不同（no_conflict）。"
+  },
+  {
+   "where": "comparison.differences[form]",
+   "severity": "major",
+   "problem_zh": "寫「伊斯蘭與猶太條目以起誓了結部分爭訟，所收條目未見火水試驗」。但猶太側所收 clm.numbers.05.11-22.c、05.23-31.a 是讓受疑婦人起誓並以苦水查驗的程序，分析自己的第 14 群也把它們列入「神判程序」。現行寫法會讓讀者以為猶太文本沒有神判。",
+   "suggestion_zh": "改為：《摩奴》有火、水等試驗；《民數記》另有疑忌案件的起誓與苦水程序（僅適用於該類案件）；伊斯蘭所收條目以起誓為主。引用 numbers.05.11-22.c。"
+  },
+  {
+   "where": "comparison.agreements[complementary]",
+   "severity": "major",
+   "problem_zh": "把猶太的兩名證人門檻和《論語》的哀矜勿喜稱為「互補」。兩者處理的是不同問題，沒有正面證據顯示任何一方說出另一方對同一問題所缺的部分，只是彼此不衝突。分析用猶太與儒家代表「規則與心態」的分工，也略去猶太自身的審者心態條目（avot.1.01.a、1.08）和儒家的證據規則（liji.05.044.p01.c）。",
+   "suggestion_zh": "刪除這條。可改寫成下面建議的「慎刑、疑利歸被告」overlapping 共同點。"
+  },
+  {
+   "where": "comparison.agreements（缺漏：慎刑與存疑不罰）| comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "多個傳統都有「有疑不罰、定罪從嚴」的主張：neg282.a、neg283.b、.c、neg290.a（猶太死刑案偏向免罪、不憑推定）；liji.05.044.p01.j（眾疑則赦）；aquinas q070.a02.c（疑點利益歸被告）；apastamba.2.11.01-10.b（有疑不施刑）。agreements 沒有這一條，猶太立場也沒寫偏向免罪的程序；summary 又把慎刑主要歸給儒家與勸善書。",
+   "suggestion_zh": "新增 overlapping 共同點並註明案件類型和理由不同；猶太 position 補上死刑案的偏向免罪規則；summary 相應修改。"
+  },
+  {
+   "where": "comparison.agreements[審判者不應因私意或情緒改變裁決]",
+   "severity": "major",
+   "problem_zh": "systems 只列儒、印、伊、猶，漏掉最直接的兩個：clm.trent-cat.3.08.p05.f（不受金錢、恩惠、憎恨或愛左右）和 clm.pli-att.dhp.19.01.a（偏愛、憎恨、愚癡、恐懼而曲斷者不住於法）。猶太側引用的 avot.4.07.b 講的是裁示時心高氣傲，不是因私意或情緒改判。",
+   "suggestion_zh": "加入 christianity、theravada 與上述主張；猶太引用改用 neg276.a 或 neg277.a。"
+  },
+  {
+   "where": "comparison.agreements（缺漏：聽取雙方、不偏貧富）",
+   "severity": "minor",
+   "problem_zh": "「聽取雙方」（neg281.a、acts.25.13-22.a、pli-att.mn104.p04.b、manu.08.078-087.b）和「不因貧富親疏偏判」（leviticus.19.13-19.g、quran.004.r20.a、didache.05.x）都是明顯的跨傳統共同點，agreements 沒有列。",
+   "suggestion_zh": "各補一條 same_norm 或 overlapping。"
+  },
+  {
+   "where": "conflicts[conf.justice.courts.status-in-procedure]",
+   "severity": "major",
+   "problem_zh": "type 標 logical，但兩邊是不同的法律共同體和對象，conditions_zh 自己也說只有當成普遍規則才相反，resolution 又說身分分類各有所指（種姓；財富與聲望）。依準則，logical 需要相同條件下一方要求的正是另一方禁止的。neg275 禁的是和顏示好、探問事務，與問證語和審案次序也不是同一行為。",
+   "suggestion_zh": "改為 interpretive（alternative_types 可列 contextual）。"
+  },
+  {
+   "where": "conflicts[conf.justice.courts.mercy-in-judging]",
+   "severity": "minor",
+   "problem_zh": "漏掉最直接的 clm.quran.024.r01.a（不可因憐憫妨礙施行法度）；另一側的 gautama.12.40-52.i（可依集會意見赦免）也沒收。描述猶太側只寫禁止因憐憫減免，沒提同一傳統在死刑案偏向免罪（neg282、neg283）。",
+   "suggestion_zh": "補入上述主張，並寫明猶太側的禁令限於罰款與財產責任、死刑程序另有偏向免罪的規則。"
+  },
+  {
+   "where": "conflicts[conf.justice.courts.single-witness]",
+   "severity": "minor",
+   "problem_zh": "二三證人門檻不只見於猶太：clm.2-corinthians.13.01-04.a、1-timothy.05.17-23.b、aquinas q070.a02.a 也有，衝突只列猶太與印度教。《摩奴》的單證例外屬另一法律體系，type 用 logical 偏強。",
+   "suggestion_zh": "補基督教主張與 systems；考慮改為 contextual。"
+  },
+  {
+   "where": "conflicts[conf.justice.courts.nun-litigation]",
+   "severity": "minor",
+   "problem_zh": "一邊是比丘尼不得主動當訴訟人，一邊是國王應坐堂審案；一是興訟、一是審判，行為和對象都不同，不構成看似相反的要求。question_zh「訴訟是應避免之事，還是正當的制度」超出主張內容。",
+   "suggestion_zh": "改標 no_conflict 或刪除。"
+  },
+  {
+   "where": "comparison.positions[legalism]",
+   "severity": "minor",
+   "problem_zh": "「君主應聽完陳述再治罪」依據的 clm.hanfeizi.02.09.b 是李斯在特定處境下為自己向韓王提出的請求，寫成法家的一般主張過度概括。",
+   "suggestion_zh": "註明這是《存韓》中李斯的請求，或改以 hanfeizi.11.02.b、11.04.a、53.01.f 概述。"
+  },
+  {
+   "where": "clusters[clu.justice.courts.10] | clusters[clu.justice.courts.32] | clusters[clu.justice.courts.16]",
+   "severity": "minor",
+   "problem_zh": "第 10 群「知情者有作證義務」混入豁免條目（aquinas q070.a01.c、.e、.f、.g），方向相反。第 32 群「訴訟當事人與辯護人的誠實」含 neg020.a（不得替誘惑者辯護，不是誠實規範）。第 16 群自述只共有「依既定條件處置」，把不經審理誅殺、逃犯移交、脫鞋程序等併在一起。",
+   "suggestion_zh": "作證豁免另立群；neg020.a 移到特定案件程序群；第 16 群至少分出「不經審理處死」與各類刑罰。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項容易被誤推的話：不能說猶太或伊斯蘭的證據規則不分身分或性別；不能說儒家一律要求審理後才處刑（王制 p03）；不能因所收伊斯蘭、印度教主張少見或沒有明文禁賄就推論其允許；《使徒行傳》《蘇撒納》等敘事中的做法不等於一般規範。",
+   "suggestion_zh": "補入上述條目。"
+  }
+ ]
+}

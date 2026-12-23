@@ -1,0 +1,67 @@
+{
+ "concept": "speech.gentle",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張涵蓋完整（無遺漏或多餘 id），措辭大致中性。主要問題：猶太教容許公開羞辱、咒詛的例外被淡化且無引用；衝突紀錄全限於傳統內部，缺跨傳統的逆耳話／勸誡張力；群 13 拆開並加強了四支善說的內容；道教立場漏掉原主張的宣稱後果。另有數筆分群錯置與次要問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[judaism] / differences",
+   "severity": "major",
+   "problem_zh": "internal_variation_zh 只說「對神之事不回轉者另有公開處理（見 speech.harsh）」，沒有附主張 id，且嚴重淡化內容：clm.mt-deot.6.08.a 與 6.08.b 的例外是私下勸誡仍不回轉時，公開羞辱、公布其罪、當面斥罵、貶辱及咒詛。這是本概念中最明確的「容許嚴厲言語」的例外之一，differences 也沒有 exceptions 面向。",
+   "suggestion_zh": "改寫為「對神的事，私下勸誡不回轉者，可公開羞辱、斥罵、咒詛（6.08 例外）」，引用 clm.mt-deot.6.08.a、6.08.b；differences 增加 exceptions 一項，agreements「指正用柔和方式」註明此例外（及提多書、特利騰要理的嚴厲責備）。"
+  },
+  {
+   "where": "conflicts[]（跨傳統缺漏）",
+   "severity": "major",
+   "problem_zh": "五筆衝突全是同一傳統內部。摘要把「是否容許有益的逆耳或嚴厲之語」列為主要差異，卻沒有記錄任何跨傳統的張力。例如 clm.manu.04.138-149.a（不可說不悅耳的真話）或 clm.pli.vin.bu.pc02.origin.e（任何時候不說令人不喜歡的話），對照 clm.mt-deot.6.07.a（應勸誡犯錯者，不接受就一再勸）、clm.vidura.34.001-011.a 及 6.08 的例外。",
+   "suggestion_zh": "新增至少一筆跨傳統衝突（type 宜為 interpretive，候選 contextual），寫明對象、勸誡義務的條件與可化解的讀法；勸誡本身可柔和，衝突點限於內容是否可令人不悅，以及例外中的羞辱、咒詛。"
+  },
+  {
+   "where": "clusters[clu.speech.gentle.13] / clusters[clu.speech.gentle.12]",
+   "severity": "major",
+   "problem_zh": "同一教說被拆開且被加強：clm.pli.sn8.5.a（四支善說，含悅語與真實）在群 12，但同經的 clm.pli.sn8.5.c 與平行的 clm.pli.snp3.3.c（四支中的「只說可愛語」一支）在群 13，群 13 的 norm 寫成「任何時候只說可愛、悅耳的話」。注釋（clm.pli-att.snp3.3.p01.d）又把它讀作遠離粗惡語。另外 clm.manu.04.138-149.b/p（稱「好」／bhadram，讀法 contested）與 clm.vidura.36.005-012.o（言語層次中的第三層）也不是「只說令人喜歡的話」。",
+   "suggestion_zh": "把 sn8.5.c、snp3.3.c/f 移到群 12（或作群 12 的 variant）；群 13 只留明確以「任何時候不說不悅語」為內容者，manu b/p 另置並註明讀法。differences[norm] 同步調整。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "major",
+   "problem_zh": "clm.liaofan.3.25.b 有宣稱後果（以和氣感通上天的根本；忠孝之家子孫綿延昌盛，supernatural_reward），consequences_zh 卻寫「所收僅一筆」，把資料量當作後果；reasons_zh「孝親的深愛表現」也沒有反映原文「和氣格天之本」。",
+   "suggestion_zh": "consequences_zh 改為照主張寫出感通上天、子孫昌盛；reasons_zh 改為「和氣格天之本」；「僅一筆」留在 internal_variation 或 cannot_claim。differences[consequences] 可一併提到。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "以 clm.mencius.7A.14.a 作代表支持「善言受重視」，但該主張是說仁言不如仁聲深入人心（stance 為 rank，把仁厚的言語排在後面），方向相反。internal_variation 的「荀子重傷人之言的害處」也不是與其他讀法的分歧。",
+   "suggestion_zh": "從代表主張移除 7A.14.a，或改寫為「孟子認為仁言不及仁聲」；刪去荀子一句或改放立場敘述。群 10 的 7A.14.a/c 亦建議移出（非上對下言語態度的要求）。"
+  },
+  {
+   "where": "clusters[clu.speech.gentle.09]",
+   "severity": "minor",
+   "problem_zh": "「四攝事愛語」群混入非四攝內容：clm.youposai.13.p02.n（柔言教導僮僕使役者）、clm.youposai.13.p02.bb（國主以柔言調伏不受法者）、clm.pli.dn33.p02.e（和言與友善接待一組二法）。",
+   "suggestion_zh": "p02.n、p02.bb 移至群 10 或群 03；dn33.p02.e 移至群 01 或群 14。"
+  },
+  {
+   "where": "clusters[clu.speech.gentle.07] / clusters[clu.speech.gentle.11]",
+   "severity": "minor",
+   "problem_zh": "clm.youposai.14.p01.d（受戒前供施善友、恭敬軟語）是對師友的恭敬，不是對窮人、弱勢者或賓客；clm.proverbs.31.22-31.c（婦人開口有智慧、舌上有仁慈教導）不是夫妻之間的言語。",
+   "suggestion_zh": "前者移至群 04（或 14），後者移至群 14。"
+  },
+  {
+   "where": "conflicts[conf.speech.gentle.confucian-indirect-vs-direct]",
+   "severity": "minor",
+   "problem_zh": "兩筆處理不同的事：14.14 是對傳聞中第三人的評語委婉存疑，3A.05 是與持異說者辯明喪葬義理；resolution 自己也說場合不同，看不出實際衝突。",
+   "suggestion_zh": "type 改為 no_conflict（保留 interpretive 為候選）。"
+  },
+  {
+   "where": "comparison.agreements[受辱以善言回應 / 對父母和聲]",
+   "severity": "minor",
+   "problem_zh": "受辱回應的一致性所引 clm.pli-att.snp1.7.p01.b 是注釋對佛陀行為的敘述，且未提猶太教 clm.mt-deot.2.03.c 是「不回應」而非以善言回應；對父母一項漏了道教 clm.liaofan.3.25.b，且伊斯蘭 clm.quran.017.r03.b 說的是年老父母、不可斥責，並非勸諫。",
+   "suggestion_zh": "註明敘事性質與沉默／善言之別；父母一項改為「對父母柔聲恭敬」可納入道教，勸諫只列儒家。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：妻子單方面的言語要求（an8.47、an5.33 等）不能概括為夫妻互相的規範；出家戒行定型句與舉罪程序不能當作在家人通則；敘事（創世記、注釋中的佛陀事蹟）不等於對讀者的命令。",
+   "suggestion_zh": "補上這三項。"
+  }
+ ]
+}

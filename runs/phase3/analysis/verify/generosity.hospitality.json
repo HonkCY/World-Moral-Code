@@ -1,0 +1,85 @@
+{
+ "concept": "generosity.hospitality",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，多數衝突標型審慎。主要問題：第 13、15 群混入方向相反或與待客無關的主張；道教立場把一筆飲酒規定說成待客衝突；印度教「客人」的身分限定在立場、差異與共同點中未呈現；誦經／行祭中斷的衝突對照選材不當。另有若干分群與表述的小問題，並漏列一則印度教內部張力。檢查以主張摘要為主，僅抽查部分完整紀錄。",
+ "issues": [
+  {
+   "where": "clusters[clu.generosity.hospitality.13]",
+   "severity": "major",
+   "problem_zh": "群名與規範為「對特定的人不接入家中或不供食」，但混入不同性質的主張：(1) clm.pli-att.dn33.p22.c 說比丘見客僧來而藉故阻止其使用住處是慳吝，是指責拒客，方向與本群相反；(2) clm.deuteronomy.23.01-08.c、clm.nehemiah.13.01-09.a 是不得入「會眾」的身分限制，不是待客；(3) clm.manu.03.011-019.g 是評價以首陀羅妻主辦祭待，不是排除來客；(4) clm.gautama.05.31-45.h 是「客人」的定義。",
+   "suggestion_zh": "移出上述成員。dn33.p22.c 保留在僧團接待客僧群（作為反面行為）；申命記、尼希米記兩筆移出本群；manu.03.011-019.g 移出；gautama.05.31-45.h 留在定義群。"
+  },
+  {
+   "where": "clusters[clu.generosity.hospitality.15]",
+   "severity": "major",
+   "problem_zh": "clm.manu.04.121-128.b 說未得客人允許不可研誦吠陀，是客人在場時功課讓位於客人，列在「免除或限制待客義務」下方向相反。clm.gongguoge.guo4.04.b 是無故飲酒計過，沒有提到待客，也不屬免除。norm_zh「不應中斷他事去待客」把不同方向的規範併在一起。",
+   "suggestion_zh": "manu.04.121-128.b 移出本群，改列「客人優先於功課」類（可與 apastamba.2.07.10-17.d 同列）；guo4.04.b 移出。"
+  },
+  {
+   "where": "comparison.positions[daojiao]",
+   "severity": "major",
+   "problem_zh": "稱《功過格》「就待客與他事的衝突記過：誦經中接陪賓侶、無故飲酒」。clm.gongguoge.guo4.04.b 的原文是「無故與不良人飲…與常人飲…計過」，未提賓客，不是待客與他事的衝突。所收與待客直接有關的只有 guo2.08.h 一筆。internal_variation_zh「語料僅二筆」與 stances 中的 exempt 也因此誤導。",
+   "suggestion_zh": "改為：直接涉及待客的只有誦經中接陪賓侶記三過；另一筆是無故與人飲酒計過，未明言待客。"
+  },
+  {
+   "where": "conflicts[conf.generosity.hospitality.interrupt-recitation] / 漏列",
+   "severity": "major",
+   "problem_zh": "題目把「誦經或行祭」併為一事。clm.apastamba.2.07.10-17.d 說的是火供前先迎客、得客人允許後照常獻供，沒有中斷功課，也與誦經無關，「做法相反」說過頭。語料中有更直接相關的 clm.manu.04.121-128.b（未得客人允許不可研誦），分析未用來對照 gongguoge.guo2.08.h，反而把它歸為免除待客。兩者對象不同，alternative_types 也不宜列 logical。",
+   "suggestion_zh": "以 manu.04.121-128.b 與 gongguoge.guo2.08.h 為主要對照（contextual），apastamba 改述為「先迎客並徵得同意再獻供」；刪除 logical。"
+  },
+  {
+   "where": "comparison.differences[population] / positions[hinduism] / agreements[1]",
+   "severity": "major",
+   "problem_zh": "印度法經的「客人（atithi）」有身分限定：clm.manu.03.099-107.a 的條件指短暫留宿一夜的婆羅門，clm.gautama.05.31-45.h 說非婆羅門不算婆羅門的客人。立場敘述只說「依身分分等」，共同點把 manu.03.099-107.a 當作對一般來客供給食宿的依據，掩蓋了差異。差異欄改用 clm.gautama.15.16-30.a 作「依受供資格限定來客」的例子，但那是祭祖宴名單，分析自己的 excluded-vs-any-guest 也認定它不是日常客禮。",
+   "suggestion_zh": "在 hinduism 立場與 population 差異中寫明 manu、gautama 對 atithi 的身分限定（並說明同一文本另有對非婆羅門來訪者供食的規定）；以此取代 gautama.15.16-30.a；agreements[1] 加註各傳統「客人」範圍不同。"
+  },
+  {
+   "where": "conflicts（漏列：不配受迎賓水與一切客人皆應接待）",
+   "severity": "minor",
+   "problem_zh": "clm.vidura.38.001-007.d 說醫者、竊賊、飲酒者等即使極受親愛，作客也不配受迎賓水；clm.apastamba.2.07.01-09.d 稱喜歡與不喜歡的客人皆使主人得天界，clm.gautama.05.31-45.d 要求對品行相反者仍給草、水、容身處，clm.taittiriya.3.10.a 不拒任何求宿者。這是日常客禮層次的張力，比祭祖宴名單那一則更實質，未收。",
+   "suggestion_zh": "增列一則印度教內部衝突（intra_tradition，候選 contextual／no_conflict：迎賓水的禮遇與最低限度接待可能分屬不同層次）。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「按能力供給」不是所列各筆都有的內容（如 hebrews.13.01-06.b、isaiah.58.01-14.g 未言按能力）。上座部有明說按能力款待的 clm.pli-att.snp2.4.p12.e（對象為持戒比丘，屬注釋書），卻未列入也未說明理由。",
+   "suggestion_zh": "把敘述改為「對來客應供給飲食或住處（部分明說量力）」，並說明上座部所收多以出家人為對象。"
+  },
+  {
+   "where": "comparison.positions[judaism].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「亞捫、摩押因未以食水相迎被拒入會眾」只寫了一半理由；clm.deuteronomy.23.01-08.c 與 clm.nehemiah.13.01-09.a 的理由都同時包括雇巴蘭咒詛以色列人。",
+   "suggestion_zh": "改為「因未以食水相迎、並雇巴蘭咒詛」。"
+  },
+  {
+   "where": "clusters[clu.generosity.hospitality.14]",
+   "severity": "minor",
+   "problem_zh": "clm.pli-att.dn1.p21.f 批評比丘囤積食材、多方取得美食的生活方式，不是待客的節制或客人久留的界限。",
+   "suggestion_zh": "移出本群。"
+  },
+  {
+   "where": "clusters[clu.generosity.hospitality.16] / positions[islam]",
+   "severity": "minor",
+   "problem_zh": "clm.quran.011.r07.c、d 的主張內容分別是指女兒「更潔淨」與勸敬畏真主，主張本身沒有陳述保護客人的規範（保護客人只見於同段經文語境）。",
+   "suggestion_zh": "移出本群，或在 cannot_claim／備註註明伊斯蘭保護客人的內容尚無直接主張。"
+  },
+  {
+   "where": "clusters[clu.generosity.hospitality.09]",
+   "severity": "minor",
+   "problem_zh": "群名為在家人迎接安置出家人，但 clm.uttaradhyayana.23.p01.d 是修行者接待修行者（應屬僧團之內）；clm.pli.dn4.p02.a、dn5.p03.b 是主張由自己前去拜見；clm.pli.dn3.p06.c 是把供養四方沙門列為明行的衰損之門，不是迎接出家人的要求。",
+   "suggestion_zh": "uttaradhyayana 移至第 08 群；其餘移出或在 note_zh 說明。"
+  },
+  {
+   "where": "conflicts[conf.generosity.hospitality.banquet-guest-list]",
+   "severity": "minor",
+   "problem_zh": "《禮記》要求邀鄉黨僚友與《路加》之間，只在字面排他讀法下、且同一人兼受兩文本時才成立；description 與 conditions 說相牴觸，resolution 又說可同時邀兩類人，未說明這是指非字面讀法。標為跨傳統的 interpretive 依據薄弱。",
+   "suggestion_zh": "改為 contextual 或 no_conflict，或在 resolution 寫明「依非字面讀法」才可兼邀。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項重要保留：印度法經的待客要求有身分範圍，不能讀成對任何人同等款待；上座部所收多以比丘或沙門婆羅門為對象，不能直接當作對一般陌生人的款待命令。",
+   "suggestion_zh": "增列這兩項。"
+  }
+ ]
+}

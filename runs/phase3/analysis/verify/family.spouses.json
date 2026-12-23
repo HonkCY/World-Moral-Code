@@ -1,0 +1,115 @@
+{
+ "concept": "family.spouses",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "481 筆主張都已歸群，立場大體可由主張支持。主要問題：伊斯蘭毆妻衝突把兩則文本的條件與限度併在一起；漏記「妻子應回應召喚」與「不得強迫妻子」的衝突；禁止苦待群內含容許毆打的主張；南傳的經、注差異寫反了重點；性忠貞共識漏掉印度教；兩組衝突的類型或解決說明不當；《古蘭經》66 章的「背叛」被當作外遇；讀者可見文字中有大量內部流水號。",
+ "issues": [
+  {
+   "where": "conflicts[conf.family.spouses.beating-islam-texts]",
+   "severity": "major",
+   "problem_zh": "description_zh 與 conditions_zh 把兩則文本併成一條規則：「在明顯醜行或擔心 nushūz 時，在勸誡、分床之後施以不重的毆打」。clm.quran.004.r06.c 只列勸誡、分床、擊打，沒有程度限制，該主張的 known_issues 也明言不採逐級先後的讀法；「不重」與「明顯醜行」只見於 clm.riyad.034.f，而 034.f 沒有勸誡。conditions_zh 稱兩者都「附有條件與限度（不重）」，與主張不符。另外，聖訓中「後來准許」的直接依據 clm.riyad.034.r 沒有列入。",
+   "suggestion_zh": "兩則分開陳述：《古蘭經》4:34 的條件是擔心 nushūz，三項處置以「和」並列，未說明程度與次序；《里亞德》034.f 的條件是明顯醜行，處置是分床與不重的毆打。把 clm.riyad.034.r 加入 claims 與 evidence。"
+  },
+  {
+   "where": "conflicts（缺：拒絕同床與不得強迫）; clusters[clu.family.spouses.19]",
+   "severity": "major",
+   "problem_zh": "漏掉一組明顯的衝突：clm.riyad.035.c 與 clm.riyad.335.a（妻子受召應前往，拒絕而丈夫帶怒過夜者受天使詛咒）對 clm.mt-deot.5.04.f（妻子不願意時不可強迫，須雙方情願歡喜）；clm.1-corinthians.07.01-07.c 則是雙向義務。分群 19 把這些併為一群，norm_zh「不得無故剝奪，亦不得強迫」不能代表聖訓兩條，差異只寫在群的備註。",
+   "suggestion_zh": "新增衝突紀錄（interpretive 或 logical，列出候選；註明聖訓章題另有「無正當理由」之限而正文未列）。分群 19 拆為「夫妻雙向性義務」「妻子應回應丈夫」「不得強迫妻子」，或至少改寫 norm_zh。"
+  },
+  {
+   "where": "clusters[clu.family.spouses.02]",
+   "severity": "major",
+   "problem_zh": "標為「丈夫不得苦待、毆打…」的否定群內含方向相反的許可：clm.quran.004.r06.c、clm.riyad.034.f（容許毆打），另有 clm.pli-att.an7.63.d（注釋描述妻子受威嚇，不是對丈夫的禁令）與 clm.sefer-hamitzvot.pos219.a（鞭打毀謗者的刑罰）。以 peripheral 標示仍會讓讀者看到這些主張列在禁止群下。",
+   "suggestion_zh": "把容許毆打的兩條另立「有條件容許體罰妻子」群（qualifier）；an7.63.d、pos219.a 移出。"
+  },
+  {
+   "where": "comparison.positions[theravada].internal_variation_zh / position_zh",
+   "severity": "major",
+   "problem_zh": "「經文的雙向五事與注釋、本生及天宮事中偏重妻子順從的敘述有差別」不符主張。要求妻子服事、順從丈夫的內容在經藏本身即很多：clm.pli.an8.46.p02.a、an8.49.e（即使為了生命也不做丈夫不悅之事）、an5.33.a、sn1.14.b、an7.63.e、an7.63.g。經與注的二分會讓讀者以為順從只出於注釋與敘事。position_zh 列了丈夫五事，妻方沒有寫順從、服事丈夫，也沒有寫經中多處的供養妻兒。「信戒施慧相等」在原文是希望今生後世相見者的條件，這裡寫成一般義務。",
+   "suggestion_zh": "改為：經藏內部即並存《善生經》的雙向五事，與《增支部》等要求妻子早起晚臥、聽命、取悅丈夫的教導。position_zh 補上妻子服事與丈夫供養妻兒；「相等」加上「若希望今生後世相見」。"
+  },
+  {
+   "where": "comparison.agreements[1]（性忠貞）",
+   "severity": "major",
+   "problem_zh": "「多處明文包括丈夫一方」只列基督宗教、南傳、錫克教，漏掉印度教：clm.manu.09.097-102.d（夫妻應相互忠貞直到死亡）與 clm.manu.03.045-059.a（丈夫常專注於自己的妻子）都有明文，前者還被列在印度教立場的代表主張中。讀者會以為所收印度教文本不要求丈夫忠貞。",
+   "suggestion_zh": "systems 加入 hinduism 並引這兩條；附註印度教另有多妻規定，「忠貞」的內容不同。"
+  },
+  {
+   "where": "conflicts[conf.family.spouses.monogamy-second-wife]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊適用的人群與婚姻制度不同（設祭火的印度教家主；基督徒），resolution_zh 自己也這樣說；依規範應為 contextual。基督宗教一方引的 clm.aquinas-st.2-2.q154.a06.d 講的是與妻子以外女子性交，是否涵蓋合法另娶屬推論。知識庫另有直接禁止多妻的 clm.trent-cat.2.matrimony.p07.c。伊斯蘭的多妻（clm.riyad.034.b、clm.quran.004.r01.f）與一夫一妻之間的差異也沒有記錄。",
+   "suggestion_zh": "type 改為 contextual，alternative_types 放 logical；基督宗教一方改引或加引 trent p07.c；考慮把伊斯蘭文本納入。"
+  },
+  {
+   "where": "conflicts[conf.family.spouses.divorce-christianity-hinduism].resolution_zh",
+   "severity": "major",
+   "problem_zh": "「基督教條目間對正當理由有共識方向（淫亂等重大理由）」沒有依據：屈梭多模限淫亂（clm.chrys-mt.h017.p07.a），特倫多說「重大理由」可分居但婚姻繫絆不解，西敏只說不可「不義」離棄，三者不是同一標準。所引瑪奴條目是停止同住，不等於解除婚姻（clm.manu.09.044-047.b），問題問的也是停止同居，卻沒有把分居與離婚分開。以「兩者對象為各自社群」支持 contextual，理由不足。",
+   "suggestion_zh": "刪去「共識」說法，分別寫出三者的標準；區分分居與離婚；type 可改 interpretive（取決於「厭惡」是否算正當理由）。"
+  },
+  {
+   "where": "clusters[clu.family.spouses.16] 與 [07] 中的 clm.quran.066.r02.c",
+   "severity": "major",
+   "problem_zh": "clm.quran.066.r02.c 只說努哈與魯特的妻子「背叛」兩位僕人，作為不信者的例子，沒有說是性方面的不忠；卻列在「妻子對丈夫守貞忠、不外遇」群。這是主張沒有的內容，且涉及宗教上敏感的誤讀。",
+   "suggestion_zh": "自分群 16 移除；放入「信仰、戒行」相關群或自成一群，註明原文的背叛未指明為外遇。"
+  },
+  {
+   "where": "多處 note_zh / conditions_zh / resolution_zh / 衝突說明",
+   "severity": "major",
+   "problem_zh": "讀者可見文字中夾有內部流水號，查不到所指：例如分群 02「249、263」「362」、分群 03「240–243」、分群 05「406、405」、分群 08「71、141、189」、分群 09「176、177」「385、394」、分群 10「471、473」、分群 11「154、384、468」、分群 12「226、164、168」、分群 14「337、341、381、303」，以及衝突 beating-islam-texts「263、249、272」、forgive-vs-punish「（69）」、wife-property-hindu「（165）」、unconditional-service「（141）」等。",
+   "suggestion_zh": "全部改成主張 id 或文字描述（經典名加內容摘要），全檔搜尋一次。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position_zh 沒有寫性義務（所引 clm.riyad.035.c）、多妻之間的公平，也沒有寫體罰的許可（只在 internal_variation 提到）。consequences_zh 的「天使詛咒」出自 clm.riyad.335.a，claims 未列。",
+   "suggestion_zh": "position_zh 補上三項，claims 加入 clm.riyad.335.a。"
+  },
+  {
+   "where": "comparison.positions[judaism]; comparison.differences[population]",
+   "severity": "minor",
+   "problem_zh": "猶太教立場未提另娶（clm.exodus.21.07-11.e 預設另娶；clm.genesis.31.43-55.c 立約不另娶）、休妻（clm.malachi.02.13-17.b）與不可強迫妻子；多妻差異的 claims 也沒有猶太教。「賢妻出於耶和華」是來源的說法，放在 consequences 不太合適。",
+   "suggestion_zh": "補上另娶、休妻（註明句法有爭議）、雙方情願；差異項加猶太教主張。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「不可任意離異」，代表主張中的 clm.sirach.25.16-26.f（不依指揮者割離）方向不同，只以「嚴厲言辭」帶過；神職「一位妻子的丈夫」未寫入立場文字。",
+   "suggestion_zh": "internal_variation 明寫《便西拉》有割離不順從妻子的建議（次經地位因教會而異）。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "沒有一項比較「對妻子施加體罰或懲處」的差異（伊斯蘭有條件容許；瑪奴、阿帕斯檀婆有刑罰與拘禁；歌羅西書、邁蒙尼德、創世記禁止苦待或強迫），這是最影響讀者的分歧之一，目前只見於衝突紀錄。scope 項只寫順從與懲戒偏向妻子，沒寫供給、不苦待等只加於丈夫的義務。",
+   "suggestion_zh": "新增 aspect=norm 的差異項；scope 項補上丈夫單方義務。"
+  },
+  {
+   "where": "comparison.summary_zh / comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "cannot_claim 缺：不能由 clm.pli.an7.63.g 推出南傳許可家暴；不能說某傳統整體容許或禁止毆妻；不能從本概念推論離婚、通姦、多妻的完整立場（相關主張多在 sexuality.marriage、sexuality.divorce、sexuality.adultery，例如 clm.matthew.19.03-09.b、clm.quran.004.r01.f 不在本比較內）。「不能說所有傳統都只要求妻子順服而不要求丈夫」語意不清。",
+   "suggestion_zh": "補上上述三項；末句改為「不能說各傳統只對妻子提出要求、不對丈夫提出要求」。"
+  },
+  {
+   "where": "clusters[clu.family.spouses.22]",
+   "severity": "minor",
+   "problem_zh": "群內混入與離棄、另娶、處置無關的主張：clm.manu.07.211-216.d、clm.vidura.37.014-019.d 是危急時自保優先於妻財；clm.riyad.002.p03.e 是社群處分期間的暫時分離。",
+   "suggestion_zh": "前兩條只留在分群 33；第三條另註或移至分群 21。"
+  },
+  {
+   "where": "conflicts[conf.family.spouses.forgive-vs-punish] / [monastic-leave-family]",
+   "severity": "minor",
+   "problem_zh": "兩組行動者與對象不同（丈夫寬恕對國王行刑；王陽明批評佛教出家對瑪奴的林居階段），瑪奴條目未提悔改，林居也可攜妻同往，實質接近 no_conflict，讀者容易以為兩傳統正面對立。",
+   "suggestion_zh": "改為 type=no_conflict，或在標題註明「看似相反」。"
+  },
+  {
+   "where": "conflicts[conf.family.spouses.talk-with-wife]",
+   "severity": "minor",
+   "problem_zh": "description_zh「女人（原文解為自己的妻子亦然）」與主張不符：clm.avot.1.05.c 說這話「就是就自己的妻子說的」，別人的妻子更是如此。",
+   "suggestion_zh": "改為「不要與女人多交談（原文說此語是就自己的妻子而言，他人之妻更是如此）」。"
+  },
+  {
+   "where": "comparison.differences[reasons] / positions[confucianism].reasons_zh",
+   "severity": "minor",
+   "problem_zh": "「陰陽」引 clm.jinsilu.12.012.a 為據，但該主張只說尊卑之序、倡隨之理為常理，沒有陰陽之說。",
+   "suggestion_zh": "改為「尊卑倡隨之常理」，或另引明言陰陽的主張。"
+  }
+ ]
+}

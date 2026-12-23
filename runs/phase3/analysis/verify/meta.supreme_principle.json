@@ -1,0 +1,97 @@
+{
+ "concept": "meta.supreme_principle",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。139 筆主張均已入群，各傳統立場摘述大致與主張相符。主要問題：耆那—錫克「最勝教法」衝突缺文本依據；「至善在心還是在事物」衝突只有一方有主張；「道」群的規範敘述不適用於荀子與感應篇成員，莊子 12.01.h 被用來支持道為最高；伊斯蘭唯一主張被放入與其內容不符的群；「超越旨意」一項的相同類型標示過強；漏列猶太教與基督宗教「一切作為為上帝」的相近。另有數項次要的分群、遺漏與限制說明問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.meta.supreme_principle.best-teaching]",
+   "severity": "major",
+   "problem_zh": "clm.sukhmani.24.7.c 只說一切教說的歸結是神名；它的 known_issues 明寫「原文沒有直接比較高下，也沒有評論其他教說的對錯，所以不標價值排序」。衝突紀錄卻把它當成「最勝」的排他宣稱，與 clm.uttaradhyayana.25.p01.c 對立，且自訂「唯是被讀為排除其他教法」的條件。兩邊主張也沒有共同的受眾或行為要求。這組衝突沒有文本依據。",
+   "suggestion_zh": "刪除，或改為 type=no_conflict，寫明錫克教主張未作高下比較。title、question 中的「各傳統自稱的總歸能否同時接受」也一併改掉。"
+  },
+  {
+   "where": "conflicts[conf.meta.supreme_principle.zhishan-locus]",
+   "severity": "major",
+   "problem_zh": "標題問「至善在心還是在事物」，但 b 方主張 clm.daxue.jing.b 與引文「程子曰：親，當作新」只涉及親／新的讀法，完全沒有主張向事物求至善（紀錄自己的 conditions_zh 也承認）。因此「至善所在」這一爭點只有 a 方有主張，另一方是整理者推定的。",
+   "suggestion_zh": "拆開處理：保留「親民／新民」的讀法分歧，雙方各引有主張支持的句子（需王陽明一方明確讀「親」的主張）；「至善在事物上」一方若本概念無主張，刪去該爭點或寫入 cannot_claim。"
+  },
+  {
+   "where": "clusters[clu.meta.supreme_principle.10]",
+   "severity": "major",
+   "problem_zh": "群的規範寫「依道（道德）而行，仁義禮樂等居其後」。荀子成員（22.16.a、22.17.a、22.11.b）並未說仁義禮樂居後（荀子主張禮是人道之極，見 19.08.a）；ganying.04.a 只說「是道則進，非道則退」，「道」未界定，也沒有說仁義禮樂次序。「居其後」只由部分道家主張支持。這一群是按同一個「道」字合併，群備註已承認內容不同。",
+   "suggestion_zh": "規範改為「以道為行事取捨的權衡」，「仁義禮樂居次」另立群或寫在成員備註；荀子之道另成群（或併入群 11），ganying 標 peripheral。"
+  },
+  {
+   "where": "comparison.positions[daojia] / clusters[clu.meta.supreme_principle.10] (clm.zhuangzi.12.01.h)",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.12.01.h 的結尾是「德兼屬於道，道兼屬於天」，道之上還有天；該主張的 known_issues 也說原文沒有「貴」「上」等比較字，所以不作價值排序。分析卻把它列為群 10 的 core，並引為道家「以道為行事根本與最可貴者」的代表。",
+   "suggestion_zh": "自代表主張移除；群內改標 peripheral，備註「此處道之上尚有天，未作高下排序」；道家的 internal_variation 可一併說明。"
+  },
+  {
+   "where": "clusters[clu.meta.supreme_principle.13] (clm.riyad.074.m)",
+   "severity": "major",
+   "problem_zh": "群的規範是「以某一德行為諸善的根本」，成員備註卻寫「未說它是其他德行之根」，自相矛盾。這是伊斯蘭教在本概念唯一的主張（萬事皆規定盡善 iḥsān），放在此群會讓讀者以為它主張 iḥsān 是諸德之本。",
+   "suggestion_zh": "依指南讓它自成一群（例如「一切事上都須盡善」），並說明無法歸入他群。"
+  },
+  {
+   "where": "comparison.agreements[超越人間的旨意]",
+   "severity": "major",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但所引四筆的內容不同：Q039 是順服啟示的旨意，傳道書 12 是遵守誡命，墨子 27.10 是以天意為量度言行刑政的法度，japji.16.c 是神所喜悅的才是善行（沒有命令，也沒有理由）。錫克教主張沒有任何理由，無法支持「理由不同」。",
+   "suggestion_zh": "改為 overlapping，逐一寫出：命令／誡命、衡量法度、善的界定三種形式。"
+  },
+  {
+   "where": "comparison.agreements",
+   "severity": "major",
+   "problem_zh": "漏掉本概念中最明確的跨傳統相近：猶太教（mt-deot.3.02.a、3.03.c：一切作為為認識、服事上帝）與基督宗教（1-corinthians.10.31-33.a：凡事為榮耀上帝；westminster-lc.Q001.a）。群 05 已把它們放在一起，比較紀錄卻未提。",
+   "suggestion_zh": "新增一筆 agreement（overlapping），並寫出差異：認識／服事、榮耀與喜樂；邁蒙尼德以身體保養為途徑。"
+  },
+  {
+   "where": "conflicts（遺漏） / comparison.positions[hinduism]",
+   "severity": "minor",
+   "problem_zh": "《摩奴法典》內有兩處各稱一事為最高法（paramo dharma）：clm.manu.01.106-119.b 說行為規範（ācāra）是最高法，clm.manu.02.237-240.a 說事奉父母師長是最高法、其他法行皆次要。這比現有 hindu-highest 中「法與三類目的」的對照更直接，卻沒有納入。",
+   "suggestion_zh": "在 hindu-highest 加入 manu.01.106-119.b 與 manu.02.237-240.a 的對照及證據；注意前者對象是再生者，屬可能的語境差異。"
+  },
+  {
+   "where": "clusters[clu.meta.supreme_principle.12]",
+   "severity": "minor",
+   "problem_zh": "群的規範「依法而行，任何情況不棄；法高於出身」把毗度羅的正法、摩奴的行為規範、上座部 dhamma（含王的職責、王權起源）、耆那迦葉之法合在一起，主要依據是同一類詞。「任何情況不棄」只來自 vidura.40，「高於出身」只來自 DN27。群備註只寫同源而義不同。",
+   "suggestion_zh": "依內容拆分（不可捨法；法高於出身；依法治理），或把 norm 改寫並註明各成員只支持其中一部分。uttaradhyayana 一筆宜自成一群。"
+  },
+  {
+   "where": "clusters[clu.meta.supreme_principle.11] (clm.xunzi.17.16.c, clm.xiaojing.12.e)",
+   "severity": "minor",
+   "problem_zh": "xunzi.17.16.c 的 known_issues 寫明「貫」原文未直接說是禮（以為是禮的是楊倞注），卻列為「以禮與聖王之制為最高準則」的 core。",
+   "suggestion_zh": "改為 variant 並加註。"
+  },
+  {
+   "where": "clusters[clu.meta.supreme_principle.03] (clm.analects.01.08.e)",
+   "severity": "minor",
+   "problem_zh": "忠信為主不含推己及人，群標籤是「推己及人、忠恕忠信」，把兩種規範並在一起；另外 vidura 與 Westminster Q122.b 並不含「盡己、守信」，norm_zh 的並列要求不是各成員都有。Q122.b 在原文只是對人六誡的總綱，不是全部律法的總綱。",
+   "suggestion_zh": "01.08.e 移出另立「忠信為主」群，norm 改為只寫推己待人；為 Q122.b 加註「僅對人義務部分」。"
+  },
+  {
+   "where": "comparison.differences",
+   "severity": "minor",
+   "problem_zh": "推己及人一項未寫出形式差異：vidura.39 是否定式（不施於人），Westminster Q122.b 是肯定式且只總括對人義務；群 03 的成員備註有寫，比較紀錄沒有。",
+   "suggestion_zh": "新增 form／scope 差異一筆。"
+  },
+  {
+   "where": "comparison.agreements[止惡行善]",
+   "severity": "minor",
+   "problem_zh": "陳述只說「止惡行善」，省略上座部 dhp.183 所含的「淨心」，使兩者看起來完全相同。",
+   "suggestion_zh": "改為「都含不作惡、行善；上座部另加淨心」。"
+  },
+  {
+   "where": "comparison.positions[confucianism]",
+   "severity": "minor",
+   "problem_zh": "列舉總綱表述時漏掉本概念已收的孝為本教（liji.24.036.p02.j）與忠信為主（analects.01.08.e）；許多代表性表述出自朱注、近思錄、傳習錄等宋明層次，position 與 internal_variation 未清楚區分先秦原文與注釋。",
+   "suggestion_zh": "補上孝、忠信，並註明層次。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項語料限制：錫克教 5 筆中 4 筆（japji.16–19）是同一句疊句；道教 3 筆只出自兩部善書（感應篇、陰騭文），不能代表整個道教；儒家有大量宋明注釋層主張，不能當作先秦原文立場。",
+   "suggestion_zh": "補入這三項。"
+  }
+ ]
+}

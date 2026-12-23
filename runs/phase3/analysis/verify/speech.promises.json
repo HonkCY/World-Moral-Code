@@ -1,0 +1,79 @@
+{
+ "concept": "speech.promises",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "分群涵蓋全部 195 筆，多數立場摘述與主張相符。主要問題：情境改變衝突的阿奎那引文方向相反；猶太教「不受妥拉禁止」的誓言限定、民數記廢願與律藏不犯條款等例外漏列；伊斯蘭教贖誓解誓材料（標在 speech.oaths）未提示；儒家內部衝突的一方沒有主張支持；《品性律》書名寫錯。",
+ "issues": [
+  {
+   "where": "conflicts[conf.speech.promises.changed-circumstances].evidence",
+   "severity": "major",
+   "problem_zh": "a 方要說的是「情境改變可免守約」，所附阿奎那引文卻是「but if he does not keep his promise, he seems to act without faith in changing his mind」，方向正好相反，讀者無法從證據看出衝突所在。",
+   "suggestion_zh": "改引 clm.aquinas-st.2-2.q110.a03.i 的例外證據「Secondly, if circumstances have changed with regard to persons and the business in hand.」或條件證據「for a man to be bound to keep a promise, it is necessary for everything to remain unchanged:」。"
+  },
+  {
+   "where": "comparison.positions[judaism] | agreements[不法或不義的所許之事不應照做] | conflicts[conf.speech.promises.unlawful-vow] | clusters[clu.speech.promises.12]",
+   "severity": "major",
+   "problem_zh": "漏掉猶太教自己的限度：clm.sefer-hamitzvot.neg061.a 明言須履行的行為誓言限於「能做或不做、且不受妥拉禁止的事」。現在「不法之事不應照做」只列基督教與印度教，衝突條目又把猶太教（詩15、士11）放在相反一方，position 也只說必須履行、不可拖延。",
+   "suggestion_zh": "在 judaism position 的 scope／internal_variation 寫出此限定；agreement 加入 judaism；clm.sefer-hamitzvot.neg061.a 同時列入 clu.12；unlawful-vow 的說明指出猶太教材料內部也有此限定。"
+  },
+  {
+   "where": "comparison.differences[exceptions] | positions[theravada]",
+   "severity": "major",
+   "problem_zh": "例外只列不法、不合義、情境改變、對方毀約四類，漏掉語料中明載的兩類：(1) 民數記 30 章父親或丈夫在聽見當日可廢除女子誓願（clm.numbers.30.01-09.b/.c、30.10-16.a 的 exceptions）；(2) 律藏的不犯條款：有障難、求不到條件、患病、急難、心狂等（clm.pli.vin.bi.pc45.rule.a、pc77.origin.a、pc78.origin.a、clm.pli-att.kkh.bi.pc77-78.a），以及安居因七日事外出於承諾不犯（clm.pli.vin.kd03.14.p01.b）。上座部是例外寫得最詳的傳統之一，position 卻只提「以放棄責任、無障難為犯緣」一句；民數記在 position 中只說「受沉默條件限定」，沒有說可被廢除。",
+   "suggestion_zh": "differences[exceptions] 加入「第三人權限廢除」與「無能為力（病、障難、急難）」兩類並引上述 id；theravada、judaism position 明寫這些例外。另可提喇合誓約的解除條件（clm.joshua.02.15-24.a）。"
+  },
+  {
+   "where": "comparison.positions[islam] | comparison.cannot_claim",
+   "severity": "major",
+   "problem_zh": "伊斯蘭教只寫履約與對毀約者的處置。語料在 speech.oaths 概念下收有「發誓後見更善者應改行並贖誓」（clm.riyad.316.a、clm.riyad.081.d、clm.riyad.006.h）與「真主已定解誓之法」（clm.quran.066.r01.b），直接關係到本題「答應了的事一定要做到嗎」。現在的寫法容易讓讀者以為伊斯蘭材料中誓言一律不可解。同樣，基督教材料另有「一概不可起誓」（clm.matthew.05.33-37.a、clm.james.05.07-12.c），本比較未提示。",
+   "suggestion_zh": "在 islam 的 internal_variation_zh 或 cannot_claim 註明：這些主張標在 speech.oaths，本概念比較未納入，不能據本頁說誓言一律不可解除；並為基督教加一句起誓本身另有禁令（見誓言概念）。"
+  },
+  {
+   "where": "conflicts[conf.speech.promises.yi-over-xin]",
+   "severity": "major",
+   "problem_zh": "a 方兩筆並沒有主張「言必信」或無條件守信：《禮記》32.048 講的是不輕諾（寧拒不失信），《論語》12.12 講的是不把承諾拖過夜。兩者與《孟子》「惟義所在」並不對立。儒家所收主張（1.13、13.20、15.36、4B.11）都把「必信」置於義之下，因此這組內部衝突大致是構造出來的；conditions_zh 說「照原話做」的一方在語料中沒有對應主張。",
+   "suggestion_zh": "改為 no_conflict（說明不輕諾、不拖延與依義判斷處理的是不同環節），或改為 interpretive 並明說 a 方僅在把「無宿諾」「諾責」讀作無條件履行時才構成，狀態標 contested。"
+  },
+  {
+   "where": "conflicts[conf.speech.promises.mt-deot-variant].title_zh",
+   "severity": "major",
+   "problem_zh": "標題寫《知識論》5:13。該書是《密西拿妥拉・品性律》（Hilchot De'ot，見 works/mt-deot），「知識論」是錯誤書名（也會被讀成哲學的認識論）。",
+   "suggestion_zh": "改為「《密西拿妥拉・品性律》5:13 的異讀」。同時把 position[judaism] 的「《邁蒙尼德》5:13」（人名當書名）改成同一書名。"
+  },
+  {
+   "where": "conflicts[conf.speech.promises.mt-deot-variant].type",
+   "severity": "minor",
+   "problem_zh": "translation_granularity 指譯文或切分造成的假衝突；這裡是原文版本的校勘異讀（括號中的 אֵינוֹ），兩筆的 known_issues 也說兩讀方向相反。另外兩筆證據引文完全相同，讀者看不出差別。",
+   "suggestion_zh": "主類型改 interpretive（alternative 可留 intra_tradition 或 no_conflict），並在 description 指明 a 方是略去括號字的讀法、b 方是讀入的讀法。"
+  },
+  {
+   "where": "conflicts[conf.speech.promises.joshua-oath-vs-herem]",
+   "severity": "minor",
+   "problem_zh": "條目自己承認兩筆對象不同、衝突前提不在本概念主張中，卻仍以 intra_tradition 列為衝突。",
+   "suggestion_zh": "改 type 為 no_conflict，保留現有說明。"
+  },
+  {
+   "where": "conflicts[conf.speech.promises.unlawful-vow].claims",
+   "severity": "minor",
+   "problem_zh": "阿奎那明文以「承諾明顯不合法的事，改變心意是做得好」為例外（clm.aquinas-st.2-2.q110.a03.i），本衝突沒有引用；詩15篇一方是「自己受損」而非「所做不法」，作為 b 方的力度很弱。",
+   "suggestion_zh": "a 方加入阿奎那；考慮把詩15篇移出，只留士師記作為敘事上的張力，或改列 no_conflict／contested。"
+  },
+  {
+   "where": "comparison.agreements[政治上的約定與許諾] | conflicts[conf.speech.promises.reasons-faith-vs-strength]",
+   "severity": "minor",
+   "problem_zh": "把古蘭經的締約守約、荀子的政令盟約、韓非子的賞罰必信說成「要求相近／same_norm」。韓非子兩筆只講君主賞罰可信，不是對他方履行約定，規範內容不同；理由差異的條目不能以此建立同一要求。",
+   "suggestion_zh": "agreement 的 kind 改 overlapping 並註明對象不同；justification_only 條目改以荀子 11.03（盟約）對古蘭經締約經文，韓非子移出或另註僅就賞罰而言。"
+  },
+  {
+   "where": "clusters[clu.speech.promises.11]",
+   "severity": "minor",
+   "problem_zh": "clm.daodejing.79.d（君主只察契信、不以他事責人）講的是君主如何依契對待他人，不是「掌權者已許的賞罰政令要兌現」，歸入本群只部分相符。",
+   "suggestion_zh": "改標 peripheral，並加 note_zh 說明其重點是依契而不苛責。"
+  },
+  {
+   "where": "comparison.agreements[說出口的承諾應當兌現]",
+   "severity": "minor",
+   "problem_zh": "這條最基本的同意未列猶太教、東亞大乘，二者在 positions 中都有要求兌現的主張（如 clm.numbers.30.01-09.a、clm.sifen-bhiksuni.np26.a）；kind 標 same_norm_different_reasons，但道教、大乘的 position 並無實質理由可比。",
+   "suggestion_zh": "補入 judaism、east-asian-mahayana 及代表主張；kind 改 overlapping，或只對有明載理由者談理由差異。"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "concept": "death.mourning",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體措辭中性，多數立場與主張相符，cannot_claim 的方向正確。主要問題有：兩個分群收入方向相反或主旨不合的《莊子》主張（clu.32、clu.33）；女子守喪衝突用了以「孝子」為主語的主張並標為 logical；「哀情應有限度」的同意項抹平了上座部勸止哭泣的差別；基督宗教立場幾乎全依次經旁經卻未說明；道家批評墨家「死不服」的分歧漏記。另有若干衝突類型、化解說法與措辭的次要問題。本次查核以非儒家主張與衝突所引主張為主；儒家 700 多筆分群成員未逐筆核對。",
+ "issues": [
+  {
+   "where": "clusters[clu.death.mourning.33]",
+   "severity": "major",
+   "problem_zh": "此群是「反對厚葬久喪」，卻收入 clm.zhuangzi.33.05.p01.b。該主張是《莊子・天下》批評墨家「死不服」、薄葬的做法過苦，恐非聖人之道，方向與本群相反（stance 的 condemn 對象是墨家的反久喪薄葬）。",
+   "suggestion_zh": "移出本群，另立「批評過度減省喪禮」一群，或併入肯定喪服的群並註明只是批評墨家；同時考慮新增道家—墨家的衝突紀錄。"
+  },
+  {
+   "where": "clusters[clu.death.mourning.32]",
+   "severity": "major",
+   "problem_zh": "此群是肯定喪禮節文能調節哀情，卻收入 clm.zhuangzi.13.04.p01.b。該主張把哭泣、衰絰、隆殺之服列為「哀之末」、不可居先，是貶低儀節的先後次序，不是肯定節文調情。",
+   "suggestion_zh": "移到「哀情重於儀節」（clu.02）或另立群，標為 peripheral 並註明差別。"
+  },
+  {
+   "where": "conflicts[conf.death.mourning.three-nights-three-years]",
+   "severity": "major",
+   "problem_zh": "問的是女子為父母守喪多久，儒家一方卻用 clm.liji.35.006.a（主語是「孝子」）。對象不同卻標為 logical。真正談婦人的是 clm.liji.22.055.e（喪父母，既練而歸；不居廬、不寢苫）；conditions_zh 自己也承認主語是孝子。",
+   "suggestion_zh": "儒家側改用 clm.liji.22.055.e（含證據引文），移除 35.006.a。說明「練而歸」是歸返時間，是否等同整段服喪期及 iḥdād 的內容需另行判斷；類型宜為 contextual 或 interpretive，狀態維持 contested。"
+  },
+  {
+   "where": "comparison.agreements[0]（哀情應有限度）",
+   "severity": "major",
+   "problem_zh": "把上座部併入「哀情應有限度，不宜毀傷自己或無止境」。所引 clm.pli.thag10.3.d 說的是為死者哭泣無益、應知其無用，不是容許哀情而設上限；這與儒家要求盡哀再節制、便西拉要求哀哭一兩日的差別被抹平，也與 differences 中「常悲／迅速驅散」及 grieve-or-stop 衝突不一致。所引 clm.riyad.302.b 講的是表哀方式，不是哀情期限。",
+   "suggestion_zh": "上座部移出，或改為 overlapping 並寫明：上座部是勸止憂泣，不是在肯定哀情的前提下設限。伊斯蘭改引能支持「限度」的主張（如 riyad.354.a，並註明限婦女）。"
+  },
+  {
+   "where": "comparison.positions[christianity] / cannot_claim",
+   "severity": "major",
+   "problem_zh": "基督宗教的 8 筆主張中，7 筆出自便西拉智訓、以斯拉上下卷等次經或旁經，各教派正典地位不同；只有 1 筆出自帖撒羅尼迦前書。position_zh、scope 與 cannot_claim 都沒有說明，讀者會以為這是各基督宗教共同的經典立場。",
+   "suggestion_zh": "在 position_zh 或 internal_variation_zh 註明典籍來源與正典差異，cannot_claim 加「不能把便西拉、以斯拉書的說法視為所有基督宗教傳統的正典教導；所收語料缺福音書等相關段落」。"
+  },
+  {
+   "where": "conflicts（缺漏：道家—墨家）",
+   "severity": "major",
+   "problem_zh": "clm.zhuangzi.33.05.p01.b 明文批評墨子「死不服」、薄葬過苦而非聖人之道，是語料中直接點名的分歧，比較與衝突清單都沒有記。",
+   "suggestion_zh": "新增衝突（墨家 clm.mozi.25.08.b 或 21.06.b 對 clm.zhuangzi.33.05.p01.b），並註明《天下》是評論墨家整套節用薄葬之道；comparison.positions[daojia] 的 position_zh 也應寫入這一點。"
+  },
+  {
+   "where": "conflicts（缺漏：道家內部）",
+   "severity": "minor",
+   "problem_zh": "positions[daojia] 寫〈漁父〉「處喪以哀為主」與〈大宗師〉、〈至樂〉不以死為哀的態度「並存」，但沒有 intra_tradition 紀錄。",
+   "suggestion_zh": "新增 intra_tradition（clm.zhuangzi.31.04.e 對 clm.zhuangzi.18.02.a 或 06.08.a），標 contested，並註明篇章與敘事體的差別。"
+  },
+  {
+   "where": "conflicts（缺漏：哀號與守喪期限）",
+   "severity": "minor",
+   "problem_zh": "clm.sirach.38.16-23.a 明說為死者流淚哀號、哀悼一兩天，與伊斯蘭、錫克教禁號哭，以及與儒家三年之喪的對立都沒有紀錄或說明。",
+   "suggestion_zh": "補記或在現有衝突中加列；注意便西拉的對象與次經地位。"
+  },
+  {
+   "where": "conflicts[conf.death.mourning.three-year-mohism].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "「兩方文本互相點名反駁」不成立於所引主張：墨家文本點名儒者與公孟子，但本紀錄中的《論語》《孟子》主張是回應宰我與齊宣王的短喪之議，沒有提到墨家。",
+   "suggestion_zh": "改為「墨家文本點名批評儒者的三年喪；所引儒家主張則是反駁短喪之議，未點名墨家」。"
+  },
+  {
+   "where": "conflicts[conf.death.mourning.son-divorced-mother]",
+   "severity": "minor",
+   "problem_zh": "(1) resolution 說可用「為父後者不服出母」部分化解，但鄭注明說「父卒，為父後者不服」，故事中子思（父）在世，此例外不適用。(2)「注家有爭議」在所引主張中沒有依據，只有鄭玄一家非之。(3) b 側證據引的是經文「子上之母死而不喪」，與 a 側相同，不能支持 b（鄭注）的主張。",
+   "suggestion_zh": "b 側改引「禮，爲出母期」；刪去或改寫化解說法與「注家有爭議」。"
+  },
+  {
+   "where": "conflicts[conf.death.mourning.fasting-exemption]",
+   "severity": "minor",
+   "problem_zh": "這是通則與老病例外（同屬儒家，且《禮記》自己寫明），resolution 也說已由例外條款化解，列為 contextual 衝突會讓人以為有分歧。",
+   "suggestion_zh": "改為 no_conflict。"
+  },
+  {
+   "where": "conflicts[conf.death.mourning.zhuangzi-ritual-grief]",
+   "severity": "minor",
+   "problem_zh": "類型為 logical，但 resolution 自己指出《莊子》是敘事、只表明莊子本人態度，沒有對他人下禁令；對象與強度不同。",
+   "suggestion_zh": "改為 interpretive（alternative_types 保留 logical）。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "「悲傷應持續表達（儒家常悲）」只依《弟子規》一筆。儒家同群另有節哀順變、毀不滅性、除服有期、哭踊盡哀而止等主張，不能概括為儒家要求持續常悲。",
+   "suggestion_zh": "改寫為「《弟子規》要求三年喪中常悲咽」，並提示儒家內部另有節限之說。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "「期限從三年、一兩天到三夜、十日不等」把性質不同的期間並列：儒家服喪期、便西拉的哀哭日數、聖訓婦女 iḥdād 上限、印度教不淨期。",
+   "suggestion_zh": "逐項註明各是什麼期間，並在 cannot_claim 加「不能把印度教不淨期的日數當作哀傷或服喪期限比較」。"
+  },
+  {
+   "where": "comparison.positions[islam]",
+   "severity": "minor",
+   "problem_zh": "position_zh 寫「丈夫除外」，沒有寫丈夫之喪另有四個月十日的期限（clm.riyad.354.a 的例外），容易讀成為丈夫守喪不設限。",
+   "suggestion_zh": "改為「不逾三夜；為丈夫則四個月十日」。"
+  },
+  {
+   "where": "comparison.positions[judaism].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "只寫「違祭司禁令者有刑責」；clm.sefer-hamitzvot.neg045.a 的為死者割傷身體刑責並不限祭司。",
+   "suggestion_zh": "改為「《誡命書》對割傷身體及部分祭司禁令載有刑責」。"
+  },
+  {
+   "where": "comparison.positions[daojia].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "「違逆則受遁天之刑」未說明違逆什麼。clm.zhuangzi.03.04.b 所指是弔喪時過度的哭泣依戀（遁天倍情），且出自秦失之口，經文指涉另有異讀。",
+   "suggestion_zh": "改為「秦失稱過度哀戀為遁天倍情，古稱遁天之刑」。"
+  },
+  {
+   "where": "clusters[clu.death.mourning.38]",
+   "severity": "minor",
+   "problem_zh": "正向群「為公共災禍舉哀」收入方向不同的 clm.jeremiah.16.05-13.a（禁止先知進喪家、致哀）與主旨不同的 clm.jeremiah.22.06-10.b（不要為死者哭、要為離去者哭）。",
+   "suggestion_zh": "16.05 只留在神職限制群（clu.09）；22.06 移出或註明差別。"
+  },
+  {
+   "where": "clusters[clu.death.mourning.06]",
+   "severity": "minor",
+   "problem_zh": "「禁止嚎哭哀號」群收入 clm.riyad.295.b（三日緩期後勿再哭，是時限而非哭法）、clm.srm.19.s（斥富里守喪儀式，不是禁嚎哭），以及《禮記》野哭、呼「滅」等只限特定場合或呼法的條目，規範內容不同。",
+   "suggestion_zh": "295.b 與 19.s 移到期限或儀式類群；《禮記》諸條標為 peripheral 並寫明只限場合或呼法。"
+  }
+ ]
+}

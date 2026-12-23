@@ -1,0 +1,121 @@
+{
+ "concept": "sexuality.marriage",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "428 筆主張都已歸群，整體措辭大致中性，agreements 沒有使用 complementary。主要問題：有幾個群混入無關或方向相反的規範（收繼婚、復婚限制、一夫一妻）；數組衝突標為 logical 但實為許可對禁止、對象或制度不同（復娶前妻、表親、同姓與族內婚、成家義務）；漏掉特倫多最低婚齡與法論童婚的衝突；錫克立場漏掉宗教界線，猶太教立場漏掉侵害後強制婚姻的規範。",
+ "issues": [
+  {
+   "where": "clusters[clu.sexuality.marriage.09]",
+   "severity": "major",
+   "problem_zh": "clm.sefer-hamitzvot.neg161.a 的內容是「大祭司不得娶寡婦」，與收繼婚無關，卻以 core 列入收繼婚群；它在 clu.17 已另有歸類。",
+   "suggestion_zh": "自 clu.09 移除，保留在 clu.17。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marriage.10]",
+   "severity": "major",
+   "problem_zh": "clm.quran.002.r29.d 說第三次休妻後，女方須先嫁他人並離異，之後才可復合；申命記 24 與誡命書 neg356 則是改嫁後不得復娶。兩者在改嫁後能否復婚上方向相反（本分析的 return-to-former-wife 衝突也這樣寫），卻放在同一個 negative 群。",
+   "suggestion_zh": "群改為只含申命記與 neg356；古蘭經 r29.d 另成一群（改嫁並離異後方可復合），或至少改為 mixed 群並在 note_zh 寫明兩者相反。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marriage.18]",
+   "severity": "major",
+   "problem_zh": "標為「一夫一妻、不另娶」的群混入不同規範：quran.004.r04.b 只禁同娶兩姊妹（同一傳統容許多妻）；manu.05.158-169.d 說的是貞善妻子不另有丈夫（女性再嫁，同一文本容許男子多妻）；mencius.6B.07.g 是不以妾為妻（以有妾為前提）。讀者會以為伊斯蘭、摩奴、孟子所收文本支持一夫一妻。",
+   "suggestion_zh": "移出 quran.004.r04.b、manu.05.158-169.d；mencius.6B.07.g 移到妻妾名分相關群，群標籤只保留限一位配偶的要求。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.marriage.marry-duty-vs-celibacy]",
+   "severity": "major",
+   "problem_zh": "description 稱「錫克行為規範要求在家主生活中修行」，但 srm.18.as 的對象是婚禮上的新婚夫妻，內容是夫妻在家主生活中應如何修行，不是要求每個成年人結婚。thig16.1 是出家情境，mencius.5A.02.b 是解釋舜不告而娶。conditions_zh 自己限定「沒有特殊身分或召命」，但所引各條的對象並不相同，type=logical 的依據不足。",
+   "suggestion_zh": "移除 srm.18.as（或改述為「對已婚者的要求」並不列為衝突一方）；logical 僅保留墨子的法定婚齡對「無普遍成婚義務」（trent p04.c），其餘改標 contextual。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.marriage.return-to-former-wife]",
+   "severity": "major",
+   "problem_zh": "古蘭經 r29.d 是「可以復合」（許可），不是要求。for_person_zh 寫「無法同時遵行：一方禁止的正是另一方容許的」不成立：不復娶即可同時遵守兩邊。依指南，logical 須一方要求另一方所禁止者。另外兩者前提不同（古蘭經限第三次休妻之後）。",
+   "suggestion_zh": "改為 contextual 或 interpretive，for_person_zh 改為「兩邊對是否容許看法相反；不復娶不違反任何一邊的要求」。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.marriage.cousin]",
+   "severity": "major",
+   "problem_zh": "古蘭經是許可（禁列以外可娶），不娶即可兩全；唯一的「要求」是創世記 28 以撒對雅各的敘事中父命，以它和摩奴的禁令構成 logical，與本分析 cannot_claim「敘事中的做法不能當普遍規範」不合。",
+   "suggestion_zh": "改為 contextual 或 interpretive，並註明猶太教一方僅為敘事；或移除創世記條目，改記為許可與禁止的差異。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.marriage.surname-vs-kin]",
+   "severity": "major",
+   "problem_zh": "多俾亞傳與民數記的支派內婚，和《禮記》同姓不婚、摩奴異 gotra，屬於不同親屬制度與不同對象（民數記只限承產女兒）；摩奴本身也同時要求同種姓（內婚）與異氏族（外婚）。同一人在相同條件下並未被兩邊分別要求與禁止，標為 logical 不當。",
+   "suggestion_zh": "改為 contextual（alternative: interpretive），或改列為 differences 中的範圍差異。"
+  },
+  {
+   "where": "conflicts（缺漏）| conf.sexuality.marriage.child-marriage",
+   "severity": "major",
+   "problem_zh": "漏掉最直接的一組年齡衝突：clm.trent-cat.2.matrimony.p02.b 規定女未滿 12、男未滿 14 的婚姻無效；clm.manu.09.084-096.i 容許 24 歲男子娶 8 歲女子，clm.gautama.18.23-32.a 所引異說要求在女子開始穿衣前嫁出。現有衝突只記法論對錫克。",
+   "suggestion_zh": "把 trent p02.b（及基督宗教）加入 child-marriage；另可考慮記墨子（男二十前須成家）與《禮記》三十而有室（liji.12.046.k）的婚齡差異。"
+  },
+  {
+   "where": "comparison.positions[sikhism]",
+   "severity": "major",
+   "problem_zh": "立場只寫「不論種姓」，沒有寫錫克規範明確的宗教界線：女兒只應嫁錫克教徒（srm.18.b），他教信徒不得行阿南德婚禮（srm.18.al），另有禁止與特定群體締婚（srm.24.p02.s）。讀者容易以為擇偶沒有限制。",
+   "suggestion_zh": "position_zh 與 scope_zh 補上「不論種姓，但限錫克教徒之間」，claims 加入 srm.18.b、srm.18.al。"
+  },
+  {
+   "where": "comparison.positions[judaism] | comparison.differences",
+   "severity": "major",
+   "problem_zh": "誘姦或強暴後須娶且不得休（deuteronomy.22.22-30.e、exodus.22.14-17.b、sefer-hamitzvot pos218、pos219 等，clu.05 共 8 筆）是猶太教語料中分量大的婚姻規範，立場、異同與衝突都未提；離婚後可另嫁（deuteronomy.24.01-05.d）也未寫。",
+   "suggestion_zh": "在猶太教立場補上這兩類規範，並在 differences 記「特定侵害後的強制婚姻」，對照阿奎那的補償與父母同意條件。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "minor",
+   "problem_zh": "立場偏重天主教要理與新約，未提西敏大要理的規範（無獨身恩賜者應結婚、不可禁止或不當延遲婚姻：Q138.f、Q139.l、Q139.p），internal_variation 也未寫改革宗與天主教對獨身高下的差別；stances 缺 require。",
+   "suggestion_zh": "補一句西敏的立場與傳統內差異，stances 加 require。"
+  },
+  {
+   "where": "comparison.positions[theravada]",
+   "severity": "minor",
+   "problem_zh": "consequences_zh 的「不嫉妒」在所列 claims 中看不出依據；相關的 pli.snp1.6.j 說的是老夫娶少女因嫉妒失眠，而且未列入。",
+   "suggestion_zh": "改寫後果欄，或列入 snp1.6.j 並照實描述。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marriage.06]",
+   "severity": "minor",
+   "problem_zh": "tobit.04.13-21.b（族內婚）與 tobit.08.01-08.b（夫妻相伴）都和喪偶或離異者再婚無關。",
+   "suggestion_zh": "自 clu.06 移除。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marriage.12] | clusters[clu.sexuality.marriage.17] | clusters[clu.sexuality.marriage.19]",
+   "severity": "minor",
+   "problem_zh": "analects.05.01.e（曾入獄者仍可妻）不屬「禁列以外或親屬可娶」；sefer-hamitzvot.pos088.a 是祭司吃素祭餘物，不是婚配限制；manu.03.022-035.f 是嫁女儀節，不是多妻許可。",
+   "suggestion_zh": "analects.05.01.e 併入 clu.22；pos088.a 回報為概念標記問題並註明；manu.03.022-035.f 移到婚式或儀式群。"
+  },
+  {
+   "where": "clusters[clu.sexuality.marriage.01]",
+   "severity": "minor",
+   "problem_zh": "mt-deot.5.11.a 主張先有生計與住所再娶妻，是關於順序與延後的規定，放在「不可不當延遲婚姻」群而無說明。",
+   "suggestion_zh": "加 note_zh 說明其重點是成婚前提，或移到時機群（clu.30）。"
+  },
+  {
+   "where": "comparison.agreements[嫁娶不應以價金] | comparison.differences",
+   "severity": "minor",
+   "problem_zh": "differences 沒有記與此相反的要求：古蘭經婚資（004.r01.g）、出埃及記聘金、《禮記》納幣、仙人式贈牛（clu.25）。只看 agreements 會以為婚姻財物普遍受反對。《朱子家訓》也只反對「重」聘與計較嫁妝。",
+   "suggestion_zh": "differences 加一項「是否應給付婚資或聘禮」，agreement 改寫為「不應把婚姻當買賣或索取厚重財物」。"
+  },
+  {
+   "where": "conflicts[conf.sexuality.marriage.bride-gift]",
+   "severity": "minor",
+   "problem_zh": "srm.24.p02.v 禁止收取「或支付」價金，比摩奴只禁父親收取更寬，未列入；它與出埃及記要求付聘金給女方的關係也未討論。",
+   "suggestion_zh": "加入 srm.24.p02.v，說明聘金是否算價金取決於讀法。"
+  },
+  {
+   "where": "comparison.agreements[不可奪取或破壞他人的婚姻]",
+   "severity": "minor",
+   "problem_zh": "伊斯蘭所收的 quran.004.r04.c 與 riyad.355.e 也屬同類，systems 未列 islam。",
+   "suggestion_zh": "加入 islam，並註明 riyad.355.e 是不得搶他人求婚。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：基督宗教材料以天主教要理分量大，不能代表各宗派；錫克僅行為規範一份文件；上座部所收多為敘事、注釋與出家戒，不能據此說佛教對在家婚姻沒有規範或要求婚配；漢傳大乘僅兩筆。",
+   "suggestion_zh": "補上這幾條。"
+  }
+ ]
+}

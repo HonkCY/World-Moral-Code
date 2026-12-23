@@ -1,0 +1,79 @@
+{
+ "concept": "courage.martyrdom",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "183 筆主張全部已入群，整體敘述大致與主張相符。主要問題四項：印度教立場漏掉被排除者與贖罪法的限定；第一項共同點把要求、讚揚、持戒混為一談；漏了《古蘭經》16:106 的受迫例外及其與邁蒙尼德的對比；自盡衝突漏了《梵網經》燒身捨身的主張，化解說明因此不準確。其餘為分群歸屬、cannot_claim 缺項與措辭的小問題。",
+ "issues": [
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "立場寫「讚揚為婆羅門、牛、婦孺捨命」，對象列「剎帝利、國王、教師、一般人」，漏掉關鍵限定。clm.manu.10.057-063.c 只對被排除者（bāhya）說，稱這種捨身是他們得成就的原因；clm.manu.11.075-089.e 是給負殺婆羅門之罪者的贖罪法。後果欄把「免除殺婆羅門之罪」寫得像捨命的一般後果。",
+   "suggestion_zh": "scope_zh 加入「被排除者（bāhya）」「負殺婆羅門之罪者」，刪去無依據的「一般人」或限定於 clm.vidura.40.008-012.c 的守正法；consequences_zh 分別註明各後果適用何人；internal_variation_zh 與 clu.06 的 note 同步說明。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "major",
+   "problem_zh": "「受脅迫時寧死不放棄所守的信仰或戒律」掩蓋了實質差異。(1) 伊斯蘭所用 clm.riyad.003.p02.e 是讚揚性敘事（該主張註明故事未明說要人效法）；語料另有 clm.quran.016.r14.c，引文明載「被迫而心安於信仰者」除外（إلا من أكره وقلبه مطمئن بالإيمان）。(2) 上座部 clm.pli.vin.kd19.01.p02.b 是持戒不違犯，危險不限於脅迫。(3) 錫克 clm.srm.04.t 是憶念讚揚，不是要求。邁蒙尼德則是限定情境下的義務。kind 只寫理由不同，實際連強度與是否有受迫豁免都不同。",
+   "suggestion_zh": "改為「受迫時堅持不屈的行為受肯定」，kind 改 overlapping；statement 寫明強度差異（要求／讚揚／憶念），並指出《古蘭經》16:106 的受迫例外。伊斯蘭若保留，須同列 clm.quran.016.r14.c。"
+  },
+  {
+   "where": "conflicts（缺漏）",
+   "severity": "major",
+   "problem_zh": "漏掉受迫時可否口頭屈從的對比：clm.sefer-hamitzvot.pos009.a 要求公開脅迫下寧死，不讓脅迫者以為自己否認神，即使心中仍信；clm.quran.016.r14.c 的經文則把「被迫而心仍安於信仰」者排除在譴責之外。同一比較中伊斯蘭立場、internal_variation、cannot_claim 都沒有提到這個例外。該主張的概念標記在 community.apostasy，不在本概念，但與本題直接相關。",
+   "suggestion_zh": "新增一筆衝突（建議 contextual 或 interpretive：豁免不等於禁止殉道；另可記與 clm.riyad.003.p02.e 的傳統內張力），或至少在伊斯蘭 position 的 internal_variation_zh 與 cannot_claim 寫明，並註明引自本概念外主張。"
+  },
+  {
+   "where": "conflicts[conf.courage.martyrdom.self-offering-vs-suicide-ban]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 稱「所收經文未限定捨命的方式」，只看 clm.youposai.07.o。語料另有 clm.fanwang.minor16.b（標 life.suicide），要求燒身、燒臂、燒指供養並以身肉餵飢餓虎狼，是明確由自己施行的捨身，才是與 clm.aquinas-st.2-2.q064.a05.a 張力最直接的主張。同傳統的 clm.sifen-bhiksu.pj03.a 禁止讚歎死亡、勸人死，也未處理。",
+   "suggestion_zh": "加入 clm.fanwang.minor16.b 為 b 方證據，改寫 resolution_zh；另考慮記一筆大乘傳統內（菩薩戒捨身與比丘律禁歎死）的 intra_tradition／contextual。"
+  },
+  {
+   "where": "clusters[clu.courage.martyrdom.01]",
+   "severity": "minor",
+   "problem_zh": "clm.revelation.20.04-06.a（因見證被斬首、不拜獸像）與 clm.revelation.06.09-11.a 正是受迫寧死不背棄，卻只在第七群（傳道求法不惜命）。反之 clm.riyad.235.e（為護衛信仰抵抗而被殺）列在以「寧受死不屈從」為核心的第一群。",
+   "suggestion_zh": "把兩筆啟示錄主張加入第一群；clm.riyad.235.e 移出第一群（保留於第十三群）或在 note_zh 說明是抵抗而非不屈從。"
+  },
+  {
+   "where": "clusters[clu.courage.martyrdom.13]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫「被殺者稱為殉道者」，但 clm.riyad.235.c、235.g 只講遇奪財時不交出、可交戰，沒有說死者是殉道者。兩者強度也不同（不要交出／可以不交出）。",
+   "suggestion_zh": "兩筆標 peripheral 或 variant 並加 note；norm_zh 加上「（含遇奪財時可抵抗）」。"
+  },
+  {
+   "where": "clusters[clu.courage.martyrdom.09]",
+   "severity": "minor",
+   "problem_zh": "clm.analects.11.22.b 同時說師在時應愛惜生命、不輕犯鋒刃，是本群「不必死時不輕死」的直接例子，只列在第四群。",
+   "suggestion_zh": "加入第九群（variant）。"
+  },
+  {
+   "where": "clusters[clu.courage.martyrdom.11] / [clu.courage.martyrdom.03]",
+   "severity": "minor",
+   "problem_zh": "第十一群實際按傳統（伊斯蘭）與賞報切分；規範內容「為神聖事業作戰至死」與第三群的 clm.2-maccabees.08.12-23.a、13.13-26.a（為律法、聖殿作戰至死）相近，違反依規範不依傳統分群。",
+   "suggestion_zh": "把馬加比書相關主張也列入第十一群並改標籤，或在兩群 note_zh 說明分開的規範理由。"
+  },
+  {
+   "where": "comparison.differences[scope]",
+   "severity": "minor",
+   "problem_zh": "戰場之死只舉聖訓與馬加比書，漏了印度教（clm.vidura.40.024-030.a、clm.apastamba.2.26.01-12.c）與《禮記》軍敗則死（clm.liji.03.060.c）。",
+   "suggestion_zh": "補列。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項重要限制：(1) 馬加比書歸在 christianity 是語料分類，內容是守猶太律法（飲食、割禮、安息日），不能當作一般基督教實踐，也不能據此把它與 judaism 當兩個獨立來源相互印證；(2) 上座部注釋的「寧死不犯」多為形容持戒堅固，不等於迫害下的殉道（目前只在 notes_zh）；(3) 不能說伊斯蘭所收教導要求受迫時一律寧死不改口。",
+   "suggestion_zh": "加入上述三項。"
+  },
+  {
+   "where": "conflicts[conf.courage.martyrdom.truth-at-cost-of-life-lay]",
+   "severity": "minor",
+   "problem_zh": "for_person_zh 寫「不宜由後者推出可以妄語，也不能忽略……」是替讀者下判斷。另外 clm.pli-att.dhp.24.01.p01.c 對在家人說即使為性命也不違五戒（含不妄語），是與 mn99 注最直接的對照，未列入。",
+   "suggestion_zh": "改為中性描述（兩條注釋的對象與語氣不同，在家者是否適用有待讀法決定），並加入 dhp.24.01 主張。"
+  },
+  {
+   "where": "conflicts[conf.courage.martyrdom.seek-death-vs-needless-death]",
+   "severity": "minor",
+   "problem_zh": "配對偏弱：clm.riyad.004.m 說死在床上也得品級，不涉及實際就死；孟子一條是就死與不死的抉擇，沒有談心願。type 為 contextual，description 卻未呈現一方要求、另一方反對的同一行為。",
+   "suggestion_zh": "改 type 為 no_conflict（alternative_types 保留 contextual），或移除 clm.riyad.004.m 並說明只比較行為面。"
+  }
+ ]
+}

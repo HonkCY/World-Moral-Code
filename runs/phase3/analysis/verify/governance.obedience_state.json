@@ -1,0 +1,73 @@
+{
+ "concept": "governance.obedience_state",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "170 筆主張全部已歸群，沒有多出或遺漏的 id。主要問題：墨家立場與相關衝突漏掉同段的規諫義務；基督宗教內部關於抵抗不義掌權者的分歧沒有記錄；阿奎那與韓非的衝突標為 logical 過強。其餘為衝突引文不含規範內容、摩奴理由措辭、立場標記與後果欄的小錯漏。agreements 未使用 complementary。",
+ "issues": [
+  {
+   "where": "comparison.positions[mohism] | comparison.differences[scope] | comparison.summary_zh | clusters[clu.governance.obedience_state.14]",
+   "severity": "major",
+   "problem_zh": "把墨家寫成下位者的是非判斷一律與上級一致。但同一尚同段落的 clm.mozi.12.03.d 要求「上級有過失時應加以規諫」（另有 clm.mozi.11.02.c），本檔完全未提。internal_variation 只寫「下不得正上」，讀者會以為墨家不容下位者指出上級過失。notes_zh 雖說忠君與諫諍另有概念，這裡省略已改變立場的意思。",
+   "suggestion_zh": "在墨家 position、scope 差異與 clu.14 的 norm／note 中寫明：尚同要求以上級是非為是非，同段也要求上有過失時規諫（引 clm.mozi.12.03.d，標明它屬 governance.remonstrance 概念）；「規諫」不等於可以拒從。"
+  },
+  {
+   "where": "conflicts[conf.governance.obedience_state.mozi-conscience]",
+   "severity": "major",
+   "problem_zh": "question_zh 問「下位者是否可以持守與上級不同的是非」，只引尚同條文，未引同段的規諫義務（clm.mozi.12.03.d）。依語料，墨家下位者可以且應當指出上級過失，目前的框架使對立顯得比原文大。resolution 也沒有處理這一點。",
+   "suggestion_zh": "把問題收窄為「上級命令違背更高標準時，下位者能否拒絕服從」，description 與 resolution 加入 12.03.d：墨家要求規諫，但所收主張未授權拒從。alternative_types 的 logical 一併移除。"
+  },
+  {
+   "where": "conflicts（缺漏：christianity 內部） | comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "漏掉最直接的傳統內分歧：clm.aquinas-st.2-2.q069.a04.b 允許被不義判死者像抵抗強盜一樣抵抗邪惡的統治者；clm.romans.13.01-07.a 一段要求順服在上掌權者，clm.trent-cat.3.04.p05.d 要求即使執政者不肖、敵視自己仍須尊敬。現有 romans-acts 只處理「命令違背神」的情形；resist-unjust-patience 只拿阿奎那對伊斯蘭。",
+   "suggestion_zh": "新增 intra_tradition 或 interpretive 衝突（受掌權者不義加害時可否抵抗），寫明阿奎那的限定（僅不義判死；為避免惡表與嚴重動亂時或應不抵抗）以及特倫多要求的是尊敬、未直接談武力抵抗。"
+  },
+  {
+   "where": "conflicts[conf.governance.obedience_state.aquinas-hanfeizi]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但韓非段落（人臣事君之道）沒有談「判決明顯不義時是否執行」，「相同條件」是整理者設定的；「虛心以待令而無是非」要靠讀法才能推到這個情境。另外漏了阿奎那同條的例外：判決若無明顯不義，執行者照辦不算犯罪，因他無權議論上級判決。這一點與韓非有部分相近。",
+   "suggestion_zh": "type 改為 interpretive（alternative_types 可留 logical）；description 補上阿奎那「無明顯不義則執行者無權議論上級判決」的例外。"
+  },
+  {
+   "where": "conflicts[conf.governance.obedience_state.xunzi-hanfeizi]",
+   "severity": "minor",
+   "problem_zh": "標為 logical，但兩邊對象與場景不同：荀子專說為將者受君命的三事；韓非 06.03 說一般人臣，19.05.b 重在依令的時間先後。resolution_zh 自己也承認場景不完全相同。",
+   "suggestion_zh": "type 改為 interpretive 或 contextual，logical 放 alternative_types。"
+  },
+  {
+   "where": "conflicts[conf.governance.obedience_state.aquinas-hanfeizi].evidence | conflicts[conf.governance.obedience_state.resist-unjust-patience].evidence",
+   "severity": "minor",
+   "problem_zh": "阿奎那方的引文不含所主張的規範：「He that carries out the sentence of the judge who has condemned an innocent man」沒有說不應服從；「Secondly a man is condemned unjustly:」沒有說可以抵抗。讀者無法由證據看出衝突。",
+   "suggestion_zh": "前者改引或加引「if the sentence contains an inexcusable error, he should not obey」；後者改引「so is it lawful, in a like case, to resist wicked princes」。"
+  },
+  {
+   "where": "comparison.positions[hinduism] | conflicts[conf.governance.obedience_state.obey-grounds]",
+   "severity": "minor",
+   "problem_zh": "寫成「違逆國王者招毀滅」。clm.manu.07.012-021.b 的理由欄與 .a 說的是因愚昧而「憎恨」（dveṣṭi）國王的人必定毀滅，不是違逆或違令。",
+   "suggestion_zh": "reasons_zh、consequences_zh 與衝突 description_zh 改為「因愚昧而憎恨國王者必毀滅，下文以『因此』引出不可動搖王所定法」。"
+  },
+  {
+   "where": "comparison.positions[christianity].stances",
+   "severity": "minor",
+   "problem_zh": "列了 praise，但本概念的基督宗教主張沒有 praise 立場（只有 require、rank、exempt、prohibit、discourage、define）。",
+   "suggestion_zh": "刪去 praise。"
+  },
+  {
+   "where": "comparison.positions[islam].consequences_zh",
+   "severity": "minor",
+   "problem_zh": "只寫脫離統治權威者的死亡稱為蒙昧時代式死亡；漏了主張所記的其他後果：clm.riyad.080.b 撤回服從者在復生日沒有可辯解的理由，clm.riyad.006.l 一段以進入樂園為共同遵行的結果。",
+   "suggestion_zh": "補入這兩項後果，並註明 006 段是與禮拜、齋戒、天課等一併所說。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項容易誤推的話：一是把耶利米、巴錄「服事巴比倫王」這類特定處境的命令推為一般政治原則；二是因本檔未引諫諍主張，就說墨家、儒家或法家的下位者不能對上提出異議（法家 clm.hanfeizi.06.03.f 只說以詐說違法、背主強諫不算忠）。",
+   "suggestion_zh": "增列這兩句。"
+  },
+  {
+   "where": "clusters[clu.governance.obedience_state.11]",
+   "severity": "minor",
+   "problem_zh": "群標為「官吏臣下」，但收了 clm.mencius.5B.07.p01.b（庶人被召服役則往），是人民應役，不是官吏守職。",
+   "suggestion_zh": "移到 clu.07 或 clu.09，或把群的對象改寫並另註。"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "concept": "governance.taxation",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "189 筆主張全部有入群，無不存在的 id。主要問題：五組衝突的類型偏強（多標 logical，但對象、政體或讀法不同）；漏了巴利注釋「十分之一以上為不如法」與其他稅率的分歧；《玉藻》誤作《王制》；上座部立場把「亂時徵稅」寫成「加稅」；摘要讓人以為只有基督宗教與《優婆塞戒經》要求納稅；數個分群把方向相反或不相關的規範放在一起（11、12、17）。未逐筆核對全部引文與 189 筆原文，只抽查與衝突、比較、分群相關者。",
+ "issues": [
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "摘要說「基督宗教與《優婆塞戒經》明確要求納稅者照納、不得逃漏」，讀來像只有這兩者。所收主張中印度教（clm.gautama.10.15-28.g 耕作者應繳王稅；clm.manu.08.390-403.l 避關卡罰八倍）、巴利律（clm.pli.vin.bu.pj02.analysis-p05.b）、朱子家訓（clm.zhuzi-jiaxun.23.b 國課早完）也要求繳納或處理逃稅，本檔 agreements 自己就列了印度教與上座部。另「印度教法典與部分儒家文本給出具體比例」漏了巴利注釋的十分之一（clm.pli-att.an4.70.a）與《優婆塞戒經》的六分取一。",
+   "suggestion_zh": "改寫為多個傳統對納稅者有要求，並分別注明性質（律、家訓、誡命、經文）；比例一句補上巴利注釋與《優婆塞戒經》。"
+  },
+  {
+   "where": "comparison.positions[theravada].position_zh",
+   "severity": "major",
+   "problem_zh": "寫「亂時不應加稅」。clm.pli.dn5.p04.a 說的是國土受盜害、人民受壓迫時，國王若徵收賦稅（balimuddhareyya）就是做了不該做的事，針對的是徵收本身，不是增加稅額。",
+   "suggestion_zh": "改為「國土受盜賊侵害、人民受壓迫時不宜徵稅（佛陀所述故事中祭司的進言）」。"
+  },
+  {
+   "where": "conflicts[conf.governance.taxation.farm-rate]",
+   "severity": "major",
+   "problem_zh": "標為 logical 不成立。(1) 各文本設想的國家與田制不同，條件並不相同。(2) 摩奴是三檔可選的稅率，且 ādeya 可讀作「可取」（該筆為 contested）；喬達摩也含什一；《優婆塞戒經》只是描述菩薩國主的行為，沒有命令語氣，不構成「要求」。(3) a 方引 clm.mencius.6B.10.a，但該段原文未說堯舜之道的稅率（該筆 known_issues 明說），什一是朱注（clm.mencius.6B.10.b）。",
+   "suggestion_zh": "改為 contextual（可列 interpretive 為候選）；a 方改引 6B.10.b 並注明是朱注；《優婆塞戒經》注明為描述性。"
+  },
+  {
+   "where": "conflicts（漏列）",
+   "severity": "major",
+   "problem_zh": "漏了最直接的比例分歧：巴利注釋 clm.pli-att.an4.70.a 明說超過古王所定十分之一即不如法（adhammika），與摩奴的八分、六分（clm.manu.07.125-132.e）、喬達摩的八分、六分，以及《優婆塞戒經》的六分取一（clm.youposai.13.p02.aa，同屬佛教文獻）相左。farm-rate 衝突完全沒有納入上座部。",
+   "suggestion_zh": "把 an4.70.a 併入 farm-rate 或另立一組，類型 contextual 或 interpretive，並注明其依據是注釋書。"
+  },
+  {
+   "where": "conflicts[conf.governance.taxation.customs-duty]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但儒家一方是「古者」制度或文王治岐的典範敘述（liji.05.036、mencius.1B.05.d 均為 praise/recommend），印度教一方是另一政體的現行稅率；對象與條件不同，本檔 conditions_zh、resolution_zh 也承認可由理想王政讀法化解。",
+   "suggestion_zh": "改為 contextual，alternative_types 保留 interpretive。"
+  },
+  {
+   "where": "conflicts[conf.governance.taxation.passes-marshes-mohist-confucian]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但本檔自述墨子一段是列舉職事而非討論稅制，「收斂……之利」是否指課稅有讀法空間；這是只在某種讀法下才衝突。",
+   "suggestion_zh": "改為 interpretive（contextual 為候選）。"
+  },
+  {
+   "where": "conflicts[conf.governance.taxation.marsh-levy-confucian]",
+   "severity": "major",
+   "problem_zh": "把 clm.liji.13.005.b 說成《王制》。該段是《禮記・玉藻》第 5 段（segment liji.13.005）。",
+   "suggestion_zh": "description_zh 與 conditions_zh 改為《玉藻》；該句是歉年條款，與《月令》可並行，可不列為衝突一方，只作背景。"
+  },
+  {
+   "where": "conflicts[conf.governance.taxation.corvee-days]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊適用人群不同：《王制》泛指「用民之力」，摩奴、喬達摩指工匠、自力營生者、首陀羅（以勞務代稅，見 clm.manu.10.109-120.n）。「超過三日」還依賴整理者假定每次至少一天，原文未給日數；摩奴 kārayet 亦可讀作「可令」（contested）。",
+   "suggestion_zh": "改為 contextual，alternative_types 可列 interpretive。"
+  },
+  {
+   "where": "clusters[clu.governance.taxation.11]",
+   "severity": "major",
+   "problem_zh": "群義是「掌權者不義強取即為過惡」（negative），卻收了 clm.manu.10.109-120.j：困境中徵四分之一而盡力護民者「免於罪過」，是許可，方向相反。",
+   "suggestion_zh": "自本群移除；該筆放在困境變通群並標明是提高上限。"
+  },
+  {
+   "where": "clusters[clu.governance.taxation.12]",
+   "severity": "major",
+   "problem_zh": "把歉年或亂時「停收、免收」（liji.13.005.b、dn5.p04.a）與困境中「提高到四分之一」（manu.10.109-120.j）放在同一群，norm_zh「停止、減輕或另有上限」掩蓋了方向相反。dn5.p07.c 是拒收人民獻財、analects.12.09.a 是荒年行徹，也各不相同。",
+   "suggestion_zh": "拆成「荒年亂時減免或停徵」與「困境時可提高稅率（附護民條件）」兩群。"
+  },
+  {
+   "where": "clusters[clu.governance.taxation.17]",
+   "severity": "major",
+   "problem_zh": "clm.nehemiah.05.09-19.d 是省長不加重百姓負擔、不索取省長供給，與宗教人員或土地免稅、公款供祭無關。",
+   "suggestion_zh": "移到 clu.10（在上者不超收侵削）或 clu.01。"
+  },
+  {
+   "where": "comparison.agreements[納稅者不應逃漏應繳的稅]",
+   "severity": "minor",
+   "problem_zh": "clm.pli.vin.bu.pj02.analysis-p05.b 是比丘以盜心過稅關的律條，對象僅比丘且以盜心為要件，不能代表一般納稅者義務；kind 標 same_norm_different_reasons，但所引四筆中多筆沒有記理由（trent-cat、manu.08.390-403.l、vinaya 的 justifications 為空）。",
+   "suggestion_zh": "改為 overlapping，並注明各自對象（天主教要理、受戒優婆塞、過關者、比丘）。"
+  },
+  {
+   "where": "comparison.agreements[徵稅者與納稅者各有約束]",
+   "severity": "minor",
+   "problem_zh": "這句是兩傳統結構的對照而非共同主張；印度教只舉護民要求，漏了同樣要求納稅的一面（clm.gautama.10.15-28.g），讀來像印度教只約束國王。",
+   "suggestion_zh": "補入印度教納稅義務的主張並改寫為兩傳統都約束雙方。"
+  },
+  {
+   "where": "comparison.agreements[超出應有限度的徵斂受批評]",
+   "severity": "minor",
+   "problem_zh": "systems 只列四個，漏了同樣有主張的基督宗教（luke.03.10-14.b、aquinas）、印度教（manu.08.301-309.d）、法家（hanfeizi.17.03.a，限徭役）、猶太（amos.05.04-15.e）。另漏「役使不奪農時」的儒道共同點（analects.01.05.e、daodejing.80.j 河上公）。",
+   "suggestion_zh": "補列並各注強度與讀法。"
+  },
+  {
+   "where": "comparison.positions[christianity].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "clm.matthew.22.15-22.a 標為 contested：有讀法認為耶穌的回答是避開陷阱、未表態可否納稅；立場欄未提。consequences_zh「不義強徵者須返還」是義務而非後果。",
+   "suggestion_zh": "內部差異補上此讀法；返還義務移到立場描述。"
+  },
+  {
+   "where": "clusters[clu.governance.taxation.16]",
+   "severity": "minor",
+   "problem_zh": "漏了免稅名單最廣的 clm.apastamba.2.26.01-12.h（婦女、男童、求學者、苦行者、盲聾啞病者等免稅），摘要與立場的免稅對象也因此漏掉婦女、兒童、苦行者。同群又收 clm.xunzi.15.09.a（批評以免役優待士卒，方向相反）與 clm.manu.08.158-168.b（兒子不承擔父親未繳稅款，屬債務繼承而非身分免稅）。",
+   "suggestion_zh": "補入 apastamba；xunzi.15.09.a、manu.08.158-168.b 移出或另行說明。"
+  },
+  {
+   "where": "clusters[clu.governance.taxation.15]",
+   "severity": "minor",
+   "problem_zh": "群義是徵收與派役的職務安排，卻混入免稅條（gautama.10.01-14.p，標 core）、指涉未定的 10.29-41.a、國王以餘額維生（10.29-41.b）。",
+   "suggestion_zh": "gautama.10.01-14.p 只留在 clu.16；其餘標 peripheral 或另列。"
+  },
+  {
+   "where": "clusters[clu.governance.taxation.19]",
+   "severity": "minor",
+   "problem_zh": "norm_zh 寫成問句「是否以賦稅調整貧富」，不是規範；兩個成員主張方向相反。",
+   "suggestion_zh": "拆開，或把 norm_zh 改為分述兩種要求並說明為何同群。"
+  },
+  {
+   "where": "clusters（其他歸類）",
+   "severity": "minor",
+   "problem_zh": "clm.liji.06.201.a（歲末勿役農民）列在輕賦群 01；clm.pli.mil6.3.1.p01.b（以徵稅布施作福報類比）在 09 標 variant，實僅部分相關；clm.xunzi.28.03.e（不教而責成功）在 06，與稅制幾乎無關；clm.avot.3.12.b（強迫勞役下溫順，contested，另有「年輕人」讀法）在 13 未注讀法爭議。",
+   "suggestion_zh": "liji.06.201.a 只留 07；其餘改 peripheral 並加注。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺幾項重要限制：不少比例與規範出自注釋而非原典（朱熹、河上公、巴利義注），此點只在 notes_zh；《優婆塞戒經》六分取一是描述菩薩國主，非稅率規定；歸在基督宗教（1-esdras）與猶太教（ezra）的聖殿免稅實為同一敕令的不同傳本，不能當作兩個傳統的獨立印證。",
+   "suggestion_zh": "補入這三項。"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "concept": "worship.divine_name",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "各傳統 position 大致符合主張，459 筆都已分群。主要問題：贖罪衝突忽略了同概念內直接回答它的主張（mt-teshuvah.03.14.h）；漏掉「毀除他人崇拜物與名」對「不辱罵他人所拜、毀像為過」的衝突；起誓分歧沒納入路德與屈梭多模的禁誓文本；群 01、06 併入了對象不同的規範；部分群註留有內部序號。查核限於本概念主張與少量相關概念，引文未逐一比對原文。",
+ "issues": [
+  {
+   "where": "conflicts[conf.worship.divine_name.profaner-atonement]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 說兩者是否指未悔改者「所收主張沒有明說」，與主張不符。同在本概念的 clm.mt-teshuvah.03.14.h 引了「褻瀆聖物」（הַמְחַלֵּל אֶת הַקָּדָשִׁים），其條件明寫：無分於來世的後果只適用於慣行此事且至死未悔改者。這組衝突沒有引用它，卻標為 contested。另外 Avot 講「聖物」（הקדשים）、《悔改律》01.04 講「神名」（השם），過犯本來就不同。",
+   "suggestion_zh": "加入 clm.mt-teshuvah.03.14.h 並引其條件；類型改為 no_conflict，status 不再是 contested。可註明這是邁蒙尼德《悔改律》的讀法。"
+  },
+  {
+   "where": "conflicts（缺漏：毀除他人的崇拜物與名 vs 不可辱罵他人所拜、毀壞聖像記過）",
+   "severity": "major",
+   "problem_zh": "本概念的 clm.deuteronomy.12.01-14.c 引文包含拆毀列國祭壇、焚燒偶像、除滅其名的命令；clm.sefer-hamitzvot.neg065.a 的 known_issues 也記明此命令。語料另有 clm.sefer-hamitzvot.pos185.a（徹底毀除偶像及其場所，概念為 worship.idolatry）。另一邊是 clm.quran.006.r13.e（不可辱罵他人所拜者），以及功過格、上座部注釋把毀壞聖像列為過或重業（clm.gongguoge.guo2.01.a、guo2.02.a、clm.pli-att.mn115.p03.e；後者講的是佛塔、菩提樹、舍利）。這是本題最明顯的跨傳統張力，conflicts 與 differences 都沒有提。others-sacred 只拿但以理書王令來比，得出 no_conflict，避開了方向真正相反的文本。agreements[2]「聖物與場所不可毀壞」也因此蓋掉了保護對象只限自己一方的差別。",
+   "suggestion_zh": "新增一組衝突（interpretive 或 contextual；註明 pos185 的地域條件，以及道教、上座部條文所指是本教聖物，是否及於他教聖物未明說）。在 differences 與 cannot_claim 寫明：不能說各傳統都要求保護一切宗教的聖物。"
+  },
+  {
+   "where": "conflicts[conf.worship.divine_name.oath-in-name]",
+   "severity": "major",
+   "problem_zh": "resolution_zh 只舉天特教理、西敏的限定讀法，像是基督教內部已化解。同傳統的 clm.luther-sc.1.02.b 直接說「不可以神的名發誓」（本概念內），clm.chrys-mt.h017.p08.a、p08.c（speech.oaths）主張受強迫也不可起誓、不可起誓，兩者都沒列入。本庫猶太與伊斯蘭一側的限制也不只「只奉神名、不虛誓」：clm.sefer-hamitzvot.pos007.b 禁止無需要的誓言，clm.riyad.318.a 戒頻繁起誓。另外，所引天特、西敏主張是否直接處理馬太 5:34，需查證後才能說它們「採限定讀法」。",
+   "suggestion_zh": "把 luther-sc.1.02.b、chrys-mt.h017.p08.a 列入 claims，resolution 寫明基督教內部有分歧；補上猶太、伊斯蘭對頻繁或無需要起誓的限制。"
+  },
+  {
+   "where": "comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "position_zh 完全沒提起誓，internal_variation_zh 只說「鄭重起誓可敬重神名（天特、西敏），另有勸人不習慣起誓」。漏掉本概念內 clm.luther-sc.1.02.b 的「不可以神的名發誓」；馬太、雅各「不可起誓」與屈梭多模的讀法也沒交代。起誓是本題最大的分歧點，讀者會以為基督教文本只限制輕率起誓。",
+   "suggestion_zh": "internal_variation_zh 補上「一概不可起誓」「不可奉神名發誓」的文本與限定讀法的並存，claims 加 clm.luther-sc.1.02.b。"
+  },
+  {
+   "where": "clusters[clu.worship.divine_name.01] clm.liji.20.028.b",
+   "severity": "major",
+   "problem_zh": "此筆是祔祭時稱殤者「陽童某甫」、不直呼其名（理由是把殤者當神靈對待），講的是亡者稱謂，與「不得虛妄稱呼神的名與稱號」不是同一規範，放在此群會讓人以為《禮記》也禁止妄稱神名。",
+   "suggestion_zh": "移出此群，另立「祭祀中對亡者的稱謂」群或列 peripheral 並加說明。"
+  },
+  {
+   "where": "clusters[clu.worship.divine_name.06]",
+   "severity": "major",
+   "problem_zh": "群標是「不可咒罵、辱罵、嘲弄或褻瀆神與神聖者」，卻混入對象不是神的規範：clm.sefer-hamitzvot.neg317.a（用神名咒詛以色列人）、neg317.b（咒詛自己）、neg318.a（咒詛父母）、neg066.a（懸屍不得過夜）、clm.aquinas-st.2-2.q076.a02.a（詛咒無理性之物）、clm.2-maccabees.12.13-23.a（辱罵猶大及同伴，敘事也稱褻瀆）。clm.luther-sc.1.02.a「不可以神的名咒罵」是神名的用法，不是咒罵神。",
+   "suggestion_zh": "neg317.a/b、luther-sc.1.02.a 移到群 01 或另立「不可用神名咒詛人」群；neg318.a、neg066.a 另立或註明僅部分相關。"
+  },
+  {
+   "where": "clusters[clu.worship.divine_name.16, 19, 21] note_zh",
+   "severity": "major",
+   "problem_zh": "note_zh 出現整理過程的內部序號（「457、458」「119」「130」「176」「254」），讀者無法對應任何主張。",
+   "suggestion_zh": "改成主張 id 或直接描述內容。"
+  },
+  {
+   "where": "conflicts[conf.worship.divine_name.purity-and-recitation]",
+   "severity": "minor",
+   "problem_zh": "只列印度教與錫克，漏掉本概念內道教的 clm.gongguoge.guo4.05.b（食五辛後念經、持聖號記過），它與「每一息憶念」的張力相同；cluster 13 與道教 position 都收了它。另可參照 clm.sukhmani.05.6.b（沒有真實如何潔淨），顯示錫克一側對潔淨另有講法。alternative_types 的 logical 也不合適：兩邊適用對象與「不潔」所指都不同。",
+   "suggestion_zh": "claims 與 systems 加入道教；移除 logical，改列 contextual 為候選。"
+  },
+  {
+   "where": "comparison.agreements[0]",
+   "severity": "minor",
+   "problem_zh": "「不以言語辱罵、褻瀆神或神明」把 clm.liji.17.028.c（毋瀆神）算作言語辱罵。該主張只說不可褻瀆神明，沒有限定言語；「瀆」也可指輕慢、煩瀆的舉動。cluster 06 把它歸為言語類、cluster 22 又重複收一次。",
+   "suggestion_zh": "敘述改為「不辱罵或褻慢神明」，或把儒家移出並註明其範圍未指明。"
+  },
+  {
+   "where": "comparison.agreements[2]",
+   "severity": "minor",
+   "problem_zh": "標為 same_norm_different_reasons，但沒有說明理由差在哪裡；cannot_claim 又說持誦、記念、頌名不能視為同一修持，「同一規範」說得太強。",
+   "suggestion_zh": "改為 overlapping，或寫出各自理由（照主張）。"
+  },
+  {
+   "where": "comparison.differences[norm]",
+   "severity": "minor",
+   "problem_zh": "講起誓分歧卻引 clm.sirach.23.07-15.c（不要習慣稱聖者之名），該筆講稱名；又只寫「勸人不要慣於」，漏了完全禁止的一端。",
+   "suggestion_zh": "換成 clm.luther-sc.1.02.b（或 matthew.05.33-37.a），敘述分成「要求／容許」「勸阻」「禁止」三層。"
+  },
+  {
+   "where": "comparison.differences[strength]",
+   "severity": "minor",
+   "problem_zh": "「同為褻瀆」所引並非同一行為：毀壞聖像（功過格）、毀壞聖所或抹去神名（neg065）、咒罵神名（利未記）、褻瀆聖靈（馬太）；後果也混了人間刑罰與神的赦免與否。",
+   "suggestion_zh": "依行為類型分開寫，或改為「本概念內各類冒犯所附的後果不同」。"
+  },
+  {
+   "where": "clusters[clu.worship.divine_name.12]",
+   "severity": "minor",
+   "problem_zh": "群內把「未提神名的食物不可吃」（quran.006.r14.h，禁食規定）和進食、飲水、入家時念名的禮儀勸導併為一群，強度差很大。clm.quran.022.r04.c（宣告朝覲）、riyad.106.a（聚食）與稱名幾乎無關。",
+   "suggestion_zh": "分成「宰獵與食物合法性上的提名」與「日常舉止時念名」兩群。"
+  },
+  {
+   "where": "clusters[clu.worship.divine_name.18, 07, 22]",
+   "severity": "minor",
+   "problem_zh": "群 18 收了 clm.riyad.319.b（憑安拉求庇護者應予庇護），與分別為聖之物的用途無關（它已在群 23）。群 07 的 mt-teshuvah.01.04.a/b/c 是一般贖罪分類，沒有涉及神名受辱。群 22 的 norm_zh 有簡體字「神圣」。",
+   "suggestion_zh": "群 18 移除 riyad.319.b；01.04.a–c 移出群 07 或另立贖罪背景群；「神圣」改「神聖」。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾條容易被誤推的限制：不能說各傳統都保護他教聖物；不能說基督教或猶太主張一致容許奉神名起誓；印度教僅一筆，不能代表其對神名的態度（目前只寫在 notes_zh）。",
+   "suggestion_zh": "補上上述三條。"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "concept": "health.body_care",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整理者（AI）的獨立查核。多數立場與所引主張相符，未見以「互補」代替證據。主要問題：兩筆衝突在對象或條件不同時仍標為 logical；飲食「以身體所需為度」的共識抹掉阿奎那較寬的「需要」；猶太教的健康保證漏掉例外；印度教宣稱後果誤記為無；伊斯蘭經文的瘟疫脈絡未交代且歸入自傷群；總結的分歧軸線失之簡化。另有分群過雜、遺漏衝突與 cannot_claim 不足等次要問題。",
+ "issues": [
+  {
+   "where": "conflicts[conf.health.body_care.food-enjoyment]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但兩邊的對象不同（邁蒙尼德該條對象為 adherents，阿奎那為 all_people 的德性論述，且分屬不同信仰群體）。邁蒙尼德 3.02 的原文重在存心（不要只為享樂而吃）；阿奎那同一論題（q141.a06.a、.e）也以「今生需要」為度，只是「需要」包含合宜、身分與品行。兩邊要求的正相反這一點只在某種讀法下成立。",
+   "suggestion_zh": "改為 interpretive（alternative_types 可列 contextual），description_zh 補上阿奎那的廣義「需要」。"
+  },
+  {
+   "where": "conflicts[conf.health.body_care.vigil-vs-senses]",
+   "severity": "major",
+   "problem_zh": "標為 logical，但一方是上座部注釋故事中一位比丘在雨安居的個人誓願（rank，自誡，未要求他人），另一方是阿奎那引熱羅尼莫的一般判斷。對象、身分、條件都不同，不是相同條件下一方要求而另一方禁止；resolution_zh 自己也說依身分可分開。",
+   "suggestion_zh": "改為 contextual 或 interpretive，question_zh 註明一方是個人敘事而非通則。"
+  },
+  {
+   "where": "comparison.agreements[飲食受用以身體所需為度]",
+   "severity": "major",
+   "problem_zh": "把阿奎那併入「以身體所需為度」會抹掉實質差別：q141.a06.a、.e 明說需要不只取決於身體，也取決於財富、身分與品行，並容許節度的可喜之物（q141.a06.c）。同一分析的 differences 與 conflicts 又說兩者相反。",
+   "suggestion_zh": "改為 overlapping，陳述寫成「飲食受用有其限度，不以享樂本身為準；限度以何者衡量不同」，或把阿奎那移出並另記差異。"
+  },
+  {
+   "where": "comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "consequences_zh「稱依此行事者終身不病」漏掉主張 mt-deot.4.20.a 明列的例外：先天體質不佳、自幼養成壞習慣、發生瘟疫或旱災時不在保證之內。照現在的寫法是無條件保證。",
+   "suggestion_zh": "寫成「稱依此行事者不致生病，但先天體質不佳、自幼有壞習慣、瘟疫或旱災時除外」。"
+  },
+  {
+   "where": "comparison.positions[hinduism]",
+   "severity": "major",
+   "problem_zh": "consequences_zh「依所收主張未另述」與主張不符：manu.04.058-071.ae、.y 說咬指甲者很快走向毀滅；manu.02.089-100.a 說感官耽著招致過失、完全控制感官則有成就。",
+   "suggestion_zh": "補上這些宣稱後果；reasons_zh 一併註明 manu.04.001-014.c「積財目的在維生」。"
+  },
+  {
+   "where": "comparison.positions[islam] 與 clusters[clu.health.body_care.02/.03]",
+   "severity": "major",
+   "problem_zh": "riyad.361 所在章節是「厭惡逃離瘟疫地區及進入瘟疫地區」（باب كراهة الخروج من بلد وقع فيها الوباء…），經文是在防疫情境下引用。分析未提此脈絡，又把它放進「不得自行割傷、刺紋、切除肢體或捶打身體」群（02），該經文與切割、標記身體無關。",
+   "suggestion_zh": "position 的 scope/reasons 註明「編者在瘟疫章引用」；從群 02 移除，只留在群 03。"
+  },
+  {
+   "where": "comparison.summary_zh",
+   "severity": "major",
+   "problem_zh": "「最大的分歧」把阿奎那放在以維生設限、反對身體置後的一邊，但阿奎那另主張鄰人靈魂的福祉先於自己的身體（q026.a05.a），而問題正是「為修行或他人」。大乘「不惜身命」（youposai.26.e）與道家「身重於天下」（zhuangzi.28.01.a）這兩個在此軸上最鮮明的立場也未列入。另「容許不顧身體」弱化了耆那誓願（主張立場為自我約束/要求，不只是容許）。",
+   "suggestion_zh": "分開寫：(1) 苦行可否損身；(2) 可否為他人或法捨身。各列兩邊，含大乘與道家，並註明阿奎那在兩題上位置不同。"
+  },
+  {
+   "where": "clusters[clu.health.body_care.03]",
+   "severity": "minor",
+   "problem_zh": "acaranga.2.01.07.a 列為避危群。其理由是在家人攀高取食可能跌傷或傷害生物，是乞食受食規定，不是出家者自身避險；標籤「不以身涉險」套不上。",
+   "suggestion_zh": "移出群 03，留在群 18（或另歸飲食受取規定）。"
+  },
+  {
+   "where": "clusters[clu.health.body_care.11]",
+   "severity": "minor",
+   "problem_zh": "把耆那的棄身誓願、臨終法、阿奎那的鄰人靈魂優先、上座部注釋的觀修與增身之辨放在一群，要求內容不同（放棄照料／次序排列／不為增身而廢修）。",
+   "suggestion_zh": "至少把「為他人靈魂而置後」與「為苦行、誓願而放棄照料」分開。"
+  },
+  {
+   "where": "clusters[clu.health.body_care.18]",
+   "severity": "minor",
+   "problem_zh": "鞋、坐具、指甲毛髮、拭身、住高處、受食方式、不動站立併成一群，norm_zh 只能寫「許可與禁止」，並非相同或相近的要求。",
+   "suggestion_zh": "依內容拆分（毛甲處理、沐浴後拭身、住處與坐具等），或在 note_zh 明說這是無法歸類的雜項群。"
+  },
+  {
+   "where": "conflicts（遺漏）",
+   "severity": "minor",
+   "problem_zh": "飲食不為享樂的上座部大量條文（如 pli.mn2.p02.d、pli.an3.16.b）與阿奎那容許節度可喜之物（q141.a06.c）的張力，比已記的猶太—基督教一組語料更多，卻未記。身重於天下（zhuangzi.28.01.a）與為護法不惜身命（youposai.26.e）也未檢查。",
+   "suggestion_zh": "各補一筆 contextual 或 interpretive，或記 no_conflict 並說明理由。"
+  },
+  {
+   "where": "conflicts[conf.health.body_care.bathing-jain-theravada]",
+   "severity": "minor",
+   "problem_zh": "question_zh 問「出家者是否應沐浴按摩」，但耆那一方的主張（acaranga.1.08.04.b）只就大雄本人說，且為翻譯層的解讀，不能當作耆那出家眾通則。conditions_zh「同時受兩套出家規範」實際不會發生。",
+   "suggestion_zh": "改為 no_conflict，或在 question_zh、description_zh 限定為大雄的行誼。"
+  },
+  {
+   "where": "comparison.positions[east-asian-mahayana] / positions[daojiao]",
+   "severity": "minor",
+   "problem_zh": "大乘 consequences_zh 寫未另述，但 youposai.10.p03.p 記「不護身便不能調伏眾生」。道教 reasons_zh 寫未多作說明，但 liaofan.1.03.e 有理由（耗氣鑠精、不葆元毓神為不生子之相，故須改）。",
+   "suggestion_zh": "補入。"
+  },
+  {
+   "where": "comparison.cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺少幾項語料限制：猶太教立場多出自邁蒙尼德一章半的醫學式內容；法家僅《韓非子・解老》（注解《老子》之作），不宜當作與道家彼此獨立的共識；道家精氣條文多為河上公注；上座部「寧失眼睛」僅為注釋故事。",
+   "suggestion_zh": "增列上述各項，agreements 中道家—法家的重疊加註。"
+  }
+ ]
+}

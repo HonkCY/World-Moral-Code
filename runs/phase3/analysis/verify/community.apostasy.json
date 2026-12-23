@@ -1,0 +1,85 @@
+{
+ "concept": "community.apostasy",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "整體分布與用語大致中性，cannot_claim 主要項目合理。主要問題在「能否回歸」：漏掉古蘭經的悔改例外與不接受悔改經文，也漏掉基督宗教內部關於受洗後赦罪的主張；受迫衝突的一側引文引錯半句且未納入邁蒙尼德的迫害條款；申命記死刑對象寫得過窄；群 12 把僧團受戒限制與神學上不能回復併為一群。",
+ "issues": [
+  {
+   "where": "comparison.positions[islam] | differences[exceptions] | clusters[clu.community.apostasy.11/12]",
+   "severity": "major",
+   "problem_zh": "漏掉 clm.quran.003.r09.d 自身記錄的兩項內容：信後不信者中「其後悔改並改正者除外」，以及「信後不信、繼而加深不信者，其悔改不被接受」。clm.quran.004.r20.c 也記有反覆背信並加深不信者「真主不會赦免」。伊斯蘭立場只寫「悔改對其更好」，能否回歸的兩面都沒呈現；差異的「寬免」只列受迫與護身祭祀；003.r09.d 不在群 11、12。",
+   "suggestion_zh": "伊斯蘭立場寫明：一般信後不信者悔改改正可獲寬恕，反覆或加深不信者則有「悔改不被接受／不赦免」的經文；把 003.r09.d 加入立場引用、群 11 與群 12（註明條件），004.r20.c 在群 12 的註記改為依其後果「不赦免」。"
+  },
+  {
+   "where": "conflicts[conf.community.apostasy.return-after-falling]",
+   "severity": "major",
+   "problem_zh": "「背離後能否回歸」只比希伯來書與邁蒙尼德，漏掉古蘭經所收的 003.r09.d（悔改者除外；加深不信者悔改不被接受）、004.r20.c、009.r10.c。這是伊斯蘭內部張力，也是跨傳統的重要材料。另外 alternative_types 列 logical 不恰當：兩邊群體不同（基督徒與猶太人），條件描述自己也承認各就其群體而言。",
+   "suggestion_zh": "加入伊斯蘭主張與 systems，或另立一筆 intra_tradition／interpretive（003.r09.d 的悔改例外 對 不接受悔改、004.r20.c）；刪去 alternative_types 的 logical。"
+  },
+  {
+   "where": "conflicts[conf.community.apostasy.return-after-falling].resolution_zh | comparison.positions[christianity]",
+   "severity": "major",
+   "problem_zh": "resolution 說希伯來書該段「在本知識庫未收其他解讀」，基督宗教立場也只呈現「無法再更新至悔改」。但知識庫另有主張說受洗後犯罪仍可求赦（clm.chrys-mt.h019.p09.a），以及任何重大的罪都可藉懺悔聖事獲赦且可一再獲赦（clm.trent-cat.2.penance.p06.b）。它們不一定直接注解希伯來書，但是同一傳統內明顯不同的立場，略去會讓讀者以為基督宗教所收材料一致主張背離者不能回歸。",
+   "suggestion_zh": "在立場的 internal_variation_zh 寫出上述兩筆，並記一筆 intra_tradition（或 interpretive）衝突；resolution 改為「未收對該節的直接注解，但另有關於受洗後悔改獲赦的主張」。"
+  },
+  {
+   "where": "conflicts[conf.community.apostasy.compelled-denial].evidence[side b]",
+   "severity": "major",
+   "problem_zh": "b 側引文是「Πᾶς οὖν ὅστις ὁμολογήσει ἐν ἐμοὶ ἔμπροσθεν τῶν ἀνθρώπων」，即「凡在人面前承認我的」那一半，不能支持描述所說的「否認者也將被否認」。",
+   "suggestion_zh": "改用同一主張證據中的「ὅστις δʼ ἂν ἀρνήσηταί με ἔμπροσθεν τῶν ἀνθρώπων」。"
+  },
+  {
+   "where": "conflicts[conf.community.apostasy.compelled-denial | survival-outward-worship] | comparison.agreements[2]",
+   "severity": "major",
+   "problem_zh": "漏掉猶太教直接處理迫害情境的 clm.mt-teshuvah.03.09.b：禁令迫害時因以色列人受壓迫而依附偶像崇拜者宗教的人，被歸為背離整部妥拉。受迫衝突只列基督宗教與伊斯蘭，「有性命之虞仍不改奉」的相同點也沒列猶太教。注意該主張講的是為利益或處境而依附強者，與被刀劍脅迫的口頭否認不完全相同。",
+   "suggestion_zh": "把 03.09.b 加入受迫衝突（說明其情境是迫害下主動依附）與 survival 衝突；相同點視內容加入 judaism，或說明為何不加。"
+  },
+  {
+   "where": "comparison.positions[judaism] | differences[strength] | clusters[clu.community.apostasy.09]",
+   "severity": "major",
+   "problem_zh": "立場只寫「引人離棄者在申命記中處死」。但同一知識庫的申命記 17 章不只罰引誘者，敬拜別神者本人也以石處死（clm.deuteronomy.17.01-07.c、.e；本概念的 17.01-07.f 也標有 require:justice.capital_punishment）。目前寫法把死刑限縮在引誘者，低估經文內容；群 09 也沒收這些。",
+   "suggestion_zh": "改為「申命記中引人事奉別神者（13 章）及事奉別神者本人（17 章，須查證）處死」，群 09 加入 17.01-07.c（跨概念引用），differences 同步補上。"
+  },
+  {
+   "where": "comparison.agreements[4: 對回歸者可以寬待]",
+   "severity": "major",
+   "problem_zh": "只列猶太教與儒家，漏掉伊斯蘭（clm.quran.009.r10.c 悔改對其更好；clm.quran.003.r09.d 悔改改正者除外），而這兩筆比儒家的材料更直接針對背離者。儒家 7B.26.b 是朱注說對從異端來歸的人寬恕，不是信徒離教後回歸。",
+   "suggestion_zh": "systems 加 islam 與相應主張；statement 註明儒家所指是從異說來歸者，並註明伊斯蘭另有不接受悔改的情形。"
+  },
+  {
+   "where": "clusters[clu.community.apostasy.12]",
+   "severity": "major",
+   "problem_zh": "把不同的規範併成一群：希伯來書的「不能更新至悔改」（神學上不能回復）、律典的「不得再受具足戒」（僧團資格限制，並未說不能悔改或不能再歸依）、002.r27.c（以不信身分死去，並非背離後不能回復）、2-peter（處境比未認識更壞）。群標籤「背離後難以或不能回復」會讓人以為上座部律主張背離者無法回頭。kd01.38 講的是原為外道者反駁和尚返回原教團，並非佛教徒離教。",
+   "suggestion_zh": "分成「背離後悔改或赦免受限」與「僧團受戒資格限制」兩群（後者可併入群 08）；002.r27.c 移出。"
+  },
+  {
+   "where": "clusters[clu.community.apostasy.10]",
+   "severity": "minor",
+   "problem_zh": "群名為排斥異端與背教者，卻收入針對外族通婚的 deuteronomy.07.01-06.d 與針對一般偶像崇拜者定居的 sefer-hamitzvot.neg051.a，兩者對象不是背離者。",
+   "suggestion_zh": "移出這兩筆，或把標籤改為含外教者並分開說明。"
+  },
+  {
+   "where": "comparison.positions[christianity] | cannot_claim",
+   "severity": "minor",
+   "problem_zh": "基督宗教立場把馬加比一至四書等猶太第二聖殿敘事與新約、信條並列，其中馬加比三書的處死許可是猶太群體的敘事。internal_variation 只寫「有許可處死背教同族的敘事」，讀者可能讀成基督宗教教導；cannot_claim 也沒有相應提醒。",
+   "suggestion_zh": "註明這些是部分教會正典或次經中的猶太敘事，所收新約與信條主張未命令處死背教者；cannot_claim 加一條。"
+  },
+  {
+   "where": "conflicts（漏列）| notes_zh",
+   "severity": "minor",
+   "problem_zh": "知識庫有 clm.quran.002.r34.b「宗教之事沒有強迫」（掛在其他概念），與 clm.nawawi40.14.a 把離教且脫離共同體者列為例外之間，是常被討論的讀法張力，本分析沒有檢查。notes 只說不因古蘭經未言人間刑罰而視為衝突。",
+   "suggestion_zh": "增列一筆 interpretive 或 no_conflict，寫明檢查過及適用範圍的不同讀法（僅依所收主張）。"
+  },
+  {
+   "where": "conflicts[conf.community.apostasy.youposai-outside-worship].resolution_zh",
+   "severity": "minor",
+   "problem_zh": "「至心相信外道能救一切怖畏而禮拜才失歸依」的「才」說得太窄：同段另說受外道法、自在天語也失三歸（youposai.20.p02.g）。該 status 列 settled，宜一併交代。",
+   "suggestion_zh": "改為「至心信其能救一切怖畏而禮拜，或受其法，則失歸依」。"
+  },
+  {
+   "where": "comparison.agreements[1]",
+   "severity": "minor",
+   "problem_zh": "「受法或受約後應持守」標為 same_norm_different_reasons，但所持守對象彼此排斥（群 01 註記也說不可視為同一對象），陳述未提；且上座部、大乘也有同類主張卻未列。",
+   "suggestion_zh": "kind 改為 overlapping 或在陳述中寫明對象不同；補列上座部與大乘或說明理由。"
+  }
+ ]
+}

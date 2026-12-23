@@ -1,0 +1,85 @@
+{
+ "concept": "wellbeing.tranquility",
+ "checker_model": "claude-sonnet-5-6",
+ "summary_zh": "主張全部已入群，立場摘要大致忠實、用語中性。主要問題四項：漏掉《經集》勸止哀泣與《傳習錄》「須大哭」的對立；「食物調適與苦行」衝突缺乏依據；15 群併入兩筆與該規範無關的上座部主張；《父親倫理》4.17 講來世的安適，卻被當作現世安寧勝過財富名聲。另有若干小問題（注家讀法未標明、cannot_claim 缺項、個別分群與引文）。",
+ "issues": [
+  {
+   "where": "conflicts（漏列）; clusters[clu.wellbeing.tranquility.06]",
+   "severity": "major",
+   "problem_zh": "漏掉本概念中最直接的對立：clm.pli.snp3.8.a 勸人見到死者時除去哀泣、迅速驅散憂愁、拔除憂愁之箭（理由是哀泣無益）；clm.chuanxilu.3.292.a 則說遇大故「須是大哭一番了方樂，不哭便不樂矣」。兩者對「喪變時如何得安」的作法相反，且都未限定出家身分。現有 no-mourning-vs-weeping 只拿《密西拿妥拉》的平日性情準則來比，反而較弱；兩筆還一起放在同一群（06）。",
+   "suggestion_zh": "新增 snp3.8.a 與 chuanxilu.3.292.a 的衝突紀錄（contextual 或 interpretive；寫明「大故」原文未指明是何事，陽明答的是樂之本體）。同時檢查 pli.thig6.1.a、pli.kp7.b 等是否屬同一立場（它們標在 death.mourning）。在 06 群用 note 標出哭與不哭的差別。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.tranquility.food-comfort-vs-mortification]",
+   "severity": "major",
+   "problem_zh": "此衝突缺乏依據。注釋書說適宜滋潤的食物有助生起輕安覺支；Ācārāṅga 說磨練肉身、進入寧靜，經文未談食物。兩邊分屬不同傳統與教團，沒有任何一方要求或禁止另一方所做的事。thag18.1.p02.b 的「身體疲累不得寂止」講的是多作事務，描述欄自己也承認並非論苦行。alternative_types 列 logical 更不成立（傳統、對象皆不同）。",
+   "suggestion_zh": "改為 no_conflict 或刪除；移除 alternative_types 的 logical，並把 thag18.1.p02.b 從衝突的 claims 與 evidence 移除。若保留，只記為「取得寧靜的身體條件不同」，放在 differences。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.tranquility.15]",
+   "severity": "major",
+   "problem_zh": "群的規範是「不應只求寧靜、須在事上磨鍊、以循理為主」，但 clm.pli.sn46.53.b 講的是心低沉時暫不宜修輕安、定、捨（修習時機），clm.pli.an10.26.a 講遍處定的味、患、出離。兩者都不主張事上磨鍊或循理為主。併入後會讓讀者以為上座部支持王陽明的立場。",
+   "suggestion_zh": "把 sn46.53.b 只留在 09 群（或另立「依心的狀態決定修習時機」一群），an10.26.a 移到 10 群並加註；15 群只保留三筆《傳習錄》。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.tranquility.07]; comparison.positions[judaism]",
+   "severity": "major",
+   "problem_zh": "clm.avot.4.17.b 說的是「來世」一小時的心靈安適勝過今世全部生命（與 4.17.a 成對，前提為有今世與來世），不是在現世把安寧排在財富、辛勞、名聲之上。07 群把它列為 core，猶太教立場的「平和安舒的心受看重」也引它而未提來世。",
+   "suggestion_zh": "07 群改為 peripheral 或 variant，note 註明是來世的安適、與上一句成對；猶太教立場中明寫此句是來世與今世的比較。"
+  },
+  {
+   "where": "comparison.positions[daojia]; positions[legalism]; agreements[0]",
+   "severity": "minor",
+   "problem_zh": "道家立場與相關共同點大量依賴注家讀法（河上公、郭象、王弼，如 daodejing.48.e、04.f、56.g，zhuangzi.06.05.e），position_zh 與 internal_variation_zh 都沒有標明。「隨紛擾而任之」是郭象的讀法，不是《莊子》正文。",
+   "suggestion_zh": "在道家 position 或 internal_variation 寫明哪些出自注家；agreements[0] 註明道家例證為河上公注。"
+  },
+  {
+   "where": "cannot_claim",
+   "severity": "minor",
+   "problem_zh": "缺兩項限制：(1) 不少主張只是描述或讚許某種人的樣態（如 13 群 72 筆），不能讀成對一般人的義務；(2) 道家、部分儒家的內容是注家讀法，不能直接當作原典正文的立場。",
+   "suggestion_zh": "補上這兩條。"
+  },
+  {
+   "where": "comparison.agreements[出家或專修者應內心寂靜]",
+   "severity": "minor",
+   "problem_zh": "kind 標為 same_norm_different_reasons，但所引 an2.32-41.p02.b、uttaradhyayana.15.ac、manu.06.033-044.i 三筆都沒有記錄理由，無法顯示理由不同。",
+   "suggestion_zh": "改為 same_norm，或換用有理由的主張並寫出理由差異。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.tranquility.05]",
+   "severity": "minor",
+   "problem_zh": "群為「與神、主或聖者相連而得的安寧」，卻收 clm.zhuangzi.33.08.p「澹然獨與神明居」。《莊子》的「神明」不能在無分析下視同神或主。",
+   "suggestion_zh": "移出 05 群（已適合 02 群），或 note 寫明「神明」並非人格神、僅字面相近。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.tranquility.01]",
+   "severity": "minor",
+   "problem_zh": "clm.liji.06.067.b 是仲夏（夏至前後）的月令要求，卻以 core 列入「平時應使心平靜」。",
+   "suggestion_zh": "改為 variant，note 標明限仲夏時節。"
+  },
+  {
+   "where": "clusters[clu.wellbeing.tranquility.09]",
+   "severity": "minor",
+   "problem_zh": "群為培育輕安與調節諸根，收入 clm.pli.iti37.a、b（應生悚懼並精勤），其規範是激起警覺，與培育輕安不同；07 以下的 polarity 也把 sn46.53.b 的「不宜修」併在正向群中。",
+   "suggestion_zh": "iti37 兩筆另立一群或移出；sn46.53.b 在 note 保留時機限制。"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.tranquility.quiet-place-vs-affairs].evidence",
+   "severity": "minor",
+   "problem_zh": "clm.pli.an5.73.a 的證據引文只有「Idha, bhikkhu, bhikkhu dhammaṁ pariyāpuṇāti—」（比丘學法），看不出獨處或寂止。",
+   "suggestion_zh": "改引「So tāya dhammapariyattiyā na divasaṁ atināmeti, nāpi riñcati paṭisallānaṁ, anuyuñjati ajjhattaṁ cetosamathaṁ.」"
+  },
+  {
+   "where": "conflicts[conf.wellbeing.tranquility.no-mourning-vs-weeping]",
+   "severity": "minor",
+   "problem_zh": "resolution 已說兩者不必然衝突（平日性情對重大變故），type 卻標 contextual、no_conflict 只列為備選。",
+   "suggestion_zh": "type 改為 no_conflict；真正的對立另用 snp3.8.a 記錄。"
+  },
+  {
+   "where": "comparison.positions[hinduism].internal_variation_zh",
+   "severity": "minor",
+   "problem_zh": "「寬忍被稱為最上的安息」是一句價值排序，不是傳統內部的不同讀法或層次。",
+   "suggestion_zh": "移到 position_zh 或改寫為實際差異（如學生、遊行者各住期的要求），沒有就留空。"
+  }
+ ]
+}
