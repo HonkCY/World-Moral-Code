@@ -363,7 +363,7 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Next quality step (not started): the remaining tag findings are mostly single original stances judged "debatable";
   meaning (16) and Chinese wording (15) would need a claim-text revision pass, not a tag pass.
 
-## 2026-12-24 (afternoon →) Claim-text revision pass (textfix) — IN PROGRESS
+## 2026-12-24/25 Claim-text revision pass (textfix)
 
 - Why: after the concept-choice pass the fresh audit's remaining non-tag findings were in the claim texts (meaning 16,
   Chinese wording 15, scope 10, strength 6, invented 5 of 408). A text pass needs every claim re-read against its source.
@@ -385,4 +385,14 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   0 failed; merged (23 works, 0 failed).
 - 20:45–21:10 (window 19:40–00:40; the 17:41 relaunch was lost): tf0751–tf1540 (787 groups; tf1049 agent failed, to rerun).
   Total so far 1,539 groups applied; 76 works merged, 0 failed.
-- 00:41–01:06 (window 00:40–05:40): tf1049 + tf1541–tf2319 (780 groups), 0 failed. Remaining: tf2320–tf2459.
+- 00:41–01:06 (window 00:40–05:40): tf1049 + tf1541–tf2319 (780 groups), 0 failed.
+- 05:42–05:50 (window 05:40–10:40): tf2320–tf2459. DONE: all 2459 groups, 71,839 claims re-read; 14,977 claims edited (19,208 edits: chinese_wording 10,761, meaning 5,383, scope_addressee 1,218, strength_type 679, other 475, invented_element 413, direction 268, layer 8, narrative_as_rule 3); 263 flags (structural issues: stance, claim type, split / delete) in work/phase3/textfix-flags.json, not yet handled.
+  All 164 works merged, 0 failed. Usage: four 5h windows (12:20, 20:45, 00:41, 05:42 starts), weekly 21 % → ≈ 64 %.
+- Fresh independent audit after the pass (`audit_sample.py --seed 20261226`, 408 claims, 15 overlap with earlier samples;
+  Sonnet 5.6; runs/phase3/audit5 → data/analysis/audit3-textfix.json, on the audit page): correct 326, minor 81, major 1
+  (95 % CI 0.0–1.4 %; weighted major 0.4 %, minor 18 %). Previous fresh sample (after the concept pass): 319 / 86 / 3.
+  Categories now: tags 41 (was 60), other 15 (4), scope 14 (10), wording 10 (15), meaning 6 (16), strength 5 (6),
+  invented 3 (5). The major is a stance (Luke 6:35 lending tagged property.usury require); removed by hand (manual group
+  cdm02 in conceptfix-groups2.json), merged, pruned (property.usury: 1 member, 1 conflict dropped).
+- Next quality step (not started): the 263 textfix flags (work/phase3/textfix-flags.json: stance / claim type /
+  split-delete suggestions); tag findings are again the largest minor class.

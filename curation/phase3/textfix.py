@@ -395,7 +395,8 @@ def summary() -> None:
         flags += [{"group": gid, **f} for f in d.get("flags") or []]
     tot_claims = sum(len(g["claims"]) for g in gs.values())
     out = {"date": "2026-12-24", "groups_total": len(gs), "groups_done": len(done), "claims_total": tot_claims,
-           "claims_reviewed": reviewed, "claims_edited": edited, "edits_by_category": dict(cats.most_common()),
+           "claims_reviewed": reviewed, "claims_edited": edited, "edits": sum(cats.values()),
+           "edits_by_category": dict(cats.most_common()),
            "by_system": {s: dict(c) for s, c in per_sys.items()}, "flags": len(flags)}
     (ROOT / "data/analysis/textfix.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "work/phase3/textfix-flags.json").write_text(json.dumps({"flags": flags}, ensure_ascii=False, indent=1) + "\n",

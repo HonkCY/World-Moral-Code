@@ -49,6 +49,17 @@
 <p>再用新的亂數種子（{{ ad.seed }}）依同樣分層重抽 {{ ad.checked }} 筆，由同一個稽核模型判定：正確 {{ ad.correct }}、小錯 {{ ad.minor }}、大錯 {{ ad.major }}（樣本大錯率 95% 區間 {{ "%.1f" | format(ad.sample_major_ci95[0] * 100) }}–{{ "%.1f" | format(ad.sample_major_ci95[1] * 100) }}%）。小錯以{% for k, n in ad.categories[:3] %}{{ CAT.get(k, k) }} {{ n }}{% if not loop.last %}、{% endif %}{% endfor %}為主。</p>
 {% if ad.majors %}<p class="small">判為大錯的（錯在主張本身：後果註解寫反、原文「論」誤讀為「論處」、暫擬概念的立場方向；概念審查依主張文字判斷，暫擬概念也不在審查範圍，所以沒有抓到。之後已依稽核意見更正，見 <code>runs/phase3/conceptfix/cdm01.json</code> 與批次備份 <code>.preaudit.json</code>）：{% for m in ad.majors %}<a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ m.explanation_zh }}）{% if not loop.last %}；{% endif %}{% endfor %}</p>{% endif %}
 {% endif %}
+{% set tf = sd.textfix %}
+{% if tf and tf.groups_done %}
+<h3>主張文字修正</h3>
+<p>概念修正後的樣本裡，其餘的錯多在主張文字本身：讀錯字詞、漏列原文的項目或條件、中文不清或直譯、句中混入欄位名或編者附記、適用對象寫得比原文寬、強度沒有文本依據、加了原文沒說的後果或否定。這類錯只能逐條對照原文才找得到，所以把全部 {{ "{:,}".format(tf.claims_reviewed) }} 筆主張（{{ "{:,}".format(tf.groups_done) }} 組，每組一個批次或其一部分）連同原文重讀一次，只改有錯的欄位（立場、主張類型與拆併不在這一輪；需要結構性更動的另記 {{ tf.flags }} 筆待查）。改了 {{ "{:,}".format(tf.claims_edited) }} 筆主張，共 {{ "{:,}".format(tf.edits) }} 處：{% for k, n in tf.edits_by_category.items() %}{{ CAT.get(k, k) }} {{ "{:,}".format(n) }}{% if not loop.last %}、{% endif %}{% endfor %}。每處都記了依據（<code>runs/phase3/textfix/</code>），修改前的批次備份為 <code>.pretext.json</code>。</p>
+{% endif %}
+{% set ae = sd.audit3e %}
+{% if ae and ae.checked %}
+<h3>文字修正後的獨立樣本</h3>
+<p>再用新的亂數種子（{{ ae.seed }}）依同樣分層重抽 {{ ae.checked }} 筆，由同一個稽核模型判定：正確 {{ ae.correct }}、小錯 {{ ae.minor }}、大錯 {{ ae.major }}（樣本大錯率 95% 區間 {{ "%.1f" | format(ae.sample_major_ci95[0] * 100) }}–{{ "%.1f" | format(ae.sample_major_ci95[1] * 100) }}%）。小錯以{% for k, n in ae.categories[:3] %}{{ CAT.get(k, k) }} {{ n }}{% if not loop.last %}、{% endif %}{% endfor %}為主。</p>
+{% if ae.majors %}<p class="small">判為大錯的（錯在立場標籤，文字修正不處理標籤；之後已依稽核意見刪去該標籤，見 <code>runs/phase3/conceptfix/cdm02.json</code>）：{% for m in ae.majors %}<a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ m.explanation_zh }}）{% if not loop.last %}；{% endif %}{% endfor %}</p>{% endif %}
+{% endif %}
 {% if au.majors %}<h3>第一次稽核抽查到的大錯</h3>
 <ul class="small">{% for m in au.majors %}<li><a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ sd.sysname(m.system) }}；{% for k in m.categories %}{{ CAT.get(k, k) }}{% if not loop.last %}、{% endif %}{% endfor %}）：{{ m.explanation_zh }}</li>{% endfor %}</ul>{% endif %}
 {% endif %}
