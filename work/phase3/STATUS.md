@@ -323,3 +323,42 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   scope/addressee (19). Next quality step (not started): a concept-choice pass, which also needs the affected concept
   analyses re-run (see stancefix-concept-doubts.json for 186 known cases).
 - Usage: this Full-reset window went 0 → ≈ 80 % (5h) and 0 → 11 % (weekly) by 02:00; natural reset 04:00 — stopped here.
+
+## 2026-12-24 (morning) Concept-choice pass
+
+- Why: the fresh post-fix audit's largest minor class was the CHOICE of concept (74/119): a stance on a concept the claim
+  does not itself talk about (only in a reason, consequence, example or the setting), or a stance type that does not fit.
+  Stances added by the 2026-12-11 tag-completion pass (apply_retag.py; 42,683 still in the KB) were named in such findings
+  5.6× as often as original ones (63/232 vs 24/494); the issue rate rose with the number of stances (1: 7 %, 4: 71 %).
+- `curation/phase3/conceptfix.py` (+ `workflows/conceptfix.js`, `conceptfix2.js`, `conceptplace.js`, `concepttouch.js`;
+  all agents Sonnet 5.6, `claude-sonnet-5-6`):
+  - Round 1 (cc0001–cc0390, ~80 claims per agent): every added stance → keep / remove / restance. 42,683 decided:
+    6,995 removed, 720 restanced, 34,968 kept. Judged on the claim text (principle, scope, reasons, consequences); the
+    source segment only when unsure. 0 failed groups.
+  - Round 2 (cd0001–cd0088): original stances picked by heuristics — stance id odd for the claim type (`MISMATCH`, e.g.
+    virtue_or_character + require/define, voluntary_commitment + require), a concept doubted by an earlier reviewer
+    (stancefix-concept-doubts.json + 21 round-1 orig_doubts), a concept tagged twice. 7,235 decided: 614 restanced,
+    94 removed, 31 replaced (moved to another listed concept), 6,496 kept.
+  - apply edits runs/phase3/revise (backup `<b>.preconcept.json`), records `<group>.applied.json`; re-runs skip what is
+    recorded (a re-run used to be able to remove the second copy of a doubled concept). KB: 129,741 → 122,652 stances,
+    every claim keeps ≥ 1; claims with 4 stances 5,387 → 3,846.
+  - Analyses: `prune` takes the removed (claim, concept) pairs out of that concept's clusters / comparison positions /
+    agreements / differences / conflicts (only those pairs: analyses cite neighbouring-concept claims on purpose) and drops
+    what becomes empty; an emptied position whose system still has claims is refilled. Writes
+    runs/phase3/analysis/update/<concept>.json, which merge_analysis.py now prefers over revise/ and concepts/.
+    `place-*`: the 31 replaced claims placed into 16 concepts' clusters (agents; place-apply checks). `touch-*`: 104
+    comparisons that lost ≥ 10 % of members, a position or an agreement re-checked against the remaining claims
+    (95 edited, 9 unchanged). Report: work/phase3/conceptfix-prune.json; summary data/analysis/conceptfix.json (audit page).
+  - merge_analysis: clusters 6,051 → 5,950, conflicts 2,496 → 2,389 (lost a side), comparisons 235; problems 0, check errors 0.
+- Fresh independent audit after the pass (`audit_sample.py --seed 20261225`, 408 claims, 22 overlap with the two
+  earlier samples; runs/phase3/audit4, data/analysis/audit3-concepts.json, on the audit page): correct 319, minor 86,
+  major 3 (95 % CI 0.3–2.1 %; weighted major 0.5 %, minor 23 %). Previous fresh sample: 289 / 119 / 0. Concept/stance-tag
+  findings 74 → 60; still the largest minor class, followed by meaning (16) and Chinese wording (15).
+  The 3 majors were errors in the claims themselves, not introduced by the pass (Youposai: a consequence note reversed —
+  the five fruits are the donor's; Vidura: proposed:統治者抗爭 condemn where the text blames the king who does NOT resist —
+  proposed concepts were outside round 2; Han Feizi 35.04: 「不可不論」 read as 論處 instead of 論說). Fixed by hand
+  (texts in the revise batches, backups `<b>.preaudit.json`; stance changes as manual group cdm01), merged, pruned.
+- Usage: 5h window 07:40–12:40 went 0 → 76 % by 09:16, weekly 11 → 21 % (Sonnet agents ≈ 0.13 % of the 5h window per
+  80-claim review group).
+- Next quality step (not started): the remaining tag findings are mostly single original stances judged "debatable";
+  meaning (16) and Chinese wording (15) would need a claim-text revision pass, not a tag pass.

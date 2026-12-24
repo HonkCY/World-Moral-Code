@@ -33,6 +33,22 @@
 <h3>修正後的獨立樣本</h3>
 <p>為了避免只在原樣本上看改善，另用新的亂數種子（{{ ac.seed }}）依同樣分層重抽 {{ ac.checked }} 筆（與第一批幾乎不重疊），由同一個稽核模型判定：正確 {{ ac.correct }}、小錯 {{ ac.minor }}、大錯 {{ ac.major }}（樣本大錯率 95% 區間 {{ "%.1f" | format(ac.sample_major_ci95[0] * 100) }}–{{ "%.1f" | format(ac.sample_major_ci95[1] * 100) }}%）。小錯以{% for k, n in ac.categories[:3] %}{{ CAT.get(k, k) }} {{ n }}{% if not loop.last %}、{% endif %}{% endfor %}為主。</p>
 {% endif %}
+{% set cf = sd.conceptfix %}
+{% if cf and cf.round1 %}
+<h3>概念選擇修正</h3>
+<p>修正後的獨立樣本裡，小錯最多的是「概念選得不準」：主張掛上了它本身沒有談到的概念（只出現在理由、後果、舉例或敘事背景裡），或立場類型不合（例如把描述當成「界定」、把敘事或評價當成「要求」）。2026-12-11 為補齊概念標籤而追加的次要概念，在稽核中被點名的比例約是原有標籤的 5.6 倍，所以分兩輪處理（紀錄在 <code>runs/phase3/conceptfix/</code>）：</p>
+<ul class="small">
+<li>第一輪：逐一檢查全部 {{ "{:,}".format(cf.round1.reviewed) }} 個追加的概念標籤（{{ "{:,}".format(cf.round1.claims) }} 筆主張），刪除 {{ "{:,}".format(cf.round1.removed) }} 個、改立場 {{ "{:,}".format(cf.round1.restanced) }} 個，其餘保留。</li>
+<li>第二輪：原有標籤中立場類型與主張類型不搭、曾被審查者質疑概念、或同一概念標了兩次的 {{ "{:,}".format(cf.round2.reviewed) }} 個，改立場 {{ "{:,}".format(cf.round2.restanced) }} 個、刪除 {{ "{:,}".format(cf.round2.removed) }} 個、改掛其他概念 {{ cf.round2.replaced }} 個。</li>
+<li>概念分析隨之更新：被刪掉概念的主張從該概念的分群、比較與衝突中移除（分群 {{ "{:,}".format(cf.analysis.clusters_before) }} → {{ "{:,}".format(cf.analysis.clusters_after) }}、衝突 {{ "{:,}".format(cf.analysis.conflicts_before) }} → {{ "{:,}".format(cf.analysis.conflicts_after) }}），改掛的主張放入新概念的分群，{{ cf.analysis.touched }} 份跨傳統比較的文字依剩下的主張重新核對。</li>
+</ul>
+{% endif %}
+{% set ad = sd.audit3d %}
+{% if ad and ad.checked %}
+<h3>概念修正後的獨立樣本</h3>
+<p>再用新的亂數種子（{{ ad.seed }}）依同樣分層重抽 {{ ad.checked }} 筆，由同一個稽核模型判定：正確 {{ ad.correct }}、小錯 {{ ad.minor }}、大錯 {{ ad.major }}（樣本大錯率 95% 區間 {{ "%.1f" | format(ad.sample_major_ci95[0] * 100) }}–{{ "%.1f" | format(ad.sample_major_ci95[1] * 100) }}%）。小錯以{% for k, n in ad.categories[:3] %}{{ CAT.get(k, k) }} {{ n }}{% if not loop.last %}、{% endif %}{% endfor %}為主。</p>
+{% if ad.majors %}<p class="small">判為大錯的（錯在主張本身：後果註解寫反、原文「論」誤讀為「論處」、暫擬概念的立場方向；概念審查依主張文字判斷，暫擬概念也不在審查範圍，所以沒有抓到。之後已依稽核意見更正，見 <code>runs/phase3/conceptfix/cdm01.json</code> 與批次備份 <code>.preaudit.json</code>）：{% for m in ad.majors %}<a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ m.explanation_zh }}）{% if not loop.last %}；{% endif %}{% endfor %}</p>{% endif %}
+{% endif %}
 {% if au.majors %}<h3>第一次稽核抽查到的大錯</h3>
 <ul class="small">{% for m in au.majors %}<li><a href="{{ root }}{{ claim_url(m.claim_id) }}">{{ m.claim_id }}</a>（{{ sd.sysname(m.system) }}；{% for k in m.categories %}{{ CAT.get(k, k) }}{% if not loop.last %}、{% endif %}{% endfor %}）：{{ m.explanation_zh }}</li>{% endfor %}</ul>{% endif %}
 {% endif %}

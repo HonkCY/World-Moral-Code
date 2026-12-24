@@ -3,7 +3,8 @@
     python3 curation/phase3/merge_analysis.py
 
 Sources (raw agent outputs, never modified):
-  runs/phase3/analysis/concepts/<concept>.json   (+ revise/<concept>.json preferred when it passes)
+  runs/phase3/analysis/concepts/<concept>.json   (+ revise/<concept>.json preferred when it passes; update/<concept>.json,
+                                                  written by conceptfix.py prune, preferred over both)
   runs/phase3/analysis/terms/<system>.json        {"system", "terms": [...], "comparisons": [...]}
   runs/phase3/analysis/term-comparisons/*.json    {"comparisons": [...]}
   runs/phase3/analysis/burden/*.json              {"scenarios": [...]}
@@ -48,7 +49,7 @@ def main() -> int:
     for p in sorted(cdir.glob("*.json")) if cdir.exists() else []:
         con = p.stem
         chosen = None
-        for cand in (RUN / "revise" / f"{con}.json", p):
+        for cand in (RUN / "update" / f"{con}.json", RUN / "revise" / f"{con}.json", p):
             doc = _read(cand)
             if doc is None:
                 continue
