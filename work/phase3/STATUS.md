@@ -384,4 +384,5 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - 12:20–13:05: groups tf0001–tf0750 + tf1272, tf1302 done (752 groups, ~22,000 claims): 6,571 edits on 4,947 claims,
   0 failed; merged (23 works, 0 failed).
 - 20:45–21:10 (window 19:40–00:40; the 17:41 relaunch was lost): tf0751–tf1540 (787 groups; tf1049 agent failed, to rerun).
-  Total so far 1,539 groups applied; 76 works merged, 0 failed. Remaining: tf1541–tf2459 + tf1049.
+  Total so far 1,539 groups applied; 76 works merged, 0 failed.
+- 00:41–01:06 (window 00:40–05:40): tf1049 + tf1541–tf2319 (780 groups), 0 failed. Remaining: tf2320–tf2459.
