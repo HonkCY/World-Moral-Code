@@ -391,8 +391,44 @@ def main(work_ids: list[str] | None = None, quiet_warnings: bool = False) -> int
     return 1 if errs else 0
 
 
-def segment_display(seg: dict) -> str:
-    """Plain-text rendering of a segment for prompts and debugging."""
+# Texts that must not be given to AI agents (translator / publisher requested no AI use; see
+# docs/data-model.md). Any source record with "ai_input": "excluded" is added at run time.
+AI_EXCLUDED_SOURCES = {"sc-en-sujato-sutta", "sc-en-kovilo-pv", "sc-en-brahmali"}
+
+
+def ai_excluded_sources() -> set[str]:
+    return AI_EXCLUDED_SOURCES | {sid for sid, s in load_sources().items() if s.get("ai_input") == "excluded"}
+
+
+def strip_ai_excluded(seg: dict, excluded: set[str] | None = None) -> dict:
+    """The segment as an AI agent may see it: texts from excluded sources removed."""
+    excluded = ai_excluded_sources() if excluded is None else excluded
+    seg = json.loads(json.dumps(seg))
+    keys = [k for k, m in seg.get("line_meta", {}).items() if m["source_id"] in excluded]
+    if keys:
+        for k in keys:
+            seg["line_meta"].pop(k)
+        for ln in seg.get("lines", []):
+            for k in keys:
+                ln.pop(k, None)
+    hit = bool(keys) or any(t["source_id"] in excluded for t in seg.get("texts", []))
+    if "texts" in seg:
+        seg["texts"] = [t for t in seg["texts"] if t["source_id"] not in excluded]
+    if hit:
+        seg.setdefault("notes", []).append("AI input: a translation of this segment is withheld at the publisher's request.")
+    return seg
+
+
+_EXCL: list = []
+
+
+def segment_display(seg: dict, ai: bool = True) -> str:
+    """Plain-text rendering of a segment for prompts and debugging. ai=True (the default) leaves out texts whose
+    translators or publishers asked that they not be given to AI (agents run this command themselves)."""
+    if ai:
+        if not _EXCL:
+            _EXCL.append(ai_excluded_sources())
+        seg = strip_ai_excluded(seg, _EXCL[0])
     seg = normalise(seg)
     out = [f"## {seg['id']}  {seg.get('label_zh') or seg['label']}"]
     if seg.get("lines"):

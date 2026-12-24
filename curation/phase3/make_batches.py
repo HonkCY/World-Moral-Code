@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from cekb.corpus3 import CJK_LANGS, load_works, normalise, segment_display  # noqa: E402
+from cekb.corpus3 import AI_EXCLUDED_SOURCES as _AI_EXCL, ai_excluded_sources, strip_ai_excluded  # noqa: E402
 from cekb.util import DATA, SEGMENTS, load_json  # noqa: E402
 
 OUT = ROOT / "work" / "phase3" / "batches"
@@ -27,9 +28,8 @@ BUDGET = {("cjk", True): 9_000, ("cjk", False): 14_000, ("alpha", True): 22_000,
 MAX_SEGS = {True: 24, False: 40}
 
 
-# Texts that must not be given to AI agents (translator / publisher requested no AI use; see
-# work/phase3/STATUS.md). Any source record with "ai_input": "excluded" is added at run time.
-AI_EXCLUDED_SOURCES = {"sc-en-sujato-sutta", "sc-en-kovilo-pv", "sc-en-brahmali"}
+# Texts that must not be given to AI agents: cekb.corpus3.AI_EXCLUDED_SOURCES (+ "ai_input": "excluded" records).
+AI_EXCLUDED_SOURCES = _AI_EXCL
 
 
 # Texts left out of agent input for efficiency only (they stay on the site for readers): the Chinese
@@ -38,26 +38,12 @@ EFFICIENCY_EXCLUDED = {"ebible-cmn-cu89t"}
 
 
 def ai_excluded() -> set[str]:
-    from cekb.corpus3 import load_sources
-    return AI_EXCLUDED_SOURCES | EFFICIENCY_EXCLUDED | \
-        {sid for sid, s in load_sources().items() if s.get("ai_input") == "excluded"}
+    return ai_excluded_sources() | EFFICIENCY_EXCLUDED
 
 
 def for_ai(seg: dict, excluded: set[str]) -> dict:
     """The segment as an AI agent may see it: texts from excluded sources removed."""
-    seg = json.loads(json.dumps(seg))
-    keys = [k for k, m in seg.get("line_meta", {}).items() if m["source_id"] in excluded]
-    if keys:
-        for k in keys:
-            seg["line_meta"].pop(k)
-        for ln in seg.get("lines", []):
-            for k in keys:
-                ln.pop(k, None)
-    if "texts" in seg:
-        seg["texts"] = [t for t in seg["texts"] if t["source_id"] not in excluded]
-    if keys or any(t["source_id"] in excluded for t in seg.get("texts", [])):
-        seg.setdefault("notes", []).append("AI input: a translation of this segment is withheld at the publisher's request.")
-    return seg
+    return strip_ai_excluded(seg, excluded)
 
 
 def seg_size(seg: dict) -> int:

@@ -362,3 +362,24 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   80-claim review group).
 - Next quality step (not started): the remaining tag findings are mostly single original stances judged "debatable";
   meaning (16) and Chinese wording (15) would need a claim-text revision pass, not a tag pass.
+
+## 2026-12-24 (afternoon →) Claim-text revision pass (textfix) — IN PROGRESS
+
+- Why: after the concept-choice pass the fresh audit's remaining non-tag findings were in the claim texts (meaning 16,
+  Chinese wording 15, scope 10, strength 6, invented 5 of 408). A text pass needs every claim re-read against its source.
+- `curation/phase3/textfix.py` (+ `workflows/textfix.js`, agents Sonnet 5.6): `groups` = one group per revised batch
+  (split between segments at ~45 claims): 2,459 groups, 71,839 claims, ordered theravada, confucianism, judaism, …
+  `items` prints the source segments (AI view) and each claim with editable field paths; agents write field-level edits
+  (set / remove / add / add_evidence on title, principle, justifications, consequences, exceptions, assumptions, scope,
+  population, strength, known_issues, support status; NOT stances, claim type, split/merge) with a category and basis,
+  plus `flags` for what needs a structural change. `check` simulates the edits and runs check-batch (new errors only);
+  `apply` writes runs/phase3/revise (backup `<b>.pretext.json`), provenance.curation gets a 文字修正 note,
+  record `<group>.applied.json`; `summary` → data/analysis/textfix.json, work/phase3/textfix-flags.json.
+- AI-input fix found while building it: `segment_display` printed SuttaCentral English (Sujato / Brahmali / Kovilo) to
+  agents in the audit, stancefix, consfix and conceptfix prompts (batches for extraction / verification were filtered).
+  `cekb.corpus3.segment_display` now strips the excluded sources by default (`strip_ai_excluded`; make_batches uses the same
+  list). Scan: no claim evidence quotes those translations; one 7-word overlap in one audit3 note.
+- Pilot (4 groups containing audited claims: sn11.15.a, an5.235.f, mencius.6B.08.a, xunzi.09.01.b): all four audit
+  findings fixed; ≈ 80k subagent tokens and ≈ 0.14 % of the 5h window per group.
+- 12:20–13:05: groups tf0001–tf0750 + tf1272, tf1302 done (752 groups, ~22,000 claims): 6,571 edits on 4,947 claims,
+  0 failed; merged (23 works, 0 failed). Remaining: tf0751–tf2459, one 5h window each ≈ 650 groups.
