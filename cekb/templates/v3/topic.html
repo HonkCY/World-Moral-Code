@@ -13,6 +13,13 @@
 <p class="small muted"><b>代價或限制：</b>{{ p.cost_zh }}</p>
 <ul class="small">{% for cid in p.claims if cid in sd.claims %}{% set c = sd.claims[cid] %}<li><a href="{{ root }}{{ claim_url(cid) }}">{{ c.title_zh or short(c.principle.statement_zh, 28) }}</a> <span class="muted">{{ sd.sysname(c.system or c.tradition) }}</span></li>{% endfor %}</ul></article>
 {% endfor %}</div>
+{% if t.voices %}<h2>同樣經歷過的人</h2>
+<p class="small muted">這些是文本裡的人說過或經歷過的事，不是主張，也不表示應該怎麼做。中文是整理者的意譯。</p>
+<div class="grid">
+{% for v in t.voices %}<article class="card"><h3>{{ v.who_zh }}</h3><p class="statement">{{ v.text_zh }}</p>
+<blockquote class="quote">{{ v.quote }}<span class="src">{{ sd.segment_label(v.segment_id) }}</span></blockquote>
+{% if v.note_zh %}<p class="small muted">{{ v.note_zh }}</p>{% endif %}</article>
+{% endfor %}</div>{% endif %}
 <h2>原文怎麼說</h2>{% endif %}
 {% for s in sd.systems %}{% set ms = t.members | selectattr('claim_id', 'in', sd.claims) | selectattr('claim_id', 'in', sd.claims_by_system.get(s.id, []) | map(attribute='id') | list) | list %}
 {% if ms %}<section class="topic-sys">

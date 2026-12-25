@@ -437,3 +437,7 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - New claims with a listed concept must be placed in that concept's clusters (runs/phase3/analysis/update/<concept>.json), or
   merge_analysis drops the whole concept.
 - Idea, not started: re-check other segments screened "no" for passages about grief, love, meaning and the like.
+- Same day: read the notes of the 158 segments screened "no" that mention grief / love / loss, and the text of the relevant ones.
+  The screening was right for almost all (narrative, lament, no norm). They are not claims, so life pages got `voices`
+  (people in the texts who went through it; quotes checked against the segment): 8 on topic.q.love-and-loss.
+  Ānanda's verses in thag17.3 (loss of friends and teacher) sit in a segment that has claims, but were left out of them.

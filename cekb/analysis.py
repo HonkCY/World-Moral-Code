@@ -168,6 +168,12 @@ def _topic3():
                                     "notes_zh": {"type": "array", "items": {"type": "string"}},
                                     # "life": starts from a personal trouble; paths = kinds of answer and what each asks
                                     "kind": {"enum": ["life"]},
+                                    # voices: people in the texts who went through it (not claims; quotes are checked)
+                                    "voices": {"type": "array", "items": {
+                                        "type": "object", "additionalProperties": False,
+                                        "required": ["segment_id", "who_zh", "text_zh", "quote"],
+                                        "properties": {k: {"type": "string", "minLength": 1} for k in
+                                                       ("segment_id", "who_zh", "text_zh", "quote", "note_zh")}}},
                                     "paths": {"type": "array", "items": {
                                         "type": "object", "additionalProperties": False,
                                         "required": ["title_zh", "text_zh", "cost_zh", "claims"],
@@ -286,6 +292,11 @@ def check(kb, an: dict | None = None) -> list[str]:
                 claims_ok(rid, pt.get("claims", []))
     from .verify import check_topic
     for rid, t in an.get("topics", {}).items():
+        for vc in t.get("voices", []):
+            seg = kb.segments.get(vc["segment_id"])
+            body = " ".join(" ".join(x["text"].split()) for x in (seg or {}).get("texts", []))
+            if not seg or " ".join(vc["quote"].split()) not in body:
+                errs.append(f"{rid}: voice quote not found in {vc['segment_id']}")
         listed = {m["claim_id"] for m in t.get("members", [])}
         for pth in t.get("paths", []):
             for x in pth["claims"]:
