@@ -104,7 +104,7 @@ python3 curation/phase2/build_topics.py          # 倫理問題
 | `review/` | 產生出來的網站（兩種模式） |
 | `dist/` | 單檔離線版 |
 | `docs/` | 報告、資料模型、關係模型、截圖與瀏覽器檢查結果 |
-| `report.md`、`notes/` | 第一輪探索性研究（未改動） |
+| `report.md`、`notes/` | 第一輪探索性研究（除撤下 SuttaCentral 英譯引文外未改動） |
 
 ## 授權
 
