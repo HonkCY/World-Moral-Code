@@ -165,7 +165,16 @@ def _topic3():
     from .schema import TOPIC
     return {**TOPIC, "properties": {**TOPIC["properties"],
                                     "concepts": {"type": "array", "items": {"type": "string"}},
-                                    "notes_zh": {"type": "array", "items": {"type": "string"}}}}
+                                    "notes_zh": {"type": "array", "items": {"type": "string"}},
+                                    # "life": starts from a personal trouble; paths = kinds of answer and what each asks
+                                    "kind": {"enum": ["life"]},
+                                    "paths": {"type": "array", "items": {
+                                        "type": "object", "additionalProperties": False,
+                                        "required": ["title_zh", "text_zh", "cost_zh", "claims"],
+                                        "properties": {"title_zh": {"type": "string"}, "text_zh": {"type": "string"},
+                                                       "cost_zh": {"type": "string"},
+                                                       "claims": {"type": "array", "minItems": 1,
+                                                                  "items": {"type": "string"}}}}}}}
 
 
 TOPIC3 = _topic3()
@@ -277,6 +286,11 @@ def check(kb, an: dict | None = None) -> list[str]:
                 claims_ok(rid, pt.get("claims", []))
     from .verify import check_topic
     for rid, t in an.get("topics", {}).items():
+        listed = {m["claim_id"] for m in t.get("members", [])}
+        for pth in t.get("paths", []):
+            for x in pth["claims"]:
+                if x not in listed:
+                    errs.append(f"{rid}: path claim {x} is not a member")
         for i in check_topic(kb, t):
             errs.append(f"{rid}: {i['where']}: {i['message']}")
         for con in t.get("concepts", []):

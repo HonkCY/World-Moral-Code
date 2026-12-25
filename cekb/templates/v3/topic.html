@@ -7,6 +7,13 @@
 <h1>{{ t.question_zh }}</h1>
 <p class="lead">{{ t.description_zh }}</p>
 {% if t.concepts %}<p class="small">相關概念：{% for con in t.concepts %}<a class="b fill" href="{{ root }}{{ concept_url(con) }}">{{ sd.concept_label(con) }}</a>{% endfor %}</p>{% endif %}
+{% if t.paths %}<h2>各傳統給的{{ t.paths | length }}條路</h2>
+<div class="grid">
+{% for p in t.paths %}<article class="card"><h3>{{ loop.index }}. {{ p.title_zh }}</h3><p>{{ p.text_zh }}</p>
+<p class="small muted"><b>代價或限制：</b>{{ p.cost_zh }}</p>
+<ul class="small">{% for cid in p.claims if cid in sd.claims %}{% set c = sd.claims[cid] %}<li><a href="{{ root }}{{ claim_url(cid) }}">{{ c.title_zh or short(c.principle.statement_zh, 28) }}</a> <span class="muted">{{ sd.sysname(c.system or c.tradition) }}</span></li>{% endfor %}</ul></article>
+{% endfor %}</div>
+<h2>原文怎麼說</h2>{% endif %}
 {% for s in sd.systems %}{% set ms = t.members | selectattr('claim_id', 'in', sd.claims) | selectattr('claim_id', 'in', sd.claims_by_system.get(s.id, []) | map(attribute='id') | list) | list %}
 {% if ms %}<section class="topic-sys">
 <h2>{{ s.name_zh }}（{{ ms | length }}）</h2>

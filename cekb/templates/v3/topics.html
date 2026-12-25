@@ -4,8 +4,18 @@
 <div class="wide">
 <h1>倫理問題</h1>
 <p class="lead">從一個你可能會問的問題進入。每個問題下列出直接回答它的主張，依傳統分組；每一筆都附上為什麼歸在這裡、以及引文依據。</p>
+{% set life = sd.topics.values() | selectattr('kind', 'defined') | list %}
+{% if life %}<h2>從生活出發</h2>
+<p class="small muted">從一個真實的困擾問起，先看有哪幾種回答、各要付什麼代價，再看原文。</p>
 <div class="grid">
-{% for t in sd.topics.values() %}
+{% for t in life %}
+<a class="card" href="{{ root }}{{ topic_url(t.id) }}"><h3>{{ t.title_zh }}</h3><p>{{ t.question_zh }}</p>
+<p class="tiny muted">{{ t.members | length }} 筆主張 · {{ t.members | map(attribute='claim_id') | select('in', sd.claims) | map('system_of_id') | unique | list | length }} 個傳統</p></a>
+{% endfor %}
+</div>
+<h2>依主題</h2>{% endif %}
+<div class="grid">
+{% for t in sd.topics.values() if t.kind is not defined %}
 <a class="card" href="{{ root }}{{ topic_url(t.id) }}"><h3>{{ t.title_zh }}</h3><p>{{ t.question_zh }}</p>
 <p class="tiny muted">{{ t.members | length }} 筆主張 · {{ t.members | map(attribute='claim_id') | select('in', sd.claims) | map('system_of_id') | unique | list | length }} 個傳統</p></a>
 {% endfor %}

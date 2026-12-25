@@ -425,3 +425,15 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   47,776 distinct claim quotes: 46,649 identical, 669 spelling, 125 identical in parts, 333 differ (362 claims). Every
   difference that touches a negation read (34): one bears on claims (Kd 2:21, variant noted, ff03). SN 35.19-20 `aparimutto` in
   the second half is an error of our text (VRI parimutto); no claim depends on it. MN 10: VRI has the long truths section (as DN 22).
+
+## 2026-12-26 Life-question pages; MN 87 added
+
+- The user used the KB for a question of their own ("can love be kept without the pain of separation?"). Two gaps found:
+  MN 87 (Piyajātika) had been screened out as "no guidance" → batch pli-mn.b062, 4 claims (hand-written from the Pali, no
+  second reader); clm.zhuangzi.18.02.a told only that Zhuangzi stopped wailing → now also his first grief and the drumming.
+- Topics may have `kind: "life"` and `paths` (kinds of answer: title, text, cost / limit, claims). First one:
+  topic.q.love-and-loss (runs/phase3/analysis/topics/from-life.json), shown first on topics.html. Nothing about the user's
+  own situation goes into the public site.
+- New claims with a listed concept must be placed in that concept's clusters (runs/phase3/analysis/update/<concept>.json), or
+  merge_analysis drops the whole concept.
+- Idea, not started: re-check other segments screened "no" for passages about grief, love, meaning and the like.
