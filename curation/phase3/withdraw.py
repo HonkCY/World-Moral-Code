@@ -29,6 +29,15 @@ def link(seg):
     return loc["url"]
 
 
+PALI_CTX = re.compile(r"\d|Theravāda Vinaya|.*(vagga|vibhaṅga|kaṇḍa|samatha)$")
+
+
+def clean_vinaya(s):
+    """Section titles in English are the translator's too: keep the Pali ones only."""
+    s["label"] = re.sub(r"\s*\(“.*”\)", "", s["label"])
+    s["context"] = [x for x in s["context"] if PALI_CTX.match(x)]
+
+
 def main():
     for f in sorted((C / "segments").glob("*.json")):
         raw = f.read_text(encoding="utf-8")
@@ -49,8 +58,8 @@ def main():
             drop += len(s["lines"]) - len(kept)
             s["lines"] = kept
             s["locators"]["url"] = link(s)
-            if s["work"].startswith("pli-vin"):   # the quoted English title is the translator's
-                s["label"] = re.sub(r"\s*（“[^”]*”）|\s*\(“[^”]*”\)", "", s["label"])
+            if s["work"].startswith("pli-vin"):
+                clean_vinaya(s)
         head = {k: v for k, v in d.items() if k != "segments"}
         body = ",\n".join(json.dumps(s, ensure_ascii=False) for s in d["segments"])
         f.write_text(json.dumps(head, ensure_ascii=False)[:-1] + ', "segments": [\n' + body + "\n]}\n", encoding="utf-8")
