@@ -39,7 +39,7 @@ BRANCH = "rabbinic-judaism"
 # The only complete English translation of Sefer HaMitzvot on Sefaria (Nataf, 2021) carries
 # licence "unknown" there.  It is included and flagged `redistributable: "unclear"`; set this to
 # False to build Sefer HaMitzvot from the public-domain Hebrew alone.
-INCLUDE_UNCLEAR_LICENCE = True
+INCLUDE_UNCLEAR_LICENCE = False
 
 SEFARIA_LICENCE_DOC = "https://developers.sefaria.org/docs/usage-of-our-name-and-logo"
 SEFARIA_LICENCE_QUOTE = ('Sefaria, "Copyright and Data Use": "Each version of a text has its own license." '

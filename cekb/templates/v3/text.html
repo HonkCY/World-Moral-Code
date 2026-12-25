@@ -5,6 +5,7 @@
 <div class="wide">
 <p class="crumbs"><a href="{{ root }}systems.html">傳統與典籍</a> › <a href="{{ root }}{{ system_url(w.system) }}">{{ sd.sysname(w.system) }}</a> › <a href="{{ root }}{{ work_url(w.id) }}">{{ w.title_zh }}</a></p>
 <h1>{{ w.title_zh }}：{{ pg.title }}</h1>
+{% if w.withdrawn_translations %}<p class="small muted">{{ w.translation_note_zh }}</p>{% endif %}
 <nav class="pager">{% if prev %}<a href="{{ root }}{{ prev.url }}">← {{ prev.title }}</a>{% endif %}<a href="{{ root }}{{ work_url(w.id) }}">目錄</a>{% if next %}<a href="{{ root }}{{ next.url }}">{{ next.title }} →</a>{% endif %}</nav>
 {% for seg in pg.segments %}
 {% set cs = sd.claims_by_seg.get(seg.id, []) %}
@@ -12,7 +13,7 @@
 <section class="seg" id="{{ seg.id }}">
 <h2 class="seg-h">{{ seg.label_zh or seg.label }}{% if seg.label_zh and seg.label != seg.label_zh %} <small class="muted">{{ seg.label }}</small>{% endif %}</h2>
 <div class="seg-grid">
-<div class="seg-text">{{ segment_text(seg) }}</div>
+<div class="seg-text">{{ segment_text(seg) }}{% if w.withdrawn_translations and seg.locators.url %}<p class="tiny muted"><a href="{{ seg.locators.url }}" rel="noopener">到{{ 'Sefaria' if 'sefaria.org' in seg.locators.url else 'SuttaCentral' }} 讀英譯 ↗</a></p>{% endif %}</div>
 <div class="seg-claims">
 {% if cs %}<h3 class="tiny-h">從這段整理出的主張（{{ cs | length }}）</h3>
 {% for c in cs %}

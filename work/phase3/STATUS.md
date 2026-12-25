@@ -410,3 +410,16 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Tests: 2 failures in tests/test_phase3.py (stance cap fixture; query limit) predate this pass, not fixed.
 - User decisions 2026-12-25: human review sampling on hold (not academic research for now; the user has a design in mind if
   it becomes research); respect the SuttaCentral translators' requests on AI use; licence: leaning to "each source's own".
+
+## 2026-12-25 Translations withdrawn, licences set, Pali text compared with VRI (user decisions)
+
+- `curation/phase3/withdraw.py`: English of Sujato, Brahmali, Kovilo (AI-use requests) and Nataf (no licence) removed from
+  data/corpus/segments and the site; pages link to SuttaCentral / Sefaria. Run it again after any re-acquisition. 9 evidence
+  quotes from Nataf removed or replaced by the Hebrew. NOT done: git history still contains the texts (rewriting the public
+  history needs the user's explicit decision); report.md (phase 1) still has a few short quotations.
+- Licences: LICENSE (MIT, software), LICENSE-CONTENT.md (CC BY-NC-SA 4.0, project content); sources keep their own.
+- Pali root text stays SuttaCentral's Mahāsaṅgīti (public domain). `curation/phase3/compare_vri.py` against VRI CSCD
+  (tipitaka-xml eb567047): 1.37 M words, about 1 % differ (spelling, abbreviation, vagga endings; word division apart);
+  47,776 distinct claim quotes: 46,649 identical, 669 spelling, 125 identical in parts, 333 differ (362 claims). Every
+  difference that touches a negation read (34): one bears on claims (Kd 2:21, variant noted, ff03). SN 35.19-20 `aparimutto` in
+  the second half is an error of our text (VRI parimutto); no claim depends on it. MN 10: VRI has the long truths section (as DN 22).

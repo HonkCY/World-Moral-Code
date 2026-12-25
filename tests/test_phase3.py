@@ -54,43 +54,21 @@ class CorpusFormat(unittest.TestCase):
         errs, _ = corpus3.check(["analects", "mencius", "matthew"])
         self.assertEqual([e for e in errs if "committed segment" in e], [])
 
+    def test_withdrawn_translations_are_not_in_the_corpus(self):
+        gone = {p.stem for p in (ROOT / "data/corpus/sources").glob("*.json") if json.loads(p.read_text(encoding="utf-8")).get("withdrawn")}
+        self.assertIn("sc-en-sujato-sutta", gone)
+        seg = first_segment_with(lambda s: any(m.get("source_id") in gone for m in s.get("line_meta", {}).values())
+                                 or any(x.get("source_id") in gone for x in s.get("texts", [])))
+        self.assertIsNone(seg)
+
     def test_ai_excluded_translations_are_stripped_for_agents(self):
-        sys.path.insert(0, str(ROOT / "curation" / "phase3"))
-        import make_batches as M
-        seg = first_segment_with(lambda s: any(m.get("source_id") == "sc-en-sujato-sutta"
-                                               for m in s.get("line_meta", {}).values()))
-        if seg is None:
-            self.skipTest("Pali corpus not present")
-        out = corpus3.normalise(M.for_ai(seg, M.ai_excluded()))
-        self.assertTrue(all(t["source_id"] != "sc-en-sujato-sutta" for t in out["texts"]))
-        self.assertTrue(any(t["role"] == "original" for t in out["texts"]))
+        seg = {"id": "x.1", "work": "x", "label": "x", "line_meta": {
+            "o": {"role": "original", "lang": "pli", "source_id": "sc-pli-ms-sutta"},
+            "en": {"role": "translation", "lang": "en", "source_id": "sc-en-sujato-sutta"}},
+            "lines": [{"ref": "1", "o": "evaṁ", "en": "so"}]}
+        out = corpus3.strip_ai_excluded(seg, {"sc-en-sujato-sutta"})
+        self.assertEqual(out["lines"], [{"ref": "1", "o": "evaṁ"}])
 
-
-def _claim_for(seg, suffix="a", quote=None):
-    orig = next(t for t in seg["texts"] if t["role"] == "original")
-    q = quote or orig["text"][:8]
-    return {
-        "id": f"clm.{seg['id']}.{suffix}", "segment_ids": [seg["id"]], "tradition": seg["tradition"],
-        "system": seg.get("system") or seg["tradition"], "claim_type": "action_obligation", "title_zh": "測試",
-        "reading": {"basis": "primary_text", "interpretation_ids": [], "community": None},
-        "principle": {"statement_zh": "測試用的主張。",
-                      "support": {"status": "explicit", "layer": "primary_text",
-                                  "evidence": [{"segment_id": seg["id"], "role": "original", "quote": q}]}},
-        "justifications": [], "claimed_consequences": [],
-        "scope": {"addressees_zh": None, "conditions_zh": None,
-                  "support": {"status": "undetermined", "layer": "primary_text", "evidence": []}},
-        "exceptions": [], "assumptions": [], "interpretation_status": "direct_textual_claim",
-        "alternatives": [], "known_issues_zh": [],
-        "stances": [{"concept": "family.filial_piety", "stance": "require"}],
-        "population": {"tags": ["children"], "zh": "人子"},
-        "strength": {"level": "unspecified", "native_label": None, "note_zh": None},
-        "speech_act": {"speaker_zh": "孔子", "mode": "direct_teaching"},
-        "provenance": {"extraction": {"run_id": "test", "unit_id": "test.b001", "candidate_ids": [],
-                                      "relation_to_candidates": "accepted_as_is"},
-                       "curation": {"by": "agent:test", "date": "2026-11-19", "notes_zh": ""}}}
-
-
-class BatchChecks(unittest.TestCase):
     def setUp(self):
         self.seg = first_segment_with(lambda s: s["work"] == "analects" and s["id"] == "analects.04.15") or \
             first_segment_with(lambda s: s["work"] == "analects" and not s["id"].startswith("analects.02.0"))

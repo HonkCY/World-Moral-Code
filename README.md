@@ -108,4 +108,8 @@ python3 curation/phase2/build_topics.py          # 倫理問題
 
 ## 授權
 
-專案本身的授權尚未決定。各來源的授權記在 `data/corpus/manifest.json`：維基文庫轉錄為 CC BY-SA 4.0；WEB 與 Legge 譯本為公有領域；SBLGNT 的授權說法不一致；天主教教理等受版權保護的來源只保存簡短引文。
+- **程式**：MIT（`LICENSE`）。
+- **本專案寫的內容**（主張轉述、分析、文件）：CC BY-NC-SA 4.0（`LICENSE-CONTENT.md`）。
+- **原文、注釋與譯文**：各依原來源的授權，記在 `data/corpus/sources/` 與 `data/corpus/manifest.json`，不在上述授權內。
+
+SuttaCentral 的英譯者請求不要把譯文用於 AI 相關用途，本專案不收錄這些英譯，只連到原頁。

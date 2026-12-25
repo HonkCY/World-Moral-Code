@@ -161,7 +161,7 @@
 - 注釋放在 `commentaries`（或第一階段的 `embedded_commentary`），永遠不混進原文。
 - 已提交的段落不可修改；`python3 -m cekb corpus-check` 會比對 git 中的版本。
 - **比較單位（system）**：統計與比較以 `data/registry.json` 中標了 `comparison_system: true` 的實體為單位。佛教分成南傳上座部、漢傳大乘、藏傳三個單位；道家與道教善書分開；希伯來聖經歸猶太教，並標 `also_scripture_of: ["christianity"]`。
-- **不交給 AI 的譯文**：譯者或出版者請求不要把譯文用於 AI 的（SuttaCentral 的巴利英譯），來源紀錄標 `ai_input: "excluded"`；抽取、驗證、分析代理只拿到原文，譯文只在網站上給人閱讀。
+- **不交給 AI 的譯文**：譯者或出版者請求不要把譯文用於 AI 的（SuttaCentral 的巴利英譯），來源紀錄標 `ai_input: "excluded"`；抽取、驗證、分析代理只拿到原文。2026-12-25 起這些譯文已從語料與網站撤下（`curation/phase3/withdraw.py`），頁面只連到 SuttaCentral 原頁；《誡命書》的 Nataf 英譯因授權不明一併撤下。
 
 ### 7.2 主張的新欄位（第三階段的主張必填）
 
