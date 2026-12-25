@@ -53,7 +53,7 @@
         var cons = r[4] ? r[4].split("|") : [];
         var conLabels = cons.map(function (c) { return (META.concepts[c] || [c])[0]; }).join(" ");
         var work = (META.works[r[1]] || [r[1]])[0];
-        index.push({ r: r, sys: sid, cons: cons, doms: cons.map(function (c) { return (META.concepts[c] || [null, null])[1]; }),
+        index.push({ r: r, sys: sid, cons: cons, doms: r[11] ? r[11].split("|") : [],
           st: r[5] ? r[5].split("|") : [],
           t: WMC.fold(r[2]), p: WMC.fold(r[3]), o: WMC.fold(r[9] + " " + work + " " + conLabels + " " + r[10] + " " + r[0]) });
       });

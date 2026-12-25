@@ -1,6 +1,6 @@
 """Descriptive statistics over the whole knowledge base (concept doc Step 7; 12.3).
 
-    python3 -m cekb stats   →  data/analysis/stats.json  (+ CSV files for download)
+    python3 -m cekb stats   →  data/analysis/stats.json   (the CSV downloads: cekb/export.py)
 
 Every number is descriptive of the *collected corpus*. Frequencies are not legitimacy; corpora
 differ in size and genre; unitization changes counts (so both claims and norm clusters are
@@ -8,8 +8,6 @@ reported); traditions are not independent samples. The site prints these caveats
 """
 from __future__ import annotations
 
-import csv
-import io
 from collections import Counter, defaultdict
 
 from . import analysis as AN
@@ -75,7 +73,7 @@ def compute(kb=None) -> dict:
         has_j = has_c = has_cond = has_exc = has_ass = restricted = 0
         n_exc = 0
         for c in cs:
-            ds = {sd.domain_of(st["concept"]) for st in c.get("stances", [])} - {None}
+            ds = sd.claim_domains(c)
             for d in ds:
                 dom[d] += 1
             for st in c.get("stances", []):
@@ -238,41 +236,11 @@ def compute(kb=None) -> dict:
                      "claims": len(cs), "ok": vv.get("ok", 0), "revised": vv.get("revised", 0),
                      "flagged": vv.get("flagged", 0), "not_checked": vv.get("not_checked", 0) + vv.get("phase1", 0)}
     return {"note": "Descriptive statistics of the collected corpus (cekb/stats.py). Not a ranking of traditions.",
-            "systems": per, "sections": sections, "coverage_svg": cov_svg, "pipeline": {"works": pipe},
-            "downloads": [["claims.csv", "全部主張（CSV：傳統、典籍、類型、分量、概念、立場、理由數、後果數、驗證狀態）"],
-                          ["coverage.csv", "傳統 × 領域主張數（CSV）"]],
-            "_csv": _csvs(sd, sids, dom_ids, per)}
-
-
-def _csvs(sd, sids, dom_ids, per) -> dict[str, str]:
-    out = {}
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(["id", "system", "work", "segment", "claim_type", "strength", "concepts", "stances", "domains",
-                "n_justifications", "n_consequences", "n_exceptions", "verification", "title_zh"])
-    for c in sorted(sd.claims.values(), key=lambda c: c["id"]):
-        seg = sd.kb.segments.get(c["segment_ids"][0], {})
-        sts = c.get("stances", [])
-        w.writerow([c["id"], sd.system_of(c), seg.get("work", ""), c["segment_ids"][0], c["claim_type"],
-                    (c.get("strength") or {}).get("level", ""), "|".join(s["concept"] for s in sts),
-                    "|".join(s["stance"] for s in sts), "|".join(sorted({sd.domain_of(s["concept"]) or "" for s in sts} - {""})),
-                    len(c.get("justifications", [])), len(c.get("claimed_consequences", [])), len(c.get("exceptions", [])),
-                    sd.verdict(c), c.get("title_zh", "")])
-    out["claims.csv"] = buf.getvalue()
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(["system"] + dom_ids)
-    for s in sids:
-        w.writerow([s] + [per[s]["by_domain"].get(d, 0) for d in dom_ids])
-    out["coverage.csv"] = buf.getvalue()
-    return out
+            "systems": per, "sections": sections, "coverage_svg": cov_svg, "pipeline": {"works": pipe}}
 
 
 def main() -> int:
     st = compute()
-    csvs = st.pop("_csv")
     dump_json(st, DATA / "analysis" / "stats.json")
-    for name, text in csvs.items():
-        (DATA / "analysis" / name).write_text(text, encoding="utf-8")
     print(f"stats for {len(st['systems'])} systems; {len(st['sections'])} sections → data/analysis/stats.json")
     return 0

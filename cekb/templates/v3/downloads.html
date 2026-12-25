@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}下載資料{% endblock %}
+{% block body %}
+<div class="wide">
+<h1>下載資料</h1>
+<p class="lead">每個傳統一個 CSV 檔，每列一筆主張，附完整轉述、引文、出處和主張頁連結。內容由 AI 整理與檢查，<b>沒有人工審閱</b>；使用前請對照引文。</p>
+<div class="table-scroll"><table class="tbl">
+<thead><tr><th>傳統</th><th>檔案</th><th class="num">主張</th><th class="num">大小（MB）</th></tr></thead>
+<tbody>{% for s in dl.systems %}<tr><td>{{ s.name_zh }}</td><td><a href="{{ root }}data/{{ s.name }}" download>{{ s.name }}</a></td><td class="num">{{ '{:,}'.format(s.rows) }}</td><td class="num">{{ s.mb }}</td></tr>
+{% endfor %}</tbody></table></div>
+<ul>
+<li><a href="{{ root }}data/works.csv" download>works.csv</a>：收了哪些典籍、範圍、略過了什麼、用哪些來源（{{ dl.works.rows }} 部）。</li>
+<li><a href="{{ root }}data/coverage.csv" download>coverage.csv</a>：各傳統在各生活領域的主張數。</li>
+</ul>
+<h2>使用前請先看</h2>
+<ul>
+<li><b>不要直接比較條數。</b>各傳統收錄的篇幅差很多，南傳有兩萬多筆，斯多葛學派只有《手冊》一本、一百多筆；同一個教導也可能重複出現很多次。</li>
+<li><b>0 不代表那個傳統不談。</b>coverage.csv 的 0 只表示在收錄的文本裡，沒有主張標到這個領域。</li>
+<li><b>一筆主張可以屬於多個領域</b>，所以各領域的數字加起來會超過主張總數。</li>
+<li><b>出現在典籍裡不代表今天的信徒都接受</b>，也不代表整理者贊同。許多規範只對特定的人說，請看對象與條件。</li>
+<li>編號目前還可能變動。等正式版本發布後才會固定。</li>
+</ul>
+<h2>主張檔的欄位</h2>
+<p class="small muted">檔案是 UTF-8，欄位內可能有換行，請用能處理 CSV 引號的程式讀取。</p>
+<div class="table-scroll"><table class="tbl"><thead><tr><th>欄位</th><th>意思</th></tr></thead>
+<tbody>{% for k, v in dl.columns %}<tr><td><code>{{ k }}</code></td><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div>
+<p>概念若以 <code>proposed:</code> 開頭，是抽取時提議、還沒併入正式概念表的概念；它的領域依提議時的分類。</p>
+<h2>代號</h2>
+<p class="small">生活領域：{% for k, v in dl.domains %}<code>{{ k }}</code> {{ v }}{% if not loop.last %}、{% endif %}{% endfor %}</p>
+<h2>授權</h2>
+<p>主張轉述與分析採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" rel="license noopener">CC BY-NC-SA 4.0</a>，標示請寫「World Moral Code」並附網站連結。<b>引文不在這個授權內</b>，各依原來源的條款，見<a href="{{ root }}sources.html">來源與授權</a>；有些來源限非商業使用。</p>
+<p>巴利三藏的原文取自 SuttaCentral。原文屬公有領域，但 SuttaCentral 請求不要把網站內容用來製作生成式 AI 的資料集。請尊重這項請求，不要拿這些檔案訓練模型。</p>
+</div>
+{% endblock %}

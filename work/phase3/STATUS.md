@@ -441,3 +441,14 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   The screening was right for almost all (narrative, lament, no norm). They are not claims, so life pages got `voices`
   (people in the texts who went through it; quotes checked against the segment): 8 on topic.q.love-and-loss.
   Ānanda's verses in thag17.3 (loss of friends and teacher) sit in a segment that has claims, but were left out of them.
+
+## 2026-12-26 Feedback from a first outside user (an Opus session); downloads rebuilt
+
+- Fixed: domains of `proposed:` concepts were dropped everywhere (12,371 claims without a domain → 61): `SiteData.claim_domains`
+  is now the one way to count domains (stats, system page, search filter, CSV). System page chart and list count the same way.
+- Downloads: `cekb/export.py` writes site/data/claims-<system>.csv (statement, quote, source, concept=stance, link…), works.csv,
+  coverage.csv at build time; documented on downloads.html. CSV files are no longer in git; the old data/claims.csv is gone.
+- guide.html said everything was done by Claude; corrected (most first extractions were GPT).
+- Agreed direction for v0.1 (user to confirm): core set of at most 50 claims per tradition, never padded; support / oppose /
+  conditional / not seen per concept; ids frozen after release with a list of withdrawn ids; slim version ≤ 200 KB; quiz key
+  not public before testing. Try Stoicism and Confucianism first.

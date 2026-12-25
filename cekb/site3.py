@@ -207,6 +207,25 @@ class SiteData:
             return self.concepts[concept]["domain"]
         return None
 
+    def claim_domains(self, c: dict) -> list[str]:
+        """Every domain a claim touches, in stance order. A proposed concept (not in the ontology) counts under the domain
+        the extractor gave it on this claim, or the one it usually has elsewhere."""
+        if not hasattr(self, "_proposed_domain"):
+            seen = defaultdict(Counter)
+            for x in self.claims.values():
+                for p in x.get("concept_proposals") or []:
+                    if p.get("domain") in self.domains:
+                        seen["proposed:" + p["label_zh"]][p["domain"]] += 1
+            self._proposed_domain = {k: v.most_common(1)[0][0] for k, v in seen.items()}
+        own = {"proposed:" + p["label_zh"]: p.get("domain") for p in c.get("concept_proposals") or []}
+        out = []
+        for s in c.get("stances", []):
+            con = s["concept"]
+            d = self.domain_of(con) or (own.get(con) if own.get(con) in self.domains else self._proposed_domain.get(con))
+            if d and d not in out:
+                out.append(d)
+        return out
+
     def concept_label(self, concept: str) -> str:
         if concept.startswith("proposed:"):
             return concept.split(":", 1)[1] + "（提議中的概念）"
@@ -458,7 +477,8 @@ def client_data(sd: SiteData) -> dict[str, str]:
                          "|".join(st["stance"] for st in c.get("stances", [])),
                          c["claim_type"], (c.get("strength") or {}).get("level", ""), sd.verdict(c),
                          sd.segment_label(c["segment_ids"][0]),
-                         " ".join(ev_text(e) for e in claim_quotes(c, 2))[:240]])
+                         " ".join(ev_text(e) for e in claim_quotes(c, 2))[:240],
+                         "|".join(sd.claim_domains(c))])
         files[f"claims-{s['id']}.js"] = (f"(window.WMC_CLAIMS=window.WMC_CLAIMS||{{}})[{json.dumps(s['id'])}]=" + _js(rows) + ";\n")
     # full-text shards of the texts themselves (loaded on demand by the search page)
     for wid in sd.pages_by_work:
@@ -523,8 +543,8 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None, shards: i
         shutil.copyfile(f, out / "assets" / f.name)
     for name, content in client_data(sd).items():
         (out / "data" / name).write_text(content, encoding="utf-8")
-    for csvf in (DATA / "analysis").glob("*.csv") if (DATA / "analysis").exists() else []:
-        shutil.copyfile(csvf, out / "data" / csvf.name)
+    from .export import write_downloads
+    downloads = write_downloads(sd, out / "data")
 
     # --------------------------------------------------------------- pages
     page("index.html", "home.html", "home")
@@ -569,6 +589,7 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None, shards: i
     page("terms.html", "terms.html", "terms")
     page("compare.html", "compare.html", "compare")
     page("stats.html", "stats.html", "stats")
+    page("downloads.html", "downloads.html", "downloads", dl=downloads)
     page("search.html", "search.html", "search")
     page("portfolio.html", "portfolio.html", "portfolio")
     page("review.html", "review.html", "review")
