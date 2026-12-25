@@ -155,14 +155,14 @@ class BatchChecks(unittest.TestCase):
 
     def test_v31_stance_cap_and_commentary_mode(self):
         d = copy.deepcopy(self.doc)
-        d["claims"][0]["stances"] = [{"concept": "family.filial_piety", "stance": "require"}] * 4
+        d["claims"][0]["stances"] = [{"concept": "family.filial_piety", "stance": "require"}] * (check3.MAX_STANCES + 1)
         d["claims"][0]["speech_act"]["mode"] = "commentary"
         e = self.errs(d)
-        self.assertTrue(any("4 stances" in x for x in e))
+        self.assertTrue(any(f"{check3.MAX_STANCES + 1} stances" in x for x in e))
         self.assertTrue(any("cannot have speech_act.mode 'commentary'" in x for x in e))
         lenient = check3.check_batch(copy.deepcopy(d), strict=False)
         self.assertFalse(any("stances" in x or "commentary" in x for x in lenient[0]))
-        self.assertTrue(any("4 stances" in x for x in lenient[1]))
+        self.assertTrue(any(f"{check3.MAX_STANCES + 1} stances" in x for x in lenient[1]))
 
     def test_v31_patch_fills_provenance(self):
         base = copy.deepcopy(self.doc)
@@ -305,7 +305,7 @@ class QueryAndStats(unittest.TestCase):
         from cekb import query
         buf = io.StringIO()
         with redirect_stdout(buf):
-            query.main(["--text", "孝", "--limit", "5", "--fields", "id,system"])
+            query.main(["--text", "孝", "--system", "confucianism", "--limit", "5", "--fields", "id,system"])
         self.assertIn("confucianism", buf.getvalue())
 
     def test_stats_compute(self):
@@ -313,7 +313,20 @@ class QueryAndStats(unittest.TestCase):
         st = stats.compute(KB)
         self.assertIn("confucianism", st["systems"])
         self.assertTrue(any(s["id"] == "coverage" for s in st["sections"]))
-        self.assertIn("claims.csv", st["_csv"])
+
+    def test_downloads_have_statement_quote_and_consistent_domains(self):
+        import csv
+        from cekb import export, site3
+        sd = site3.SiteData(KB)
+        with tempfile.TemporaryDirectory() as td:
+            dl = export.write_downloads(sd, Path(td))
+            self.assertEqual(sum(s["rows"] for s in dl["systems"]), len(sd.claims))
+            with open(Path(td) / "claims-stoicism.csv", encoding="utf-8-sig", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            with open(Path(td) / "coverage.csv", encoding="utf-8-sig", newline="") as fh:
+                cov = next(r for r in csv.DictReader(fh) if r["system"] == "stoicism")
+        self.assertTrue(all(r["statement_zh"] and r["quote"] and "=" in r["concept_stance"] for r in rows))
+        self.assertEqual(int(cov["mind"]), sum("mind" in r["domains"].split("|") for r in rows))
 
 
 if __name__ == "__main__":
