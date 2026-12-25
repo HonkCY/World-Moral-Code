@@ -415,8 +415,10 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 
 - `curation/phase3/withdraw.py`: English of Sujato, Brahmali, Kovilo (AI-use requests) and Nataf (no licence) removed from
   data/corpus/segments and the site; pages link to SuttaCentral / Sefaria. Run it again after any re-acquisition. 9 evidence
-  quotes from Nataf removed or replaced by the Hebrew. NOT done: git history still contains the texts (rewriting the public
-  history needs the user's explicit decision); report.md (phase 1) still has a few short quotations.
+  quotes from Nataf removed or replaced by the Hebrew. Later the same day, with the user's approval, the whole public git
+  history was rewritten (60 commits) so that no version contains these texts; the quotations in report.md and notes/ were
+  replaced too. Commit ids quoted in older entries of this file no longer resolve. The old history exists only in a local
+  backup outside the repository.
 - Licences: LICENSE (MIT, software), LICENSE-CONTENT.md (CC BY-NC-SA 4.0, project content); sources keep their own.
 - Pali root text stays SuttaCentral's Mahāsaṅgīti (public domain). `curation/phase3/compare_vri.py` against VRI CSCD
   (tipitaka-xml eb567047): 1.37 M words, about 1 % differ (spelling, abbreviation, vagga endings; word division apart);
