@@ -396,3 +396,17 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   cdm02 in conceptfix-groups2.json), merged, pruned (property.usury: 1 member, 1 conflict dropped).
 - Next quality step (not started): the 263 textfix flags (work/phase3/textfix-flags.json: stance / claim type /
   split-delete suggestions); tag findings are again the largest minor class.
+
+## 2026-12-25 Structural flags of the text pass (flagfix)
+
+- `curation/phase3/flagfix.py` + hand decisions runs/phase3/flagfix/ff01.json, ff02.json (one session, no workflow): all 263
+  flags of work/phase3/textfix-flags.json decided: 196 fixed, 67 kept with a reason; 83 related claims fixed on the way.
+  Most kept flags were false alarms: the reviewer could not see the concept definitions (life.suicide = 自殺與自我傷害,
+  wellbeing.suffering = 苦的理解與回應, consumption.waste = 不浪費…) or sibling claims in another group.
+- Population tags may be [] (the text names a group the list has no id for: 聖人, 至人, 法老…); textfix.py refused that.
+- 4 claims without normative content deleted (two in a second step so prune could clear their concept first).
+- Merged (0 failed), pruned (71 members removed, 5 conflicts dropped), merge_analysis: clusters 5,947, comparisons 235,
+  conflicts 2,383, problems 0. Backups `<b>.preflag.json`. No independent audit of this pass.
+- Tests: 2 failures in tests/test_phase3.py (stance cap fixture; query limit) predate this pass, not fixed.
+- User decisions 2026-12-25: human review sampling on hold (not academic research for now; the user has a design in mind if
+  it becomes research); respect the SuttaCentral translators' requests on AI use; licence: leaning to "each source's own".

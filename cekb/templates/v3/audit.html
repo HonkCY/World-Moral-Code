@@ -53,6 +53,8 @@
 {% if tf and tf.groups_done %}
 <h3>主張文字修正</h3>
 <p>概念修正後的樣本裡，其餘的錯多在主張文字本身：讀錯字詞、漏列原文的項目或條件、中文不清或直譯、句中混入欄位名或編者附記、適用對象寫得比原文寬、強度沒有文本依據、加了原文沒說的後果或否定。這類錯只能逐條對照原文才找得到，所以把全部 {{ "{:,}".format(tf.claims_reviewed) }} 筆主張（{{ "{:,}".format(tf.groups_done) }} 組，每組一個批次或其一部分）連同原文重讀一次，只改有錯的欄位（立場、主張類型與拆併不在這一輪；需要結構性更動的另記 {{ tf.flags }} 筆待查）。改了 {{ "{:,}".format(tf.claims_edited) }} 筆主張，共 {{ "{:,}".format(tf.edits) }} 處：{% for k, n in tf.edits_by_category.items() %}{{ CAT.get(k, k) }} {{ "{:,}".format(n) }}{% if not loop.last %}、{% endif %}{% endfor %}。每處都記了依據（<code>runs/phase3/textfix/</code>），修改前的批次備份為 <code>.pretext.json</code>。</p>
+{% set ff = sd.flagfix %}
+{% if ff and ff.decided %}<p>上面另記待查的 {{ ff.flags }} 筆已逐筆裁定（{{ ff.decided }} 筆）：{{ ff.fixed }} 筆已修正（立場、主張類型、適用人群、讀法紀錄、另一讀法的附註，或刪去沒有規範內容的敘事），{{ ff.no_change }} 筆查核後維持原狀，多半是審查時看不到概念定義或同段的其他主張。過程中另修了 {{ ff.related_items }} 筆相關主張。逐筆理由在 <code>runs/phase3/flagfix/</code>，修改前的批次備份為 <code>.preflag.json</code>。這一輪由 AI 裁定，沒有另做獨立稽核。</p>{% endif %}
 {% endif %}
 {% set ae = sd.audit3e %}
 {% if ae and ae.checked %}
