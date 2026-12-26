@@ -472,5 +472,6 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   Ids are not frozen while it is a pilot. With all 14 traditions core.json would pass 200 KB: then one file per tradition.
 - Stoicism has only the Handbook; every set says which important books are missing.
 - 21 phase-1 Confucian claims (以直報怨, 孺子入井, 舍生取義 ...) and 12 others carry no concepts, so concept, domain and topic pages miss them.
-  The records are immutable; the core set supplies its own tags. A tag overlay for all 33 is still to do.
+  The records are immutable. Done the same day: `curation/phase3/phase1_tags.py` writes `data/claims/annotations/phase1.json`
+  (merged at load time) and places all 33 in clusters: 72 tags in 35 concepts. One AI reader, no second reader.
 - Next: let the outside session try it, then decide on the other 12.

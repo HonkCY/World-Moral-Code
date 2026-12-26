@@ -345,6 +345,17 @@ class QueryAndStats(unittest.TestCase):
             self.assertGreater(sum(r["population"] == "all_people" for r in part) / len(part), 0.6)
         self.assertEqual(int(cov["mind"]), sum("mind" in r["domains"].split("|") for r in rows))
 
+    def test_every_claim_can_be_found_by_concept(self):
+        from cekb import site3
+        sd = site3.SiteData(KB)
+        self.assertEqual([i for i, c in KB.claims.items() if not c.get("stances")], [])
+        in_cluster = {m["claim_id"] for c in sd.an["clusters"].values() for m in c["members"]}
+        phase1 = [i for i, c in KB.claims.items() if not c["_file"].rsplit("/", 1)[-1].startswith("p3-")]
+        self.assertEqual(len(phase1), 33)
+        for i in phase1:
+            self.assertIn(i, in_cluster)
+            self.assertTrue(sd.claim_domains(KB.claims[i]), i)
+
     def test_core_set(self):
         from cekb import core, site3
         sd = site3.SiteData(KB)
