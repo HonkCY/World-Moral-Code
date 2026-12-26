@@ -325,7 +325,24 @@ class QueryAndStats(unittest.TestCase):
                 rows = list(csv.DictReader(fh))
             with open(Path(td) / "coverage.csv", encoding="utf-8-sig", newline="") as fh:
                 cov = next(r for r in csv.DictReader(fh) if r["system"] == "stoicism")
+            with open(Path(td) / "codes.csv", encoding="utf-8-sig", newline="") as fh:
+                codes = {(r["kind"].replace("proposed_", ""), r["code"]) for r in csv.DictReader(fh)}
         self.assertTrue(all(r["statement_zh"] and r["quote"] and "=" in r["concept_stance"] for r in rows))
+        for c in KB.claims.values():
+            for s in c.get("stances", []):
+                self.assertIn(("concept", s["concept"]), codes)
+                self.assertIn(("stance", s["stance"]), codes)
+            self.assertIn(("claim_type", c["claim_type"]), codes)
+            for t in (c.get("population") or {}).get("tags") or []:
+                self.assertIn(("population", t), codes)
+        for r in rows:
+            self.assertEqual(int(r["n_quotes"]), len(r["quote"].split(export.QUOTE_SEP)))
+            self.assertEqual(int(r["n_quotes"]), len(r["quote_role"].split("|")))
+        # the Handbook was tagged in two batches with two different rules; the split must not come back
+        early = [r for r in rows if int(r["id"].split(".")[2]) <= 30]
+        late = [r for r in rows if int(r["id"].split(".")[2]) > 30]
+        for part in (early, late):
+            self.assertGreater(sum(r["population"] == "all_people" for r in part) / len(part), 0.6)
         self.assertEqual(int(cov["mind"]), sum("mind" in r["domains"].split("|") for r in rows))
 
 

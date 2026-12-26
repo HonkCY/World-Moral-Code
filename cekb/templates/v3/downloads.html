@@ -11,13 +11,15 @@
 <ul>
 <li><a href="{{ root }}data/works.csv" download>works.csv</a>：收了哪些典籍、範圍、略過了什麼、用哪些來源（{{ dl.works.rows }} 部）。</li>
 <li><a href="{{ root }}data/coverage.csv" download>coverage.csv</a>：各傳統在各生活領域的主張數。</li>
+<li><a href="{{ root }}data/codes.csv" download>codes.csv</a>：主張檔用到的代號，附中文名稱與說明，包括所有概念（{{ '{:,}'.format(dl.codes_file.rows) }} 項）。</li>
 </ul>
 <h2>使用前請先看</h2>
 <ul>
 <li><b>不要直接比較條數。</b>各傳統收錄的篇幅差很多，南傳有兩萬多筆，斯多葛學派只有《手冊》一本、一百多筆；同一個教導也可能重複出現很多次。</li>
 <li><b>0 不代表那個傳統不談。</b>coverage.csv 的 0 只表示在收錄的文本裡，沒有主張標到這個領域。</li>
 <li><b>一筆主張可以屬於多個領域</b>，所以各領域的數字加起來會超過主張總數。</li>
-<li><b>出現在典籍裡不代表今天的信徒都接受</b>，也不代表整理者贊同。許多規範只對特定的人說，請看對象與條件。</li>
+<li><b>出現在典籍裡不代表今天的信徒都接受</b>，也不代表整理者贊同。許多規範只對特定的人說，請看完整主張、對象與條件。</li>
+<li><b>先不要用 <code>population</code> 篩選。</b>這一欄是分批標的，各批標準不一；目前只有斯多葛學派逐筆校對過。</li>
 <li>編號目前還可能變動。等正式版本發布後才會固定。</li>
 </ul>
 <h2>主張檔的欄位</h2>
@@ -26,6 +28,11 @@
 <tbody>{% for k, v in dl.columns %}<tr><td><code>{{ k }}</code></td><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div>
 <p>概念若以 <code>proposed:</code> 開頭，是抽取時提議、還沒併入正式概念表的概念；它的領域依提議時的分類。</p>
 <h2>代號</h2>
+{% for zh, rows in dl.codes %}<details{% if loop.first %} open{% endif %}><summary>{{ zh }}（{{ rows|length }}）</summary>
+{% if rows[0][2] %}<div class="table-scroll"><table class="tbl"><thead><tr><th>代號</th><th>名稱</th><th>意思</th></tr></thead>
+<tbody>{% for k, l, m in rows %}<tr><td><code>{{ k }}</code></td><td>{{ l }}</td><td>{{ m }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="small">{% for k, l, m in rows %}<code>{{ k }}</code> {{ l }}{% if not loop.last %}、{% endif %}{% endfor %}</p>{% endif %}</details>
+{% endfor %}<p class="small">概念太多，完整名稱與定義見 codes.csv。</p>
 <p class="small">生活領域：{% for k, v in dl.domains %}<code>{{ k }}</code> {{ v }}{% if not loop.last %}、{% endif %}{% endfor %}</p>
 <h2>授權</h2>
 <p>主張轉述與分析採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" rel="license noopener">CC BY-NC-SA 4.0</a>，標示請寫「World Moral Code」並附網站連結。<b>引文不在這個授權內</b>，各依原來源的條款，見<a href="{{ root }}sources.html">來源與授權</a>；有些來源限非商業使用。</p>

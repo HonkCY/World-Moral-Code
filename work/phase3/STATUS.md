@@ -452,3 +452,14 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
 - Agreed direction for v0.1 (user to confirm): core set of at most 50 claims per tradition, never padded; support / oppose /
   conditional / not seen per concept; ids frozen after release with a list of withdrawn ids; slim version ≤ 200 KB; quiz key
   not public before testing. Try Stoicism and Confucianism first.
+
+## Outside reader's second check of the downloads (2026-12-26)
+
+- `population` now means "who the norm applies to", not "who was being spoken to" (that goes in `scope.addressees_zh`).
+- The Handbook was tagged in two batches with two rules (b001 all_people, b002 students). All 114 claims read and re-tagged by
+  one reader (flagfix ff05); 21 missing conditions filled from what the claim itself says. No second reader.
+- 97 work + tag pairs in other traditions show the same pattern (tag on >= 80 % of claims in some batches, <= 10 % in others).
+  Part of it is real difference in content; not read yet. The download page tells people not to filter on this column.
+  Plan: check it only for the claims chosen for the core set.
+- CSV: all quotations of the principle (`quote`, `n_quotes`, `quote_role`), `codes.csv` with every code, corrected notes on
+  empty cells, `rank` (2,374 claims, direction not recorded) and `strength` (87 % unspecified).

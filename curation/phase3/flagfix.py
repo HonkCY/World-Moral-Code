@@ -144,7 +144,10 @@ def summary() -> None:
     n = len(json.loads(FLAGS.read_text(encoding="utf-8"))["flags"])
     seen, dec, extra = {}, Counter(), 0
     for p in _files():
-        for it in json.loads(p.read_text(encoding="utf-8"))["items"]:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("separate"):       # a later correction round, not part of the flag work the audit page reports
+            continue
+        for it in d["items"]:
             if it.get("flag") is None:
                 extra += 1
             elif it["flag"] not in seen:
