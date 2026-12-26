@@ -90,7 +90,7 @@ def rows(sd, doc: dict) -> list[dict]:
                 if x not in doms:
                     doms.append(x)
         out.append({"id": it["id"], "system": doc["system"],
-                    "source_zh": sd.segment_label(sd.claims[it["claim_id"]]["segment_ids"][0]),
+                    "source_zh": it.get("source_zh") or sd.segment_label(sd.claims[it["claim_id"]]["segment_ids"][0]),
                     "statement_zh": it["statement_zh"], "condition_zh": it.get("condition_zh") or "",
                     "applies_to": it["applies_to"], "concept_stance": it["concept_stance"],
                     "concept_zh": [f"{_label(sd, c)}：{sd.vocab['stances'][s]['label_zh']}" for c, s in pairs],
