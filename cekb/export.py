@@ -21,7 +21,7 @@ STANCE_MEANING = {
     "require": "要求這樣做或抱持這種態度。", "recommend": "鼓勵、勸勉或建議，但不是硬性要求。", "permit": "明說可以。",
     "praise": "稱讚這種德行、人或理想。", "discourage": "勸人不要，但沒有禁止。", "prohibit": "不准。",
     "condemn": "譴責這種惡行、行為或人。", "exempt": "說明某條規範的例外或豁免。",
-    "rank": "拿這個主題和別的事物比高低。代號不記錄誰高於誰，請看 statement_zh。", "define": "說明這種德行或義務是什麼，不表示贊成或反對。"}
+    "rank": "拿這個主題和別的事物比高低。代號不記錄誰高於誰，請看 statement_zh。", "define": "說明這種德行或義務是什麼，不表示贊成或反對。內容相反的主張可能都標 define，請看 statement_zh。"}
 TYPE_MEANING = {
     "action_obligation": "應該做某個行為。", "action_prohibition": "不應該做某個行為。",
     "virtue_or_character": "談德行、態度或品格，不是單一行為。", "ideal_or_exhortation": "理想或勸勉。",
@@ -44,7 +44,7 @@ COLUMNS = [
     ("addressees_zh", "說話或規範的對象。依語境推定的會註明；空白表示沒有另外記錄，不等於適用所有人。"),
     ("conditions_zh", "適用條件；空白表示沒有另外記錄，不等於無條件，條件可能已寫在 statement_zh 裡。"),
     ("population", "對象標籤，指這條規範適用於誰，多個以 | 分隔；空白表示沒有對應的標籤。目前只有斯多葛學派逐筆校對過；其他傳統各批標準不一，先不要拿來篩選。"),
-    ("concept_stance", "概念與立場成對寫成「概念=立場」，多組以 | 分隔。立場是對概念主題的態度，只表示方向，不表示輕重；rank 不含誰高於誰，請看 statement_zh。代號見 codes.csv。"),
+    ("concept_stance", "概念與立場成對寫成「概念=立場」，多組以 | 分隔。立場是對概念主題的態度，只表示方向，不表示輕重；rank 不含誰高於誰，define 不含定義了什麼，內容相反的主張可能同代號，請看 statement_zh。代號見 codes.csv。"),
     ("domains", "這筆主張涉及的生活領域，可以不只一個。空白表示沒有可對應的領域。"),
     ("strength", "文本給的分量：absolute、strong、moderate、weak、unspecified（文本沒有明示）。大部分是 unspecified，不適合拿來排輕重。"),
     ("interpretation", "direct_textual_claim（原文直接說）、reasonable_interpretation（需要解讀）、contested（有不同讀法）、undeterminable（無法確定）。"),

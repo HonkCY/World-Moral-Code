@@ -475,3 +475,12 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   The records are immutable. Done the same day: `curation/phase3/phase1_tags.py` writes `data/claims/annotations/phase1.json`
   (merged at load time) and places all 33 in clusters: 72 tags in 35 concepts. One AI reader, no second reader.
 - Next: let the outside session try it, then decide on the other 12.
+
+### Core set, second round (2026-12-26, after an outside AI session read all 100 items)
+
+- Stance codes alone mislead: `define` hides the content (性善 and 性惡 are both `define`), conditional stances look general.
+  New fields `define_zh` (required with a define stance) and `limited` (yes when the stance holds only under condition_zh).
+  The full data has the same weakness; its column notes now say so. Not re-tagged.
+- Misleading sentences fixed; Handbook 40 applies to nobody in particular (women are the subject), also in the full data (ff06).
+- Swapped: Confucian 12, 18, 39, 43 out; courage, two Xunzi, one Zhuzi jiaxun in. Stoic 11 out, "two handles" in. Ids of removed
+  items are retired, never reused.

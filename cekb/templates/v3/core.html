@@ -16,15 +16,16 @@
 <li>同一傳統內說法相反時，兩邊都放，例如孟子說性善、荀子說性惡。</li>
 <li>每筆都對照過原文，重看對象、條件和立場。挑選與校對是同一個 AI，沒有第二個人或 AI 複核。</li>
 </ul>
+<p><b>不要只看立場代號就比較傳統。</b>內容相反的主張可能標同一個代號，例如性善和性惡都標「界定」；相近的主張也可能標成相反，例如「不義之財不可取」和「守住品格就可以取財」。請看主張、定義和條件。</p>
 <p><b>不要用筆數比較傳統。</b>挑選本身就是取捨，換一個人挑，結果會不同。</p>
 {% for s in core.sets %}
 <h2 id="{{ s.id }}">{{ s.name_zh }}（{{ s.rows | length }}）</h2>
 <p><b>缺了什麼：</b>{{ s.missing_zh }}</p>
 <div class="table-scroll"><table class="tbl"><thead><tr><th>主張</th><th>概念與立場</th><th>對象與條件</th><th>出處</th></tr></thead><tbody>
-{% for r in s.rows %}<tr id="{{ r.id }}"><td>{{ r.statement_zh }}{% if r.rank_zh %}<br><span class="small"><b>高低：</b>{{ r.rank_zh }}</span>{% endif %}{% if r.note_zh %}<br><span class="small muted">{{ r.note_zh }}</span>{% endif %}
+{% for r in s.rows %}<tr id="{{ r.id }}"><td>{{ r.statement_zh }}{% if r.rank_zh %}<br><span class="small"><b>高低：</b>{{ r.rank_zh }}</span>{% endif %}{% if r.define_zh %}<br><span class="small"><b>定義：</b>{{ r.define_zh }}</span>{% endif %}{% if r.note_zh %}<br><span class="small muted">{{ r.note_zh }}</span>{% endif %}
 <details class="small"><summary>原文</summary>{% for q in r.quote %}{{ q }}<br>{% endfor %}</details></td>
 <td class="small">{% for x in r.concept_zh %}{{ x }}<br>{% endfor %}</td>
-<td class="small">{% for p in r.applies_to %}{{ sd.vocab.populations[p].label_zh }}{% if not loop.last %}、{% endif %}{% endfor %}{% if r.condition_zh %}<br><span class="muted">{{ r.condition_zh }}</span>{% endif %}</td>
+<td class="small">{% for p in r.applies_to %}{{ sd.vocab.populations[p].label_zh }}{% if not loop.last %}、{% endif %}{% endfor %}{% if r.condition_zh %}<br><span class="muted">限：{{ r.condition_zh }}</span>{% endif %}</td>
 <td class="small"><a href="{{ root }}{{ claim_url(r.claim_id) }}">{{ r.source_zh }}</a></td></tr>
 {% endfor %}</tbody></table></div>
 {% endfor %}

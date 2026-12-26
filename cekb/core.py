@@ -21,9 +21,11 @@ COLUMNS = [
     ("statement_zh", "短句，中文是整理者的轉述。"),
     ("condition_zh", "適用條件；空白表示核心校對時沒有發現要另外註明的條件。"),
     ("applies_to", "這條規範適用於誰，代號見 codes.csv。這一欄逐筆校對過，可以拿來篩選。"),
-    ("concept_stance", "「概念=立場」，多組以 | 分隔。只留主要的概念，完整的在主張頁。"),
+    ("concept_stance", "「概念=立場」，多組以 | 分隔。只留主要的概念，完整的在主張頁。只適合用來找相關主張，不能單獨拿來比較傳統。"),
     ("concept_zh", "同一欄的中文。"),
     ("rank_zh", "立場是 rank 時，寫明誰高於誰（A > B）。"),
+    ("define_zh", "立場是 define 時，寫明定義的內容。內容相反的主張可能都標 define，比較時請看這一欄。"),
+    ("limited", "yes 表示立場只在 condition_zh 寫的情況下成立，不要當成對整個主題的態度。"),
     ("domains", "生活領域。"),
     ("quote", "原文引文，多段以「 ‖ 」分隔。"),
     ("note_zh", "解讀上要注意的地方。"),
@@ -62,6 +64,10 @@ def check(sd) -> list[str]:
                     bad.append(f"{it['id']}: {cs} is not a stance of {it['claim_id']}")
             if any(cs.endswith("=rank") for cs in it["concept_stance"]) != bool(it.get("rank_zh")):
                 bad.append(f"{it['id']}: rank stance and rank_zh do not go together")
+            if any(cs.endswith("=define") for cs in it["concept_stance"]) != bool(it.get("define_zh")):
+                bad.append(f"{it['id']}: define stance and define_zh do not go together")
+            if it["id"] in d.get("retired_ids", []):
+                bad.append(f"{it['id']}: retired id used again")
             if not it["quotes"]:
                 bad.append(f"{it['id']}: no quotation")
             for q in it["quotes"]:
@@ -94,7 +100,8 @@ def rows(sd, doc: dict) -> list[dict]:
                     "statement_zh": it["statement_zh"], "condition_zh": it.get("condition_zh") or "",
                     "applies_to": it["applies_to"], "concept_stance": it["concept_stance"],
                     "concept_zh": [f"{_label(sd, c)}：{sd.vocab['stances'][s]['label_zh']}" for c, s in pairs],
-                    "rank_zh": it.get("rank_zh", ""), "domains": doms, "quote": [q["quote"] for q in it["quotes"]],
+                    "rank_zh": it.get("rank_zh", ""), "define_zh": it.get("define_zh", ""),
+                    "limited": "yes" if it.get("condition_zh") else "no", "domains": doms, "quote": [q["quote"] for q in it["quotes"]],
                     "note_zh": it.get("note_zh", ""), "claim_id": it["claim_id"],
                     "url": f"{SITE_URL}claim.html?id={it['claim_id']}"})
     return out
@@ -108,7 +115,7 @@ def write(sd, out: Path) -> dict:
         raise ValueError("core set: " + "; ".join(bad[:20]))
     docs = load()
     name = {s["id"]: s["name_zh"] for s in sd.systems}
-    sets = [{"id": d["system"], "name_zh": name[d["system"]], "missing_zh": d["missing_zh"], "rows": rows(sd, d),
+    sets = [{"id": d["system"], "name_zh": name[d["system"]], "missing_zh": d["missing_zh"], "retired_ids": d.get("retired_ids", []), "rows": rows(sd, d),
              "domains": Counter(x for r in rows(sd, d) for x in r["domains"])} for d in docs]
     cell = lambda k, v: (QUOTE_SEP if k == "quote" else "|").join(v) if isinstance(v, list) else v    # noqa: E731
     files = [_write(out / "core.csv", [k for k, _ in COLUMNS],
@@ -116,7 +123,7 @@ def write(sd, out: Path) -> dict:
     js = {"name": "World Moral Code core set", "status": "pilot", "human_reviewed": False,
           "note_zh": "AI 整理，未經人工審閱。每個傳統最多 50 筆，不代表整個傳統，也不代表整理者贊同。",
           "licence_zh": "短句與標註 CC BY-NC-SA 4.0；引文依各來源條款。", "columns": dict(COLUMNS),
-          "systems": [{"id": s["id"], "name_zh": s["name_zh"], "missing_zh": s["missing_zh"], "items": s["rows"]} for s in sets]}
+          "systems": [{"id": s["id"], "name_zh": s["name_zh"], "missing_zh": s["missing_zh"], "retired_ids": s["retired_ids"], "items": s["rows"]} for s in sets]}
     p = out / "core.json"
     p.write_text(json.dumps(js, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     files.append({"name": p.name, "rows": sum(len(s["rows"]) for s in sets), "mb": round(p.stat().st_size / 1e6, 2)})
