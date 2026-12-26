@@ -463,3 +463,14 @@ CC BY-NC-SA, CCEL, VRI), SuttaCentral English translations (CC0, with the transl
   Plan: check it only for the claims chosen for the core set.
 - CSV: all quotations of the principle (`quote`, `n_quotes`, `quote_role`), `codes.csv` with every code, corrected notes on
   empty cells, `rank` (2,374 claims, direction not recorded) and `strength` (87 % unspecified).
+
+## Core set pilot (2026-12-26)
+
+- `data/core/{stoicism,confucianism}.json`: 50 hand-picked claims each (limit 50, never padded), short sentences, primary text only,
+  verbatim quotations, `applies_to` / condition / stance re-read, `rank_zh` says which is ranked higher. One AI curator, no second reader.
+- `cekb/core.py` checks and writes core.csv, core.json, core-concepts.csv (stance counts per tradition in the full data) and core.html.
+  Ids are not frozen while it is a pilot. With all 14 traditions core.json would pass 200 KB: then one file per tradition.
+- Stoicism has only the Handbook; every set says which important books are missing.
+- 21 phase-1 Confucian claims (以直報怨, 孺子入井, 舍生取義 ...) and 12 others carry no concepts, so concept, domain and topic pages miss them.
+  The records are immutable; the core set supplies its own tags. A tag overlay for all 33 is still to do.
+- Next: let the outside session try it, then decide on the other 12.

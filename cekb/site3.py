@@ -545,6 +545,8 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None, shards: i
         (out / "data" / name).write_text(content, encoding="utf-8")
     from .export import write_downloads
     downloads = write_downloads(sd, out / "data")
+    from . import core as CORE
+    core_set = CORE.write(sd, out / "data")
 
     # --------------------------------------------------------------- pages
     page("index.html", "home.html", "home")
@@ -590,6 +592,7 @@ def build(out: Path = SITE_OUT, kb=None, only: set[str] | None = None, shards: i
     page("compare.html", "compare.html", "compare")
     page("stats.html", "stats.html", "stats")
     page("downloads.html", "downloads.html", "downloads", dl=downloads)
+    page("core.html", "core.html", "downloads", core=core_set)
     page("search.html", "search.html", "search")
     page("portfolio.html", "portfolio.html", "portfolio")
     page("review.html", "review.html", "review")

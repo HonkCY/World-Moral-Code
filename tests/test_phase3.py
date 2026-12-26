@@ -255,7 +255,7 @@ class SiteAndServer(unittest.TestCase):
         missing = []
         for p in list(self.site.rglob("*.html"))[:400]:
             for href in re.findall(r'href="([^"#?]+)', p.read_text(encoding="utf-8")):
-                if href.startswith(("http", "mailto:")) or "../review/" in href or href.endswith(".csv"):
+                if href.startswith(("http", "mailto:")) or "../review/" in href or href.endswith((".csv", "core.json")):
                     continue
                 if not (p.parent / href).resolve().exists():
                     missing.append(f"{p.relative_to(self.site)} -> {href}")
@@ -344,6 +344,14 @@ class QueryAndStats(unittest.TestCase):
         for part in (early, late):
             self.assertGreater(sum(r["population"] == "all_people" for r in part) / len(part), 0.6)
         self.assertEqual(int(cov["mind"]), sum("mind" in r["domains"].split("|") for r in rows))
+
+    def test_core_set(self):
+        from cekb import core, site3
+        sd = site3.SiteData(KB)
+        self.assertEqual(core.check(sd), [])
+        with tempfile.TemporaryDirectory() as td:
+            core.write(sd, Path(td))
+            self.assertLess((Path(td) / "core.json").stat().st_size, 200_000)
 
 
 if __name__ == "__main__":
